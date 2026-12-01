@@ -19,6 +19,22 @@ The required toolchain is:
 - FVM is recommended; an equivalent Flutter 3.47.4 installation on `PATH` also
   works
 
+### Check your machine (macOS)
+
+[`profiles/preguntas-mercancias.yaml`](profiles/preguntas-mercancias.yaml) is a
+[nido](https://github.com/alestiago/nido) profile listing everything the
+repository needs: command-line tools, the pinned Flutter SDK, package
+dependencies, the Android SDK, Chrome and the VS Code extensions. From the
+repository root:
+
+```sh
+nido doctor profiles/preguntas-mercancias.yaml    # check; changes nothing
+nido install profiles/preguntas-mercancias.yaml   # install what is missing
+```
+
+Use the path, not the bare name: nido looks names up in your personal profiles
+directory. nido is optional; without it, follow the steps below.
+
 ## Run the app
 
 Install the pinned SDK and resolve the app dependencies:
@@ -58,6 +74,7 @@ hosting or build output.
 | [`docs/performance/`](docs/performance/) | Reproducible measurements supporting scaling changes |
 | [`docs/workflow.md`](docs/workflow.md) | Parallel work: issues, worktrees, conflicts, commit conventions |
 | [`plans/`](plans/) | Design proposals with a status lifecycle, plus the backlog index |
+| [`profiles/`](profiles/) | nido profile with the development dependencies (macOS) |
 | [`tool/`](tool/) | `bootstrap.sh` (set up a checkout), `verify.sh` (quality gate), `regen.sh` (all generators) |
 | [`CLAUDE.md`](CLAUDE.md) / `AGENTS.md` | Instructions for coding agents (root and per package) |
 | [`.claude/`](.claude/) | Shared Claude Code hooks (and skills) |

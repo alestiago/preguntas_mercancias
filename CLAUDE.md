@@ -12,6 +12,7 @@ All Flutter/Dart commands go through FVM (Flutter pinned in `.fvmrc`).
 
 | Task | Command (from repo root) |
 | --- | --- |
+| Check machine dependencies (macOS) | `nido doctor profiles/preguntas-mercancias.yaml` |
 | Set up a fresh checkout or worktree | `./tool/bootstrap.sh` |
 | Fast check of what you changed | `fvm exec ./tool/verify.sh --changed` |
 | Check specific packages | `fvm exec ./tool/verify.sh --only pm_app --only packages/pm_persistence` |
@@ -61,6 +62,9 @@ Smaller choices (the reason for a pattern, a rejected alternative) go in
 Several agents may work in this repo at the same time. Read
 [docs/workflow.md](docs/workflow.md) before you start. In short:
 
+- For now there is a single developer, so work is committed directly to `main`:
+  no task branch or PR. This overrides the branch and PR steps here and in
+  docs/workflow.md. Agents working at the same time still use worktrees.
 - One task per git worktree and branch. Run `./tool/bootstrap.sh` in a new worktree.
 - Work is tracked in GitHub Issues (`gh issue list`). Claim an issue before you
   start and reference it in commits: `feat(practice): … (#12)`.

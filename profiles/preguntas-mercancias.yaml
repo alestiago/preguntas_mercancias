@@ -1,0 +1,92 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/alestiago/nido/main/schema/profile.v1.json
+#
+# Everything needed to develop Preguntas Mercancías (Android and web).
+# From the repo root:
+#   nido doctor profiles/preguntas-mercancias.yaml     # check, change nothing
+#   nido install profiles/preguntas-mercancias.yaml    # install what's missing
+#
+# NIDO_PROFILE_DIR is <repo>/profiles, so "${NIDO_PROFILE_DIR:h}" is the repo root.
+schemaVersion: 1
+name: preguntas-mercancias
+description: Everything needed to develop Preguntas Mercancías (Android and web).
+
+packages:
+  # gh: issues are the work tracker (docs/workflow.md).
+  # jq: parses hook input (.claude/hooks/) and reads .fvmrc below.
+  brew: [git, gh, jq, btwld/fvm/fvm]
+  # android-studio: Android SDK, emulator and the JDK Gradle runs on.
+  # google-chrome: `flutter run -d chrome` (pm_app and widgetbook).
+  cask: [visual-studio-code, android-studio, google-chrome]
+
+steps:
+  # --- Flutter (version from .fvmrc) -------------------------------------
+  - id: preguntas-mercancias-flutter
+    title: Flutter SDK pinned in .fvmrc
+    # dart-sdk is only there once the SDK's own setup has finished.
+    check: >-
+      version="$(jq -er .flutter "${NIDO_PROFILE_DIR:h}/.fvmrc")"
+      && test -x "${FVM_CACHE_PATH:-$HOME/fvm}/versions/$version/bin/cache/dart-sdk/bin/dart"
+    # Name the version and run from $HOME: a bare `fvm install` inside the repo
+    # also rewrites tracked files (#4).
+    # No uninstall: other projects may use the same cached SDK.
+    run: |
+      version="$(jq -er .flutter "${NIDO_PROFILE_DIR:h}/.fvmrc")" &&
+        cd "$HOME" && fvm install "$version" --setup --skip-pub-get
+
+  - id: preguntas-mercancias-deps
+    title: Locked Dart dependencies of every package
+    requires: [preguntas-mercancias-flutter]
+    # Presence only: rerun tool/bootstrap.sh or pub get after a lockfile changes.
+    check: |
+      cd "${NIDO_PROFILE_DIR:h}" && source tool/packages.sh || exit 1
+      for package in $PM_ALL_PACKAGES; do
+        test -f "$package/.dart_tool/package_config.json" || exit 1
+      done
+    # tool/bootstrap.sh minus its `fvm install` (#4).
+    run: |
+      cd "${NIDO_PROFILE_DIR:h}" && source tool/packages.sh || exit 1
+      for package in $PM_ALL_PACKAGES; do
+        tool=flutter
+        pm_is_dart_package "$package" && tool=dart
+        (cd "$package" && fvm "$tool" pub get --enforce-lockfile) || exit 1
+      done
+
+  # --- Android ------------------------------------------------------------
+  # Gradle downloads the SDK platform, build tools and NDK it needs on the
+  # first build, once the licenses are accepted.
+  - id: android-sdk
+    title: Android SDK and command-line tools
+    check: >-
+      test -d ~/Library/Android/sdk/platform-tools
+      && test -x ~/Library/Android/sdk/cmdline-tools/latest/bin/sdkmanager
+    manual:
+      instructions: |
+        1. Open Android Studio and finish the setup wizard (Standard).
+        2. Settings → Languages & Frameworks → Android SDK → SDK Tools:
+           tick "Android SDK Command-line Tools (latest)" → Apply.
+      open: /Applications/Android Studio.app
+
+  - id: android-licenses
+    title: Accept the Android SDK licenses
+    requires: [android-sdk, preguntas-mercancias-flutter]
+    check: test -f ~/Library/Android/sdk/licenses/android-sdk-license
+    run: cd "${NIDO_PROFILE_DIR:h}" && fvm flutter doctor --android-licenses
+
+  # --- GitHub -------------------------------------------------------------
+  - id: gh-auth
+    title: Sign in to the GitHub CLI
+    check: gh auth status
+    run: gh auth login --web
+
+  # --- Editor -------------------------------------------------------------
+  - id: vscode-dart
+    title: VS Code Dart extension
+    check: code --list-extensions | grep -qix dart-code.dart-code
+    run: code --install-extension Dart-Code.dart-code
+    uninstall: code --uninstall-extension Dart-Code.dart-code
+
+  - id: vscode-flutter
+    title: VS Code Flutter extension
+    check: code --list-extensions | grep -qix dart-code.flutter
+    run: code --install-extension Dart-Code.flutter
+    uninstall: code --uninstall-extension Dart-Code.flutter
