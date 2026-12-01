@@ -49,7 +49,7 @@ Remove the worktree when its PR is merged: `git worktree remove <path>`.
 | Before opening a PR, or when touching `tool/` or a shared package | `fvm exec ./tool/verify.sh` |
 
 `--changed` checks the packages you touched plus everything that depends on
-them (a change to `pm_questions` re-checks all of them). CI always runs the
+them (a change to `quiz_questions` re-checks all of them). CI always runs the
 full gate.
 
 ## 4. Divide work by package
@@ -58,13 +58,14 @@ The package boundaries are also the safest lines for splitting parallel work.
 
 | Area | Runs safely in parallel? |
 | --- | --- |
-| `packages/pm_questions` (pure domain) | Yes, but every other package depends on it. Keep public API changes in their own PR. |
+| `packages/quiz_questions` (pure domain) | Yes, but every other package depends on it. Keep public API changes in their own PR. |
 | `packages/pm_questions_bank` corpus edits | Yes, if each task edits different sections (`pm1A`…`pm1H`) |
-| `packages/pm_persistence` | One schema change at a time (`hotspot:schema`) |
-| `pm_app/lib/src/<feature>/` | Yes, one feature per task |
-| `pm_app/lib/src/app/`, `src/navigation/` | Shared. Keep edits small (`hotspot:app-shell`) |
-| `pm_app/lib/l10n/app_es.arb` | Conflicts often but resolves easily. Rebase often (`hotspot:l10n`) |
-| `widgetbook/` | Yes. It follows `pm_app` widget changes. |
+| `packages/quiz_persistence` | One schema change at a time (`hotspot:schema`) |
+| `apps/pm_app/lib/src/<feature>/` | Yes, one feature per task |
+| `apps/pm_app/lib/src/app/`, `src/navigation/` | Shared. Keep edits small (`hotspot:app-shell`) |
+| `apps/pm_app/lib/l10n/app_es.arb` | Conflicts often but resolves easily. Rebase often (`hotspot:l10n`) |
+| `packages/ui_kit` | Yes, one component per task. Both apps use it, so keep API changes in their own commit. |
+| `widgetbook/` | Yes. It follows `ui_kit` and `pm_app` widget changes. |
 | `tool/`, `.github/`, root config | One at a time (`hotspot:tooling`) |
 
 ## 5. Generated files and conflicts
@@ -73,8 +74,8 @@ Generated output is committed (see the README). On a rebase or merge conflict
 in any of these files:
 
 - `packages/pm_questions_bank/assets/pm_260326_json/*`
-- `packages/pm_persistence/lib/src/database/*.g.dart`
-- `pm_app/lib/l10n/app_localizations*.dart`
+- `packages/quiz_persistence/lib/src/database/*.g.dart`
+- `apps/pm_app/lib/l10n/app_localizations*.dart`
 
 **don't merge them by hand.** Resolve the *source* conflict (the `.txt`
 corpus, the schema `.dart` file or `app_es.arb`) first. Then:

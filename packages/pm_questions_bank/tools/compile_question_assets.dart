@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:pm_questions/question_ingestion.dart';
+import 'package:quiz_questions/question_ingestion.dart';
 import 'package:pm_questions_bank/question_bank_manifest.dart';
 
 Future<void> main() async {

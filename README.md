@@ -41,7 +41,7 @@ Install the pinned SDK and resolve the app dependencies:
 
 ```sh
 fvm install
-cd pm_app
+cd apps/pm_app
 fvm flutter pub get --enforce-lockfile
 ```
 
@@ -57,19 +57,21 @@ Or start an Android emulator or connect an Android device, then run:
 fvm flutter run
 ```
 
-The web runner depends on `pm_app/web/sqlite3.wasm` and
-`pm_app/web/drift_worker.js`. Keep both files available when changing web
+The web runner depends on `apps/pm_app/web/sqlite3.wasm` and
+`apps/pm_app/web/drift_worker.js`. Keep both files available when changing web
 hosting or build output.
 
 ## Repository map
 
 | Path | Responsibility |
 | --- | --- |
-| [`pm_app/`](pm_app/) | Flutter UI, feature state, navigation, localization, and application composition |
-| [`widgetbook/`](widgetbook/) | Web component catalog for isolated `pm_app` widget states and interactions |
-| [`packages/pm_questions/`](packages/pm_questions/) | Pure Dart question domain, JSON ingestion, and source parser |
+| [`apps/pm_app/`](apps/pm_app/) | Flutter UI, feature state, navigation, localization, and application composition |
+| [`widgetbook/`](widgetbook/) | Web component catalog of `ui_kit` components and `pm_app` widgets |
+| [`packages/quiz_questions/`](packages/quiz_questions/) | Pure Dart question domain, JSON ingestion, and source parser |
 | [`packages/pm_questions_bank/`](packages/pm_questions_bank/) | Canonical bank sources, compiled Flutter assets, compiler, and asset loader |
-| [`packages/pm_persistence/`](packages/pm_persistence/) | Drift-backed attempts/progress and shared-preferences settings |
+| [`packages/scs_enfermero_questions_bank/`](packages/scs_enfermero_questions_bank/) | Official SCS nursing questions (source text only; not used by any app yet) |
+| [`packages/ui_kit/`](packages/ui_kit/) | Design system: theme and generic components |
+| [`packages/quiz_persistence/`](packages/quiz_persistence/) | Drift-backed attempts/progress and shared-preferences settings |
 | [`docs/decisions/`](docs/decisions/) | ADRs (behavioral and persistence decisions) and the decision log |
 | [`docs/performance/`](docs/performance/) | Reproducible measurements supporting scaling changes |
 | [`docs/workflow.md`](docs/workflow.md) | Parallel work: issues, worktrees, conflicts, commit conventions |
@@ -79,10 +81,10 @@ hosting or build output.
 | [`CLAUDE.md`](CLAUDE.md) / `AGENTS.md` | Instructions for coding agents (root and per package) |
 | [`.claude/`](.claude/) | Shared Claude Code hooks (and skills) |
 
-The app is organized by feature under `pm_app/lib/src`. Each feature keeps its
+The app is organized by feature under `apps/pm_app/lib/src`. Each feature keeps its
 page/view widgets beside its BLoC or Cubit. Cross-feature composition lives in
 `src/app`, navigation construction in `src/navigation`, and question-loading
-adapters in `src/questions`. See the [app guide](pm_app/README.md) for the
+adapters in `src/questions`. See the [app guide](apps/pm_app/README.md) for the
 detailed feature map.
 
 ## Question-bank edition
@@ -111,8 +113,8 @@ must not be edited by hand.
 
 | Output | Working directory | Command |
 | --- | --- | --- |
-| Flutter localization classes | `pm_app` | `fvm flutter gen-l10n` |
-| Drift database code | `packages/pm_persistence` | `fvm dart run build_runner build` |
+| Flutter localization classes | `apps/pm_app` | `fvm flutter gen-l10n` |
+| Drift database code | `packages/quiz_persistence` | `fvm dart run build_runner build` |
 | Compiled question JSON | `packages/pm_questions_bank` | `fvm dart run tools/compile_question_assets.dart` |
 
 `fvm exec ./tool/regen.sh` runs all three generators (or pass package names to
@@ -132,7 +134,7 @@ fvm exec ./tool/verify.sh
 If Flutter 3.47.4 is already on `PATH`, run `./tool/verify.sh` directly. The
 gate resolves each package from its lockfile, checks formatting, regenerates
 checked-in files, runs static analysis, and runs tests in randomized order for
-the app and all three packages. The pure question package is resolved, analyzed,
+the app and all packages. The pure Dart packages are resolved, analyzed,
 and tested with Dart rather than Flutter.
 
 To check only part of the repository while iterating:
@@ -145,7 +147,7 @@ fvm exec ./tool/verify.sh --only pm_app    # chosen packages (repeatable)
 For a focused test while developing:
 
 ```sh
-cd pm_app
+cd apps/pm_app
 fvm flutter test test/src/practice/bloc/practice_bloc_test.dart
 ```
 

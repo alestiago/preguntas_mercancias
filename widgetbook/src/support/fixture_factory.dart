@@ -1,6 +1,6 @@
 import 'package:pm_app/component_library.dart';
-import 'package:pm_persistence/pm_persistence.dart';
-import 'package:pm_questions/pm_questions.dart';
+import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:quiz_questions/quiz_questions.dart';
 
 abstract final class WidgetbookFixtures {
   static final DateTime _answerTime = DateTime.utc(2026, 9, 20, 12, 30);

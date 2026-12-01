@@ -5,14 +5,14 @@
       "name": "pm_app",
       "request": "launch",
       "type": "dart",
-      "cwd": "pm_app",
+      "cwd": "apps/pm_app",
       "program": "lib/main.dart"
     },
     {
       "name": "pm_app (Chrome)",
       "request": "launch",
       "type": "dart",
-      "cwd": "pm_app",
+      "cwd": "apps/pm_app",
       "program": "lib/main.dart",
       "deviceId": "chrome"
     },
@@ -20,7 +20,7 @@
       "name": "pm_app (Web Server 5111)",
       "request": "launch",
       "type": "dart",
-      "cwd": "pm_app",
+      "cwd": "apps/pm_app",
       "program": "lib/main.dart",
       "deviceId": "web-server",
       "toolArgs": [

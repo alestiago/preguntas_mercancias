@@ -13,11 +13,11 @@ installed database moves between schema versions.
 
 Schema version 1 is the baseline. Every released schema change must:
 
-1. increment `PmPersistenceDatabase.schemaVersion`;
+1. increment `QuizDatabase.schemaVersion`;
 2. define an explicit forward migration from every supported prior version;
 3. preserve attempts, aggregate counts, timestamps, and settings unless the
    product change explicitly supersedes them;
-4. regenerate `pm_persistence_database.g.dart`;
+4. regenerate `quiz_database.g.dart`;
 5. test a fresh database and upgrades from supported prior schemas.
 
 Migrations must be deterministic and transactional where Drift permits.
@@ -40,5 +40,5 @@ compatibility decision in addition to a schema migration.
 
 ## Related code
 
-- [`packages/pm_persistence/lib/src/database/pm_persistence_database.dart`](../../packages/pm_persistence/lib/src/database/pm_persistence_database.dart)
-- [`packages/pm_persistence/test/`](../../packages/pm_persistence/test/)
+- [`packages/quiz_persistence/lib/src/database/quiz_database.dart`](../../packages/quiz_persistence/lib/src/database/quiz_database.dart)
+- [`packages/quiz_persistence/test/`](../../packages/quiz_persistence/test/)

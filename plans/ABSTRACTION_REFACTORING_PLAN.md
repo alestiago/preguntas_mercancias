@@ -44,7 +44,7 @@ Priorities: **P1** = strongest next candidates; **P2** = useful focused follow-u
 
 ### A01 — Share an immutable question catalog
 
-**Evidence:** [question loading](../pm_app/lib/src/questions/load_questions.dart), [home state](../pm_app/lib/src/home/bloc/home_state.dart), [history BLoC](../pm_app/lib/src/history/bloc/answer_history_bloc.dart), and [simulacro selection](../pm_app/lib/src/questions/draw_simulacro_questions.dart).
+**Evidence:** [question loading](../apps/pm_app/lib/src/questions/load_questions.dart), [home state](../apps/pm_app/lib/src/home/bloc/home_state.dart), [history BLoC](../apps/pm_app/lib/src/history/bloc/answer_history_bloc.dart), and [simulacro selection](../apps/pm_app/lib/src/questions/draw_simulacro_questions.dart).
 
 `loadQuestionsFromBank` constructs a loader on every call; the loader decodes and validates section JSON each time. Home owns a full question list, history builds `_questionsByCode`, and simulacro selection repeatedly filters that list by section. These are different views of the same catalog.
 
@@ -63,7 +63,7 @@ Priorities: **P1** = strongest next candidates; **P2** = useful focused follow-u
 
 ### A02 — Define section and edition metadata once
 
-**Evidence:** [QuestionBankLoader](../packages/pm_questions_bank/lib/src/loaders/question_bank_loader.dart) declares both `sections` and `_assetPathBySection`; [the compiler](../packages/pm_questions_bank/tools/compile_question_assets.dart) repeats `_sections` and edition directories. [PracticeSectionSelector](../pm_app/lib/src/practice/widgets/practice_section_selector.dart) and simulacro selection import loader metadata.
+**Evidence:** [QuestionBankLoader](../packages/pm_questions_bank/lib/src/loaders/question_bank_loader.dart) declares both `sections` and `_assetPathBySection`; [the compiler](../packages/pm_questions_bank/tools/compile_question_assets.dart) repeats `_sections` and edition directories. [PracticeSectionSelector](../apps/pm_app/lib/src/practice/widgets/practice_section_selector.dart) and simulacro selection import loader metadata.
 
 **Proposed concept:** a small `QuestionBankManifest` with edition, ordered section codes, and deterministic source/runtime asset paths. Keep this bank-specific metadata in a Dart-only library inside `pm_questions_bank`, available to its Dart compiler without importing Flutter services. Pass section data to consumers instead of making them depend on the loader class.
 
@@ -73,7 +73,7 @@ Priorities: **P1** = strongest next candidates; **P2** = useful focused follow-u
 
 ### A03 — Make session launch a coherent value and source contract
 
-**Evidence:** [HomeLoaded](../pm_app/lib/src/home/bloc/home_state.dart) exposes five session/loader factory methods. [QuestionHomeView](../pm_app/lib/src/home/view/question_home_view.dart) assembles configuration and callbacks for three practice modes; [AnswerHistoryView](../pm_app/lib/src/history/view/answer_history_view.dart) creates another inline loader. [QuestionPracticePage](../pm_app/lib/src/practice/practice_page.dart) accepts configuration and two independently supplied loader callbacks.
+**Evidence:** [HomeLoaded](../apps/pm_app/lib/src/home/bloc/home_state.dart) exposes five session/loader factory methods. [QuestionHomeView](../apps/pm_app/lib/src/home/view/question_home_view.dart) assembles configuration and callbacks for three practice modes; [AnswerHistoryView](../apps/pm_app/lib/src/history/view/answer_history_view.dart) creates another inline loader. [QuestionPracticePage](../apps/pm_app/lib/src/practice/practice_page.dart) accepts configuration and two independently supplied loader callbacks.
 
 **Proposed concept:** `PracticeLaunch(config, source)`, built by a small `PracticeLaunchFactory`. Use one `SessionQuestionSource` interface with a batch request carrying section, excluded codes, latest progress, and requested size. Supply a fixed source for simulacro/single-question sessions and a catalog-backed source for standard/review/pending practice. Reuse or rename `PendingQuestionBatch` as the shared result with `questions` and `hasMore`.
 
@@ -87,7 +87,7 @@ The source selects candidates by delegating to the existing policy; it must not 
 
 ### A04 — Give session answers and transitions one owner
 
-**Evidence:** [PracticeLoaded](../pm_app/lib/src/practice/bloc/practice_state.dart) carries questions, two question-code maps, counters, cursor, progress, and transport status. Its `copyWith` reconstructs and normalizes collections even for cursor changes. [PracticeBloc](../pm_app/lib/src/practice/bloc/practice_bloc.dart) separately implements answer accounting, retry reopening, restart, append, and navigation. [PracticeSummary](../pm_app/lib/src/practice/practice_summary.dart) repeats the answer-map/counter vocabulary and question-result calculations.
+**Evidence:** [PracticeLoaded](../apps/pm_app/lib/src/practice/bloc/practice_state.dart) carries questions, two question-code maps, counters, cursor, progress, and transport status. Its `copyWith` reconstructs and normalizes collections even for cursor changes. [PracticeBloc](../apps/pm_app/lib/src/practice/bloc/practice_bloc.dart) separately implements answer accounting, retry reopening, restart, append, and navigation. [PracticeSummary](../apps/pm_app/lib/src/practice/practice_summary.dart) repeats the answer-map/counter vocabulary and question-result calculations.
 
 **Proposed concepts:**
 
@@ -103,7 +103,7 @@ Begin with `SessionAnswers`; extract the other concepts only where they remove r
 
 ### A05 — Finish centralizing mode capabilities
 
-**Evidence:** [PracticeSessionConfig](../pm_app/lib/src/practice/practice_session_config.dart) repeats pending defaults in four non-pending constructors. The [practice view](../pm_app/lib/src/practice/view/question_practice_view.dart) repeats the same section-selector condition in empty and populated states and switches modes for completion routing. The [app bar](../pm_app/lib/src/practice/widgets/practice_page_app_bar.dart) makes additional mode decisions.
+**Evidence:** [PracticeSessionConfig](../apps/pm_app/lib/src/practice/practice_session_config.dart) repeats pending defaults in four non-pending constructors. The [practice view](../apps/pm_app/lib/src/practice/view/question_practice_view.dart) repeats the same section-selector condition in empty and populated states and switches modes for completion routing. The [app bar](../apps/pm_app/lib/src/practice/widgets/practice_page_app_bar.dart) makes additional mode decisions.
 
 **Proposed concept:** extend the existing config with derived capabilities such as `allowsSectionSelection`, `showsElapsedTime`, and `completionDestination`. Bundle batch size, threshold, and optional initial totals into validated `PendingPracticeOptions`, present only for pending mode. Alternatively use sealed config variants if a trial is simpler; do not introduce both a strategy hierarchy and a parallel capability object.
 
@@ -113,7 +113,7 @@ Begin with `SessionAnswers`; extract the other concepts only where they remove r
 
 ### A06 — Let BLoC handlers own observed streams
 
-**Evidence:** [HomeBloc](../pm_app/lib/src/home/bloc/home_bloc.dart), [SettingsBloc](../pm_app/lib/src/settings/bloc/settings_bloc.dart), and [AnswerHistoryBloc](../pm_app/lib/src/history/bloc/answer_history_bloc.dart) manually subscribe, convert callbacks to private events, map errors, and cancel in `close`. History retry and load-more both cancel observation, read a prefix, then start a watcher that already promises an initial prefix.
+**Evidence:** [HomeBloc](../apps/pm_app/lib/src/home/bloc/home_bloc.dart), [SettingsBloc](../apps/pm_app/lib/src/settings/bloc/settings_bloc.dart), and [AnswerHistoryBloc](../apps/pm_app/lib/src/history/bloc/answer_history_bloc.dart) manually subscribe, convert callbacks to private events, map errors, and cancel in `close`. History retry and load-more both cancel observation, read a prefix, then start a watcher that already promises an initial prefix.
 
 **Proposed concept:** an observation-request handler that awaits/returns `emit.forEach`, with `onData` and `onError` mapping to feature states. BLoC already provides this subscription lifecycle. [Emitter.forEach documentation](https://pub.dev/documentation/bloc/latest/bloc/Emitter/forEach.html).
 
@@ -127,7 +127,7 @@ Then simplify settings observation. Home is less mechanical because it joins cat
 
 ### A07 — Trial generated immutable data and state classes
 
-**Evidence:** [practice state](../pm_app/lib/src/practice/bloc/practice_state.dart), [history state](../pm_app/lib/src/history/bloc/answer_history_state.dart), [settings state](../pm_app/lib/src/settings/bloc/settings_state.dart), and [reset state](../pm_app/lib/src/settings/cubit/progress_reset_cubit.dart) repeat fields, constructors, equality lists, and copying. Equatable already handles equality comparison, but maintaining `props` and `copyWith` remains manual.
+**Evidence:** [practice state](../apps/pm_app/lib/src/practice/bloc/practice_state.dart), [history state](../apps/pm_app/lib/src/history/bloc/answer_history_state.dart), [settings state](../apps/pm_app/lib/src/settings/bloc/settings_state.dart), and [reset state](../apps/pm_app/lib/src/settings/cubit/progress_reset_cubit.dart) repeat fields, constructors, equality lists, and copying. Equatable already handles equality comparison, but maintaining `props` and `copyWith` remains manual.
 
 **Package option:** Freezed generates immutable data classes/unions, equality, and copying. It needs `freezed_annotation`, a generator, and `build_runner`; JSON generation is optional and unnecessary for these states. [Freezed documentation](https://pub.dev/packages/freezed).
 
@@ -139,17 +139,17 @@ Then simplify settings observation. Home is less mechanical because it joins cat
 
 ### A08 — Replace manual preference replay only if it earns its dependency
 
-**Evidence:** [SharedPreferencesSettingsStore](../packages/pm_persistence/lib/src/stores/shared_preferences_settings_store.dart) is 111 lines for one boolean, including a broadcast controller, cached initialization, a current value, revision tracking, cancellation, and `Stream.multi` replay.
+**Evidence:** [SharedPreferencesSettingsStore](../packages/quiz_persistence/lib/src/stores/shared_preferences_settings_store.dart) is 111 lines for one boolean, including a broadcast controller, cached initialization, a current value, revision tracking, cancellation, and `Stream.multi` replay.
 
 **Proposed concept:** an observable persisted preference: initialize once, publish successful writes, replay the latest persisted value, and close once. RxDart's `BehaviorSubject` supplies latest-value replay to new subscribers. Use an unseeded subject until the stored value is known. [RxDart](https://pub.dev/packages/rxdart), [BehaviorSubject API](https://pub.dev/documentation/rxdart/latest/rx/BehaviorSubject-class.html).
 
 **Reduction:** can remove manual subscription replay and some cached-value bookkeeping. It does not solve initialization/write ordering or persistence failures; keep explicit coordination and publish only after successful writes. Start locally inside the adapter. Extract a generic `PersistedPreference<T>` only when another setting actually needs it.
 
-**Acceptance:** preserve the [existing store tests](../packages/pm_persistence/test/src/stores/shared_preferences_settings_store_test.dart) for writes during subscription startup, late subscribers, failed writes, and disposal; add a controlled initialization/write overlap case. Keep this P3 while there is only one setting, unless the implementation is clearly smaller after error handling is included.
+**Acceptance:** preserve the [existing store tests](../packages/quiz_persistence/test/src/stores/shared_preferences_settings_store_test.dart) for writes during subscription startup, late subscribers, failed writes, and disposal; add a controlled initialization/write overlap case. Keep this P3 while there is only one setting, unless the implementation is clearly smaller after error handling is included.
 
 ### A09 — Model the answer commit boundary explicitly
 
-**Evidence:** [PracticeBloc._onAnswerPressed](../pm_app/lib/src/practice/bloc/practice_bloc.dart) optimistically updates the selection/counters, then performs `recordAnswer` and `loadSnapshot` in one `try`. Both failures reach the same branch, which clears the recording flag and reports an error. [ProgressResetCubit](../pm_app/lib/src/settings/cubit/progress_reset_cubit.dart) already demonstrates explicit operation outcomes, but answer saving has only a boolean.
+**Evidence:** [PracticeBloc._onAnswerPressed](../apps/pm_app/lib/src/practice/bloc/practice_bloc.dart) optimistically updates the selection/counters, then performs `recordAnswer` and `loadSnapshot` in one `try`. Both failures reach the same branch, which clears the recording flag and reports an error. [ProgressResetCubit](../apps/pm_app/lib/src/settings/cubit/progress_reset_cubit.dart) already demonstrates explicit operation outcomes, but answer saving has only a boolean.
 
 **Proposed concept:** a small `RecordPracticeAnswer` operation with a sealed outcome distinguishing uncommitted write failure, committed answer with refresh failure, and committed answer with refreshed progress. Pair it with explicit answer-save state. The BLoC uses A04's transitions to roll back an uncommitted optimistic selection or retain a committed one; refreshing after commit must not issue the write again.
 
@@ -159,13 +159,13 @@ Then simplify settings observation. Home is less mechanical because it joins cat
 
 ### A10 — Reuse the question-status badge
 
-**Evidence:** [QuestionNavigationDrawer](../pm_app/lib/src/practice/widgets/question_navigation_drawer.dart) defines `_QuestionStatusIcon` and its style object. [PracticeSummaryPage](../pm_app/lib/src/practice_summary/practice_summary_page.dart) repeats the semantic label, avatar, color selection, and icon switch.
+**Evidence:** [QuestionNavigationDrawer](../apps/pm_app/lib/src/practice/widgets/question_navigation_drawer.dart) defines `_QuestionStatusIcon` and its style object. [PracticeSummaryPage](../apps/pm_app/lib/src/practice_summary/practice_summary_page.dart) repeats the semantic label, avatar, color selection, and icon switch.
 
 **Proposed concept:** a small `SessionQuestionStatusBadge` that reuses the existing localized-label extension and theme. Preserve the current difference in unanswered icons with a narrowly scoped parameter or named presentation variant.
 
 **Reduction:** replace two implementations with one component and delete the private style class if its only remaining purpose is constructing that badge. No package is needed.
 
-**Acceptance:** retain status semantics, colors, and current unanswered icons in both locations. Keep [PracticeProgressDivider](../pm_app/lib/src/practice/widgets/practice_progress_divider.dart) separate: it intentionally uses the same completed color for correct and incorrect answers and highlights the current position. Sharing that color rule with the badge would change behavior.
+**Acceptance:** retain status semantics, colors, and current unanswered icons in both locations. Keep [PracticeProgressDivider](../apps/pm_app/lib/src/practice/widgets/practice_progress_divider.dart) separate: it intentionally uses the same completed color for correct and incorrect answers and highlights the current position. Sharing that color rule with the badge would change behavior.
 
 ## Package choices
 

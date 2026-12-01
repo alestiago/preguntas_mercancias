@@ -12,6 +12,7 @@ in the same change.
 | [0003](0003-session-completion.md) | Accepted | Completion depends on the explicit session mode |
 | [0004](0004-persistence-versioning.md) | Accepted | Persisted data evolves through tested forward migrations |
 | [0005](0005-question-domain-boundaries.md) | Accepted | Pure question APIs are isolated from Flutter asset and persistence adapters |
+| [0006](0006-design-system.md) | Accepted | Shared components live in `ui_kit`, take widgets, and have a style and a story |
 
 ## Writing a new ADR
 

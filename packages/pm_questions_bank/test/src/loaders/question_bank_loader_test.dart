@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pm_questions/pm_questions.dart';
+import 'package:quiz_questions/quiz_questions.dart';
 import 'package:pm_questions_bank/pm_questions_bank.dart';
 
 void main() {

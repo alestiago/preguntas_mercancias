@@ -1,0 +1,22 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ui_kit/ui_kit.dart';
+
+final testTheme = AppTheme.light(seedColor: const Color(0xFF136F63));
+
+extension PumpUiKit on WidgetTester {
+  Future<void> pumpUiKit(Widget child) {
+    return pumpWidget(
+      MaterialApp(
+        theme: testTheme,
+        home: Scaffold(body: child),
+      ),
+    );
+  }
+
+  /// The style a [Text] without its own style ends up with.
+  TextStyle renderedStyleOf(String text) {
+    return renderObject<RenderParagraph>(find.text(text)).text.style!;
+  }
+}

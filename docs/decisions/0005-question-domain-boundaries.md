@@ -13,7 +13,7 @@ exposed models, parsing, and asset loading as one undifferentiated API.
 
 ## Decision
 
-The pure Dart `pm_questions` package owns canonical question models and the
+The pure Dart `quiz_questions` package owns canonical question models and the
 two ingestion adapters: `QuestionJsonCodec` and `QuestionTxtParser`.
 `pm_questions_bank` owns the versioned source corpus, compilation tool,
 compiled Flutter assets, and `QuestionBankLoader`.
@@ -21,9 +21,9 @@ compiled Flutter assets, and `QuestionBankLoader`.
 Consumers import the narrowest entry point:
 
 - domain/application/persistence code uses
-  `package:pm_questions/pm_questions.dart`;
+  `package:quiz_questions/quiz_questions.dart`;
 - trusted ingestion and compiler code uses
-  `package:pm_questions/question_ingestion.dart`;
+  `package:quiz_questions/question_ingestion.dart`;
 - Flutter composition that loads bundled assets uses
   `package:pm_questions_bank/pm_questions_bank.dart`.
 
@@ -35,6 +35,12 @@ part of the reusable question catalog.
 The primary persistence barrel exposes store contracts, adapters, and
 persistence models, but not the generated Drift database API.
 
+Package names state ownership (renamed 2026-12-01; formerly `pm_questions` and
+`pm_persistence`): `quiz_*` packages are shared between apps, while `pm_*` and
+`scs_*` packages belong to one product. Shared packages never depend on a
+product's package, and one product never depends on another's.
+`tool/verify.sh` enforces this for `packages/` and `apps/`.
+
 ## Consequences
 
 - The question domain and its tests run with Dart alone.
@@ -43,12 +49,12 @@ persistence models, but not the generated Drift database API.
   Flutter question-bank package.
 - New serialization formats belong at an ingestion boundary rather than as
   constructors on domain entities.
-- A future non-Flutter catalog adapter can depend on `pm_questions` without a
+- A future non-Flutter catalog adapter can depend on `quiz_questions` without a
   second domain-package split.
 
 ## Related code
 
-- [`packages/pm_questions/lib/pm_questions.dart`](../../packages/pm_questions/lib/pm_questions.dart)
-- [`packages/pm_questions/lib/question_ingestion.dart`](../../packages/pm_questions/lib/question_ingestion.dart)
+- [`packages/quiz_questions/lib/quiz_questions.dart`](../../packages/quiz_questions/lib/quiz_questions.dart)
+- [`packages/quiz_questions/lib/question_ingestion.dart`](../../packages/quiz_questions/lib/question_ingestion.dart)
 - [`packages/pm_questions_bank/lib/pm_questions_bank.dart`](../../packages/pm_questions_bank/lib/pm_questions_bank.dart)
-- [`packages/pm_persistence/lib/pm_persistence.dart`](../../packages/pm_persistence/lib/pm_persistence.dart)
+- [`packages/quiz_persistence/lib/quiz_persistence.dart`](../../packages/quiz_persistence/lib/quiz_persistence.dart)

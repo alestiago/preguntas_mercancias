@@ -62,7 +62,7 @@ Widget _testApp(
   required String callbackName,
 }) {
   return MaterialApp(
-    theme: AppTheme.light,
+    theme: PmTheme.light,
     locale: const Locale('es'),
     supportedLocales: AppLocalizations.supportedLocales,
     localizationsDelegates: AppLocalizations.localizationsDelegates,

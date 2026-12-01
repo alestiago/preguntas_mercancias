@@ -35,7 +35,7 @@ not define lifetime eligibility.
 
 ## Related code
 
-- [`pm_app/lib/src/practice/practice_question_policy.dart`](../../pm_app/lib/src/practice/practice_question_policy.dart)
-- [`packages/pm_persistence/lib/src/models/question_progress.dart`](../../packages/pm_persistence/lib/src/models/question_progress.dart)
-- [`packages/pm_persistence/lib/src/stores/drift_question_progress_store.dart`](../../packages/pm_persistence/lib/src/stores/drift_question_progress_store.dart)
-- [`pm_app/lib/src/home/`](../../pm_app/lib/src/home/)
+- [`apps/pm_app/lib/src/practice/practice_question_policy.dart`](../../apps/pm_app/lib/src/practice/practice_question_policy.dart)
+- [`packages/quiz_persistence/lib/src/models/question_progress.dart`](../../packages/quiz_persistence/lib/src/models/question_progress.dart)
+- [`packages/quiz_persistence/lib/src/stores/drift_question_progress_store.dart`](../../packages/quiz_persistence/lib/src/stores/drift_question_progress_store.dart)
+- [`apps/pm_app/lib/src/home/`](../../apps/pm_app/lib/src/home/)

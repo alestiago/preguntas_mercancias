@@ -25,26 +25,17 @@ else
   done
 fi
 
-if pm_list_contains "packages/pm_persistence" "$selected"; then
-  echo "==> Generating Drift code (packages/pm_persistence)"
-  (
-    cd "$repository_root/packages/pm_persistence"
-    dart run build_runner build
-  )
-fi
-
-if pm_list_contains "pm_app" "$selected"; then
-  echo "==> Generating localizations (pm_app)"
-  (
-    cd "$repository_root/pm_app"
-    flutter gen-l10n
-  )
-fi
-
-if pm_list_contains "packages/pm_questions_bank" "$selected"; then
-  echo "==> Compiling question assets (packages/pm_questions_bank)"
-  (
-    cd "$repository_root/packages/pm_questions_bank"
-    dart run tools/compile_question_assets.dart
-  )
-fi
+for package in $(pm_canonical_order "$selected"); do
+  if pm_has_build_runner "$package"; then
+    echo "==> Running build_runner ($package)"
+    (cd "$repository_root/$package" && dart run build_runner build)
+  fi
+  if pm_has_l10n "$package"; then
+    echo "==> Generating localizations ($package)"
+    (cd "$repository_root/$package" && flutter gen-l10n)
+  fi
+  if pm_has_question_compiler "$package"; then
+    echo "==> Compiling question assets ($package)"
+    (cd "$repository_root/$package" && dart run tools/compile_question_assets.dart)
+  fi
+done

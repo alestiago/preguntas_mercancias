@@ -17,7 +17,7 @@ wrong:
   what saved progress points to. That needs a compatibility decision (ADR 0004).
 - **Content correctness**: this repo checks structure, not legal accuracy.
   Never change an answer key without a cited source in the PR description.
-- **Parsing and validation live in `pm_questions`** (ADR 0005). This package
+- **Parsing and validation live in `quiz_questions`** (ADR 0005). This package
   holds only the corpus, the compiler and the Flutter asset loader.
 
 Check: `fvm exec ../../tool/verify.sh --only packages/pm_questions_bank`.

@@ -1,10 +1,9 @@
-// The requested mirror contains a literal `pm_app/lib/src` subtree inside
+// The mirror contains literal `<package>/lib/src` subtrees inside
 // this application's `src` directory. Those files are not package libraries.
 // ignore_for_file: avoid_relative_lib_imports
 
 import 'package:widgetbook/widgetbook.dart';
 
-import 'pm_app/lib/src/app/widgets/app_message_panel.widgetbook.dart';
 import 'pm_app/lib/src/history/widgets/answer_history_date_header.widgetbook.dart';
 import 'pm_app/lib/src/history/widgets/answer_history_list.widgetbook.dart';
 import 'pm_app/lib/src/home/widgets/home_progress_summary.widgetbook.dart';
@@ -18,8 +17,55 @@ import 'pm_app/lib/src/practice/widgets/practice_question_panel.widgetbook.dart'
 import 'pm_app/lib/src/practice/widgets/practice_section_selector.widgetbook.dart';
 import 'pm_app/lib/src/practice/widgets/practice_session_footer.widgetbook.dart';
 import 'pm_app/lib/src/practice/widgets/session_question_status_badge.widgetbook.dart';
+import 'ui_kit/lib/src/confirm_dialog/app_confirm_dialog.widgetbook.dart';
+import 'ui_kit/lib/src/content_frame/app_content_frame.widgetbook.dart';
+import 'ui_kit/lib/src/loading_indicator/app_loading_indicator.widgetbook.dart';
+import 'ui_kit/lib/src/message_panel/app_message_panel.widgetbook.dart';
+import 'ui_kit/lib/src/pill/app_pill.widgetbook.dart';
+import 'ui_kit/lib/src/status_badge/app_status_badge.widgetbook.dart';
+import 'ui_kit/lib/src/surface/app_surface.widgetbook.dart';
 
 final widgetbookDirectories = <WidgetbookNode>[
+  WidgetbookCategory(
+    name: 'ui_kit',
+    children: [
+      WidgetbookFolder(
+        name: 'lib',
+        children: [
+          WidgetbookFolder(
+            name: 'src',
+            children: [
+              WidgetbookFolder(
+                name: 'confirm_dialog',
+                children: [appConfirmDialogComponent],
+              ),
+              WidgetbookFolder(
+                name: 'content_frame',
+                children: [appContentFrameComponent],
+              ),
+              WidgetbookFolder(
+                name: 'loading_indicator',
+                children: [appLoadingIndicatorComponent],
+              ),
+              WidgetbookFolder(
+                name: 'message_panel',
+                children: [appMessagePanelComponent],
+              ),
+              WidgetbookFolder(name: 'pill', children: [appPillComponent]),
+              WidgetbookFolder(
+                name: 'status_badge',
+                children: [appStatusBadgeComponent],
+              ),
+              WidgetbookFolder(
+                name: 'surface',
+                children: [appSurfaceComponent],
+              ),
+            ],
+          ),
+        ],
+      ),
+    ],
+  ),
   WidgetbookCategory(
     name: 'pm_app',
     children: [
@@ -29,15 +75,6 @@ final widgetbookDirectories = <WidgetbookNode>[
           WidgetbookFolder(
             name: 'src',
             children: [
-              WidgetbookFolder(
-                name: 'app',
-                children: [
-                  WidgetbookFolder(
-                    name: 'widgets',
-                    children: [appMessagePanelComponent],
-                  ),
-                ],
-              ),
               WidgetbookFolder(
                 name: 'home',
                 children: [

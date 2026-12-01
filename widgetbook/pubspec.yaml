@@ -1,4 +1,4 @@
-name: pm_widgetbook
+name: quiz_widgetbook
 description: Interactive component catalog for Preguntas Mercancias.
 publish_to: "none"
 version: 0.1.0+1
@@ -12,13 +12,15 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   pm_app:
-    path: ../pm_app
-  pm_persistence:
-    path: ../packages/pm_persistence
-  pm_questions:
-    path: ../packages/pm_questions
+    path: ../apps/pm_app
+  quiz_persistence:
+    path: ../packages/quiz_persistence
+  quiz_questions:
+    path: ../packages/quiz_questions
   pm_questions_bank:
     path: ../packages/pm_questions_bank
+  ui_kit:
+    path: ../packages/ui_kit
   widgetbook: ^3.25.0
 
 dev_dependencies:

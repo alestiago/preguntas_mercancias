@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:pm_app/component_library.dart';
-import 'package:pm_questions/pm_questions.dart';
+import 'package:quiz_questions/quiz_questions.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 import '../../../../../support/callback_notification.dart';

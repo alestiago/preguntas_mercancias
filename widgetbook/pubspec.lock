@@ -496,24 +496,10 @@ packages:
   pm_app:
     dependency: "direct main"
     description:
-      path: "../pm_app"
+      path: "../apps/pm_app"
       relative: true
     source: path
     version: "1.0.0+1"
-  pm_persistence:
-    dependency: "direct main"
-    description:
-      path: "../packages/pm_persistence"
-      relative: true
-    source: path
-    version: "0.1.0"
-  pm_questions:
-    dependency: "direct main"
-    description:
-      path: "../packages/pm_questions"
-      relative: true
-    source: path
-    version: "0.1.0"
   pm_questions_bank:
     dependency: "direct main"
     description:
@@ -545,6 +531,20 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.1"
+  quiz_persistence:
+    dependency: "direct main"
+    description:
+      path: "../packages/quiz_persistence"
+      relative: true
+    source: path
+    version: "0.1.0"
+  quiz_questions:
+    dependency: "direct main"
+    description:
+      path: "../packages/quiz_questions"
+      relative: true
+    source: path
+    version: "0.1.0"
   rational:
     dependency: transitive
     description:
@@ -718,6 +718,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.0"
+  ui_kit:
+    dependency: "direct main"
+    description:
+      path: "../packages/ui_kit"
+      relative: true
+    source: path
+    version: "0.1.0"
   url_launcher:
     dependency: transitive
     description:

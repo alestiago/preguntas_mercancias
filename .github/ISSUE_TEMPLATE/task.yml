@@ -20,11 +20,13 @@ body:
     attributes:
       label: Affected packages
       options:
-        - label: pm_app
+        - label: apps/pm_app
         - label: widgetbook
-        - label: packages/pm_questions
+        - label: packages/ui_kit
+        - label: packages/quiz_questions
         - label: packages/pm_questions_bank
-        - label: packages/pm_persistence
+        - label: packages/scs_enfermero_questions_bank
+        - label: packages/quiz_persistence
         - label: tool / CI
   - type: textarea
     id: decisions

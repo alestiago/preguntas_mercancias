@@ -1,9 +1,11 @@
 # Preguntas Mercancias Widgetbook
 
-Interactive catalog for the reusable widgets in `pm_app`.
+Interactive catalog of the `ui_kit` design system and the reusable widgets in
+`pm_app`.
 
-The use-case sources under `src/pm_app/lib/src` mirror the production feature
-tree. They import the real widgets through `package:pm_app/component_library.dart`;
+The use-case sources under `src/ui_kit/lib/src` and `src/pm_app/lib/src` mirror
+the source trees. They import the real widgets through `package:ui_kit/ui_kit.dart`
+and `package:pm_app/component_library.dart`;
 they do not copy widget implementations.
 
 ## Run

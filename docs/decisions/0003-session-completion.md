@@ -38,8 +38,8 @@ requires confirmation; leaving an unanswered one does not.
 
 ## Related code
 
-- [`pm_app/lib/src/practice/practice_session_config.dart`](../../pm_app/lib/src/practice/practice_session_config.dart)
-- [`pm_app/lib/src/practice/practice_session.dart`](../../pm_app/lib/src/practice/practice_session.dart)
-- [`pm_app/lib/src/practice/bloc/practice_bloc.dart`](../../pm_app/lib/src/practice/bloc/practice_bloc.dart)
-- [`pm_app/lib/src/practice/session_question_source.dart`](../../pm_app/lib/src/practice/session_question_source.dart)
-- [`pm_app/lib/src/practice_summary/`](../../pm_app/lib/src/practice_summary/)
+- [`apps/pm_app/lib/src/practice/practice_session_config.dart`](../../apps/pm_app/lib/src/practice/practice_session_config.dart)
+- [`apps/pm_app/lib/src/practice/practice_session.dart`](../../apps/pm_app/lib/src/practice/practice_session.dart)
+- [`apps/pm_app/lib/src/practice/bloc/practice_bloc.dart`](../../apps/pm_app/lib/src/practice/bloc/practice_bloc.dart)
+- [`apps/pm_app/lib/src/practice/session_question_source.dart`](../../apps/pm_app/lib/src/practice/session_question_source.dart)
+- [`apps/pm_app/lib/src/practice_summary/`](../../apps/pm_app/lib/src/practice_summary/)

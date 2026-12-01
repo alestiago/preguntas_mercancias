@@ -4,7 +4,7 @@ Flutter adapter package containing the versioned Preguntas Mercancías corpus,
 its compiled assets, the compilation tool, and the `AssetBundle` loader.
 
 Canonical question models and ingestion APIs live in the pure Dart
-[`pm_questions`](../pm_questions/) package. Application and persistence code
+[`quiz_questions`](../quiz_questions/) package. Application and persistence code
 should depend on that package directly rather than importing this asset adapter.
 
 ## Public API
@@ -47,7 +47,7 @@ Blank lines and lines beginning with `#` are ignored. Compilation warns when
 an override code matches no source question; investigate that warning before
 committing generated output.
 
-Parsing and JSON schema validation are implemented by `pm_questions`, keeping
+Parsing and JSON schema validation are implemented by `quiz_questions`, keeping
 this package focused on corpus and Flutter-asset concerns.
 
 ## Compile assets

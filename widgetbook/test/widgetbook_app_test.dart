@@ -6,15 +6,19 @@ import '../src/widgetbook_directories.dart';
 
 void main() {
   testWidgets('builds the Widgetbook application', (tester) async {
-    await tester.pumpWidget(const PmWidgetbookApp());
+    await tester.pumpWidget(const QuizWidgetbookApp());
     await tester.pump();
 
     expect(find.byType(Widgetbook), findsOneWidget);
   });
 
-  test('registers the mirrored pm_app directory tree', () {
-    expect(widgetbookDirectories, hasLength(1));
-    expect(widgetbookDirectories.single.name, 'pm_app');
-    expect(widgetbookDirectories.single.children!.single.name, 'lib');
+  test('registers the mirrored package trees', () {
+    expect(widgetbookDirectories.map((node) => node.name), [
+      'ui_kit',
+      'pm_app',
+    ]);
+    for (final package in widgetbookDirectories) {
+      expect(package.children!.single.name, 'lib');
+    }
   });
 }

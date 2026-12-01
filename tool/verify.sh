@@ -103,6 +103,10 @@ fi
 
 echo "==> Verifying: $selected"
 
+echo "==> Checking the package list and package boundaries"
+pm_check_package_list
+pm_check_boundaries
+
 for package in $selected; do
   echo "==> Resolving locked dependencies for $package"
   (

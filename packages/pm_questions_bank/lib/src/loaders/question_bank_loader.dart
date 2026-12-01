@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
-import 'package:pm_questions/question_ingestion.dart';
+import 'package:quiz_questions/question_ingestion.dart';
 
 import '../../question_bank_manifest.dart';
 

@@ -1,58 +1,139 @@
 #!/usr/bin/env bash
 # Shared package metadata for the scripts in tool/. Source it; don't execute it.
 # Keep it compatible with bash 3.2 (the macOS default): no associative arrays.
+#
+# To add a package or app, add it to PM_ALL_PACKAGES. Everything else is read
+# from its files: pubspec.yaml (Flutter or Dart, dependents), l10n.yaml,
+# build_runner, and tools/compile_question_assets.dart.
 
 # Every package, ordered so that dependencies come before their dependents.
 readonly PM_ALL_PACKAGES=(
-  "packages/pm_questions"
+  "packages/quiz_questions"
+  "packages/quiz_persistence"
   "packages/pm_questions_bank"
-  "packages/pm_persistence"
-  "pm_app"
+  "packages/scs_enfermero_questions_bank"
+  "packages/ui_kit"
+  "apps/pm_app"
   "widgetbook"
 )
 
+# The repository root: set by the scripts in tool/, else the working directory.
+pm_root() {
+  echo "${repository_root:-$PWD}"
+}
+
 # Packages resolved, analyzed and tested with plain Dart instead of Flutter.
 pm_is_dart_package() {
-  [[ "$1" == "packages/pm_questions" ]]
+  ! grep -Eq '^[[:space:]]+sdk:[[:space:]]+flutter' "$(pm_root)/$1/pubspec.yaml"
 }
 
-# Packages that depend on the given one through path dependencies, directly or
-# indirectly. Keep this in sync with the pubspec.yaml files.
+# Repo-relative packages the given one depends on through path dependencies.
+pm_direct_dependencies() {
+  local root relative
+  root="$(cd "$(pm_root)" && pwd -P)"
+  sed -n 's/^[[:space:]]*path:[[:space:]]*//p' "$root/$1/pubspec.yaml" |
+    while IFS= read -r relative; do
+      (cd "$root/$1/$relative" && pwd -P) | sed "s|^$root/||"
+    done
+}
+
+# Packages that depend on the given one, directly or indirectly.
 pm_dependents() {
-  case "$1" in
-    packages/pm_questions)
-      echo "packages/pm_questions_bank packages/pm_persistence pm_app widgetbook" ;;
-    packages/pm_questions_bank | packages/pm_persistence)
-      echo "pm_app widgetbook" ;;
-    pm_app)
-      echo "widgetbook" ;;
-    *)
-      echo "" ;;
-  esac
+  local found="" package dependency
+  # PM_ALL_PACKAGES is in dependency order, so one pass finds indirect ones too.
+  for package in "${PM_ALL_PACKAGES[@]}"; do
+    for dependency in $(pm_direct_dependencies "$package"); do
+      if [[ "$dependency" == "$1" ]] || pm_list_contains "$dependency" "$found"; then
+        found="${found:+$found }$package"
+        break
+      fi
+    done
+  done
+  echo "$found"
 }
 
-# Checked-in generated output owned by the given package (repo-relative).
+pm_has_build_runner() {
+  grep -Eq '^[[:space:]]+build_runner:' "$(pm_root)/$1/pubspec.yaml"
+}
+
+pm_has_l10n() {
+  [[ -f "$(pm_root)/$1/l10n.yaml" ]]
+}
+
+pm_has_question_compiler() {
+  [[ -f "$(pm_root)/$1/tools/compile_question_assets.dart" ]]
+}
+
+# Git pathspecs of the checked-in generated output owned by the given package.
 pm_generated_paths() {
-  case "$1" in
-    packages/pm_persistence)
-      echo "packages/pm_persistence/lib/src/database/pm_persistence_database.g.dart" ;;
-    pm_app)
-      echo "pm_app/lib/l10n/app_localizations.dart pm_app/lib/l10n/app_localizations_es.dart" ;;
-    packages/pm_questions_bank)
-      echo "packages/pm_questions_bank/assets/pm_260326_json" ;;
-    *)
-      echo "" ;;
-  esac
+  if pm_has_build_runner "$1"; then
+    echo ":(glob)$1/lib/**/*.g.dart"
+  fi
+  if pm_has_l10n "$1"; then
+    echo ":(glob)$1/lib/l10n/app_localizations*.dart"
+  fi
+  if pm_has_question_compiler "$1"; then
+    echo ":(glob)$1/assets/*_json/**"
+  fi
 }
 
-# Prints the canonical package name for user input such as "./pm_app/" or
-# "pm_persistence", or fails if it isn't a known package.
+# Fails if a pubspec.yaml in the repository is missing from PM_ALL_PACKAGES.
+pm_check_package_list() {
+  local pubspec failed=0
+  while IFS= read -r pubspec; do
+    if [[ -f "$(pm_root)/$pubspec" ]] &&
+      ! pm_list_contains "${pubspec%/pubspec.yaml}" "${PM_ALL_PACKAGES[*]}"; then
+      echo "$pubspec is not listed in PM_ALL_PACKAGES (tool/packages.sh)." >&2
+      failed=1
+    fi
+  done < <(
+    git -C "$(pm_root)" ls-files --cached --others --exclude-standard -- \
+      ':(glob)**/pubspec.yaml'
+  )
+  return "$failed"
+}
+
+# Fails if a package under packages/ depends on one it must not:
+#   - shared packages (quiz_*, ui_kit) may not use a product's (pm_*, scs_*);
+#   - one product's packages may not use another product's;
+#   - ui_kit may not use any other package in this repository.
+# Imports need no check of their own: the depend_on_referenced_packages lint
+# rejects an import that pubspec.yaml does not declare.
+pm_check_boundaries() {
+  local package dependency name product failed=0
+  for package in "${PM_ALL_PACKAGES[@]}"; do
+    [[ "$package" == packages/* || "$package" == apps/* ]] || continue
+    name="${package##*/}"
+    case "$name" in
+      pm_* | scs_*) product="${name%%_*}" ;;
+      *) product="" ;;
+    esac
+    for dependency in $(pm_direct_dependencies "$package"); do
+      if [[ "$name" == "ui_kit" ]]; then
+        echo "ui_kit must not depend on $dependency (see ADR 0006)." >&2
+        failed=1
+        continue
+      fi
+      case "${dependency##*/}" in
+        pm_* | scs_*)
+          if [[ "$(basename "$dependency" | cut -d_ -f1)" != "$product" ]]; then
+            echo "$package must not depend on $dependency (see ADR 0005)." >&2
+            failed=1
+          fi ;;
+      esac
+    done
+  done
+  return "$failed"
+}
+
+# Prints the canonical package name for user input such as "./apps/pm_app/",
+# "pm_app" or "quiz_persistence", or fails if it isn't a known package.
 pm_normalize_package() {
   local input="${1#./}"
   input="${input%/}"
   local package
   for package in "${PM_ALL_PACKAGES[@]}"; do
-    if [[ "$input" == "$package" || "packages/$input" == "$package" ]]; then
+    if [[ "$input" == "$package" || "$input" == "${package##*/}" ]]; then
       echo "$package"
       return 0
     fi
