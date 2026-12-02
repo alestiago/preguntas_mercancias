@@ -143,6 +143,7 @@ step() {
 check_boundaries() {
   pm_check_package_list
   pm_check_boundaries
+  pm_check_web_runtime
 }
 
 check_formatting() {
@@ -224,7 +225,7 @@ run_tests() {
 }
 
 echo "Verifying: $selected"
-step "Package list and boundaries" check_boundaries
+step "Package list, boundaries and web runtime" check_boundaries
 step "Resolve locked dependencies" in_directory . flutter pub get --enforce-lockfile
 step "Formatting" check_formatting
 step "Documentation links" dart run "$repository_root/tool/check_links.dart"

@@ -1,0 +1,29 @@
+name: scs_preguntas
+description: Offline Flutter study app for the SCS nursing question bank.
+publish_to: "none"
+version: 1.0.0+1
+
+resolution: workspace
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  quiz_app:
+    path: ../../packages/quiz_app
+  scs_enfermero_questions_bank:
+    path: ../../packages/scs_enfermero_questions_bank
+  ui_kit:
+    path: ../../packages/ui_kit
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  quiz_app_test:
+    path: ../../packages/quiz_app_test
+
+flutter:
+  uses-material-design: true

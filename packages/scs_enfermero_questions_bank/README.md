@@ -1,10 +1,10 @@
 # scs_enfermero_questions_bank
 
 The official question list for the **Enfermera/o** (nursing) exam of the
-Servicio Canario de la Salud (SCS): 540 questions, in Spanish. It will feed the
-`scs_preguntas` app (see the [plan](../../plans/WHITE_LABEL_PLAN.md)).
+Servicio Canario de la Salud (SCS): 540 questions, in Spanish. The
+[`scs_preguntas`](../../apps/scs_preguntas/) app shows them and cites the source.
 
-No app uses it yet. `scsEnfermeroQuestionBank` describes the bank for the shared
+`scsEnfermeroQuestionBank` describes the bank for the shared
 loader and compiler in [`quiz_questions`](../quiz_questions/).
 
 ## Source

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pm_app/component_library.dart';
 import 'package:quiz_app/component_library.dart';
+import 'package:scs_preguntas/component_library.dart';
 import 'package:ui_kit/ui_kit.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -17,6 +18,7 @@ class QuizWidgetbookApp extends StatelessWidget {
         ThemeAddon<UiKitThemeData>(
           themes: [
             WidgetbookTheme(name: 'Mercancías', data: PmTheme.light),
+            WidgetbookTheme(name: 'SCS Enfermería', data: ScsTheme.light),
             // Not a real brand: shows that components follow the theme.
             WidgetbookTheme(
               name: 'Other brand',

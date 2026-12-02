@@ -5,7 +5,7 @@ description: Run one of this repository's apps (apps/*) and look at it - real sc
 
 # Run and look at an app
 
-The apps are in `apps/` (today `pm_app`). Run commands from the repository root
+The apps are in `apps/` (`pm_app` and `scs_preguntas`). Run commands from the repository root
 with FVM, and pick the cheapest tool that answers your question.
 
 | You want to | Use | Time |

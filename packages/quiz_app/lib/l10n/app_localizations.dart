@@ -446,6 +446,18 @@ abstract class AppLocalizations {
   /// **'Sin responder'**
   String get practiceSummaryUnanswered;
 
+  /// No description provided for @practiceSummaryCorrectAnswer.
+  ///
+  /// In es, this message translates to:
+  /// **'Correcta: {answerText}'**
+  String practiceSummaryCorrectAnswer(String answerText);
+
+  /// No description provided for @answeredQuestionStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'Respondida'**
+  String get answeredQuestionStatus;
+
   /// No description provided for @backToHome.
   ///
   /// In es, this message translates to:

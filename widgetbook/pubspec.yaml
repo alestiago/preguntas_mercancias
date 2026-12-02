@@ -15,6 +15,8 @@ dependencies:
     sdk: flutter
   pm_app:
     path: ../apps/pm_app
+  scs_preguntas:
+    path: ../apps/scs_preguntas
   quiz_persistence:
     path: ../packages/quiz_persistence
   quiz_questions:

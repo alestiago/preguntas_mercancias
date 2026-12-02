@@ -234,6 +234,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get practiceSummaryUnanswered => 'Sin responder';
 
   @override
+  String practiceSummaryCorrectAnswer(String answerText) {
+    return 'Correcta: $answerText';
+  }
+
+  @override
+  String get answeredQuestionStatus => 'Respondida';
+
+  @override
   String get backToHome => 'Volver al inicio';
 
   @override

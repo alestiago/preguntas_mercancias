@@ -17,4 +17,5 @@ workspace:
   - packages/flutter_test_kit
   - packages/quiz_app_test
   - apps/pm_app
+  - apps/scs_preguntas
   - widgetbook

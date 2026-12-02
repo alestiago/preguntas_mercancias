@@ -13,6 +13,24 @@ void main() {
     expect(style.fontWeight, AppTypography.strongWeight);
   });
 
+  testWidgets('styles its icon', (tester) async {
+    await tester.pumpUiKit(
+      const Center(
+        child: AppPill(
+          style: AppPillStyle(iconSize: 20),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [Icon(Icons.check), Text('3/4')],
+          ),
+        ),
+      ),
+    );
+
+    final iconTheme = IconTheme.of(tester.element(find.byIcon(Icons.check)));
+    expect(iconTheme.color, testTheme.colors.onPrimaryContainer);
+    expect(iconTheme.size, 20);
+  });
+
   testWidgets('merges its style over the defaults', (tester) async {
     await tester.pumpUiKit(
       const Center(

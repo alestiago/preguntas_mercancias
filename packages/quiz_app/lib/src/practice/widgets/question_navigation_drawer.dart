@@ -123,6 +123,7 @@ class _QuestionNavigationDrawerState extends State<QuestionNavigationDrawer> {
                             widget.state.questions[index],
                           ),
                           isCurrent: index == widget.state.currentIndex,
+                          showsResult: widget.state.session.showsAnswerResults,
                           onTap: () => widget.onQuestionSelected(index),
                         ),
                       ),
@@ -146,6 +147,7 @@ class _QuestionNavigationTile extends StatelessWidget {
     required this.number,
     required this.status,
     required this.isCurrent,
+    required this.showsResult,
     required this.onTap,
   });
 
@@ -153,6 +155,7 @@ class _QuestionNavigationTile extends StatelessWidget {
   final int number;
   final SessionQuestionStatus status;
   final bool isCurrent;
+  final bool showsResult;
   final VoidCallback onTap;
 
   @override
@@ -172,7 +175,10 @@ class _QuestionNavigationTile extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SessionQuestionStatusBadge.navigation(status: status),
+              SessionQuestionStatusBadge.navigation(
+                status: status,
+                showsResult: showsResult,
+              ),
               const SizedBox(width: 16),
               Expanded(
                 child: Column(

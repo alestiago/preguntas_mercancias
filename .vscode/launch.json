@@ -31,6 +31,35 @@
       ]
     },
     {
+      "name": "scs_preguntas",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "apps/scs_preguntas",
+      "program": "lib/main.dart"
+    },
+    {
+      "name": "scs_preguntas (Chrome)",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "apps/scs_preguntas",
+      "program": "lib/main.dart",
+      "deviceId": "chrome"
+    },
+    {
+      "name": "scs_preguntas (Web Server 5112)",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "apps/scs_preguntas",
+      "program": "lib/main.dart",
+      "deviceId": "web-server",
+      "toolArgs": [
+        "--web-hostname",
+        "127.0.0.1",
+        "--web-port",
+        "5112"
+      ]
+    },
+    {
       "name": "widgetbook (Chrome)",
       "request": "launch",
       "type": "dart",

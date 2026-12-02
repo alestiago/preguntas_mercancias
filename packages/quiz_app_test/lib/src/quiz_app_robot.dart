@@ -49,6 +49,10 @@ final class QuizAppRobot {
     );
   }
 
+  /// Jumps to question [number] (from 1) from the open question list.
+  Future<void> openQuestion(int number) =>
+      _tapKey('question-navigation-tile-$number');
+
   Future<void> closeQuestionNavigator() => _tap(find.byTooltip('Cancelar'));
 
   /// Asks to leave an exam. A dialog asks to confirm once a question has an

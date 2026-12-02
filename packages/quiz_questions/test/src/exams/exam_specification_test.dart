@@ -10,6 +10,22 @@ void main() {
     expect(exam.scoring, const CountCorrectExamScoring());
   });
 
+  test('shows the results at the end by default, as a real exam does', () {
+    const exam = ExamSpecification(id: 'exam', questionCount: 30);
+
+    expect(exam.feedback, const EndOfExamFeedback());
+    expect(
+      exam,
+      isNot(
+        const ExamSpecification(
+          id: 'exam',
+          questionCount: 30,
+          feedback: ImmediateExamFeedback(),
+        ),
+      ),
+    );
+  });
+
   test('compares by value', () {
     const exam = ExamSpecification(id: 'exam', questionCount: 30);
 

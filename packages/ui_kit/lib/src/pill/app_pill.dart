@@ -4,6 +4,8 @@ import '../theme/ui_kit_theme.dart';
 import '../theme/ui_kit_tokens.dart';
 
 /// A short value, such as a score or a count, in a rounded container.
+///
+/// The child may be a row with an icon, which the pill also styles.
 class AppPill extends StatelessWidget {
   const AppPill({super.key, required this.child, this.style});
 
@@ -21,11 +23,14 @@ class AppPill extends StatelessWidget {
       ),
       child: Padding(
         padding: style.padding!,
-        child: DefaultTextStyle.merge(
-          style: style.textStyle,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          child: child,
+        child: IconTheme.merge(
+          data: IconThemeData(size: style.iconSize, color: style.iconColor),
+          child: DefaultTextStyle.merge(
+            style: style.textStyle,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            child: child,
+          ),
         ),
       ),
     );
@@ -39,6 +44,8 @@ class AppPillStyle {
     this.borderRadius,
     this.padding,
     this.textStyle,
+    this.iconSize,
+    this.iconColor,
   });
 
   /// The style that the theme gives to every [AppPill].
@@ -56,6 +63,8 @@ class AppPillStyle {
         color: colors.onPrimaryContainer,
         fontWeight: AppTypography.strongWeight,
       ),
+      iconSize: 18,
+      iconColor: colors.onPrimaryContainer,
     );
   }
 
@@ -63,6 +72,8 @@ class AppPillStyle {
   final BorderRadiusGeometry? borderRadius;
   final EdgeInsetsGeometry? padding;
   final TextStyle? textStyle;
+  final double? iconSize;
+  final Color? iconColor;
 
   AppPillStyle merge(AppPillStyle? other) {
     return AppPillStyle(
@@ -70,6 +81,8 @@ class AppPillStyle {
       borderRadius: other?.borderRadius ?? borderRadius,
       padding: other?.padding ?? padding,
       textStyle: textStyle?.merge(other?.textStyle) ?? other?.textStyle,
+      iconSize: other?.iconSize ?? iconSize,
+      iconColor: other?.iconColor ?? iconColor,
     );
   }
 }

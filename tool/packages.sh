@@ -125,6 +125,29 @@ pm_check_boundaries() {
   return "$failed"
 }
 
+# Every web runner must ship the same Drift runtime files, so a Drift upgrade
+# can't miss an app.
+pm_check_web_runtime() {
+  local root file app reference failed=0
+  root="$(pm_root)"
+  for file in sqlite3.wasm drift_worker.js; do
+    reference=""
+    for app in "$root"/apps/*/web; do
+      [[ -d "$app" ]] || continue
+      if [[ ! -f "$app/$file" ]]; then
+        echo "${app#"$root"/}/$file is missing." >&2
+        failed=1
+      elif [[ -z "$reference" ]]; then
+        reference="$app/$file"
+      elif ! cmp -s "$reference" "$app/$file"; then
+        echo "${app#"$root"/}/$file differs from ${reference#"$root"/}." >&2
+        failed=1
+      fi
+    done
+  done
+  return "$failed"
+}
+
 # Packages that know nothing about quizzes, so they depend on no package here.
 pm_is_generic_package() {
   case "$1" in

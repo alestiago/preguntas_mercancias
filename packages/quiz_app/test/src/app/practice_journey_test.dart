@@ -72,6 +72,14 @@ void main() {
 
     expect(find.text('Finalizar'), findsOneWidget);
     expect(find.text('1/1 (100%)'), findsOneWidget);
+    // The icon says that the numbers count correct answers, not progress.
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('score-pill')),
+        matching: find.byIcon(Icons.check_circle_outline),
+      ),
+      findsOneWidget,
+    );
 
     await tester.ensureVisible(nextButton);
     await tester.pumpAndSettle();

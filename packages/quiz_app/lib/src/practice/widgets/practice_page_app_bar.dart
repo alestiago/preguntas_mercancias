@@ -50,15 +50,18 @@ class PracticePageAppBar extends StatelessWidget
               overflow: TextOverflow.ellipsis,
             ),
       actions: [
-        Padding(
-          padding: EdgeInsetsDirectional.only(
-            end: state.isQuestionDrawerNavigationEnabled ? 4 : 16,
+        // The score would give away the results that the exam keeps for the
+        // summary.
+        if (state.session.showsAnswerResults)
+          Padding(
+            padding: EdgeInsetsDirectional.only(
+              end: state.isQuestionDrawerNavigationEnabled ? 4 : 16,
+            ),
+            child: _ScorePill(
+              correctAttemptCount: state.correctAttemptCount,
+              totalAttemptCount: state.totalAttemptCount,
+            ),
           ),
-          child: _ScorePill(
-            correctAttemptCount: state.correctAttemptCount,
-            totalAttemptCount: state.totalAttemptCount,
-          ),
-        ),
         if (state.isQuestionDrawerNavigationEnabled)
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
@@ -182,7 +185,18 @@ class _ScorePill extends StatelessWidget {
         scorePercentage,
       ),
       excludeSemantics: true,
-      child: AppPill(child: Text(visibleLabel)),
+      // The icon says that the numbers are correct answers, not progress.
+      child: AppPill(
+        key: const ValueKey('score-pill'),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.check_circle_outline),
+            const SizedBox(width: 4),
+            Flexible(child: Text(visibleLabel)),
+          ],
+        ),
+      ),
     );
   }
 }

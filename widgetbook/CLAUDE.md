@@ -11,7 +11,7 @@ See [README.md](README.md) and [the original plan](../plans/archive/WIDGETBOOK_P
   `test/stories_mirror_sources_test.dart` checks this, and that every `ui_kit`
   widget has a story.
 - Import real widgets through `package:ui_kit/ui_kit.dart` and
-  the `component_library.dart` of `quiz_app` or `pm_app`. Never copy widget code here.
+  the `component_library.dart` of `quiz_app` or an app. Never copy widget code here.
 - Callbacks show a SnackBar naming the callback and its value. Reuse the
   helpers in `src/support/`.
 - Add knobs only for inputs that change how the widget looks or behaves.

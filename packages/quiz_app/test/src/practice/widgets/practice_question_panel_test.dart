@@ -113,4 +113,39 @@ void main() {
     );
     semantics.dispose();
   });
+
+  testWidgets('marks only the chosen option when results are hidden', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    final question = buildQuestions().first;
+    final wrongOption = QuestionOption.values.firstWhere(
+      (option) => option != question.correctOption,
+    );
+
+    await tester.pumpWidget(
+      UiKitApp(
+        theme: testTheme,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: PracticeQuestionPanel(
+            question: question,
+            answerPresentation: QuestionAnswerPresentation.inSourceOrder(
+              question,
+            ),
+            selectedOption: wrongOption,
+            showsResult: false,
+            onAnswer: (_) {},
+          ),
+        ),
+      ),
+    );
+
+    expect(find.byIcon(Icons.check_circle), findsNothing);
+    expect(find.byIcon(Icons.cancel), findsNothing);
+    expect(find.bySemanticsLabel(RegExp('Correcta|Incorrecta')), findsNothing);
+    expect(find.bySemanticsLabel(RegExp('Elegida')), findsOneWidget);
+    semantics.dispose();
+  });
 }

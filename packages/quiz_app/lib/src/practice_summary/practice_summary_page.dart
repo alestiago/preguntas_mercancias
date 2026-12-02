@@ -153,11 +153,17 @@ class _SummaryQuestionTile extends StatelessWidget {
         overflow: TextOverflow.ellipsis,
         style: const TextStyle(fontWeight: AppTypography.emphasizedWeight),
       ),
-      subtitle: status == SessionQuestionStatus.unanswered
-          ? Text(
-              '${question.code} · ${localizations.practiceSummaryUnanswered}',
-            )
-          : Text(question.code),
+      // An exam may keep the results for this page, so it is the first place
+      // where the person sees the right answer.
+      subtitle: Text(switch (status) {
+        SessionQuestionStatus.unanswered =>
+          '${question.code} · ${localizations.practiceSummaryUnanswered}\n'
+              '${localizations.practiceSummaryCorrectAnswer(question.correctAnswer.text)}',
+        SessionQuestionStatus.incorrect =>
+          '${question.code}\n'
+              '${localizations.practiceSummaryCorrectAnswer(question.correctAnswer.text)}',
+        SessionQuestionStatus.correct => question.code,
+      }),
     );
   }
 }

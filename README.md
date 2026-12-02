@@ -37,7 +37,8 @@ directory. nido is optional; without it, follow the steps below.
 
 ## Run the app
 
-Install the pinned SDK and resolve the app dependencies:
+Install the pinned SDK and resolve the app dependencies. Use
+`apps/scs_preguntas` for the nursing app:
 
 ```sh
 fvm install
@@ -57,20 +58,21 @@ Or start an Android emulator or connect an Android device, then run:
 fvm flutter run
 ```
 
-The web runner depends on `apps/pm_app/web/sqlite3.wasm` and
-`apps/pm_app/web/drift_worker.js`. Keep both files available when changing web
-hosting or build output.
+Each web runner depends on `web/sqlite3.wasm` and `web/drift_worker.js`. Keep
+both files available when changing web hosting or build output. Every app must
+ship the same copies; the gate checks it.
 
 ## Repository map
 
 | Path | Responsibility |
 | --- | --- |
 | [`apps/pm_app/`](apps/pm_app/) | The mercancías app: configuration, brand, art, and Android and web runners |
+| [`apps/scs_preguntas/`](apps/scs_preguntas/) | The SCS nursing app: configuration, brand, and Android and web runners |
 | [`packages/quiz_app/`](packages/quiz_app/) | What every app shares: UI, feature state, navigation, localization, and composition |
 | [`widgetbook/`](widgetbook/) | Web component catalog of `ui_kit` components and app widgets |
 | [`packages/quiz_questions/`](packages/quiz_questions/) | Pure Dart question domain, exam rules, and the bank loader, parser and compiler |
 | [`packages/pm_questions_bank/`](packages/pm_questions_bank/) | Mercancías questions: sources, compiled assets, and manifest |
-| [`packages/scs_enfermero_questions_bank/`](packages/scs_enfermero_questions_bank/) | SCS nursing questions: sources, compiled assets, and manifest (no app uses it yet) |
+| [`packages/scs_enfermero_questions_bank/`](packages/scs_enfermero_questions_bank/) | SCS nursing questions: sources, compiled assets, and manifest |
 | [`packages/ui_kit/`](packages/ui_kit/) | Design system: theme and generic components |
 | [`packages/quiz_persistence/`](packages/quiz_persistence/) | Drift-backed attempts/progress and shared-preferences settings |
 | [`docs/decisions/`](docs/decisions/) | ADRs (behavioral and persistence decisions) and the decision log |

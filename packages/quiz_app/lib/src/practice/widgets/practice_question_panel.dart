@@ -12,12 +12,17 @@ class PracticeQuestionPanel extends StatelessWidget {
     required this.answerPresentation,
     required this.selectedOption,
     required this.onAnswer,
+    this.showsResult = true,
   });
 
   final Question question;
   final QuestionAnswerPresentation answerPresentation;
   final QuestionOption? selectedOption;
   final ValueChanged<QuestionOption> onAnswer;
+
+  /// Whether an answered question shows which option was correct. When it
+  /// doesn't, only the chosen option is marked.
+  final bool showsResult;
 
   @override
   Widget build(BuildContext context) {
@@ -48,6 +53,7 @@ class PracticeQuestionPanel extends StatelessWidget {
               ),
               correctOption: question.correctOption,
               selectedOption: selectedOption,
+              showsResult: showsResult,
               onPressed: () =>
                   onAnswer(answerPresentation.answers[index].option),
             ),
@@ -65,6 +71,7 @@ class _AnswerOptionButton extends StatelessWidget {
     required this.displayOption,
     required this.correctOption,
     required this.selectedOption,
+    required this.showsResult,
     required this.onPressed,
   });
 
@@ -72,6 +79,7 @@ class _AnswerOptionButton extends StatelessWidget {
   final QuestionOption displayOption;
   final QuestionOption correctOption;
   final QuestionOption? selectedOption;
+  final bool showsResult;
   final VoidCallback onPressed;
 
   @override
@@ -80,11 +88,12 @@ class _AnswerOptionButton extends StatelessWidget {
     final answered = selectedOption != null;
     final selected = selectedOption == answer.option;
     final correct = correctOption == answer.option;
+    final revealed = answered && showsResult;
     final localizations = AppLocalizations.of(context);
     final optionStyle = _AnswerOptionStyle.forState(
       colorScheme: colorScheme,
       resultColors: UiKitTheme.of(context).colors,
-      answered: answered,
+      revealed: revealed,
       selected: selected,
       correct: correct,
     );
@@ -92,8 +101,8 @@ class _AnswerOptionButton extends StatelessWidget {
     final semanticsParts = [
       localizations.answerOptionSemantics(displayOption.code, answer.text),
       if (selected) localizations.selectedAnswerSemantics,
-      if (answered && correct) localizations.correctAnswerFeedbackTitle,
-      if (answered && selected && !correct)
+      if (revealed && correct) localizations.correctAnswerFeedbackTitle,
+      if (revealed && selected && !correct)
         localizations.incorrectAnswerFeedbackTitle,
     ];
 
@@ -117,7 +126,7 @@ class _AnswerOptionButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
           side: BorderSide(
             color: optionStyle.borderColor,
-            width: answered ? 1.4 : 1,
+            width: answered && (revealed || selected) ? 1.4 : 1,
           ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppLayout.cardRadius),
@@ -127,7 +136,7 @@ class _AnswerOptionButton extends StatelessWidget {
           answer: answer,
           displayOption: displayOption,
           selected: selected,
-          correct: answered && correct,
+          correct: revealed && correct,
           trailingIcon: optionStyle.trailingIcon,
         ),
       ),
@@ -227,11 +236,11 @@ final class _AnswerOptionStyle {
   factory _AnswerOptionStyle.forState({
     required ColorScheme colorScheme,
     required UiKitColors resultColors,
-    required bool answered,
+    required bool revealed,
     required bool selected,
     required bool correct,
   }) {
-    if (answered && correct) {
+    if (revealed && correct) {
       return _AnswerOptionStyle(
         borderColor: resultColors.correct,
         backgroundColor: resultColors.correctContainer,
@@ -240,12 +249,21 @@ final class _AnswerOptionStyle {
       );
     }
 
-    if (answered && selected) {
+    if (revealed && selected) {
       return _AnswerOptionStyle(
         borderColor: colorScheme.error,
         backgroundColor: colorScheme.errorContainer,
         foregroundColor: colorScheme.onErrorContainer,
         trailingIcon: Icons.cancel,
+      );
+    }
+
+    if (selected) {
+      return _AnswerOptionStyle(
+        borderColor: colorScheme.primary,
+        backgroundColor: colorScheme.primaryContainer,
+        foregroundColor: colorScheme.onPrimaryContainer,
+        trailingIcon: null,
       );
     }
 

@@ -18,9 +18,14 @@ another bank, brand and exam.
   parsing and compiling are shared in `quiz_questions`.
 - A question may have no `reference`. A bank without topics has one section, and
   the section selector is hidden.
-- An exam is an `ExamSpecification`. Draw, time limit and scoring are sealed types
-  with only the variants that work, so no bank can ask for a rule that would be
-  ignored. Home offers the first exam of the bank.
+- An exam is an `ExamSpecification`. Draw, time limit, scoring and feedback are
+  sealed types with only the variants that work, so no bank can ask for a rule
+  that would be ignored. Home offers the first exam of the bank.
+- By default an exam keeps the results for its summary (`EndOfExamFeedback`), as
+  a real exam does: no colors, score or right answer while it runs, for sight or
+  for screen readers. `ImmediateExamFeedback` shows them after each answer, as
+  practice does. Answers stay locked once chosen, because the attempt is saved
+  then. (Added 2026-12-02.)
 - Every stored answer has a bank ID, and a store reads, writes and clears one
   bank. Each product names its own database and prefixes its preferences.
 

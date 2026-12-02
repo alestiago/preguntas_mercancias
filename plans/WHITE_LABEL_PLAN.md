@@ -1,6 +1,6 @@
 ---
 status: active
-updated: 2026-12-01
+updated: 2026-12-02
 issue: none yet; file W items once this is active
 ---
 
@@ -49,7 +49,7 @@ is exempt: it shows `pm_app` widgets until W06 moves them.
 | W06 | **Done.** Features are in `packages/quiz_app` | `pm_app` is configuration, art and runners | L |
 | W07 | **Done.** Apps in `apps/`, tooling reads pubspecs | Adding a package touches one list (`tool/packages.sh`) | S |
 | W08 | **Done** for IDs, names and web metadata of `pm_app`. Release signing is still the debug key | No `com.example` or `pm_app` label visible to a user | S |
-| W10 | Create `apps/scs_preguntas` | It runs on Android and web, with no change to a shared package | S |
+| W10 | **Done.** Create `apps/scs_preguntas`. Icons are Flutter's defaults; exam rules are still a placeholder | It runs on Android and web, with no change to a shared package | S |
 
 ### What W01 found
 
@@ -71,8 +71,8 @@ Sources must be cited in the app (`questionCredits`).
 - **#6 and #8** link to `TRUCK_LOADER_PLAN.md` and `UI_KIT_PLAN.md`, which are
   not in the repository. Push them, or fix the links.
 
-The web runners each carry `sqlite3.wasm` and `drift_worker.js`. When the second
-app exists, add a check that the copies match, so a Drift upgrade cannot miss one.
+The web runners each carry `sqlite3.wasm` and `drift_worker.js`. **Done:** the
+gate checks that the copies match.
 
 ## Not now
 

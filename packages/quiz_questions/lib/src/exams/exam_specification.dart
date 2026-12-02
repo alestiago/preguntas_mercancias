@@ -12,6 +12,7 @@ final class ExamSpecification extends Equatable {
     this.draw = const BalancedBySectionExamDraw(),
     this.timeLimit = const NoExamTimeLimit(),
     this.scoring = const CountCorrectExamScoring(),
+    this.feedback = const EndOfExamFeedback(),
   }) : assert(questionCount > 0, 'An exam needs at least one question.');
 
   final String id;
@@ -21,6 +22,7 @@ final class ExamSpecification extends Equatable {
   final ExamDraw draw;
   final ExamTimeLimit timeLimit;
   final ExamScoring scoring;
+  final ExamFeedback feedback;
 
   @override
   List<Object?> get props => [
@@ -30,6 +32,7 @@ final class ExamSpecification extends Equatable {
     draw,
     timeLimit,
     scoring,
+    feedback,
   ];
 }
 
@@ -87,4 +90,22 @@ final class CountCorrectExamScoring extends ExamScoring {
     final totalCount = correctCount + incorrectCount + unansweredCount;
     return totalCount == 0 ? 0 : correctCount / totalCount;
   }
+}
+
+/// When the person taking an exam learns whether an answer was right.
+sealed class ExamFeedback extends Equatable {
+  const ExamFeedback();
+
+  @override
+  List<Object?> get props => [runtimeType];
+}
+
+/// Right after each answer, as in practice.
+final class ImmediateExamFeedback extends ExamFeedback {
+  const ImmediateExamFeedback();
+}
+
+/// Only in the summary, as in a real exam.
+final class EndOfExamFeedback extends ExamFeedback {
+  const EndOfExamFeedback();
 }

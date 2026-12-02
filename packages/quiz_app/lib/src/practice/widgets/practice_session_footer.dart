@@ -60,9 +60,11 @@ class PracticeSessionFooter extends StatelessWidget {
           );
         }
 
+        // Without a Spacer, so each button can take half the width and its
+        // label stays on one line.
         return Row(
+          mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            const Spacer(),
             Flexible(fit: FlexFit.loose, child: previousButton),
             const SizedBox(width: 8),
             Flexible(fit: FlexFit.loose, child: primaryButton),

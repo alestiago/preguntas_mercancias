@@ -19,6 +19,23 @@ final appPillComponent = WidgetbookComponent(
       },
     ),
     WidgetbookUseCase(
+      name: 'With icon',
+      builder: (context) {
+        return UseCaseFrame(
+          builder: (_) => const AppPill(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.check_circle_outline),
+                SizedBox(width: 4),
+                Text('12/30 (40%)'),
+              ],
+            ),
+          ),
+        );
+      },
+    ),
+    WidgetbookUseCase(
       name: 'Styled',
       builder: (context) {
         final style = AppPillStyle(
@@ -32,10 +49,20 @@ final appPillComponent = WidgetbookComponent(
               initialValue: Colors.white,
             ),
           ),
+          iconColor: context.knobs.color(
+            label: 'Style: icon color',
+            initialValue: Colors.amber,
+          ),
         );
 
         return UseCaseFrame(
-          builder: (_) => AppPill(style: style, child: const Text('3')),
+          builder: (_) => AppPill(
+            style: style,
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [Icon(Icons.star), SizedBox(width: 4), Text('3')],
+            ),
+          ),
         );
       },
     ),

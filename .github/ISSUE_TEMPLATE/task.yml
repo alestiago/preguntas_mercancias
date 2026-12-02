@@ -21,6 +21,7 @@ body:
       label: Affected packages
       options:
         - label: apps/pm_app
+        - label: apps/scs_preguntas
         - label: widgetbook
         - label: packages/ui_kit
         - label: packages/quiz_app

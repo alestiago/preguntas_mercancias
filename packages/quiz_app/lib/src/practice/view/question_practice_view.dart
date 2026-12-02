@@ -98,6 +98,7 @@ class _QuestionPracticeViewState extends State<QuestionPracticeView> {
                     PracticeProgressDivider(
                       segments: state.progressSegments,
                       currentIndex: state.currentIndex,
+                      showsResults: state.session.showsAnswerResults,
                     ),
                   Expanded(
                     child: _PracticeBody(
@@ -305,10 +306,11 @@ class _PracticeContentLayout extends StatelessWidget {
             answerPresentation: state.currentAnswerPresentation,
             selectedOption: state.selectedOption,
             onAnswer: onAnswer,
+            showsResult: state.session.showsAnswerResults,
           ),
           const SizedBox(height: 16),
           AnswerFeedbackSwitcher(
-            answered: state.answered,
+            answered: state.answered && state.session.showsAnswerResults,
             question: question,
             answerPresentation: state.currentAnswerPresentation,
             selectedOption: state.selectedOption,

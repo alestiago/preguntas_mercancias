@@ -11,10 +11,15 @@ class PracticeProgressDivider extends StatelessWidget {
     super.key,
     required this.segments,
     required this.currentIndex,
+    this.showsResults = true,
   });
 
   final List<SessionQuestionStatus> segments;
   final int currentIndex;
+
+  /// Whether screen readers hear if each answer was correct. The colors never
+  /// tell.
+  final bool showsResults;
 
   @override
   Widget build(BuildContext context) {
@@ -34,6 +39,7 @@ class PracticeProgressDivider extends StatelessWidget {
                 questionNumber: index + 1,
                 questionCount: segments.length,
                 isCurrent: index == currentIndex,
+                showsResult: showsResults,
               ),
             ),
         ],
@@ -48,12 +54,14 @@ class _PracticeProgressSegment extends StatelessWidget {
     required this.questionNumber,
     required this.questionCount,
     required this.isCurrent,
+    required this.showsResult,
   });
 
   final SessionQuestionStatus status;
   final int questionNumber;
   final int questionCount;
   final bool isCurrent;
+  final bool showsResult;
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +71,7 @@ class _PracticeProgressSegment extends StatelessWidget {
     final semanticsLabel = localizations.questionProgressStatus(
       questionNumber,
       questionCount,
-      status.localizedLabel(localizations),
+      status.localizedLabel(localizations, showsResult: showsResult),
     );
 
     if (isCurrent) {

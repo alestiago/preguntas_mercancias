@@ -172,6 +172,13 @@ final class PracticeSessionConfig extends Equatable {
     NoExamTimeLimit() => true,
   };
 
+  /// Whether an answer shows right away if it was correct. When it doesn't,
+  /// the results are only in the summary.
+  bool get showsAnswerResults => switch (exam?.feedback) {
+    null || ImmediateExamFeedback() => true,
+    EndOfExamFeedback() => false,
+  };
+
   ExamScoring get scoring => exam?.scoring ?? const CountCorrectExamScoring();
 
   bool get showsExitAction => mode == PracticeMode.simulacro;

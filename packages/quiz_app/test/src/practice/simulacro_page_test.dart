@@ -35,11 +35,6 @@ void main() {
       loadQuestions: (_) async => [buildLongQuestion()],
     );
 
-    expect(find.text('0/0'), findsOneWidget);
-    expect(
-      find.bySemanticsLabel('Puntuación: 0 correctas de 0 respondidas, 0%.'),
-      findsOneWidget,
-    );
     expect(find.text('Anterior'), findsOneWidget);
     expect(find.text('Finalizar'), findsOneWidget);
     expect(tester.takeException(), isNull);
@@ -81,9 +76,82 @@ void main() {
 
     expect(find.text('Simulacro'), findsOneWidget);
     expect(find.text('Pregunta 1 de 30'), findsOneWidget);
-    expect(find.text('0/0 (0%)'), findsOneWidget);
+    // The score would give away the results that the exam keeps for the end.
+    expect(find.byKey(const ValueKey('score-pill')), findsNothing);
     expect(find.text('00:00'), findsOneWidget);
     expect(find.text('Todas'), findsNothing);
+  });
+
+  testWidgets('keeps the results for the summary by default', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final progressStore = FakeQuestionProgressStore();
+    final question = buildQuestions().first;
+    final wrongOption = QuestionOption.values.firstWhere(
+      (option) => option != question.correctOption,
+    );
+    addTearDown(progressStore.close);
+
+    await _pumpSimulacroPage(
+      tester,
+      progressStore: progressStore,
+      sessionClock: _FakePracticeSessionClock(Duration.zero),
+      loadQuestions: (_) async => [question],
+    );
+    await tester.tap(find.byKey(ValueKey('answer-${wrongOption.code}')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Incorrecta'), findsNothing);
+    expect(find.textContaining('Respuesta correcta'), findsNothing);
+    expect(find.bySemanticsLabel(RegExp('Incorrecta')), findsNothing);
+    expect(find.byIcon(Icons.cancel), findsNothing);
+    expect(find.byIcon(Icons.check_circle), findsNothing);
+    expect(find.byKey(const ValueKey('score-pill')), findsNothing);
+
+    await tester.tap(
+      find.byKey(const ValueKey('question-navigation-app-bar-button')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Respondida'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('question-navigation-tile-1')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const ValueKey('next-question-button')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('0/1 (0%)'), findsOneWidget);
+    expect(
+      find.text('${question.code}\nCorrecta: ${question.correctAnswer.text}'),
+      findsOneWidget,
+    );
+    semantics.dispose();
+  });
+
+  testWidgets('shows each result right away when the exam says so', (
+    tester,
+  ) async {
+    final progressStore = FakeQuestionProgressStore();
+    final question = buildQuestions().first;
+    final wrongOption = QuestionOption.values.firstWhere(
+      (option) => option != question.correctOption,
+    );
+    addTearDown(progressStore.close);
+
+    await _pumpSimulacroPage(
+      tester,
+      progressStore: progressStore,
+      sessionClock: _FakePracticeSessionClock(Duration.zero),
+      loadQuestions: (_) async => [question],
+      exam: const ExamSpecification(
+        id: 'immediate',
+        questionCount: 30,
+        feedback: ImmediateExamFeedback(),
+      ),
+    );
+    await tester.tap(find.byKey(ValueKey('answer-${wrongOption.code}')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Incorrecta'), findsOneWidget);
+    expect(find.text('0/1 (0%)'), findsOneWidget);
   });
 
   testWidgets('uses the same elapsed time for the live timer and summary', (
@@ -383,6 +451,7 @@ Future<void> _pumpSimulacroPage(
   required QuestionProgressStore progressStore,
   required PracticeSessionClock sessionClock,
   required Future<List<Question>> Function(String? section) loadQuestions,
+  ExamSpecification exam = testExam,
 }) async {
   await tester.pumpWidget(
     MultiRepositoryProvider(
@@ -398,8 +467,8 @@ Future<void> _pumpSimulacroPage(
         supportedLocales: AppLocalizations.supportedLocales,
         home: QuestionPracticePage(
           launch: PracticeLaunch(
-            config: const PracticeSessionConfig.simulacro(
-              exam: testExam,
+            config: PracticeSessionConfig.simulacro(
+              exam: exam,
               shuffleAnswers: false,
             ),
             source: _TestSessionQuestionSource(loadQuestions),

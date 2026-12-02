@@ -147,5 +147,16 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
       await takeScreenshot(tester, name('exam_exit_dialog'));
       await robot.cancelDialog();
     });
+
+    screenshotTest('exam summary (${viewport.name})', (tester) async {
+      final robot = await start(tester, viewport, answered: false);
+      await robot.openExam();
+      await robot.answer(QuestionOption.a);
+      await robot.openQuestionNavigator();
+      await robot.openQuestion(configuration.mainExam.questionCount);
+      await robot.answer(QuestionOption.b);
+      await robot.continueSession();
+      await takeScreenshot(tester, name('exam_summary'));
+    });
   }
 }

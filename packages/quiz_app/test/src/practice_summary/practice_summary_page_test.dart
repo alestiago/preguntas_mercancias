@@ -54,6 +54,42 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('shows the right answer of every question missed', (
+    tester,
+  ) async {
+    final questions = buildQuestions();
+    final [correct, incorrect, ...] = questions;
+    final summary = PracticeSummary(
+      session: PracticeSession.fromQuestions(
+        questions: [correct, incorrect],
+        answers: SessionAnswers(
+          selectedOptionsByQuestionCode: {
+            correct.code: correct.correctOption,
+            incorrect.code: QuestionOption.values.firstWhere(
+              (option) => option != incorrect.correctOption,
+            ),
+          },
+          correctAttemptCount: 1,
+          incorrectAttemptCount: 1,
+        ),
+      ),
+      elapsedTime: Duration.zero,
+    );
+
+    await tester.pumpLocalizedPage(
+      PracticeSummaryPage(
+        summary: summary,
+        returnDestination: PracticeSummaryReturnDestination.home,
+      ),
+    );
+
+    expect(find.text(correct.code), findsOneWidget);
+    expect(
+      find.text('${incorrect.code}\nCorrecta: ${incorrect.correctAnswer.text}'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('labels unanswered results and the history destination', (
     tester,
   ) async {
@@ -71,7 +107,13 @@ void main() {
       ),
     );
 
-    expect(find.text('${question.code} · Sin responder'), findsOneWidget);
+    expect(
+      find.text(
+        '${question.code} · Sin responder\n'
+        'Correcta: ${question.correctAnswer.text}',
+      ),
+      findsOneWidget,
+    );
     expect(find.bySemanticsLabel('Sin responder'), findsOneWidget);
     expect(find.text('Volver al historial'), findsOneWidget);
     expect(find.text('Volver al inicio'), findsNothing);

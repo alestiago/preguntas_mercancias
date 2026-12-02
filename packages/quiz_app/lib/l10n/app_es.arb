@@ -190,6 +190,15 @@
   },
   "practiceSummaryQuestionsTitle": "Detalle de respuestas",
   "practiceSummaryUnanswered": "Sin responder",
+  "practiceSummaryCorrectAnswer": "Correcta: {answerText}",
+  "@practiceSummaryCorrectAnswer": {
+    "placeholders": {
+      "answerText": {
+        "type": "String"
+      }
+    }
+  },
+  "answeredQuestionStatus": "Respondida",
   "backToHome": "Volver al inicio",
   "backToAnswerHistory": "Volver al historial",
   "replayOnboarding": "Ver introducción",
