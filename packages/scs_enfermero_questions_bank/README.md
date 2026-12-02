@@ -4,9 +4,8 @@ The official question list for the **Enfermera/o** (nursing) exam of the
 Servicio Canario de la Salud (SCS): 540 questions, in Spanish. It will feed the
 `scs_preguntas` app (see the [plan](../../plans/WHITE_LABEL_PLAN.md)).
 
-For now this package holds only the source text and a test that checks its
-structure. No app reads it yet: the shared question model requires a `norma`
-(legal reference), which this list does not have.
+No app uses it yet. `scsEnfermeroQuestionBank` describes the bank for the shared
+loader and compiler in [`quiz_questions`](../quiz_questions/).
 
 ## Source
 
@@ -35,8 +34,12 @@ Canarias. This is our reading of the notice, not legal advice.
 
 | Path | Role |
 | --- | --- |
-| `assets/enfermero_231130/enfermero.txt` | Canonical questions |
+| `assets/enfermero_231130/ENF.txt` | Canonical questions |
 | `assets/enfermero_231130/non_shuffleable.txt` | Questions whose options must keep their order |
+| `assets/enfermero_231130_json/` | Generated; apps load it. Don't edit |
+
+After editing a source, run `fvm dart run tools/compile_question_assets.dart` from
+this directory (or `tool/regen.sh`).
 
 `enfermero_231130` is the edition: category plus certification date (YYMMDD).
 
@@ -58,7 +61,10 @@ become saved user data once an app ships: don't rename or reuse them.
 
 ## Known quirks
 
-- No legal references, topics or images. Grouping by topic would be our own work.
+- No legal references, topics or images. All questions are in one section, `ENF`.
+  Grouping by topic would be our own work, and section codes become saved user
+  data, so it is easier before the first release.
+- The exam length in the manifest (30) is a placeholder: the list doesn't say it.
 - Questions 492 and 495 share a prompt but have different options.
 - Question 495 asks for the incorrect statement and its official answer is B,
   although D ("nunca podrá ser modificada, sustituida o revocada") looks like the

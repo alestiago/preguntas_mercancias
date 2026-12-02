@@ -11,7 +11,8 @@ installed database moves between schema versions.
 
 ## Decision
 
-Schema version 1 is the baseline. Every released schema change must:
+Schema version 1 is the baseline (redefined on 2026-12-01, before any release;
+see ADR 0007). Every released schema change must:
 
 1. increment `QuizDatabase.schemaVersion`;
 2. define an explicit forward migration from every supported prior version;

@@ -1,21 +1,8 @@
 # pm_questions_bank
 
-Flutter adapter package containing the versioned Preguntas Mercancías corpus,
-its compiled assets, the compilation tool, and the `AssetBundle` loader.
-
-Canonical question models and ingestion APIs live in the pure Dart
-[`quiz_questions`](../quiz_questions/) package. Application and persistence code
-should depend on that package directly rather than importing this asset adapter.
-
-## Public API
-
-`package:pm_questions_bank/pm_questions_bank.dart` exports only
-`QuestionBankLoader`. The loader reads validated `Question` values from
-Flutter assets through `rootBundle` or an injected `AssetBundle`.
-
-Unknown section codes throw `ArgumentError`; malformed compiled assets throw
-`FormatException`. `QuestionBankLoader.sections` is the current maintained
-section list.
+The versioned mercancías questions, their compiled assets, and `pmQuestionBank`,
+the manifest that describes them. Pure Dart: the loader, parser and compiler are
+shared in [`quiz_questions`](../quiz_questions/).
 
 ## Current edition and source ownership
 
@@ -48,7 +35,7 @@ an override code matches no source question; investigate that warning before
 committing generated output.
 
 Parsing and JSON schema validation are implemented by `quiz_questions`, keeping
-this package focused on corpus and Flutter-asset concerns.
+this package focused on content.
 
 ## Compile assets
 
@@ -62,14 +49,14 @@ The command compiles all eight sections into `assets/pm_260326_json`. Do not
 edit generated JSON by hand. The root verification command regenerates these
 files and fails on drift.
 
-When adding a section, update the source files, compiler list, loader asset map,
-pubspec assets if necessary, and tests together.
+When adding a section, update the source files, the manifest
+in `lib/pm_questions_bank.dart`, and tests together.
 
 ## Test and analyze
 
 ```sh
-fvm flutter analyze --no-pub
-fvm flutter test --no-pub --test-randomize-ordering-seed=random
+fvm dart analyze
+fvm dart test --test-randomize-ordering-seed=random
 ```
 
 Run `fvm exec ./tool/verify.sh` from the repository root before submitting a

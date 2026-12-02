@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+#
+# Builds an app for the web, serves it, and saves what Chrome shows on first
+# launch (a fresh profile, so onboarding appears).
+#
+#   tool/agent/web_screenshot.sh <app> [--size 400x800] [--out file.png] [--no-build]
+#
+# Default output: build/web_screenshots/<app>.png. Needs Google Chrome and
+# python3. For interactive runs, use `fvm flutter run -d chrome` in apps/<app>.
+
+set -euo pipefail
+
+repository_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+readonly repository_root
+
+app="${1:-}"
+[[ -n "$app" && "$app" != -* ]] || { sed -n '3,10p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+shift
+size="400x800"
+out="$repository_root/build/web_screenshots/$app.png"
+build=true
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --size) size="$2"; shift 2 ;;
+    --out) out="$2"; shift 2 ;;
+    --no-build) build=false; shift ;;
+    *) echo "Unknown option: $1" >&2; exit 2 ;;
+  esac
+done
+
+app_root="$repository_root/apps/$app"
+[[ -d "$app_root" ]] || { echo "No app at apps/$app" >&2; exit 2; }
+
+flutter_cmd=(flutter)
+command -v fvm >/dev/null 2>&1 && flutter_cmd=(fvm flutter)
+
+if [[ "$build" == true ]]; then
+  echo "==> Building $app for the web"
+  (cd "$app_root" && "${flutter_cmd[@]}" build web --no-web-resources-cdn >/dev/null)
+fi
+
+port="$(python3 -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')"
+python3 -m http.server "$port" --bind 127.0.0.1 --directory "$app_root/build/web" \
+  >/dev/null 2>&1 &
+server=$!
+disown "$server"
+trap 'kill "$server" 2>/dev/null || true' EXIT
+
+for _ in $(seq 1 50); do
+  curl -fs "http://127.0.0.1:$port/" >/dev/null && break
+  sleep 0.1
+done
+
+mkdir -p "$(dirname "$out")"
+dart run "$repository_root/tool/agent/capture_page.dart" \
+  "http://127.0.0.1:$port/" "$out" "${size%x*}" "${size#*x}"
+echo "Saved $out"

@@ -1,8 +1,8 @@
 # Agent guide: Preguntas Mercancías
 
-Offline Flutter app (Android + web) for studying the Spanish mercancías
-question bank. Monorepo: `apps/`, `widgetbook/`, and the packages under
-`packages/`. The [README](README.md) is the full human guide; this file is the
+Offline Flutter apps (Android + web) for studying official question banks.
+One pub workspace (root `pubspec.yaml`, one `pubspec.lock`). `apps/` holds thin shells (configuration, brand, platform runners),
+`packages/quiz_app` the features they share, and `widgetbook/` the catalog. The [README](README.md) is the full human guide; this file is the
 short list of things an agent must not get wrong. Each package has its own
 `CLAUDE.md` with package-specific rules.
 
@@ -13,14 +13,26 @@ All Flutter/Dart commands go through FVM (Flutter pinned in `.fvmrc`).
 | Task | Command (from repo root) |
 | --- | --- |
 | Check machine dependencies (macOS) | `nido doctor profiles/preguntas-mercancias.yaml` |
-| Set up a fresh checkout or worktree | `./tool/bootstrap.sh` |
+| Set up a fresh checkout or worktree | `./tool/bootstrap.sh` (leaves tracked files untouched) |
 | Fast check of what you changed | `fvm exec ./tool/verify.sh --changed` |
-| Check specific packages | `fvm exec ./tool/verify.sh --only pm_app --only packages/quiz_persistence` |
+| Check specific packages | `fvm exec ./tool/verify.sh --only quiz_app --only quiz_persistence` |
 | Full quality gate (same as CI) | `fvm exec ./tool/verify.sh` |
 | Regenerate all checked-in generated code | `fvm exec ./tool/regen.sh` |
-| One test file | `cd apps/pm_app && fvm flutter test test/src/practice/bloc/practice_bloc_test.dart` |
+| Compare app screenshots before and after a change | `fvm exec ./tool/agent/screenshots.sh capture before`, then `compare before` |
+| See the real app in Chrome | `fvm exec ./tool/agent/web_screenshot.sh pm_app` |
+| Create a package | `fvm exec ./tool/agent/new_package.sh <name> [--flutter]` |
+| One test file | `cd packages/quiz_app && fvm flutter test test/src/practice/bloc/practice_bloc_test.dart` |
 
 Run at least `--changed` before saying a task is done. CI runs the full gate.
+It needs nothing staged and prints one line per step; the full log is in
+`build/verify.log`. To see a UI change, use the `run-app` skill.
+
+## Agent tools
+
+`tool/agent/` holds tools for this kind of work (screenshots, scaffolding). **You
+may improve them or add new ones** whenever that makes your task easier or
+faster, with care: prove they work, keep them non-destructive, and document
+them. Read [tool/agent/README.md](tool/agent/README.md) first.
 
 ## Never edit by hand
 
@@ -28,9 +40,9 @@ A hook in `.claude/settings.json` blocks these; regenerate instead.
 
 | Path | Source of truth | Regenerate with |
 | --- | --- | --- |
-| `packages/pm_questions_bank/assets/pm_260326_json/` | `packages/pm_questions_bank/assets/pm_260326/*.txt` | `tool/regen.sh` |
+| `packages/*_questions_bank/assets/*_json/` | The `.txt` files of the same edition | `tool/regen.sh` |
 | `packages/quiz_persistence/lib/src/database/*.g.dart` | `quiz_database.dart` | `tool/regen.sh` |
-| `apps/pm_app/lib/l10n/app_localizations*.dart` | `apps/pm_app/lib/l10n/app_es.arb` | `tool/regen.sh` |
+| `packages/quiz_app/lib/l10n/app_localizations*.dart` | `packages/quiz_app/lib/l10n/app_es.arb` | `tool/regen.sh` |
 | `pm_260326/` (repo root) | Archival upstream copy. Not read by anything. Fix questions in the package assets instead. | — |
 
 Commit generated output in the same change as its source.
@@ -45,7 +57,8 @@ the ADR (or add a new one) and its tests in the same change.
 - Completion comes from `PracticeSessionConfig`. Never add boolean mode flags. See [ADR 0003](docs/decisions/0003-session-completion.md).
 - Every schema change needs a forward migration and a migration test. See [ADR 0004](docs/decisions/0004-persistence-versioning.md).
 - `quiz_*` packages are shared and never depend on `pm_*` or `scs_*` ones, which belong to one product. See [ADR 0005](docs/decisions/0005-question-domain-boundaries.md).
-- The database file is named `pm_persistence` on purpose. Renaming it loses users' progress.
+- Features never ask which app they are in. What differs goes in `QuizAppConfiguration`, and exam rules in `ExamSpecification`. See [ADR 0007](docs/decisions/0007-one-app-many-products.md).
+- Bank IDs, section and question codes, and `storageName` are stored user data. Don't change them after a release.
 - Reusable components go in `packages/ui_kit`: generic, composed from widgets (even text), with an `AppFooStyle` and a story. Read [its CLAUDE.md](packages/ui_kit/CLAUDE.md) first. See [ADR 0006](docs/decisions/0006-design-system.md).
 - `quiz_questions` is pure Dart. No Flutter imports. See [ADR 0005](docs/decisions/0005-question-domain-boundaries.md).
 
@@ -54,10 +67,12 @@ Smaller choices (the reason for a pattern, a rejected alternative) go in
 
 ## Code conventions
 
-- Feature-first layout under `apps/pm_app/lib/src/<feature>/` with a page, view,
+- Feature-first layout under `packages/quiz_app/lib/src/<feature>/` with a page, view,
   widgets and `bloc/` side by side.
-- User-facing strings go in `app_es.arb`. Spanish is the only locale.
-- New widgets in `ui_kit`, and those `pm_app` exposes through `component_library.dart`, get a Widgetbook use case. Stories mirror the source path, like Dart tests.
+- User-facing strings shared by every app go in `app_es.arb`, and those of one app in its configuration. Spanish is the only locale.
+- New widgets in `ui_kit`, and those exposed through a `component_library.dart`, get a Widgetbook use case. Stories mirror the source path, like Dart tests.
+- No abbreviations in new names: `ExamSpecification`, not `ExamSpec`.
+- Tests share helpers through `packages/quiz_app_test` (fakes, fixtures, `QuizAppRobot`) and `packages/flutter_test_kit` (fonts, viewports, screenshots). Add helpers there, not in one package's `test/`.
 - Behavior changes need tests. Run tests in random order (the gate already does).
 
 ## Working in parallel
@@ -71,7 +86,7 @@ Several agents may work in this repo at the same time. Read
 - One task per git worktree and branch. Run `./tool/bootstrap.sh` in a new worktree.
 - Work is tracked in GitHub Issues (`gh issue list`). Claim an issue before you
   start and reference it in commits: `feat(practice): … (#12)`.
-- Shared hotspots (`apps/pm_app/lib/src/app/`, `apps/pm_app/lib/src/navigation/`,
+- Shared hotspots (`packages/quiz_app/lib/src/app/`, `packages/quiz_app/lib/src/navigation/`,
   Drift schema, `app_es.arb`, `tool/`) conflict easily. Keep those edits small and rebase often.
 - On a conflict in a generated file, take either side, then run `tool/regen.sh`.
 

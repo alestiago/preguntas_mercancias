@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' as material;
+import 'package:flutter/widgets.dart';
+
+import '../theme/ui_kit_theme.dart';
 
 /// A centered, indeterminate progress indicator.
 class AppLoadingIndicator extends StatelessWidget {
@@ -8,14 +11,12 @@ class AppLoadingIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = AppLoadingIndicatorStyle.defaultsOf(
-      context,
-    ).merge(this.style);
+    final style = AppLoadingIndicatorStyle.of(context).merge(this.style);
 
     return Center(
       child: SizedBox.square(
         dimension: style.dimension,
-        child: CircularProgressIndicator(
+        child: material.CircularProgressIndicator(
           color: style.color,
           strokeWidth: style.strokeWidth,
         ),
@@ -32,10 +33,16 @@ class AppLoadingIndicatorStyle {
     this.strokeWidth,
   });
 
-  static AppLoadingIndicatorStyle defaultsOf(BuildContext context) {
+  /// The style that the theme gives to every [AppLoadingIndicator].
+  static AppLoadingIndicatorStyle of(BuildContext context) {
+    return _defaultsOf(context)
+        .merge(UiKitTheme.of(context).loadingIndicatorStyle);
+  }
+
+  static AppLoadingIndicatorStyle _defaultsOf(BuildContext context) {
     return AppLoadingIndicatorStyle(
       dimension: 36,
-      color: Theme.of(context).colorScheme.primary,
+      color: UiKitTheme.of(context).colors.primary,
     );
   }
 

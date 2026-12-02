@@ -1,0 +1,29 @@
+name: quiz_app_test
+description: Test helpers for the quiz apps - fakes, fixtures, journeys and screenshots.
+version: 0.1.0
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.1
+  flutter_test:
+    sdk: flutter
+  flutter_test_kit:
+    path: ../flutter_test_kit
+  quiz_app:
+    path: ../quiz_app
+  quiz_persistence:
+    path: ../quiz_persistence
+  quiz_questions:
+    path: ../quiz_questions
+  ui_kit:
+    path: ../ui_kit
+
+dev_dependencies:
+  flutter_lints: ^6.0.0

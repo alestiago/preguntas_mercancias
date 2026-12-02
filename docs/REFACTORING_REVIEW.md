@@ -103,7 +103,7 @@ Priorities: **P0** fixes the demonstrated broken baseline; **P1** addresses stat
 
 ### R01 — Separate review attempts from saved answer selections
 
-**Evidence:** [PracticeBloc](../apps/pm_app/lib/src/practice/bloc/practice_bloc.dart), `_onAnswerPressed` at line 92 and `_nextFilteredState` at line 252; [PracticeLoaded](../apps/pm_app/lib/src/practice/bloc/practice_state.dart), `selectedOption`/`answered`; [existing review test](../apps/pm_app/test/src/practice/bloc/practice_bloc_test.dart), starting at line 503, waiting for an unanswered revisit at line 570.
+**Evidence:** [PracticeBloc](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart), `_onAnswerPressed` at line 92 and `_nextFilteredState` at line 252; [PracticeLoaded](../packages/quiz_app/lib/src/practice/bloc/practice_state.dart), `selectedOption`/`answered`; [existing review test](../packages/quiz_app/test/src/practice/bloc/practice_bloc_test.dart), starting at line 503, waiting for an unanswered revisit at line 570.
 
 The session stores one selected option per question code. When a wrong question is revisited in review mode, navigation only changes `currentIndex`; the saved selection remains. `answered` stays true, the buttons stay disabled, and `_onAnswerPressed` rejects another attempt. The existing test reproduces this mismatch and times out.
 
@@ -113,7 +113,7 @@ Introduce an explicit current attempt, or reopen the selection for a review ques
 
 ### R02 — Define BLoC concurrency and stale-result rules
 
-**Evidence:** [PracticeBloc](../apps/pm_app/lib/src/practice/bloc/practice_bloc.dart), event registration at line 55, section loading at line 81, answer persistence at line 92, pending refill at line 140; [HomeBloc](../apps/pm_app/lib/src/home/bloc/home_bloc.dart), `_loadAll` and `_onProgressRefreshed`; [SettingsBloc](../apps/pm_app/lib/src/settings/bloc/settings_bloc.dart), toggle writes.
+**Evidence:** [PracticeBloc](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart), event registration at line 55, section loading at line 81, answer persistence at line 92, pending refill at line 140; [HomeBloc](../packages/quiz_app/lib/src/home/bloc/home_bloc.dart), `_loadAll` and `_onProgressRefreshed`; [SettingsBloc](../packages/quiz_app/lib/src/settings/bloc/settings_bloc.dart), toggle writes.
 
 Async handlers capture state, await work, then emit copies of that old state. A slow section A load can finish after section B. A section change during an answer write can be overwritten by the answer handler. Pending refill begins after `isRecordingAnswer` becomes false, so navigation or another answer can occur before refill emits its captured state.
 
@@ -123,7 +123,7 @@ Use `bloc_concurrency` for suitable same-event policies: latest-request-wins for
 
 ### R03 — Model saving and failure recovery explicitly
 
-**Evidence:** [PracticeBloc](../apps/pm_app/lib/src/practice/bloc/practice_bloc.dart), `_onAnswerPressed`; [SettingsBloc](../apps/pm_app/lib/src/settings/bloc/settings_bloc.dart), `_onAnswerShuffleToggled`; [settings reset](../apps/pm_app/lib/src/settings/settings_page.dart), `_confirmResetProgress`; [app startup](../apps/pm_app/lib/main.dart).
+**Evidence:** [PracticeBloc](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart), `_onAnswerPressed`; [SettingsBloc](../packages/quiz_app/lib/src/settings/bloc/settings_bloc.dart), `_onAnswerShuffleToggled`; [settings reset](../packages/quiz_app/lib/src/settings/settings_page.dart), `_confirmResetProgress`; [app startup](../apps/pm_app/lib/main.dart).
 
 Practice optimistically increments counters and saves the selection. If persistence fails, the handler only clears the busy flag and calls `addError`; the question stays answered. A committed write followed by a failed `loadSnapshot()` enters the same catch block as a failed write. Blindly retrying the whole operation could record a duplicate attempt. Settings writes/reset also lack a visible failure path, and no application `BlocObserver` is configured here.
 
@@ -133,7 +133,7 @@ Represent save status and recoverable failures in state. Distinguish “answer n
 
 ### R04 — Replace mode booleans with typed session configuration
 
-**Evidence:** [QuestionPracticePage](../apps/pm_app/lib/src/practice/practice_page.dart), constructor at line 16; [PracticeBloc](../apps/pm_app/lib/src/practice/bloc/practice_bloc.dart), constructor; [PracticeState](../apps/pm_app/lib/src/practice/bloc/practice_state.dart); [history launch](../apps/pm_app/lib/src/history/answer_history_page.dart), line 39.
+**Evidence:** [QuestionPracticePage](../packages/quiz_app/lib/src/practice/practice_page.dart), constructor at line 16; [PracticeBloc](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart), constructor; [PracticeState](../packages/quiz_app/lib/src/practice/bloc/practice_state.dart); [history launch](../packages/quiz_app/lib/src/history/answer_history_page.dart), line 39.
 
 `isReviewMode`, `isPendingMode`, and `isSimulacroMode` are propagated through pages, BLoCs, and states. Exclusivity is only asserted in the BLoC constructor. History reuses `isSimulacroMode: true` for one-question practice and leaves `shuffleAnswers` at its default, while home explicitly reads settings.
 
@@ -152,7 +152,7 @@ enum PracticeMode { standard, review, pending, simulacro, singleQuestion }
 
 ### R05 — Extract question eligibility and selection policies
 
-**Evidence:** [home extensions](../apps/pm_app/lib/src/home/home_page.dart), `_HomeLoadedPracticeSources` at line 519 and `_QuestionListPracticeFilters` at line 570; [home counts](../apps/pm_app/lib/src/home/bloc/home_state.dart); [PracticeBloc](../apps/pm_app/lib/src/practice/bloc/practice_bloc.dart), `_questionsForCurrentMode`; [PracticeLoaded](../apps/pm_app/lib/src/practice/bloc/practice_state.dart), `remainingFilteredQuestions`.
+**Evidence:** [home extensions](../packages/quiz_app/lib/src/home/home_page.dart), `_HomeLoadedPracticeSources` at line 519 and `_QuestionListPracticeFilters` at line 570; [home counts](../packages/quiz_app/lib/src/home/bloc/home_state.dart); [PracticeBloc](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart), `_questionsForCurrentMode`; [PracticeLoaded](../packages/quiz_app/lib/src/practice/bloc/practice_state.dart), `remainingFilteredQuestions`.
 
 The rules “no progress means pending” and “attempted but never correct means review” appear in multiple layers. Home widgets also build loaders, filter questions, count pending questions by section, and slice batches. A rule change therefore requires coordinating UI, state getters, and BLoC internals.
 
@@ -162,7 +162,7 @@ Extract pure classification and selection functions, or a small practice policy 
 
 ### R06 — Give pending batches an explicit result contract
 
-**Evidence:** [LoadMoreQuestions and refill](../apps/pm_app/lib/src/practice/bloc/practice_bloc.dart), lines 13 and 140; [home batching](../apps/pm_app/lib/src/home/home_page.dart), `_pendingPracticeBatchSize` and `pendingQuestionBatch`; [practice presentation counts](../apps/pm_app/lib/src/practice/practice_page.dart), line 897.
+**Evidence:** [LoadMoreQuestions and refill](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart), lines 13 and 140; [home batching](../packages/quiz_app/lib/src/home/home_page.dart), `_pendingPracticeBatchSize` and `pendingQuestionBatch`; [practice presentation counts](../packages/quiz_app/lib/src/practice/practice_page.dart), line 897.
 
 The caller and BLoC both know the batch size of 10. Exhaustion is inferred from returned list length; it is stored in a mutable BLoC field rather than session state. Refill failures only report an error. A failed final refill can leave no loaded pending questions, making completion appear possible even though the source was never exhausted.
 
@@ -172,7 +172,7 @@ Return a named batch result containing questions and `hasMore` or an equivalent 
 
 ### R07 — Centralize navigation, completion, and exit policies
 
-**Evidence:** [home navigation](../apps/pm_app/lib/src/home/home_page.dart), `_openPractice`; [practice navigation](../apps/pm_app/lib/src/practice/practice_page.dart), `PopScope` at line 90 and `_finishSimulacro` at line 167; [footer decisions](../apps/pm_app/lib/src/practice/widgets/practice_session_footer.dart); [exit button](../apps/pm_app/lib/src/practice/widgets/exit_practice_button.dart); [summary navigation](../apps/pm_app/lib/src/practice_summary/practice_summary_page.dart).
+**Evidence:** [home navigation](../packages/quiz_app/lib/src/home/home_page.dart), `_openPractice`; [practice navigation](../packages/quiz_app/lib/src/practice/practice_page.dart), `PopScope` at line 90 and `_finishSimulacro` at line 167; [footer decisions](../packages/quiz_app/lib/src/practice/widgets/practice_session_footer.dart); [exit button](../packages/quiz_app/lib/src/practice/widgets/exit_practice_button.dart); [summary navigation](../packages/quiz_app/lib/src/practice_summary/practice_summary_page.dart).
 
 The footer and BLoC independently calculate terminal actions. The footer permits finishing when the last question is answered even if earlier questions were skipped, while `PracticeSummary` documentation says every question is answered. The custom exit button confirms leaving an answered exam, but `PopScope` only blocks while saving; it does not apply the same confirmation to system back. A history-launched summary's “back to home” action simply pops to history.
 
@@ -182,7 +182,7 @@ Have session state expose the available primary action and a completion policy. 
 
 ### R08 — Use one session clock and elapsed-time formatter
 
-**Evidence:** [app-bar timer](../apps/pm_app/lib/src/practice/widgets/practice_page_app_bar.dart), `_SimulacroElapsedTimerState` at line 96; [practice page](../apps/pm_app/lib/src/practice/practice_page.dart), `_startedAt` at line 77; [summary formatter](../apps/pm_app/lib/src/practice_summary/practice_summary_page.dart), line 141.
+**Evidence:** [app-bar timer](../packages/quiz_app/lib/src/practice/widgets/practice_page_app_bar.dart), `_SimulacroElapsedTimerState` at line 96; [practice page](../packages/quiz_app/lib/src/practice/practice_page.dart), `_startedAt` at line 77; [summary formatter](../packages/quiz_app/lib/src/practice_summary/practice_summary_page.dart), line 141.
 
 The visible timer counts periodic callbacks. The summary independently subtracts two wall-clock timestamps. These can disagree after delayed callbacks, backgrounding, or system-clock changes. The same duration formatting logic exists in two files.
 
@@ -192,7 +192,7 @@ Give the session one elapsed-time source. A Dart `Stopwatch` is enough for elaps
 
 ### R09 — Put history and settings operations behind feature state
 
-**Evidence:** [AnswerHistoryPage](../apps/pm_app/lib/src/history/answer_history_page.dart), `_AnswerHistoryBody.build` and `_historySectionsFor`; [SettingsPage](../apps/pm_app/lib/src/settings/settings_page.dart), reset callback.
+**Evidence:** [AnswerHistoryPage](../packages/quiz_app/lib/src/history/answer_history_page.dart), `_AnswerHistoryBody.build` and `_historySectionsFor`; [SettingsPage](../packages/quiz_app/lib/src/settings/settings_page.dart), reset callback.
 
 History creates `watchAnswerHistory()` inside `build`, builds a catalog index, joins records to questions, and groups dates in the view library. A rebuild of that widget creates a new stream instance. Settings directly clears storage and controls operation feedback in the widget.
 
@@ -202,7 +202,7 @@ Add a small history Cubit/BLoC that owns one subscription and exposes grouped hi
 
 ### R10 — Make initialization and observation contracts consistent
 
-**Evidence:** [HomeBloc](../apps/pm_app/lib/src/home/bloc/home_bloc.dart), subscription plus `_loadAll`/refresh; [SettingsBloc](../apps/pm_app/lib/src/settings/bloc/settings_bloc.dart), subscription plus `_onStarted`; [SharedPreferencesSettingsStore](../packages/quiz_persistence/lib/src/stores/shared_preferences_settings_store.dart), line 19; [fake progress store](../apps/pm_app/test/helpers/fake_question_progress_store.dart).
+**Evidence:** [HomeBloc](../packages/quiz_app/lib/src/home/bloc/home_bloc.dart), subscription plus `_loadAll`/refresh; [SettingsBloc](../packages/quiz_app/lib/src/settings/bloc/settings_bloc.dart), subscription plus `_onStarted`; [SharedPreferencesSettingsStore](../packages/quiz_persistence/lib/src/stores/shared_preferences_settings_store.dart), line 19; [fake progress store](../packages/quiz_app_test/lib/src/fakes/fake_question_progress_store.dart).
 
 Settings is initialized through both an initial stream value and a separate load. Home similarly mixes a watched snapshot, explicit loads, and route-return refreshes. The fake's `watchSnapshot()` emits only future updates, unlike Drift's initial query result. These differences make ordering assumptions hard to see and test. The preferences adapter's initial async read followed by a broadcast subscription also needs an explicit contract for writes during subscription setup.
 
@@ -214,7 +214,7 @@ Specify whether each watch API emits the current value, how errors are surfaced,
 
 ### R11 — Consolidate dependency creation and resource ownership
 
-**Evidence:** [PreguntasMercanciasApp](../apps/pm_app/lib/main.dart), providers; [PracticeBloc](../apps/pm_app/lib/src/practice/bloc/practice_bloc.dart), optional store and `_ownsQuestionProgressStore`; [QuestionHomePage](../apps/pm_app/lib/src/home/home_page.dart), provider fallback.
+**Evidence:** [PreguntasMercanciasApp](../apps/pm_app/lib/main.dart), providers; [PracticeBloc](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart), optional store and `_ownsQuestionProgressStore`; [QuestionHomePage](../packages/quiz_app/lib/src/home/home_page.dart), provider fallback.
 
 App startup already owns default stores, but `PracticeBloc` can also create its own production database. Depending on the entry path, dependencies come from parameters, providers, or internal defaults. Ownership flags spread lifecycle knowledge into business logic.
 
@@ -224,7 +224,7 @@ Make production dependency creation a single composition-root responsibility and
 
 ### R12 — Split large page libraries by responsibility
 
-**Evidence:** [practice page](../apps/pm_app/lib/src/practice/practice_page.dart), 940 lines; [home page](../apps/pm_app/lib/src/home/home_page.dart), 601; [history page](../apps/pm_app/lib/src/history/answer_history_page.dart), 356.
+**Evidence:** [practice page](../packages/quiz_app/lib/src/practice/practice_page.dart), 940 lines; [home page](../packages/quiz_app/lib/src/home/home_page.dart), 601; [history page](../packages/quiz_app/lib/src/history/answer_history_page.dart), 356.
 
 These files already use small widget classes, which is good. The remaining problem is that navigation, business extensions, styles, and many independently meaningful widgets share the same library. Private views also make isolated tests less convenient.
 
@@ -234,7 +234,7 @@ Keep page files focused on injection. Move views into `view/` and meaningful com
 
 ### R13 — Share loading, error, and empty-state presentation
 
-**Evidence:** [home loading/error widgets](../apps/pm_app/lib/src/home/home_page.dart), line 462; [practice loading/error widgets](../apps/pm_app/lib/src/practice/practice_page.dart), line 813; [history state widgets](../apps/pm_app/lib/src/history/answer_history_page.dart).
+**Evidence:** [home loading/error widgets](../packages/quiz_app/lib/src/home/home_page.dart), line 462; [practice loading/error widgets](../packages/quiz_app/lib/src/practice/practice_page.dart), line 813; [history state widgets](../packages/quiz_app/lib/src/history/answer_history_page.dart).
 
 Three identical loading indicators and near-identical error layouts are maintained separately. History errors show only the raw exception, while the other pages add a localized heading and retry.
 
@@ -244,7 +244,7 @@ Extract a small app-local loading indicator and message panel with message, icon
 
 ### R14 — Centralize theme tokens and answer-status presentation
 
-**Evidence:** [app theme](../apps/pm_app/lib/main.dart); [practice styles](../apps/pm_app/lib/src/practice/practice_page.dart), `_AnswerOptionStyle` and `_AnswerFeedbackStyle`; [progress divider](../apps/pm_app/lib/src/practice/widgets/practice_progress_divider.dart); [drawer styles](../apps/pm_app/lib/src/practice/widgets/question_navigation_drawer.dart); [summary](../apps/pm_app/lib/src/practice_summary/practice_summary_page.dart).
+**Evidence:** [app theme](../apps/pm_app/lib/main.dart); [practice styles](../packages/quiz_app/lib/src/practice/practice_page.dart), `_AnswerOptionStyle` and `_AnswerFeedbackStyle`; [progress divider](../packages/quiz_app/lib/src/practice/widgets/practice_progress_divider.dart); [drawer styles](../packages/quiz_app/lib/src/practice/widgets/question_navigation_drawer.dart); [summary](../packages/quiz_app/lib/src/practice_summary/practice_summary_page.dart).
 
 Success/error colors and container variants recur across home, feedback, history, drawer, and summary. Width 860 and related spacing also recur. Separate status enums and mapping logic describe the same per-session pending/correct/incorrect result. The progress divider currently renders both correct and incorrect completed segments green; that may deliberately mean “answered,” so it must not be silently recolored during extraction.
 
@@ -254,7 +254,7 @@ Create an app theme module with typography, layout constants, and semantic resul
 
 ### R15 — Make state snapshots immutable and equality consistent
 
-**Evidence:** [PracticeLoaded](../apps/pm_app/lib/src/practice/bloc/practice_state.dart), line 48; [PracticeSummary](../packages/pm_questions_bank/lib/src/models/practice_summary.dart); [HomeState](../apps/pm_app/lib/src/home/bloc/home_state.dart); [progress model equality](../packages/quiz_persistence/lib/src/models/question_progress.dart).
+**Evidence:** [PracticeLoaded](../packages/quiz_app/lib/src/practice/bloc/practice_state.dart), line 48; [PracticeSummary](../packages/quiz_app/lib/src/practice/practice_summary.dart); [HomeState](../packages/quiz_app/lib/src/home/bloc/home_state.dart); [progress model equality](../packages/quiz_persistence/lib/src/models/question_progress.dart).
 
 `PracticeLoaded` and `PracticeSummary` accept mutable lists/maps without defensive copying, unlike `Question` and `QuestionProgressSnapshot`. BLoC states have identity equality, while domain models maintain manual equality/hash implementations. Separate supplied counts can disagree with selected answers; review attempts also mean that attempt totals cannot always be derived from the latest-selection map.
 
@@ -264,7 +264,7 @@ Make public snapshots defensively immutable. Define which counts represent attem
 
 ### R16 — Separate answer identity from shuffled presentation
 
-**Evidence:** [PracticeBloc shuffling](../apps/pm_app/lib/src/practice/bloc/practice_bloc.dart), `_questionWithShuffledAnswers`; [practice display mapping](../apps/pm_app/lib/src/practice/practice_page.dart), `_QuestionDisplayOptions` at line 931; [history lookup](../apps/pm_app/lib/src/history/answer_history_page.dart), `_QuestionAnswerTextLookup`; [Question](../packages/pm_questions_bank/lib/src/models/question.dart), `answerFor`.
+**Evidence:** [PracticeBloc shuffling](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart), `_questionWithShuffledAnswers`; [practice display mapping](../packages/quiz_app/lib/src/practice/practice_page.dart), `_QuestionDisplayOptions` at line 931; [history lookup](../packages/quiz_app/lib/src/history/answer_history_page.dart), `_QuestionAnswerTextLookup`; [Question](../packages/quiz_questions/lib/src/models/question.dart), `answerFor`.
 
 Shuffling reconstructs a whole `Question`, requiring every future model field to be copied manually. UI labels use display positions, while persisted answers correctly use canonical option identity. Different widgets implement their own lookup/fallback rules.
 
@@ -274,7 +274,7 @@ Extract a small immutable answer presentation/order model or a named question tr
 
 ### R17 — Add a reusable catalog and validated section metadata
 
-**Evidence:** [loadQuestionsFromBank](../apps/pm_app/lib/src/questions/load_questions.dart); [QuestionBankLoader](../packages/pm_questions_bank/lib/src/loaders/question_bank_loader.dart), sections/path map and `loadSection`; [home state getters](../apps/pm_app/lib/src/home/bloc/home_state.dart); [simulacro sampling](../apps/pm_app/lib/src/questions/draw_simulacro_questions.dart); [compiler section list](../packages/pm_questions_bank/tools/compile_question_assets.dart), line 8.
+**Evidence:** [loadQuestionsFromBank](../packages/quiz_app/lib/src/questions/load_questions.dart); [QuestionBankLoader](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart), sections/path map and `loadSection`; [home state getters](../packages/quiz_app/lib/src/home/bloc/home_state.dart); [simulacro sampling](../packages/quiz_questions/lib/src/exams/draw_exam_questions.dart); [compiler section list](../packages/pm_questions_bank/tools/compile_question_assets.dart), line 8.
 
 The loader recreates decoded/validated models on each load; a new loader is constructed by the default callback. Flutter's string caching does not cache these domain objects. Home/history also recreate indices. Sections are independently listed in the loader, asset-path map, and compiler, and sampling derives supported sections from the Flutter loader.
 
@@ -284,7 +284,7 @@ Introduce a small immutable question catalog with ordered questions, code lookup
 
 ### R18 — Separate pure domain APIs from Flutter and serialization
 
-**Evidence:** [question-bank README](../packages/pm_questions_bank/README.md) calls it Dart-only; [pubspec](../packages/pm_questions_bank/pubspec.yaml) and [loader](../packages/pm_questions_bank/lib/src/loaders/question_bank_loader.dart) depend on Flutter; [primary barrel](../packages/pm_questions_bank/lib/pm_questions_bank.dart) exports models, loader, and parser together; [persistence barrel](../packages/quiz_persistence/lib/quiz_persistence.dart) exposes the database; [summary model](../packages/pm_questions_bank/lib/src/models/practice_summary.dart) belongs to practice results.
+**Evidence:** [question-bank README](../packages/pm_questions_bank/README.md) calls it Dart-only; [pubspec](../packages/pm_questions_bank/pubspec.yaml) and [loader](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart) depend on Flutter; [primary barrel](../packages/pm_questions_bank/lib/pm_questions_bank.dart) exports models, loader, and parser together; [persistence barrel](../packages/quiz_persistence/lib/quiz_persistence.dart) exposes the database; [summary model](../packages/quiz_app/lib/src/practice/practice_summary.dart) belongs to practice results.
 
 Start with accurate documentation and narrow entry points for pure models/parser versus Flutter asset loading. Move `PracticeSummary` to the practice/domain owner. If non-Flutter reuse is needed, split the pure domain from asset and persistence adapters at package level, not just by selective imports. BLoCs can use `package:meta` for annotations instead of importing Flutter foundation once their dependency graph is pure.
 
@@ -294,7 +294,7 @@ Keep JSON parsing/validation at the ingestion boundary and make direct model-con
 
 ### R19 — Make question-asset compilation reproducible
 
-**Evidence:** [compiler](../packages/pm_questions_bank/tools/compile_question_assets.dart); [TXT parser](../packages/pm_questions_bank/lib/src/parsers/question_txt_parser.dart); source directories [root corpus](../pm_260326/) and [packaged corpus](../packages/pm_questions_bank/assets/pm_260326/); [generated JSON](../packages/pm_questions_bank/assets/pm_260326_json/).
+**Evidence:** [compiler](../packages/pm_questions_bank/tools/compile_question_assets.dart); [TXT parser](../packages/quiz_questions/lib/src/parsers/question_text_parser.dart); source directories [root corpus](../pm_260326/) and [packaged corpus](../packages/pm_questions_bank/assets/pm_260326/); [generated JSON](../packages/pm_questions_bank/assets/pm_260326_json/).
 
 The eight root TXT files and their packaged copies are currently byte-identical. There is no documented canonical owner. Compilation relies on the working directory, writes each output before validating later sections, treats a missing non-shuffleable list as empty, and only warns about unmatched override codes. The parser overwrites repeated field labels and errors lack source line numbers.
 
@@ -314,7 +314,7 @@ Before changing the schema, adopt Drift's schema snapshot and migration-testing 
 
 ### R21 — Refactor test organization and asynchronous assertions
 
-**Evidence:** [app widget tests](../apps/pm_app/test/widget_test.dart), 845 lines; [practice BLoC tests](../apps/pm_app/test/src/practice/bloc/practice_bloc_test.dart), repeated `stream.firstWhere` setup; [fake progress store](../apps/pm_app/test/helpers/fake_question_progress_store.dart), duplicated aggregation logic and differing watch behavior.
+**Evidence:** app widget tests, 845 lines; [practice BLoC tests](../packages/quiz_app/test/src/practice/bloc/practice_bloc_test.dart), repeated `stream.firstWhere` setup; [fake progress store](../packages/quiz_app_test/lib/src/fakes/fake_question_progress_store.dart), duplicated aggregation logic and differing watch behavior.
 
 Split widget scenarios into home, practice, history, settings, and summary suites, retaining a small set of full-app journeys. Provide a `pumpApp` harness for localization/theme/providers. Use fresh fixture builders and explicit seeded randomness when order matters. Use `bloc_test` for ordinary emission assertions and private controlled fakes for races and failures. Retain `Completer` where exact ordering is the subject of the test. [bloc_test](https://pub.dev/packages/bloc_test).
 
@@ -344,7 +344,7 @@ Public storage interfaces need contracts for initial stream emission, ordering, 
 
 ### R24 — Finish localization, semantics, and responsive layout cleanup
 
-**Evidence:** [app-bar localization](../apps/pm_app/lib/src/practice/widgets/practice_page_app_bar.dart), literal `Por Repasar` at line 179; [Spanish ARB](../apps/pm_app/lib/l10n/app_es.arb); [history formatting](../apps/pm_app/lib/src/history/answer_history_page.dart); [practice answer layout](../apps/pm_app/lib/src/practice/practice_page.dart), absolute left alignment and unflexed feedback title; [question header](../apps/pm_app/lib/src/practice/widgets/practice_question_header.dart).
+**Evidence:** [app-bar localization](../packages/quiz_app/lib/src/practice/widgets/practice_page_app_bar.dart), literal `Por Repasar` at line 179; [Spanish ARB](../packages/quiz_app/lib/l10n/app_es.arb); [history formatting](../packages/quiz_app/lib/src/history/answer_history_page.dart); [practice answer layout](../packages/quiz_app/lib/src/practice/practice_page.dart), absolute left alignment and unflexed feedback title; [question header](../packages/quiz_app/lib/src/practice/widgets/practice_question_header.dart).
 
 Use the existing localization generation for the review title and new failures. Keep locale formatting in one presentation helper; prefer locale-aware date/time formats where product requirements permit, and define local/UTC conversion before grouping dates. Use named insets and directional alignment when the position follows text direction. Spanish is the sole current locale, so full RTL support is conditional; the inexpensive directional choices can be made during touched-widget cleanup. [VGV localization](https://engineering.verygood.ventures/development/internationalization/localization/), [directionality](https://engineering.verygood.ventures/development/internationalization/text_directionality/).
 
@@ -354,7 +354,7 @@ Inspect question headers, feedback rows, score pills, and footer actions with na
 
 ### R25 — Centralize app metadata and build configuration
 
-**Evidence:** [settings version constant](../apps/pm_app/lib/src/settings/settings_page.dart), line 8; [app manifest](../apps/pm_app/pubspec.yaml), version `1.0.0+1`; [web manifest](../apps/pm_app/web/manifest.json), template name/description/colors; [Android build configuration](../apps/pm_app/android/app/build.gradle.kts), placeholder application ID and debug signing for release.
+**Evidence:** [settings version constant](../packages/quiz_app/lib/src/settings/settings_page.dart), line 8; [app manifest](../apps/pm_app/pubspec.yaml), version `1.0.0+1`; [web manifest](../apps/pm_app/web/manifest.json), template name/description/colors; [Android build configuration](../apps/pm_app/android/app/build.gradle.kts), placeholder application ID and debug signing for release.
 
 Read built application metadata through `package_info_plus` behind an injected app-info value, or use one generated build metadata source if already supplied by the release process. Avoid manually copying the pubspec version into UI. Test with injected metadata and verify the selected plugin's platform/toolchain requirements when implementing. [package_info_plus](https://pub.dev/packages/package_info_plus).
 
@@ -364,7 +364,7 @@ Replace template branding and establish the real Android identifier/signing conf
 
 ### R26 — Bound work on large histories and long practice sessions
 
-**Evidence:** [Drift history query](../packages/quiz_persistence/lib/src/stores/drift_question_progress_store.dart), `_answerHistorySelect`; [history grouping](../apps/pm_app/lib/src/history/answer_history_page.dart); [filtered navigation](../apps/pm_app/lib/src/practice/bloc/practice_bloc.dart), `_nextFilteredState`; [home getters](../apps/pm_app/lib/src/home/bloc/home_state.dart); [question drawer](../apps/pm_app/lib/src/practice/widgets/question_navigation_drawer.dart).
+**Evidence:** [Drift history query](../packages/quiz_persistence/lib/src/stores/drift_question_progress_store.dart), `_answerHistorySelect`; [history grouping](../packages/quiz_app/lib/src/history/answer_history_page.dart); [filtered navigation](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart), `_nextFilteredState`; [home getters](../packages/quiz_app/lib/src/home/bloc/home_state.dart); [question drawer](../packages/quiz_app/lib/src/practice/widgets/question_navigation_drawer.dart).
 
 History loads every attempt and regroups them on updates. Home counts repeatedly reconstruct code sets. Filtered navigation performs repeated `indexOf` searches, which can become quadratic. The drawer eagerly builds every tile with a `GlobalKey`; it is currently limited to simulacro mode, typically only 30 questions, so this is low priority.
 

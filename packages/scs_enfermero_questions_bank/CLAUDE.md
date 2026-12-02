@@ -8,6 +8,8 @@ See [README.md](README.md) for the source, format and known quirks. Rules:
   SCS list is a new edition folder and a new code prefix.
 - **Positional options**: if an option refers to the others, add its question to
   `non_shuffleable.txt`.
-- **Pure Dart** for now; no app depends on this package.
+- **Never edit the JSON**: run `fvm dart run tools/compile_question_assets.dart`.
+- **Pure Dart**: only content, manifest and compiler command. Parsing, loading and
+  compiling live in `quiz_questions`.
 
 Check: `fvm exec ../../tool/verify.sh --only packages/scs_enfermero_questions_bank`.

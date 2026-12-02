@@ -22,7 +22,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 119"
+    "reference": "Ley 16/1987, art. 119"
   },
   {
     "code": "1F01002",
@@ -47,7 +47,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 159"
+    "reference": "RD 1211/1990, art. 159"
   },
   {
     "code": "1F01003",
@@ -72,7 +72,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 119"
+    "reference": "Ley 16/1987, art. 119"
   },
   {
     "code": "1F01004",
@@ -97,7 +97,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 5"
+    "reference": "Ley 15/2009, art. 5"
   },
   {
     "code": "1F01005",
@@ -122,7 +122,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 159"
+    "reference": "RD 1211/1990, art. 159"
   },
   {
     "code": "1F01006",
@@ -147,7 +147,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 54"
+    "reference": "Ley 16/1987, art. 54"
   },
   {
     "code": "1F01007",
@@ -172,7 +172,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 6"
+    "reference": "Ley 15/2009, art. 6"
   },
   {
     "code": "1F01008",
@@ -197,7 +197,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 119"
+    "reference": "Ley 16/1987, art. 119"
   },
   {
     "code": "1F01009",
@@ -222,7 +222,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 133"
+    "reference": "Ley 16/1987, art. 133"
   },
   {
     "code": "1F01010",
@@ -247,7 +247,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 178"
+    "reference": "RD 1211/1990, art. 178"
   },
   {
     "code": "1F01011",
@@ -272,7 +272,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 176"
+    "reference": "RD 1211/1990, art. 176"
   },
   {
     "code": "1F01012",
@@ -297,7 +297,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 176"
+    "reference": "RD 1211/1990, art. 176"
   },
   {
     "code": "1F01013",
@@ -322,7 +322,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 178",
+    "reference": "RD 1211/1990, art. 178",
     "shuffleable": false
   },
   {
@@ -348,7 +348,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 176"
+    "reference": "RD 1211/1990, art. 176"
   },
   {
     "code": "1F01015",
@@ -373,7 +373,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 133"
+    "reference": "Ley 16/1987, art. 133"
   },
   {
     "code": "1F01016",
@@ -398,7 +398,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 176",
+    "reference": "RD 1211/1990, art. 176",
     "shuffleable": false
   },
   {
@@ -424,7 +424,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 47"
+    "reference": "Ley 16/1987, art. 47"
   },
   {
     "code": "1F01018",
@@ -449,7 +449,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, Anexo II,4"
+    "reference": "RD 1211/1990, Anexo II,4"
   },
   {
     "code": "1F01019",
@@ -474,7 +474,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 111"
+    "reference": "RD 1211/1990, art. 111"
   },
   {
     "code": "1F01020",
@@ -499,7 +499,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, Anexo II,1"
+    "reference": "RD 1211/1990, Anexo II,1"
   },
   {
     "code": "1F01021",
@@ -524,7 +524,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 113"
+    "reference": "RD 1211/1990, art. 113"
   },
   {
     "code": "1F01022",
@@ -549,7 +549,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, Anexo II,1"
+    "reference": "RD 1211/1990, Anexo II,1"
   },
   {
     "code": "1F01023",
@@ -574,7 +574,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 46; Reglamento Comunitario (CE)1071/2009, art. 7"
+    "reference": "Ley 16/1987, art. 46; Reglamento Comunitario (CE)1071/2009, art. 7"
   },
   {
     "code": "1F01024",
@@ -599,7 +599,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 121",
+    "reference": "RD 1211/1990, art. 121",
     "shuffleable": false
   },
   {
@@ -625,7 +625,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, Anexo II,1"
+    "reference": "RD 1211/1990, Anexo II,1"
   },
   {
     "code": "1F01026",
@@ -650,7 +650,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 113"
+    "reference": "RD 1211/1990, art. 113"
   },
   {
     "code": "1F01027",
@@ -675,7 +675,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 133"
+    "reference": "Ley 16/1987, art. 133"
   },
   {
     "code": "1F01028",
@@ -700,7 +700,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 1071/2009, art. 8"
+    "reference": "Reglamento Comunitario (CE) 1071/2009, art. 8"
   },
   {
     "code": "1F01029",
@@ -725,7 +725,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 1071/2009, art. 1"
+    "reference": "Reglamento Comunitario (CE) 1071/2009, art. 1"
   },
   {
     "code": "1F01030",
@@ -750,7 +750,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 1071/2009, art. 1"
+    "reference": "Reglamento Comunitario (CE) 1071/2009, art. 1"
   },
   {
     "code": "1F01031",
@@ -775,7 +775,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 1071/2009, art. 3",
+    "reference": "Reglamento Comunitario (CE) 1071/2009, art. 3",
     "shuffleable": false
   },
   {
@@ -801,7 +801,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, Anexo II,1",
+    "reference": "RD 1211/1990, Anexo II,1",
     "shuffleable": false
   },
   {
@@ -827,7 +827,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 43"
+    "reference": "Ley 16/1987, art. 43"
   },
   {
     "code": "1F01034",
@@ -852,7 +852,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 46"
+    "reference": "Ley 16/1987, art. 46"
   },
   {
     "code": "1F01035",
@@ -877,7 +877,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 46",
+    "reference": "Ley 16/1987, art. 46",
     "shuffleable": false
   },
   {
@@ -903,7 +903,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 43; Reglamento Comunitario (CE)1071/2009, art. 1"
+    "reference": "Ley 16/1987, art. 43; Reglamento Comunitario (CE)1071/2009, art. 1"
   },
   {
     "code": "1F01037",
@@ -928,7 +928,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 47"
+    "reference": "Ley 16/1987, art. 47"
   },
   {
     "code": "1F01038",
@@ -953,7 +953,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 43"
+    "reference": "Ley 16/1987, art. 43"
   },
   {
     "code": "1F01039",
@@ -978,7 +978,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 115"
+    "reference": "RD 1211/1990, art. 115"
   },
   {
     "code": "1F01040",
@@ -1003,7 +1003,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 45"
+    "reference": "Ley 16/1987, art. 45"
   },
   {
     "code": "1F01041",
@@ -1028,7 +1028,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 45"
+    "reference": "Ley 16/1987, art. 45"
   },
   {
     "code": "1F01042",
@@ -1053,7 +1053,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 43"
+    "reference": "Ley 16/1987, art. 43"
   },
   {
     "code": "1F01043",
@@ -1078,7 +1078,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 178"
+    "reference": "RD 1211/1990, art. 178"
   },
   {
     "code": "1F01044",
@@ -1103,7 +1103,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 43",
+    "reference": "Ley 16/1987, art. 43",
     "shuffleable": false
   },
   {
@@ -1129,7 +1129,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 111"
+    "reference": "RD 1211/1990, art. 111"
   },
   {
     "code": "1F01046",
@@ -1154,7 +1154,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 33"
+    "reference": "Ley 16/1987, art. 33"
   },
   {
     "code": "1F01047",
@@ -1179,7 +1179,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 33"
+    "reference": "Ley 16/1987, art. 33"
   },
   {
     "code": "1F01048",
@@ -1204,7 +1204,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 33"
+    "reference": "Ley 16/1987, art. 33"
   },
   {
     "code": "1F01049",
@@ -1229,7 +1229,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 35"
+    "reference": "Ley 16/1987, art. 35"
   },
   {
     "code": "1F01050",
@@ -1254,7 +1254,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 138"
+    "reference": "Ley 16/1987, art. 138"
   },
   {
     "code": "1F01051",
@@ -1279,7 +1279,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 138"
+    "reference": "Ley 16/1987, art. 138"
   },
   {
     "code": "1F01052",
@@ -1304,7 +1304,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 139"
+    "reference": "Ley 16/1987, art. 139"
   },
   {
     "code": "1F01053",
@@ -1329,7 +1329,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 140"
+    "reference": "Ley 16/1987, art. 140"
   },
   {
     "code": "1F01054",
@@ -1354,7 +1354,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 140"
+    "reference": "Ley 16/1987, art. 140"
   },
   {
     "code": "1F01055",
@@ -1379,7 +1379,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 140"
+    "reference": "Ley 16/1987, art. 140"
   },
   {
     "code": "1F01056",
@@ -1404,7 +1404,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 140"
+    "reference": "Ley 16/1987, art. 140"
   },
   {
     "code": "1F01057",
@@ -1429,7 +1429,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 138"
+    "reference": "Ley 16/1987, art. 138"
   },
   {
     "code": "1F01058",
@@ -1454,7 +1454,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 140"
+    "reference": "Ley 16/1987, art. 140"
   },
   {
     "code": "1F01059",
@@ -1479,7 +1479,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 140"
+    "reference": "Ley 16/1987, art. 140"
   },
   {
     "code": "1F01060",
@@ -1504,7 +1504,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 146"
+    "reference": "Ley 16/1987, art. 146"
   },
   {
     "code": "1F01061",
@@ -1529,7 +1529,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 138"
+    "reference": "Ley 16/1987, art. 138"
   },
   {
     "code": "1F01062",
@@ -1554,7 +1554,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 141"
+    "reference": "Ley 16/1987, art. 141"
   },
   {
     "code": "1F01063",
@@ -1579,7 +1579,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 141"
+    "reference": "Ley 16/1987, art. 141"
   },
   {
     "code": "1F01064",
@@ -1604,7 +1604,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 146"
+    "reference": "Ley 16/1987, art. 146"
   },
   {
     "code": "1F01065",
@@ -1629,7 +1629,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 141"
+    "reference": "Ley 16/1987, art. 141"
   },
   {
     "code": "1F01066",
@@ -1654,7 +1654,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 140"
+    "reference": "Ley 16/1987, art. 140"
   },
   {
     "code": "1F01067",
@@ -1679,7 +1679,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 197.45"
+    "reference": "RD 1211/1990, art. 197.45"
   },
   {
     "code": "1F01068",
@@ -1704,7 +1704,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 140"
+    "reference": "Ley 16/1987, art. 140"
   },
   {
     "code": "1F01069",
@@ -1729,7 +1729,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 143"
+    "reference": "Ley 16/1987, art. 143"
   },
   {
     "code": "1F01070",
@@ -1754,7 +1754,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 143"
+    "reference": "Ley 16/1987, art. 143"
   },
   {
     "code": "1F01071",
@@ -1779,7 +1779,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 143"
+    "reference": "Ley 16/1987, art. 143"
   },
   {
     "code": "1F01072",
@@ -1804,7 +1804,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, Anexo I,A"
+    "reference": "RD 1211/1990, Anexo I,A"
   },
   {
     "code": "1F01073",
@@ -1829,7 +1829,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 145",
+    "reference": "Ley 16/1987, art. 145",
     "shuffleable": false
   },
   {
@@ -1855,7 +1855,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 146"
+    "reference": "Ley 16/1987, art. 146"
   },
   {
     "code": "1F01075",
@@ -1880,7 +1880,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 146"
+    "reference": "Ley 16/1987, art. 146"
   },
   {
     "code": "1F01076",
@@ -1905,7 +1905,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 140"
+    "reference": "Ley 16/1987, art. 140"
   },
   {
     "code": "1F01077",
@@ -1930,7 +1930,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 140"
+    "reference": "Ley 16/1987, art. 140"
   },
   {
     "code": "1F01078",
@@ -1955,7 +1955,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 133"
+    "reference": "Ley 16/1987, art. 133"
   },
   {
     "code": "1F01079",
@@ -1980,7 +1980,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 140",
+    "reference": "Ley 16/1987, art. 140",
     "shuffleable": false
   },
   {
@@ -2006,7 +2006,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 1"
+    "reference": "Ley 16/1987, art. 1"
   },
   {
     "code": "1F01081",
@@ -2031,7 +2031,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 47"
+    "reference": "Ley 16/1987, art. 47"
   },
   {
     "code": "1F01082",
@@ -2056,7 +2056,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 133"
+    "reference": "Ley 16/1987, art. 133"
   },
   {
     "code": "1F01083",
@@ -2081,7 +2081,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 111"
+    "reference": "RD 1211/1990, art. 111"
   },
   {
     "code": "1F01084",
@@ -2106,7 +2106,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 111"
+    "reference": "RD 1211/1990, art. 111"
   },
   {
     "code": "1F01085",
@@ -2131,7 +2131,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 47"
+    "reference": "Ley 16/1987, art. 47"
   },
   {
     "code": "1F01086",
@@ -2156,7 +2156,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 46"
+    "reference": "Ley 16/1987, art. 46"
   },
   {
     "code": "1F01087",
@@ -2181,7 +2181,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 47"
+    "reference": "Ley 16/1987, art. 47"
   },
   {
     "code": "1F01088",
@@ -2206,7 +2206,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 116"
+    "reference": "RD 1211/1990, art. 116"
   },
   {
     "code": "1F01089",
@@ -2231,7 +2231,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 47"
+    "reference": "Ley 16/1987, art. 47"
   },
   {
     "code": "1F01090",
@@ -2256,7 +2256,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 111"
+    "reference": "RD 1211/1990, art. 111"
   },
   {
     "code": "1F01091",
@@ -2281,7 +2281,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 47",
+    "reference": "Ley 16/1987, art. 47",
     "shuffleable": false
   },
   {
@@ -2307,7 +2307,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 46",
+    "reference": "Ley 16/1987, art. 46",
     "shuffleable": false
   },
   {
@@ -2333,7 +2333,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 138",
+    "reference": "Ley 16/1987, art. 138",
     "shuffleable": false
   },
   {
@@ -2359,7 +2359,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 143"
+    "reference": "Ley 16/1987, art. 143"
   },
   {
     "code": "1F01095",
@@ -2384,7 +2384,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 143"
+    "reference": "Ley 16/1987, art. 143"
   },
   {
     "code": "1F01096",
@@ -2409,7 +2409,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 143"
+    "reference": "Ley 16/1987, art. 143"
   },
   {
     "code": "1F01097",
@@ -2434,7 +2434,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 146"
+    "reference": "Ley 16/1987, art. 146"
   },
   {
     "code": "1F01098",
@@ -2459,7 +2459,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 140"
+    "reference": "Ley 16/1987, art. 140"
   },
   {
     "code": "1F01099",
@@ -2484,7 +2484,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 141"
+    "reference": "Ley 16/1987, art. 141"
   },
   {
     "code": "1F01100",
@@ -2509,7 +2509,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 142"
+    "reference": "Ley 16/1987, art. 142"
   },
   {
     "code": "1F01101",
@@ -2534,7 +2534,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 33",
+    "reference": "Ley 16/1987, art. 33",
     "shuffleable": false
   },
   {
@@ -2560,7 +2560,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 115"
+    "reference": "RD 1211/1990, art. 115"
   },
   {
     "code": "1F01103",
@@ -2585,7 +2585,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 140"
+    "reference": "Ley 16/1987, art. 140"
   },
   {
     "code": "1F01104",
@@ -2610,7 +2610,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 113"
+    "reference": "RD 1211/1990, art. 113"
   },
   {
     "code": "1F01105",
@@ -2635,7 +2635,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 202",
+    "reference": "RD 1211/1990, art. 202",
     "shuffleable": false
   },
   {
@@ -2661,7 +2661,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 133"
+    "reference": "Ley 16/1987, art. 133"
   },
   {
     "code": "1F01107",
@@ -2686,7 +2686,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 121",
+    "reference": "RD 1211/1990, art. 121",
     "shuffleable": false
   },
   {
@@ -2712,7 +2712,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 215"
+    "reference": "RD 1211/1990, art. 215"
   },
   {
     "code": "1F01109",
@@ -2737,7 +2737,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 176"
+    "reference": "RD 1211/1990, art. 176"
   },
   {
     "code": "1F01110",
@@ -2762,7 +2762,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 116"
+    "reference": "RD 1211/1990, art. 116"
   },
   {
     "code": "1F01111",
@@ -2787,7 +2787,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 116"
+    "reference": "RD 1211/1990, art. 116"
   },
   {
     "code": "1F01112",
@@ -2812,7 +2812,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 145; Ley 40/2015, art. 30"
+    "reference": "Ley 16/1987, art. 145; Ley 40/2015, art. 30"
   },
   {
     "code": "1F01113",
@@ -2837,7 +2837,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 145; Ley 40/2015, art. 30"
+    "reference": "Ley 16/1987, art. 145; Ley 40/2015, art. 30"
   },
   {
     "code": "1F01114",
@@ -2862,7 +2862,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 145; Ley 40/2015, art. 30"
+    "reference": "Ley 16/1987, art. 145; Ley 40/2015, art. 30"
   },
   {
     "code": "1F01115",
@@ -2887,7 +2887,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, Anexo I,A"
+    "reference": "RD 1211/1990, Anexo I,A"
   },
   {
     "code": "1F01116",
@@ -2912,7 +2912,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 202",
+    "reference": "RD 1211/1990, art. 202",
     "shuffleable": false
   },
   {
@@ -2938,7 +2938,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 202"
+    "reference": "RD 1211/1990, art. 202"
   },
   {
     "code": "1F01118",
@@ -2963,7 +2963,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 121",
+    "reference": "RD 1211/1990, art. 121",
     "shuffleable": false
   },
   {
@@ -2989,7 +2989,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 120"
+    "reference": "RD 1211/1990, art. 120"
   },
   {
     "code": "1F01120",
@@ -3014,7 +3014,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 111"
+    "reference": "RD 1211/1990, art. 111"
   },
   {
     "code": "1F01121",
@@ -3039,7 +3039,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 205"
+    "reference": "RD 1211/1990, art. 205"
   },
   {
     "code": "1F01122",
@@ -3064,7 +3064,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 33"
+    "reference": "Ley 16/1987, art. 33"
   },
   {
     "code": "1F01123",
@@ -3089,7 +3089,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 116",
+    "reference": "RD 1211/1990, art. 116",
     "shuffleable": false
   },
   {
@@ -3115,7 +3115,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 112"
+    "reference": "RD 1211/1990, art. 112"
   },
   {
     "code": "1F01125",
@@ -3140,7 +3140,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 210"
+    "reference": "RD 1211/1990, art. 210"
   },
   {
     "code": "1F01126",
@@ -3165,7 +3165,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 179"
+    "reference": "RD 1211/1990, art. 179"
   },
   {
     "code": "1F01127",
@@ -3190,7 +3190,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 116"
+    "reference": "RD 1211/1990, art. 116"
   },
   {
     "code": "1F01128",
@@ -3215,7 +3215,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 33"
+    "reference": "Ley 16/1987, art. 33"
   },
   {
     "code": "1F01129",
@@ -3240,7 +3240,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 211"
+    "reference": "RD 1211/1990, art. 211"
   },
   {
     "code": "1F01130",
@@ -3265,7 +3265,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 54",
+    "reference": "Ley 16/1987, art. 54",
     "shuffleable": false
   },
   {
@@ -3291,7 +3291,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 116"
+    "reference": "RD 1211/1990, art. 116"
   },
   {
     "code": "1F01132",
@@ -3316,7 +3316,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 33",
+    "reference": "Ley 16/1987, art. 33",
     "shuffleable": false
   },
   {
@@ -3342,7 +3342,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 116"
+    "reference": "RD 1211/1990, art. 116"
   },
   {
     "code": "1F01134",
@@ -3367,7 +3367,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 121"
+    "reference": "RD 1211/1990, art. 121"
   },
   {
     "code": "1F01135",
@@ -3392,7 +3392,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 207"
+    "reference": "RD 1211/1990, art. 207"
   },
   {
     "code": "1F01136",
@@ -3417,7 +3417,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 117"
+    "reference": "RD 1211/1990, art. 117"
   },
   {
     "code": "1F01137",
@@ -3442,7 +3442,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 117"
+    "reference": "RD 1211/1990, art. 117"
   },
   {
     "code": "1F01138",
@@ -3467,7 +3467,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, Anexo I,A"
+    "reference": "RD 1211/1990, Anexo I,A"
   },
   {
     "code": "1F01139",
@@ -3492,7 +3492,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, Anexo I,C"
+    "reference": "RD 1211/1990, Anexo I,C"
   },
   {
     "code": "1F01140",
@@ -3517,7 +3517,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, Anexo I,B"
+    "reference": "RD 1211/1990, Anexo I,B"
   },
   {
     "code": "1F01141",
@@ -3542,7 +3542,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 110; RD 1211/1990, art. 38; RD 1211/1990, art. 39",
+    "reference": "RD 1211/1990, art. 110; RD 1211/1990, art. 38; RD 1211/1990, art. 39",
     "shuffleable": false
   },
   {
@@ -3568,7 +3568,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 118"
+    "reference": "RD 1211/1990, art. 118"
   },
   {
     "code": "1F01143",
@@ -3593,7 +3593,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 116"
+    "reference": "RD 1211/1990, art. 116"
   },
   {
     "code": "1F01144",
@@ -3618,7 +3618,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 116"
+    "reference": "RD 1211/1990, art. 116"
   },
   {
     "code": "1F01145",
@@ -3643,7 +3643,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 119"
+    "reference": "Ley 16/1987, art. 119"
   },
   {
     "code": "1F01146",
@@ -3668,7 +3668,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 6"
+    "reference": "Ley 15/2009, art. 6"
   },
   {
     "code": "1F01147",
@@ -3693,7 +3693,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 6"
+    "reference": "Ley 15/2009, art. 6"
   },
   {
     "code": "1F01148",
@@ -3718,7 +3718,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 119"
+    "reference": "Ley 16/1987, art. 119"
   },
   {
     "code": "1F01149",
@@ -3743,7 +3743,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 119"
+    "reference": "Ley 16/1987, art. 119"
   },
   {
     "code": "1F01150",
@@ -3768,7 +3768,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 137; RD 1211/1990, art. 180"
+    "reference": "Ley 16/1987, art. 137; RD 1211/1990, art. 180"
   },
   {
     "code": "1F01151",
@@ -3793,7 +3793,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 1071/2009, art. 3",
+    "reference": "Reglamento Comunitario (CE) 1071/2009, art. 3",
     "shuffleable": false
   },
   {
@@ -3819,7 +3819,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 113"
+    "reference": "RD 1211/1990, art. 113"
   },
   {
     "code": "1F01153",
@@ -3844,7 +3844,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 111"
+    "reference": "RD 1211/1990, art. 111"
   },
   {
     "code": "1F01154",
@@ -3869,7 +3869,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 115",
+    "reference": "RD 1211/1990, art. 115",
     "shuffleable": false
   },
   {
@@ -3895,7 +3895,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 46"
+    "reference": "Ley 16/1987, art. 46"
   },
   {
     "code": "1F01156",
@@ -3920,7 +3920,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 137"
+    "reference": "Ley 16/1987, art. 137"
   },
   {
     "code": "1F01157",
@@ -3945,7 +3945,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 141"
+    "reference": "Ley 16/1987, art. 141"
   },
   {
     "code": "1F02001",
@@ -3970,7 +3970,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley Orgánica 5/1987, art. 5"
+    "reference": "Ley Orgánica 5/1987, art. 5"
   },
   {
     "code": "1F02002",
@@ -3995,7 +3995,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 91"
+    "reference": "Ley 16/1987, art. 91"
   },
   {
     "code": "1F02003",
@@ -4020,7 +4020,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 91"
+    "reference": "Ley 16/1987, art. 91"
   },
   {
     "code": "1F02004",
@@ -4045,7 +4045,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 91"
+    "reference": "Ley 16/1987, art. 91"
   },
   {
     "code": "1F02005",
@@ -4070,7 +4070,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 44"
+    "reference": "RD 1211/1990, art. 44"
   },
   {
     "code": "1F02006",
@@ -4095,7 +4095,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 103"
+    "reference": "Ley 16/1987, art. 103"
   },
   {
     "code": "1F02007",
@@ -4120,7 +4120,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 42"
+    "reference": "Ley 16/1987, art. 42"
   },
   {
     "code": "1F02008",
@@ -4145,7 +4145,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 33"
+    "reference": "RD 1211/1990, art. 33"
   },
   {
     "code": "1F02009",
@@ -4170,7 +4170,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 101"
+    "reference": "Ley 16/1987, art. 101"
   },
   {
     "code": "1F02010",
@@ -4195,7 +4195,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 103"
+    "reference": "Ley 16/1987, art. 103"
   },
   {
     "code": "1F02011",
@@ -4220,7 +4220,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 33; RD 1211/1990, art. 155"
+    "reference": "RD 1211/1990, art. 33; RD 1211/1990, art. 155"
   },
   {
     "code": "1F02012",
@@ -4245,7 +4245,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 33"
+    "reference": "RD 1211/1990, art. 33"
   },
   {
     "code": "1F02013",
@@ -4270,7 +4270,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 103"
+    "reference": "Ley 16/1987, art. 103"
   },
   {
     "code": "1F02014",
@@ -4295,7 +4295,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 33"
+    "reference": "RD 1211/1990, art. 33"
   },
   {
     "code": "1F02015",
@@ -4320,7 +4320,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 33"
+    "reference": "RD 1211/1990, art. 33"
   },
   {
     "code": "1F02016",
@@ -4345,7 +4345,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 33"
+    "reference": "RD 1211/1990, art. 33"
   },
   {
     "code": "1F02017",
@@ -4370,7 +4370,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 155"
+    "reference": "RD 1211/1990, art. 155"
   },
   {
     "code": "1F02018",
@@ -4395,7 +4395,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 33"
+    "reference": "RD 1211/1990, art. 33"
   },
   {
     "code": "1F02019",
@@ -4420,7 +4420,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 33"
+    "reference": "RD 1211/1990, art. 33"
   },
   {
     "code": "1F02020",
@@ -4445,7 +4445,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 42"
+    "reference": "Ley 16/1987, art. 42"
   },
   {
     "code": "1F02021",
@@ -4470,7 +4470,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 51; RD 1211/1990, art. 53"
+    "reference": "RD 1211/1990, art. 51; RD 1211/1990, art. 53"
   },
   {
     "code": "1F02022",
@@ -4495,7 +4495,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 53"
+    "reference": "Ley 16/1987, art. 53"
   },
   {
     "code": "1F02023",
@@ -4520,7 +4520,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 53"
+    "reference": "Ley 16/1987, art. 53"
   },
   {
     "code": "1F02024",
@@ -4545,7 +4545,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Resolución D.G. Transporte Terrestre 03/12/2018, Primero"
+    "reference": "Resolución D.G. Transporte Terrestre 03/12/2018, Primero"
   },
   {
     "code": "1F02025",
@@ -4570,7 +4570,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Resolución D.G. Transporte Terrestre 03/12/2018, Primero"
+    "reference": "Resolución D.G. Transporte Terrestre 03/12/2018, Primero"
   },
   {
     "code": "1F02026",
@@ -4595,7 +4595,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Resolución D.G. Transporte Terrestre 03/12/2018, Primero"
+    "reference": "Resolución D.G. Transporte Terrestre 03/12/2018, Primero"
   },
   {
     "code": "1F02027",
@@ -4620,7 +4620,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 43"
+    "reference": "Ley 16/1987, art. 43"
   },
   {
     "code": "1F02028",
@@ -4645,7 +4645,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Resolución D.G. Transporte Terrestre 03/12/2018, Primero"
+    "reference": "Resolución D.G. Transporte Terrestre 03/12/2018, Primero"
   },
   {
     "code": "1F02029",
@@ -4670,7 +4670,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Resolución D.G. Transporte Terrestre 03/12/2018, Primero"
+    "reference": "Resolución D.G. Transporte Terrestre 03/12/2018, Primero"
   },
   {
     "code": "1F02030",
@@ -4695,7 +4695,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 54"
+    "reference": "Ley 16/1987, art. 54"
   },
   {
     "code": "1F02031",
@@ -4720,7 +4720,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 43"
+    "reference": "Ley 16/1987, art. 43"
   },
   {
     "code": "1F02032",
@@ -4745,7 +4745,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 43"
+    "reference": "Ley 16/1987, art. 43"
   },
   {
     "code": "1F02033",
@@ -4770,7 +4770,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 37"
+    "reference": "RD 1211/1990, art. 37"
   },
   {
     "code": "1F02034",
@@ -4795,7 +4795,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 42"
+    "reference": "Ley 16/1987, art. 42"
   },
   {
     "code": "1F02035",
@@ -4820,7 +4820,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 38"
+    "reference": "RD 1211/1990, art. 38"
   },
   {
     "code": "1F02036",
@@ -4845,7 +4845,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 43"
+    "reference": "Ley 16/1987, art. 43"
   },
   {
     "code": "1F02037",
@@ -4870,7 +4870,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 54"
+    "reference": "Ley 16/1987, art. 54"
   },
   {
     "code": "1F02038",
@@ -4895,7 +4895,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 38"
+    "reference": "RD 1211/1990, art. 38"
   },
   {
     "code": "1F02039",
@@ -4920,7 +4920,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 37"
+    "reference": "RD 1211/1990, art. 37"
   },
   {
     "code": "1F02040",
@@ -4945,7 +4945,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 43"
+    "reference": "Ley 16/1987, art. 43"
   },
   {
     "code": "1F02041",
@@ -4970,7 +4970,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 43"
+    "reference": "Ley 16/1987, art. 43"
   },
   {
     "code": "1F02042",
@@ -4995,7 +4995,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 41",
+    "reference": "RD 1211/1990, art. 41",
     "shuffleable": false
   },
   {
@@ -5021,7 +5021,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 40",
+    "reference": "RD 1211/1990, art. 40",
     "shuffleable": false
   },
   {
@@ -5047,7 +5047,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 43"
+    "reference": "Ley 16/1987, art. 43"
   },
   {
     "code": "1F02045",
@@ -5072,7 +5072,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 43"
+    "reference": "Ley 16/1987, art. 43"
   },
   {
     "code": "1F02046",
@@ -5097,7 +5097,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 43; Ley 16/1987, art. 51",
+    "reference": "Ley 16/1987, art. 43; Ley 16/1987, art. 51",
     "shuffleable": false
   },
   {
@@ -5123,7 +5123,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 51"
+    "reference": "Ley 16/1987, art. 51"
   },
   {
     "code": "1F02048",
@@ -5148,7 +5148,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 42"
+    "reference": "RD 1211/1990, art. 42"
   },
   {
     "code": "1F02049",
@@ -5173,7 +5173,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 42"
+    "reference": "RD 1211/1990, art. 42"
   },
   {
     "code": "1F02050",
@@ -5198,7 +5198,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Ley 26/2020, art. 26; Resolución D.G. Transporte Terrestre 03/12/2018, Primero; Resolución D.G. Transporte Terrestre 03/12/2018, Segundo"
+    "reference": "RD Ley 26/2020, art. 26; Resolución D.G. Transporte Terrestre 03/12/2018, Primero; Resolución D.G. Transporte Terrestre 03/12/2018, Segundo"
   },
   {
     "code": "1F02051",
@@ -5223,7 +5223,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Resolución D.G. Transporte Terrestre 03/12/2018, Primero"
+    "reference": "Resolución D.G. Transporte Terrestre 03/12/2018, Primero"
   },
   {
     "code": "1F02052",
@@ -5248,7 +5248,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 42"
+    "reference": "RD 1211/1990, art. 42"
   },
   {
     "code": "1F02053",
@@ -5273,7 +5273,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 51",
+    "reference": "Ley 16/1987, art. 51",
     "shuffleable": false
   },
   {
@@ -5299,7 +5299,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 43; Ley 16/1987, art. 52"
+    "reference": "Ley 16/1987, art. 43; Ley 16/1987, art. 52"
   },
   {
     "code": "1F02055",
@@ -5324,7 +5324,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 51"
+    "reference": "Ley 16/1987, art. 51"
   },
   {
     "code": "1F02056",
@@ -5349,7 +5349,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 42"
+    "reference": "RD 1211/1990, art. 42"
   },
   {
     "code": "1F02057",
@@ -5374,7 +5374,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 42; RD 1211/1990, art. 158"
+    "reference": "RD 1211/1990, art. 42; RD 1211/1990, art. 158"
   },
   {
     "code": "1F02058",
@@ -5399,7 +5399,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 44"
+    "reference": "RD 1211/1990, art. 44"
   },
   {
     "code": "1F02059",
@@ -5424,7 +5424,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 44"
+    "reference": "RD 1211/1990, art. 44"
   },
   {
     "code": "1F02060",
@@ -5449,7 +5449,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 44"
+    "reference": "RD 1211/1990, art. 44"
   },
   {
     "code": "1F02061",
@@ -5474,7 +5474,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 44"
+    "reference": "RD 1211/1990, art. 44"
   },
   {
     "code": "1F02062",
@@ -5499,7 +5499,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 45; RD 1211/1990, art. 109"
+    "reference": "RD 1211/1990, art. 45; RD 1211/1990, art. 109"
   },
   {
     "code": "1F02063",
@@ -5524,7 +5524,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 44"
+    "reference": "RD 1211/1990, art. 44"
   },
   {
     "code": "1F02064",
@@ -5549,7 +5549,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 46"
+    "reference": "RD 1211/1990, art. 46"
   },
   {
     "code": "1F02065",
@@ -5574,7 +5574,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 45",
+    "reference": "RD 1211/1990, art. 45",
     "shuffleable": false
   },
   {
@@ -5600,7 +5600,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 45",
+    "reference": "RD 1211/1990, art. 45",
     "shuffleable": false
   },
   {
@@ -5626,7 +5626,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 43; RD 1211/1990, art. 45"
+    "reference": "Ley 16/1987, art. 43; RD 1211/1990, art. 45"
   },
   {
     "code": "1F02068",
@@ -5651,7 +5651,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Resolución D.G. Transporte Terrestre 03/12/2018, Primero"
+    "reference": "Resolución D.G. Transporte Terrestre 03/12/2018, Primero"
   },
   {
     "code": "1F02069",
@@ -5676,7 +5676,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Resolución D.G. Transporte Terrestre 03/12/2018, Primero"
+    "reference": "Resolución D.G. Transporte Terrestre 03/12/2018, Primero"
   },
   {
     "code": "1F02070",
@@ -5701,7 +5701,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 42"
+    "reference": "RD 1211/1990, art. 42"
   },
   {
     "code": "1F02071",
@@ -5726,7 +5726,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 104; Ley 16/1987, art. 102"
+    "reference": "Ley 16/1987, art. 104; Ley 16/1987, art. 102"
   },
   {
     "code": "1F02072",
@@ -5751,7 +5751,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 104; Ley 16/1987, art. 102"
+    "reference": "Ley 16/1987, art. 104; Ley 16/1987, art. 102"
   },
   {
     "code": "1F02073",
@@ -5776,7 +5776,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 158; RD 1211/1990, art. 42"
+    "reference": "RD 1211/1990, art. 158; RD 1211/1990, art. 42"
   },
   {
     "code": "1F02074",
@@ -5801,7 +5801,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 156"
+    "reference": "RD 1211/1990, art. 156"
   },
   {
     "code": "1F02075",
@@ -5826,7 +5826,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 104; Ley 16/1987, art. 102; Ley 16/1987, art. 43"
+    "reference": "Ley 16/1987, art. 104; Ley 16/1987, art. 102; Ley 16/1987, art. 43"
   },
   {
     "code": "1F02076",
@@ -5851,7 +5851,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 102"
+    "reference": "Ley 16/1987, art. 102"
   },
   {
     "code": "1F02077",
@@ -5876,7 +5876,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 102"
+    "reference": "Ley 16/1987, art. 102"
   },
   {
     "code": "1F02078",
@@ -5901,7 +5901,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 103"
+    "reference": "Ley 16/1987, art. 103"
   },
   {
     "code": "1F02079",
@@ -5926,7 +5926,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 104",
+    "reference": "Ley 16/1987, art. 104",
     "shuffleable": false
   },
   {
@@ -5952,7 +5952,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 102"
+    "reference": "Ley 16/1987, art. 102"
   },
   {
     "code": "1F02081",
@@ -5977,7 +5977,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 102"
+    "reference": "Ley 16/1987, art. 102"
   },
   {
     "code": "1F02082",
@@ -6002,7 +6002,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 102; RD  1211/1990, art. 156"
+    "reference": "Ley 16/1987, art. 102; RD  1211/1990, art. 156"
   },
   {
     "code": "1F02083",
@@ -6027,7 +6027,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 51"
+    "reference": "Ley 16/1987, art. 51"
   },
   {
     "code": "1F02084",
@@ -6052,7 +6052,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Ley 26/2020, art. 26; Resolución D.G. Transporte Terrestre 03/12/2018, Primero; Resolución D.G. Transporte Terrestre 03/12/2018, Segundo"
+    "reference": "RD Ley 26/2020, art. 26; Resolución D.G. Transporte Terrestre 03/12/2018, Primero; Resolución D.G. Transporte Terrestre 03/12/2018, Segundo"
   },
   {
     "code": "1F02085",
@@ -6077,7 +6077,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Ley 26/2020, art. 26; Resolución D.G. Transporte Terrestre 03/12/2018, Primero; Resolución D.G. Transporte Terrestre 03/12/2018, Segundo"
+    "reference": "RD Ley 26/2020, art. 26; Resolución D.G. Transporte Terrestre 03/12/2018, Primero; Resolución D.G. Transporte Terrestre 03/12/2018, Segundo"
   },
   {
     "code": "1F02086",
@@ -6102,7 +6102,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 52"
+    "reference": "Ley 16/1987, art. 52"
   },
   {
     "code": "1F02087",
@@ -6127,7 +6127,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 33"
+    "reference": "RD 1211/1990, art. 33"
   },
   {
     "code": "1F02088",
@@ -6152,7 +6152,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 46"
+    "reference": "RD 1211/1990, art. 46"
   },
   {
     "code": "1F02089",
@@ -6177,7 +6177,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 43"
+    "reference": "Ley 16/1987, art. 43"
   },
   {
     "code": "1F02090",
@@ -6202,7 +6202,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 43"
+    "reference": "Ley 16/1987, art. 43"
   },
   {
     "code": "1F02091",
@@ -6227,7 +6227,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 43"
+    "reference": "RD 1211/1990, art. 43"
   },
   {
     "code": "1F02092",
@@ -6252,7 +6252,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 36"
+    "reference": "RD 1211/1990, art. 36"
   },
   {
     "code": "1F02093",
@@ -6277,7 +6277,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 44"
+    "reference": "RD 1211/1990, art. 44"
   },
   {
     "code": "1F02094",
@@ -6302,7 +6302,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 43"
+    "reference": "Ley 16/1987, art. 43"
   },
   {
     "code": "1F02095",
@@ -6327,7 +6327,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 33"
+    "reference": "RD 1211/1990, art. 33"
   },
   {
     "code": "1F02096",
@@ -6352,7 +6352,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 54"
+    "reference": "Ley 16/1987, art. 54"
   },
   {
     "code": "1F02097",
@@ -6377,7 +6377,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 102"
+    "reference": "Ley 16/1987, art. 102"
   },
   {
     "code": "1F03001",
@@ -6402,7 +6402,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 6/2015, art. 59"
+    "reference": "RD Legislativo 6/2015, art. 59"
   },
   {
     "code": "1F03002",
@@ -6427,7 +6427,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 6/2015, art. 59"
+    "reference": "RD Legislativo 6/2015, art. 59"
   },
   {
     "code": "1F03003",
@@ -6452,7 +6452,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Acuerdo ADR, 5.4.1.4.1"
+    "reference": "Acuerdo ADR, 5.4.1.4.1"
   },
   {
     "code": "1F03004",
@@ -6477,7 +6477,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 818/2009, art. 28"
+    "reference": "RD 818/2009, art. 28"
   },
   {
     "code": "1F03005",
@@ -6502,7 +6502,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 6/2015, art. 66"
+    "reference": "RD Legislativo 6/2015, art. 66"
   },
   {
     "code": "1F03006",
@@ -6527,7 +6527,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 2822/1998, art. 44"
+    "reference": "RD 2822/1998, art. 44"
   },
   {
     "code": "1F03007",
@@ -6552,7 +6552,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 6/2015, art. 66"
+    "reference": "RD Legislativo 6/2015, art. 66"
   },
   {
     "code": "1F03008",
@@ -6577,7 +6577,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 2822/1998, art. 28"
+    "reference": "RD 2822/1998, art. 28"
   },
   {
     "code": "1F03009",
@@ -6602,7 +6602,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Acuerdo ADR, 5.4.1."
+    "reference": "Acuerdo ADR, 5.4.1."
   },
   {
     "code": "1F03010",
@@ -6627,7 +6627,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Acuerdo ADR, 5.4.3.1"
+    "reference": "Acuerdo ADR, 5.4.3.1"
   },
   {
     "code": "1F03011",
@@ -6652,7 +6652,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Acuerdo ADR, 8.1.2"
+    "reference": "Acuerdo ADR, 8.1.2"
   },
   {
     "code": "1F03012",
@@ -6677,7 +6677,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Acuerdo ADR, 9.1.3"
+    "reference": "Acuerdo ADR, 9.1.3"
   },
   {
     "code": "1F03013",
@@ -6702,7 +6702,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Acuerdo ADR, 5.4.2"
+    "reference": "Acuerdo ADR, 5.4.2"
   },
   {
     "code": "1F03014",
@@ -6727,7 +6727,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Acuerdo ADR, 5.4.3.2"
+    "reference": "Acuerdo ADR, 5.4.3.2"
   },
   {
     "code": "1F03015",
@@ -6752,7 +6752,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Acuerdo ADR, 5.4.4.1"
+    "reference": "Acuerdo ADR, 5.4.4.1"
   },
   {
     "code": "1F03016",
@@ -6777,7 +6777,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM TRM/59/2025, art. 1"
+    "reference": "OM TRM/59/2025, art. 1"
   },
   {
     "code": "1F03017",
@@ -6802,7 +6802,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM TRM/59/2025, art. 1"
+    "reference": "OM TRM/59/2025, art. 1"
   },
   {
     "code": "1F03018",
@@ -6827,7 +6827,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM TRM/59/2025, art. 1"
+    "reference": "OM TRM/59/2025, art. 1"
   },
   {
     "code": "1F03019",
@@ -6852,7 +6852,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM TRM/59/2025, art. 2"
+    "reference": "OM TRM/59/2025, art. 2"
   },
   {
     "code": "1F03020",
@@ -6877,7 +6877,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM TRM/59/2025, art. 4"
+    "reference": "OM TRM/59/2025, art. 4"
   },
   {
     "code": "1F03021",
@@ -6902,7 +6902,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM TRM/59/2025, art. 4"
+    "reference": "OM TRM/59/2025, art. 4"
   },
   {
     "code": "1F03022",
@@ -6927,7 +6927,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM TRM/59/2025, art. 4"
+    "reference": "OM TRM/59/2025, art. 4"
   },
   {
     "code": "1F03023",
@@ -6952,7 +6952,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM TRM/59/2025, art. 3"
+    "reference": "OM TRM/59/2025, art. 3"
   },
   {
     "code": "1F03024",
@@ -6977,7 +6977,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM TRM/59/2025, art. 3"
+    "reference": "OM TRM/59/2025, art. 3"
   },
   {
     "code": "1F03025",
@@ -7002,7 +7002,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM TRM/59/2025, art. 1",
+    "reference": "OM TRM/59/2025, art. 1",
     "shuffleable": false
   },
   {
@@ -7028,7 +7028,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 6/2015, art. 67"
+    "reference": "RD Legislativo 6/2015, art. 67"
   },
   {
     "code": "1F03027",
@@ -7053,7 +7053,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Acuerdo ADR, 5.4.3.2"
+    "reference": "Acuerdo ADR, 5.4.3.2"
   },
   {
     "code": "1F03028",
@@ -7078,7 +7078,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Acuerdo ADR, 5.4.3.1"
+    "reference": "Acuerdo ADR, 5.4.3.1"
   },
   {
     "code": "1F03029",
@@ -7103,7 +7103,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM FOM/2861/2012, art. 6"
+    "reference": "OM FOM/2861/2012, art. 6"
   },
   {
     "code": "1F03030",
@@ -7128,7 +7128,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM FOM/2861/2012, art. 1"
+    "reference": "OM FOM/2861/2012, art. 1"
   },
   {
     "code": "1F03031",
@@ -7153,7 +7153,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM FOM/2861/2012, art. 1"
+    "reference": "OM FOM/2861/2012, art. 1"
   },
   {
     "code": "1F03032",
@@ -7178,7 +7178,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM FOM/2861/2012, art. 4"
+    "reference": "OM FOM/2861/2012, art. 4"
   },
   {
     "code": "1F03033",
@@ -7203,7 +7203,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM FOM/2861/2012, art. 1"
+    "reference": "OM FOM/2861/2012, art. 1"
   },
   {
     "code": "1F03034",
@@ -7228,7 +7228,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM FOM/2861/2012, art. 5"
+    "reference": "OM FOM/2861/2012, art. 5"
   },
   {
     "code": "1F03035",
@@ -7253,7 +7253,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM FOM/2861/2012, art. 2"
+    "reference": "OM FOM/2861/2012, art. 2"
   },
   {
     "code": "1F03036",
@@ -7278,7 +7278,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM FOM/2861/2012, art. 6"
+    "reference": "OM FOM/2861/2012, art. 6"
   },
   {
     "code": "1F03037",
@@ -7303,7 +7303,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM FOM/2861/2012, art. 1"
+    "reference": "OM FOM/2861/2012, art. 1"
   },
   {
     "code": "1F03038",
@@ -7328,7 +7328,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM FOM/2861/2012, art. 4"
+    "reference": "OM FOM/2861/2012, art. 4"
   },
   {
     "code": "1F03039",
@@ -7353,7 +7353,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM TRM/59/2025, art. 4"
+    "reference": "OM TRM/59/2025, art. 4"
   },
   {
     "code": "1F03040",
@@ -7378,7 +7378,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 2822/1998, art. 46"
+    "reference": "RD 2822/1998, art. 46"
   },
   {
     "code": "1F03041",
@@ -7403,7 +7403,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 2822/1998, art. 45"
+    "reference": "RD 2822/1998, art. 45"
   },
   {
     "code": "1F03042",
@@ -7428,7 +7428,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 2822/1998, art. 45"
+    "reference": "RD 2822/1998, art. 45"
   },
   {
     "code": "1F03043",
@@ -7453,7 +7453,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM TRM/59/2025, art. 4"
+    "reference": "OM TRM/59/2025, art. 4"
   },
   {
     "code": "1F03045",
@@ -7478,7 +7478,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Acuerdo ADR, 5.4.1.1.3"
+    "reference": "Acuerdo ADR, 5.4.1.1.3"
   },
   {
     "code": "1F03046",
@@ -7503,7 +7503,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Acuerdo ADR, 5.4.1.1.3"
+    "reference": "Acuerdo ADR, 5.4.1.1.3"
   },
   {
     "code": "1F03047",
@@ -7528,7 +7528,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Acuerdo ADR, 5.4.1.1.3"
+    "reference": "Acuerdo ADR, 5.4.1.1.3"
   },
   {
     "code": "1F03048",
@@ -7553,7 +7553,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 6/2015, art. 67"
+    "reference": "RD Legislativo 6/2015, art. 67"
   },
   {
     "code": "1F03049",
@@ -7578,7 +7578,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Acuerdo ADR, 5.4.3"
+    "reference": "Acuerdo ADR, 5.4.3"
   },
   {
     "code": "1F03050",
@@ -7603,7 +7603,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Acuerdo ADR, 5.4.3.2"
+    "reference": "Acuerdo ADR, 5.4.3.2"
   },
   {
     "code": "1F03051",
@@ -7628,7 +7628,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Acuerdo ADR, 5.4.3.1"
+    "reference": "Acuerdo ADR, 5.4.3.1"
   },
   {
     "code": "1F03052",
@@ -7653,7 +7653,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM FOM/2861/2012, art. 9"
+    "reference": "OM FOM/2861/2012, art. 9"
   },
   {
     "code": "1F03053",
@@ -7678,7 +7678,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 2822/1998, Anexo IX"
+    "reference": "RD 2822/1998, Anexo IX"
   },
   {
     "code": "1F03054",
@@ -7703,7 +7703,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 2822/1998, art. 45"
+    "reference": "RD 2822/1998, art. 45"
   },
   {
     "code": "1F03055",
@@ -7728,7 +7728,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 2822/1998, art. 3"
+    "reference": "RD 2822/1998, art. 3"
   },
   {
     "code": "1F03056",
@@ -7753,7 +7753,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 2822/1998, art. 3"
+    "reference": "RD 2822/1998, art. 3"
   },
   {
     "code": "1F03057",
@@ -7778,7 +7778,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM TRM/59/2025, art. 1"
+    "reference": "OM TRM/59/2025, art. 1"
   },
   {
     "code": "1F03059",
@@ -7803,7 +7803,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM TRM/59/2025, art. 1"
+    "reference": "OM TRM/59/2025, art. 1"
   },
   {
     "code": "1F03060",
@@ -7828,7 +7828,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM TRM/59/2025, art. 2"
+    "reference": "OM TRM/59/2025, art. 2"
   },
   {
     "code": "1F03061",
@@ -7853,7 +7853,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM TRM/59/2025, art. 2"
+    "reference": "OM TRM/59/2025, art. 2"
   },
   {
     "code": "1F03062",
@@ -7878,7 +7878,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM TRM/59/2025, art. 4"
+    "reference": "OM TRM/59/2025, art. 4"
   },
   {
     "code": "1F03063",
@@ -7903,7 +7903,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM TRM/59/2025, art. 4"
+    "reference": "OM TRM/59/2025, art. 4"
   },
   {
     "code": "1F03064",
@@ -7928,7 +7928,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM TRM/59/2025, art. 4"
+    "reference": "OM TRM/59/2025, art. 4"
   },
   {
     "code": "1F03065",
@@ -7953,7 +7953,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM TRM/59/2025, art. 4"
+    "reference": "OM TRM/59/2025, art. 4"
   },
   {
     "code": "1F03066",
@@ -7978,7 +7978,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM TRM/59/2025, art. 3"
+    "reference": "OM TRM/59/2025, art. 3"
   },
   {
     "code": "1F03067",
@@ -8003,7 +8003,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM TRM/59/2025, art. 2",
+    "reference": "OM TRM/59/2025, art. 2",
     "shuffleable": false
   },
   {
@@ -8029,7 +8029,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM TRM/59/2025, art. 4"
+    "reference": "OM TRM/59/2025, art. 4"
   },
   {
     "code": "1F03069",
@@ -8054,7 +8054,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM TRM/59/2025, art. 2"
+    "reference": "OM TRM/59/2025, art. 2"
   },
   {
     "code": "1F04001",
@@ -8079,7 +8079,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 66"
+    "reference": "Ley 16/1987, art. 66"
   },
   {
     "code": "1F04002",
@@ -8104,7 +8104,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 62"
+    "reference": "Ley 16/1987, art. 62"
   },
   {
     "code": "1F04003",
@@ -8129,7 +8129,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 62"
+    "reference": "Ley 16/1987, art. 62"
   },
   {
     "code": "1F04004",
@@ -8154,7 +8154,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 66"
+    "reference": "Ley 16/1987, art. 66"
   },
   {
     "code": "1F04005",
@@ -8179,7 +8179,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 63"
+    "reference": "Ley 16/1987, art. 63"
   },
   {
     "code": "1F04006",
@@ -8204,7 +8204,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 101"
+    "reference": "Ley 16/1987, art. 101"
   },
   {
     "code": "1F04007",
@@ -8229,7 +8229,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 156"
+    "reference": "RD 1211/1990, art. 156"
   },
   {
     "code": "1F04008",
@@ -8254,7 +8254,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 100"
+    "reference": "Ley 16/1987, art. 100"
   },
   {
     "code": "1F04009",
@@ -8279,7 +8279,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 101"
+    "reference": "Ley 16/1987, art. 101"
   },
   {
     "code": "1F04010",
@@ -8304,7 +8304,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 154"
+    "reference": "RD 1211/1990, art. 154"
   },
   {
     "code": "1F04011",
@@ -8329,7 +8329,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 101"
+    "reference": "Ley 16/1987, art. 101"
   },
   {
     "code": "1F04012",
@@ -8354,7 +8354,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 102"
+    "reference": "Ley 16/1987, art. 102"
   },
   {
     "code": "1F04013",
@@ -8379,7 +8379,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 102"
+    "reference": "Ley 16/1987, art. 102"
   },
   {
     "code": "1F04014",
@@ -8404,7 +8404,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 102"
+    "reference": "Ley 16/1987, art. 102"
   },
   {
     "code": "1F04015",
@@ -8429,7 +8429,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 102"
+    "reference": "Ley 16/1987, art. 102"
   },
   {
     "code": "1F04016",
@@ -8454,7 +8454,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 102"
+    "reference": "Ley 16/1987, art. 102"
   },
   {
     "code": "1F04017",
@@ -8479,7 +8479,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 154"
+    "reference": "RD 1211/1990, art. 154"
   },
   {
     "code": "1F04018",
@@ -8504,7 +8504,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 144"
+    "reference": "RD 1211/1990, art. 144"
   },
   {
     "code": "1F04019",
@@ -8529,7 +8529,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, Preámbulo"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, Preámbulo"
   },
   {
     "code": "1F04020",
@@ -8554,7 +8554,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, Preámbulo"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, Preámbulo"
   },
   {
     "code": "1F04021",
@@ -8579,7 +8579,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, Preámbulo"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, Preámbulo"
   },
   {
     "code": "1F04022",
@@ -8604,7 +8604,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, Preámbulo"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, Preámbulo"
   },
   {
     "code": "1F04023",
@@ -8629,7 +8629,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 1"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 1"
   },
   {
     "code": "1F04024",
@@ -8654,7 +8654,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 1"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 1"
   },
   {
     "code": "1F04026",
@@ -8679,7 +8679,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
+    "reference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
     "doctrinalReference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU"
   },
   {
@@ -8705,7 +8705,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 1"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 1"
   },
   {
     "code": "1F04029",
@@ -8730,7 +8730,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 2; Reglamento Comunitario (CE) 1072/2009, art. 3"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 2; Reglamento Comunitario (CE) 1072/2009, art. 3"
   },
   {
     "code": "1F04030",
@@ -8755,7 +8755,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 2; Reglamento Comunitario (CE) 1072/2009, art. 3"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 2; Reglamento Comunitario (CE) 1072/2009, art. 3"
   },
   {
     "code": "1F04031",
@@ -8780,7 +8780,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 2; Reglamento Comunitario (CE) 1072/2009, art. 3"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 2; Reglamento Comunitario (CE) 1072/2009, art. 3"
   },
   {
     "code": "1F04032",
@@ -8805,7 +8805,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 1"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 1"
   },
   {
     "code": "1F04033",
@@ -8830,7 +8830,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 2"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 2"
   },
   {
     "code": "1F04034",
@@ -8855,7 +8855,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 64"
+    "reference": "Ley 16/1987, art. 64"
   },
   {
     "code": "1F04035",
@@ -8880,7 +8880,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 4"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 4"
   },
   {
     "code": "1F04036",
@@ -8905,7 +8905,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 4"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 4"
   },
   {
     "code": "1F04037",
@@ -8930,7 +8930,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 4"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 4"
   },
   {
     "code": "1F04038",
@@ -8955,7 +8955,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 4"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 4"
   },
   {
     "code": "1F04039",
@@ -8980,7 +8980,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 4"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 4"
   },
   {
     "code": "1F04040",
@@ -9005,7 +9005,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 1"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 1"
   },
   {
     "code": "1F04042",
@@ -9030,7 +9030,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 1"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 1"
   },
   {
     "code": "1F04044",
@@ -9055,7 +9055,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 4; Reglamento Comunitario (CE) 1072/2009, Anexo II"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 4; Reglamento Comunitario (CE) 1072/2009, Anexo II"
   },
   {
     "code": "1F04045",
@@ -9080,7 +9080,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 1"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 1"
   },
   {
     "code": "1F04047",
@@ -9105,7 +9105,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 1",
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 1",
     "shuffleable": false
   },
   {
@@ -9131,7 +9131,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 1"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 1"
   },
   {
     "code": "1F04049",
@@ -9156,7 +9156,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 1"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 1"
   },
   {
     "code": "1F04051",
@@ -9181,7 +9181,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
+    "reference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
     "doctrinalReference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU"
   },
   {
@@ -9207,7 +9207,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
+    "reference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
     "doctrinalReference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU"
   },
   {
@@ -9233,7 +9233,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
+    "reference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
     "doctrinalReference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU"
   },
   {
@@ -9259,7 +9259,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
+    "reference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
     "doctrinalReference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU"
   },
   {
@@ -9285,7 +9285,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
+    "reference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
     "doctrinalReference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU"
   },
   {
@@ -9311,7 +9311,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
+    "reference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
     "doctrinalReference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU"
   },
   {
@@ -9337,7 +9337,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
+    "reference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
     "doctrinalReference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU"
   },
   {
@@ -9363,7 +9363,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
+    "reference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
     "doctrinalReference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU"
   },
   {
@@ -9389,7 +9389,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
+    "reference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
     "doctrinalReference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU"
   },
   {
@@ -9415,7 +9415,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
+    "reference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
     "doctrinalReference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU"
   },
   {
@@ -9441,7 +9441,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
+    "reference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
     "doctrinalReference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU"
   },
   {
@@ -9467,7 +9467,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
+    "reference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
     "doctrinalReference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU"
   },
   {
@@ -9493,7 +9493,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 2"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 2"
   },
   {
     "code": "1F04064",
@@ -9518,7 +9518,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 8"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 8"
   },
   {
     "code": "1F04065",
@@ -9543,7 +9543,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 8"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 8"
   },
   {
     "code": "1F04066",
@@ -9568,7 +9568,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 8"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 8"
   },
   {
     "code": "1F04067",
@@ -9593,7 +9593,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 8"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 8"
   },
   {
     "code": "1F04068",
@@ -9618,7 +9618,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 9"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 9"
   },
   {
     "code": "1F04069",
@@ -9643,7 +9643,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 9"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 9"
   },
   {
     "code": "1F04070",
@@ -9668,7 +9668,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 9"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 9"
   },
   {
     "code": "1F04071",
@@ -9693,7 +9693,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 9"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 9"
   },
   {
     "code": "1F04072",
@@ -9718,7 +9718,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 9"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 9"
   },
   {
     "code": "1F04073",
@@ -9743,7 +9743,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 8"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 8"
   },
   {
     "code": "1F04075",
@@ -9768,7 +9768,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
+    "reference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
     "doctrinalReference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
     "shuffleable": false
   },
@@ -9795,7 +9795,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
+    "reference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU",
     "doctrinalReference": "Contingente Multilateral CEMT - Guía de utilización, Forum Internacional del Transporte - IRU"
   },
   {
@@ -9821,7 +9821,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 4"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 4"
   },
   {
     "code": "1F04078",
@@ -9846,7 +9846,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 2; Reglamento Comunitario (CE) 1072/2009, art. 8"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 2; Reglamento Comunitario (CE) 1072/2009, art. 8"
   },
   {
     "code": "1F04079",
@@ -9871,7 +9871,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 2"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 2"
   },
   {
     "code": "1F04081",
@@ -9896,7 +9896,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 4"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 4"
   },
   {
     "code": "1F04082",
@@ -9921,7 +9921,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 65"
+    "reference": "Ley 16/1987, art. 65"
   },
   {
     "code": "1F04083",
@@ -9946,7 +9946,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Manual de logística integral, Jordi Pau i Cost y Ricardo de Navascués y Gasea, Ediciones Díaz de Santos",
+    "reference": "Manual de logística integral, Jordi Pau i Cost y Ricardo de Navascués y Gasea, Ediciones Díaz de Santos",
     "doctrinalReference": "Manual de logística integral, Jordi Pau i Cost y Ricardo de Navascués y Gasea, Ediciones Díaz de Santos"
   },
   {
@@ -9972,7 +9972,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Guía logística: aspectos conceptuales y prácticos de la logística de cargas, Leopoldo Montanez y otros, Banco Interamericano de Desarrollo",
+    "reference": "Guía logística: aspectos conceptuales y prácticos de la logística de cargas, Leopoldo Montanez y otros, Banco Interamericano de Desarrollo",
     "doctrinalReference": "Guía logística: aspectos conceptuales y prácticos de la logística de cargas, Leopoldo Montanez y otros, Banco Interamericano de Desarrollo"
   },
   {
@@ -9998,7 +9998,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Guía logística: aspectos conceptuales y prácticos de la logística de cargas, Leopoldo Montanez y otros, Banco Interamericano de Desarrollo",
+    "reference": "Guía logística: aspectos conceptuales y prácticos de la logística de cargas, Leopoldo Montanez y otros, Banco Interamericano de Desarrollo",
     "doctrinalReference": "Guía logística: aspectos conceptuales y prácticos de la logística de cargas, Leopoldo Montanez y otros, Banco Interamericano de Desarrollo"
   },
   {
@@ -10024,7 +10024,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill",
+    "reference": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill",
     "doctrinalReference": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill"
   },
   {
@@ -10050,7 +10050,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill",
+    "reference": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill",
     "doctrinalReference": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill"
   },
   {
@@ -10076,7 +10076,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill",
+    "reference": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill",
     "doctrinalReference": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill"
   },
   {
@@ -10102,7 +10102,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill",
+    "reference": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill",
     "doctrinalReference": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill"
   },
   {
@@ -10128,7 +10128,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill",
+    "reference": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill",
     "doctrinalReference": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill"
   },
   {
@@ -10154,7 +10154,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill",
+    "reference": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill",
     "doctrinalReference": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill"
   },
   {
@@ -10180,7 +10180,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill",
+    "reference": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill",
     "doctrinalReference": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill"
   },
   {
@@ -10206,7 +10206,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill",
+    "reference": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill",
     "doctrinalReference": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill"
   },
   {
@@ -10232,7 +10232,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill",
+    "reference": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill",
     "doctrinalReference": "Gestión logística y comercial, Ciclo Formativo de Grado Superior, Juan Miguel Gómez Aparicio, Ed. McGraw-Hill"
   },
   {
@@ -10258,7 +10258,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Guía para la gestión del combustible en las flotas de transporte por carretera, IDEA",
+    "reference": "Guía para la gestión del combustible en las flotas de transporte por carretera, IDEA",
     "doctrinalReference": "Guía para la gestión del combustible en las flotas de transporte por carretera, IDEA"
   },
   {
@@ -10284,7 +10284,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Guía para la gestión del combustible en las flotas de transporte por carretera, IDEA",
+    "reference": "Guía para la gestión del combustible en las flotas de transporte por carretera, IDEA",
     "doctrinalReference": "Guía para la gestión del combustible en las flotas de transporte por carretera, IDEA"
   },
   {
@@ -10310,7 +10310,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Guía para la gestión del combustible en las flotas de transporte por carretera, IDEA",
+    "reference": "Guía para la gestión del combustible en las flotas de transporte por carretera, IDEA",
     "doctrinalReference": "Guía para la gestión del combustible en las flotas de transporte por carretera, IDEA"
   },
   {
@@ -10336,7 +10336,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Guía para la gestión del combustible en las flotas de transporte por carretera, IDEA",
+    "reference": "Guía para la gestión del combustible en las flotas de transporte por carretera, IDEA",
     "doctrinalReference": "Guía para la gestión del combustible en las flotas de transporte por carretera, IDEA"
   },
   {
@@ -10362,7 +10362,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Manual de logística integral, Jordi Pau i Cost y Ricardo de Navascués y Gasea, Ediciones Díaz de Santos",
+    "reference": "Manual de logística integral, Jordi Pau i Cost y Ricardo de Navascués y Gasea, Ediciones Díaz de Santos",
     "doctrinalReference": "Manual de logística integral, Jordi Pau i Cost y Ricardo de Navascués y Gasea, Ediciones Díaz de Santos"
   },
   {
@@ -10388,7 +10388,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 8"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 8"
   },
   {
     "code": "1F04101",
@@ -10413,7 +10413,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 8"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 8"
   },
   {
     "code": "1F04102",
@@ -10438,7 +10438,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 9"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 9"
   },
   {
     "code": "1F04103",
@@ -10463,7 +10463,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 1072/2009, art. 9"
+    "reference": "Reglamento Comunitario (CE) 1072/2009, art. 9"
   },
   {
     "code": "1F05001",
@@ -10488,7 +10488,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio TIR, art. 16"
+    "reference": "Convenio TIR, art. 16"
   },
   {
     "code": "1F05002",
@@ -10513,7 +10513,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 148; Reglamento Comunitario (UE) 2015/2447, art. 155"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 148; Reglamento Comunitario (UE) 2015/2447, art. 155"
   },
   {
     "code": "1F05003",
@@ -10538,7 +10538,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio TIR, art. 2"
+    "reference": "Convenio TIR, art. 2"
   },
   {
     "code": "1F05004",
@@ -10563,7 +10563,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 1; Convenio TIR, art. 2"
+    "reference": "Convenio CMR, art. 1; Convenio TIR, art. 2"
   },
   {
     "code": "1F05005",
@@ -10588,7 +10588,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio TIR, art. 6; Convenio TIR, art. 3"
+    "reference": "Convenio TIR, art. 6; Convenio TIR, art. 3"
   },
   {
     "code": "1F05006",
@@ -10613,7 +10613,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio TIR, art. 6"
+    "reference": "Convenio TIR, art. 6"
   },
   {
     "code": "1F05007",
@@ -10638,7 +10638,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio TIR, art. 8"
+    "reference": "Convenio TIR, art. 8"
   },
   {
     "code": "1F05008",
@@ -10663,7 +10663,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio TIR, art. 2"
+    "reference": "Convenio TIR, art. 2"
   },
   {
     "code": "1F05009",
@@ -10688,7 +10688,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio TIR, art. 1"
+    "reference": "Convenio TIR, art. 1"
   },
   {
     "code": "1F05010",
@@ -10713,7 +10713,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio TIR, art. 1"
+    "reference": "Convenio TIR, art. 1"
   },
   {
     "code": "1F05011",
@@ -10738,7 +10738,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio TIR, art. 4"
+    "reference": "Convenio TIR, art. 4"
   },
   {
     "code": "1F05012",
@@ -10763,7 +10763,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 227"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 227"
   },
   {
     "code": "1F05013",
@@ -10788,7 +10788,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio TIR, art. 9"
+    "reference": "Convenio TIR, art. 9"
   },
   {
     "code": "1F05014",
@@ -10813,7 +10813,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio TIR, art. 16"
+    "reference": "Convenio TIR, art. 16"
   },
   {
     "code": "1F05015",
@@ -10838,7 +10838,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio TIR, art. 17"
+    "reference": "Convenio TIR, art. 17"
   },
   {
     "code": "1F05016",
@@ -10863,7 +10863,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio TIR, art. 17"
+    "reference": "Convenio TIR, art. 17"
   },
   {
     "code": "1F05017",
@@ -10888,7 +10888,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio TIR, art. 17"
+    "reference": "Convenio TIR, art. 17"
   },
   {
     "code": "1F05018",
@@ -10913,7 +10913,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio TIR, art. 2"
+    "reference": "Convenio TIR, art. 2"
   },
   {
     "code": "1F05019",
@@ -10938,7 +10938,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio TIR, art. 5"
+    "reference": "Convenio TIR, art. 5"
   },
   {
     "code": "1F05020",
@@ -10963,7 +10963,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio TIR, art. 5; Convenio TIR, art. 2; Convenio TIR, art. 3; Convenio TIR, art. 4"
+    "reference": "Convenio TIR, art. 5; Convenio TIR, art. 2; Convenio TIR, art. 3; Convenio TIR, art. 4"
   },
   {
     "code": "1F05021",
@@ -10988,7 +10988,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 226"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 226"
   },
   {
     "code": "1F05022",
@@ -11013,7 +11013,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio TIR, art. 12"
+    "reference": "Convenio TIR, art. 12"
   },
   {
     "code": "1F05023",
@@ -11038,7 +11038,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio TIR, art. 18"
+    "reference": "Convenio TIR, art. 18"
   },
   {
     "code": "1F05024",
@@ -11063,7 +11063,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio TIR, art. 1"
+    "reference": "Convenio TIR, art. 1"
   },
   {
     "code": "1F05025",
@@ -11088,7 +11088,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio TIR, art. 1"
+    "reference": "Convenio TIR, art. 1"
   },
   {
     "code": "1F05026",
@@ -11113,7 +11113,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio TIR, art. 3",
+    "reference": "Convenio TIR, art. 3",
     "shuffleable": false
   },
   {
@@ -11139,7 +11139,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "http://www.astic.net/page/astic-regimen-tir",
+    "reference": "http://www.astic.net/page/astic-regimen-tir",
     "doctrinalReference": "http://www.astic.net/page/astic-regimen-tir"
   },
   {
@@ -11165,7 +11165,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 226"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 226"
   },
   {
     "code": "1F05029",
@@ -11190,7 +11190,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º"
+    "reference": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º"
   },
   {
     "code": "1F05030",
@@ -11215,7 +11215,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio ATA, Anexo A, 1"
+    "reference": "Convenio ATA, Anexo A, 1"
   },
   {
     "code": "1F05031",
@@ -11240,7 +11240,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º"
+    "reference": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º"
   },
   {
     "code": "1F05032",
@@ -11265,7 +11265,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM HFP/1480/2021, art. 2"
+    "reference": "OM HFP/1480/2021, art. 2"
   },
   {
     "code": "1F05033",
@@ -11290,7 +11290,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 226"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 226"
   },
   {
     "code": "1F05034",
@@ -11315,7 +11315,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º"
+    "reference": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º"
   },
   {
     "code": "1F05035",
@@ -11340,7 +11340,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio TIR, art. 12"
+    "reference": "Convenio TIR, art. 12"
   },
   {
     "code": "1F05036",
@@ -11365,7 +11365,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio TIR, art. 12; Convenio TIR, Anexo 2.1"
+    "reference": "Convenio TIR, art. 12; Convenio TIR, Anexo 2.1"
   },
   {
     "code": "1F05037",
@@ -11390,7 +11390,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio TIR, art. 2; Reglamento Comunitario (UE) 952/2013, art. 226"
+    "reference": "Convenio TIR, art. 2; Reglamento Comunitario (UE) 952/2013, art. 226"
   },
   {
     "code": "1F05038",
@@ -11415,7 +11415,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 24/01/2022, Capítulo 2"
+    "reference": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 24/01/2022, Capítulo 2"
   },
   {
     "code": "1F05039",
@@ -11440,7 +11440,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 210",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 210",
     "shuffleable": false
   },
   {
@@ -11466,7 +11466,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio TIR, art. 16",
+    "reference": "Convenio TIR, art. 16",
     "shuffleable": false
   },
   {
@@ -11492,7 +11492,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 148"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 148"
   },
   {
     "code": "1F05042",
@@ -11517,7 +11517,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio TIR, art. 4"
+    "reference": "Convenio TIR, art. 4"
   },
   {
     "code": "1F05043",
@@ -11542,7 +11542,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 160"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 160"
   },
   {
     "code": "1F05044",
@@ -11567,7 +11567,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio TIR, art. 20"
+    "reference": "Convenio TIR, art. 20"
   },
   {
     "code": "1F05045",
@@ -11592,7 +11592,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio TIR, art. 9"
+    "reference": "Convenio TIR, art. 9"
   },
   {
     "code": "1F05046",
@@ -11617,7 +11617,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 24/01/2022, Capítulo 2"
+    "reference": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 24/01/2022, Capítulo 2"
   },
   {
     "code": "1F05047",
@@ -11642,7 +11642,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM HFP/1480/2021, art. 10"
+    "reference": "OM HFP/1480/2021, art. 10"
   },
   {
     "code": "1F05048",
@@ -11667,7 +11667,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM HFP/1480/2021, art. 6; OM HFP/1480/2021, art. 10"
+    "reference": "OM HFP/1480/2021, art. 6; OM HFP/1480/2021, art. 10"
   },
   {
     "code": "1F05049",
@@ -11692,7 +11692,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 24/01/2022, Capítulo 3"
+    "reference": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 24/01/2022, Capítulo 3"
   },
   {
     "code": "1F05050",
@@ -11717,7 +11717,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 24/01/2022, Capítulo 2"
+    "reference": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 24/01/2022, Capítulo 2"
   },
   {
     "code": "1F05051",
@@ -11742,7 +11742,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM HFP/1480/2021, art. 8",
+    "reference": "OM HFP/1480/2021, art. 8",
     "shuffleable": false
   },
   {
@@ -11768,7 +11768,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º"
+    "reference": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º"
   },
   {
     "code": "1F05053",
@@ -11793,7 +11793,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º",
+    "reference": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º",
     "shuffleable": false
   },
   {
@@ -11819,7 +11819,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º",
+    "reference": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º",
     "shuffleable": false
   },
   {
@@ -11845,7 +11845,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º"
+    "reference": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º"
   },
   {
     "code": "1F05056",
@@ -11870,7 +11870,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º"
+    "reference": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º"
   },
   {
     "code": "1F05057",
@@ -11895,7 +11895,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º"
+    "reference": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º"
   },
   {
     "code": "1F05058",
@@ -11920,7 +11920,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º",
+    "reference": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º",
     "shuffleable": false
   },
   {
@@ -11946,7 +11946,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º",
+    "reference": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 4º",
     "shuffleable": false
   },
   {
@@ -11972,7 +11972,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 95"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 95"
   },
   {
     "code": "1F05061",
@@ -11997,7 +11997,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 95; Reglamento Comunitario (UE) 952/2013, art. 39"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 95; Reglamento Comunitario (UE) 952/2013, art. 39"
   },
   {
     "code": "1F05062",
@@ -12022,7 +12022,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio TIR, art. 5; Convenio TIR, art. 19; Convenio TIR, art. 23",
+    "reference": "Convenio TIR, art. 5; Convenio TIR, art. 19; Convenio TIR, art. 23",
     "shuffleable": false
   },
   {
@@ -12048,7 +12048,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 4; Reglamento Comunitario (UE) 952/2013, art. 5"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 4; Reglamento Comunitario (UE) 952/2013, art. 5"
   },
   {
     "code": "1F05064",
@@ -12073,7 +12073,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 307; Reglamento Comunitario (UE) 2015/2447, art. 309",
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 307; Reglamento Comunitario (UE) 2015/2447, art. 309",
     "shuffleable": false
   },
   {
@@ -12099,7 +12099,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio TIR, art. 5"
+    "reference": "Convenio TIR, art. 5"
   },
   {
     "code": "1F05066",
@@ -12124,7 +12124,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 162; Reglamento Comunitario (UE) 952/2013, art. 166"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 162; Reglamento Comunitario (UE) 952/2013, art. 166"
   },
   {
     "code": "1F05067",
@@ -12149,7 +12149,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 95",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 95",
     "shuffleable": false
   },
   {
@@ -12175,7 +12175,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 94",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 94",
     "shuffleable": false
   },
   {
@@ -12201,7 +12201,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 92; Reglamento Comunitario (UE) 2015/2446, art. 83",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 92; Reglamento Comunitario (UE) 2015/2446, art. 83",
     "shuffleable": false
   },
   {
@@ -12227,7 +12227,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 89",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 89",
     "shuffleable": false
   },
   {
@@ -12253,7 +12253,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 89"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 89"
   },
   {
     "code": "1F05072",
@@ -12278,7 +12278,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio ATA, art. 7"
+    "reference": "Convenio ATA, art. 7"
   },
   {
     "code": "1F05073",
@@ -12303,7 +12303,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio TIR, art. 6"
+    "reference": "Convenio TIR, art. 6"
   },
   {
     "code": "1F05074",
@@ -12328,7 +12328,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio TIR, art. 6"
+    "reference": "Convenio TIR, art. 6"
   },
   {
     "code": "1F05075",
@@ -12353,7 +12353,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 6",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 6",
     "shuffleable": false
   },
   {
@@ -12379,7 +12379,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 51"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 51"
   },
   {
     "code": "1F05077",
@@ -12404,7 +12404,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 5"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 5"
   },
   {
     "code": "1F05078",
@@ -12429,7 +12429,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 5"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 5"
   },
   {
     "code": "1F05079",
@@ -12454,7 +12454,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 5",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 5",
     "shuffleable": false
   },
   {
@@ -12480,7 +12480,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 5"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 5"
   },
   {
     "code": "1F05081",
@@ -12505,7 +12505,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 5"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 5"
   },
   {
     "code": "1F05082",
@@ -12530,7 +12530,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 5",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 5",
     "shuffleable": false
   },
   {
@@ -12556,7 +12556,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 4"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 4"
   },
   {
     "code": "1F05084",
@@ -12581,7 +12581,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 39",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 39",
     "shuffleable": false
   },
   {
@@ -12607,7 +12607,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 39",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 39",
     "shuffleable": false
   },
   {
@@ -12633,7 +12633,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 38"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 38"
   },
   {
     "code": "1F05087",
@@ -12658,7 +12658,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 38"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 38"
   },
   {
     "code": "1F05088",
@@ -12683,7 +12683,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 38"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 38"
   },
   {
     "code": "1F05089",
@@ -12708,7 +12708,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 38"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 38"
   },
   {
     "code": "1F05090",
@@ -12733,7 +12733,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 38",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 38",
     "shuffleable": false
   },
   {
@@ -12759,7 +12759,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 306"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 306"
   },
   {
     "code": "1F05092",
@@ -12784,7 +12784,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 305"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 305"
   },
   {
     "code": "1F05093",
@@ -12809,7 +12809,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 304",
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 304",
     "shuffleable": false
   },
   {
@@ -12835,7 +12835,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 304"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 304"
   },
   {
     "code": "1F05095",
@@ -12860,7 +12860,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 303"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 303"
   },
   {
     "code": "1F05096",
@@ -12885,7 +12885,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 303"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 303"
   },
   {
     "code": "1F05097",
@@ -12910,7 +12910,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 303",
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 303",
     "shuffleable": false
   },
   {
@@ -12936,7 +12936,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 302"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 302"
   },
   {
     "code": "1F05099",
@@ -12961,7 +12961,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 299",
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 299",
     "shuffleable": false
   },
   {
@@ -12987,7 +12987,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 298"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 298"
   },
   {
     "code": "1F05101",
@@ -13012,7 +13012,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 298"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 298"
   },
   {
     "code": "1F05102",
@@ -13037,7 +13037,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 297"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 297"
   },
   {
     "code": "1F05103",
@@ -13062,7 +13062,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 297",
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 297",
     "shuffleable": false
   },
   {
@@ -13088,7 +13088,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 297"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 297"
   },
   {
     "code": "1F05105",
@@ -13113,7 +13113,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 296"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 296"
   },
   {
     "code": "1F05106",
@@ -13138,7 +13138,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 296"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 296"
   },
   {
     "code": "1F05107",
@@ -13163,7 +13163,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 271"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 271"
   },
   {
     "code": "1F05108",
@@ -13188,7 +13188,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 270",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 270",
     "shuffleable": false
   },
   {
@@ -13214,7 +13214,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 269"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 269"
   },
   {
     "code": "1F05110",
@@ -13239,7 +13239,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 269"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 269"
   },
   {
     "code": "1F05111",
@@ -13264,7 +13264,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 267",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 267",
     "shuffleable": false
   },
   {
@@ -13290,7 +13290,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 263"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 263"
   },
   {
     "code": "1F05113",
@@ -13315,7 +13315,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 263"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 263"
   },
   {
     "code": "1F05114",
@@ -13340,7 +13340,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 2015/2446, art. 244"
+    "reference": "Reglamento Comunitario (UE) 2015/2446, art. 244"
   },
   {
     "code": "1F05115",
@@ -13365,7 +13365,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 233"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 233"
   },
   {
     "code": "1F05116",
@@ -13390,7 +13390,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 233"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 233"
   },
   {
     "code": "1F05117",
@@ -13415,7 +13415,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 233"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 233"
   },
   {
     "code": "1F05118",
@@ -13440,7 +13440,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 228"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 228"
   },
   {
     "code": "1F05119",
@@ -13465,7 +13465,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 228"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 228"
   },
   {
     "code": "1F05120",
@@ -13490,7 +13490,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 227; Reglamento Comunitario (UE) 2015/2446, art. 188",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 227; Reglamento Comunitario (UE) 2015/2446, art. 188",
     "shuffleable": false
   },
   {
@@ -13516,7 +13516,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 227"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 227"
   },
   {
     "code": "1F05122",
@@ -13541,7 +13541,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 226"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 226"
   },
   {
     "code": "1F05123",
@@ -13566,7 +13566,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 226"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 226"
   },
   {
     "code": "1F05124",
@@ -13591,7 +13591,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 226",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 226",
     "shuffleable": false
   },
   {
@@ -13617,7 +13617,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 201"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 201"
   },
   {
     "code": "1F05126",
@@ -13642,7 +13642,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 201"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 201"
   },
   {
     "code": "1F05127",
@@ -13667,7 +13667,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio ATA, art. 2; Convenio ATA, Anexo B2",
+    "reference": "Convenio ATA, art. 2; Convenio ATA, Anexo B2",
     "shuffleable": false
   },
   {
@@ -13693,7 +13693,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio TIR, art. 2",
+    "reference": "Convenio TIR, art. 2",
     "shuffleable": false
   },
   {
@@ -13719,7 +13719,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 226"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 226"
   },
   {
     "code": "1F05130",
@@ -13744,7 +13744,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio ATA, art. 2"
+    "reference": "Convenio ATA, art. 2"
   },
   {
     "code": "1F05131",
@@ -13769,7 +13769,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio ATA, art. 2"
+    "reference": "Convenio ATA, art. 2"
   },
   {
     "code": "1F05132",
@@ -13794,7 +13794,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 197"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 197"
   },
   {
     "code": "1F05133",
@@ -13819,7 +13819,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 194"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 194"
   },
   {
     "code": "1F05134",
@@ -13844,7 +13844,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio TIR, art. 19"
+    "reference": "Convenio TIR, art. 19"
   },
   {
     "code": "1F05135",
@@ -13869,7 +13869,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio TIR, art. 19"
+    "reference": "Convenio TIR, art. 19"
   },
   {
     "code": "1F05136",
@@ -13894,7 +13894,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 188",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 188",
     "shuffleable": false
   },
   {
@@ -13920,7 +13920,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio TIR, art. 18"
+    "reference": "Convenio TIR, art. 18"
   },
   {
     "code": "1F05138",
@@ -13945,7 +13945,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 170"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 170"
   },
   {
     "code": "1F05139",
@@ -13970,7 +13970,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio TIR, art. 17"
+    "reference": "Convenio TIR, art. 17"
   },
   {
     "code": "1F05140",
@@ -13995,7 +13995,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio TIR, art. 17"
+    "reference": "Convenio TIR, art. 17"
   },
   {
     "code": "1F05141",
@@ -14020,7 +14020,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 163"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 163"
   },
   {
     "code": "1F05142",
@@ -14045,7 +14045,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 160"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 160"
   },
   {
     "code": "1F05143",
@@ -14070,7 +14070,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 160"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 160"
   },
   {
     "code": "1F05144",
@@ -14095,7 +14095,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio TIR, art. 16"
+    "reference": "Convenio TIR, art. 16"
   },
   {
     "code": "1F05145",
@@ -14120,7 +14120,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 153"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 153"
   },
   {
     "code": "1F05146",
@@ -14145,7 +14145,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 149"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 149"
   },
   {
     "code": "1F05147",
@@ -14170,7 +14170,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 148"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 148"
   },
   {
     "code": "1F05148",
@@ -14195,7 +14195,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 144"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 144"
   },
   {
     "code": "1F05149",
@@ -14220,7 +14220,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 140"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 140"
   },
   {
     "code": "1F05150",
@@ -14245,7 +14245,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 134",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 134",
     "shuffleable": false
   },
   {
@@ -14271,7 +14271,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 127"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 127"
   },
   {
     "code": "1F05152",
@@ -14296,7 +14296,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 127"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 127"
   },
   {
     "code": "1F05153",
@@ -14321,7 +14321,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 127"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 127"
   },
   {
     "code": "1F05154",
@@ -14346,7 +14346,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio TIR, art. 12"
+    "reference": "Convenio TIR, art. 12"
   },
   {
     "code": "1F05155",
@@ -14371,7 +14371,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 2015/2446, art. 108"
+    "reference": "Reglamento Comunitario (UE) 2015/2446, art. 108"
   },
   {
     "code": "1F05156",
@@ -14396,7 +14396,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 1"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 1"
   },
   {
     "code": "1F05157",
@@ -14421,7 +14421,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 2015/2446, art. 1"
+    "reference": "Reglamento Comunitario (UE) 2015/2446, art. 1"
   },
   {
     "code": "1F05158",
@@ -14446,7 +14446,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 2015/2446, art. 1",
+    "reference": "Reglamento Comunitario (UE) 2015/2446, art. 1",
     "shuffleable": false
   },
   {
@@ -14472,7 +14472,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM HFP/1480/2021, art. 5"
+    "reference": "OM HFP/1480/2021, art. 5"
   },
   {
     "code": "1F05160",
@@ -14497,7 +14497,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Decisión del Consejo 87/415/CEE, art. 1"
+    "reference": "Decisión del Consejo 87/415/CEE, art. 1"
   },
   {
     "code": "1F05161",
@@ -14522,7 +14522,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio ATA, Anexo A, 8",
+    "reference": "Convenio ATA, Anexo A, 8",
     "shuffleable": false
   },
   {
@@ -14548,7 +14548,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio ATA, Anexo A, 7"
+    "reference": "Convenio ATA, Anexo A, 7"
   },
   {
     "code": "1F05163",
@@ -14573,7 +14573,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio ATA, Anexo A, 5"
+    "reference": "Convenio ATA, Anexo A, 5"
   },
   {
     "code": "1F05164",
@@ -14598,7 +14598,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio TIR, Anexo 5"
+    "reference": "Convenio TIR, Anexo 5"
   },
   {
     "code": "1F05165",
@@ -14623,7 +14623,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 24/01/2022, Capítulo 4"
+    "reference": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 24/01/2022, Capítulo 4"
   },
   {
     "code": "1F05167",
@@ -14648,7 +14648,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 1º",
+    "reference": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 1º",
     "shuffleable": false
   },
   {
@@ -14674,7 +14674,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 1º",
+    "reference": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 1º",
     "shuffleable": false
   },
   {
@@ -14700,7 +14700,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 1º"
+    "reference": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 1º"
   },
   {
     "code": "1F05170",
@@ -14725,7 +14725,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 1º",
+    "reference": "Resolución Departamento de Aduanas e Impuestos Especiales de la Agencia Estatal de Administración Tributaria 11/07/2014, Capítulo 1º",
     "shuffleable": false
   },
   {
@@ -14751,7 +14751,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 2016/1237, art. 2",
+    "reference": "Reglamento Comunitario (UE) 2016/1237, art. 2",
     "shuffleable": false
   },
   {
@@ -14777,7 +14777,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 428/2009, art. 3"
+    "reference": "Reglamento Comunitario (CE) 428/2009, art. 3"
   },
   {
     "code": "1F05173",
@@ -14802,7 +14802,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 338/97, art. 4"
+    "reference": "Reglamento Comunitario (CE) 338/97, art. 4"
   },
   {
     "code": "1F05174",
@@ -14827,7 +14827,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM PRE/3026/2003, art. 7"
+    "reference": "OM PRE/3026/2003, art. 7"
   },
   {
     "code": "1F05176",
@@ -14852,7 +14852,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 57",
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 57",
     "shuffleable": false
   },
   {
@@ -14878,7 +14878,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 69; Reglamento Comunitario (UE) 2015/2447, art. 77"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 69; Reglamento Comunitario (UE) 2015/2447, art. 77"
   },
   {
     "code": "1F05178",
@@ -14903,7 +14903,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 2016/341, Anexo 9"
+    "reference": "Reglamento Comunitario (UE) 2016/341, Anexo 9"
   },
   {
     "code": "1F05179",
@@ -14928,7 +14928,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 2016/341, Anexo 9"
+    "reference": "Reglamento Comunitario (UE) 2016/341, Anexo 9"
   },
   {
     "code": "1F05180",
@@ -14953,7 +14953,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio TIR, Preámbulo"
+    "reference": "Convenio TIR, Preámbulo"
   },
   {
     "code": "1F05181",
@@ -14978,7 +14978,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio TIR, art. 6; Convenio TIR, Anexo 9"
+    "reference": "Convenio TIR, art. 6; Convenio TIR, Anexo 9"
   },
   {
     "code": "1F05182",
@@ -15003,7 +15003,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio TIR, art. 1",
+    "reference": "Convenio TIR, art. 1",
     "shuffleable": false
   },
   {
@@ -15029,7 +15029,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio TIR, art. 29",
+    "reference": "Convenio TIR, art. 29",
     "shuffleable": false
   },
   {
@@ -15055,7 +15055,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio TIR, art. 33; Convenio TIR, art. 32"
+    "reference": "Convenio TIR, art. 33; Convenio TIR, art. 32"
   },
   {
     "code": "1F05185",
@@ -15080,7 +15080,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio TIR, art. 10"
+    "reference": "Convenio TIR, art. 10"
   },
   {
     "code": "1F05186",
@@ -15105,7 +15105,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio TIR, art. 10",
+    "reference": "Convenio TIR, art. 10",
     "shuffleable": false
   },
   {
@@ -15131,7 +15131,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio TIR, art. 11"
+    "reference": "Convenio TIR, art. 11"
   },
   {
     "code": "1F05188",
@@ -15156,7 +15156,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio TIR, art. 11"
+    "reference": "Convenio TIR, art. 11"
   },
   {
     "code": "1F05189",
@@ -15181,7 +15181,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio TIR, Anexo 2",
+    "reference": "Convenio TIR, Anexo 2",
     "shuffleable": false
   },
   {
@@ -15207,7 +15207,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 299",
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 299",
     "shuffleable": false
   },
   {
@@ -15233,7 +15233,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 299"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 299"
   },
   {
     "code": "1F05192",
@@ -15258,7 +15258,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 299"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 299"
   },
   {
     "code": "1F05193",
@@ -15283,7 +15283,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 303"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 303"
   },
   {
     "code": "1F05194",
@@ -15308,7 +15308,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 304"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 304"
   },
   {
     "code": "1F05195",
@@ -15333,7 +15333,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 304"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 304"
   },
   {
     "code": "1F05196",
@@ -15358,7 +15358,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 305"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 305"
   },
   {
     "code": "1F05197",
@@ -15383,7 +15383,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 305"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 305"
   },
   {
     "code": "1F05198",
@@ -15408,7 +15408,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 306"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 306"
   },
   {
     "code": "1F05199",
@@ -15433,7 +15433,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 306"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 306"
   },
   {
     "code": "1F05200",
@@ -15458,7 +15458,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 2015/2447, art. 306"
+    "reference": "Reglamento Comunitario (UE) 2015/2447, art. 306"
   },
   {
     "code": "1F05201",
@@ -15483,7 +15483,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 5"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 5"
   },
   {
     "code": "1F05202",
@@ -15508,7 +15508,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 5"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 5"
   },
   {
     "code": "1F05203",
@@ -15533,7 +15533,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 5",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 5",
     "shuffleable": false
   },
   {
@@ -15559,7 +15559,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 5"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 5"
   },
   {
     "code": "1F05205",
@@ -15584,7 +15584,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 5",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 5",
     "shuffleable": false
   },
   {
@@ -15610,7 +15610,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 38",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 38",
     "shuffleable": false
   },
   {
@@ -15636,7 +15636,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 38"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 38"
   },
   {
     "code": "1F05208",
@@ -15661,7 +15661,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 39",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 39",
     "shuffleable": false
   },
   {
@@ -15687,7 +15687,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 39",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 39",
     "shuffleable": false
   },
   {
@@ -15713,7 +15713,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 95",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 95",
     "shuffleable": false
   },
   {
@@ -15739,7 +15739,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 127"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 127"
   },
   {
     "code": "1F05212",
@@ -15764,7 +15764,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 127",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 127",
     "shuffleable": false
   },
   {
@@ -15790,7 +15790,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 127"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 127"
   },
   {
     "code": "1F05214",
@@ -15815,7 +15815,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 188"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 188"
   },
   {
     "code": "1F05215",
@@ -15840,7 +15840,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 197"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 197"
   },
   {
     "code": "1F05216",
@@ -15865,7 +15865,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 233"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 233"
   },
   {
     "code": "1F05217",
@@ -15890,7 +15890,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 271",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 271",
     "shuffleable": false
   },
   {
@@ -15916,7 +15916,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 271",
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 271",
     "shuffleable": false
   },
   {
@@ -15942,6 +15942,6 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 952/2013, art. 271"
+    "reference": "Reglamento Comunitario (UE) 952/2013, art. 271"
   }
 ]

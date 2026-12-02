@@ -1,0 +1,40 @@
+name: quiz_app
+description: The study app shared by every product. A product adds its configuration.
+version: 0.1.0
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  bloc: ^9.2.1
+  bloc_concurrency: ^0.3.0
+  equatable: ^3.0.0
+  flutter:
+    sdk: flutter
+  flutter_bloc: ^9.1.1
+  flutter_localizations:
+    sdk: flutter
+  flutter_sticky_header: ^0.8.0
+  intl: ^0.20.2
+  meta: ^1.19.0
+  quiz_persistence:
+    path: ../quiz_persistence
+  quiz_questions:
+    path: ../quiz_questions
+  ui_kit:
+    path: ../ui_kit
+
+dev_dependencies:
+  bloc_test: ^10.0.0
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  quiz_app_test:
+    path: ../quiz_app_test
+
+flutter:
+  generate: true
+  uses-material-design: true

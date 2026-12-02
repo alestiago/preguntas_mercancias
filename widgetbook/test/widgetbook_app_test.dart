@@ -15,6 +15,7 @@ void main() {
   test('registers the mirrored package trees', () {
     expect(widgetbookDirectories.map((node) => node.name), [
       'ui_kit',
+      'quiz_app',
       'pm_app',
     ]);
     for (final package in widgetbookDirectories) {

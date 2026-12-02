@@ -1,18 +1,21 @@
 #!/usr/bin/env bash
 #
 # Repository quality gate: resolve locked dependencies, check formatting,
-# regenerate checked-in files and fail on drift, analyze, and run tests in
-# random order.
+# links and package boundaries, regenerate checked-in files and fail on drift,
+# analyze, and run tests in random order.
 #
 #   fvm exec ./tool/verify.sh                       # every package (what CI runs)
 #   fvm exec ./tool/verify.sh --only pm_app         # chosen packages (repeatable)
 #   fvm exec ./tool/verify.sh --changed             # packages changed vs. base, plus dependents
 #   fvm exec ./tool/verify.sh --changed --base main # choose the base ref (default: origin/main)
 #   ./tool/verify.sh --changed --dry-run            # only print the selected packages
+#   fvm exec ./tool/verify.sh --verbose             # stream every command's output
 #
-# --changed covers commits since the merge base, staged and unstaged edits, and
-# untracked files. Changes to tool/, .github/, .fvmrc or the root
-# analysis_options.yaml select every package. Docs-only changes select none.
+# Prints one line per step; a failing step prints its output. The full output is
+# in build/verify.log. --changed covers commits since the merge base, staged and
+# unstaged edits, and untracked files. Changes to tool/, .github/, .fvmrc, the
+# root pubspec or analysis_options.yaml select every package. Docs-only changes
+# select none.
 
 set -euo pipefail
 
@@ -22,12 +25,13 @@ readonly repository_root
 source "$repository_root/tool/packages.sh"
 
 usage() {
-  sed -n '3,15p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  sed -n '3,18p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 
 mode="all"
 only=""
 dry_run=false
+verbose=false
 base_ref="${VERIFY_BASE:-origin/main}"
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -41,6 +45,9 @@ while [[ $# -gt 0 ]]; do
       shift ;;
     --dry-run)
       dry_run=true
+      shift ;;
+    --verbose)
+      verbose=true
       shift ;;
     --base)
       [[ $# -ge 2 ]] || { echo "--base needs a ref" >&2; exit 2; }
@@ -78,7 +85,7 @@ case "$mode" in
     while IFS= read -r file; do
       [[ -n "$file" ]] || continue
       case "$file" in
-        tool/* | .github/* | .fvmrc | analysis_options.yaml)
+        tool/* | .github/* | .fvmrc | analysis_options.yaml | pubspec.yaml | pubspec.lock)
           touched="${PM_ALL_PACKAGES[*]}"
           break ;;
       esac
@@ -101,95 +108,129 @@ if [[ "$dry_run" == true ]]; then
   exit 0
 fi
 
-echo "==> Verifying: $selected"
+log_file="$repository_root/build/verify.log"
+mkdir -p "$(dirname "$log_file")"
+: > "$log_file"
+step_output="$(mktemp)"
+trap 'rm -f "$step_output"' EXIT
 
-echo "==> Checking the package list and package boundaries"
-pm_check_package_list
-pm_check_boundaries
+# Runs a command as one step: prints its name, result, time and a short summary,
+# and its whole output when it fails.
+step() {
+  local name="$1"
+  shift
+  local started=$SECONDS status=0 summary=""
+  printf '%-52s ' "$name"
+  echo "==> $name" >> "$log_file"
+  if [[ "$verbose" == true ]]; then
+    echo
+    "$@" 2>&1 | tee "$step_output" || status=$?
+  else
+    "$@" > "$step_output" 2>&1 || status=$?
+  fi
+  cat "$step_output" >> "$log_file"
+  if [[ "$status" -ne 0 ]]; then
+    printf 'FAILED (%ss)\n\n' "$((SECONDS - started))"
+    [[ "$verbose" == true ]] || cat "$step_output"
+    echo
+    echo "Full output: $log_file"
+    exit "$status"
+  fi
+  summary="$(grep -oE '\+[0-9]+: All tests passed' "$step_output" | tail -1 | sed -E 's/\+([0-9]+).*/\1 tests/' || true)"
+  printf 'ok (%ss)%s\n' "$((SECONDS - started))" "${summary:+, $summary}"
+}
 
-for package in $selected; do
-  echo "==> Resolving locked dependencies for $package"
-  (
-    cd "$repository_root/$package"
-    if pm_is_dart_package "$package"; then
-      dart pub get --enforce-lockfile
-    else
-      flutter pub get --enforce-lockfile
+check_boundaries() {
+  pm_check_package_list
+  pm_check_boundaries
+}
+
+check_formatting() {
+  local pathspecs=() files=() file package
+  if [[ "$mode" == "all" ]]; then
+    pathspecs=('*.dart')
+  else
+    for package in $selected; do
+      pathspecs+=("$package/*.dart")
+    done
+  fi
+  while IFS= read -r file; do
+    if [[ -f "$repository_root/$file" ]]; then
+      files+=("$repository_root/$file")
     fi
+  done < <(
+    git -C "$repository_root" ls-files \
+      --cached --others --exclude-standard -- "${pathspecs[@]}"
   )
-done
+  if [[ ${#files[@]} -gt 0 ]]; then
+    dart format --output=none --set-exit-if-changed "${files[@]}"
+  fi
+}
 
-echo "==> Checking Dart formatting"
-format_pathspecs=()
-if [[ "$mode" == "all" ]]; then
-  format_pathspecs=('*.dart')
-else
+# Prints a fingerprint of the generated files of the selected packages.
+generated_fingerprint() {
+  local paths=() package path file
   for package in $selected; do
-    format_pathspecs+=("$package/*.dart")
+    for path in $(pm_generated_paths "$package"); do
+      paths+=("$path")
+    done
   done
-fi
-tracked_dart_files=()
-while IFS= read -r file; do
-  if [[ -f "$repository_root/$file" ]]; then
-    tracked_dart_files+=("$repository_root/$file")
-  fi
-done < <(
-  git -C "$repository_root" ls-files \
-    --cached --others --exclude-standard -- "${format_pathspecs[@]}"
-)
-if [[ ${#tracked_dart_files[@]} -gt 0 ]]; then
-  dart format --output=none --set-exit-if-changed "${tracked_dart_files[@]}"
-fi
-
-echo "==> Regenerating checked-in files"
-# shellcheck disable=SC2086
-"$repository_root/tool/regen.sh" $selected
-
-generated_paths=()
-for package in $selected; do
-  for path in $(pm_generated_paths "$package"); do
-    generated_paths+=("$path")
+  [[ ${#paths[@]} -gt 0 ]] || return 0
+  git -C "$repository_root" ls-files --cached --others --exclude-standard \
+    -- "${paths[@]}" | sort | while IFS= read -r file; do
+    if [[ -f "$repository_root/$file" ]]; then
+      echo "$file $(git -C "$repository_root" hash-object "$file")"
+    else
+      echo "$file deleted"
+    fi
   done
-done
-if [[ ${#generated_paths[@]} -gt 0 ]]; then
-  generated_diff="$(
-    git -C "$repository_root" diff --name-status -- "${generated_paths[@]}"
-  )"
-  generated_untracked="$(
-    git -C "$repository_root" ls-files --others --exclude-standard -- \
-      "${generated_paths[@]}"
-  )"
-  if [[ -n "$generated_diff" || -n "$generated_untracked" ]]; then
-    echo "Generated output differs from the staged snapshot. Regenerate and stage these changes:"
-    if [[ -n "$generated_diff" ]]; then
-      echo "$generated_diff"
-    fi
-    if [[ -n "$generated_untracked" ]]; then
-      echo "$generated_untracked"
-    fi
-    git -C "$repository_root" --no-pager diff -- "${generated_paths[@]}"
-    exit 1
+}
+
+# Fails if regenerating changes a generated file. Compares with the working
+# tree, so nothing needs to be staged first.
+check_generated() {
+  local before after
+  before="$(generated_fingerprint)"
+  # shellcheck disable=SC2086
+  "$repository_root/tool/regen.sh" $selected
+  after="$(generated_fingerprint)"
+  if [[ "$before" != "$after" ]]; then
+    echo "Regenerating changed these files. They are now up to date; review them:"
+    diff <(echo "$before") <(echo "$after") | sed -n 's/^> //p' | cut -d' ' -f1
+    return 1
   fi
-fi
+}
 
+in_directory() {
+  local directory="$1"
+  shift
+  (cd "$repository_root/$directory" && "$@")
+}
+
+analyze() {
+  if pm_is_dart_package "$1"; then
+    in_directory "$1" dart analyze
+  else
+    in_directory "$1" flutter analyze --no-pub
+  fi
+}
+
+run_tests() {
+  if pm_is_dart_package "$1"; then
+    in_directory "$1" dart test --test-randomize-ordering-seed=random
+  else
+    in_directory "$1" flutter test --no-pub --test-randomize-ordering-seed=random
+  fi
+}
+
+echo "Verifying: $selected"
+step "Package list and boundaries" check_boundaries
+step "Resolve locked dependencies" in_directory . flutter pub get --enforce-lockfile
+step "Formatting" check_formatting
+step "Documentation links" dart run "$repository_root/tool/check_links.dart"
+step "Generated files" check_generated
 for package in $selected; do
-  echo "==> Analyzing $package"
-  (
-    cd "$repository_root/$package"
-    if pm_is_dart_package "$package"; then
-      dart analyze
-    else
-      flutter analyze --no-pub
-    fi
-  )
-
-  echo "==> Testing $package"
-  (
-    cd "$repository_root/$package"
-    if pm_is_dart_package "$package"; then
-      dart test --test-randomize-ordering-seed=random
-    else
-      flutter test --no-pub --test-randomize-ordering-seed=random
-    fi
-  )
+  step "Analyze $package" analyze "$package"
+  step "Test $package" run_tests "$package"
 done
+echo "All checks passed. Full output: $log_file"

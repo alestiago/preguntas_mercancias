@@ -1,0 +1,20 @@
+# The pub workspace: every package of the repository, resolved together into one
+# pubspec.lock. List packages so that dependencies come before their dependents;
+# tool/packages.sh reads this order.
+name: preguntas_mercancias_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.13.3
+
+workspace:
+  - packages/quiz_questions
+  - packages/quiz_persistence
+  - packages/pm_questions_bank
+  - packages/scs_enfermero_questions_bank
+  - packages/ui_kit
+  - packages/quiz_app
+  - packages/flutter_test_kit
+  - packages/quiz_app_test
+  - apps/pm_app
+  - widgetbook

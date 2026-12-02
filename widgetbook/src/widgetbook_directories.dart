@@ -4,19 +4,19 @@
 
 import 'package:widgetbook/widgetbook.dart';
 
-import 'pm_app/lib/src/history/widgets/answer_history_date_header.widgetbook.dart';
-import 'pm_app/lib/src/history/widgets/answer_history_list.widgetbook.dart';
-import 'pm_app/lib/src/home/widgets/home_progress_summary.widgetbook.dart';
-import 'pm_app/lib/src/onboarding/view/onboarding_view.widgetbook.dart';
-import 'pm_app/lib/src/onboarding/widgets/onboarding_road.widgetbook.dart';
-import 'pm_app/lib/src/practice/widgets/answer_feedback.widgetbook.dart';
-import 'pm_app/lib/src/practice/widgets/exit_practice_button.widgetbook.dart';
-import 'pm_app/lib/src/practice/widgets/practice_progress_divider.widgetbook.dart';
-import 'pm_app/lib/src/practice/widgets/practice_question_header.widgetbook.dart';
-import 'pm_app/lib/src/practice/widgets/practice_question_panel.widgetbook.dart';
-import 'pm_app/lib/src/practice/widgets/practice_section_selector.widgetbook.dart';
-import 'pm_app/lib/src/practice/widgets/practice_session_footer.widgetbook.dart';
-import 'pm_app/lib/src/practice/widgets/session_question_status_badge.widgetbook.dart';
+import 'pm_app/lib/src/onboarding/onboarding_road.widgetbook.dart';
+import 'quiz_app/lib/src/history/widgets/answer_history_date_header.widgetbook.dart';
+import 'quiz_app/lib/src/history/widgets/answer_history_list.widgetbook.dart';
+import 'quiz_app/lib/src/home/widgets/home_progress_summary.widgetbook.dart';
+import 'quiz_app/lib/src/onboarding/view/onboarding_view.widgetbook.dart';
+import 'quiz_app/lib/src/practice/widgets/answer_feedback.widgetbook.dart';
+import 'quiz_app/lib/src/practice/widgets/exit_practice_button.widgetbook.dart';
+import 'quiz_app/lib/src/practice/widgets/practice_progress_divider.widgetbook.dart';
+import 'quiz_app/lib/src/practice/widgets/practice_question_header.widgetbook.dart';
+import 'quiz_app/lib/src/practice/widgets/practice_question_panel.widgetbook.dart';
+import 'quiz_app/lib/src/practice/widgets/practice_section_selector.widgetbook.dart';
+import 'quiz_app/lib/src/practice/widgets/practice_session_footer.widgetbook.dart';
+import 'quiz_app/lib/src/practice/widgets/session_question_status_badge.widgetbook.dart';
 import 'ui_kit/lib/src/confirm_dialog/app_confirm_dialog.widgetbook.dart';
 import 'ui_kit/lib/src/content_frame/app_content_frame.widgetbook.dart';
 import 'ui_kit/lib/src/loading_indicator/app_loading_indicator.widgetbook.dart';
@@ -67,7 +67,7 @@ final widgetbookDirectories = <WidgetbookNode>[
     ],
   ),
   WidgetbookCategory(
-    name: 'pm_app',
+    name: 'quiz_app',
     children: [
       WidgetbookFolder(
         name: 'lib',
@@ -90,10 +90,6 @@ final widgetbookDirectories = <WidgetbookNode>[
                   WidgetbookFolder(
                     name: 'view',
                     children: [onboardingViewComponent],
-                  ),
-                  WidgetbookFolder(
-                    name: 'widgets',
-                    children: [onboardingRoadComponent],
                   ),
                 ],
               ),
@@ -126,6 +122,25 @@ final widgetbookDirectories = <WidgetbookNode>[
                     ],
                   ),
                 ],
+              ),
+            ],
+          ),
+        ],
+      ),
+    ],
+  ),
+  WidgetbookCategory(
+    name: 'pm_app',
+    children: [
+      WidgetbookFolder(
+        name: 'lib',
+        children: [
+          WidgetbookFolder(
+            name: 'src',
+            children: [
+              WidgetbookFolder(
+                name: 'onboarding',
+                children: [onboardingRoadComponent],
               ),
             ],
           ),

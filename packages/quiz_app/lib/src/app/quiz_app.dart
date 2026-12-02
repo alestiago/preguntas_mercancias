@@ -1,0 +1,57 @@
+import 'dart:math';
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:ui_kit/ui_kit.dart';
+
+import '../../l10n/app_localizations.dart';
+import 'app_dependencies.dart';
+import 'quiz_app_configuration.dart';
+import '../home/home_page.dart';
+import '../onboarding/onboarding_gate.dart';
+import '../settings/bloc/settings_bloc.dart';
+
+/// A study app for one question bank, described by [configuration].
+final class QuizApp extends StatelessWidget {
+  const QuizApp({
+    required this.configuration,
+    required this.dependencies,
+    super.key,
+  });
+
+  final QuizAppConfiguration configuration;
+  final AppDependencies dependencies;
+
+  @override
+  Widget build(BuildContext context) {
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<QuizAppConfiguration>.value(value: configuration),
+        RepositoryProvider<Random>.value(value: dependencies.random),
+        RepositoryProvider<QuestionProgressStore>.value(
+          value: dependencies.questionProgressStore,
+        ),
+        RepositoryProvider<SettingsStore>.value(
+          value: dependencies.settingsStore,
+        ),
+      ],
+      child: BlocProvider<SettingsBloc>(
+        lazy: false,
+        create: (context) =>
+            SettingsBloc(settingsStore: context.read<SettingsStore>()),
+        child: UiKitApp(
+          title: configuration.title,
+          theme: configuration.theme,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: OnboardingGate(
+            home: QuestionHomePage(
+              loadQuestionCatalog: dependencies.loadQuestionCatalog,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

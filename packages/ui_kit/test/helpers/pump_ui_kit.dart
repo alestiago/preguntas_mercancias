@@ -3,13 +3,15 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ui_kit/ui_kit.dart';
 
-final testTheme = AppTheme.light(seedColor: const Color(0xFF136F63));
+final testTheme = UiKitThemeData(
+  colors: UiKitColors.fromSeed(const Color(0xFF136F63)),
+);
 
 extension PumpUiKit on WidgetTester {
-  Future<void> pumpUiKit(Widget child) {
+  Future<void> pumpUiKit(Widget child, {UiKitThemeData? theme}) {
     return pumpWidget(
-      MaterialApp(
-        theme: testTheme,
+      UiKitApp(
+        theme: theme ?? testTheme,
         home: Scaffold(body: child),
       ),
     );

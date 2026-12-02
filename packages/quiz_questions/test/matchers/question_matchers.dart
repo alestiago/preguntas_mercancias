@@ -9,7 +9,7 @@ Matcher isAQuestion({
   Object? prompt = _unspecified,
   Object? answers = _unspecified,
   Object? correctOption = _unspecified,
-  Object? norma = _unspecified,
+  Object? reference = _unspecified,
   Object? doctrinalReference = _unspecified,
   Object? shuffleable = _unspecified,
   Object? correctAnswer = _unspecified,
@@ -24,7 +24,11 @@ Matcher isAQuestion({
         'correctOption',
         _orAnything(correctOption),
       )
-      .having((question) => question.norma, 'norma', _orAnything(norma))
+      .having(
+        (question) => question.reference,
+        'reference',
+        _orAnything(reference),
+      )
       .having(
         (question) => question.doctrinalReference,
         'doctrinalReference',

@@ -17,7 +17,7 @@ abstract final class QuestionJsonCodec {
       prompt: json['prompt']! as String,
       answers: rawAnswers.cast<Map<String, Object?>>().map(_decodeAnswer),
       correctOption: QuestionOption.fromCode(json['correctOption']! as String),
-      norma: json['norma']! as String,
+      reference: json['reference'] as String?,
       doctrinalReference: json['doctrinalReference'] as String?,
       shuffleable: json['shuffleable'] as bool? ?? true,
     );
@@ -30,7 +30,7 @@ abstract final class QuestionJsonCodec {
       'prompt': question.prompt,
       'answers': question.answers.map(_encodeAnswer).toList(),
       'correctOption': question.correctOption.code,
-      'norma': question.norma,
+      if (question.reference != null) 'reference': question.reference,
       if (question.doctrinalReference != null)
         'doctrinalReference': question.doctrinalReference,
       if (!question.shuffleable) 'shuffleable': question.shuffleable,
@@ -78,7 +78,7 @@ final Schema _answersSchema = S.combined(
 );
 
 final Schema _questionSchema = S.object(
-  required: ['code', 'section', 'prompt', 'answers', 'correctOption', 'norma'],
+  required: ['code', 'section', 'prompt', 'answers', 'correctOption'],
   additionalProperties: false,
   properties: {
     'code': S.string(pattern: _nonBlankPattern),
@@ -86,7 +86,7 @@ final Schema _questionSchema = S.object(
     'prompt': S.string(pattern: _nonBlankPattern),
     'answers': _answersSchema,
     'correctOption': S.string(enumValues: _optionCodes),
-    'norma': S.string(pattern: _nonBlankPattern),
+    'reference': S.string(pattern: _nonBlankPattern),
     'doctrinalReference': S.string(pattern: _nonBlankPattern),
     'shuffleable': S.boolean(),
   },

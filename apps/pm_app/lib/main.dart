@@ -1,5 +1,5 @@
-import 'bootstrap.dart';
+import 'package:quiz_app/quiz_app.dart';
 
-void main() {
-  bootstrap();
-}
+import 'src/pm_configuration.dart';
+
+void main() => runQuizApp(pmConfiguration);

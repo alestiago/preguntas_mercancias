@@ -22,7 +22,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 6"
+    "reference": "RD 1211/1990, art. 6"
   },
   {
     "code": "1A01002",
@@ -47,7 +47,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Código Civil, art. 1543"
+    "reference": "Código Civil, art. 1543"
   },
   {
     "code": "1A01003",
@@ -72,7 +72,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Código Civil, art. 1543"
+    "reference": "Código Civil, art. 1543"
   },
   {
     "code": "1A01004",
@@ -97,7 +97,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Código Civil, art. 1542"
+    "reference": "Código Civil, art. 1542"
   },
   {
     "code": "1A01005",
@@ -122,7 +122,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Código Civil, art. 1543; Código Civil, art. 1583"
+    "reference": "Código Civil, art. 1543; Código Civil, art. 1583"
   },
   {
     "code": "1A01006",
@@ -147,7 +147,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Código Civil, art. 1554"
+    "reference": "Código Civil, art. 1554"
   },
   {
     "code": "1A01007",
@@ -172,7 +172,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Código Civil, art. 1555; Código Civil, art. 1561; Código Civil, art. 1564"
+    "reference": "Código Civil, art. 1555; Código Civil, art. 1561; Código Civil, art. 1564"
   },
   {
     "code": "1A01008",
@@ -197,7 +197,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Código Civil, art. 1546; Código Civil, art. 1554; Código Civil, art. 1555"
+    "reference": "Código Civil, art. 1546; Código Civil, art. 1554; Código Civil, art. 1555"
   },
   {
     "code": "1A01009",
@@ -222,7 +222,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Código Civil, art. 1546"
+    "reference": "Código Civil, art. 1546"
   },
   {
     "code": "1A01010",
@@ -247,7 +247,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Código Civil, art. 1546"
+    "reference": "Código Civil, art. 1546"
   },
   {
     "code": "1A01011",
@@ -272,7 +272,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Código Civil, art. 1546"
+    "reference": "Código Civil, art. 1546"
   },
   {
     "code": "1A01012",
@@ -297,7 +297,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Código Civil, art. 1546"
+    "reference": "Código Civil, art. 1546"
   },
   {
     "code": "1A01013",
@@ -322,7 +322,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Código de Comercio, art. 50; Código Civil, art. 1544"
+    "reference": "Código de Comercio, art. 50; Código Civil, art. 1544"
   },
   {
     "code": "1A01014",
@@ -347,7 +347,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Código de Comercio, art. 50; Código Civil, art. 1543"
+    "reference": "Código de Comercio, art. 50; Código Civil, art. 1543"
   },
   {
     "code": "1A01015",
@@ -372,7 +372,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Código de Comercio, art. 50; Código Civil, art. 1561"
+    "reference": "Código de Comercio, art. 50; Código Civil, art. 1561"
   },
   {
     "code": "1A01016",
@@ -397,7 +397,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Código de Comercio, art. 277"
+    "reference": "Código de Comercio, art. 277"
   },
   {
     "code": "1A01017",
@@ -422,7 +422,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Código de Comercio, art. 250"
+    "reference": "Código de Comercio, art. 250"
   },
   {
     "code": "1A01018",
@@ -447,7 +447,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Código de Comercio, art. 250"
+    "reference": "Código de Comercio, art. 250"
   },
   {
     "code": "1A01019",
@@ -472,7 +472,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Código de Comercio, art. 279; Código de Comercio, art. 280"
+    "reference": "Código de Comercio, art. 279; Código de Comercio, art. 280"
   },
   {
     "code": "1A01020",
@@ -497,7 +497,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Código de Comercio, art. 246"
+    "reference": "Código de Comercio, art. 246"
   },
   {
     "code": "1A01021",
@@ -522,7 +522,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Código de Comercio, art. 261"
+    "reference": "Código de Comercio, art. 261"
   },
   {
     "code": "1A01022",
@@ -547,7 +547,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Código de Comercio, art. 248"
+    "reference": "Código de Comercio, art. 248"
   },
   {
     "code": "1A01023",
@@ -572,7 +572,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Código de Comercio, art. 244"
+    "reference": "Código de Comercio, art. 244"
   },
   {
     "code": "1A01024",
@@ -597,7 +597,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Código de Comercio, art. 244; Código de Comercio, art. 245"
+    "reference": "Código de Comercio, art. 244; Código de Comercio, art. 245"
   },
   {
     "code": "1A01025",
@@ -622,7 +622,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Código de Comercio, art. 250; Código de Comercio, art. 255; Código de Comercio, art. 256; Código de Comercio, art. 261"
+    "reference": "Código de Comercio, art. 250; Código de Comercio, art. 255; Código de Comercio, art. 256; Código de Comercio, art. 261"
   },
   {
     "code": "1A01026",
@@ -647,7 +647,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Código de Comercio, art. 247; Código de Comercio, art. 277; Código de Comercio, art. 278"
+    "reference": "Código de Comercio, art. 247; Código de Comercio, art. 277; Código de Comercio, art. 278"
   },
   {
     "code": "1A01027",
@@ -672,7 +672,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Código Civil, art. 1445",
+    "reference": "Código Civil, art. 1445",
     "shuffleable": false
   },
   {
@@ -698,7 +698,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Código Civil, art. 1446; Código Civil, art. 1538"
+    "reference": "Código Civil, art. 1446; Código Civil, art. 1538"
   },
   {
     "code": "1A01029",
@@ -723,7 +723,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Código Civil, art. 1461"
+    "reference": "Código Civil, art. 1461"
   },
   {
     "code": "1A01030",
@@ -748,7 +748,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Código Civil, art. 1474"
+    "reference": "Código Civil, art. 1474"
   },
   {
     "code": "1A01031",
@@ -773,7 +773,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Código Civil, art. 1461"
+    "reference": "Código Civil, art. 1461"
   },
   {
     "code": "1A01032",
@@ -798,7 +798,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Código Civil, art. 1500"
+    "reference": "Código Civil, art. 1500"
   },
   {
     "code": "1A01033",
@@ -823,7 +823,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Código Civil, art. 1500"
+    "reference": "Código Civil, art. 1500"
   },
   {
     "code": "1A01034",
@@ -848,7 +848,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Código Civil, art. 1445"
+    "reference": "Código Civil, art. 1445"
   },
   {
     "code": "1A01035",
@@ -873,7 +873,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Código Civil, art. 1448"
+    "reference": "Código Civil, art. 1448"
   },
   {
     "code": "1A01036",
@@ -898,7 +898,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Código de Comercio, art. 303"
+    "reference": "Código de Comercio, art. 303"
   },
   {
     "code": "1A01037",
@@ -923,7 +923,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Código de Comercio, art. 309"
+    "reference": "Código de Comercio, art. 309"
   },
   {
     "code": "1A01038",
@@ -948,7 +948,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Código de Comercio, art. 305"
+    "reference": "Código de Comercio, art. 305"
   },
   {
     "code": "1A01039",
@@ -973,7 +973,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Código de Comercio, art. 309"
+    "reference": "Código de Comercio, art. 309"
   },
   {
     "code": "1A01040",
@@ -998,7 +998,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Código de Comercio, art. 304"
+    "reference": "Código de Comercio, art. 304"
   },
   {
     "code": "1A01041",
@@ -1023,7 +1023,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Código de Comercio, art. 304"
+    "reference": "Código de Comercio, art. 304"
   },
   {
     "code": "1A01042",
@@ -1048,7 +1048,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Código de Comercio, art. 306"
+    "reference": "Código de Comercio, art. 306"
   },
   {
     "code": "1A01043",
@@ -1073,7 +1073,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Código de Comercio, art. 306"
+    "reference": "Código de Comercio, art. 306"
   },
   {
     "code": "1A01044",
@@ -1098,7 +1098,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Código de Comercio, art. 306"
+    "reference": "Código de Comercio, art. 306"
   },
   {
     "code": "1A01045",
@@ -1123,7 +1123,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Código de Comercio, art. 306"
+    "reference": "Código de Comercio, art. 306"
   },
   {
     "code": "1A01046",
@@ -1148,7 +1148,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Código de Comercio, art. 306"
+    "reference": "Código de Comercio, art. 306"
   },
   {
     "code": "1A01047",
@@ -1173,7 +1173,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Código de Comercio, art. 50; Código Civil, art. 1780"
+    "reference": "Código de Comercio, art. 50; Código Civil, art. 1780"
   },
   {
     "code": "1A01048",
@@ -1198,7 +1198,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Código de Comercio, art. 309"
+    "reference": "Código de Comercio, art. 309"
   },
   {
     "code": "1A01049",
@@ -1223,7 +1223,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Código de Comercio, art. 50; Código Civil, art. 1764"
+    "reference": "Código de Comercio, art. 50; Código Civil, art. 1764"
   },
   {
     "code": "1A01050",
@@ -1248,7 +1248,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Código de Comercio, art. 306"
+    "reference": "Código de Comercio, art. 306"
   },
   {
     "code": "1A01051",
@@ -1273,7 +1273,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Código de Comercio, art. 50; Código Civil, art. 1780"
+    "reference": "Código de Comercio, art. 50; Código Civil, art. 1780"
   },
   {
     "code": "1A01052",
@@ -1298,7 +1298,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Código de Comercio, art. 305"
+    "reference": "Código de Comercio, art. 305"
   },
   {
     "code": "1A01053",
@@ -1323,7 +1323,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Código de Comercio, art. 305"
+    "reference": "Código de Comercio, art. 305"
   },
   {
     "code": "1A01054",
@@ -1348,7 +1348,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Código de Comercio, art. 303"
+    "reference": "Código de Comercio, art. 303"
   },
   {
     "code": "1A01055",
@@ -1373,7 +1373,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Código de Comercio, art. 50; Código Civil, art. 1554"
+    "reference": "Código de Comercio, art. 50; Código Civil, art. 1554"
   },
   {
     "code": "1A01056",
@@ -1398,7 +1398,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Código Civil, art. 1462"
+    "reference": "Código Civil, art. 1462"
   },
   {
     "code": "1A01057",
@@ -1423,7 +1423,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Código Civil, art. 1465"
+    "reference": "Código Civil, art. 1465"
   },
   {
     "code": "1A01058",
@@ -1448,7 +1448,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Código Civil, art. 1485"
+    "reference": "Código Civil, art. 1485"
   },
   {
     "code": "1A01059",
@@ -1473,7 +1473,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 29/1994, art. 21"
+    "reference": "Ley 29/1994, art. 21"
   },
   {
     "code": "1A01060",
@@ -1498,7 +1498,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 29/1994, art. 21"
+    "reference": "Ley 29/1994, art. 21"
   },
   {
     "code": "1A01061",
@@ -1523,7 +1523,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 29/1994, art. 32"
+    "reference": "Ley 29/1994, art. 32"
   },
   {
     "code": "1A01062",
@@ -1548,7 +1548,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 29/1994, art. 25"
+    "reference": "Ley 29/1994, art. 25"
   },
   {
     "code": "1A01063",
@@ -1573,7 +1573,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 29/1994, art. 34"
+    "reference": "Ley 29/1994, art. 34"
   },
   {
     "code": "1A01064",
@@ -1598,7 +1598,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 29/1994, art. 36"
+    "reference": "Ley 29/1994, art. 36"
   },
   {
     "code": "1A01065",
@@ -1623,7 +1623,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 29/1994, art. 36"
+    "reference": "Ley 29/1994, art. 36"
   },
   {
     "code": "1A01066",
@@ -1648,7 +1648,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 28/1998, art. 6"
+    "reference": "Ley 28/1998, art. 6"
   },
   {
     "code": "1A01067",
@@ -1673,7 +1673,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 28/1998, art. 7"
+    "reference": "Ley 28/1998, art. 7"
   },
   {
     "code": "1A01068",
@@ -1698,7 +1698,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 28/1998, art. 6"
+    "reference": "Ley 28/1998, art. 6"
   },
   {
     "code": "1A01069",
@@ -1723,7 +1723,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 28/1998, art. 10"
+    "reference": "Ley 28/1998, art. 10"
   },
   {
     "code": "1A01070",
@@ -1748,7 +1748,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 28/1998, art. 10"
+    "reference": "Ley 28/1998, art. 10"
   },
   {
     "code": "1A01081",
@@ -1773,7 +1773,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 34/2002, art. 23"
+    "reference": "Ley 34/2002, art. 23"
   },
   {
     "code": "1A01082",
@@ -1798,7 +1798,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 34/2002, art. 29"
+    "reference": "Ley 34/2002, art. 29"
   },
   {
     "code": "1A01083",
@@ -1823,7 +1823,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 34/2002, art. 27"
+    "reference": "Ley 34/2002, art. 27"
   },
   {
     "code": "1A01084",
@@ -1848,7 +1848,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 34/2002, art. 28"
+    "reference": "Ley 34/2002, art. 28"
   },
   {
     "code": "1A01085",
@@ -1873,7 +1873,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 34/2002, art. 28"
+    "reference": "Ley 34/2002, art. 28"
   },
   {
     "code": "1A01086",
@@ -1898,7 +1898,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Código Civil, art. 1543"
+    "reference": "Código Civil, art. 1543"
   },
   {
     "code": "1A01087",
@@ -1923,7 +1923,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Código Civil, art. 1546"
+    "reference": "Código Civil, art. 1546"
   },
   {
     "code": "1A01088",
@@ -1948,7 +1948,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Código Civil, art. 1546"
+    "reference": "Código Civil, art. 1546"
   },
   {
     "code": "1A01089",
@@ -1973,7 +1973,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Código Civil, art. 1546"
+    "reference": "Código Civil, art. 1546"
   },
   {
     "code": "1A01090",
@@ -1998,7 +1998,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 28/1998, art. 6"
+    "reference": "Ley 28/1998, art. 6"
   },
   {
     "code": "1A01091",
@@ -2023,7 +2023,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Código de Comercio, art. 247; Código de Comercio, art. 277; Código de Comercio, art. 278"
+    "reference": "Código de Comercio, art. 247; Código de Comercio, art. 277; Código de Comercio, art. 278"
   },
   {
     "code": "1A01092",
@@ -2048,7 +2048,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Código de Comercio, art. 303"
+    "reference": "Código de Comercio, art. 303"
   },
   {
     "code": "1A02001",
@@ -2073,7 +2073,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 14"
+    "reference": "Ley 15/2009, art. 14"
   },
   {
     "code": "1A02002",
@@ -2098,7 +2098,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 14"
+    "reference": "Ley 15/2009, art. 14"
   },
   {
     "code": "1A02003",
@@ -2123,7 +2123,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 13"
+    "reference": "Ley 15/2009, art. 13"
   },
   {
     "code": "1A02004",
@@ -2148,7 +2148,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 10",
+    "reference": "Ley 15/2009, art. 10",
     "shuffleable": false
   },
   {
@@ -2174,7 +2174,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 10"
+    "reference": "Ley 15/2009, art. 10"
   },
   {
     "code": "1A02006",
@@ -2199,7 +2199,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 10"
+    "reference": "Ley 15/2009, art. 10"
   },
   {
     "code": "1A02007",
@@ -2224,7 +2224,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 13"
+    "reference": "Ley 15/2009, art. 13"
   },
   {
     "code": "1A02008",
@@ -2249,7 +2249,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 10"
+    "reference": "Ley 15/2009, art. 10"
   },
   {
     "code": "1A02009",
@@ -2274,7 +2274,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 11"
+    "reference": "Ley 15/2009, art. 11"
   },
   {
     "code": "1A02010",
@@ -2299,7 +2299,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 11"
+    "reference": "Ley 15/2009, art. 11"
   },
   {
     "code": "1A02011",
@@ -2324,7 +2324,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 14"
+    "reference": "Ley 15/2009, art. 14"
   },
   {
     "code": "1A02012",
@@ -2349,7 +2349,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 10"
+    "reference": "Ley 15/2009, art. 10"
   },
   {
     "code": "1A02013",
@@ -2374,7 +2374,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 15; Convenio  Protocolo Adicional al Convenio CMR, art. 2"
+    "reference": "Ley 15/2009, art. 15; Convenio  Protocolo Adicional al Convenio CMR, art. 2"
   },
   {
     "code": "1A02014",
@@ -2399,7 +2399,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 64"
+    "reference": "Ley 15/2009, art. 64"
   },
   {
     "code": "1A02015",
@@ -2424,7 +2424,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 64"
+    "reference": "Ley 15/2009, art. 64"
   },
   {
     "code": "1A02016",
@@ -2449,7 +2449,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 67"
+    "reference": "Ley 15/2009, art. 67"
   },
   {
     "code": "1A02017",
@@ -2474,7 +2474,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 73"
+    "reference": "Ley 15/2009, art. 73"
   },
   {
     "code": "1A02018",
@@ -2499,7 +2499,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 8"
+    "reference": "Ley 15/2009, art. 8"
   },
   {
     "code": "1A02019",
@@ -2524,7 +2524,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 64"
+    "reference": "Ley 15/2009, art. 64"
   },
   {
     "code": "1A02020",
@@ -2549,7 +2549,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 64"
+    "reference": "Ley 15/2009, art. 64"
   },
   {
     "code": "1A02021",
@@ -2574,7 +2574,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 2"
+    "reference": "Ley 15/2009, art. 2"
   },
   {
     "code": "1A02022",
@@ -2599,7 +2599,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 4"
+    "reference": "Ley 15/2009, art. 4"
   },
   {
     "code": "1A02023",
@@ -2624,7 +2624,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 4"
+    "reference": "Ley 15/2009, art. 4"
   },
   {
     "code": "1A02024",
@@ -2649,7 +2649,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 1"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 1"
   },
   {
     "code": "1A02025",
@@ -2674,7 +2674,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 13; Ley 15/2009, art. 16"
+    "reference": "Ley 15/2009, art. 13; Ley 15/2009, art. 16"
   },
   {
     "code": "1A02026",
@@ -2699,7 +2699,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 1"
+    "reference": "Ley 15/2009, art. 1"
   },
   {
     "code": "1A02027",
@@ -2724,7 +2724,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Código Civil, art. 1261; Código Civil, art. 1263"
+    "reference": "Código Civil, art. 1261; Código Civil, art. 1263"
   },
   {
     "code": "1A02028",
@@ -2749,7 +2749,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 2; Ley 15/2009, art. 39"
+    "reference": "Ley 15/2009, art. 2; Ley 15/2009, art. 39"
   },
   {
     "code": "1A02029",
@@ -2774,7 +2774,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 1"
+    "reference": "Ley 15/2009, art. 1"
   },
   {
     "code": "1A02030",
@@ -2799,7 +2799,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 72; Ley 15/2009, disposición adicional segunda",
+    "reference": "Ley 15/2009, art. 72; Ley 15/2009, disposición adicional segunda",
     "shuffleable": false
   },
   {
@@ -2825,7 +2825,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 5"
+    "reference": "Ley 15/2009, art. 5"
   },
   {
     "code": "1A02032",
@@ -2850,7 +2850,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 4"
+    "reference": "Ley 15/2009, art. 4"
   },
   {
     "code": "1A02033",
@@ -2875,7 +2875,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 4"
+    "reference": "Ley 15/2009, art. 4"
   },
   {
     "code": "1A02034",
@@ -2900,7 +2900,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 7"
+    "reference": "Ley 15/2009, art. 7"
   },
   {
     "code": "1A02035",
@@ -2925,7 +2925,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 7"
+    "reference": "Ley 15/2009, art. 7"
   },
   {
     "code": "1A02036",
@@ -2950,7 +2950,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 72; Ley 15/2009, disposiciones adicionales segunda; Ley 15/2009, quinta"
+    "reference": "Ley 15/2009, art. 72; Ley 15/2009, disposiciones adicionales segunda; Ley 15/2009, quinta"
   },
   {
     "code": "1A02037",
@@ -2975,7 +2975,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 16"
+    "reference": "Ley 15/2009, art. 16"
   },
   {
     "code": "1A02038",
@@ -3000,7 +3000,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, Disposición final tercera"
+    "reference": "Ley 15/2009, Disposición final tercera"
   },
   {
     "code": "1A02039",
@@ -3025,7 +3025,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 4"
+    "reference": "Ley 15/2009, art. 4"
   },
   {
     "code": "1A02040",
@@ -3050,7 +3050,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 4"
+    "reference": "Ley 15/2009, art. 4"
   },
   {
     "code": "1A02041",
@@ -3075,7 +3075,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 7"
+    "reference": "Ley 15/2009, art. 7"
   },
   {
     "code": "1A02042",
@@ -3100,7 +3100,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, Disposición final tercera"
+    "reference": "Ley 15/2009, Disposición final tercera"
   },
   {
     "code": "1A02043",
@@ -3125,7 +3125,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM FOM/1882/2012, art. 1; OM FOM/1882/2012, art. 3",
+    "reference": "OM FOM/1882/2012, art. 1; OM FOM/1882/2012, art. 3",
     "shuffleable": false
   },
   {
@@ -3151,7 +3151,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, Disposición final tercera"
+    "reference": "Ley 15/2009, Disposición final tercera"
   },
   {
     "code": "1A02045",
@@ -3176,7 +3176,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 28"
+    "reference": "Ley 15/2009, art. 28"
   },
   {
     "code": "1A02046",
@@ -3201,7 +3201,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 36"
+    "reference": "Ley 15/2009, art. 36"
   },
   {
     "code": "1A02047",
@@ -3226,7 +3226,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6"
   },
   {
     "code": "1A02048",
@@ -3251,7 +3251,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6"
   },
   {
     "code": "1A02049",
@@ -3276,7 +3276,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.15"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.15"
   },
   {
     "code": "1A02050",
@@ -3301,7 +3301,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 27"
+    "reference": "Ley 15/2009, art. 27"
   },
   {
     "code": "1A02051",
@@ -3326,7 +3326,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.15"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.15"
   },
   {
     "code": "1A02052",
@@ -3351,7 +3351,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 20"
+    "reference": "Ley 15/2009, art. 20"
   },
   {
     "code": "1A02053",
@@ -3376,7 +3376,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 19"
+    "reference": "Ley 15/2009, art. 19"
   },
   {
     "code": "1A02054",
@@ -3401,7 +3401,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 20"
+    "reference": "Ley 15/2009, art. 20"
   },
   {
     "code": "1A02055",
@@ -3426,7 +3426,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 22"
+    "reference": "Ley 15/2009, art. 22"
   },
   {
     "code": "1A02056",
@@ -3451,7 +3451,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 22"
+    "reference": "Ley 15/2009, art. 22"
   },
   {
     "code": "1A02057",
@@ -3476,7 +3476,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 22"
+    "reference": "Ley 15/2009, art. 22"
   },
   {
     "code": "1A02058",
@@ -3501,7 +3501,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 36; Ley 15/2009, art. 44"
+    "reference": "Ley 15/2009, art. 36; Ley 15/2009, art. 44"
   },
   {
     "code": "1A02059",
@@ -3526,7 +3526,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 29"
+    "reference": "Ley 15/2009, art. 29"
   },
   {
     "code": "1A02060",
@@ -3551,7 +3551,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 24",
+    "reference": "Ley 15/2009, art. 24",
     "shuffleable": false
   },
   {
@@ -3577,7 +3577,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 29"
+    "reference": "Ley 15/2009, art. 29"
   },
   {
     "code": "1A02062",
@@ -3602,7 +3602,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 26"
+    "reference": "Ley 15/2009, art. 26"
   },
   {
     "code": "1A02063",
@@ -3627,7 +3627,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 27"
+    "reference": "Ley 15/2009, art. 27"
   },
   {
     "code": "1A02064",
@@ -3652,7 +3652,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 36; Ley 15/2009, art. 37; Ley 15/2009, art. 44",
+    "reference": "Ley 15/2009, art. 36; Ley 15/2009, art. 37; Ley 15/2009, art. 44",
     "shuffleable": false
   },
   {
@@ -3678,7 +3678,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 26"
+    "reference": "Ley 15/2009, art. 26"
   },
   {
     "code": "1A02066",
@@ -3703,7 +3703,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 28; Ley 15/2009, art. 31"
+    "reference": "Ley 15/2009, art. 28; Ley 15/2009, art. 31"
   },
   {
     "code": "1A02067",
@@ -3728,7 +3728,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 9.2"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 9.2"
   },
   {
     "code": "1A02068",
@@ -3753,7 +3753,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 22"
+    "reference": "Ley 15/2009, art. 22"
   },
   {
     "code": "1A02069",
@@ -3778,7 +3778,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 20"
+    "reference": "Ley 15/2009, art. 20"
   },
   {
     "code": "1A02070",
@@ -3803,7 +3803,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.9"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.9"
   },
   {
     "code": "1A02071",
@@ -3828,7 +3828,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 20"
+    "reference": "Ley 15/2009, art. 20"
   },
   {
     "code": "1A02072",
@@ -3853,7 +3853,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 29; Ley 15/2009, art. 30"
+    "reference": "Ley 15/2009, art. 29; Ley 15/2009, art. 30"
   },
   {
     "code": "1A02073",
@@ -3878,7 +3878,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 97/2014, art. 37"
+    "reference": "RD 97/2014, art. 37"
   },
   {
     "code": "1A02074",
@@ -3903,7 +3903,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 36"
+    "reference": "Ley 15/2009, art. 36"
   },
   {
     "code": "1A02075",
@@ -3928,7 +3928,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.4"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.4"
   },
   {
     "code": "1A02076",
@@ -3953,7 +3953,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.4"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.4"
   },
   {
     "code": "1A02077",
@@ -3978,7 +3978,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.8"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.8"
   },
   {
     "code": "1A02078",
@@ -4003,7 +4003,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 19"
+    "reference": "Ley 15/2009, art. 19"
   },
   {
     "code": "1A02079",
@@ -4028,7 +4028,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 27"
+    "reference": "Ley 15/2009, art. 27"
   },
   {
     "code": "1A02080",
@@ -4053,7 +4053,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 26"
+    "reference": "Ley 15/2009, art. 26"
   },
   {
     "code": "1A02081",
@@ -4078,7 +4078,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.7"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.7"
   },
   {
     "code": "1A02082",
@@ -4103,7 +4103,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 20"
+    "reference": "Ley 15/2009, art. 20"
   },
   {
     "code": "1A02083",
@@ -4128,7 +4128,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.8"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.8"
   },
   {
     "code": "1A02084",
@@ -4153,7 +4153,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 22"
+    "reference": "Ley 15/2009, art. 22"
   },
   {
     "code": "1A02085",
@@ -4178,7 +4178,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.16"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.16"
   },
   {
     "code": "1A02086",
@@ -4203,7 +4203,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 22"
+    "reference": "Ley 15/2009, art. 22"
   },
   {
     "code": "1A02087",
@@ -4228,7 +4228,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 22"
+    "reference": "Ley 15/2009, art. 22"
   },
   {
     "code": "1A02088",
@@ -4253,7 +4253,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 5.4"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 5.4"
   },
   {
     "code": "1A02089",
@@ -4278,7 +4278,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 5.5"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 5.5"
   },
   {
     "code": "1A02090",
@@ -4303,7 +4303,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.15"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.15"
   },
   {
     "code": "1A02091",
@@ -4328,7 +4328,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 47"
+    "reference": "Ley 15/2009, art. 47"
   },
   {
     "code": "1A02092",
@@ -4353,7 +4353,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 22"
+    "reference": "Ley 15/2009, art. 22"
   },
   {
     "code": "1A02093",
@@ -4378,7 +4378,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.10"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.10"
   },
   {
     "code": "1A02094",
@@ -4403,7 +4403,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.10"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.10"
   },
   {
     "code": "1A02095",
@@ -4428,7 +4428,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 18"
+    "reference": "Ley 15/2009, art. 18"
   },
   {
     "code": "1A02096",
@@ -4453,7 +4453,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 47"
+    "reference": "Ley 15/2009, art. 47"
   },
   {
     "code": "1A02097",
@@ -4478,7 +4478,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 29"
+    "reference": "Ley 15/2009, art. 29"
   },
   {
     "code": "1A02098",
@@ -4503,7 +4503,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 36"
+    "reference": "Ley 15/2009, art. 36"
   },
   {
     "code": "1A02099",
@@ -4528,7 +4528,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, Disposición final tercera"
+    "reference": "Ley 15/2009, Disposición final tercera"
   },
   {
     "code": "1A02100",
@@ -4553,7 +4553,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 47"
+    "reference": "Ley 15/2009, art. 47"
   },
   {
     "code": "1A02101",
@@ -4578,7 +4578,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 2"
+    "reference": "Ley 15/2009, art. 2"
   },
   {
     "code": "1A02102",
@@ -4603,7 +4603,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 40"
+    "reference": "Ley 15/2009, art. 40"
   },
   {
     "code": "1A02103",
@@ -4628,7 +4628,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 44"
+    "reference": "Ley 15/2009, art. 44"
   },
   {
     "code": "1A02104",
@@ -4653,7 +4653,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 29"
+    "reference": "Ley 15/2009, art. 29"
   },
   {
     "code": "1A02105",
@@ -4678,7 +4678,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 2"
+    "reference": "Ley 15/2009, art. 2"
   },
   {
     "code": "1A02106",
@@ -4703,7 +4703,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 33; Ley 15/2009, art. 34"
+    "reference": "Ley 15/2009, art. 33; Ley 15/2009, art. 34"
   },
   {
     "code": "1A02107",
@@ -4728,7 +4728,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 3.10; OM FOM/1882/2012, art. 3.7"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 3.10; OM FOM/1882/2012, art. 3.7"
   },
   {
     "code": "1A02108",
@@ -4753,7 +4753,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 37"
+    "reference": "Ley 15/2009, art. 37"
   },
   {
     "code": "1A02109",
@@ -4778,7 +4778,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 2"
+    "reference": "Ley 15/2009, art. 2"
   },
   {
     "code": "1A02110",
@@ -4803,7 +4803,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 39"
+    "reference": "Ley 15/2009, art. 39"
   },
   {
     "code": "1A02111",
@@ -4828,7 +4828,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 37"
+    "reference": "Ley 15/2009, art. 37"
   },
   {
     "code": "1A02112",
@@ -4853,7 +4853,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 39"
+    "reference": "Ley 15/2009, art. 39"
   },
   {
     "code": "1A02113",
@@ -4878,7 +4878,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 39"
+    "reference": "Ley 15/2009, art. 39"
   },
   {
     "code": "1A02114",
@@ -4903,7 +4903,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 39"
+    "reference": "Ley 15/2009, art. 39"
   },
   {
     "code": "1A02115",
@@ -4928,7 +4928,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 41"
+    "reference": "Ley 15/2009, art. 41"
   },
   {
     "code": "1A02116",
@@ -4953,7 +4953,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 3.1"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 3.1"
   },
   {
     "code": "1A02117",
@@ -4978,7 +4978,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 40"
+    "reference": "Ley 15/2009, art. 40"
   },
   {
     "code": "1A02118",
@@ -5003,7 +5003,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 5.4"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 5.4"
   },
   {
     "code": "1A02119",
@@ -5028,7 +5028,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.4"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.4"
   },
   {
     "code": "1A02120",
@@ -5053,7 +5053,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 42"
+    "reference": "Ley 15/2009, art. 42"
   },
   {
     "code": "1A02121",
@@ -5078,7 +5078,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 3.1"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 3.1"
   },
   {
     "code": "1A02122",
@@ -5103,7 +5103,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 3.10"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 3.10"
   },
   {
     "code": "1A02123",
@@ -5128,7 +5128,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 33"
+    "reference": "Ley 15/2009, art. 33"
   },
   {
     "code": "1A02124",
@@ -5153,7 +5153,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 71"
+    "reference": "Ley 15/2009, art. 71"
   },
   {
     "code": "1A02125",
@@ -5178,7 +5178,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 73"
+    "reference": "Ley 15/2009, art. 73"
   },
   {
     "code": "1A02126",
@@ -5203,7 +5203,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 74"
+    "reference": "Ley 15/2009, art. 74"
   },
   {
     "code": "1A02127",
@@ -5228,7 +5228,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 38"
+    "reference": "Ley 15/2009, art. 38"
   },
   {
     "code": "1A02128",
@@ -5253,7 +5253,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 38"
+    "reference": "Ley 15/2009, art. 38"
   },
   {
     "code": "1A02129",
@@ -5278,7 +5278,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.4"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.4"
   },
   {
     "code": "1A02130",
@@ -5303,7 +5303,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.4"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.4"
   },
   {
     "code": "1A02131",
@@ -5328,7 +5328,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.4"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.4"
   },
   {
     "code": "1A02132",
@@ -5353,7 +5353,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 36"
+    "reference": "Ley 15/2009, art. 36"
   },
   {
     "code": "1A02133",
@@ -5378,7 +5378,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 30"
+    "reference": "Ley 15/2009, art. 30"
   },
   {
     "code": "1A02134",
@@ -5403,7 +5403,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 30"
+    "reference": "Ley 15/2009, art. 30"
   },
   {
     "code": "1A02135",
@@ -5428,7 +5428,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 30"
+    "reference": "Ley 15/2009, art. 30"
   },
   {
     "code": "1A02136",
@@ -5453,7 +5453,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 30"
+    "reference": "Ley 15/2009, art. 30"
   },
   {
     "code": "1A02137",
@@ -5478,7 +5478,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.1"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.1"
   },
   {
     "code": "1A02138",
@@ -5503,7 +5503,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.1"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.1"
   },
   {
     "code": "1A02139",
@@ -5528,7 +5528,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 5.5"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 5.5"
   },
   {
     "code": "1A02140",
@@ -5553,7 +5553,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 5.4"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 5.4"
   },
   {
     "code": "1A02141",
@@ -5578,7 +5578,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 5.9"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 5.9"
   },
   {
     "code": "1A02142",
@@ -5603,7 +5603,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 29"
+    "reference": "Ley 15/2009, art. 29"
   },
   {
     "code": "1A02143",
@@ -5628,7 +5628,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 34"
+    "reference": "Ley 15/2009, art. 34"
   },
   {
     "code": "1A02144",
@@ -5653,7 +5653,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.10"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.10"
   },
   {
     "code": "1A02145",
@@ -5678,7 +5678,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 7.1"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 7.1"
   },
   {
     "code": "1A02146",
@@ -5703,7 +5703,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 7.1"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 7.1"
   },
   {
     "code": "1A02147",
@@ -5728,7 +5728,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 7.1"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 7.1"
   },
   {
     "code": "1A02148",
@@ -5753,7 +5753,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.6"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 6.6"
   },
   {
     "code": "1A02149",
@@ -5778,7 +5778,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 44"
+    "reference": "Ley 15/2009, art. 44"
   },
   {
     "code": "1A02150",
@@ -5803,7 +5803,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 44"
+    "reference": "Ley 15/2009, art. 44"
   },
   {
     "code": "1A02151",
@@ -5828,7 +5828,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 18"
+    "reference": "Ley 15/2009, art. 18"
   },
   {
     "code": "1A02152",
@@ -5853,7 +5853,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 10"
+    "reference": "Ley 15/2009, art. 10"
   },
   {
     "code": "1A02153",
@@ -5878,7 +5878,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 10"
+    "reference": "Ley 15/2009, art. 10"
   },
   {
     "code": "1A02154",
@@ -5903,7 +5903,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 12"
+    "reference": "Ley 15/2009, art. 12"
   },
   {
     "code": "1A02155",
@@ -5928,7 +5928,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 10"
+    "reference": "Ley 15/2009, art. 10"
   },
   {
     "code": "1A02156",
@@ -5953,7 +5953,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.8"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.8"
   },
   {
     "code": "1A02157",
@@ -5978,7 +5978,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 20"
+    "reference": "Ley 15/2009, art. 20"
   },
   {
     "code": "1A02158",
@@ -6003,7 +6003,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 20"
+    "reference": "Ley 15/2009, art. 20"
   },
   {
     "code": "1A02159",
@@ -6028,7 +6028,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 22"
+    "reference": "Ley 15/2009, art. 22"
   },
   {
     "code": "1A02160",
@@ -6053,7 +6053,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.16"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.16"
   },
   {
     "code": "1A02161",
@@ -6078,7 +6078,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.15"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.15"
   },
   {
     "code": "1A02162",
@@ -6103,7 +6103,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 26"
+    "reference": "Ley 15/2009, art. 26"
   },
   {
     "code": "1A02163",
@@ -6128,7 +6128,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.15"
+    "reference": "OM FOM/1882/2012, Anexo; OM FOM/1882/2012, art. 4.15"
   },
   {
     "code": "1A02164",
@@ -6153,7 +6153,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 20"
+    "reference": "Ley 15/2009, art. 20"
   },
   {
     "code": "1A02165",
@@ -6178,7 +6178,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 20"
+    "reference": "Ley 15/2009, art. 20"
   },
   {
     "code": "1A02166",
@@ -6203,7 +6203,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 20"
+    "reference": "Ley 15/2009, art. 20"
   },
   {
     "code": "1A02167",
@@ -6228,7 +6228,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 20"
+    "reference": "Ley 15/2009, art. 20"
   },
   {
     "code": "1A02168",
@@ -6253,7 +6253,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 4"
+    "reference": "Ley 15/2009, art. 4"
   },
   {
     "code": "1A02169",
@@ -6278,7 +6278,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 39"
+    "reference": "Ley 15/2009, art. 39"
   },
   {
     "code": "1A02170",
@@ -6303,7 +6303,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 41"
+    "reference": "Ley 15/2009, art. 41"
   },
   {
     "code": "1A02171",
@@ -6328,7 +6328,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 28; Ley 15/2009, art. 31"
+    "reference": "Ley 15/2009, art. 28; Ley 15/2009, art. 31"
   },
   {
     "code": "1A02172",
@@ -6353,7 +6353,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 44"
+    "reference": "Ley 15/2009, art. 44"
   },
   {
     "code": "1A02173",
@@ -6378,7 +6378,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 7"
+    "reference": "Ley 15/2009, art. 7"
   },
   {
     "code": "1A02174",
@@ -6403,7 +6403,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 30"
+    "reference": "Ley 15/2009, art. 30"
   },
   {
     "code": "1A02175",
@@ -6428,7 +6428,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 20"
+    "reference": "Ley 15/2009, art. 20"
   },
   {
     "code": "1A02176",
@@ -6453,7 +6453,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 20"
+    "reference": "Ley 15/2009, art. 20"
   },
   {
     "code": "1A03001",
@@ -6478,7 +6478,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 9"
+    "reference": "RD 1211/1990, art. 9"
   },
   {
     "code": "1A03002",
@@ -6503,7 +6503,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 48"
+    "reference": "Ley 15/2009, art. 48"
   },
   {
     "code": "1A03003",
@@ -6528,7 +6528,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 60/2003, art. 8"
+    "reference": "Ley 60/2003, art. 8"
   },
   {
     "code": "1A03004",
@@ -6553,7 +6553,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 38",
+    "reference": "Ley 16/1987, art. 38",
     "shuffleable": false
   },
   {
@@ -6579,7 +6579,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 55"
+    "reference": "Ley 15/2009, art. 55"
   },
   {
     "code": "1A03006",
@@ -6604,7 +6604,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 9"
+    "reference": "RD 1211/1990, art. 9"
   },
   {
     "code": "1A03007",
@@ -6629,7 +6629,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM FOM/3386/2010 , art. 17"
+    "reference": "OM FOM/3386/2010 , art. 17"
   },
   {
     "code": "1A03008",
@@ -6654,7 +6654,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 37"
+    "reference": "Ley 16/1987, art. 37"
   },
   {
     "code": "1A03009",
@@ -6679,7 +6679,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 8"
+    "reference": "RD 1211/1990, art. 8"
   },
   {
     "code": "1A03010",
@@ -6704,7 +6704,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 9"
+    "reference": "RD 1211/1990, art. 9"
   },
   {
     "code": "1A03011",
@@ -6729,7 +6729,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 9"
+    "reference": "RD 1211/1990, art. 9"
   },
   {
     "code": "1A03012",
@@ -6754,7 +6754,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 79"
+    "reference": "Ley 15/2009, art. 79"
   },
   {
     "code": "1A03013",
@@ -6779,7 +6779,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 47"
+    "reference": "Ley 15/2009, art. 47"
   },
   {
     "code": "1A03014",
@@ -6804,7 +6804,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 9"
+    "reference": "RD 1211/1990, art. 9"
   },
   {
     "code": "1A03015",
@@ -6829,7 +6829,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 9"
+    "reference": "RD 1211/1990, art. 9"
   },
   {
     "code": "1A03016",
@@ -6854,7 +6854,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 60/2003, art. 41"
+    "reference": "Ley 60/2003, art. 41"
   },
   {
     "code": "1A03017",
@@ -6879,7 +6879,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 79"
+    "reference": "Ley 15/2009, art. 79"
   },
   {
     "code": "1A03018",
@@ -6904,7 +6904,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 38"
+    "reference": "Ley 16/1987, art. 38"
   },
   {
     "code": "1A03019",
@@ -6929,7 +6929,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 48"
+    "reference": "Ley 15/2009, art. 48"
   },
   {
     "code": "1A03021",
@@ -6954,7 +6954,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 6"
+    "reference": "RD 1211/1990, art. 6"
   },
   {
     "code": "1A03022",
@@ -6979,7 +6979,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 9"
+    "reference": "RD 1211/1990, art. 9"
   },
   {
     "code": "1A03024",
@@ -7004,7 +7004,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 9"
+    "reference": "RD 1211/1990, art. 9"
   },
   {
     "code": "1A03025",
@@ -7029,7 +7029,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 9"
+    "reference": "RD 1211/1990, art. 9"
   },
   {
     "code": "1A03026",
@@ -7054,7 +7054,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 37"
+    "reference": "Ley 16/1987, art. 37"
   },
   {
     "code": "1A03027",
@@ -7079,7 +7079,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 6"
+    "reference": "RD 1211/1990, art. 6"
   },
   {
     "code": "1A03028",
@@ -7104,7 +7104,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM FOM/3386/2010 , art. 8"
+    "reference": "OM FOM/3386/2010 , art. 8"
   },
   {
     "code": "1A03029",
@@ -7129,7 +7129,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM FOM/3386/2010 , art. 7"
+    "reference": "OM FOM/3386/2010 , art. 7"
   },
   {
     "code": "1A03030",
@@ -7154,7 +7154,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 6"
+    "reference": "RD 1211/1990, art. 6"
   },
   {
     "code": "1A03031",
@@ -7179,7 +7179,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM FOM/3386/2010 , art. 16"
+    "reference": "OM FOM/3386/2010 , art. 16"
   },
   {
     "code": "1A03032",
@@ -7204,7 +7204,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 48"
+    "reference": "Ley 15/2009, art. 48"
   },
   {
     "code": "1A03033",
@@ -7229,7 +7229,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 79"
+    "reference": "Ley 15/2009, art. 79"
   },
   {
     "code": "1A03034",
@@ -7254,7 +7254,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM FOM/3386/2010 , art. 15"
+    "reference": "OM FOM/3386/2010 , art. 15"
   },
   {
     "code": "1A03035",
@@ -7279,7 +7279,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM FOM/3386/2010 , art. 15"
+    "reference": "OM FOM/3386/2010 , art. 15"
   },
   {
     "code": "1A03036",
@@ -7304,7 +7304,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 7"
+    "reference": "RD 1211/1990, art. 7"
   },
   {
     "code": "1A03037",
@@ -7329,7 +7329,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM FOM/3386/2010 , art. 13"
+    "reference": "OM FOM/3386/2010 , art. 13"
   },
   {
     "code": "1A03038",
@@ -7354,7 +7354,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 32"
+    "reference": "Ley 15/2009, art. 32"
   },
   {
     "code": "1A03039",
@@ -7379,7 +7379,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 20"
+    "reference": "Ley 15/2009, art. 20"
   },
   {
     "code": "1A03040",
@@ -7404,7 +7404,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 20"
+    "reference": "Ley 15/2009, art. 20"
   },
   {
     "code": "1A03041",
@@ -7429,7 +7429,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 48"
+    "reference": "Ley 15/2009, art. 48"
   },
   {
     "code": "1A03042",
@@ -7454,7 +7454,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM FOM/3386/2010 , art. 9"
+    "reference": "OM FOM/3386/2010 , art. 9"
   },
   {
     "code": "1A03043",
@@ -7479,7 +7479,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 62"
+    "reference": "Ley 15/2009, art. 62"
   },
   {
     "code": "1A03044",
@@ -7504,7 +7504,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 38"
+    "reference": "Ley 16/1987, art. 38"
   },
   {
     "code": "1A03045",
@@ -7529,7 +7529,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 49"
+    "reference": "Ley 15/2009, art. 49"
   },
   {
     "code": "1A03046",
@@ -7554,7 +7554,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 60/2003, art. 46"
+    "reference": "Ley 60/2003, art. 46"
   },
   {
     "code": "1A03047",
@@ -7579,7 +7579,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM FOM/3386/2010, art. 2"
+    "reference": "OM FOM/3386/2010, art. 2"
   },
   {
     "code": "1A03048",
@@ -7604,7 +7604,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 40"
+    "reference": "Ley 15/2009, art. 40"
   },
   {
     "code": "1A03049",
@@ -7629,7 +7629,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM FOM/3386/2010 , art. 3",
+    "reference": "OM FOM/3386/2010 , art. 3",
     "shuffleable": false
   },
   {
@@ -7655,7 +7655,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 11"
+    "reference": "RD 1211/1990, art. 11"
   },
   {
     "code": "1A03051",
@@ -7680,7 +7680,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 79"
+    "reference": "Ley 15/2009, art. 79"
   },
   {
     "code": "1A03052",
@@ -7705,7 +7705,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 79"
+    "reference": "Ley 15/2009, art. 79"
   },
   {
     "code": "1A03053",
@@ -7730,7 +7730,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 60"
+    "reference": "Ley 15/2009, art. 60"
   },
   {
     "code": "1A03054",
@@ -7755,7 +7755,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 57"
+    "reference": "Ley 15/2009, art. 57"
   },
   {
     "code": "1A03055",
@@ -7780,7 +7780,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 57"
+    "reference": "Ley 15/2009, art. 57"
   },
   {
     "code": "1A03056",
@@ -7805,7 +7805,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 56"
+    "reference": "Ley 15/2009, art. 56"
   },
   {
     "code": "1A03057",
@@ -7830,7 +7830,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 54"
+    "reference": "Ley 15/2009, art. 54"
   },
   {
     "code": "1A03058",
@@ -7855,7 +7855,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 44"
+    "reference": "Ley 15/2009, art. 44"
   },
   {
     "code": "1A03059",
@@ -7880,7 +7880,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 44"
+    "reference": "Ley 15/2009, art. 44"
   },
   {
     "code": "1A03060",
@@ -7905,7 +7905,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 60"
+    "reference": "Ley 15/2009, art. 60"
   },
   {
     "code": "1A03061",
@@ -7930,7 +7930,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 54",
+    "reference": "Ley 15/2009, art. 54",
     "shuffleable": false
   },
   {
@@ -7956,7 +7956,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 60"
+    "reference": "Ley 15/2009, art. 60"
   },
   {
     "code": "1A03063",
@@ -7981,7 +7981,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 7"
+    "reference": "RD 1211/1990, art. 7"
   },
   {
     "code": "1A03064",
@@ -8006,7 +8006,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1211/1990, art. 11"
+    "reference": "RD 1211/1990, art. 11"
   },
   {
     "code": "1A03065",
@@ -8031,7 +8031,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 38"
+    "reference": "Ley 16/1987, art. 38"
   },
   {
     "code": "1A03066",
@@ -8056,7 +8056,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 48"
+    "reference": "Ley 15/2009, art. 48"
   },
   {
     "code": "1A03067",
@@ -8081,7 +8081,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 9"
+    "reference": "RD 1211/1990, art. 9"
   },
   {
     "code": "1A03068",
@@ -8106,7 +8106,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 76"
+    "reference": "Ley 15/2009, art. 76"
   },
   {
     "code": "1A03069",
@@ -8131,7 +8131,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 77"
+    "reference": "Ley 15/2009, art. 77"
   },
   {
     "code": "1A03070",
@@ -8156,7 +8156,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 7"
+    "reference": "RD 1211/1990, art. 7"
   },
   {
     "code": "1A03071",
@@ -8181,7 +8181,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 48"
+    "reference": "Ley 15/2009, art. 48"
   },
   {
     "code": "1A03072",
@@ -8206,7 +8206,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 60/2003, art. 37"
+    "reference": "Ley 60/2003, art. 37"
   },
   {
     "code": "1A03073",
@@ -8231,7 +8231,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 79"
+    "reference": "Ley 15/2009, art. 79"
   },
   {
     "code": "1A03074",
@@ -8256,7 +8256,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 40"
+    "reference": "Ley 15/2009, art. 40"
   },
   {
     "code": "1A03075",
@@ -8281,7 +8281,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 60"
+    "reference": "Ley 15/2009, art. 60"
   },
   {
     "code": "1A03076",
@@ -8306,7 +8306,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 79"
+    "reference": "Ley 15/2009, art. 79"
   },
   {
     "code": "1A03077",
@@ -8331,7 +8331,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 79"
+    "reference": "Ley 15/2009, art. 79"
   },
   {
     "code": "1A03078",
@@ -8356,7 +8356,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 79"
+    "reference": "Ley 15/2009, art. 79"
   },
   {
     "code": "1A03079",
@@ -8381,7 +8381,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 61"
+    "reference": "Ley 15/2009, art. 61"
   },
   {
     "code": "1A03080",
@@ -8406,7 +8406,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 54"
+    "reference": "Ley 15/2009, art. 54"
   },
   {
     "code": "1A03081",
@@ -8431,7 +8431,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 49"
+    "reference": "Ley 15/2009, art. 49"
   },
   {
     "code": "1A03082",
@@ -8456,7 +8456,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 61"
+    "reference": "Ley 15/2009, art. 61"
   },
   {
     "code": "1A03083",
@@ -8481,7 +8481,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 47"
+    "reference": "Ley 15/2009, art. 47"
   },
   {
     "code": "1A03084",
@@ -8506,7 +8506,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 54"
+    "reference": "Ley 15/2009, art. 54"
   },
   {
     "code": "1A03085",
@@ -8531,7 +8531,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 59"
+    "reference": "Ley 15/2009, art. 59"
   },
   {
     "code": "1A03086",
@@ -8556,7 +8556,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 49"
+    "reference": "Ley 15/2009, art. 49"
   },
   {
     "code": "1A03087",
@@ -8581,7 +8581,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 37"
+    "reference": "Ley 15/2009, art. 37"
   },
   {
     "code": "1A03088",
@@ -8606,7 +8606,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 49"
+    "reference": "Ley 15/2009, art. 49"
   },
   {
     "code": "1A03089",
@@ -8631,7 +8631,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 34"
+    "reference": "Ley 15/2009, art. 34"
   },
   {
     "code": "1A03090",
@@ -8656,7 +8656,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM FOM/1882/2012, Anexo 5.4"
+    "reference": "OM FOM/1882/2012, Anexo 5.4"
   },
   {
     "code": "1A03091",
@@ -8681,7 +8681,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 40"
+    "reference": "Ley 15/2009, art. 40"
   },
   {
     "code": "1A03092",
@@ -8706,7 +8706,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 60"
+    "reference": "Ley 15/2009, art. 60"
   },
   {
     "code": "1A03093",
@@ -8731,7 +8731,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 60"
+    "reference": "Ley 15/2009, art. 60"
   },
   {
     "code": "1A03094",
@@ -8756,7 +8756,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 15/2009, art. 60"
+    "reference": "Ley 15/2009, art. 60"
   },
   {
     "code": "1A03095",
@@ -8781,7 +8781,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 9"
+    "reference": "RD 1211/1990, art. 9"
   },
   {
     "code": "1A03096",
@@ -8806,7 +8806,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 16/1987, art. 38"
+    "reference": "Ley 16/1987, art. 38"
   },
   {
     "code": "1A03097",
@@ -8831,7 +8831,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 6"
+    "reference": "RD 1211/1990, art. 6"
   },
   {
     "code": "1A03098",
@@ -8856,7 +8856,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM FOM/3386/2010 , art. 14"
+    "reference": "OM FOM/3386/2010 , art. 14"
   },
   {
     "code": "1A03099",
@@ -8881,7 +8881,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 9"
+    "reference": "RD 1211/1990, art. 9"
   },
   {
     "code": "1A03100",
@@ -8906,7 +8906,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 9"
+    "reference": "RD 1211/1990, art. 9"
   },
   {
     "code": "1A03101",
@@ -8931,7 +8931,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 9"
+    "reference": "RD 1211/1990, art. 9"
   },
   {
     "code": "1A03102",
@@ -8956,7 +8956,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM FOM/3386/2010 , art. 13"
+    "reference": "OM FOM/3386/2010 , art. 13"
   },
   {
     "code": "1A03103",
@@ -8981,7 +8981,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM FOM/3386/2010 , art. 13"
+    "reference": "OM FOM/3386/2010 , art. 13"
   },
   {
     "code": "1A03104",
@@ -9006,7 +9006,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 60/2003, art. 8"
+    "reference": "Ley 60/2003, art. 8"
   },
   {
     "code": "1A03105",
@@ -9031,7 +9031,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 60/2003, art. 1"
+    "reference": "Ley 60/2003, art. 1"
   },
   {
     "code": "1A03106",
@@ -9056,7 +9056,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1211/1990, art. 6"
+    "reference": "RD 1211/1990, art. 6"
   },
   {
     "code": "1A03107",
@@ -9081,7 +9081,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 6"
+    "reference": "RD 1211/1990, art. 6"
   },
   {
     "code": "1A03108",
@@ -9106,7 +9106,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1211/1990, art. 9"
+    "reference": "RD 1211/1990, art. 9"
   },
   {
     "code": "1A03109",
@@ -9131,7 +9131,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 52"
+    "reference": "Ley 15/2009, art. 52"
   },
   {
     "code": "1A03110",
@@ -9156,7 +9156,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 57"
+    "reference": "Ley 15/2009, art. 57"
   },
   {
     "code": "1A03111",
@@ -9181,7 +9181,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 48"
+    "reference": "Ley 15/2009, art. 48"
   },
   {
     "code": "1A03112",
@@ -9206,7 +9206,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 48"
+    "reference": "Ley 15/2009, art. 48"
   },
   {
     "code": "1A03113",
@@ -9231,7 +9231,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 20"
+    "reference": "Ley 15/2009, art. 20"
   },
   {
     "code": "1A03114",
@@ -9256,7 +9256,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 15/2009, art. 52"
+    "reference": "Ley 15/2009, art. 52"
   },
   {
     "code": "1A03115",
@@ -9281,7 +9281,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1211/1990, art. 6"
+    "reference": "RD 1211/1990, art. 6"
   },
   {
     "code": "1A03116",
@@ -9306,7 +9306,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, art. 38"
+    "reference": "Ley 16/1987, art. 38"
   },
   {
     "code": "1A03117",
@@ -9331,7 +9331,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 15/2009, art. 60"
+    "reference": "Ley 15/2009, art. 60"
   },
   {
     "code": "1A03118",
@@ -9356,7 +9356,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 48"
+    "reference": "Ley 15/2009, art. 48"
   },
   {
     "code": "1A04001",
@@ -9381,7 +9381,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio Protocolo Adicional al Convenio CMR, art. 3"
+    "reference": "Convenio Protocolo Adicional al Convenio CMR, art. 3"
   },
   {
     "code": "1A04002",
@@ -9406,7 +9406,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio Protocolo Adicional al Convenio CMR, art. 2"
+    "reference": "Convenio Protocolo Adicional al Convenio CMR, art. 2"
   },
   {
     "code": "1A04003",
@@ -9431,7 +9431,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 8"
+    "reference": "Convenio CMR, art. 8"
   },
   {
     "code": "1A04004",
@@ -9456,7 +9456,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio CMR, art. 8"
+    "reference": "Convenio CMR, art. 8"
   },
   {
     "code": "1A04005",
@@ -9481,7 +9481,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 7"
+    "reference": "Convenio CMR, art. 7"
   },
   {
     "code": "1A04006",
@@ -9506,7 +9506,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 7"
+    "reference": "Convenio CMR, art. 7"
   },
   {
     "code": "1A04007",
@@ -9531,7 +9531,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 7"
+    "reference": "Convenio CMR, art. 7"
   },
   {
     "code": "1A04008",
@@ -9556,7 +9556,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 39"
+    "reference": "Convenio CMR, art. 39"
   },
   {
     "code": "1A04009",
@@ -9581,7 +9581,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 41"
+    "reference": "Convenio CMR, art. 41"
   },
   {
     "code": "1A04010",
@@ -9606,7 +9606,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 41"
+    "reference": "Convenio CMR, art. 41"
   },
   {
     "code": "1A04011",
@@ -9631,7 +9631,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 37"
+    "reference": "Convenio CMR, art. 37"
   },
   {
     "code": "1A04012",
@@ -9656,7 +9656,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio CMR, art. 36"
+    "reference": "Convenio CMR, art. 36"
   },
   {
     "code": "1A04013",
@@ -9681,7 +9681,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 33",
+    "reference": "Convenio CMR, art. 33",
     "shuffleable": false
   },
   {
@@ -9707,7 +9707,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio CMR, art. 2"
+    "reference": "Convenio CMR, art. 2"
   },
   {
     "code": "1A04015",
@@ -9732,7 +9732,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio CMR, art. 34; Convenio CMR, art. 37"
+    "reference": "Convenio CMR, art. 34; Convenio CMR, art. 37"
   },
   {
     "code": "1A04016",
@@ -9757,7 +9757,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio CMR, art. 29"
+    "reference": "Convenio CMR, art. 29"
   },
   {
     "code": "1A04017",
@@ -9782,7 +9782,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 8",
+    "reference": "Convenio CMR, art. 8",
     "shuffleable": false
   },
   {
@@ -9808,7 +9808,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio CMR, art. 8"
+    "reference": "Convenio CMR, art. 8"
   },
   {
     "code": "1A04019",
@@ -9833,7 +9833,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 12"
+    "reference": "Convenio CMR, art. 12"
   },
   {
     "code": "1A04020",
@@ -9858,7 +9858,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio CMR, art. 26"
+    "reference": "Convenio CMR, art. 26"
   },
   {
     "code": "1A04021",
@@ -9883,7 +9883,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio CMR, art. 36"
+    "reference": "Convenio CMR, art. 36"
   },
   {
     "code": "1A04022",
@@ -9908,7 +9908,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio CMR, art. 32"
+    "reference": "Convenio CMR, art. 32"
   },
   {
     "code": "1A04023",
@@ -9933,7 +9933,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio CMR, art. 32",
+    "reference": "Convenio CMR, art. 32",
     "shuffleable": false
   },
   {
@@ -9959,7 +9959,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 32"
+    "reference": "Convenio CMR, art. 32"
   },
   {
     "code": "1A04025",
@@ -9984,7 +9984,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 32"
+    "reference": "Convenio CMR, art. 32"
   },
   {
     "code": "1A04026",
@@ -10009,7 +10009,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 31"
+    "reference": "Convenio CMR, art. 31"
   },
   {
     "code": "1A04027",
@@ -10034,7 +10034,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio CMR, art. 31"
+    "reference": "Convenio CMR, art. 31"
   },
   {
     "code": "1A04028",
@@ -10059,7 +10059,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 30"
+    "reference": "Convenio CMR, art. 30"
   },
   {
     "code": "1A04029",
@@ -10084,7 +10084,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 30"
+    "reference": "Convenio CMR, art. 30"
   },
   {
     "code": "1A04030",
@@ -10109,7 +10109,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 27"
+    "reference": "Convenio CMR, art. 27"
   },
   {
     "code": "1A04031",
@@ -10134,7 +10134,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 23"
+    "reference": "Convenio CMR, art. 23"
   },
   {
     "code": "1A04032",
@@ -10159,7 +10159,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio CMR, art. 23"
+    "reference": "Convenio CMR, art. 23"
   },
   {
     "code": "1A04033",
@@ -10184,7 +10184,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio CMR, art. 22"
+    "reference": "Convenio CMR, art. 22"
   },
   {
     "code": "1A04034",
@@ -10209,7 +10209,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 20"
+    "reference": "Convenio CMR, art. 20"
   },
   {
     "code": "1A04035",
@@ -10234,7 +10234,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 20"
+    "reference": "Convenio CMR, art. 20"
   },
   {
     "code": "1A04036",
@@ -10259,7 +10259,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio CMR, art. 16",
+    "reference": "Convenio CMR, art. 16",
     "shuffleable": false
   },
   {
@@ -10285,7 +10285,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 15"
+    "reference": "Convenio CMR, art. 15"
   },
   {
     "code": "1A04038",
@@ -10310,7 +10310,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio CMR, art. 15"
+    "reference": "Convenio CMR, art. 15"
   },
   {
     "code": "1A04039",
@@ -10335,7 +10335,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 12",
+    "reference": "Convenio CMR, art. 12",
     "shuffleable": false
   },
   {
@@ -10361,7 +10361,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 12"
+    "reference": "Convenio CMR, art. 12"
   },
   {
     "code": "1A04041",
@@ -10386,7 +10386,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 37"
+    "reference": "Convenio CMR, art. 37"
   },
   {
     "code": "1A04042",
@@ -10411,7 +10411,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 12"
+    "reference": "Convenio CMR, art. 12"
   },
   {
     "code": "1A04043",
@@ -10436,7 +10436,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 12"
+    "reference": "Convenio CMR, art. 12"
   },
   {
     "code": "1A04044",
@@ -10461,7 +10461,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 38"
+    "reference": "Convenio CMR, art. 38"
   },
   {
     "code": "1A04045",
@@ -10486,7 +10486,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio CMR, art. 12",
+    "reference": "Convenio CMR, art. 12",
     "shuffleable": false
   },
   {
@@ -10512,7 +10512,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 8"
+    "reference": "Convenio CMR, art. 8"
   },
   {
     "code": "1A04047",
@@ -10537,7 +10537,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 8"
+    "reference": "Convenio CMR, art. 8"
   },
   {
     "code": "1A04048",
@@ -10562,7 +10562,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio CMR, art. 6"
+    "reference": "Convenio CMR, art. 6"
   },
   {
     "code": "1A04049",
@@ -10587,7 +10587,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 5"
+    "reference": "Convenio CMR, art. 5"
   },
   {
     "code": "1A04050",
@@ -10612,7 +10612,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio CMR, art. 5"
+    "reference": "Convenio CMR, art. 5"
   },
   {
     "code": "1A04051",
@@ -10637,7 +10637,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio CMR, art. 5"
+    "reference": "Convenio CMR, art. 5"
   },
   {
     "code": "1A04052",
@@ -10662,7 +10662,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio CMR, art. 3",
+    "reference": "Convenio CMR, art. 3",
     "shuffleable": false
   },
   {
@@ -10688,7 +10688,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio CMR, art. 1"
+    "reference": "Convenio CMR, art. 1"
   },
   {
     "code": "1A04054",
@@ -10713,7 +10713,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 1"
+    "reference": "Convenio CMR, art. 1"
   },
   {
     "code": "1A04055",
@@ -10738,7 +10738,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio CMR, art. 1"
+    "reference": "Convenio CMR, art. 1"
   },
   {
     "code": "1A04056",
@@ -10763,7 +10763,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 1"
+    "reference": "Convenio CMR, art. 1"
   },
   {
     "code": "1A04057",
@@ -10788,7 +10788,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 1"
+    "reference": "Convenio CMR, art. 1"
   },
   {
     "code": "1A04058",
@@ -10813,7 +10813,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 12"
+    "reference": "Convenio CMR, art. 12"
   },
   {
     "code": "1A04059",
@@ -10838,7 +10838,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 15/2009, art. 1; Convenio CMR, art. 1"
+    "reference": "Ley 15/2009, art. 1; Convenio CMR, art. 1"
   },
   {
     "code": "1A04060",
@@ -10863,7 +10863,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 34"
+    "reference": "Convenio CMR, art. 34"
   },
   {
     "code": "1A04061",
@@ -10888,7 +10888,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio CMR, art. 5"
+    "reference": "Convenio CMR, art. 5"
   },
   {
     "code": "1A04062",
@@ -10913,7 +10913,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 1"
+    "reference": "Convenio CMR, art. 1"
   },
   {
     "code": "1A04063",
@@ -10938,7 +10938,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 23"
+    "reference": "Convenio CMR, art. 23"
   },
   {
     "code": "1A04064",
@@ -10963,7 +10963,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio CMR, art. 4"
+    "reference": "Convenio CMR, art. 4"
   },
   {
     "code": "1A04065",
@@ -10988,7 +10988,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio CMR, Título"
+    "reference": "Convenio CMR, Título"
   },
   {
     "code": "1A04066",
@@ -11013,7 +11013,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 18"
+    "reference": "Convenio CMR, art. 18"
   },
   {
     "code": "1A04067",
@@ -11038,7 +11038,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio CMR, art. 9"
+    "reference": "Convenio CMR, art. 9"
   },
   {
     "code": "1A04068",
@@ -11063,7 +11063,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 17"
+    "reference": "Convenio CMR, art. 17"
   },
   {
     "code": "1A04069",
@@ -11088,7 +11088,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio CMR, art. 17"
+    "reference": "Convenio CMR, art. 17"
   },
   {
     "code": "1A04070",
@@ -11113,7 +11113,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio CMR, art. 16"
+    "reference": "Convenio CMR, art. 16"
   },
   {
     "code": "1A04071",
@@ -11138,7 +11138,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 9"
+    "reference": "Convenio CMR, art. 9"
   },
   {
     "code": "1A04072",
@@ -11163,7 +11163,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 4"
+    "reference": "Convenio CMR, art. 4"
   },
   {
     "code": "1A04073",
@@ -11188,7 +11188,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 4"
+    "reference": "Convenio CMR, art. 4"
   },
   {
     "code": "1A04074",
@@ -11213,7 +11213,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio CMR, art. 1"
+    "reference": "Convenio CMR, art. 1"
   },
   {
     "code": "1A04075",
@@ -11238,7 +11238,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio CMR, art. 1"
+    "reference": "Convenio CMR, art. 1"
   },
   {
     "code": "1A04076",
@@ -11263,7 +11263,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Convenio CMR, art. 32"
+    "reference": "Convenio CMR, art. 32"
   },
   {
     "code": "1A04077",
@@ -11288,7 +11288,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Convenio Protocolo Adicional al Convenio CMR, art. 2",
+    "reference": "Convenio Protocolo Adicional al Convenio CMR, art. 2",
     "shuffleable": false
   },
   {
@@ -11314,7 +11314,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Convenio Protocolo Adicional al Convenio CMR, art. 6"
+    "reference": "Convenio Protocolo Adicional al Convenio CMR, art. 6"
   },
   {
     "code": "1A04079",
@@ -11339,6 +11339,6 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Convenio CMR, art. 14"
+    "reference": "Convenio CMR, art. 14"
   }
 ]

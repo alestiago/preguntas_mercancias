@@ -8,7 +8,7 @@ void main() {
 
     setUp(() {
       SharedPreferences.setMockInitialValues({});
-      store = SharedPreferencesSettingsStore();
+      store = SharedPreferencesSettingsStore(keyPrefix: 'app');
     });
 
     tearDown(() => store.close());
@@ -51,6 +51,7 @@ void main() {
 
     test('does not publish an unsuccessful write', () async {
       final failingStore = SharedPreferencesSettingsStore(
+        keyPrefix: 'app',
         writeBool: (_, _, _) async => false,
       );
       addTearDown(failingStore.close);
@@ -79,7 +80,7 @@ void main() {
       test('persists across store instances', () async {
         await store.setOnboardingCompleted(true);
 
-        final otherStore = SharedPreferencesSettingsStore();
+        final otherStore = SharedPreferencesSettingsStore(keyPrefix: 'app');
         addTearDown(otherStore.close);
 
         expect(await otherStore.loadOnboardingCompleted(), isTrue);
@@ -87,6 +88,7 @@ void main() {
 
       test('throws and keeps the previous value on a failed write', () async {
         final failingStore = SharedPreferencesSettingsStore(
+          keyPrefix: 'app',
           writeBool: (_, _, _) async => false,
         );
         addTearDown(failingStore.close);

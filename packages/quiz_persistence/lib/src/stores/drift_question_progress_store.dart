@@ -6,28 +6,32 @@ import '../models/models.dart';
 import 'question_progress_store.dart';
 
 final class DriftQuestionProgressStore implements QuestionProgressStore {
-  DriftQuestionProgressStore(this._database);
+  DriftQuestionProgressStore(this._database, {required this.bankId});
 
-  factory DriftQuestionProgressStore.defaults() {
-    return DriftQuestionProgressStore(QuizDatabase.defaults());
+  factory DriftQuestionProgressStore.open({
+    required String databaseName,
+    required String bankId,
+  }) {
+    return DriftQuestionProgressStore(
+      QuizDatabase.named(databaseName),
+      bankId: bankId,
+    );
   }
 
   final QuizDatabase _database;
 
+  /// The question bank whose answers this store reads, writes and clears.
+  final String bankId;
+
   @override
   Future<QuestionProgressSnapshot> loadSnapshot() async {
-    final rows = await _database
-        .select(_database.questionProgressRecords)
-        .get();
+    final rows = await _progressSelect().get();
     return _snapshotFromRows(rows);
   }
 
   @override
   Stream<QuestionProgressSnapshot> watchSnapshot() {
-    return _database
-        .select(_database.questionProgressRecords)
-        .watch()
-        .map(_snapshotFromRows);
+    return _progressSelect().watch().map(_snapshotFromRows);
   }
 
   @override
@@ -40,9 +44,9 @@ final class DriftQuestionProgressStore implements QuestionProgressStore {
 
   @override
   Stream<QuestionAnswerHistoryPage> watchAnswerHistory({required int limit}) {
-    return _answerHistorySelect(
-      limit,
-    ).watch().map((rows) => _answerHistoryPageFromRows(rows, limit));
+    return _answerHistorySelect(limit)
+        .watch()
+        .map((rows) => _answerHistoryPageFromRows(rows, limit));
   }
 
   @override
@@ -50,10 +54,10 @@ final class DriftQuestionProgressStore implements QuestionProgressStore {
     return _database.transaction(() async {
       await _database
           .into(_database.questionAttemptRecords)
-          .insert(_attemptCompanionFor(answer));
+          .insert(_attemptCompanionFor(bankId, answer));
 
       final existing =
-          await (_database.select(_database.questionProgressRecords)..where(
+          await (_progressSelect()..where(
                 (record) => record.questionCode.equals(answer.questionCode),
               ))
               .getSingleOrNull();
@@ -61,13 +65,15 @@ final class DriftQuestionProgressStore implements QuestionProgressStore {
       if (existing == null) {
         await _database
             .into(_database.questionProgressRecords)
-            .insert(_newProgressCompanionFor(answer));
+            .insert(_newProgressCompanionFor(bankId, answer));
         return;
       }
 
-      await (_database.update(
-            _database.questionProgressRecords,
-          )..where((record) => record.questionCode.equals(answer.questionCode)))
+      await (_database.update(_database.questionProgressRecords)..where(
+            (record) =>
+                record.bankId.equals(bankId) &
+                record.questionCode.equals(answer.questionCode),
+          ))
           .write(_updatedProgressCompanionFor(existing, answer));
     });
   }
@@ -75,14 +81,24 @@ final class DriftQuestionProgressStore implements QuestionProgressStore {
   @override
   Future<void> clear() {
     return _database.transaction(() async {
-      await _database.delete(_database.questionAttemptRecords).go();
-      await _database.delete(_database.questionProgressRecords).go();
+      await (_database.delete(
+        _database.questionAttemptRecords,
+      )..where((record) => record.bankId.equals(bankId))).go();
+      await (_database.delete(
+        _database.questionProgressRecords,
+      )..where((record) => record.bankId.equals(bankId))).go();
     });
   }
 
   @override
   Future<void> close() {
     return _database.close();
+  }
+
+  SimpleSelectStatement<$QuestionProgressRecordsTable, QuestionProgressRecord>
+  _progressSelect() {
+    return _database.select(_database.questionProgressRecords)
+      ..where((record) => record.bankId.equals(bankId));
   }
 
   SimpleSelectStatement<$QuestionAttemptRecordsTable, QuestionAttemptRecord>
@@ -92,6 +108,7 @@ final class DriftQuestionProgressStore implements QuestionProgressStore {
     }
 
     return _database.select(_database.questionAttemptRecords)
+      ..where((record) => record.bankId.equals(bankId))
       ..orderBy([
         (record) => OrderingTerm(
           expression: record.answeredAt,
@@ -107,9 +124,11 @@ final class DriftQuestionProgressStore implements QuestionProgressStore {
 }
 
 QuestionAttemptRecordsCompanion _attemptCompanionFor(
+  String bankId,
   QuestionAnswerRecord answer,
 ) {
   return QuestionAttemptRecordsCompanion.insert(
+    bankId: bankId,
     questionCode: answer.questionCode,
     section: answer.section,
     selectedOption: answer.selectedOption.code,
@@ -120,9 +139,11 @@ QuestionAttemptRecordsCompanion _attemptCompanionFor(
 }
 
 QuestionProgressRecordsCompanion _newProgressCompanionFor(
+  String bankId,
   QuestionAnswerRecord answer,
 ) {
   return QuestionProgressRecordsCompanion.insert(
+    bankId: bankId,
     questionCode: answer.questionCode,
     section: answer.section,
     lastSelectedOption: answer.selectedOption.code,

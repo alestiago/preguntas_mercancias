@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pm_app/component_library.dart';
+import 'package:quiz_app/component_library.dart';
 import 'package:ui_kit/ui_kit.dart';
 import 'package:widgetbook/widgetbook.dart';
 
@@ -13,15 +14,22 @@ class QuizWidgetbookApp extends StatelessWidget {
     return Widgetbook.material(
       directories: widgetbookDirectories,
       addons: [
-        MaterialThemeAddon(
+        ThemeAddon<UiKitThemeData>(
           themes: [
             WidgetbookTheme(name: 'Mercancías', data: PmTheme.light),
             // Not a real brand: shows that components follow the theme.
             WidgetbookTheme(
-              name: 'Other brand color',
-              data: AppTheme.light(seedColor: const Color(0xFF6A1B9A)),
+              name: 'Other brand',
+              data: UiKitThemeData(
+                colors: UiKitColors.fromSeed(const Color(0xFF6A1B9A)),
+                surfaceStyle: const AppSurfaceStyle(
+                  borderRadius: BorderRadius.all(Radius.circular(20)),
+                ),
+              ),
             ),
           ],
+          themeBuilder: (context, theme, child) =>
+              UiKitTheme(data: theme, child: child),
         ),
         LocalizationAddon(
           locales: AppLocalizations.supportedLocales,

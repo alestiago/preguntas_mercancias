@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' as material;
+import 'package:flutter/widgets.dart';
+
+import '../theme/ui_kit_theme.dart';
 
 /// A centered message with an icon and an optional action, for empty and
 /// failure states.
@@ -20,7 +23,7 @@ class AppMessagePanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = AppMessagePanelStyle.defaultsOf(context).merge(this.style);
+    final style = AppMessagePanelStyle.of(context).merge(this.style);
 
     return Center(
       child: Padding(
@@ -60,13 +63,17 @@ class AppMessagePanelStyle {
     this.actionSpacing,
   });
 
-  static AppMessagePanelStyle defaultsOf(BuildContext context) {
-    final theme = Theme.of(context);
+  /// The style that the theme gives to every [AppMessagePanel].
+  static AppMessagePanelStyle of(BuildContext context) {
+    return _defaultsOf(context).merge(UiKitTheme.of(context).messagePanelStyle);
+  }
+
+  static AppMessagePanelStyle _defaultsOf(BuildContext context) {
     return AppMessagePanelStyle(
       padding: const EdgeInsets.all(24),
       iconSize: 42,
-      iconColor: theme.colorScheme.onSurfaceVariant,
-      messageTextStyle: theme.textTheme.titleMedium,
+      iconColor: UiKitTheme.of(context).colors.onSurfaceVariant,
+      messageTextStyle: material.Theme.of(context).textTheme.titleMedium,
       messageSpacing: 14,
       actionSpacing: 18,
     );

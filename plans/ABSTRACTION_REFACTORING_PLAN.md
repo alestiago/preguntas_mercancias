@@ -44,7 +44,7 @@ Priorities: **P1** = strongest next candidates; **P2** = useful focused follow-u
 
 ### A01 — Share an immutable question catalog
 
-**Evidence:** [question loading](../apps/pm_app/lib/src/questions/load_questions.dart), [home state](../apps/pm_app/lib/src/home/bloc/home_state.dart), [history BLoC](../apps/pm_app/lib/src/history/bloc/answer_history_bloc.dart), and [simulacro selection](../apps/pm_app/lib/src/questions/draw_simulacro_questions.dart).
+**Evidence:** [question loading](../packages/quiz_app/lib/src/questions/load_questions.dart), [home state](../packages/quiz_app/lib/src/home/bloc/home_state.dart), [history BLoC](../packages/quiz_app/lib/src/history/bloc/answer_history_bloc.dart), and [simulacro selection](../packages/quiz_questions/lib/src/exams/draw_exam_questions.dart).
 
 `loadQuestionsFromBank` constructs a loader on every call; the loader decodes and validates section JSON each time. Home owns a full question list, history builds `_questionsByCode`, and simulacro selection repeatedly filters that list by section. These are different views of the same catalog.
 
@@ -63,17 +63,17 @@ Priorities: **P1** = strongest next candidates; **P2** = useful focused follow-u
 
 ### A02 — Define section and edition metadata once
 
-**Evidence:** [QuestionBankLoader](../packages/pm_questions_bank/lib/src/loaders/question_bank_loader.dart) declares both `sections` and `_assetPathBySection`; [the compiler](../packages/pm_questions_bank/tools/compile_question_assets.dart) repeats `_sections` and edition directories. [PracticeSectionSelector](../apps/pm_app/lib/src/practice/widgets/practice_section_selector.dart) and simulacro selection import loader metadata.
+**Evidence:** [QuestionBankLoader](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart) declares both `sections` and `_assetPathBySection`; [the compiler](../packages/pm_questions_bank/tools/compile_question_assets.dart) repeats `_sections` and edition directories. [PracticeSectionSelector](../packages/quiz_app/lib/src/practice/widgets/practice_section_selector.dart) and simulacro selection import loader metadata.
 
 **Proposed concept:** a small `QuestionBankManifest` with edition, ordered section codes, and deterministic source/runtime asset paths. Keep this bank-specific metadata in a Dart-only library inside `pm_questions_bank`, available to its Dart compiler without importing Flutter services. Pass section data to consumers instead of making them depend on the loader class.
 
 **Reduction:** delete the duplicate section list and eight manually repeated runtime paths. Avoid a separate class per section or a schema-generation framework for eight codes.
 
-**Acceptance:** compiler output is byte-for-byte unchanged; every manifest section loads; unknown sections still fail clearly; the pure domain does not acquire bank-specific metadata or Flutter imports. Preserve the package boundaries in [ADR 0005](decisions/0005-question-domain-boundaries.md).
+**Acceptance:** compiler output is byte-for-byte unchanged; every manifest section loads; unknown sections still fail clearly; the pure domain does not acquire bank-specific metadata or Flutter imports. Preserve the package boundaries in [ADR 0005](../docs/decisions/0005-question-domain-boundaries.md).
 
 ### A03 — Make session launch a coherent value and source contract
 
-**Evidence:** [HomeLoaded](../apps/pm_app/lib/src/home/bloc/home_state.dart) exposes five session/loader factory methods. [QuestionHomeView](../apps/pm_app/lib/src/home/view/question_home_view.dart) assembles configuration and callbacks for three practice modes; [AnswerHistoryView](../apps/pm_app/lib/src/history/view/answer_history_view.dart) creates another inline loader. [QuestionPracticePage](../apps/pm_app/lib/src/practice/practice_page.dart) accepts configuration and two independently supplied loader callbacks.
+**Evidence:** [HomeLoaded](../packages/quiz_app/lib/src/home/bloc/home_state.dart) exposes five session/loader factory methods. [QuestionHomeView](../packages/quiz_app/lib/src/home/view/question_home_view.dart) assembles configuration and callbacks for three practice modes; [AnswerHistoryView](../packages/quiz_app/lib/src/history/view/answer_history_view.dart) creates another inline loader. [QuestionPracticePage](../packages/quiz_app/lib/src/practice/practice_page.dart) accepts configuration and two independently supplied loader callbacks.
 
 **Proposed concept:** `PracticeLaunch(config, source)`, built by a small `PracticeLaunchFactory`. Use one `SessionQuestionSource` interface with a batch request carrying section, excluded codes, latest progress, and requested size. Supply a fixed source for simulacro/single-question sessions and a catalog-backed source for standard/review/pending practice. Reuse or rename `PendingQuestionBatch` as the shared result with `questions` and `hasMore`.
 
@@ -87,7 +87,7 @@ The source selects candidates by delegating to the existing policy; it must not 
 
 ### A04 — Give session answers and transitions one owner
 
-**Evidence:** [PracticeLoaded](../apps/pm_app/lib/src/practice/bloc/practice_state.dart) carries questions, two question-code maps, counters, cursor, progress, and transport status. Its `copyWith` reconstructs and normalizes collections even for cursor changes. [PracticeBloc](../apps/pm_app/lib/src/practice/bloc/practice_bloc.dart) separately implements answer accounting, retry reopening, restart, append, and navigation. [PracticeSummary](../apps/pm_app/lib/src/practice/practice_summary.dart) repeats the answer-map/counter vocabulary and question-result calculations.
+**Evidence:** [PracticeLoaded](../packages/quiz_app/lib/src/practice/bloc/practice_state.dart) carries questions, two question-code maps, counters, cursor, progress, and transport status. Its `copyWith` reconstructs and normalizes collections even for cursor changes. [PracticeBloc](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart) separately implements answer accounting, retry reopening, restart, append, and navigation. [PracticeSummary](../packages/quiz_app/lib/src/practice/practice_summary.dart) repeats the answer-map/counter vocabulary and question-result calculations.
 
 **Proposed concepts:**
 
@@ -99,11 +99,11 @@ Begin with `SessionAnswers`; extract the other concepts only where they remove r
 
 **Reduction:** centralizes transitions and reduces parameters repeated across constructors and `copyWith`. This is a complexity refactor, not an assured total-line reduction. Avoid a second mutable controller that competes with BLoC state.
 
-**Acceptance:** retain [review retry semantics](decisions/0001-review-retry-semantics.md): removing a selection must not decrement attempt totals. Preserve [completion rules](decisions/0003-session-completion.md), skipped-question summaries, stable presentation after navigation, immutable inputs, and stale-result tests. Reuse unchanged immutable question data on navigation. Rerun the [navigation benchmark](performance/R26.md) if transition algorithms change.
+**Acceptance:** retain [review retry semantics](../docs/decisions/0001-review-retry-semantics.md): removing a selection must not decrement attempt totals. Preserve [completion rules](../docs/decisions/0003-session-completion.md), skipped-question summaries, stable presentation after navigation, immutable inputs, and stale-result tests. Reuse unchanged immutable question data on navigation. Rerun the [navigation benchmark](../docs/performance/R26.md) if transition algorithms change.
 
 ### A05 — Finish centralizing mode capabilities
 
-**Evidence:** [PracticeSessionConfig](../apps/pm_app/lib/src/practice/practice_session_config.dart) repeats pending defaults in four non-pending constructors. The [practice view](../apps/pm_app/lib/src/practice/view/question_practice_view.dart) repeats the same section-selector condition in empty and populated states and switches modes for completion routing. The [app bar](../apps/pm_app/lib/src/practice/widgets/practice_page_app_bar.dart) makes additional mode decisions.
+**Evidence:** [PracticeSessionConfig](../packages/quiz_app/lib/src/practice/practice_session_config.dart) repeats pending defaults in four non-pending constructors. The [practice view](../packages/quiz_app/lib/src/practice/view/question_practice_view.dart) repeats the same section-selector condition in empty and populated states and switches modes for completion routing. The [app bar](../packages/quiz_app/lib/src/practice/widgets/practice_page_app_bar.dart) makes additional mode decisions.
 
 **Proposed concept:** extend the existing config with derived capabilities such as `allowsSectionSelection`, `showsElapsedTime`, and `completionDestination`. Bundle batch size, threshold, and optional initial totals into validated `PendingPracticeOptions`, present only for pending mode. Alternatively use sealed config variants if a trial is simpler; do not introduce both a strategy hierarchy and a parallel capability object.
 
@@ -113,7 +113,7 @@ Begin with `SessionAnswers`; extract the other concepts only where they remove r
 
 ### A06 — Let BLoC handlers own observed streams
 
-**Evidence:** [HomeBloc](../apps/pm_app/lib/src/home/bloc/home_bloc.dart), [SettingsBloc](../apps/pm_app/lib/src/settings/bloc/settings_bloc.dart), and [AnswerHistoryBloc](../apps/pm_app/lib/src/history/bloc/answer_history_bloc.dart) manually subscribe, convert callbacks to private events, map errors, and cancel in `close`. History retry and load-more both cancel observation, read a prefix, then start a watcher that already promises an initial prefix.
+**Evidence:** [HomeBloc](../packages/quiz_app/lib/src/home/bloc/home_bloc.dart), [SettingsBloc](../packages/quiz_app/lib/src/settings/bloc/settings_bloc.dart), and [AnswerHistoryBloc](../packages/quiz_app/lib/src/history/bloc/answer_history_bloc.dart) manually subscribe, convert callbacks to private events, map errors, and cancel in `close`. History retry and load-more both cancel observation, read a prefix, then start a watcher that already promises an initial prefix.
 
 **Proposed concept:** an observation-request handler that awaits/returns `emit.forEach`, with `onData` and `onError` mapping to feature states. BLoC already provides this subscription lifecycle. [Emitter.forEach documentation](https://pub.dev/documentation/bloc/latest/bloc/Emitter/forEach.html).
 
@@ -123,11 +123,11 @@ Then simplify settings observation. Home is less mechanical because it joins cat
 
 **Reduction:** likely deletes private data/error event types, subscription fields, manual cancellation, and duplicated history request code. Prefer this to a generic `BaseBloc<T>` with feature-specific override hooks.
 
-**Acceptance:** latest history request wins; one active watcher; close and retry release it; errors remain reportable; local-date grouping and missing-question rows are unchanged. Preserve the existing cancellation-cleanup behavior with a delayed-cancel test. Keep newest-first bounded prefixes and insertion-ID tie ordering from [R26](performance/R26.md). A stream transformer does not undo started writes or replace practice's cross-event generation guards.
+**Acceptance:** latest history request wins; one active watcher; close and retry release it; errors remain reportable; local-date grouping and missing-question rows are unchanged. Preserve the existing cancellation-cleanup behavior with a delayed-cancel test. Keep newest-first bounded prefixes and insertion-ID tie ordering from [R26](../docs/performance/R26.md). A stream transformer does not undo started writes or replace practice's cross-event generation guards.
 
 ### A07 — Trial generated immutable data and state classes
 
-**Evidence:** [practice state](../apps/pm_app/lib/src/practice/bloc/practice_state.dart), [history state](../apps/pm_app/lib/src/history/bloc/answer_history_state.dart), [settings state](../apps/pm_app/lib/src/settings/bloc/settings_state.dart), and [reset state](../apps/pm_app/lib/src/settings/cubit/progress_reset_cubit.dart) repeat fields, constructors, equality lists, and copying. Equatable already handles equality comparison, but maintaining `props` and `copyWith` remains manual.
+**Evidence:** [practice state](../packages/quiz_app/lib/src/practice/bloc/practice_state.dart), [history state](../packages/quiz_app/lib/src/history/bloc/answer_history_state.dart), [settings state](../packages/quiz_app/lib/src/settings/bloc/settings_state.dart), and [reset state](../packages/quiz_app/lib/src/settings/cubit/progress_reset_cubit.dart) repeat fields, constructors, equality lists, and copying. Equatable already handles equality comparison, but maintaining `props` and `copyWith` remains manual.
 
 **Package option:** Freezed generates immutable data classes/unions, equality, and copying. It needs `freezed_annotation`, a generator, and `build_runner`; JSON generation is optional and unnecessary for these states. [Freezed documentation](https://pub.dev/packages/freezed).
 
@@ -149,7 +149,7 @@ Then simplify settings observation. Home is less mechanical because it joins cat
 
 ### A09 — Model the answer commit boundary explicitly
 
-**Evidence:** [PracticeBloc._onAnswerPressed](../apps/pm_app/lib/src/practice/bloc/practice_bloc.dart) optimistically updates the selection/counters, then performs `recordAnswer` and `loadSnapshot` in one `try`. Both failures reach the same branch, which clears the recording flag and reports an error. [ProgressResetCubit](../apps/pm_app/lib/src/settings/cubit/progress_reset_cubit.dart) already demonstrates explicit operation outcomes, but answer saving has only a boolean.
+**Evidence:** [PracticeBloc._onAnswerPressed](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart) optimistically updates the selection/counters, then performs `recordAnswer` and `loadSnapshot` in one `try`. Both failures reach the same branch, which clears the recording flag and reports an error. [ProgressResetCubit](../packages/quiz_app/lib/src/settings/cubit/progress_reset_cubit.dart) already demonstrates explicit operation outcomes, but answer saving has only a boolean.
 
 **Proposed concept:** a small `RecordPracticeAnswer` operation with a sealed outcome distinguishing uncommitted write failure, committed answer with refresh failure, and committed answer with refreshed progress. Pair it with explicit answer-save state. The BLoC uses A04's transitions to roll back an uncommitted optimistic selection or retain a committed one; refreshing after commit must not issue the write again.
 
@@ -159,13 +159,13 @@ Then simplify settings observation. Home is less mechanical because it joins cat
 
 ### A10 — Reuse the question-status badge
 
-**Evidence:** [QuestionNavigationDrawer](../apps/pm_app/lib/src/practice/widgets/question_navigation_drawer.dart) defines `_QuestionStatusIcon` and its style object. [PracticeSummaryPage](../apps/pm_app/lib/src/practice_summary/practice_summary_page.dart) repeats the semantic label, avatar, color selection, and icon switch.
+**Evidence:** [QuestionNavigationDrawer](../packages/quiz_app/lib/src/practice/widgets/question_navigation_drawer.dart) defines `_QuestionStatusIcon` and its style object. [PracticeSummaryPage](../packages/quiz_app/lib/src/practice_summary/practice_summary_page.dart) repeats the semantic label, avatar, color selection, and icon switch.
 
 **Proposed concept:** a small `SessionQuestionStatusBadge` that reuses the existing localized-label extension and theme. Preserve the current difference in unanswered icons with a narrowly scoped parameter or named presentation variant.
 
 **Reduction:** replace two implementations with one component and delete the private style class if its only remaining purpose is constructing that badge. No package is needed.
 
-**Acceptance:** retain status semantics, colors, and current unanswered icons in both locations. Keep [PracticeProgressDivider](../apps/pm_app/lib/src/practice/widgets/practice_progress_divider.dart) separate: it intentionally uses the same completed color for correct and incorrect answers and highlights the current position. Sharing that color rule with the badge would change behavior.
+**Acceptance:** retain status semantics, colors, and current unanswered icons in both locations. Keep [PracticeProgressDivider](../packages/quiz_app/lib/src/practice/widgets/practice_progress_divider.dart) separate: it intentionally uses the same completed color for correct and incorrect answers and highlights the current position. Sharing that color rule with the badge would change behavior.
 
 ## Package choices
 
@@ -183,8 +183,8 @@ The package capabilities below were checked against their pub.dev documentation 
 - **Generic base repositories or base BLoCs:** the two existing storage contracts have distinct semantics, and practice, history, and settings have different concurrency needs. A common ancestor would mostly add hooks and indirection.
 - **A routing or dependency-injection framework:** the current route helper and constructor/provider injection are small. A03 addresses the actual launch duplication without replacing the app's infrastructure.
 - **A universal async-state/page framework:** shared loading/message widgets already exist. Practice distinguishes initial loading, empty results, refill failure, exhaustion, and saving; flattening these loses useful information.
-- **Generated JSON solely to reduce the codec:** the existing codec also enforces schema constraints. Mapping automation would not replace that validation, and [ADR 0005](decisions/0005-question-domain-boundaries.md) deliberately separates ingestion from domain models.
-- **Generic pagination or a new drawer package:** only history currently needs a bounded persisted prefix. The drawer remains limited to 30-question simulacros; [R26](performance/R26.md) already documents why its eager implementation is retained.
+- **Generated JSON solely to reduce the codec:** the existing codec also enforces schema constraints. Mapping automation would not replace that validation, and [ADR 0005](../docs/decisions/0005-question-domain-boundaries.md) deliberately separates ingestion from domain models.
+- **Generic pagination or a new drawer package:** only history currently needs a bounded persisted prefix. The drawer remains limited to 30-question simulacros; [R26](../docs/performance/R26.md) already documents why its eager implementation is retained.
 - **Further package splitting or one strategy class per practice mode:** first consolidate the concrete concepts above; measure whether any remaining boundary needs an independently reusable package or implementation.
 
 ## Suggested execution sequence
@@ -197,6 +197,6 @@ The package capabilities below were checked against their pub.dev documentation 
 6. **Explicit persistence outcomes:** A09 as a separately reviewed behavior change. Bring it forward if save recovery is the next product priority.
 7. **Conditional cleanup:** A08 and selective collection helpers after measuring their net value.
 
-For implementation, run the affected existing tests and add tests for changed contracts or previously unrepresented failure sequences. Finish each implementation change with `fvm exec ./tool/verify.sh`; update generation checks if adopting Freezed. Preserve all accepted [architecture decisions](decisions/README.md).
+For implementation, run the affected existing tests and add tests for changed contracts or previously unrepresented failure sequences. Finish each implementation change with `fvm exec ./tool/verify.sh`; update generation checks if adopting Freezed. Preserve all accepted [architecture decisions](../docs/decisions/README.md).
 
 This planning pass inspected source, manifests, relevant tests, architecture decisions, and existing performance notes. It did not execute Flutter tests, benchmarks, or package resolution, and does not claim a newly verified passing baseline.

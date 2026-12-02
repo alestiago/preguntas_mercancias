@@ -9,7 +9,7 @@ void main() {
     await tester.pumpUiKit(const Center(child: AppPill(child: Text('3/4'))));
 
     final style = tester.renderedStyleOf('3/4');
-    expect(style.color, testTheme.colorScheme.onPrimaryContainer);
+    expect(style.color, testTheme.colors.onPrimaryContainer);
     expect(style.fontWeight, AppTypography.strongWeight);
   });
 

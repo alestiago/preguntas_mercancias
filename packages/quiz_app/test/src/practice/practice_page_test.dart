@@ -1,0 +1,155 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:quiz_app/l10n/app_localizations.dart';
+import 'package:quiz_app/src/app/quiz_app_configuration.dart';
+import 'package:quiz_app/src/practice/practice_launch.dart';
+import 'package:quiz_app/src/practice/practice_page.dart';
+import 'package:quiz_app/src/practice/practice_session_config.dart';
+import 'package:quiz_app/src/practice/session_question_source.dart';
+import 'package:quiz_app/src/practice/widgets/practice_section_selector.dart';
+import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:quiz_questions/quiz_questions.dart';
+import 'package:ui_kit/ui_kit.dart';
+
+import 'package:quiz_app_test/quiz_app_test.dart';
+
+void main() {
+  testWidgets('empty sessions use each mode section-selector capability', (
+    tester,
+  ) async {
+    final progressStore = FakeQuestionProgressStore();
+    addTearDown(progressStore.close);
+    final configs = <PracticeSessionConfig>[
+      const PracticeSessionConfig.standard(),
+      const PracticeSessionConfig.review(),
+      PracticeSessionConfig.pending(),
+      const PracticeSessionConfig.simulacro(exam: testExam),
+      const PracticeSessionConfig.singleQuestion(),
+    ];
+
+    for (final config in configs) {
+      await tester.pumpWidget(
+        MultiRepositoryProvider(
+          providers: [
+            RepositoryProvider<QuizAppConfiguration>.value(
+              value: testConfiguration,
+            ),
+            RepositoryProvider<QuestionProgressStore>.value(
+              value: progressStore,
+            ),
+          ],
+          child: UiKitApp(
+            theme: testTheme,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: QuestionPracticePage(
+              key: ValueKey(config.mode),
+              launch: PracticeLaunch(
+                config: config,
+                source: _EmptyQuestionSource(config.mode),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byType(PracticeSectionSelector),
+        config.allowsSectionSelection ? findsOneWidget : findsNothing,
+        reason: config.mode.name,
+      );
+    }
+  });
+
+  testWidgets('keeps footer pinned above scrollable content', (tester) async {
+    final progressStore = FakeQuestionProgressStore();
+    addTearDown(progressStore.close);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    tester.view.physicalSize = const Size(390, 520);
+    tester.view.devicePixelRatio = 1;
+
+    await tester.pumpApp(
+      loadQuestions: (_) async => [buildLongQuestion()],
+      questionProgressStore: progressStore,
+    );
+
+    await tester.tap(find.byKey(const ValueKey('home-unanswered-stat')));
+    await tester.pumpAndSettle();
+
+    final footer = find.byKey(const ValueKey('practice-session-footer'));
+    final footerTopBeforeScroll = tester.getTopLeft(footer).dy;
+    final footerBottomBeforeScroll = tester.getBottomLeft(footer).dy;
+
+    final lastAnswer = find.byKey(const ValueKey('answer-D'));
+    for (var i = 0; i < 12; i += 1) {
+      final lastAnswerBottom = tester.getBottomLeft(lastAnswer).dy;
+      final footerTop = tester.getTopLeft(footer).dy;
+      if (lastAnswerBottom < footerTop) {
+        break;
+      }
+      await tester.drag(find.byType(CustomScrollView), const Offset(0, -250));
+      await tester.pumpAndSettle();
+    }
+
+    expect(tester.getTopLeft(footer).dy, footerTopBeforeScroll);
+    expect(tester.getBottomLeft(footer).dy, footerBottomBeforeScroll);
+    expect(
+      tester.getBottomLeft(lastAnswer).dy,
+      lessThan(tester.getTopLeft(footer).dy),
+    );
+  });
+
+  testWidgets('uses the displayed answer label in correctness feedback', (
+    tester,
+  ) async {
+    final progressStore = FakeQuestionProgressStore();
+    final question = buildQuestions().first;
+    addTearDown(progressStore.close);
+
+    await tester.pumpApp(
+      loadQuestions: (_) async => [question],
+      questionProgressStore: progressStore,
+    );
+    await tester.tap(find.byKey(const ValueKey('home-unanswered-stat')));
+    await tester.pumpAndSettle();
+
+    final correctButton = find.byKey(const ValueKey('answer-B'));
+    expect(
+      find.descendant(
+        of: correctButton,
+        matching: find.text(question.answerFor(QuestionOption.b).text),
+      ),
+      findsOneWidget,
+    );
+    final displayedOption = tester
+        .widgetList<Text>(
+          find.descendant(of: correctButton, matching: find.byType(Text)),
+        )
+        .map((text) => text.data)
+        .whereType<String>()
+        .firstWhere((text) => const {'A', 'B', 'C', 'D'}.contains(text));
+
+    await tester.tap(find.byKey(const ValueKey('answer-A')));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Respuesta correcta: $displayedOption. Respuesta B'),
+      findsOneWidget,
+    );
+  });
+}
+
+final class _EmptyQuestionSource implements SessionQuestionSource {
+  const _EmptyQuestionSource(this.mode);
+
+  @override
+  final PracticeMode mode;
+
+  @override
+  Future<SessionQuestionBatch> load(SessionQuestionRequest request) async {
+    return SessionQuestionBatch(questions: const [], hasMore: false);
+  }
+}

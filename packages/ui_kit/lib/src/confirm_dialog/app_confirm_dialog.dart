@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' as material;
+import 'package:flutter/widgets.dart';
+
+import '../theme/ui_kit_theme.dart';
 
 /// Asks the user to confirm or cancel an action.
 class AppConfirmDialog extends StatelessWidget {
@@ -30,7 +33,7 @@ class AppConfirmDialog extends StatelessWidget {
     required Widget confirmLabel,
     AppConfirmDialogStyle? style,
   }) async {
-    final confirmed = await showDialog<bool>(
+    final confirmed = await material.showDialog<bool>(
       context: context,
       builder: (dialogContext) => AppConfirmDialog(
         title: title,
@@ -47,23 +50,28 @@ class AppConfirmDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = AppConfirmDialogStyle.defaultsOf(context).merge(this.style);
+    final style = AppConfirmDialogStyle.of(context).merge(this.style);
 
     // AlertDialog and the buttons style their slots from these values.
-    return AlertDialog(
+    return material.AlertDialog(
       backgroundColor: style.backgroundColor,
       titleTextStyle: style.titleTextStyle,
       contentTextStyle: style.contentTextStyle,
       title: title,
       content: content,
       actions: [
-        TextButton(
-          style: style.cancelButtonStyle,
+        material.TextButton(
+          style: material.TextButton.styleFrom(
+            foregroundColor: style.cancelColor,
+          ),
           onPressed: onCancel,
           child: cancelLabel,
         ),
-        FilledButton(
-          style: style.confirmButtonStyle,
+        material.FilledButton(
+          style: material.FilledButton.styleFrom(
+            backgroundColor: style.confirmColor,
+            foregroundColor: style.onConfirmColor,
+          ),
           onPressed: onConfirm,
           child: confirmLabel,
         ),
@@ -72,26 +80,40 @@ class AppConfirmDialog extends StatelessWidget {
   }
 }
 
-/// Properties left null use the ambient dialog and button themes.
+/// Properties left null follow the theme.
 @immutable
 class AppConfirmDialogStyle {
   const AppConfirmDialogStyle({
     this.backgroundColor,
     this.titleTextStyle,
     this.contentTextStyle,
-    this.cancelButtonStyle,
-    this.confirmButtonStyle,
+    this.cancelColor,
+    this.confirmColor,
+    this.onConfirmColor,
   });
 
-  static AppConfirmDialogStyle defaultsOf(BuildContext context) {
+  /// The style that the theme gives to every [AppConfirmDialog].
+  static AppConfirmDialogStyle of(BuildContext context) {
+    return _defaultsOf(context)
+        .merge(UiKitTheme.of(context).confirmDialogStyle);
+  }
+
+  static AppConfirmDialogStyle _defaultsOf(BuildContext context) {
     return const AppConfirmDialogStyle();
   }
 
   final Color? backgroundColor;
   final TextStyle? titleTextStyle;
   final TextStyle? contentTextStyle;
-  final ButtonStyle? cancelButtonStyle;
-  final ButtonStyle? confirmButtonStyle;
+
+  /// The color of the cancel label.
+  final Color? cancelColor;
+
+  /// The background of the confirm button.
+  final Color? confirmColor;
+
+  /// The color of the confirm label.
+  final Color? onConfirmColor;
 
   AppConfirmDialogStyle merge(AppConfirmDialogStyle? other) {
     return AppConfirmDialogStyle(
@@ -101,8 +123,9 @@ class AppConfirmDialogStyle {
       contentTextStyle:
           contentTextStyle?.merge(other?.contentTextStyle) ??
           other?.contentTextStyle,
-      cancelButtonStyle: other?.cancelButtonStyle ?? cancelButtonStyle,
-      confirmButtonStyle: other?.confirmButtonStyle ?? confirmButtonStyle,
+      cancelColor: other?.cancelColor ?? cancelColor,
+      confirmColor: other?.confirmColor ?? confirmColor,
+      onConfirmColor: other?.onConfirmColor ?? onConfirmColor,
     );
   }
 }

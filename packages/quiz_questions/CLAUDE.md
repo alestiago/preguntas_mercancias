@@ -5,6 +5,7 @@ See [README.md](README.md). Rules agents most often get wrong:
 - **Pure Dart only** ([ADR 0005](../../docs/decisions/0005-question-domain-boundaries.md)).
   Never import `package:flutter`. Use `dart`, not `flutter`, to resolve, analyze
   and test this package.
+- **`question_compiler.dart`** needs `dart:io`. Never import it from an app.
 - **Two entry points**: `quiz_questions.dart` (domain) for app and persistence
   code, and `question_ingestion.dart` (codec and parser) only at trusted input
   boundaries and in the compiler.

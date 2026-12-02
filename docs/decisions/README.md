@@ -13,6 +13,7 @@ in the same change.
 | [0004](0004-persistence-versioning.md) | Accepted | Persisted data evolves through tested forward migrations |
 | [0005](0005-question-domain-boundaries.md) | Accepted | Pure question APIs are isolated from Flutter asset and persistence adapters |
 | [0006](0006-design-system.md) | Accepted | Shared components live in `ui_kit`, take widgets, and have a style and a story |
+| [0007](0007-one-app-many-products.md) | Accepted | Products are thin shells that configure one shared app |
 
 ## Writing a new ADR
 

@@ -11,15 +11,15 @@ void main() {
     );
 
     final style = tester.renderedStyleOf('Message');
-    final expected = Theme.of(
-      tester.element(find.text('Message')),
-    ).textTheme.titleMedium!;
+    final expected = Theme.of(tester.element(find.text('Message')))
+        .textTheme
+        .titleMedium!;
     expect(style.fontSize, expected.fontSize);
     expect(style.fontWeight, expected.fontWeight);
     expect(tester.getSize(find.byType(Icon)), const Size.square(42));
     expect(
       IconTheme.of(tester.element(find.byType(Icon))).color,
-      testTheme.colorScheme.onSurfaceVariant,
+      testTheme.colors.onSurfaceVariant,
     );
   });
 
@@ -36,9 +36,9 @@ void main() {
     );
 
     final style = tester.renderedStyleOf('Message');
-    final expected = Theme.of(
-      tester.element(find.text('Message')),
-    ).textTheme.titleMedium!;
+    final expected = Theme.of(tester.element(find.text('Message')))
+        .textTheme
+        .titleMedium!;
     expect(style.color, Colors.orange);
     expect(style.fontSize, expected.fontSize);
     expect(

@@ -64,10 +64,14 @@ void main() {
       style: const AppConfirmDialogStyle(
         titleTextStyle: TextStyle(color: Colors.purple),
         contentTextStyle: TextStyle(color: Colors.orange),
+        cancelColor: Colors.green,
+        onConfirmColor: Colors.yellow,
       ),
     );
 
     expect(tester.renderedStyleOf('Title').color, Colors.purple);
     expect(tester.renderedStyleOf('Content').color, Colors.orange);
+    expect(tester.renderedStyleOf('Cancel').color, Colors.green);
+    expect(tester.renderedStyleOf('Confirm').color, Colors.yellow);
   });
 }

@@ -8,8 +8,12 @@ import '../src/widgetbook_directories.dart';
 /// Where the package mirrored by each folder of `src/` lives.
 const _packageRoots = {
   'ui_kit': '../packages/ui_kit',
+  'quiz_app': '../packages/quiz_app',
   'pm_app': '../apps/pm_app',
 };
+
+/// Widgets that set up the design system instead of drawing something.
+const _providers = {'UiKitApp', 'UiKitTheme'};
 
 const _storySuffix = '.widgetbook.dart';
 
@@ -36,6 +40,9 @@ void main() {
 
     for (final widget in widgets) {
       final name = widget.group(1)!;
+      if (_providers.contains(name)) {
+        continue;
+      }
 
       test('$name has a registered story at the mirrored path', () {
         final path = source.replaceFirst('$root/', 'ui_kit/');

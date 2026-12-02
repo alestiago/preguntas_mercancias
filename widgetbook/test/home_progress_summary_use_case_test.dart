@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pm_app/component_library.dart';
+import 'package:quiz_app/component_library.dart';
+import 'package:ui_kit/ui_kit.dart';
 
 import '../src/support/callback_notification.dart';
 import '../src/support/fixture_factory.dart';
@@ -11,6 +13,7 @@ void main() {
     await tester.pumpWidget(
       _testApp(
         HomeProgressSummary(
+          examQuestionCount: 30,
           state: WidgetbookFixtures.homeProgress(
             correctCount: 2,
             incorrectCount: 1,
@@ -35,6 +38,7 @@ void main() {
     await tester.pumpWidget(
       _testApp(
         HomeProgressSummary(
+          examQuestionCount: 30,
           state: WidgetbookFixtures.homeProgress(
             correctCount: 2,
             incorrectCount: 0,
@@ -61,13 +65,13 @@ Widget _testApp(
   required Key callbackKey,
   required String callbackName,
 }) {
-  return MaterialApp(
+  return UiKitApp(
     theme: PmTheme.light,
-    locale: const Locale('es'),
     supportedLocales: AppLocalizations.supportedLocales,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     home: UseCaseFrame(
       builder: (context) => HomeProgressSummary(
+        examQuestionCount: 30,
         state: summary.state,
         onStartSimulacroPractice:
             callbackKey == const ValueKey('start-simulacro-button')

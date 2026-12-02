@@ -1,4 +1,4 @@
-import 'package:pm_app/component_library.dart';
+import 'package:quiz_app/component_library.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
@@ -34,7 +34,7 @@ abstract final class WidgetbookFixtures {
         ),
       ],
       correctOption: correctOption,
-      norma: 'Ley 16/1987, artículo 47',
+      reference: 'Ley 16/1987, artículo 47',
       doctrinalReference: 'Referencia de ejemplo para Widgetbook.',
     );
   }

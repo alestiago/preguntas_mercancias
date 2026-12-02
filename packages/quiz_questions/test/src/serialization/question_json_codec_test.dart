@@ -99,6 +99,6 @@ Map<String, Object?> _validQuestionJson() {
     'prompt': 'Pregunta de ejemplo',
     'answers': answers,
     'correctOption': 'B',
-    'norma': 'Código Civil, art. 1543',
+    'reference': 'Código Civil, art. 1543',
   };
 }

@@ -41,14 +41,16 @@ final class Question extends Equatable {
     required String prompt,
     required Iterable<QuestionAnswer> answers,
     required QuestionOption correctOption,
-    required String norma,
+    String? reference,
     String? doctrinalReference,
     bool shuffleable = true,
   }) {
     _requireNonBlank(code, 'code');
     _requireNonBlank(section, 'section');
     _requireNonBlank(prompt, 'prompt');
-    _requireNonBlank(norma, 'norma');
+    if (reference != null) {
+      _requireNonBlank(reference, 'reference');
+    }
     if (doctrinalReference != null) {
       _requireNonBlank(doctrinalReference, 'doctrinalReference');
     }
@@ -87,7 +89,7 @@ final class Question extends Equatable {
       prompt: prompt,
       answers: normalizedAnswers,
       correctOption: correctOption,
-      norma: norma,
+      reference: reference,
       doctrinalReference: doctrinalReference,
       shuffleable: shuffleable,
     );
@@ -99,7 +101,7 @@ final class Question extends Equatable {
     required this.prompt,
     required this.answers,
     required this.correctOption,
-    required this.norma,
+    required this.reference,
     required this.doctrinalReference,
     required this.shuffleable,
   });
@@ -109,7 +111,9 @@ final class Question extends Equatable {
   final String prompt;
   final List<QuestionAnswer> answers;
   final QuestionOption correctOption;
-  final String norma;
+
+  /// The source that supports the answer, such as a law, when the bank has it.
+  final String? reference;
   final String? doctrinalReference;
 
   /// Whether the answers can be presented in a random order.
@@ -153,7 +157,7 @@ final class Question extends Equatable {
     prompt,
     answers,
     correctOption,
-    norma,
+    reference,
     doctrinalReference,
     shuffleable,
   ];

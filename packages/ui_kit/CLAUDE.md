@@ -14,11 +14,17 @@ The design system shared by the quiz apps. The reasons are in
   read by screen readers and never shown.
 - **The component styles its slots** with `DefaultTextStyle.merge` and
   `IconTheme.merge`, so callers pass a plain `Text('…')` or `Icon(…)`.
+- **No Material types in the public API.** Use `Color`, `TextStyle`, `BorderSide`
+  and our own styles, never `ThemeData`, `ColorScheme` or `ButtonStyle`. Import
+  Material as `import 'package:flutter/material.dart' as material;` and use it
+  only inside method bodies. Code that must not leak goes in `lib/src/internal/`,
+  which is never exported.
 - **Every component has a style.** `AppFoo` has `final AppFooStyle? style;` and
   a class `AppFooStyle` in the same file, with:
   - nullable properties, for what a caller may change;
-  - `static AppFooStyle defaultsOf(BuildContext)`, built from the theme, never
-    from a brand color;
+  - `static AppFooStyle of(BuildContext)`, the defaults from
+    `UiKitTheme.of(context).colors` merged with `fooStyle` of the theme (add that
+    property to `UiKitThemeData`);
   - `merge(other)`, which overrides property by property and merges text styles.
   Looks belong in the style. Data, callbacks and layout behavior are widget
   parameters.
@@ -40,6 +46,7 @@ Start from [`app_pill.dart`](lib/src/pill/app_pill.dart), the smallest example.
 A story shows the default look and a `Styled` use case with knobs for the style.
 
 `test/conventions_test.dart` and `widgetbook/test/stories_mirror_sources_test.dart`
-fail if a path, style or story is missing, or if a widget takes text or an icon.
+fail if a path, style or story is missing, if a widget takes text or an icon, or
+if Material leaks into the public API.
 
-Check: `fvm exec ../../tool/verify.sh --only ui_kit --only pm_app --only widgetbook`.
+Check: `fvm exec ../../tool/verify.sh --only ui_kit --only quiz_app --only widgetbook`.

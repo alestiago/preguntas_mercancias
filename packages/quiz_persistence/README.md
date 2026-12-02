@@ -70,7 +70,7 @@ migration strategy.
 
 ## Web runtime
 
-`QuizDatabase.defaults()` expects `sqlite3.wasm` and
+`QuizDatabase.named()` expects `sqlite3.wasm` and
 `drift_worker.js` at the web application root. The app currently supplies them
 under `apps/pm_app/web`; keep deployment output compatible with those URIs.
 

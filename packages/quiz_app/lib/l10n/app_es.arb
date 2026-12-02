@@ -1,0 +1,212 @@
+{
+  "@@locale": "es",
+  "allSections": "Todas",
+  "homeProgressTitle": "Tu progreso",
+  "questionsInBank": "{count, plural, =0{0 preguntas en el banco} =1{1 pregunta en el banco} other{{count} preguntas en el banco}}",
+  "@questionsInBank": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "answerHistoryTitle": "Historial",
+  "answerHistoryEmpty": "Todavía no has respondido ninguna pregunta.",
+  "answerHistoryLoadFailure": "No se pudo cargar el historial.",
+  "answerHistoryLoadMore": "Cargar más",
+  "answerHistorySelection": "Elegida: {answerText}",
+  "@answerHistorySelection": {
+    "placeholders": {
+      "answerText": {
+        "type": "String"
+      }
+    }
+  },
+  "answerHistoryUnknownQuestion": "Pregunta no disponible",
+  "settingsTitle": "Ajustes",
+  "appVersion": "Versión",
+  "questionCredits": "Fuente de las preguntas",
+  "shuffleAnswersTitle": "Aleatorización inteligente de respuestas",
+  "shuffleAnswersSubtitle": "Cambia el orden de las opciones al mostrar cada pregunta. Las preguntas cuyas respuestas hacen referencia a otras opciones (por ejemplo, \"todas las anteriores\") nunca se aleatorizan.",
+  "resetProgress": "Reiniciar progreso",
+  "resetProgressConfirmationTitle": "Reiniciar progreso",
+  "resetProgressConfirmationMessage": "Se borrarán tus respuestas y estadísticas. Esta acción no se puede deshacer.",
+  "cancel": "Cancelar",
+  "progressReset": "Progreso reiniciado",
+  "progressResetFailure": "No se pudo reiniciar el progreso.",
+  "startSimulacro": "Simulacro",
+  "correctQuestions": "Correctas",
+  "questionsToReview": "Por repasar",
+  "reviewPracticeTitle": "Por repasar",
+  "pendingQuestions": "Pendientes",
+  "homeLoadFailure": "No se pudo cargar el progreso.",
+  "practiceLoadFailure": "No se pudieron cargar las preguntas.",
+  "retry": "Reintentar",
+  "questionProgress": "Pregunta {currentQuestionNumber} de {questionCount}",
+  "@questionProgress": {
+    "placeholders": {
+      "currentQuestionNumber": {
+        "type": "int"
+      },
+      "questionCount": {
+        "type": "int"
+      }
+    }
+  },
+  "questionProgressStatus": "Pregunta {currentQuestionNumber} de {questionCount}: {status}",
+  "@questionProgressStatus": {
+    "placeholders": {
+      "currentQuestionNumber": {
+        "type": "int"
+      },
+      "questionCount": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "questionNavigationTitle": "Preguntas",
+  "questionNavigationOpen": "Ver preguntas",
+  "questionNavigationQuestion": "Pregunta {questionNumber}",
+  "@questionNavigationQuestion": {
+    "placeholders": {
+      "questionNumber": {
+        "type": "int"
+      }
+    }
+  },
+  "exitSimulacro": "Salir",
+  "exitSimulacroConfirmationTitle": "¿Seguro que quieres salir del simulacro?",
+  "exitSimulacroConfirmationMessage": "Perderás el progreso de este intento.",
+  "correctAnswerFeedbackTitle": "Correcta",
+  "incorrectAnswerFeedbackTitle": "Incorrecta",
+  "answerOptionSemantics": "Opción {optionCode}: {answerText}",
+  "@answerOptionSemantics": {
+    "placeholders": {
+      "optionCode": {
+        "type": "String"
+      },
+      "answerText": {
+        "type": "String"
+      }
+    }
+  },
+  "selectedAnswerSemantics": "Elegida",
+  "correctAnswer": "Respuesta correcta: {optionCode}. {answerText}",
+  "@correctAnswer": {
+    "placeholders": {
+      "optionCode": {
+        "type": "String"
+      },
+      "answerText": {
+        "type": "String"
+      }
+    }
+  },
+  "questionReference": "Norma: {reference}",
+  "@questionReference": {
+    "placeholders": {
+      "reference": {
+        "type": "String"
+      }
+    }
+  },
+  "nextQuestion": "Siguiente",
+  "previousQuestion": "Anterior",
+  "restartPractice": "Reiniciar",
+  "finishPractice": "Finalizar",
+  "scorePill": "{correctCount}/{answeredQuestionCount} ({scorePercentage}%)",
+  "@scorePill": {
+    "placeholders": {
+      "correctCount": {
+        "type": "int"
+      },
+      "answeredQuestionCount": {
+        "type": "int"
+      },
+      "scorePercentage": {
+        "type": "int"
+      }
+    }
+  },
+  "scorePillCompact": "{correctCount}/{answeredQuestionCount}",
+  "@scorePillCompact": {
+    "placeholders": {
+      "correctCount": {
+        "type": "int"
+      },
+      "answeredQuestionCount": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreSemantics": "Puntuación: {correctCount} correctas de {answeredQuestionCount} respondidas, {scorePercentage}%.",
+  "@scoreSemantics": {
+    "placeholders": {
+      "correctCount": {
+        "type": "int"
+      },
+      "answeredQuestionCount": {
+        "type": "int"
+      },
+      "scorePercentage": {
+        "type": "int"
+      }
+    }
+  },
+  "elapsedTimeSemantics": "Tiempo transcurrido: {duration}",
+  "@elapsedTimeSemantics": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "homeProgressSemantics": "Progreso: {correctCount} correctas, {incorrectCount} por repasar y {unansweredCount} pendientes.",
+  "@homeProgressSemantics": {
+    "placeholders": {
+      "correctCount": {
+        "type": "int"
+      },
+      "incorrectCount": {
+        "type": "int"
+      },
+      "unansweredCount": {
+        "type": "int"
+      }
+    }
+  },
+  "noQuestionsAvailable": "No hay preguntas disponibles.",
+  "practiceSummaryTitle": "Resultado del simulacro",
+  "practiceSummaryElapsedTime": "Tiempo empleado: {duration}",
+  "@practiceSummaryElapsedTime": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "practiceSummaryQuestionsTitle": "Detalle de respuestas",
+  "practiceSummaryUnanswered": "Sin responder",
+  "backToHome": "Volver al inicio",
+  "backToAnswerHistory": "Volver al historial",
+  "replayOnboarding": "Ver introducción",
+  "replayOnboardingSubtitle": "Solo visible en modo depuración.",
+  "onboardingSkip": "Saltar",
+  "onboardingNext": "Siguiente",
+  "onboardingBack": "Atrás",
+  "onboardingStart": "Empezar",
+  "onboardingPageIndicatorSemantics": "Página {current} de {total}",
+  "@onboardingPageIndicatorSemantics": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
+}

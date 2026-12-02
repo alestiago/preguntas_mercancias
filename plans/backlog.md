@@ -38,7 +38,7 @@ Status was inferred on 2026-11-06 from commit messages and the code:
 | R22 | Shared quality gate | likely done | `tool/verify.sh`, `.github/workflows/verify.yml` | |
 | R23 | Project documentation | done | cf7dda4 | |
 | R24 | Localization, semantics, responsive cleanup | done | 53acb66 | |
-| R25 | Central app metadata and build configuration | **open** | `applicationId` is still `com.example.pm_app` | |
+| R25 | Central app metadata and build configuration | likely done | `com.alestiago.preguntas_mercancias`; names and web metadata set | |
 | R26 | Bound large-history and long-session work | likely done | [docs/performance/R26.md](../docs/performance/R26.md) | |
 | R27 | Tracked build caches and ignore rules | done | 1348e53 | |
 

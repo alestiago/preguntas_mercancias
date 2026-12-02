@@ -23,10 +23,10 @@ void main() {
     );
 
     final decoration = decorationOf(tester);
-    expect(decoration.color, testTheme.colorScheme.surface);
+    expect(decoration.color, testTheme.colors.surface);
     expect(
       decoration.border,
-      Border.all(color: testTheme.colorScheme.outlineVariant),
+      Border.all(color: testTheme.colors.outlineVariant),
     );
     expect(tester.getSize(find.byType(AppSurface)), const Size.square(42));
   });

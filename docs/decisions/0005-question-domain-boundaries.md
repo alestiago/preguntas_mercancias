@@ -14,7 +14,7 @@ exposed models, parsing, and asset loading as one undifferentiated API.
 ## Decision
 
 The pure Dart `quiz_questions` package owns canonical question models and the
-two ingestion adapters: `QuestionJsonCodec` and `QuestionTxtParser`.
+two ingestion adapters: `QuestionJsonCodec` and `QuestionTextParser`.
 `pm_questions_bank` owns the versioned source corpus, compilation tool,
 compiled Flutter assets, and `QuestionBankLoader`.
 
@@ -40,6 +40,12 @@ Package names state ownership (renamed 2026-12-01; formerly `pm_questions` and
 `scs_*` packages belong to one product. Shared packages never depend on a
 product's package, and one product never depends on another's.
 `tool/verify.sh` enforces this for `packages/` and `apps/`.
+
+Updated 2026-12-01 (ADR 0007): `quiz_questions` also owns exam rules, the bank
+manifest, and a loader that takes a `loadString` function, so it stays pure Dart.
+Compilation needs `dart:io` and has its own entry point,
+`package:quiz_questions/question_compiler.dart`. Bank packages hold only content
+and a manifest, and need no Flutter dependency.
 
 ## Consequences
 

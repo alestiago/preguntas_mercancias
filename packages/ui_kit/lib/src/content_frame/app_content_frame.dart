@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
-import '../theme/app_theme.dart';
+import '../theme/ui_kit_theme.dart';
+import '../theme/ui_kit_tokens.dart';
 
 /// Centers [child] and limits its width, so content stays readable on wide
 /// screens.
@@ -20,7 +21,7 @@ class AppContentFrame extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = AppContentFrameStyle.defaultsOf(context).merge(this.style);
+    final style = AppContentFrameStyle.of(context).merge(this.style);
 
     return Center(
       heightFactor: heightFactor,
@@ -36,7 +37,12 @@ class AppContentFrame extends StatelessWidget {
 class AppContentFrameStyle {
   const AppContentFrameStyle({this.maxWidth, this.padding});
 
-  static AppContentFrameStyle defaultsOf(BuildContext context) {
+  /// The style that the theme gives to every [AppContentFrame].
+  static AppContentFrameStyle of(BuildContext context) {
+    return _defaultsOf(context).merge(UiKitTheme.of(context).contentFrameStyle);
+  }
+
+  static AppContentFrameStyle _defaultsOf(BuildContext context) {
     return const AppContentFrameStyle(
       maxWidth: AppLayout.maxContentWidth,
       padding: EdgeInsets.zero,

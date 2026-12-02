@@ -32,11 +32,9 @@ final appConfirmDialogComponent = WidgetbookComponent(
               initialValue: Colors.red,
             ),
           ),
-          confirmButtonStyle: FilledButton.styleFrom(
-            backgroundColor: context.knobs.color(
-              label: 'Style: confirm color',
-              initialValue: Colors.red,
-            ),
+          confirmColor: context.knobs.color(
+            label: 'Style: confirm color',
+            initialValue: Colors.red,
           ),
         );
 

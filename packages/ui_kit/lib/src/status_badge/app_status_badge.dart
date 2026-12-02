@@ -1,4 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' as material;
+import 'package:flutter/widgets.dart';
+
+import '../theme/ui_kit_theme.dart';
 
 /// A tinted circle that shows a status through its [child], usually an icon.
 class AppStatusBadge extends StatelessWidget {
@@ -17,10 +20,10 @@ class AppStatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = AppStatusBadgeStyle.defaultsOf(context).merge(this.style);
+    final style = AppStatusBadgeStyle.of(context).merge(this.style);
     final color = style.color!;
 
-    final badge = CircleAvatar(
+    final badge = material.CircleAvatar(
       radius: style.radius,
       backgroundColor: style.backgroundColor ?? color.withValues(alpha: 0.12),
       foregroundColor: color,
@@ -42,9 +45,14 @@ class AppStatusBadge extends StatelessWidget {
 class AppStatusBadgeStyle {
   const AppStatusBadgeStyle({this.color, this.backgroundColor, this.radius});
 
-  static AppStatusBadgeStyle defaultsOf(BuildContext context) {
+  /// The style that the theme gives to every [AppStatusBadge].
+  static AppStatusBadgeStyle of(BuildContext context) {
+    return _defaultsOf(context).merge(UiKitTheme.of(context).statusBadgeStyle);
+  }
+
+  static AppStatusBadgeStyle _defaultsOf(BuildContext context) {
     return AppStatusBadgeStyle(
-      color: Theme.of(context).colorScheme.onSurfaceVariant,
+      color: UiKitTheme.of(context).colors.onSurfaceVariant,
       radius: 20,
     );
   }

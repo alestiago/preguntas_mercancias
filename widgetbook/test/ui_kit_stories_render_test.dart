@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pm_app/component_library.dart';
+import 'package:ui_kit/ui_kit.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 import '../src/support/use_case_frame.dart';
@@ -31,8 +32,10 @@ void main() {
           initialRoute: '/?path=$route',
           directories: widgetbookDirectories,
           addons: [
-            MaterialThemeAddon(
+            ThemeAddon<UiKitThemeData>(
               themes: [WidgetbookTheme(name: 'Test', data: PmTheme.light)],
+              themeBuilder: (context, theme, child) =>
+                  UiKitTheme(data: theme, child: child),
             ),
           ],
         ),

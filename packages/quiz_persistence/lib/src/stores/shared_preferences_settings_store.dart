@@ -4,24 +4,26 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'settings_store.dart';
 
-const _answerShuffleEnabledKey = 'answer_shuffle_enabled';
-const _onboardingCompletedKey = 'onboarding_completed';
-
 typedef LoadSharedPreferences = Future<SharedPreferences> Function();
-typedef WriteSharedPreferencesBool =
-    Future<bool> Function(
-      SharedPreferences preferences,
-      String key,
-      bool value,
-    );
+typedef WriteSharedPreferencesBool = Future<bool> Function(
+  SharedPreferences preferences,
+  String key,
+  bool value,
+);
 
 final class SharedPreferencesSettingsStore implements SettingsStore {
   SharedPreferencesSettingsStore({
+    required String keyPrefix,
     LoadSharedPreferences? loadPreferences,
     WriteSharedPreferencesBool? writeBool,
-  }) : _loadPreferences = loadPreferences ?? SharedPreferences.getInstance,
+  }) : _answerShuffleEnabledKey = '$keyPrefix.answer_shuffle_enabled',
+       _onboardingCompletedKey = '$keyPrefix.onboarding_completed',
+       _loadPreferences = loadPreferences ?? SharedPreferences.getInstance,
        _writeBool = writeBool ?? _setBool;
 
+  // Prefixed, because apps that share a web origin share preferences.
+  final String _answerShuffleEnabledKey;
+  final String _onboardingCompletedKey;
   final LoadSharedPreferences _loadPreferences;
   final WriteSharedPreferencesBool _writeBool;
   final _answerShuffleController = StreamController<bool>.broadcast();

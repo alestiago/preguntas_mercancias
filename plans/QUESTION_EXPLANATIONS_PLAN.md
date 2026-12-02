@@ -41,10 +41,10 @@ All 4,475 codes are unique in this snapshot. There are **1,627 distinct raw `nor
 
 Relevant existing components:
 
-- [`Question`](packages/pm_questions_bank/lib/src/models/question.dart) already exposes `code`, `prompt`, `answers`, `correctOption`, `norma`, and optional `doctrinalReference`. Its JSON schema rejects additional properties.
-- [`QuestionTxtParser`](packages/pm_questions_bank/lib/src/parsers/question_txt_parser.dart) preserves the source fields, including doctrinal references.
-- [`compile_question_assets.dart`](packages/pm_questions_bank/tools/compile_question_assets.dart) regenerates the JSON from the package's TXT assets.
-- [`QuestionBankLoader`](packages/pm_questions_bank/lib/src/loaders/question_bank_loader.dart) loads the packaged question assets; [`load_questions.dart`](pm_app/lib/src/questions/load_questions.dart) delegates to it.
+- [`Question`](../packages/quiz_questions/lib/src/models/question.dart) already exposes `code`, `prompt`, `answers`, `correctOption`, `norma`, and optional `doctrinalReference`. Its JSON schema rejects additional properties.
+- [`QuestionTxtParser`](../packages/quiz_questions/lib/src/parsers/question_text_parser.dart) preserves the source fields, including doctrinal references.
+- [`compile_question_assets.dart`](../packages/pm_questions_bank/tools/compile_question_assets.dart) regenerates the JSON from the package's TXT assets.
+- [`QuestionBankLoader`](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart) loads the packaged question assets; [`load_questions.dart`](../packages/quiz_app/lib/src/questions/load_questions.dart) delegates to it.
 - Questions also exist under root-level `pm_260326/`. The new pipeline should consume the package's compiled JSON and hash its inputs, avoiding a second independently maintained question import.
 
 Consequently, do not put authored explanations directly into the generated question JSON or overwrite `norma`. A separate map avoids compiler overwrites and does not require changing the question schema to deliver the requested document.

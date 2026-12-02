@@ -9,6 +9,15 @@ class $QuestionProgressRecordsTable extends QuestionProgressRecords
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $QuestionProgressRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _bankIdMeta = const VerificationMeta('bankId');
+  @override
+  late final GeneratedColumn<String> bankId = GeneratedColumn<String>(
+    'bank_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _questionCodeMeta = const VerificationMeta(
     'questionCode',
   );
@@ -133,6 +142,7 @@ class $QuestionProgressRecordsTable extends QuestionProgressRecords
       );
   @override
   List<GeneratedColumn> get $columns => [
+    bankId,
     questionCode,
     section,
     lastSelectedOption,
@@ -156,6 +166,14 @@ class $QuestionProgressRecordsTable extends QuestionProgressRecords
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('bank_id')) {
+      context.handle(
+        _bankIdMeta,
+        bankId.isAcceptableOrUnknown(data['bank_id']!, _bankIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bankIdMeta);
+    }
     if (data.containsKey('question_code')) {
       context.handle(
         _questionCodeMeta,
@@ -264,11 +282,15 @@ class $QuestionProgressRecordsTable extends QuestionProgressRecords
   }
 
   @override
-  Set<GeneratedColumn> get $primaryKey => {questionCode};
+  Set<GeneratedColumn> get $primaryKey => {bankId, questionCode};
   @override
   QuestionProgressRecord map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return QuestionProgressRecord(
+      bankId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bank_id'],
+      )!,
       questionCode: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}question_code'],
@@ -320,6 +342,7 @@ class $QuestionProgressRecordsTable extends QuestionProgressRecords
 
 class QuestionProgressRecord extends DataClass
     implements Insertable<QuestionProgressRecord> {
+  final String bankId;
   final String questionCode;
   final String section;
   final String lastSelectedOption;
@@ -331,6 +354,7 @@ class QuestionProgressRecord extends DataClass
   final DateTime firstAnsweredAt;
   final DateTime lastAnsweredAt;
   const QuestionProgressRecord({
+    required this.bankId,
     required this.questionCode,
     required this.section,
     required this.lastSelectedOption,
@@ -345,6 +369,7 @@ class QuestionProgressRecord extends DataClass
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    map['bank_id'] = Variable<String>(bankId);
     map['question_code'] = Variable<String>(questionCode);
     map['section'] = Variable<String>(section);
     map['last_selected_option'] = Variable<String>(lastSelectedOption);
@@ -360,6 +385,7 @@ class QuestionProgressRecord extends DataClass
 
   QuestionProgressRecordsCompanion toCompanion(bool nullToAbsent) {
     return QuestionProgressRecordsCompanion(
+      bankId: Value(bankId),
       questionCode: Value(questionCode),
       section: Value(section),
       lastSelectedOption: Value(lastSelectedOption),
@@ -379,6 +405,7 @@ class QuestionProgressRecord extends DataClass
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return QuestionProgressRecord(
+      bankId: serializer.fromJson<String>(json['bankId']),
       questionCode: serializer.fromJson<String>(json['questionCode']),
       section: serializer.fromJson<String>(json['section']),
       lastSelectedOption: serializer.fromJson<String>(
@@ -399,6 +426,7 @@ class QuestionProgressRecord extends DataClass
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'bankId': serializer.toJson<String>(bankId),
       'questionCode': serializer.toJson<String>(questionCode),
       'section': serializer.toJson<String>(section),
       'lastSelectedOption': serializer.toJson<String>(lastSelectedOption),
@@ -413,6 +441,7 @@ class QuestionProgressRecord extends DataClass
   }
 
   QuestionProgressRecord copyWith({
+    String? bankId,
     String? questionCode,
     String? section,
     String? lastSelectedOption,
@@ -424,6 +453,7 @@ class QuestionProgressRecord extends DataClass
     DateTime? firstAnsweredAt,
     DateTime? lastAnsweredAt,
   }) => QuestionProgressRecord(
+    bankId: bankId ?? this.bankId,
     questionCode: questionCode ?? this.questionCode,
     section: section ?? this.section,
     lastSelectedOption: lastSelectedOption ?? this.lastSelectedOption,
@@ -439,6 +469,7 @@ class QuestionProgressRecord extends DataClass
     QuestionProgressRecordsCompanion data,
   ) {
     return QuestionProgressRecord(
+      bankId: data.bankId.present ? data.bankId.value : this.bankId,
       questionCode: data.questionCode.present
           ? data.questionCode.value
           : this.questionCode,
@@ -471,6 +502,7 @@ class QuestionProgressRecord extends DataClass
   @override
   String toString() {
     return (StringBuffer('QuestionProgressRecord(')
+          ..write('bankId: $bankId, ')
           ..write('questionCode: $questionCode, ')
           ..write('section: $section, ')
           ..write('lastSelectedOption: $lastSelectedOption, ')
@@ -487,6 +519,7 @@ class QuestionProgressRecord extends DataClass
 
   @override
   int get hashCode => Object.hash(
+    bankId,
     questionCode,
     section,
     lastSelectedOption,
@@ -502,6 +535,7 @@ class QuestionProgressRecord extends DataClass
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is QuestionProgressRecord &&
+          other.bankId == this.bankId &&
           other.questionCode == this.questionCode &&
           other.section == this.section &&
           other.lastSelectedOption == this.lastSelectedOption &&
@@ -516,6 +550,7 @@ class QuestionProgressRecord extends DataClass
 
 class QuestionProgressRecordsCompanion
     extends UpdateCompanion<QuestionProgressRecord> {
+  final Value<String> bankId;
   final Value<String> questionCode;
   final Value<String> section;
   final Value<String> lastSelectedOption;
@@ -528,6 +563,7 @@ class QuestionProgressRecordsCompanion
   final Value<DateTime> lastAnsweredAt;
   final Value<int> rowid;
   const QuestionProgressRecordsCompanion({
+    this.bankId = const Value.absent(),
     this.questionCode = const Value.absent(),
     this.section = const Value.absent(),
     this.lastSelectedOption = const Value.absent(),
@@ -541,6 +577,7 @@ class QuestionProgressRecordsCompanion
     this.rowid = const Value.absent(),
   });
   QuestionProgressRecordsCompanion.insert({
+    required String bankId,
     required String questionCode,
     required String section,
     required String lastSelectedOption,
@@ -552,7 +589,8 @@ class QuestionProgressRecordsCompanion
     required DateTime firstAnsweredAt,
     required DateTime lastAnsweredAt,
     this.rowid = const Value.absent(),
-  }) : questionCode = Value(questionCode),
+  }) : bankId = Value(bankId),
+       questionCode = Value(questionCode),
        section = Value(section),
        lastSelectedOption = Value(lastSelectedOption),
        correctOption = Value(correctOption),
@@ -563,6 +601,7 @@ class QuestionProgressRecordsCompanion
        firstAnsweredAt = Value(firstAnsweredAt),
        lastAnsweredAt = Value(lastAnsweredAt);
   static Insertable<QuestionProgressRecord> custom({
+    Expression<String>? bankId,
     Expression<String>? questionCode,
     Expression<String>? section,
     Expression<String>? lastSelectedOption,
@@ -576,6 +615,7 @@ class QuestionProgressRecordsCompanion
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (bankId != null) 'bank_id': bankId,
       if (questionCode != null) 'question_code': questionCode,
       if (section != null) 'section': section,
       if (lastSelectedOption != null)
@@ -593,6 +633,7 @@ class QuestionProgressRecordsCompanion
   }
 
   QuestionProgressRecordsCompanion copyWith({
+    Value<String>? bankId,
     Value<String>? questionCode,
     Value<String>? section,
     Value<String>? lastSelectedOption,
@@ -606,6 +647,7 @@ class QuestionProgressRecordsCompanion
     Value<int>? rowid,
   }) {
     return QuestionProgressRecordsCompanion(
+      bankId: bankId ?? this.bankId,
       questionCode: questionCode ?? this.questionCode,
       section: section ?? this.section,
       lastSelectedOption: lastSelectedOption ?? this.lastSelectedOption,
@@ -623,6 +665,9 @@ class QuestionProgressRecordsCompanion
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (bankId.present) {
+      map['bank_id'] = Variable<String>(bankId.value);
+    }
     if (questionCode.present) {
       map['question_code'] = Variable<String>(questionCode.value);
     }
@@ -664,6 +709,7 @@ class QuestionProgressRecordsCompanion
   @override
   String toString() {
     return (StringBuffer('QuestionProgressRecordsCompanion(')
+          ..write('bankId: $bankId, ')
           ..write('questionCode: $questionCode, ')
           ..write('section: $section, ')
           ..write('lastSelectedOption: $lastSelectedOption, ')
@@ -698,6 +744,15 @@ class $QuestionAttemptRecordsTable extends QuestionAttemptRecords
     defaultConstraints: GeneratedColumn.constraintIsAlways(
       'PRIMARY KEY AUTOINCREMENT',
     ),
+  );
+  static const VerificationMeta _bankIdMeta = const VerificationMeta('bankId');
+  @override
+  late final GeneratedColumn<String> bankId = GeneratedColumn<String>(
+    'bank_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
   );
   static const VerificationMeta _questionCodeMeta = const VerificationMeta(
     'questionCode',
@@ -779,6 +834,7 @@ class $QuestionAttemptRecordsTable extends QuestionAttemptRecords
   @override
   List<GeneratedColumn> get $columns => [
     id,
+    bankId,
     questionCode,
     section,
     selectedOption,
@@ -800,6 +856,14 @@ class $QuestionAttemptRecordsTable extends QuestionAttemptRecords
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('bank_id')) {
+      context.handle(
+        _bankIdMeta,
+        bankId.isAcceptableOrUnknown(data['bank_id']!, _bankIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bankIdMeta);
     }
     if (data.containsKey('question_code')) {
       context.handle(
@@ -871,6 +935,10 @@ class $QuestionAttemptRecordsTable extends QuestionAttemptRecords
         DriftSqlType.int,
         data['${effectivePrefix}id'],
       )!,
+      bankId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bank_id'],
+      )!,
       questionCode: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}question_code'],
@@ -907,6 +975,7 @@ class $QuestionAttemptRecordsTable extends QuestionAttemptRecords
 class QuestionAttemptRecord extends DataClass
     implements Insertable<QuestionAttemptRecord> {
   final int id;
+  final String bankId;
   final String questionCode;
   final String section;
   final String selectedOption;
@@ -915,6 +984,7 @@ class QuestionAttemptRecord extends DataClass
   final DateTime answeredAt;
   const QuestionAttemptRecord({
     required this.id,
+    required this.bankId,
     required this.questionCode,
     required this.section,
     required this.selectedOption,
@@ -926,6 +996,7 @@ class QuestionAttemptRecord extends DataClass
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['id'] = Variable<int>(id);
+    map['bank_id'] = Variable<String>(bankId);
     map['question_code'] = Variable<String>(questionCode);
     map['section'] = Variable<String>(section);
     map['selected_option'] = Variable<String>(selectedOption);
@@ -938,6 +1009,7 @@ class QuestionAttemptRecord extends DataClass
   QuestionAttemptRecordsCompanion toCompanion(bool nullToAbsent) {
     return QuestionAttemptRecordsCompanion(
       id: Value(id),
+      bankId: Value(bankId),
       questionCode: Value(questionCode),
       section: Value(section),
       selectedOption: Value(selectedOption),
@@ -954,6 +1026,7 @@ class QuestionAttemptRecord extends DataClass
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return QuestionAttemptRecord(
       id: serializer.fromJson<int>(json['id']),
+      bankId: serializer.fromJson<String>(json['bankId']),
       questionCode: serializer.fromJson<String>(json['questionCode']),
       section: serializer.fromJson<String>(json['section']),
       selectedOption: serializer.fromJson<String>(json['selectedOption']),
@@ -967,6 +1040,7 @@ class QuestionAttemptRecord extends DataClass
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
+      'bankId': serializer.toJson<String>(bankId),
       'questionCode': serializer.toJson<String>(questionCode),
       'section': serializer.toJson<String>(section),
       'selectedOption': serializer.toJson<String>(selectedOption),
@@ -978,6 +1052,7 @@ class QuestionAttemptRecord extends DataClass
 
   QuestionAttemptRecord copyWith({
     int? id,
+    String? bankId,
     String? questionCode,
     String? section,
     String? selectedOption,
@@ -986,6 +1061,7 @@ class QuestionAttemptRecord extends DataClass
     DateTime? answeredAt,
   }) => QuestionAttemptRecord(
     id: id ?? this.id,
+    bankId: bankId ?? this.bankId,
     questionCode: questionCode ?? this.questionCode,
     section: section ?? this.section,
     selectedOption: selectedOption ?? this.selectedOption,
@@ -998,6 +1074,7 @@ class QuestionAttemptRecord extends DataClass
   ) {
     return QuestionAttemptRecord(
       id: data.id.present ? data.id.value : this.id,
+      bankId: data.bankId.present ? data.bankId.value : this.bankId,
       questionCode: data.questionCode.present
           ? data.questionCode.value
           : this.questionCode,
@@ -1019,6 +1096,7 @@ class QuestionAttemptRecord extends DataClass
   String toString() {
     return (StringBuffer('QuestionAttemptRecord(')
           ..write('id: $id, ')
+          ..write('bankId: $bankId, ')
           ..write('questionCode: $questionCode, ')
           ..write('section: $section, ')
           ..write('selectedOption: $selectedOption, ')
@@ -1032,6 +1110,7 @@ class QuestionAttemptRecord extends DataClass
   @override
   int get hashCode => Object.hash(
     id,
+    bankId,
     questionCode,
     section,
     selectedOption,
@@ -1044,6 +1123,7 @@ class QuestionAttemptRecord extends DataClass
       identical(this, other) ||
       (other is QuestionAttemptRecord &&
           other.id == this.id &&
+          other.bankId == this.bankId &&
           other.questionCode == this.questionCode &&
           other.section == this.section &&
           other.selectedOption == this.selectedOption &&
@@ -1055,6 +1135,7 @@ class QuestionAttemptRecord extends DataClass
 class QuestionAttemptRecordsCompanion
     extends UpdateCompanion<QuestionAttemptRecord> {
   final Value<int> id;
+  final Value<String> bankId;
   final Value<String> questionCode;
   final Value<String> section;
   final Value<String> selectedOption;
@@ -1063,6 +1144,7 @@ class QuestionAttemptRecordsCompanion
   final Value<DateTime> answeredAt;
   const QuestionAttemptRecordsCompanion({
     this.id = const Value.absent(),
+    this.bankId = const Value.absent(),
     this.questionCode = const Value.absent(),
     this.section = const Value.absent(),
     this.selectedOption = const Value.absent(),
@@ -1072,13 +1154,15 @@ class QuestionAttemptRecordsCompanion
   });
   QuestionAttemptRecordsCompanion.insert({
     this.id = const Value.absent(),
+    required String bankId,
     required String questionCode,
     required String section,
     required String selectedOption,
     required String correctOption,
     required bool isCorrect,
     required DateTime answeredAt,
-  }) : questionCode = Value(questionCode),
+  }) : bankId = Value(bankId),
+       questionCode = Value(questionCode),
        section = Value(section),
        selectedOption = Value(selectedOption),
        correctOption = Value(correctOption),
@@ -1086,6 +1170,7 @@ class QuestionAttemptRecordsCompanion
        answeredAt = Value(answeredAt);
   static Insertable<QuestionAttemptRecord> custom({
     Expression<int>? id,
+    Expression<String>? bankId,
     Expression<String>? questionCode,
     Expression<String>? section,
     Expression<String>? selectedOption,
@@ -1095,6 +1180,7 @@ class QuestionAttemptRecordsCompanion
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
+      if (bankId != null) 'bank_id': bankId,
       if (questionCode != null) 'question_code': questionCode,
       if (section != null) 'section': section,
       if (selectedOption != null) 'selected_option': selectedOption,
@@ -1106,6 +1192,7 @@ class QuestionAttemptRecordsCompanion
 
   QuestionAttemptRecordsCompanion copyWith({
     Value<int>? id,
+    Value<String>? bankId,
     Value<String>? questionCode,
     Value<String>? section,
     Value<String>? selectedOption,
@@ -1115,6 +1202,7 @@ class QuestionAttemptRecordsCompanion
   }) {
     return QuestionAttemptRecordsCompanion(
       id: id ?? this.id,
+      bankId: bankId ?? this.bankId,
       questionCode: questionCode ?? this.questionCode,
       section: section ?? this.section,
       selectedOption: selectedOption ?? this.selectedOption,
@@ -1129,6 +1217,9 @@ class QuestionAttemptRecordsCompanion
     final map = <String, Expression>{};
     if (id.present) {
       map['id'] = Variable<int>(id.value);
+    }
+    if (bankId.present) {
+      map['bank_id'] = Variable<String>(bankId.value);
     }
     if (questionCode.present) {
       map['question_code'] = Variable<String>(questionCode.value);
@@ -1155,6 +1246,7 @@ class QuestionAttemptRecordsCompanion
   String toString() {
     return (StringBuffer('QuestionAttemptRecordsCompanion(')
           ..write('id: $id, ')
+          ..write('bankId: $bankId, ')
           ..write('questionCode: $questionCode, ')
           ..write('section: $section, ')
           ..write('selectedOption: $selectedOption, ')
@@ -1185,6 +1277,7 @@ abstract class _$QuizDatabase extends GeneratedDatabase {
 
 typedef $$QuestionProgressRecordsTableCreateCompanionBuilder =
     QuestionProgressRecordsCompanion Function({
+      required String bankId,
       required String questionCode,
       required String section,
       required String lastSelectedOption,
@@ -1199,6 +1292,7 @@ typedef $$QuestionProgressRecordsTableCreateCompanionBuilder =
     });
 typedef $$QuestionProgressRecordsTableUpdateCompanionBuilder =
     QuestionProgressRecordsCompanion Function({
+      Value<String> bankId,
       Value<String> questionCode,
       Value<String> section,
       Value<String> lastSelectedOption,
@@ -1221,6 +1315,11 @@ class $$QuestionProgressRecordsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get bankId => $composableBuilder(
+    column: $table.bankId,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get questionCode => $composableBuilder(
     column: $table.questionCode,
     builder: (column) => ColumnFilters(column),
@@ -1281,6 +1380,11 @@ class $$QuestionProgressRecordsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get bankId => $composableBuilder(
+    column: $table.bankId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get questionCode => $composableBuilder(
     column: $table.questionCode,
     builder: (column) => ColumnOrderings(column),
@@ -1341,6 +1445,9 @@ class $$QuestionProgressRecordsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get bankId =>
+      $composableBuilder(column: $table.bankId, builder: (column) => column);
+
   GeneratedColumn<String> get questionCode => $composableBuilder(
     column: $table.questionCode,
     builder: (column) => column,
@@ -1434,6 +1541,7 @@ class $$QuestionProgressRecordsTableTableManager
               ),
           updateCompanionCallback:
               ({
+                Value<String> bankId = const Value.absent(),
                 Value<String> questionCode = const Value.absent(),
                 Value<String> section = const Value.absent(),
                 Value<String> lastSelectedOption = const Value.absent(),
@@ -1446,6 +1554,7 @@ class $$QuestionProgressRecordsTableTableManager
                 Value<DateTime> lastAnsweredAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => QuestionProgressRecordsCompanion(
+                bankId: bankId,
                 questionCode: questionCode,
                 section: section,
                 lastSelectedOption: lastSelectedOption,
@@ -1460,6 +1569,7 @@ class $$QuestionProgressRecordsTableTableManager
               ),
           createCompanionCallback:
               ({
+                required String bankId,
                 required String questionCode,
                 required String section,
                 required String lastSelectedOption,
@@ -1472,6 +1582,7 @@ class $$QuestionProgressRecordsTableTableManager
                 required DateTime lastAnsweredAt,
                 Value<int> rowid = const Value.absent(),
               }) => QuestionProgressRecordsCompanion.insert(
+                bankId: bankId,
                 questionCode: questionCode,
                 section: section,
                 lastSelectedOption: lastSelectedOption,
@@ -1485,7 +1596,19 @@ class $$QuestionProgressRecordsTableTableManager
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<
+                    $QuestionProgressRecordsTable,
+                    QuestionProgressRecord
+                  >(table),
+                  BaseReferences<
+                    _$QuizDatabase,
+                    $QuestionProgressRecordsTable,
+                    QuestionProgressRecord
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -1516,6 +1639,7 @@ typedef $$QuestionProgressRecordsTableProcessedTableManager =
 typedef $$QuestionAttemptRecordsTableCreateCompanionBuilder =
     QuestionAttemptRecordsCompanion Function({
       Value<int> id,
+      required String bankId,
       required String questionCode,
       required String section,
       required String selectedOption,
@@ -1526,6 +1650,7 @@ typedef $$QuestionAttemptRecordsTableCreateCompanionBuilder =
 typedef $$QuestionAttemptRecordsTableUpdateCompanionBuilder =
     QuestionAttemptRecordsCompanion Function({
       Value<int> id,
+      Value<String> bankId,
       Value<String> questionCode,
       Value<String> section,
       Value<String> selectedOption,
@@ -1545,6 +1670,11 @@ class $$QuestionAttemptRecordsTableFilterComposer
   });
   ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get bankId => $composableBuilder(
+    column: $table.bankId,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1593,6 +1723,11 @@ class $$QuestionAttemptRecordsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get bankId => $composableBuilder(
+    column: $table.bankId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get questionCode => $composableBuilder(
     column: $table.questionCode,
     builder: (column) => ColumnOrderings(column),
@@ -1635,6 +1770,9 @@ class $$QuestionAttemptRecordsTableAnnotationComposer
   });
   GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get bankId =>
+      $composableBuilder(column: $table.bankId, builder: (column) => column);
 
   GeneratedColumn<String> get questionCode => $composableBuilder(
     column: $table.questionCode,
@@ -1710,6 +1848,7 @@ class $$QuestionAttemptRecordsTableTableManager
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
+                Value<String> bankId = const Value.absent(),
                 Value<String> questionCode = const Value.absent(),
                 Value<String> section = const Value.absent(),
                 Value<String> selectedOption = const Value.absent(),
@@ -1718,6 +1857,7 @@ class $$QuestionAttemptRecordsTableTableManager
                 Value<DateTime> answeredAt = const Value.absent(),
               }) => QuestionAttemptRecordsCompanion(
                 id: id,
+                bankId: bankId,
                 questionCode: questionCode,
                 section: section,
                 selectedOption: selectedOption,
@@ -1728,6 +1868,7 @@ class $$QuestionAttemptRecordsTableTableManager
           createCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
+                required String bankId,
                 required String questionCode,
                 required String section,
                 required String selectedOption,
@@ -1736,6 +1877,7 @@ class $$QuestionAttemptRecordsTableTableManager
                 required DateTime answeredAt,
               }) => QuestionAttemptRecordsCompanion.insert(
                 id: id,
+                bankId: bankId,
                 questionCode: questionCode,
                 section: section,
                 selectedOption: selectedOption,
@@ -1744,7 +1886,19 @@ class $$QuestionAttemptRecordsTableTableManager
                 answeredAt: answeredAt,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<
+                    $QuestionAttemptRecordsTable,
+                    QuestionAttemptRecord
+                  >(table),
+                  BaseReferences<
+                    _$QuizDatabase,
+                    $QuestionAttemptRecordsTable,
+                    QuestionAttemptRecord
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),

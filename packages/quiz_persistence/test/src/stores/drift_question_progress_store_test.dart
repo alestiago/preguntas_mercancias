@@ -11,10 +11,44 @@ void main() {
 
     setUp(() {
       database = QuizDatabase(NativeDatabase.memory());
-      store = DriftQuestionProgressStore(database);
+      store = DriftQuestionProgressStore(database, bankId: 'bank');
     });
 
     tearDown(() => store.close());
+
+    test('keeps banks apart, even when question codes match', () async {
+      final otherStore = DriftQuestionProgressStore(database, bankId: 'other');
+      QuestionAnswerRecord answer(QuestionOption selectedOption) {
+        return QuestionAnswerRecord(
+          questionCode: '1',
+          section: 'A',
+          selectedOption: selectedOption,
+          correctOption: QuestionOption.a,
+        );
+      }
+
+      await store.recordAnswer(answer(QuestionOption.a));
+      await otherStore.recordAnswer(answer(QuestionOption.b));
+      await otherStore.recordAnswer(answer(QuestionOption.c));
+
+      final progress = (await store.loadSnapshot()).progressFor('1')!;
+      final otherProgress = (await otherStore.loadSnapshot()).progressFor('1')!;
+      expect(progress.attempts, 1);
+      expect(progress.lastAnswerWasCorrect, isTrue);
+      expect(otherProgress.attempts, 2);
+      expect(otherProgress.lastAnswerWasCorrect, isFalse);
+      expect((await store.watchSnapshot().first).progressFor('1')!.attempts, 1);
+      expect(
+        (await otherStore.loadAnswerHistory(limit: 10)).answers,
+        hasLength(2),
+      );
+
+      await otherStore.clear();
+
+      expect((await otherStore.loadSnapshot()).answeredQuestionCount, 0);
+      expect((await store.loadSnapshot()).answeredQuestionCount, 1);
+      expect((await store.loadAnswerHistory(limit: 10)).answers, hasLength(1));
+    });
 
     test('records progress for a question', () async {
       final answeredAt = DateTime(2026, 8);
@@ -171,7 +205,10 @@ void main() {
     });
 
     test('watchSnapshot observes writes through another store', () async {
-      final observingStore = DriftQuestionProgressStore(database);
+      final observingStore = DriftQuestionProgressStore(
+        database,
+        bankId: 'bank',
+      );
       final snapshotsFuture = observingStore.watchSnapshot().take(2).toList();
       await pumpEventQueue();
 

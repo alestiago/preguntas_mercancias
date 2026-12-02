@@ -21,7 +21,13 @@ parameter, and styling was repeated at call sites.
   `semanticLabel`.
 - Each component `AppFoo` has an `AppFooStyle` with the properties a caller may
   change. Null properties fall back to defaults derived from the theme.
-- `AppTheme.light` takes the seed color. Brand colors live in the apps.
+- `UiKitTheme` provides the brand to everything below it: `UiKitColors` and,
+  optionally, a style per component. A component's own `style` wins, then the
+  theme's style, then defaults derived from the colors. Brands live in the apps.
+- `UiKitApp` is the root of an app, so apps never build a Material theme.
+- The public API exposes no Material or Cupertino types. Components may draw with
+  Material inside. The Material theme is derived from `UiKitThemeData`, so
+  Material widgets that apps still use directly match.
 - Each component has a Widgetbook story and a test. Stories and tests mirror the
   source path from the package name, as Dart tests do.
 
@@ -31,15 +37,17 @@ parameter, and styling was repeated at call sites.
   variation needs a new parameter.
 - **Style parameters on the widget**: mixes looks with behavior and cannot be
   passed around or merged.
-- **Styles as theme extensions**: would allow app-wide overrides. Not needed
-  yet, since defaults already follow the theme. It can be added to `defaultsOf`
-  without changing callers.
+- **`ThemeData` and theme extensions as the provider**: less code, but every app
+  and component would depend on Material's API, and replacing how a component is
+  drawn would break callers.
 
 ## Consequences
 
 - Call sites choose content; the component keeps it consistent.
 - A caller can still pass a styled `Text`, which overrides the slot. Reviewers
   should ask for a style property instead.
+- Features may still use Material widgets and `Theme.of` directly. New shared
+  pieces go through `ui_kit` instead.
 - Enforced by `packages/ui_kit/test/conventions_test.dart`,
   `widgetbook/test/stories_mirror_sources_test.dart`,
   `widgetbook/test/ui_kit_stories_render_test.dart` and the boundary check in

@@ -3,8 +3,10 @@ description: Design system shared by the quiz apps.
 version: 0.1.0
 publish_to: none
 
+resolution: workspace
+
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.3
 
 dependencies:
   flutter:

@@ -5,13 +5,13 @@ See [README.md](README.md) and [the original plan](../plans/archive/WIDGETBOOK_P
 - Use cases mirror source paths from the package name, like Dart tests:
   `packages/ui_kit/lib/src/pill/app_pill.dart` maps to
   `src/ui_kit/lib/src/pill/app_pill.widgetbook.dart`, and
-  `apps/pm_app/lib/src/home/widgets/foo.dart` to
-  `src/pm_app/lib/src/home/widgets/foo.widgetbook.dart`. The folders in
+  `packages/quiz_app/lib/src/home/widgets/foo.dart` to
+  `src/quiz_app/lib/src/home/widgets/foo.widgetbook.dart`. The folders in
   `src/widgetbook_directories.dart` follow the same path.
   `test/stories_mirror_sources_test.dart` checks this, and that every `ui_kit`
   widget has a story.
 - Import real widgets through `package:ui_kit/ui_kit.dart` and
-  `package:pm_app/component_library.dart`. Never copy widget code here.
+  the `component_library.dart` of `quiz_app` or `pm_app`. Never copy widget code here.
 - Callbacks show a SnackBar naming the callback and its value. Reuse the
   helpers in `src/support/`.
 - Add knobs only for inputs that change how the widget looks or behaves.

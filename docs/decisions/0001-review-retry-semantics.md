@@ -35,7 +35,7 @@ back/forward navigation and summaries.
 
 ## Related code
 
-- [`apps/pm_app/lib/src/practice/bloc/practice_bloc.dart`](../../apps/pm_app/lib/src/practice/bloc/practice_bloc.dart)
-- [`apps/pm_app/lib/src/practice/session_answers.dart`](../../apps/pm_app/lib/src/practice/session_answers.dart)
-- [`apps/pm_app/lib/src/practice/practice_question_policy.dart`](../../apps/pm_app/lib/src/practice/practice_question_policy.dart)
-- [`apps/pm_app/test/src/practice/bloc/practice_bloc_test.dart`](../../apps/pm_app/test/src/practice/bloc/practice_bloc_test.dart)
+- [`packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart`](../../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart)
+- [`packages/quiz_app/lib/src/practice/session_answers.dart`](../../packages/quiz_app/lib/src/practice/session_answers.dart)
+- [`packages/quiz_app/lib/src/practice/practice_question_policy.dart`](../../packages/quiz_app/lib/src/practice/practice_question_policy.dart)
+- [`packages/quiz_app/test/src/practice/bloc/practice_bloc_test.dart`](../../packages/quiz_app/test/src/practice/bloc/practice_bloc_test.dart)

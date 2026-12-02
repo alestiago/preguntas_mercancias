@@ -2,25 +2,23 @@
 # Shared package metadata for the scripts in tool/. Source it; don't execute it.
 # Keep it compatible with bash 3.2 (the macOS default): no associative arrays.
 #
-# To add a package or app, add it to PM_ALL_PACKAGES. Everything else is read
-# from its files: pubspec.yaml (Flutter or Dart, dependents), l10n.yaml,
-# build_runner, and tools/compile_question_assets.dart.
-
-# Every package, ordered so that dependencies come before their dependents.
-readonly PM_ALL_PACKAGES=(
-  "packages/quiz_questions"
-  "packages/quiz_persistence"
-  "packages/pm_questions_bank"
-  "packages/scs_enfermero_questions_bank"
-  "packages/ui_kit"
-  "apps/pm_app"
-  "widgetbook"
-)
+# To add a package or app, add it to `workspace:` in the root pubspec.yaml.
+# Everything else is read from its files: pubspec.yaml (Flutter or Dart,
+# dependents), l10n.yaml, build_runner, and tools/compile_question_assets.dart.
 
 # The repository root: set by the scripts in tool/, else the working directory.
 pm_root() {
   echo "${repository_root:-$PWD}"
 }
+
+# The workspace members, in the order of the root pubspec.yaml: dependencies
+# before their dependents.
+pm_workspace_packages() {
+  sed -n '/^workspace:/,/^[^ ]/s/^  - //p' "$(pm_root)/pubspec.yaml"
+}
+
+# shellcheck disable=SC2207 # Package paths contain no spaces.
+readonly PM_ALL_PACKAGES=($(pm_workspace_packages))
 
 # Packages resolved, analyzed and tested with plain Dart instead of Flutter.
 pm_is_dart_package() {
@@ -77,13 +75,13 @@ pm_generated_paths() {
   fi
 }
 
-# Fails if a pubspec.yaml in the repository is missing from PM_ALL_PACKAGES.
+# Fails if a package of the repository is not in the workspace.
 pm_check_package_list() {
   local pubspec failed=0
   while IFS= read -r pubspec; do
-    if [[ -f "$(pm_root)/$pubspec" ]] &&
+    if [[ "$pubspec" != pubspec.yaml && -f "$(pm_root)/$pubspec" ]] &&
       ! pm_list_contains "${pubspec%/pubspec.yaml}" "${PM_ALL_PACKAGES[*]}"; then
-      echo "$pubspec is not listed in PM_ALL_PACKAGES (tool/packages.sh)." >&2
+      echo "$pubspec is not in the workspace (root pubspec.yaml)." >&2
       failed=1
     fi
   done < <(
@@ -96,7 +94,8 @@ pm_check_package_list() {
 # Fails if a package under packages/ depends on one it must not:
 #   - shared packages (quiz_*, ui_kit) may not use a product's (pm_*, scs_*);
 #   - one product's packages may not use another product's;
-#   - ui_kit may not use any other package in this repository.
+#   - generic packages (ui_kit, *_test_kit) may not use any package of this
+#     repository.
 # Imports need no check of their own: the depend_on_referenced_packages lint
 # rejects an import that pubspec.yaml does not declare.
 pm_check_boundaries() {
@@ -109,8 +108,8 @@ pm_check_boundaries() {
       *) product="" ;;
     esac
     for dependency in $(pm_direct_dependencies "$package"); do
-      if [[ "$name" == "ui_kit" ]]; then
-        echo "ui_kit must not depend on $dependency (see ADR 0006)." >&2
+      if pm_is_generic_package "$name"; then
+        echo "$name must not depend on $dependency (see ADR 0006)." >&2
         failed=1
         continue
       fi
@@ -124,6 +123,14 @@ pm_check_boundaries() {
     done
   done
   return "$failed"
+}
+
+# Packages that know nothing about quizzes, so they depend on no package here.
+pm_is_generic_package() {
+  case "$1" in
+    ui_kit | *_test_kit) return 0 ;;
+    *) return 1 ;;
+  esac
 }
 
 # Prints the canonical package name for user input such as "./apps/pm_app/",

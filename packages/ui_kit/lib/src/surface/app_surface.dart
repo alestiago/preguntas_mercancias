@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
-import '../theme/app_theme.dart';
+import '../theme/ui_kit_theme.dart';
+import '../theme/ui_kit_tokens.dart';
 
 /// A padded, rounded container that groups related content.
 class AppSurface extends StatelessWidget {
@@ -11,7 +12,7 @@ class AppSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = AppSurfaceStyle.defaultsOf(context).merge(this.style);
+    final style = AppSurfaceStyle.of(context).merge(this.style);
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -33,11 +34,16 @@ class AppSurfaceStyle {
     this.padding,
   });
 
-  static AppSurfaceStyle defaultsOf(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+  /// The style that the theme gives to every [AppSurface].
+  static AppSurfaceStyle of(BuildContext context) {
+    return _defaultsOf(context).merge(UiKitTheme.of(context).surfaceStyle);
+  }
+
+  static AppSurfaceStyle _defaultsOf(BuildContext context) {
+    final colors = UiKitTheme.of(context).colors;
     return AppSurfaceStyle(
-      color: colorScheme.surface,
-      side: BorderSide(color: colorScheme.outlineVariant),
+      color: colors.surface,
+      side: BorderSide(color: colors.outlineVariant),
       borderRadius: BorderRadius.circular(AppLayout.cardRadius),
       padding: const EdgeInsets.all(16),
     );

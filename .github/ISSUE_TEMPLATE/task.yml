@@ -23,6 +23,9 @@ body:
         - label: apps/pm_app
         - label: widgetbook
         - label: packages/ui_kit
+        - label: packages/quiz_app
+        - label: packages/quiz_app_test
+        - label: packages/flutter_test_kit
         - label: packages/quiz_questions
         - label: packages/pm_questions_bank
         - label: packages/scs_enfermero_questions_bank

@@ -7,7 +7,8 @@
 #
 # Run it after editing a generator source, or to resolve a merge conflict in a
 # generated file: accept either side of the conflict, then regenerate. Packages
-# must already be resolved (run ./tool/bootstrap.sh in a fresh checkout).
+# must already be resolved (run ./tool/bootstrap.sh in a fresh checkout). A
+# failing build_runner is retried once with its cache cleared.
 
 set -euo pipefail
 
@@ -28,7 +29,15 @@ fi
 for package in $(pm_canonical_order "$selected"); do
   if pm_has_build_runner "$package"; then
     echo "==> Running build_runner ($package)"
-    (cd "$repository_root/$package" && dart run build_runner build)
+    if ! (cd "$repository_root/$package" && dart run build_runner build); then
+      # Usually a stale cache, for example after renaming a file in a
+      # dependency ("Tried to delete from package not in the build"). The cache
+      # is disposable: clear it and try once more.
+      echo "==> build_runner failed; clearing its cache and retrying"
+      rm -rf "${repository_root:?}/${package:?}/.dart_tool/build" \
+        "${repository_root:?}/.dart_tool/build"
+      (cd "$repository_root/$package" && dart run build_runner build)
+    fi
   fi
   if pm_has_l10n "$package"; then
     echo "==> Generating localizations ($package)"

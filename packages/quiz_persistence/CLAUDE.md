@@ -10,15 +10,21 @@ wrong:
   database.
 - **Generated code**: `lib/src/database/quiz_database.g.dart` is
   produced by `fvm dart run build_runner build`. Never edit it by hand.
+- **`build_runner` says "Tried to delete from package not in the build"**: a file
+  was renamed in a dependency. Delete `.dart_tool/build` and run it again.
 - **Public API**: `lib/quiz_persistence.dart` must not export the Drift database
   or generated row types. The app uses stores and models only.
 - **Contracts are observable behavior**: watch streams emit the current value
   first, history is newest-first and bounded, and `recordAnswer` is one
-  transaction. Fakes in `apps/pm_app/test/helpers/` must keep these contracts too.
+  transaction. Fakes in `packages/quiz_app_test/lib/src/fakes/` must keep these contracts too.
   Update them when a contract changes.
+- **Bank-scoped**: a store reads, writes and clears only its `bankId`. Bank IDs and
+  question codes are stored user data once an app is released.
+- **Names**: the database name and preference prefix come from the app. Changing
+  them after release loses users' data.
 - **Ownership**: whoever creates a store calls `close()` once.
 - **Hotspot**: the schema file conflicts easily across parallel branches.
   Coordinate through the issue before changing it.
 
 Check: `fvm exec ../../tool/verify.sh --only packages/quiz_persistence` (`--changed`
-also picks up `pm_app` and `widgetbook`, which depend on this package).
+also picks up `quiz_app`, `pm_app` and `widgetbook`, which depend on this package).

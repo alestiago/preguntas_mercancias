@@ -4,6 +4,7 @@ import 'package:drift_flutter/drift_flutter.dart';
 part 'quiz_database.g.dart';
 
 class QuestionProgressRecords extends Table {
+  TextColumn get bankId => text()();
   TextColumn get questionCode => text()();
   TextColumn get section => text()();
   TextColumn get lastSelectedOption => text().withLength(min: 1, max: 1)();
@@ -16,11 +17,12 @@ class QuestionProgressRecords extends Table {
   DateTimeColumn get lastAnsweredAt => dateTime()();
 
   @override
-  Set<Column<Object>> get primaryKey => {questionCode};
+  Set<Column<Object>> get primaryKey => {bankId, questionCode};
 }
 
 class QuestionAttemptRecords extends Table {
   IntColumn get id => integer().autoIncrement()();
+  TextColumn get bankId => text()();
   TextColumn get questionCode => text()();
   TextColumn get section => text()();
   TextColumn get selectedOption => text().withLength(min: 1, max: 1)();
@@ -33,16 +35,14 @@ class QuestionAttemptRecords extends Table {
 final class QuizDatabase extends _$QuizDatabase {
   QuizDatabase(super.executor);
 
-  /// The name of the database file that installed apps already have.
+  /// Opens the database file called [name].
   ///
-  /// Older than the package's current name. Changing it would make the app open
-  /// an empty database and lose the user's progress (ADR 0004).
-  static const defaultName = 'pm_persistence';
-
-  QuizDatabase.defaults()
+  /// Renaming it makes an app open an empty database, so users lose their
+  /// progress. Apps that share a web origin need different names.
+  QuizDatabase.named(String name)
     : super(
         driftDatabase(
-          name: defaultName,
+          name: name,
           web: DriftWebOptions(
             sqlite3Wasm: Uri.parse('sqlite3.wasm'),
             driftWorker: Uri.parse('drift_worker.js'),

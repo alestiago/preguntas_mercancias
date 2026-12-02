@@ -5,7 +5,9 @@ components. It depends only on Flutter.
 
 | Component | Use |
 | --- | --- |
-| `AppTheme`, `AppLayout`, `AppTypography`, `AppResultColors` | Theme from a brand color, and tokens |
+| `UiKitApp` | Root of an app |
+| `UiKitTheme`, `UiKitThemeData`, `UiKitColors` | The brand: colors and component styles |
+| `AppLayout`, `AppTypography` | Layout and type tokens |
 | `AppConfirmDialog` | Confirm or cancel an action |
 | `AppContentFrame` | Center content and limit its width |
 | `AppLoadingIndicator` | Centered, indeterminate progress |
@@ -14,11 +16,23 @@ components. It depends only on Flutter.
 | `AppStatusBadge` | A tinted circle that shows a status |
 | `AppSurface` | A rounded, outlined container |
 
-Components take widgets and style them; looks are changed through `style`:
+An app provides its brand once:
+
+```dart
+UiKitApp(
+  theme: UiKitThemeData(
+    colors: UiKitColors.fromSeed(const Color(0xFF136F63)),
+    pillStyle: const AppPillStyle(padding: EdgeInsets.all(8)),
+  ),
+  home: …,
+)
+```
+
+Components take widgets and style them. One instance can differ through `style`:
 
 ```dart
 AppPill(
-  style: AppPillStyle(backgroundColor: colorScheme.secondaryContainer),
+  style: AppPillStyle(backgroundColor: UiKitTheme.of(context).colors.secondaryContainer),
   child: Text('12'),
 )
 ```

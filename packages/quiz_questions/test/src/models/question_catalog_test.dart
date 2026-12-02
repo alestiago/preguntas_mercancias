@@ -70,6 +70,6 @@ Question _question({required String code, required String section}) {
       QuestionAnswer(option: QuestionOption.d, text: 'D'),
     ],
     correctOption: QuestionOption.a,
-    norma: 'Norma',
+    reference: 'Norma',
   );
 }

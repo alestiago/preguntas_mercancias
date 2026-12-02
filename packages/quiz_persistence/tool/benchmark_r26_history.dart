@@ -23,6 +23,7 @@ Future<void> _runBenchmark() async {
         List.generate(
           _attemptCount,
           (index) => QuestionAttemptRecordsCompanion.insert(
+            bankId: 'bank',
             questionCode: 'Q${index.toString().padLeft(6, '0')}',
             section: '1A',
             selectedOption: 'A',

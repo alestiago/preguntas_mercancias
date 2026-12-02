@@ -22,7 +22,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley Orgánica 11/1985, art. 2"
+    "reference": "Ley Orgánica 11/1985, art. 2"
   },
   {
     "code": "1C01002",
@@ -47,7 +47,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley Orgánica 11/1985, art. 2"
+    "reference": "Ley Orgánica 11/1985, art. 2"
   },
   {
     "code": "1C01003",
@@ -72,7 +72,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley Orgánica 11/1985, art. 2"
+    "reference": "Ley Orgánica 11/1985, art. 2"
   },
   {
     "code": "1C01004",
@@ -97,7 +97,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley Orgánica 11/1985, art. 2"
+    "reference": "Ley Orgánica 11/1985, art. 2"
   },
   {
     "code": "1C01005",
@@ -122,7 +122,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley Orgánica 11/1985, art. 2"
+    "reference": "Ley Orgánica 11/1985, art. 2"
   },
   {
     "code": "1C01006",
@@ -147,7 +147,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley Orgánica 11/1985, art. 10"
+    "reference": "Ley Orgánica 11/1985, art. 10"
   },
   {
     "code": "1C01007",
@@ -172,7 +172,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 23/2015, art. 1"
+    "reference": "Ley 23/2015, art. 1"
   },
   {
     "code": "1C01008",
@@ -197,7 +197,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 64"
+    "reference": "RD Legislativo 2/2015, art. 64"
   },
   {
     "code": "1C01009",
@@ -222,7 +222,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 23/2015, art. 13"
+    "reference": "Ley 23/2015, art. 13"
   },
   {
     "code": "1C01010",
@@ -247,7 +247,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 23/2015, art. 1"
+    "reference": "Ley 23/2015, art. 1"
   },
   {
     "code": "1C01011",
@@ -272,7 +272,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 23/2015, art. 12"
+    "reference": "Ley 23/2015, art. 12"
   },
   {
     "code": "1C01012",
@@ -297,7 +297,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 23/2015, art. 22"
+    "reference": "Ley 23/2015, art. 22"
   },
   {
     "code": "1C01013",
@@ -322,7 +322,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley Orgánica 11/1985, art. 1"
+    "reference": "Ley Orgánica 11/1985, art. 1"
   },
   {
     "code": "1C01014",
@@ -347,7 +347,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley Orgánica 11/1985, art. 1"
+    "reference": "Ley Orgánica 11/1985, art. 1"
   },
   {
     "code": "1C01015",
@@ -372,7 +372,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 23/2015, art. 12"
+    "reference": "Ley 23/2015, art. 12"
   },
   {
     "code": "1C01016",
@@ -397,7 +397,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley Orgánica 11/1985, art. 3"
+    "reference": "Ley Orgánica 11/1985, art. 3"
   },
   {
     "code": "1C01017",
@@ -422,7 +422,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley Orgánica 11/1985, art. 8"
+    "reference": "Ley Orgánica 11/1985, art. 8"
   },
   {
     "code": "1C01018",
@@ -447,7 +447,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley Orgánica 11/1985, art. 8"
+    "reference": "Ley Orgánica 11/1985, art. 8"
   },
   {
     "code": "1C01019",
@@ -472,7 +472,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 65"
+    "reference": "RD Legislativo 2/2015, art. 65"
   },
   {
     "code": "1C01020",
@@ -497,7 +497,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley Orgánica 11/1985, art. 8"
+    "reference": "Ley Orgánica 11/1985, art. 8"
   },
   {
     "code": "1C01021",
@@ -522,7 +522,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 67"
+    "reference": "RD Legislativo 2/2015, art. 67"
   },
   {
     "code": "1C01022",
@@ -547,7 +547,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 63"
+    "reference": "RD Legislativo 2/2015, art. 63"
   },
   {
     "code": "1C01023",
@@ -572,7 +572,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 63"
+    "reference": "RD Legislativo 2/2015, art. 63"
   },
   {
     "code": "1C01024",
@@ -597,7 +597,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 69"
+    "reference": "RD Legislativo 2/2015, art. 69"
   },
   {
     "code": "1C01025",
@@ -622,7 +622,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 67"
+    "reference": "RD Legislativo 2/2015, art. 67"
   },
   {
     "code": "1C01026",
@@ -647,7 +647,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley Orgánica 11/1985, art. 10"
+    "reference": "Ley Orgánica 11/1985, art. 10"
   },
   {
     "code": "1C01027",
@@ -672,7 +672,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley Orgánica 11/1985, art. 10"
+    "reference": "Ley Orgánica 11/1985, art. 10"
   },
   {
     "code": "1C01028",
@@ -697,7 +697,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 64"
+    "reference": "RD Legislativo 2/2015, art. 64"
   },
   {
     "code": "1C01029",
@@ -722,7 +722,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 64"
+    "reference": "RD Legislativo 2/2015, art. 64"
   },
   {
     "code": "1C01030",
@@ -747,7 +747,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, Art. 68"
+    "reference": "RD Legislativo 2/2015, Art. 68"
   },
   {
     "code": "1C01031",
@@ -772,7 +772,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 62"
+    "reference": "RD Legislativo 2/2015, art. 62"
   },
   {
     "code": "1C01032",
@@ -797,7 +797,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 69"
+    "reference": "RD Legislativo 2/2015, art. 69"
   },
   {
     "code": "1C01033",
@@ -822,7 +822,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 63"
+    "reference": "RD Legislativo 2/2015, art. 63"
   },
   {
     "code": "1C01034",
@@ -847,7 +847,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 66"
+    "reference": "RD Legislativo 2/2015, art. 66"
   },
   {
     "code": "1C01035",
@@ -872,7 +872,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 66"
+    "reference": "RD Legislativo 2/2015, art. 66"
   },
   {
     "code": "1C01036",
@@ -897,7 +897,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 62"
+    "reference": "RD Legislativo 2/2015, art. 62"
   },
   {
     "code": "1C01037",
@@ -922,7 +922,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, Art. 68"
+    "reference": "RD Legislativo 2/2015, Art. 68"
   },
   {
     "code": "1C01038",
@@ -947,7 +947,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 23/2015, art. 21"
+    "reference": "Ley 23/2015, art. 21"
   },
   {
     "code": "1C01039",
@@ -972,7 +972,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 65"
+    "reference": "RD Legislativo 2/2015, art. 65"
   },
   {
     "code": "1C01040",
@@ -997,7 +997,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, Art. 68"
+    "reference": "RD Legislativo 2/2015, Art. 68"
   },
   {
     "code": "1C01041",
@@ -1022,7 +1022,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 23/2015, art. 3"
+    "reference": "Ley 23/2015, art. 3"
   },
   {
     "code": "1C01042",
@@ -1047,7 +1047,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 64"
+    "reference": "RD Legislativo 2/2015, art. 64"
   },
   {
     "code": "1C01043",
@@ -1072,7 +1072,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 65"
+    "reference": "RD Legislativo 2/2015, art. 65"
   },
   {
     "code": "1C01044",
@@ -1097,7 +1097,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 64"
+    "reference": "RD Legislativo 2/2015, art. 64"
   },
   {
     "code": "1C01045",
@@ -1122,7 +1122,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 23/2015, art. 12"
+    "reference": "Ley 23/2015, art. 12"
   },
   {
     "code": "1C01051",
@@ -1147,7 +1147,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 63"
+    "reference": "RD Legislativo 2/2015, art. 63"
   },
   {
     "code": "1C02001",
@@ -1172,7 +1172,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 8/2015, art. 136"
+    "reference": "RD Legislativo 8/2015, art. 136"
   },
   {
     "code": "1C02002",
@@ -1197,7 +1197,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 8/2015, art. 109"
+    "reference": "RD Legislativo 8/2015, art. 109"
   },
   {
     "code": "1C02003",
@@ -1222,7 +1222,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1415/2004, art. 31"
+    "reference": "RD 1415/2004, art. 31"
   },
   {
     "code": "1C02004",
@@ -1247,7 +1247,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1415/2004, art. 31"
+    "reference": "RD 1415/2004, art. 31"
   },
   {
     "code": "1C02005",
@@ -1272,7 +1272,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1415/2004, art. 32"
+    "reference": "RD 1415/2004, art. 32"
   },
   {
     "code": "1C02006",
@@ -1297,7 +1297,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1415/2004, art. 32"
+    "reference": "RD 1415/2004, art. 32"
   },
   {
     "code": "1C02007",
@@ -1322,7 +1322,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1415/2004, art. 42"
+    "reference": "RD 1415/2004, art. 42"
   },
   {
     "code": "1C02008",
@@ -1347,7 +1347,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1415/2004, art. 56"
+    "reference": "RD 1415/2004, art. 56"
   },
   {
     "code": "1C02009",
@@ -1372,7 +1372,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM PCM/74/2023, art. 4"
+    "reference": "OM PCM/74/2023, art. 4"
   },
   {
     "code": "1C02010",
@@ -1397,7 +1397,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 8/2015, art. 24"
+    "reference": "RD Legislativo 8/2015, art. 24"
   },
   {
     "code": "1C02011",
@@ -1422,7 +1422,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 8/2015, art. 136"
+    "reference": "RD Legislativo 8/2015, art. 136"
   },
   {
     "code": "1C02012",
@@ -1447,7 +1447,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 8/2015, art. 7"
+    "reference": "RD Legislativo 8/2015, art. 7"
   },
   {
     "code": "1C02013",
@@ -1472,7 +1472,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 8/2015, art. 7"
+    "reference": "RD Legislativo 8/2015, art. 7"
   },
   {
     "code": "1C02014",
@@ -1497,7 +1497,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 8/2015, art. 9"
+    "reference": "RD Legislativo 8/2015, art. 9"
   },
   {
     "code": "1C02015",
@@ -1522,7 +1522,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 84/1996, art. 5"
+    "reference": "RD 84/1996, art. 5"
   },
   {
     "code": "1C02016",
@@ -1547,7 +1547,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 8/2015, art. 21"
+    "reference": "RD Legislativo 8/2015, art. 21"
   },
   {
     "code": "1C02017",
@@ -1572,7 +1572,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1415/2004, art. 6"
+    "reference": "RD 1415/2004, art. 6"
   },
   {
     "code": "1C02018",
@@ -1597,7 +1597,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 8/2015, art. 136"
+    "reference": "RD Legislativo 8/2015, art. 136"
   },
   {
     "code": "1C02019",
@@ -1622,7 +1622,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 8/2015, art. 139"
+    "reference": "RD Legislativo 8/2015, art. 139"
   },
   {
     "code": "1C02020",
@@ -1647,7 +1647,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM PCM/74/2023, art. 5"
+    "reference": "OM PCM/74/2023, art. 5"
   },
   {
     "code": "1C02021",
@@ -1672,7 +1672,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM PCM/74/2023, art. 5"
+    "reference": "OM PCM/74/2023, art. 5"
   },
   {
     "code": "1C02022",
@@ -1697,7 +1697,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM PCM/74/2023, art. 6"
+    "reference": "OM PCM/74/2023, art. 6"
   },
   {
     "code": "1C02023",
@@ -1722,7 +1722,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 84/1996, art. 7"
+    "reference": "RD 84/1996, art. 7"
   },
   {
     "code": "1C02024",
@@ -1747,7 +1747,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 84/1996, art. 7"
+    "reference": "RD 84/1996, art. 7"
   },
   {
     "code": "1C02025",
@@ -1772,7 +1772,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 8/2015, art. 149"
+    "reference": "RD Legislativo 8/2015, art. 149"
   },
   {
     "code": "1C02026",
@@ -1797,7 +1797,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 8/2015, art. 147"
+    "reference": "RD Legislativo 8/2015, art. 147"
   },
   {
     "code": "1C02027",
@@ -1822,7 +1822,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 8/2015, art. 147"
+    "reference": "RD Legislativo 8/2015, art. 147"
   },
   {
     "code": "1C02028",
@@ -1847,7 +1847,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 2064/1995, art. 22"
+    "reference": "RD 2064/1995, art. 22"
   },
   {
     "code": "1C02029",
@@ -1872,7 +1872,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 2064/1995, art. 22"
+    "reference": "RD 2064/1995, art. 22"
   },
   {
     "code": "1C02030",
@@ -1897,7 +1897,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM PCM/74/2023, 4, 31"
+    "reference": "OM PCM/74/2023, 4, 31"
   },
   {
     "code": "1C02031",
@@ -1922,7 +1922,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 8/2015, art. 144"
+    "reference": "RD Legislativo 8/2015, art. 144"
   },
   {
     "code": "1C02032",
@@ -1947,7 +1947,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 8/2015, art. 136"
+    "reference": "RD Legislativo 8/2015, art. 136"
   },
   {
     "code": "1C02033",
@@ -1972,7 +1972,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 8/2015, art. 19"
+    "reference": "RD Legislativo 8/2015, art. 19"
   },
   {
     "code": "1C02034",
@@ -1997,7 +1997,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 2064/1995, art. 6"
+    "reference": "RD 2064/1995, art. 6"
   },
   {
     "code": "1C02035",
@@ -2022,7 +2022,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 8/2015, art. 15"
+    "reference": "RD Legislativo 8/2015, art. 15"
   },
   {
     "code": "1C02036",
@@ -2047,7 +2047,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 8/2015, art. 15"
+    "reference": "RD Legislativo 8/2015, art. 15"
   },
   {
     "code": "1C02037",
@@ -2072,7 +2072,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 84/1996, art. 7"
+    "reference": "RD 84/1996, art. 7"
   },
   {
     "code": "1C02038",
@@ -2097,7 +2097,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 84/1996, art. 7"
+    "reference": "RD 84/1996, art. 7"
   },
   {
     "code": "1C02039",
@@ -2122,7 +2122,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 20/2007, art. 1"
+    "reference": "Ley 20/2007, art. 1"
   },
   {
     "code": "1C02040",
@@ -2147,7 +2147,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 20/2007, art. 1"
+    "reference": "Ley 20/2007, art. 1"
   },
   {
     "code": "1C02041",
@@ -2172,7 +2172,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 20/2007, art. 5"
+    "reference": "Ley 20/2007, art. 5"
   },
   {
     "code": "1C02042",
@@ -2197,7 +2197,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 20/2007, art. 30"
+    "reference": "Ley 20/2007, art. 30"
   },
   {
     "code": "1C02043",
@@ -2222,7 +2222,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 20/2007, art. 30"
+    "reference": "Ley 20/2007, art. 30"
   },
   {
     "code": "1C02044",
@@ -2247,7 +2247,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 20/2007, art. 31"
+    "reference": "Ley 20/2007, art. 31"
   },
   {
     "code": "1C02045",
@@ -2272,7 +2272,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 20/2007, art. 31"
+    "reference": "Ley 20/2007, art. 31"
   },
   {
     "code": "1C02046",
@@ -2297,7 +2297,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 20/2007, art. 24"
+    "reference": "Ley 20/2007, art. 24"
   },
   {
     "code": "1C02047",
@@ -2322,7 +2322,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 2064/1995, art. 43"
+    "reference": "RD 2064/1995, art. 43"
   },
   {
     "code": "1C02048",
@@ -2347,7 +2347,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 2064/1995, art. 44"
+    "reference": "RD 2064/1995, art. 44"
   },
   {
     "code": "1C02049",
@@ -2372,7 +2372,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 2064/1995, art. 18; RD 1415/2004, art. 56; RD 2064/1995, art. 47"
+    "reference": "RD 2064/1995, art. 18; RD 1415/2004, art. 56; RD 2064/1995, art. 47"
   },
   {
     "code": "1C02050",
@@ -2397,7 +2397,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 2064/1995, art. 44"
+    "reference": "RD 2064/1995, art. 44"
   },
   {
     "code": "1C02051",
@@ -2422,7 +2422,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 5/2000, art. 4"
+    "reference": "RD Legislativo 5/2000, art. 4"
   },
   {
     "code": "1C02052",
@@ -2447,7 +2447,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 5/2000, art. 23"
+    "reference": "RD Legislativo 5/2000, art. 23"
   },
   {
     "code": "1C02053",
@@ -2472,7 +2472,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 5/2000, art. 23"
+    "reference": "RD Legislativo 5/2000, art. 23"
   },
   {
     "code": "1C02054",
@@ -2497,7 +2497,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 5/2000, art. 22"
+    "reference": "RD Legislativo 5/2000, art. 22"
   },
   {
     "code": "1C02055",
@@ -2522,7 +2522,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 5/2000, art. 22"
+    "reference": "RD Legislativo 5/2000, art. 22"
   },
   {
     "code": "1C02056",
@@ -2547,7 +2547,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 5/2000, art. 22"
+    "reference": "RD Legislativo 5/2000, art. 22"
   },
   {
     "code": "1C02057",
@@ -2572,7 +2572,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 5/2000, art. 21"
+    "reference": "RD Legislativo 5/2000, art. 21"
   },
   {
     "code": "1C02058",
@@ -2597,7 +2597,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 2064/1995, art. 8"
+    "reference": "RD 2064/1995, art. 8"
   },
   {
     "code": "1C02059",
@@ -2622,7 +2622,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 2064/1995, art. 14"
+    "reference": "RD 2064/1995, art. 14"
   },
   {
     "code": "1C02060",
@@ -2647,7 +2647,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 2064/1995, art. 14"
+    "reference": "RD 2064/1995, art. 14"
   },
   {
     "code": "1C02061",
@@ -2672,7 +2672,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1415/2004, art. 31"
+    "reference": "RD 1415/2004, art. 31"
   },
   {
     "code": "1C02062",
@@ -2697,7 +2697,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 8/2015, art. 136"
+    "reference": "RD Legislativo 8/2015, art. 136"
   },
   {
     "code": "1C02063",
@@ -2722,7 +2722,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 5/2000, art. 23"
+    "reference": "RD Legislativo 5/2000, art. 23"
   },
   {
     "code": "1C03002",
@@ -2747,7 +2747,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 11"
+    "reference": "RD Legislativo 2/2015, art. 11"
   },
   {
     "code": "1C03003",
@@ -2772,7 +2772,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 1",
+    "reference": "RD Legislativo 2/2015, art. 1",
     "shuffleable": false
   },
   {
@@ -2798,7 +2798,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 11"
+    "reference": "RD Legislativo 2/2015, art. 11"
   },
   {
     "code": "1C03005",
@@ -2823,7 +2823,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 16"
+    "reference": "RD Legislativo 2/2015, art. 16"
   },
   {
     "code": "1C03006",
@@ -2848,7 +2848,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 15"
+    "reference": "RD Legislativo 2/2015, art. 15"
   },
   {
     "code": "1C03007",
@@ -2873,7 +2873,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 15"
+    "reference": "RD Legislativo 2/2015, art. 15"
   },
   {
     "code": "1C03008",
@@ -2898,7 +2898,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 5"
+    "reference": "RD Legislativo 2/2015, art. 5"
   },
   {
     "code": "1C03009",
@@ -2923,7 +2923,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 5"
+    "reference": "RD Legislativo 2/2015, art. 5"
   },
   {
     "code": "1C03010",
@@ -2948,7 +2948,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 26"
+    "reference": "RD Legislativo 2/2015, art. 26"
   },
   {
     "code": "1C03011",
@@ -2973,7 +2973,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 8"
+    "reference": "RD Legislativo 2/2015, art. 8"
   },
   {
     "code": "1C03012",
@@ -2998,7 +2998,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 8"
+    "reference": "RD Legislativo 2/2015, art. 8"
   },
   {
     "code": "1C03013",
@@ -3023,7 +3023,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 15"
+    "reference": "RD Legislativo 2/2015, art. 15"
   },
   {
     "code": "1C03014",
@@ -3048,7 +3048,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 8"
+    "reference": "RD Legislativo 2/2015, art. 8"
   },
   {
     "code": "1C03015",
@@ -3073,7 +3073,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 54"
+    "reference": "RD Legislativo 2/2015, art. 54"
   },
   {
     "code": "1C03016",
@@ -3098,7 +3098,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 54"
+    "reference": "RD Legislativo 2/2015, art. 54"
   },
   {
     "code": "1C03017",
@@ -3123,7 +3123,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 52"
+    "reference": "RD Legislativo 2/2015, art. 52"
   },
   {
     "code": "1C03018",
@@ -3148,7 +3148,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 55"
+    "reference": "RD Legislativo 2/2015, art. 55"
   },
   {
     "code": "1C03019",
@@ -3173,7 +3173,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 48"
+    "reference": "RD Legislativo 2/2015, art. 48"
   },
   {
     "code": "1C03020",
@@ -3198,7 +3198,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 3"
+    "reference": "RD Legislativo 2/2015, art. 3"
   },
   {
     "code": "1C03021",
@@ -3223,7 +3223,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 3"
+    "reference": "RD Legislativo 2/2015, art. 3"
   },
   {
     "code": "1C03022",
@@ -3248,7 +3248,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 21"
+    "reference": "RD Legislativo 2/2015, art. 21"
   },
   {
     "code": "1C03023",
@@ -3273,7 +3273,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, 55, 56"
+    "reference": "RD Legislativo 2/2015, 55, 56"
   },
   {
     "code": "1C03024",
@@ -3298,7 +3298,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 49"
+    "reference": "RD Legislativo 2/2015, art. 49"
   },
   {
     "code": "1C03026",
@@ -3323,7 +3323,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 34"
+    "reference": "RD Legislativo 2/2015, art. 34"
   },
   {
     "code": "1C03027",
@@ -3348,7 +3348,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 34"
+    "reference": "RD Legislativo 2/2015, art. 34"
   },
   {
     "code": "1C03028",
@@ -3373,7 +3373,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 35"
+    "reference": "RD Legislativo 2/2015, art. 35"
   },
   {
     "code": "1C03029",
@@ -3398,7 +3398,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 35"
+    "reference": "RD Legislativo 2/2015, art. 35"
   },
   {
     "code": "1C03030",
@@ -3423,7 +3423,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 40"
+    "reference": "RD Legislativo 2/2015, art. 40"
   },
   {
     "code": "1C03031",
@@ -3448,7 +3448,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 29"
+    "reference": "RD Legislativo 2/2015, art. 29"
   },
   {
     "code": "1C03032",
@@ -3473,7 +3473,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 31"
+    "reference": "RD Legislativo 2/2015, art. 31"
   },
   {
     "code": "1C03033",
@@ -3498,7 +3498,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 6"
+    "reference": "RD Legislativo 2/2015, art. 6"
   },
   {
     "code": "1C03034",
@@ -3523,7 +3523,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 26"
+    "reference": "RD Legislativo 2/2015, art. 26"
   },
   {
     "code": "1C03035",
@@ -3548,7 +3548,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 49"
+    "reference": "RD Legislativo 2/2015, art. 49"
   },
   {
     "code": "1C03036",
@@ -3573,7 +3573,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 55"
+    "reference": "RD Legislativo 2/2015, art. 55"
   },
   {
     "code": "1C03037",
@@ -3598,7 +3598,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 8"
+    "reference": "RD Legislativo 2/2015, art. 8"
   },
   {
     "code": "1C03038",
@@ -3623,7 +3623,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 9"
+    "reference": "RD Legislativo 2/2015, art. 9"
   },
   {
     "code": "1C03039",
@@ -3648,7 +3648,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 54"
+    "reference": "RD Legislativo 2/2015, art. 54"
   },
   {
     "code": "1C03041",
@@ -3673,7 +3673,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 26"
+    "reference": "RD Legislativo 2/2015, art. 26"
   },
   {
     "code": "1C03042",
@@ -3698,7 +3698,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 26"
+    "reference": "RD Legislativo 2/2015, art. 26"
   },
   {
     "code": "1C03043",
@@ -3723,7 +3723,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 56"
+    "reference": "RD Legislativo 2/2015, art. 56"
   },
   {
     "code": "1C03044",
@@ -3748,7 +3748,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 20/2007, art. 13"
+    "reference": "Ley 20/2007, art. 13"
   },
   {
     "code": "1C03045",
@@ -3773,7 +3773,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 20/2007, art. 14"
+    "reference": "Ley 20/2007, art. 14"
   },
   {
     "code": "1C03046",
@@ -3798,7 +3798,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 20/2007, art. 12"
+    "reference": "Ley 20/2007, art. 12"
   },
   {
     "code": "1C03047",
@@ -3823,7 +3823,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 20/2007, art. 12"
+    "reference": "Ley 20/2007, art. 12"
   },
   {
     "code": "1C03048",
@@ -3848,7 +3848,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 20/2007, art. 11"
+    "reference": "Ley 20/2007, art. 11"
   },
   {
     "code": "1C03049",
@@ -3873,7 +3873,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 20/2007, art. 11"
+    "reference": "Ley 20/2007, art. 11"
   },
   {
     "code": "1C03050",
@@ -3898,7 +3898,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 20/2007, art. 11"
+    "reference": "Ley 20/2007, art. 11"
   },
   {
     "code": "1C03051",
@@ -3923,7 +3923,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley Orgánica 6/1985, 25, 93"
+    "reference": "Ley Orgánica 6/1985, 25, 93"
   },
   {
     "code": "1C03052",
@@ -3948,7 +3948,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Ley 17/1977, art. 7"
+    "reference": "RD Ley 17/1977, art. 7"
   },
   {
     "code": "1C03053",
@@ -3973,7 +3973,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Ley 17/1977, art. 2"
+    "reference": "RD Ley 17/1977, art. 2"
   },
   {
     "code": "1C03054",
@@ -3998,7 +3998,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Ley 17/1977, art. 3"
+    "reference": "RD Ley 17/1977, art. 3"
   },
   {
     "code": "1C03055",
@@ -4023,7 +4023,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Ley 17/1977, art. 3"
+    "reference": "RD Ley 17/1977, art. 3"
   },
   {
     "code": "1C03056",
@@ -4048,7 +4048,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Ley 17/1977, art. 4"
+    "reference": "RD Ley 17/1977, art. 4"
   },
   {
     "code": "1C03057",
@@ -4073,7 +4073,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Ley 17/1977, art. 6"
+    "reference": "RD Ley 17/1977, art. 6"
   },
   {
     "code": "1C03058",
@@ -4098,7 +4098,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Ley 17/1977, art. 6"
+    "reference": "RD Ley 17/1977, art. 6"
   },
   {
     "code": "1C03060",
@@ -4123,7 +4123,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Ley 17/1977, art. 12"
+    "reference": "RD Ley 17/1977, art. 12"
   },
   {
     "code": "1C03061",
@@ -4148,7 +4148,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Ley 17/1977, art. 13"
+    "reference": "RD Ley 17/1977, art. 13"
   },
   {
     "code": "1C03062",
@@ -4173,7 +4173,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 32"
+    "reference": "RD Legislativo 2/2015, art. 32"
   },
   {
     "code": "1C03063",
@@ -4198,7 +4198,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 41"
+    "reference": "RD Legislativo 2/2015, art. 41"
   },
   {
     "code": "1C03064",
@@ -4223,7 +4223,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 41"
+    "reference": "RD Legislativo 2/2015, art. 41"
   },
   {
     "code": "1C03065",
@@ -4248,7 +4248,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 44"
+    "reference": "RD Legislativo 2/2015, art. 44"
   },
   {
     "code": "1C03066",
@@ -4273,7 +4273,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 45"
+    "reference": "RD Legislativo 2/2015, art. 45"
   },
   {
     "code": "1C03067",
@@ -4298,7 +4298,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 51"
+    "reference": "RD Legislativo 2/2015, art. 51"
   },
   {
     "code": "1C03068",
@@ -4323,7 +4323,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 51"
+    "reference": "RD Legislativo 2/2015, art. 51"
   },
   {
     "code": "1C03069",
@@ -4348,7 +4348,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 51"
+    "reference": "RD Legislativo 2/2015, art. 51"
   },
   {
     "code": "1C03070",
@@ -4373,7 +4373,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 52"
+    "reference": "RD Legislativo 2/2015, art. 52"
   },
   {
     "code": "1C03071",
@@ -4398,7 +4398,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 12"
+    "reference": "RD Legislativo 2/2015, art. 12"
   },
   {
     "code": "1C03072",
@@ -4423,7 +4423,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 14",
+    "reference": "RD Legislativo 2/2015, art. 14",
     "shuffleable": false
   },
   {
@@ -4449,7 +4449,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 44"
+    "reference": "RD Legislativo 2/2015, art. 44"
   },
   {
     "code": "1C03074",
@@ -4474,7 +4474,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 33"
+    "reference": "RD Legislativo 2/2015, art. 33"
   },
   {
     "code": "1C03075",
@@ -4499,7 +4499,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 45"
+    "reference": "RD Legislativo 2/2015, art. 45"
   },
   {
     "code": "1C03076",
@@ -4524,7 +4524,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 45"
+    "reference": "RD Legislativo 2/2015, art. 45"
   },
   {
     "code": "1C03077",
@@ -4549,7 +4549,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 32"
+    "reference": "RD Legislativo 2/2015, art. 32"
   },
   {
     "code": "1C03078",
@@ -4574,7 +4574,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 3"
+    "reference": "RD Legislativo 2/2015, art. 3"
   },
   {
     "code": "1C03079",
@@ -4599,7 +4599,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 3"
+    "reference": "RD Legislativo 2/2015, art. 3"
   },
   {
     "code": "1C03080",
@@ -4624,7 +4624,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 1"
+    "reference": "RD Legislativo 2/2015, art. 1"
   },
   {
     "code": "1C03081",
@@ -4649,7 +4649,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 1",
+    "reference": "RD Legislativo 2/2015, art. 1",
     "shuffleable": false
   },
   {
@@ -4675,7 +4675,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 1"
+    "reference": "RD Legislativo 2/2015, art. 1"
   },
   {
     "code": "1C03083",
@@ -4700,7 +4700,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 3"
+    "reference": "RD Legislativo 2/2015, art. 3"
   },
   {
     "code": "1C03084",
@@ -4725,7 +4725,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 3"
+    "reference": "RD Legislativo 2/2015, art. 3"
   },
   {
     "code": "1C03085",
@@ -4750,7 +4750,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 8"
+    "reference": "RD Legislativo 2/2015, art. 8"
   },
   {
     "code": "1C03086",
@@ -4775,7 +4775,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 48"
+    "reference": "RD Legislativo 2/2015, art. 48"
   },
   {
     "code": "1C03087",
@@ -4800,7 +4800,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 14"
+    "reference": "RD Legislativo 2/2015, art. 14"
   },
   {
     "code": "1C03088",
@@ -4825,7 +4825,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 4"
+    "reference": "RD Legislativo 2/2015, art. 4"
   },
   {
     "code": "1C03089",
@@ -4850,7 +4850,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 4"
+    "reference": "RD Legislativo 2/2015, art. 4"
   },
   {
     "code": "1C03090",
@@ -4875,7 +4875,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 40"
+    "reference": "RD Legislativo 2/2015, art. 40"
   },
   {
     "code": "1C03091",
@@ -4900,7 +4900,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 40"
+    "reference": "RD Legislativo 2/2015, art. 40"
   },
   {
     "code": "1C03092",
@@ -4925,7 +4925,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 7"
+    "reference": "RD Legislativo 2/2015, art. 7"
   },
   {
     "code": "1C03093",
@@ -4950,7 +4950,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 55"
+    "reference": "RD Legislativo 2/2015, art. 55"
   },
   {
     "code": "1C03094",
@@ -4975,7 +4975,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 55"
+    "reference": "RD Legislativo 2/2015, art. 55"
   },
   {
     "code": "1C03095",
@@ -5000,7 +5000,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Ley 17/1977, art. 12"
+    "reference": "RD Ley 17/1977, art. 12"
   },
   {
     "code": "1C03096",
@@ -5025,7 +5025,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 11"
+    "reference": "RD Legislativo 2/2015, art. 11"
   },
   {
     "code": "1C03097",
@@ -5050,7 +5050,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 11"
+    "reference": "RD Legislativo 2/2015, art. 11"
   },
   {
     "code": "1C03098",
@@ -5075,7 +5075,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 11"
+    "reference": "RD Legislativo 2/2015, art. 11"
   },
   {
     "code": "1C03099",
@@ -5100,7 +5100,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 11"
+    "reference": "RD Legislativo 2/2015, art. 11"
   },
   {
     "code": "1C03100",
@@ -5125,7 +5125,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 11"
+    "reference": "RD Legislativo 2/2015, art. 11"
   },
   {
     "code": "1C03101",
@@ -5150,7 +5150,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 11"
+    "reference": "RD Legislativo 2/2015, art. 11"
   },
   {
     "code": "1C03102",
@@ -5175,7 +5175,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 11"
+    "reference": "RD Legislativo 2/2015, art. 11"
   },
   {
     "code": "1C03103",
@@ -5200,7 +5200,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 11"
+    "reference": "RD Legislativo 2/2015, art. 11"
   },
   {
     "code": "1C03104",
@@ -5225,7 +5225,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 11"
+    "reference": "RD Legislativo 2/2015, art. 11"
   },
   {
     "code": "1C03105",
@@ -5250,7 +5250,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 35",
+    "reference": "RD Legislativo 2/2015, art. 35",
     "shuffleable": false
   },
   {
@@ -5276,7 +5276,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 12"
+    "reference": "RD Legislativo 2/2015, art. 12"
   },
   {
     "code": "1C03107",
@@ -5301,7 +5301,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 11"
+    "reference": "RD Legislativo 2/2015, art. 11"
   },
   {
     "code": "1C03108",
@@ -5326,7 +5326,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 11"
+    "reference": "RD Legislativo 2/2015, art. 11"
   },
   {
     "code": "1C03109",
@@ -5351,7 +5351,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 12"
+    "reference": "RD Legislativo 2/2015, art. 12"
   },
   {
     "code": "1C03110",
@@ -5376,7 +5376,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 12"
+    "reference": "RD Legislativo 2/2015, art. 12"
   },
   {
     "code": "1C03111",
@@ -5401,7 +5401,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 8"
+    "reference": "RD Legislativo 2/2015, art. 8"
   },
   {
     "code": "1C03112",
@@ -5426,7 +5426,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2015, art. 44"
+    "reference": "RD Legislativo 2/2015, art. 44"
   },
   {
     "code": "1C03113",
@@ -5451,7 +5451,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 1"
+    "reference": "RD Legislativo 2/2015, art. 1"
   },
   {
     "code": "1C03114",
@@ -5476,7 +5476,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 20/2007, art. 12"
+    "reference": "Ley 20/2007, art. 12"
   },
   {
     "code": "1C03115",
@@ -5501,7 +5501,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 51"
+    "reference": "RD Legislativo 2/2015, art. 51"
   },
   {
     "code": "1C03116",
@@ -5526,7 +5526,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2015, art. 51"
+    "reference": "RD Legislativo 2/2015, art. 51"
   },
   {
     "code": "1C03117",
@@ -5551,7 +5551,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 51"
+    "reference": "RD Legislativo 2/2015, art. 51"
   },
   {
     "code": "1C03118",
@@ -5576,7 +5576,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 51"
+    "reference": "RD Legislativo 2/2015, art. 51"
   },
   {
     "code": "1C03119",
@@ -5601,7 +5601,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 12"
+    "reference": "RD Legislativo 2/2015, art. 12"
   },
   {
     "code": "1C03120",
@@ -5626,7 +5626,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2015, art. 12"
+    "reference": "RD Legislativo 2/2015, art. 12"
   },
   {
     "code": "1C03121",
@@ -5651,7 +5651,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2015, art. 12"
+    "reference": "RD Legislativo 2/2015, art. 12"
   },
   {
     "code": "1C04001",
@@ -5676,7 +5676,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 3"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 3"
   },
   {
     "code": "1C04002",
@@ -5701,7 +5701,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 2"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 2"
   },
   {
     "code": "1C04003",
@@ -5726,7 +5726,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 1"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 1"
   },
   {
     "code": "1C04004",
@@ -5751,7 +5751,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 4"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 4"
   },
   {
     "code": "1C04005",
@@ -5776,7 +5776,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 640/2007, art. 2"
+    "reference": "RD 640/2007, art. 2"
   },
   {
     "code": "1C04006",
@@ -5801,7 +5801,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 34"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 34"
   },
   {
     "code": "1C04007",
@@ -5826,7 +5826,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 22"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 22"
   },
   {
     "code": "1C04008",
@@ -5851,7 +5851,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 12"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 12"
   },
   {
     "code": "1C04009",
@@ -5876,7 +5876,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 13"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 13"
   },
   {
     "code": "1C04010",
@@ -5901,7 +5901,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 34"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 34"
   },
   {
     "code": "1C04011",
@@ -5926,7 +5926,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 34"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 34"
   },
   {
     "code": "1C04012",
@@ -5951,7 +5951,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 34"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 34"
   },
   {
     "code": "1C04013",
@@ -5976,7 +5976,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1561/1995, art. 8"
+    "reference": "RD 1561/1995, art. 8"
   },
   {
     "code": "1C04014",
@@ -6001,7 +6001,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 37"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 37"
   },
   {
     "code": "1C04015",
@@ -6026,7 +6026,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 1"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 1"
   },
   {
     "code": "1C04016",
@@ -6051,7 +6051,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 5",
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 5",
     "shuffleable": false
   },
   {
@@ -6077,7 +6077,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 165/2014, Anexo II.2"
+    "reference": "Reglamento Comunitario (UE) 165/2014, Anexo II.2"
   },
   {
     "code": "1C04018",
@@ -6102,7 +6102,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 1"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 1"
   },
   {
     "code": "1C04019",
@@ -6127,7 +6127,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 4"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 4"
   },
   {
     "code": "1C04020",
@@ -6152,7 +6152,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 37"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 37"
   },
   {
     "code": "1C04022",
@@ -6177,7 +6177,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 1"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 1"
   },
   {
     "code": "1C04023",
@@ -6202,7 +6202,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 4"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 4"
   },
   {
     "code": "1C04024",
@@ -6227,7 +6227,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 4"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 4"
   },
   {
     "code": "1C04025",
@@ -6252,7 +6252,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 34"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 34"
   },
   {
     "code": "1C04026",
@@ -6277,7 +6277,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04027",
@@ -6302,7 +6302,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 10"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 10"
   },
   {
     "code": "1C04028",
@@ -6327,7 +6327,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 6"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 6"
   },
   {
     "code": "1C04029",
@@ -6352,7 +6352,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 23"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 23"
   },
   {
     "code": "1C04030",
@@ -6377,7 +6377,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 23"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 23"
   },
   {
     "code": "1C04031",
@@ -6402,7 +6402,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 37"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 37"
   },
   {
     "code": "1C04032",
@@ -6427,7 +6427,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM FOM/1190/2005, art. 6"
+    "reference": "OM FOM/1190/2005, art. 6"
   },
   {
     "code": "1C04033",
@@ -6452,7 +6452,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM FOM/1190/2005, art. 8"
+    "reference": "OM FOM/1190/2005, art. 8"
   },
   {
     "code": "1C04034",
@@ -6477,7 +6477,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 165/2014, Anexo IB.II.1 (3821/85)"
+    "reference": "Reglamento Comunitario (UE) 165/2014, Anexo IB.II.1 (3821/85)"
   },
   {
     "code": "1C04035",
@@ -6502,7 +6502,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 16/1987, Art. 142.17"
+    "reference": "Ley 16/1987, Art. 142.17"
   },
   {
     "code": "1C04036",
@@ -6527,7 +6527,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, Art. 142.17"
+    "reference": "Ley 16/1987, Art. 142.17"
   },
   {
     "code": "1C04037",
@@ -6552,7 +6552,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 3"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 3"
   },
   {
     "code": "1C04038",
@@ -6577,7 +6577,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 34"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 34"
   },
   {
     "code": "1C04039",
@@ -6602,7 +6602,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 4"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 4"
   },
   {
     "code": "1C04040",
@@ -6627,7 +6627,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 34"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 34"
   },
   {
     "code": "1C04041",
@@ -6652,7 +6652,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 16"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 16"
   },
   {
     "code": "1C04042",
@@ -6677,7 +6677,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 34"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 34"
   },
   {
     "code": "1C04043",
@@ -6702,7 +6702,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 34"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 34"
   },
   {
     "code": "1C04044",
@@ -6727,7 +6727,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 165/2014, Anexo IB.I.bb (3821/85)"
+    "reference": "Reglamento Comunitario (UE) 165/2014, Anexo IB.I.bb (3821/85)"
   },
   {
     "code": "1C04045",
@@ -6752,7 +6752,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 22"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 22"
   },
   {
     "code": "1C04046",
@@ -6777,7 +6777,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 35",
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 35",
     "shuffleable": false
   },
   {
@@ -6803,7 +6803,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 4"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 4"
   },
   {
     "code": "1C04048",
@@ -6828,7 +6828,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 6"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 6"
   },
   {
     "code": "1C04049",
@@ -6853,7 +6853,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 6"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 6"
   },
   {
     "code": "1C04050",
@@ -6878,7 +6878,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04051",
@@ -6903,7 +6903,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 3"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 3"
   },
   {
     "code": "1C04052",
@@ -6928,7 +6928,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 37"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 37"
   },
   {
     "code": "1C04053",
@@ -6953,7 +6953,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 640/2007, art. 2"
+    "reference": "RD 640/2007, art. 2"
   },
   {
     "code": "1C04054",
@@ -6978,7 +6978,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04055",
@@ -7003,7 +7003,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 1"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 1"
   },
   {
     "code": "1C04056",
@@ -7028,7 +7028,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 3"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 3"
   },
   {
     "code": "1C04057",
@@ -7053,7 +7053,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 3"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 3"
   },
   {
     "code": "1C04058",
@@ -7078,7 +7078,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 16"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 16"
   },
   {
     "code": "1C04059",
@@ -7103,7 +7103,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 37"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 37"
   },
   {
     "code": "1C04060",
@@ -7128,7 +7128,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 37"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 37"
   },
   {
     "code": "1C04061",
@@ -7153,7 +7153,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 37"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 37"
   },
   {
     "code": "1C04062",
@@ -7178,7 +7178,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 1561/1995, art. 10"
+    "reference": "RD 1561/1995, art. 10"
   },
   {
     "code": "1C04063",
@@ -7203,7 +7203,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 5"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 5"
   },
   {
     "code": "1C04064",
@@ -7228,7 +7228,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 2"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 2"
   },
   {
     "code": "1C04065",
@@ -7253,7 +7253,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 3"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 3"
   },
   {
     "code": "1C04066",
@@ -7278,7 +7278,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 165/2014, Anexo II.2"
+    "reference": "Reglamento Comunitario (UE) 165/2014, Anexo II.2"
   },
   {
     "code": "1C04067",
@@ -7303,7 +7303,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 165/2014, Anexo II.2"
+    "reference": "Reglamento Comunitario (UE) 165/2014, Anexo II.2"
   },
   {
     "code": "1C04068",
@@ -7328,7 +7328,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 10",
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 10",
     "shuffleable": false
   },
   {
@@ -7354,7 +7354,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04070",
@@ -7379,7 +7379,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 12"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 12"
   },
   {
     "code": "1C04071",
@@ -7404,7 +7404,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 36"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 36"
   },
   {
     "code": "1C04072",
@@ -7429,7 +7429,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 9"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 9"
   },
   {
     "code": "1C04073",
@@ -7454,7 +7454,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 7"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 7"
   },
   {
     "code": "1C04075",
@@ -7479,7 +7479,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 9"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 9"
   },
   {
     "code": "1C04076",
@@ -7504,7 +7504,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 4"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 4"
   },
   {
     "code": "1C04077",
@@ -7529,7 +7529,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 6"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 6"
   },
   {
     "code": "1C04078",
@@ -7554,7 +7554,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 4"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 4"
   },
   {
     "code": "1C04079",
@@ -7579,7 +7579,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 6"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 6"
   },
   {
     "code": "1C04080",
@@ -7604,7 +7604,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 6"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 6"
   },
   {
     "code": "1C04081",
@@ -7629,7 +7629,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 7"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 7"
   },
   {
     "code": "1C04082",
@@ -7654,7 +7654,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04083",
@@ -7679,7 +7679,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 4"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 4"
   },
   {
     "code": "1C04084",
@@ -7704,7 +7704,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 4"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 4"
   },
   {
     "code": "1C04085",
@@ -7729,7 +7729,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04086",
@@ -7754,7 +7754,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 10"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 10"
   },
   {
     "code": "1C04087",
@@ -7779,7 +7779,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 3"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 3"
   },
   {
     "code": "1C04088",
@@ -7804,7 +7804,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 10"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 10"
   },
   {
     "code": "1C04089",
@@ -7829,7 +7829,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 3"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 3"
   },
   {
     "code": "1C04090",
@@ -7854,7 +7854,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 36"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 36"
   },
   {
     "code": "1C04091",
@@ -7879,7 +7879,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 4"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 4"
   },
   {
     "code": "1C04093",
@@ -7904,7 +7904,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 4"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 4"
   },
   {
     "code": "1C04094",
@@ -7929,7 +7929,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 4"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 4"
   },
   {
     "code": "1C04095",
@@ -7954,7 +7954,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04096",
@@ -7979,7 +7979,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 7"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 7"
   },
   {
     "code": "1C04097",
@@ -8004,7 +8004,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04098",
@@ -8029,7 +8029,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 4"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 4"
   },
   {
     "code": "1C04099",
@@ -8054,7 +8054,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04100",
@@ -8079,7 +8079,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8",
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8",
     "shuffleable": false
   },
   {
@@ -8105,7 +8105,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 6"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 6"
   },
   {
     "code": "1C04102",
@@ -8130,7 +8130,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04103",
@@ -8155,7 +8155,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04104",
@@ -8180,7 +8180,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 4"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 4"
   },
   {
     "code": "1C04105",
@@ -8205,7 +8205,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 2"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 2"
   },
   {
     "code": "1C04106",
@@ -8230,7 +8230,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 2"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 2"
   },
   {
     "code": "1C04107",
@@ -8255,7 +8255,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 2"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 2"
   },
   {
     "code": "1C04108",
@@ -8280,7 +8280,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 12"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 12"
   },
   {
     "code": "1C04109",
@@ -8305,7 +8305,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04110",
@@ -8330,7 +8330,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 7"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 7"
   },
   {
     "code": "1C04111",
@@ -8355,7 +8355,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 9"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 9"
   },
   {
     "code": "1C04112",
@@ -8380,7 +8380,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 9"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 9"
   },
   {
     "code": "1C04113",
@@ -8405,7 +8405,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04114",
@@ -8430,7 +8430,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04115",
@@ -8455,7 +8455,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 6"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 6"
   },
   {
     "code": "1C04116",
@@ -8480,7 +8480,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM FOM/1190/2005, art. 5"
+    "reference": "OM FOM/1190/2005, art. 5"
   },
   {
     "code": "1C04117",
@@ -8505,7 +8505,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 29"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 29"
   },
   {
     "code": "1C04118",
@@ -8530,7 +8530,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 29"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 29"
   },
   {
     "code": "1C04119",
@@ -8555,7 +8555,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 12"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 12"
   },
   {
     "code": "1C04120",
@@ -8580,7 +8580,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 12"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 12"
   },
   {
     "code": "1C04121",
@@ -8605,7 +8605,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 3"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 3"
   },
   {
     "code": "1C04122",
@@ -8630,7 +8630,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 3"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 3"
   },
   {
     "code": "1C04123",
@@ -8655,7 +8655,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04124",
@@ -8680,7 +8680,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04125",
@@ -8705,7 +8705,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 12"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 12"
   },
   {
     "code": "1C04126",
@@ -8730,7 +8730,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 12"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 12"
   },
   {
     "code": "1C04127",
@@ -8755,7 +8755,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 12"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 12"
   },
   {
     "code": "1C04128",
@@ -8780,7 +8780,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 12"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 12"
   },
   {
     "code": "1C04129",
@@ -8805,7 +8805,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 12"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 12"
   },
   {
     "code": "1C04130",
@@ -8830,7 +8830,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 12"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 12"
   },
   {
     "code": "1C04131",
@@ -8855,7 +8855,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 12"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 12"
   },
   {
     "code": "1C04132",
@@ -8880,7 +8880,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04133",
@@ -8905,7 +8905,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04134",
@@ -8930,7 +8930,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04135",
@@ -8955,7 +8955,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04136",
@@ -8980,7 +8980,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04137",
@@ -9005,7 +9005,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 4"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 4"
   },
   {
     "code": "1C04138",
@@ -9030,7 +9030,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 7"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 7"
   },
   {
     "code": "1C04139",
@@ -9055,7 +9055,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 10"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 10"
   },
   {
     "code": "1C04140",
@@ -9080,7 +9080,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C04141",
@@ -9105,7 +9105,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 6"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 6"
   },
   {
     "code": "1C04142",
@@ -9130,7 +9130,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CEE) 3821/85, Anexo I, VI, 3; Reglamento Comunitario (UE) 165/2014, Anexo IB, VI, 4; Reglamento Comunitario (UE) 2016/799, Anexo IC,5.2"
+    "reference": "Reglamento Comunitario (CEE) 3821/85, Anexo I, VI, 3; Reglamento Comunitario (UE) 165/2014, Anexo IB, VI, 4; Reglamento Comunitario (UE) 2016/799, Anexo IC,5.2"
   },
   {
     "code": "1C04143",
@@ -9155,7 +9155,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CEE) 3821/85, Anexo I, VI, 3; Reglamento Comunitario (UE) 165/2014, Anexo IB, VI, 4; Reglamento Comunitario (UE) 2016/799, Anexo IC, 6.4"
+    "reference": "Reglamento Comunitario (CEE) 3821/85, Anexo I, VI, 3; Reglamento Comunitario (UE) 165/2014, Anexo IB, VI, 4; Reglamento Comunitario (UE) 2016/799, Anexo IC, 6.4"
   },
   {
     "code": "1C04144",
@@ -9180,7 +9180,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (CEE) 3821/85, Anexo I, VI, 3; Reglamento Comunitario (UE) 165/2014, Anexo IB, VI, 4; Reglamento Comunitario (UE) 2016/799, Anexo IC, 6.4"
+    "reference": "Reglamento Comunitario (CEE) 3821/85, Anexo I, VI, 3; Reglamento Comunitario (UE) 165/2014, Anexo IB, VI, 4; Reglamento Comunitario (UE) 2016/799, Anexo IC, 6.4"
   },
   {
     "code": "1C04145",
@@ -9205,7 +9205,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CEE) 3821/85, Anexo I, VI, 3; Reglamento Comunitario (UE) 165/2014, Anexo IB, VI, 4; Reglamento Comunitario (UE) 2016/799, Anexo IC, 5.2"
+    "reference": "Reglamento Comunitario (CEE) 3821/85, Anexo I, VI, 3; Reglamento Comunitario (UE) 165/2014, Anexo IB, VI, 4; Reglamento Comunitario (UE) 2016/799, Anexo IC, 5.2"
   },
   {
     "code": "1C04146",
@@ -9230,7 +9230,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CEE) 3821/85, Anexo I, VI, 3; Reglamento Comunitario (UE) 165/2014, Anexo IB, VI, 4; Reglamento Comunitario (UE) 2016/799, Anexo IC, 6.4"
+    "reference": "Reglamento Comunitario (CEE) 3821/85, Anexo I, VI, 3; Reglamento Comunitario (UE) 165/2014, Anexo IB, VI, 4; Reglamento Comunitario (UE) 2016/799, Anexo IC, 6.4"
   },
   {
     "code": "1C04147",
@@ -9255,7 +9255,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 4"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 4"
   },
   {
     "code": "1C04148",
@@ -9280,7 +9280,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 165/2014, Anexo I, III.c)"
+    "reference": "Reglamento Comunitario (UE) 165/2014, Anexo I, III.c)"
   },
   {
     "code": "1C04149",
@@ -9305,7 +9305,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 37"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 37"
   },
   {
     "code": "1C04150",
@@ -9330,7 +9330,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 37"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 37"
   },
   {
     "code": "1C04151",
@@ -9355,7 +9355,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 37"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 37"
   },
   {
     "code": "1C04152",
@@ -9380,7 +9380,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 2"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 2"
   },
   {
     "code": "1C04153",
@@ -9405,7 +9405,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 12"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 12"
   },
   {
     "code": "1C04154",
@@ -9430,7 +9430,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 12"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 12"
   },
   {
     "code": "1C04155",
@@ -9455,7 +9455,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (CEE) 3821/85, Anexo I, III.e; Reglamento Comunitario (UE) 165/2014, Anexo IB, III.24"
+    "reference": "Reglamento Comunitario (CEE) 3821/85, Anexo I, III.e; Reglamento Comunitario (UE) 165/2014, Anexo IB, III.24"
   },
   {
     "code": "1C04156",
@@ -9480,7 +9480,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 14"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 14"
   },
   {
     "code": "1C04157",
@@ -9505,7 +9505,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (CEE) 3821/85, Anexo I, I.a; Reglamento Comunitario (UE) 165/2014, Anexo IB, I.ee"
+    "reference": "Reglamento Comunitario (CEE) 3821/85, Anexo I, I.a; Reglamento Comunitario (UE) 165/2014, Anexo IB, I.ee"
   },
   {
     "code": "1C04158",
@@ -9530,7 +9530,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 165/2014, Anexo I, III.d).2"
+    "reference": "Reglamento Comunitario (UE) 165/2014, Anexo I, III.d).2"
   },
   {
     "code": "1C04159",
@@ -9555,7 +9555,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 165/2014, Anexo I, III.c)"
+    "reference": "Reglamento Comunitario (UE) 165/2014, Anexo I, III.c)"
   },
   {
     "code": "1C04160",
@@ -9580,7 +9580,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 2"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 2"
   },
   {
     "code": "1C04161",
@@ -9605,7 +9605,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 2"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 2"
   },
   {
     "code": "1C04162",
@@ -9630,7 +9630,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 2"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 2"
   },
   {
     "code": "1C04163",
@@ -9655,7 +9655,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 165/2014, Anexo I, III.a).5"
+    "reference": "Reglamento Comunitario (UE) 165/2014, Anexo I, III.a).5"
   },
   {
     "code": "1C04164",
@@ -9680,7 +9680,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 165/2014, Anexo I, IV"
+    "reference": "Reglamento Comunitario (UE) 165/2014, Anexo I, IV"
   },
   {
     "code": "1C04165",
@@ -9705,7 +9705,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 36"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 36"
   },
   {
     "code": "1C04166",
@@ -9730,7 +9730,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 19"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 19"
   },
   {
     "code": "1C04167",
@@ -9755,7 +9755,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (UE) 165/2014, art. 36"
+    "reference": "Reglamento Comunitario (UE) 165/2014, art. 36"
   },
   {
     "code": "1C04168",
@@ -9780,7 +9780,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Reglamento Comunitario (UE) 165/2014, Anexo I, III.d).2"
+    "reference": "Reglamento Comunitario (UE) 165/2014, Anexo I, III.d).2"
   },
   {
     "code": "1C04170",
@@ -9805,7 +9805,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Reglamento Comunitario (CE) 561/2006, art. 8"
+    "reference": "Reglamento Comunitario (CE) 561/2006, art. 8"
   },
   {
     "code": "1C05001",
@@ -9830,7 +9830,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 284/2021, art. 1"
+    "reference": "RD 284/2021, art. 1"
   },
   {
     "code": "1C05002",
@@ -9855,7 +9855,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 284/2021, art. 2",
+    "reference": "RD 284/2021, art. 2",
     "shuffleable": false
   },
   {
@@ -9881,7 +9881,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 284/2021, art. 2"
+    "reference": "RD 284/2021, art. 2"
   },
   {
     "code": "1C05004",
@@ -9906,7 +9906,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 284/2021, art. 2",
+    "reference": "RD 284/2021, art. 2",
     "shuffleable": false
   },
   {
@@ -9932,7 +9932,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 284/2021, art. 5"
+    "reference": "RD 284/2021, art. 5"
   },
   {
     "code": "1C05006",
@@ -9957,7 +9957,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 284/2021, art. 5"
+    "reference": "RD 284/2021, art. 5"
   },
   {
     "code": "1C05007",
@@ -9982,7 +9982,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 284/2021, Disposición adicional primera"
+    "reference": "RD 284/2021, Disposición adicional primera"
   },
   {
     "code": "1C05008",
@@ -10007,7 +10007,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 16/1987, art. 140"
+    "reference": "Ley 16/1987, art. 140"
   },
   {
     "code": "1C05009",
@@ -10032,7 +10032,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 284/2021, art. 7"
+    "reference": "RD 284/2021, art. 7"
   },
   {
     "code": "1C05010",
@@ -10057,7 +10057,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 284/2021, art. 7"
+    "reference": "RD 284/2021, art. 7"
   },
   {
     "code": "1C05011",
@@ -10082,7 +10082,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 284/2021, art. 11"
+    "reference": "RD 284/2021, art. 11"
   },
   {
     "code": "1C05012",
@@ -10107,7 +10107,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 284/2021, art. 8"
+    "reference": "RD 284/2021, art. 8"
   },
   {
     "code": "1C05013",
@@ -10132,7 +10132,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 284/2021, art. 7"
+    "reference": "RD 284/2021, art. 7"
   },
   {
     "code": "1C05014",
@@ -10157,7 +10157,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 284/2021, art. 13"
+    "reference": "RD 284/2021, art. 13"
   },
   {
     "code": "1C05015",
@@ -10182,7 +10182,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 284/2021, art. 7"
+    "reference": "RD 284/2021, art. 7"
   },
   {
     "code": "1C05016",
@@ -10207,7 +10207,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 284/2021, art. 13",
+    "reference": "RD 284/2021, art. 13",
     "shuffleable": false
   },
   {
@@ -10233,7 +10233,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 284/2021, art. 7"
+    "reference": "RD 284/2021, art. 7"
   },
   {
     "code": "1C05018",
@@ -10258,7 +10258,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 284/2021, art. 6"
+    "reference": "RD 284/2021, art. 6"
   },
   {
     "code": "1C05019",
@@ -10283,7 +10283,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 284/2021, Disposición adicional primera"
+    "reference": "RD 284/2021, Disposición adicional primera"
   },
   {
     "code": "1C05020",
@@ -10308,7 +10308,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 284/2021, art. 20"
+    "reference": "RD 284/2021, art. 20"
   },
   {
     "code": "1C05021",
@@ -10333,7 +10333,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 284/2021, art. 6"
+    "reference": "RD 284/2021, art. 6"
   },
   {
     "code": "1C05022",
@@ -10358,7 +10358,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 284/2021, art. 7"
+    "reference": "RD 284/2021, art. 7"
   },
   {
     "code": "1C05023",
@@ -10383,7 +10383,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 284/2021, art. 17"
+    "reference": "RD 284/2021, art. 17"
   },
   {
     "code": "1C05024",
@@ -10408,7 +10408,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 284/2021, art. 16"
+    "reference": "RD 284/2021, art. 16"
   },
   {
     "code": "1C05025",
@@ -10433,7 +10433,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 284/2021, art. 16"
+    "reference": "RD 284/2021, art. 16"
   },
   {
     "code": "1C05026",
@@ -10458,7 +10458,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 16/1987, art. 141"
+    "reference": "Ley 16/1987, art. 141"
   },
   {
     "code": "1C05027",
@@ -10483,7 +10483,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 284/2021, art. 7"
+    "reference": "RD 284/2021, art. 7"
   },
   {
     "code": "1C05028",
@@ -10508,7 +10508,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 284/2021, art. 16"
+    "reference": "RD 284/2021, art. 16"
   },
   {
     "code": "1C05029",
@@ -10533,6 +10533,6 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 284/2021, art. 7"
+    "reference": "RD 284/2021, art. 7"
   }
 ]

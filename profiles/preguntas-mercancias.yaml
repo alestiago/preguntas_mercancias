@@ -26,30 +26,18 @@ steps:
     check: >-
       version="$(jq -er .flutter "${NIDO_PROFILE_DIR:h}/.fvmrc")"
       && test -x "${FVM_CACHE_PATH:-$HOME/fvm}/versions/$version/bin/cache/dart-sdk/bin/dart"
-    # Name the version and run from $HOME: a bare `fvm install` inside the repo
-    # also rewrites tracked files (#4).
+    # Same as tool/bootstrap.sh: name the version and run outside the repo.
     # No uninstall: other projects may use the same cached SDK.
     run: |
       version="$(jq -er .flutter "${NIDO_PROFILE_DIR:h}/.fvmrc")" &&
         cd "$HOME" && fvm install "$version" --setup --skip-pub-get
 
   - id: preguntas-mercancias-deps
-    title: Locked Dart dependencies of every package
+    title: Workspace dependencies, resolved from the lockfile
     requires: [preguntas-mercancias-flutter]
-    # Presence only: rerun tool/bootstrap.sh or pub get after a lockfile changes.
-    check: |
-      cd "${NIDO_PROFILE_DIR:h}" && source tool/packages.sh || exit 1
-      for package in $PM_ALL_PACKAGES; do
-        test -f "$package/.dart_tool/package_config.json" || exit 1
-      done
-    # tool/bootstrap.sh minus its `fvm install` (#4).
-    run: |
-      cd "${NIDO_PROFILE_DIR:h}" && source tool/packages.sh || exit 1
-      for package in $PM_ALL_PACKAGES; do
-        tool=flutter
-        pm_is_dart_package "$package" && tool=dart
-        (cd "$package" && fvm "$tool" pub get --enforce-lockfile) || exit 1
-      done
+    # Presence only: rerun tool/bootstrap.sh after the lockfile changes.
+    check: test -f "${NIDO_PROFILE_DIR:h}/.dart_tool/package_config.json"
+    run: '"${NIDO_PROFILE_DIR:h}/tool/bootstrap.sh"'
 
   # --- Android ------------------------------------------------------------
   # Gradle downloads the SDK platform, build tools and NDK it needs on the

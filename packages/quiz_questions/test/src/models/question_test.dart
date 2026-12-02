@@ -59,7 +59,7 @@ Question _question({
     prompt: prompt,
     answers: answers ?? _answers(),
     correctOption: QuestionOption.b,
-    norma: 'Norma',
+    reference: 'Norma',
   );
 }
 

@@ -3,6 +3,8 @@ description: Interactive component catalog for Preguntas Mercancias.
 publish_to: "none"
 version: 0.1.0+1
 
+resolution: workspace
+
 environment:
   sdk: ^3.13.3
 
@@ -19,6 +21,8 @@ dependencies:
     path: ../packages/quiz_questions
   pm_questions_bank:
     path: ../packages/pm_questions_bank
+  quiz_app:
+    path: ../packages/quiz_app
   ui_kit:
     path: ../packages/ui_kit
   widgetbook: ^3.25.0

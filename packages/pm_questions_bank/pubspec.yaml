@@ -1,22 +1,22 @@
 name: pm_questions_bank
-description: Flutter asset adapter for the preguntas mercancias question bank.
+description: The official mercancías question bank.
 version: 0.1.0
 publish_to: none
 
+resolution: workspace
+
 environment:
-  sdk: ^3.12.2
+  sdk: ^3.13.3
 
 dependencies:
-  flutter:
-    sdk: flutter
   quiz_questions:
     path: ../quiz_questions
 
 dev_dependencies:
   flutter_lints: ^6.0.0
-  flutter_test:
-    sdk: flutter
+  test: ^1.31.1
 
+# Assets need no Flutter dependency, so this stays a Dart package.
 flutter:
   assets:
     - assets/pm_260326_json/

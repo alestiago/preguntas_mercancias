@@ -1,7 +1,7 @@
 # Preguntas Mercancías
 
-Offline Flutter application for studying the Spanish mercancías question bank.
-It supports ordinary practice, pending-question practice, review retries, a
+Offline Flutter applications for studying official question banks. The first one
+is for the Spanish mercancías exam. They support ordinary practice, pending-question practice, review retries, a
 30-question simulacro, answer history, and local settings. Spanish is currently
 the only application locale.
 
@@ -65,11 +65,12 @@ hosting or build output.
 
 | Path | Responsibility |
 | --- | --- |
-| [`apps/pm_app/`](apps/pm_app/) | Flutter UI, feature state, navigation, localization, and application composition |
-| [`widgetbook/`](widgetbook/) | Web component catalog of `ui_kit` components and `pm_app` widgets |
-| [`packages/quiz_questions/`](packages/quiz_questions/) | Pure Dart question domain, JSON ingestion, and source parser |
-| [`packages/pm_questions_bank/`](packages/pm_questions_bank/) | Canonical bank sources, compiled Flutter assets, compiler, and asset loader |
-| [`packages/scs_enfermero_questions_bank/`](packages/scs_enfermero_questions_bank/) | Official SCS nursing questions (source text only; not used by any app yet) |
+| [`apps/pm_app/`](apps/pm_app/) | The mercancías app: configuration, brand, art, and Android and web runners |
+| [`packages/quiz_app/`](packages/quiz_app/) | What every app shares: UI, feature state, navigation, localization, and composition |
+| [`widgetbook/`](widgetbook/) | Web component catalog of `ui_kit` components and app widgets |
+| [`packages/quiz_questions/`](packages/quiz_questions/) | Pure Dart question domain, exam rules, and the bank loader, parser and compiler |
+| [`packages/pm_questions_bank/`](packages/pm_questions_bank/) | Mercancías questions: sources, compiled assets, and manifest |
+| [`packages/scs_enfermero_questions_bank/`](packages/scs_enfermero_questions_bank/) | SCS nursing questions: sources, compiled assets, and manifest (no app uses it yet) |
 | [`packages/ui_kit/`](packages/ui_kit/) | Design system: theme and generic components |
 | [`packages/quiz_persistence/`](packages/quiz_persistence/) | Drift-backed attempts/progress and shared-preferences settings |
 | [`docs/decisions/`](docs/decisions/) | ADRs (behavioral and persistence decisions) and the decision log |
@@ -77,14 +78,16 @@ hosting or build output.
 | [`docs/workflow.md`](docs/workflow.md) | Parallel work: issues, worktrees, conflicts, commit conventions |
 | [`plans/`](plans/) | Design proposals with a status lifecycle, plus the backlog index |
 | [`profiles/`](profiles/) | nido profile with the development dependencies (macOS) |
+| [`packages/quiz_app_test/`](packages/quiz_app_test/), [`packages/flutter_test_kit/`](packages/flutter_test_kit/) | Shared test helpers: fakes, fixtures, journeys, screenshots |
+| [`tool/agent/`](tool/agent/) | Agent tools: screenshots, web capture, package scaffolding |
 | [`tool/`](tool/) | `bootstrap.sh` (set up a checkout), `verify.sh` (quality gate), `regen.sh` (all generators) |
 | [`CLAUDE.md`](CLAUDE.md) / `AGENTS.md` | Instructions for coding agents (root and per package) |
 | [`.claude/`](.claude/) | Shared Claude Code hooks (and skills) |
 
-The app is organized by feature under `apps/pm_app/lib/src`. Each feature keeps its
+The features are organized under `packages/quiz_app/lib/src`. Each feature keeps its
 page/view widgets beside its BLoC or Cubit. Cross-feature composition lives in
 `src/app`, navigation construction in `src/navigation`, and question-loading
-adapters in `src/questions`. See the [app guide](apps/pm_app/README.md) for the
+adapters in `src/questions`. See the [`quiz_app` guide](packages/quiz_app/README.md) for the
 detailed feature map.
 
 ## Question-bank edition
@@ -113,7 +116,7 @@ must not be edited by hand.
 
 | Output | Working directory | Command |
 | --- | --- | --- |
-| Flutter localization classes | `apps/pm_app` | `fvm flutter gen-l10n` |
+| Flutter localization classes | `packages/quiz_app` | `fvm flutter gen-l10n` |
 | Drift database code | `packages/quiz_persistence` | `fvm dart run build_runner build` |
 | Compiled question JSON | `packages/pm_questions_bank` | `fvm dart run tools/compile_question_assets.dart` |
 
@@ -147,7 +150,7 @@ fvm exec ./tool/verify.sh --only pm_app    # chosen packages (repeatable)
 For a focused test while developing:
 
 ```sh
-cd apps/pm_app
+cd packages/quiz_app
 fvm flutter test test/src/practice/bloc/practice_bloc_test.dart
 ```
 

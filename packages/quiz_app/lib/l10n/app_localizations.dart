@@ -1,0 +1,534 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_es.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[Locale('es')];
+
+  /// No description provided for @allSections.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas'**
+  String get allSections;
+
+  /// No description provided for @homeProgressTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu progreso'**
+  String get homeProgressTitle;
+
+  /// No description provided for @questionsInBank.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =0{0 preguntas en el banco} =1{1 pregunta en el banco} other{{count} preguntas en el banco}}'**
+  String questionsInBank(int count);
+
+  /// No description provided for @answerHistoryTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Historial'**
+  String get answerHistoryTitle;
+
+  /// No description provided for @answerHistoryEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no has respondido ninguna pregunta.'**
+  String get answerHistoryEmpty;
+
+  /// No description provided for @answerHistoryLoadFailure.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo cargar el historial.'**
+  String get answerHistoryLoadFailure;
+
+  /// No description provided for @answerHistoryLoadMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargar más'**
+  String get answerHistoryLoadMore;
+
+  /// No description provided for @answerHistorySelection.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegida: {answerText}'**
+  String answerHistorySelection(String answerText);
+
+  /// No description provided for @answerHistoryUnknownQuestion.
+  ///
+  /// In es, this message translates to:
+  /// **'Pregunta no disponible'**
+  String get answerHistoryUnknownQuestion;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustes'**
+  String get settingsTitle;
+
+  /// No description provided for @appVersion.
+  ///
+  /// In es, this message translates to:
+  /// **'Versión'**
+  String get appVersion;
+
+  /// No description provided for @questionCredits.
+  ///
+  /// In es, this message translates to:
+  /// **'Fuente de las preguntas'**
+  String get questionCredits;
+
+  /// No description provided for @shuffleAnswersTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Aleatorización inteligente de respuestas'**
+  String get shuffleAnswersTitle;
+
+  /// No description provided for @shuffleAnswersSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambia el orden de las opciones al mostrar cada pregunta. Las preguntas cuyas respuestas hacen referencia a otras opciones (por ejemplo, \"todas las anteriores\") nunca se aleatorizan.'**
+  String get shuffleAnswersSubtitle;
+
+  /// No description provided for @resetProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'Reiniciar progreso'**
+  String get resetProgress;
+
+  /// No description provided for @resetProgressConfirmationTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Reiniciar progreso'**
+  String get resetProgressConfirmationTitle;
+
+  /// No description provided for @resetProgressConfirmationMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Se borrarán tus respuestas y estadísticas. Esta acción no se puede deshacer.'**
+  String get resetProgressConfirmationMessage;
+
+  /// No description provided for @cancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get cancel;
+
+  /// No description provided for @progressReset.
+  ///
+  /// In es, this message translates to:
+  /// **'Progreso reiniciado'**
+  String get progressReset;
+
+  /// No description provided for @progressResetFailure.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo reiniciar el progreso.'**
+  String get progressResetFailure;
+
+  /// No description provided for @startSimulacro.
+  ///
+  /// In es, this message translates to:
+  /// **'Simulacro'**
+  String get startSimulacro;
+
+  /// No description provided for @correctQuestions.
+  ///
+  /// In es, this message translates to:
+  /// **'Correctas'**
+  String get correctQuestions;
+
+  /// No description provided for @questionsToReview.
+  ///
+  /// In es, this message translates to:
+  /// **'Por repasar'**
+  String get questionsToReview;
+
+  /// No description provided for @reviewPracticeTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Por repasar'**
+  String get reviewPracticeTitle;
+
+  /// No description provided for @pendingQuestions.
+  ///
+  /// In es, this message translates to:
+  /// **'Pendientes'**
+  String get pendingQuestions;
+
+  /// No description provided for @homeLoadFailure.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo cargar el progreso.'**
+  String get homeLoadFailure;
+
+  /// No description provided for @practiceLoadFailure.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudieron cargar las preguntas.'**
+  String get practiceLoadFailure;
+
+  /// No description provided for @retry.
+  ///
+  /// In es, this message translates to:
+  /// **'Reintentar'**
+  String get retry;
+
+  /// No description provided for @questionProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'Pregunta {currentQuestionNumber} de {questionCount}'**
+  String questionProgress(int currentQuestionNumber, int questionCount);
+
+  /// No description provided for @questionProgressStatus.
+  ///
+  /// In es, this message translates to:
+  /// **'Pregunta {currentQuestionNumber} de {questionCount}: {status}'**
+  String questionProgressStatus(
+    int currentQuestionNumber,
+    int questionCount,
+    String status,
+  );
+
+  /// No description provided for @questionNavigationTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Preguntas'**
+  String get questionNavigationTitle;
+
+  /// No description provided for @questionNavigationOpen.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver preguntas'**
+  String get questionNavigationOpen;
+
+  /// No description provided for @questionNavigationQuestion.
+  ///
+  /// In es, this message translates to:
+  /// **'Pregunta {questionNumber}'**
+  String questionNavigationQuestion(int questionNumber);
+
+  /// No description provided for @exitSimulacro.
+  ///
+  /// In es, this message translates to:
+  /// **'Salir'**
+  String get exitSimulacro;
+
+  /// No description provided for @exitSimulacroConfirmationTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Seguro que quieres salir del simulacro?'**
+  String get exitSimulacroConfirmationTitle;
+
+  /// No description provided for @exitSimulacroConfirmationMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Perderás el progreso de este intento.'**
+  String get exitSimulacroConfirmationMessage;
+
+  /// No description provided for @correctAnswerFeedbackTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Correcta'**
+  String get correctAnswerFeedbackTitle;
+
+  /// No description provided for @incorrectAnswerFeedbackTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Incorrecta'**
+  String get incorrectAnswerFeedbackTitle;
+
+  /// No description provided for @answerOptionSemantics.
+  ///
+  /// In es, this message translates to:
+  /// **'Opción {optionCode}: {answerText}'**
+  String answerOptionSemantics(String optionCode, String answerText);
+
+  /// No description provided for @selectedAnswerSemantics.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegida'**
+  String get selectedAnswerSemantics;
+
+  /// No description provided for @correctAnswer.
+  ///
+  /// In es, this message translates to:
+  /// **'Respuesta correcta: {optionCode}. {answerText}'**
+  String correctAnswer(String optionCode, String answerText);
+
+  /// No description provided for @questionReference.
+  ///
+  /// In es, this message translates to:
+  /// **'Norma: {reference}'**
+  String questionReference(String reference);
+
+  /// No description provided for @nextQuestion.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente'**
+  String get nextQuestion;
+
+  /// No description provided for @previousQuestion.
+  ///
+  /// In es, this message translates to:
+  /// **'Anterior'**
+  String get previousQuestion;
+
+  /// No description provided for @restartPractice.
+  ///
+  /// In es, this message translates to:
+  /// **'Reiniciar'**
+  String get restartPractice;
+
+  /// No description provided for @finishPractice.
+  ///
+  /// In es, this message translates to:
+  /// **'Finalizar'**
+  String get finishPractice;
+
+  /// No description provided for @scorePill.
+  ///
+  /// In es, this message translates to:
+  /// **'{correctCount}/{answeredQuestionCount} ({scorePercentage}%)'**
+  String scorePill(
+    int correctCount,
+    int answeredQuestionCount,
+    int scorePercentage,
+  );
+
+  /// No description provided for @scorePillCompact.
+  ///
+  /// In es, this message translates to:
+  /// **'{correctCount}/{answeredQuestionCount}'**
+  String scorePillCompact(int correctCount, int answeredQuestionCount);
+
+  /// No description provided for @scoreSemantics.
+  ///
+  /// In es, this message translates to:
+  /// **'Puntuación: {correctCount} correctas de {answeredQuestionCount} respondidas, {scorePercentage}%.'**
+  String scoreSemantics(
+    int correctCount,
+    int answeredQuestionCount,
+    int scorePercentage,
+  );
+
+  /// No description provided for @elapsedTimeSemantics.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiempo transcurrido: {duration}'**
+  String elapsedTimeSemantics(String duration);
+
+  /// No description provided for @homeProgressSemantics.
+  ///
+  /// In es, this message translates to:
+  /// **'Progreso: {correctCount} correctas, {incorrectCount} por repasar y {unansweredCount} pendientes.'**
+  String homeProgressSemantics(
+    int correctCount,
+    int incorrectCount,
+    int unansweredCount,
+  );
+
+  /// No description provided for @noQuestionsAvailable.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay preguntas disponibles.'**
+  String get noQuestionsAvailable;
+
+  /// No description provided for @practiceSummaryTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Resultado del simulacro'**
+  String get practiceSummaryTitle;
+
+  /// No description provided for @practiceSummaryElapsedTime.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiempo empleado: {duration}'**
+  String practiceSummaryElapsedTime(String duration);
+
+  /// No description provided for @practiceSummaryQuestionsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Detalle de respuestas'**
+  String get practiceSummaryQuestionsTitle;
+
+  /// No description provided for @practiceSummaryUnanswered.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin responder'**
+  String get practiceSummaryUnanswered;
+
+  /// No description provided for @backToHome.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver al inicio'**
+  String get backToHome;
+
+  /// No description provided for @backToAnswerHistory.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver al historial'**
+  String get backToAnswerHistory;
+
+  /// No description provided for @replayOnboarding.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver introducción'**
+  String get replayOnboarding;
+
+  /// No description provided for @replayOnboardingSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo visible en modo depuración.'**
+  String get replayOnboardingSubtitle;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In es, this message translates to:
+  /// **'Saltar'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingBack.
+  ///
+  /// In es, this message translates to:
+  /// **'Atrás'**
+  String get onboardingBack;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar'**
+  String get onboardingStart;
+
+  /// No description provided for @onboardingPageIndicatorSemantics.
+  ///
+  /// In es, this message translates to:
+  /// **'Página {current} de {total}'**
+  String onboardingPageIndicatorSemantics(int current, int total);
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['es'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'es':
+      return AppLocalizationsEs();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

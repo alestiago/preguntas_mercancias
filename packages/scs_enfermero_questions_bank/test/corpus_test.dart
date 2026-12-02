@@ -6,9 +6,12 @@ const _directory = 'assets/enfermero_231130';
 const _labels = ['COD', 'PREGUNTA', 'A', 'B', 'C', 'D', 'SOLUCION'];
 
 void main() {
-  final records = File(
-    '$_directory/enfermero.txt',
-  ).readAsStringSync().trimRight().split('\n\n').map(_parse).toList();
+  final records = File('$_directory/ENF.txt')
+      .readAsStringSync()
+      .trimRight()
+      .split('\n\n')
+      .map(_parse)
+      .toList();
   final codes = [for (final record in records) record['COD']];
 
   test('has every official question, in order', () {

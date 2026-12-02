@@ -9,8 +9,9 @@ This package intentionally has no Flutter dependency.
 
 | Import | API |
 | --- | --- |
-| `package:quiz_questions/quiz_questions.dart` | `Question`, `QuestionAnswer`, and `QuestionOption` |
+| `package:quiz_questions/quiz_questions.dart` | Questions, catalog, exam rules, bank manifest and loader |
 | `package:quiz_questions/question_ingestion.dart` | JSON codec and source-text parser, plus the domain API |
+| `package:quiz_questions/question_compiler.dart` | Bank compilation, for command-line tools only (`dart:io`) |
 
 Use the domain entry point in application and persistence code. Import the
 ingestion entry point only at a trusted input boundary or in the compiler.
@@ -18,7 +19,7 @@ ingestion entry point only at a trusted input boundary or in the compiler.
 ## Validation boundary
 
 `QuestionJsonCodec.decode` performs schema validation and reports malformed
-external data as `FormatException`. `QuestionTxtParser` maps source records
+external data as `FormatException`. `QuestionTextParser` maps source records
 through that same codec.
 
 Direct `Question` construction enforces the smaller set of invariants required

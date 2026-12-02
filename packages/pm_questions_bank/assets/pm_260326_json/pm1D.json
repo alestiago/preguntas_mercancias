@@ -22,7 +22,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 122"
+    "reference": "Ley 37/1992, Art. 122"
   },
   {
     "code": "1D01002",
@@ -47,7 +47,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1624/1992, art. 40; RD 1619/2012, art. 19"
+    "reference": "RD 1624/1992, art. 40; RD 1619/2012, art. 19"
   },
   {
     "code": "1D01003",
@@ -72,7 +72,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, Art. 78"
+    "reference": "Ley 37/1992, Art. 78"
   },
   {
     "code": "1D01004",
@@ -97,7 +97,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, Art. 4; Ley 37/1992, art. 7"
+    "reference": "Ley 37/1992, Art. 4; Ley 37/1992, art. 7"
   },
   {
     "code": "1D01005",
@@ -122,7 +122,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, Art. 122"
+    "reference": "Ley 37/1992, Art. 122"
   },
   {
     "code": "1D01006",
@@ -147,7 +147,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, art. 11; Ley 37/1992, art. 84"
+    "reference": "Ley 37/1992, art. 11; Ley 37/1992, art. 84"
   },
   {
     "code": "1D01007",
@@ -172,7 +172,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, art. 90; Ley 37/1992, art. 91"
+    "reference": "Ley 37/1992, art. 90; Ley 37/1992, art. 91"
   },
   {
     "code": "1D01008",
@@ -197,7 +197,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, Art. 3"
+    "reference": "Ley 37/1992, Art. 3"
   },
   {
     "code": "1D01009",
@@ -222,7 +222,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, Art. 1"
+    "reference": "Ley 37/1992, Art. 1"
   },
   {
     "code": "1D01010",
@@ -247,7 +247,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1624/1992, Art. 62"
+    "reference": "RD 1624/1992, Art. 62"
   },
   {
     "code": "1D01011",
@@ -272,7 +272,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, Art. 11"
+    "reference": "Ley 37/1992, Art. 11"
   },
   {
     "code": "1D01012",
@@ -297,7 +297,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, Art. 4"
+    "reference": "Ley 37/1992, Art. 4"
   },
   {
     "code": "1D01013",
@@ -322,7 +322,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1624/1992, Art. 71"
+    "reference": "RD 1624/1992, Art. 71"
   },
   {
     "code": "1D01014",
@@ -347,7 +347,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, art. 4; Ley 37/1992, art. 11"
+    "reference": "Ley 37/1992, art. 4; Ley 37/1992, art. 11"
   },
   {
     "code": "1D01015",
@@ -372,7 +372,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, Art. 123"
+    "reference": "Ley 37/1992, Art. 123"
   },
   {
     "code": "1D01016",
@@ -397,7 +397,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, Art. 4"
+    "reference": "Ley 37/1992, Art. 4"
   },
   {
     "code": "1D01017",
@@ -422,7 +422,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 37/1992, Art. 11"
+    "reference": "Ley 37/1992, Art. 11"
   },
   {
     "code": "1D01018",
@@ -447,7 +447,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 96"
+    "reference": "Ley 37/1992, Art. 96"
   },
   {
     "code": "1D01019",
@@ -472,7 +472,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 4"
+    "reference": "Ley 37/1992, Art. 4"
   },
   {
     "code": "1D01020",
@@ -497,7 +497,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, Art. 1"
+    "reference": "Ley 37/1992, Art. 1"
   },
   {
     "code": "1D01021",
@@ -522,7 +522,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM HAC/1425/2025, Anexo II, Instrucciones IVA, 3"
+    "reference": "OM HAC/1425/2025, Anexo II, Instrucciones IVA, 3"
   },
   {
     "code": "1D01022",
@@ -547,7 +547,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM HAC/1425/2025, Anexo II, Instrucciones IVA, 2"
+    "reference": "OM HAC/1425/2025, Anexo II, Instrucciones IVA, 2"
   },
   {
     "code": "1D01023",
@@ -572,7 +572,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM HAC/1425/2025, Anexo II, Instrucciones IVA, 2"
+    "reference": "OM HAC/1425/2025, Anexo II, Instrucciones IVA, 2"
   },
   {
     "code": "1D01024",
@@ -597,7 +597,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, Art. 123"
+    "reference": "Ley 37/1992, Art. 123"
   },
   {
     "code": "1D01025",
@@ -622,7 +622,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, art. 99; Ley 37/1992, art. 115"
+    "reference": "Ley 37/1992, art. 99; Ley 37/1992, art. 115"
   },
   {
     "code": "1D01026",
@@ -647,7 +647,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1624/1992, Art. 40"
+    "reference": "RD 1624/1992, Art. 40"
   },
   {
     "code": "1D01027",
@@ -672,7 +672,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 37/1992, Art. 122; Ley 37/1992, disposición transitoria decimotercera"
+    "reference": "Ley 37/1992, Art. 122; Ley 37/1992, disposición transitoria decimotercera"
   },
   {
     "code": "1D01028",
@@ -697,7 +697,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1624/1992, Art. 41"
+    "reference": "RD 1624/1992, Art. 41"
   },
   {
     "code": "1D01029",
@@ -722,7 +722,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, Art. 20"
+    "reference": "Ley 37/1992, Art. 20"
   },
   {
     "code": "1D01030",
@@ -747,7 +747,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, Art. 75"
+    "reference": "Ley 37/1992, Art. 75"
   },
   {
     "code": "1D01031",
@@ -772,7 +772,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, art. 90; Ley 37/1992, art. 91"
+    "reference": "Ley 37/1992, art. 90; Ley 37/1992, art. 91"
   },
   {
     "code": "1D01032",
@@ -797,7 +797,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, art. 90; Ley 58/2003, art. 56",
+    "reference": "Ley 37/1992, art. 90; Ley 58/2003, art. 56",
     "shuffleable": false
   },
   {
@@ -823,7 +823,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, art. 90; Ley 37/1992, art. 91"
+    "reference": "Ley 37/1992, art. 90; Ley 37/1992, art. 91"
   },
   {
     "code": "1D01034",
@@ -848,7 +848,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 80"
+    "reference": "Ley 37/1992, Art. 80"
   },
   {
     "code": "1D01035",
@@ -873,7 +873,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 96"
+    "reference": "Ley 37/1992, Art. 96"
   },
   {
     "code": "1D01036",
@@ -898,7 +898,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM HAC/1425/2025, Anexo II, Instrucciones IVA, 2"
+    "reference": "OM HAC/1425/2025, Anexo II, Instrucciones IVA, 2"
   },
   {
     "code": "1D01037",
@@ -923,7 +923,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM HAC/1425/2025, Anexo II, Instrucciones IVA, 2"
+    "reference": "OM HAC/1425/2025, Anexo II, Instrucciones IVA, 2"
   },
   {
     "code": "1D01038",
@@ -948,7 +948,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 37/1992, art. 99; Ley 37/1992, art. 115"
+    "reference": "Ley 37/1992, art. 99; Ley 37/1992, art. 115"
   },
   {
     "code": "1D01039",
@@ -973,7 +973,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM HAC/1425/2025, Anexo II"
+    "reference": "OM HAC/1425/2025, Anexo II"
   },
   {
     "code": "1D01040",
@@ -998,7 +998,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1624/1992, Art. 38"
+    "reference": "RD 1624/1992, Art. 38"
   },
   {
     "code": "1D01041",
@@ -1023,7 +1023,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, Art. 123"
+    "reference": "Ley 37/1992, Art. 123"
   },
   {
     "code": "1D01042",
@@ -1048,7 +1048,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 123"
+    "reference": "Ley 37/1992, Art. 123"
   },
   {
     "code": "1D01043",
@@ -1073,7 +1073,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 95",
+    "reference": "Ley 37/1992, Art. 95",
     "shuffleable": false
   },
   {
@@ -1099,7 +1099,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, Art. 85"
+    "reference": "Ley 37/1992, Art. 85"
   },
   {
     "code": "1D01045",
@@ -1124,7 +1124,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, Art. 72"
+    "reference": "Ley 37/1992, Art. 72"
   },
   {
     "code": "1D01046",
@@ -1149,7 +1149,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 37/1992, Art. 1"
+    "reference": "Ley 37/1992, Art. 1"
   },
   {
     "code": "1D01047",
@@ -1174,7 +1174,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM HAC/1425/2025, art. 3",
+    "reference": "OM HAC/1425/2025, art. 3",
     "shuffleable": false
   },
   {
@@ -1200,7 +1200,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, Art. 88"
+    "reference": "Ley 37/1992, Art. 88"
   },
   {
     "code": "1D01049",
@@ -1225,7 +1225,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, Art. 91"
+    "reference": "Ley 37/1992, Art. 91"
   },
   {
     "code": "1D01050",
@@ -1250,7 +1250,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, Art. 79"
+    "reference": "Ley 37/1992, Art. 79"
   },
   {
     "code": "1D01051",
@@ -1275,7 +1275,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1624/1992, Art. 62"
+    "reference": "RD 1624/1992, Art. 62"
   },
   {
     "code": "1D01052",
@@ -1300,7 +1300,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, Art. 79"
+    "reference": "Ley 37/1992, Art. 79"
   },
   {
     "code": "1D01053",
@@ -1325,7 +1325,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, art. 30; Ley 37/1992, art. 37; Ley 37/1992, art. 38"
+    "reference": "Ley 37/1992, art. 30; Ley 37/1992, art. 37; Ley 37/1992, art. 38"
   },
   {
     "code": "1D01054",
@@ -1350,7 +1350,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 20"
+    "reference": "Ley 37/1992, Art. 20"
   },
   {
     "code": "1D01055",
@@ -1375,7 +1375,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 7",
+    "reference": "Ley 37/1992, Art. 7",
     "shuffleable": false
   },
   {
@@ -1401,7 +1401,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 37/1992, art. 3; Ley 37/1992, art. 15",
+    "reference": "Ley 37/1992, art. 3; Ley 37/1992, art. 15",
     "shuffleable": false
   },
   {
@@ -1427,7 +1427,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 37/1992, Art. 102"
+    "reference": "Ley 37/1992, Art. 102"
   },
   {
     "code": "1D01058",
@@ -1452,7 +1452,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 88"
+    "reference": "Ley 37/1992, Art. 88"
   },
   {
     "code": "1D01059",
@@ -1477,7 +1477,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, Art. 88"
+    "reference": "Ley 37/1992, Art. 88"
   },
   {
     "code": "1D01060",
@@ -1502,7 +1502,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 75"
+    "reference": "Ley 37/1992, Art. 75"
   },
   {
     "code": "1D01061",
@@ -1527,7 +1527,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 37/1992, Art. 75"
+    "reference": "Ley 37/1992, Art. 75"
   },
   {
     "code": "1D01062",
@@ -1552,7 +1552,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 37/1992, Art. 89"
+    "reference": "Ley 37/1992, Art. 89"
   },
   {
     "code": "1D01063",
@@ -1577,7 +1577,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1624/1992, Art. 40"
+    "reference": "RD 1624/1992, Art. 40"
   },
   {
     "code": "1D01064",
@@ -1602,7 +1602,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, Art. 5"
+    "reference": "Ley 37/1992, Art. 5"
   },
   {
     "code": "1D01065",
@@ -1627,7 +1627,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 37/1992, Art. 5",
+    "reference": "Ley 37/1992, Art. 5",
     "shuffleable": false
   },
   {
@@ -1653,7 +1653,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 80"
+    "reference": "Ley 37/1992, Art. 80"
   },
   {
     "code": "1D01067",
@@ -1678,7 +1678,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 37/1992, Art. 4"
+    "reference": "Ley 37/1992, Art. 4"
   },
   {
     "code": "1D01068",
@@ -1703,7 +1703,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, Art. 4"
+    "reference": "Ley 37/1992, Art. 4"
   },
   {
     "code": "1D01069",
@@ -1728,7 +1728,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 37/1992, Art. 4"
+    "reference": "Ley 37/1992, Art. 4"
   },
   {
     "code": "1D01070",
@@ -1753,7 +1753,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, Art. 9"
+    "reference": "Ley 37/1992, Art. 9"
   },
   {
     "code": "1D01071",
@@ -1778,7 +1778,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 37/1992, Art. 78"
+    "reference": "Ley 37/1992, Art. 78"
   },
   {
     "code": "1D01072",
@@ -1803,7 +1803,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 37/1992, Art. 84"
+    "reference": "Ley 37/1992, Art. 84"
   },
   {
     "code": "1D01073",
@@ -1828,7 +1828,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, Art. 123"
+    "reference": "Ley 37/1992, Art. 123"
   },
   {
     "code": "1D01074",
@@ -1853,7 +1853,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, Art. 11"
+    "reference": "Ley 37/1992, Art. 11"
   },
   {
     "code": "1D01075",
@@ -1878,7 +1878,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 37/1992, Art. 122"
+    "reference": "Ley 37/1992, Art. 122"
   },
   {
     "code": "1D01076",
@@ -1903,7 +1903,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, art. 17; Ley 37/1992, art. 21"
+    "reference": "Ley 37/1992, art. 17; Ley 37/1992, art. 21"
   },
   {
     "code": "1D01077",
@@ -1928,7 +1928,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, Art. 55"
+    "reference": "Ley 37/1992, Art. 55"
   },
   {
     "code": "1D01078",
@@ -1953,7 +1953,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 92",
+    "reference": "Ley 37/1992, Art. 92",
     "shuffleable": false
   },
   {
@@ -1979,7 +1979,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, Art. 94"
+    "reference": "Ley 37/1992, Art. 94"
   },
   {
     "code": "1D01080",
@@ -2004,7 +2004,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 93",
+    "reference": "Ley 37/1992, Art. 93",
     "shuffleable": false
   },
   {
@@ -2030,7 +2030,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 97"
+    "reference": "Ley 37/1992, Art. 97"
   },
   {
     "code": "1D01082",
@@ -2055,7 +2055,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 122",
+    "reference": "Ley 37/1992, Art. 122",
     "shuffleable": false
   },
   {
@@ -2081,7 +2081,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 163 decies"
+    "reference": "Ley 37/1992, Art. 163 decies"
   },
   {
     "code": "1D01084",
@@ -2106,7 +2106,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, Art. 163 decies"
+    "reference": "Ley 37/1992, Art. 163 decies"
   },
   {
     "code": "1D01085",
@@ -2131,7 +2131,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 69; Ley 37/1992, Art. 70"
+    "reference": "Ley 37/1992, Art. 69; Ley 37/1992, Art. 70"
   },
   {
     "code": "1D01086",
@@ -2156,7 +2156,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 87"
+    "reference": "Ley 37/1992, Art. 87"
   },
   {
     "code": "1D01087",
@@ -2181,7 +2181,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, Art. 87"
+    "reference": "Ley 37/1992, Art. 87"
   },
   {
     "code": "1D01088",
@@ -2206,7 +2206,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 37/1992, Art. 78"
+    "reference": "Ley 37/1992, Art. 78"
   },
   {
     "code": "1D01089",
@@ -2231,7 +2231,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 13",
+    "reference": "Ley 37/1992, Art. 13",
     "shuffleable": false
   },
   {
@@ -2257,7 +2257,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, Art. 84"
+    "reference": "Ley 37/1992, Art. 84"
   },
   {
     "code": "1D01091",
@@ -2282,7 +2282,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 37/1992, Art. 86"
+    "reference": "Ley 37/1992, Art. 86"
   },
   {
     "code": "1D01092",
@@ -2307,7 +2307,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 5"
+    "reference": "Ley 37/1992, Art. 5"
   },
   {
     "code": "1D01093",
@@ -2332,7 +2332,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 78"
+    "reference": "Ley 37/1992, Art. 78"
   },
   {
     "code": "1D01094",
@@ -2357,7 +2357,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, Art. 78"
+    "reference": "Ley 37/1992, Art. 78"
   },
   {
     "code": "1D01095",
@@ -2382,7 +2382,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 37/1992, Art. 163 duodecies"
+    "reference": "Ley 37/1992, Art. 163 duodecies"
   },
   {
     "code": "1D01096",
@@ -2407,7 +2407,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 37/1992, Art. 163 terdecies"
+    "reference": "Ley 37/1992, Art. 163 terdecies"
   },
   {
     "code": "1D01097",
@@ -2432,7 +2432,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, Art. 57"
+    "reference": "Ley 37/1992, Art. 57"
   },
   {
     "code": "1D01098",
@@ -2457,7 +2457,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, Art. 122"
+    "reference": "Ley 37/1992, Art. 122"
   },
   {
     "code": "1D01099",
@@ -2482,7 +2482,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 37/1992, Art. 68"
+    "reference": "Ley 37/1992, Art. 68"
   },
   {
     "code": "1D01100",
@@ -2507,7 +2507,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, Art. 4"
+    "reference": "Ley 37/1992, Art. 4"
   },
   {
     "code": "1D01101",
@@ -2532,7 +2532,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 37/1992, Art. 70"
+    "reference": "Ley 37/1992, Art. 70"
   },
   {
     "code": "1D02001",
@@ -2557,7 +2557,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2004, Art. 96"
+    "reference": "RD Legislativo 2/2004, Art. 96"
   },
   {
     "code": "1D02002",
@@ -2582,7 +2582,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2004, Art. 92",
+    "reference": "RD Legislativo 2/2004, Art. 92",
     "shuffleable": false
   },
   {
@@ -2608,7 +2608,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2004, Art. 93"
+    "reference": "RD Legislativo 2/2004, Art. 93"
   },
   {
     "code": "1D02004",
@@ -2633,7 +2633,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2004, Art. 97"
+    "reference": "RD Legislativo 2/2004, Art. 97"
   },
   {
     "code": "1D02005",
@@ -2658,7 +2658,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2004, Art. 95",
+    "reference": "RD Legislativo 2/2004, Art. 95",
     "shuffleable": false
   },
   {
@@ -2684,7 +2684,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2004, Art. 94",
+    "reference": "RD Legislativo 2/2004, Art. 94",
     "shuffleable": false
   },
   {
@@ -2710,7 +2710,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2004, Art. 93",
+    "reference": "RD Legislativo 2/2004, Art. 93",
     "shuffleable": false
   },
   {
@@ -2736,7 +2736,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2004, Art. 92",
+    "reference": "RD Legislativo 2/2004, Art. 92",
     "shuffleable": false
   },
   {
@@ -2762,7 +2762,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2004, Art. 59"
+    "reference": "RD Legislativo 2/2004, Art. 59"
   },
   {
     "code": "1D02010",
@@ -2787,7 +2787,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2004, Art. 95",
+    "reference": "RD Legislativo 2/2004, Art. 95",
     "shuffleable": false
   },
   {
@@ -2813,7 +2813,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2004, Art. 96"
+    "reference": "RD Legislativo 2/2004, Art. 96"
   },
   {
     "code": "1D02012",
@@ -2838,7 +2838,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2004, art. 99"
+    "reference": "RD Legislativo 2/2004, art. 99"
   },
   {
     "code": "1D02013",
@@ -2863,7 +2863,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2004, Art. 95"
+    "reference": "RD Legislativo 2/2004, Art. 95"
   },
   {
     "code": "1D02014",
@@ -2888,7 +2888,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2004, Art. 95"
+    "reference": "RD Legislativo 2/2004, Art. 95"
   },
   {
     "code": "1D02015",
@@ -2913,7 +2913,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2004, Art. 92",
+    "reference": "RD Legislativo 2/2004, Art. 92",
     "shuffleable": false
   },
   {
@@ -2939,7 +2939,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2004, Art. 93"
+    "reference": "RD Legislativo 2/2004, Art. 93"
   },
   {
     "code": "1D02017",
@@ -2964,7 +2964,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2004, Art. 93"
+    "reference": "RD Legislativo 2/2004, Art. 93"
   },
   {
     "code": "1D02018",
@@ -2989,7 +2989,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2004, Art. 92"
+    "reference": "RD Legislativo 2/2004, Art. 92"
   },
   {
     "code": "1D02019",
@@ -3014,7 +3014,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2004, art. 59"
+    "reference": "RD Legislativo 2/2004, art. 59"
   },
   {
     "code": "1D02020",
@@ -3039,7 +3039,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2004, art. 95"
+    "reference": "RD Legislativo 2/2004, art. 95"
   },
   {
     "code": "1D02021",
@@ -3064,7 +3064,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD Legislativo 2/2004, art. 95"
+    "reference": "RD Legislativo 2/2004, art. 95"
   },
   {
     "code": "1D02022",
@@ -3089,7 +3089,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD Legislativo 2/2004, Art. 94"
+    "reference": "RD Legislativo 2/2004, Art. 94"
   },
   {
     "code": "1D02023",
@@ -3114,7 +3114,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD Legislativo 2/2004, art. 96"
+    "reference": "RD Legislativo 2/2004, art. 96"
   },
   {
     "code": "1D02024",
@@ -3139,7 +3139,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD Legislativo 2/2004, art. 96"
+    "reference": "RD Legislativo 2/2004, art. 96"
   },
   {
     "code": "1D03001",
@@ -3164,7 +3164,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 37/1992, art. 1; Ley 38/1992, art. 46"
+    "reference": "Ley 37/1992, art. 1; Ley 38/1992, art. 46"
   },
   {
     "code": "1D03002",
@@ -3189,7 +3189,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 38/1992, Art. 52 bis"
+    "reference": "Ley 38/1992, Art. 52 bis"
   },
   {
     "code": "1D03003",
@@ -3214,7 +3214,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 38/1992, Art. 52 bis"
+    "reference": "Ley 38/1992, Art. 52 bis"
   },
   {
     "code": "1D03004",
@@ -3239,7 +3239,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 38/1992, Art. 52 bis"
+    "reference": "Ley 38/1992, Art. 52 bis"
   },
   {
     "code": "1D03005",
@@ -3264,7 +3264,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 38/1992, Art. 52 bis"
+    "reference": "Ley 38/1992, Art. 52 bis"
   },
   {
     "code": "1D03006",
@@ -3289,7 +3289,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 38/1992, Art. 52 bis"
+    "reference": "Ley 38/1992, Art. 52 bis"
   },
   {
     "code": "1D03007",
@@ -3314,7 +3314,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 38/1992, Art. 50 bis"
+    "reference": "Ley 38/1992, Art. 50 bis"
   },
   {
     "code": "1D03008",
@@ -3339,7 +3339,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 38/1992, Art. 50"
+    "reference": "Ley 38/1992, Art. 50"
   },
   {
     "code": "1D03009",
@@ -3364,7 +3364,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 38/1992, Art. 49"
+    "reference": "Ley 38/1992, Art. 49"
   },
   {
     "code": "1D03010",
@@ -3389,7 +3389,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Directiva 1999/62/CE, art. 8"
+    "reference": "Directiva 1999/62/CE, art. 8"
   },
   {
     "code": "1D03011",
@@ -3414,7 +3414,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Directiva 1999/62/CE, art. 7",
+    "reference": "Directiva 1999/62/CE, art. 7",
     "shuffleable": false
   },
   {
@@ -3440,7 +3440,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Directiva 1999/62/CE, art. 7"
+    "reference": "Directiva 1999/62/CE, art. 7"
   },
   {
     "code": "1D03013",
@@ -3465,7 +3465,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Directiva 1999/62/CE, art. 7",
+    "reference": "Directiva 1999/62/CE, art. 7",
     "shuffleable": false
   },
   {
@@ -3491,7 +3491,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Directiva 1999/62/CE, art. 7"
+    "reference": "Directiva 1999/62/CE, art. 7"
   },
   {
     "code": "1D03015",
@@ -3516,7 +3516,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Directiva 1999/62/CE, art. 7"
+    "reference": "Directiva 1999/62/CE, art. 7"
   },
   {
     "code": "1D03016",
@@ -3541,7 +3541,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Directiva 1999/62/CE, art. 7"
+    "reference": "Directiva 1999/62/CE, art. 7"
   },
   {
     "code": "1D03017",
@@ -3566,7 +3566,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Directiva 1999/62/CE, art. 7",
+    "reference": "Directiva 1999/62/CE, art. 7",
     "shuffleable": false
   },
   {
@@ -3592,7 +3592,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Directiva 1999/62/CE, Art. 7 undecies"
+    "reference": "Directiva 1999/62/CE, Art. 7 undecies"
   },
   {
     "code": "1D03019",
@@ -3617,7 +3617,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Directiva 1999/62/CE, Art. 7 ter"
+    "reference": "Directiva 1999/62/CE, Art. 7 ter"
   },
   {
     "code": "1D03020",
@@ -3642,7 +3642,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Directiva 1999/62/CE, Art. 7 septies",
+    "reference": "Directiva 1999/62/CE, Art. 7 septies",
     "shuffleable": false
   },
   {
@@ -3668,7 +3668,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Directiva 1999/62/CE, Art. 7 septies"
+    "reference": "Directiva 1999/62/CE, Art. 7 septies"
   },
   {
     "code": "1D03022",
@@ -3693,7 +3693,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Directiva 1999/62/CE, 7 quater bis"
+    "reference": "Directiva 1999/62/CE, 7 quater bis"
   },
   {
     "code": "1D03023",
@@ -3718,7 +3718,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Directiva 1999/62/CE, Art. 7 quater"
+    "reference": "Directiva 1999/62/CE, Art. 7 quater"
   },
   {
     "code": "1D03024",
@@ -3743,7 +3743,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Directiva 1999/62/CE, 7 undecies"
+    "reference": "Directiva 1999/62/CE, 7 undecies"
   },
   {
     "code": "1D03025",
@@ -3768,7 +3768,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Directiva 1999/62/CE, Art. 7 octies"
+    "reference": "Directiva 1999/62/CE, Art. 7 octies"
   },
   {
     "code": "1D03026",
@@ -3793,7 +3793,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Directiva 1999/62/CE, Art. 7 bis"
+    "reference": "Directiva 1999/62/CE, Art. 7 bis"
   },
   {
     "code": "1D03027",
@@ -3818,7 +3818,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Directiva 1999/62/CE, art. 2"
+    "reference": "Directiva 1999/62/CE, art. 2"
   },
   {
     "code": "1D03028",
@@ -3843,7 +3843,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Directiva 1999/62/CE, art. 2",
+    "reference": "Directiva 1999/62/CE, art. 2",
     "shuffleable": false
   },
   {
@@ -3869,7 +3869,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Directiva 1999/62/CE, art. 2",
+    "reference": "Directiva 1999/62/CE, art. 2",
     "shuffleable": false
   },
   {
@@ -3895,7 +3895,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Directiva 1999/62/CE, art. 2"
+    "reference": "Directiva 1999/62/CE, art. 2"
   },
   {
     "code": "1D03031",
@@ -3920,7 +3920,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Directiva 1999/62/CE, art. 2"
+    "reference": "Directiva 1999/62/CE, art. 2"
   },
   {
     "code": "1D03032",
@@ -3945,7 +3945,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Directiva 1999/62/CE, Art. 1"
+    "reference": "Directiva 1999/62/CE, Art. 1"
   },
   {
     "code": "1D03033",
@@ -3970,7 +3970,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM HFP/941/2022, art. 9"
+    "reference": "OM HFP/941/2022, art. 9"
   },
   {
     "code": "1D03034",
@@ -3995,7 +3995,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 38/1992, art. 7"
+    "reference": "Ley 38/1992, art. 7"
   },
   {
     "code": "1D03035",
@@ -4020,7 +4020,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 38/1992, art. 7"
+    "reference": "Ley 38/1992, art. 7"
   },
   {
     "code": "1D03036",
@@ -4045,7 +4045,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM HFP/941/2022, art. 10"
+    "reference": "OM HFP/941/2022, art. 10"
   },
   {
     "code": "1D03037",
@@ -4070,7 +4070,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 38/1992, art. 10"
+    "reference": "Ley 38/1992, art. 10"
   },
   {
     "code": "1D03038",
@@ -4095,7 +4095,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 38/1992, art. 6"
+    "reference": "Ley 38/1992, art. 6"
   },
   {
     "code": "1D03039",
@@ -4120,7 +4120,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 38/1992, art. 2"
+    "reference": "Ley 38/1992, art. 2"
   },
   {
     "code": "1D03040",
@@ -4145,7 +4145,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 38/1992, art. 1"
+    "reference": "Ley 38/1992, art. 1"
   },
   {
     "code": "1D03041",
@@ -4170,7 +4170,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 38/1992, art. 50"
+    "reference": "Ley 38/1992, art. 50"
   },
   {
     "code": "1D03042",
@@ -4195,7 +4195,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 38/1992, 52 ter"
+    "reference": "Ley 38/1992, 52 ter"
   },
   {
     "code": "1D03043",
@@ -4220,7 +4220,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM HFP/941/2022, art. 2"
+    "reference": "OM HFP/941/2022, art. 2"
   },
   {
     "code": "1D03044",
@@ -4245,7 +4245,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 38/1992, art. 52",
+    "reference": "Ley 38/1992, art. 52",
     "shuffleable": false
   },
   {
@@ -4271,7 +4271,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 38/1992, Art. 52 bis"
+    "reference": "Ley 38/1992, Art. 52 bis"
   },
   {
     "code": "1D03046",
@@ -4296,7 +4296,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM HFP/941/2022, art. 3"
+    "reference": "OM HFP/941/2022, art. 3"
   },
   {
     "code": "1D03047",
@@ -4321,7 +4321,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 38/1992, art. 4; Reglamento Comunitario (UE) 952/2013, art. 201"
+    "reference": "Ley 38/1992, art. 4; Reglamento Comunitario (UE) 952/2013, art. 201"
   },
   {
     "code": "1D03048",
@@ -4346,7 +4346,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 38/1992, art. 5"
+    "reference": "Ley 38/1992, art. 5"
   },
   {
     "code": "1D03049",
@@ -4371,7 +4371,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 38/1992, art. 3"
+    "reference": "Ley 38/1992, art. 3"
   },
   {
     "code": "1D03050",
@@ -4396,7 +4396,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 38/1992, art. 18"
+    "reference": "Ley 38/1992, art. 18"
   },
   {
     "code": "1D03051",
@@ -4421,7 +4421,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1165/1995, art. 44",
+    "reference": "RD 1165/1995, art. 44",
     "shuffleable": false
   },
   {
@@ -4447,7 +4447,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 38/1992, art. 15"
+    "reference": "Ley 38/1992, art. 15"
   },
   {
     "code": "1D03053",
@@ -4472,7 +4472,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 38/1992, art. 4",
+    "reference": "Ley 38/1992, art. 4",
     "shuffleable": false
   },
   {
@@ -4498,7 +4498,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 1165/1995, art. 34"
+    "reference": "RD 1165/1995, art. 34"
   },
   {
     "code": "1D03055",
@@ -4523,7 +4523,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1165/1995, art. 34"
+    "reference": "RD 1165/1995, art. 34"
   },
   {
     "code": "1D03056",
@@ -4548,7 +4548,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 38/1992, art. 51; Ley 38/1992, art. 49"
+    "reference": "Ley 38/1992, art. 51; Ley 38/1992, art. 49"
   },
   {
     "code": "1D03057",
@@ -4573,7 +4573,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 38/1992, Art. 50",
+    "reference": "Ley 38/1992, Art. 50",
     "shuffleable": false
   },
   {
@@ -4599,7 +4599,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 38/1992, art. 51"
+    "reference": "Ley 38/1992, art. 51"
   },
   {
     "code": "1D03059",
@@ -4624,7 +4624,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 1165/1995, art. 34"
+    "reference": "RD 1165/1995, art. 34"
   },
   {
     "code": "1D03060",
@@ -4649,7 +4649,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 38/1992, art. 14"
+    "reference": "Ley 38/1992, art. 14"
   },
   {
     "code": "1D03061",
@@ -4674,7 +4674,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 38/1992, art. 8"
+    "reference": "Ley 38/1992, art. 8"
   },
   {
     "code": "1D04001",
@@ -4699,7 +4699,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 35/2006, art. 1"
+    "reference": "Ley 35/2006, art. 1"
   },
   {
     "code": "1D04002",
@@ -4724,7 +4724,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 35/2006, art. 6"
+    "reference": "Ley 35/2006, art. 6"
   },
   {
     "code": "1D04003",
@@ -4749,7 +4749,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 35/2006, art. 1"
+    "reference": "Ley 35/2006, art. 1"
   },
   {
     "code": "1D04004",
@@ -4774,7 +4774,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 58/2003, art. 66"
+    "reference": "Ley 58/2003, art. 66"
   },
   {
     "code": "1D04005",
@@ -4799,7 +4799,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 35/2006, art. 28"
+    "reference": "Ley 35/2006, art. 28"
   },
   {
     "code": "1D04006",
@@ -4824,7 +4824,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 439/2007, art. 110; RD 439/2007, art. 111"
+    "reference": "RD 439/2007, art. 110; RD 439/2007, art. 111"
   },
   {
     "code": "1D04007",
@@ -4849,7 +4849,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 439/2007, art. 33"
+    "reference": "RD 439/2007, art. 33"
   },
   {
     "code": "1D04008",
@@ -4874,7 +4874,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 439/2007, art. 68"
+    "reference": "RD 439/2007, art. 68"
   },
   {
     "code": "1D04009",
@@ -4899,7 +4899,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 439/2007, art. 110; RD 439/2007, art. 111"
+    "reference": "RD 439/2007, art. 110; RD 439/2007, art. 111"
   },
   {
     "code": "1D04010",
@@ -4924,7 +4924,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 439/2007, art. 108"
+    "reference": "RD 439/2007, art. 108"
   },
   {
     "code": "1D04011",
@@ -4949,7 +4949,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 35/2006, art. 33"
+    "reference": "Ley 35/2006, art. 33"
   },
   {
     "code": "1D04012",
@@ -4974,7 +4974,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 439/2007, art. 35"
+    "reference": "RD 439/2007, art. 35"
   },
   {
     "code": "1D04013",
@@ -4999,7 +4999,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM HAC/1425/2025, Anexo II",
+    "reference": "OM HAC/1425/2025, Anexo II",
     "shuffleable": false
   },
   {
@@ -5025,7 +5025,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM HAC/1425/2025, Anexo II, Instrucciones IRPF, 2",
+    "reference": "OM HAC/1425/2025, Anexo II, Instrucciones IRPF, 2",
     "shuffleable": false
   },
   {
@@ -5051,7 +5051,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "OM HAC/1425/2025, Anexo II, Instrucciones IRPF, 2"
+    "reference": "OM HAC/1425/2025, Anexo II, Instrucciones IRPF, 2"
   },
   {
     "code": "1D04016",
@@ -5076,7 +5076,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM HAC/1425/2025, art. 3"
+    "reference": "OM HAC/1425/2025, art. 3"
   },
   {
     "code": "1D04017",
@@ -5101,7 +5101,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 35/2006, art. 31"
+    "reference": "Ley 35/2006, art. 31"
   },
   {
     "code": "1D04018",
@@ -5126,7 +5126,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 35/2006, art. 30"
+    "reference": "Ley 35/2006, art. 30"
   },
   {
     "code": "1D04019",
@@ -5151,7 +5151,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 35/2006, art. 30; Ley 35/2006, art. 31",
+    "reference": "Ley 35/2006, art. 30; Ley 35/2006, art. 31",
     "shuffleable": false
   },
   {
@@ -5177,7 +5177,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 35/2006, art. 31"
+    "reference": "Ley 35/2006, art. 31"
   },
   {
     "code": "1D04021",
@@ -5202,7 +5202,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM HAC/1425/2025, Anexo II, Instrucciones IRPF, 2"
+    "reference": "OM HAC/1425/2025, Anexo II, Instrucciones IRPF, 2"
   },
   {
     "code": "1D04022",
@@ -5227,7 +5227,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 35/2006, art. 101"
+    "reference": "Ley 35/2006, art. 101"
   },
   {
     "code": "1D04023",
@@ -5252,7 +5252,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 439/2007, art. 37"
+    "reference": "RD 439/2007, art. 37"
   },
   {
     "code": "1D04024",
@@ -5277,7 +5277,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM HAC/1425/2025, Anexo II, Instrucciones IRPF, 2",
+    "reference": "OM HAC/1425/2025, Anexo II, Instrucciones IRPF, 2",
     "shuffleable": false
   },
   {
@@ -5303,7 +5303,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 35/2006, art. 12"
+    "reference": "Ley 35/2006, art. 12"
   },
   {
     "code": "1D04026",
@@ -5328,7 +5328,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 35/2006, art. 12"
+    "reference": "Ley 35/2006, art. 12"
   },
   {
     "code": "1D04027",
@@ -5353,7 +5353,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 35/2006, art. 15",
+    "reference": "Ley 35/2006, art. 15",
     "shuffleable": false
   },
   {
@@ -5379,7 +5379,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 35/2006, art. 29"
+    "reference": "Ley 35/2006, art. 29"
   },
   {
     "code": "1D04029",
@@ -5404,7 +5404,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 35/2006, art. 28; Ley 27/2014, art. 15",
+    "reference": "Ley 35/2006, art. 28; Ley 27/2014, art. 15",
     "shuffleable": false
   },
   {
@@ -5430,7 +5430,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 35/2006, art. 8"
+    "reference": "Ley 35/2006, art. 8"
   },
   {
     "code": "1D04031",
@@ -5455,7 +5455,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 439/2007, art. 62"
+    "reference": "RD 439/2007, art. 62"
   },
   {
     "code": "1D04032",
@@ -5480,7 +5480,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 35/2006, art. 50"
+    "reference": "Ley 35/2006, art. 50"
   },
   {
     "code": "1D04033",
@@ -5505,7 +5505,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 35/2006, art. 62"
+    "reference": "Ley 35/2006, art. 62"
   },
   {
     "code": "1D04034",
@@ -5530,7 +5530,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 35/2006, art. 101"
+    "reference": "Ley 35/2006, art. 101"
   },
   {
     "code": "1D04035",
@@ -5555,7 +5555,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 35/2006, art. 7; Ley 35/2006, art. 27"
+    "reference": "Ley 35/2006, art. 7; Ley 35/2006, art. 27"
   },
   {
     "code": "1D04036",
@@ -5580,7 +5580,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 35/2006, art. 1"
+    "reference": "Ley 35/2006, art. 1"
   },
   {
     "code": "1D04037",
@@ -5605,7 +5605,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "RD 439/2007, art. 30"
+    "reference": "RD 439/2007, art. 30"
   },
   {
     "code": "1D04038",
@@ -5630,7 +5630,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 35/2006, art. 101"
+    "reference": "Ley 35/2006, art. 101"
   },
   {
     "code": "1D04039",
@@ -5655,7 +5655,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 439/2007, art. 62"
+    "reference": "RD 439/2007, art. 62"
   },
   {
     "code": "1D04040",
@@ -5680,7 +5680,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 35/2006, art. 31; Ley 35/2006, disposición transitoria trigésimo segunda"
+    "reference": "Ley 35/2006, art. 31; Ley 35/2006, disposición transitoria trigésimo segunda"
   },
   {
     "code": "1D04041",
@@ -5705,7 +5705,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "OM HAC/1425/2025, Anexo II, Instrucciones IRPF, 2"
+    "reference": "OM HAC/1425/2025, Anexo II, Instrucciones IRPF, 2"
   },
   {
     "code": "1D04042",
@@ -5730,7 +5730,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM HAC/1425/2025, Anexo II"
+    "reference": "OM HAC/1425/2025, Anexo II"
   },
   {
     "code": "1D04043",
@@ -5755,7 +5755,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "OM HAC/1425/2025, Anexo II, Instrucciones IRPF, 2"
+    "reference": "OM HAC/1425/2025, Anexo II, Instrucciones IRPF, 2"
   },
   {
     "code": "1D04044",
@@ -5780,7 +5780,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 439/2007, art. 110; RD 439/2007, art. 111"
+    "reference": "RD 439/2007, art. 110; RD 439/2007, art. 111"
   },
   {
     "code": "1D04045",
@@ -5805,7 +5805,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 35/2006, art. 7",
+    "reference": "Ley 35/2006, art. 7",
     "shuffleable": false
   },
   {
@@ -5831,7 +5831,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 27/2014, art. 4; Ley 27/2014, art. 7"
+    "reference": "Ley 27/2014, art. 4; Ley 27/2014, art. 7"
   },
   {
     "code": "1D04047",
@@ -5856,7 +5856,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 27/2014, art. 12"
+    "reference": "Ley 27/2014, art. 12"
   },
   {
     "code": "1D04048",
@@ -5881,7 +5881,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 27/2014, art. 12"
+    "reference": "Ley 27/2014, art. 12"
   },
   {
     "code": "1D04049",
@@ -5906,7 +5906,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 27/2014, art. 13; Ley 27/2014, art. 15"
+    "reference": "Ley 27/2014, art. 13; Ley 27/2014, art. 15"
   },
   {
     "code": "1D04050",
@@ -5931,7 +5931,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 27/2014, art. 101"
+    "reference": "Ley 27/2014, art. 101"
   },
   {
     "code": "1D04051",
@@ -5956,7 +5956,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 27/2014, art. 12"
+    "reference": "Ley 27/2014, art. 12"
   },
   {
     "code": "1D04052",
@@ -5981,7 +5981,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 27/2014, art. 1"
+    "reference": "Ley 27/2014, art. 1"
   },
   {
     "code": "1D04053",
@@ -6006,7 +6006,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 27/2014, art. 120"
+    "reference": "Ley 27/2014, art. 120"
   },
   {
     "code": "1D04054",
@@ -6031,7 +6031,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 27/2014, art. 29"
+    "reference": "Ley 27/2014, art. 29"
   },
   {
     "code": "1D04055",
@@ -6056,7 +6056,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 27/2014, art. 27"
+    "reference": "Ley 27/2014, art. 27"
   },
   {
     "code": "1D04056",
@@ -6081,7 +6081,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 27/2014, art. 7; Ley 27/2014, art. 9"
+    "reference": "Ley 27/2014, art. 7; Ley 27/2014, art. 9"
   },
   {
     "code": "1D04057",
@@ -6106,7 +6106,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 27/2014, art. 125",
+    "reference": "Ley 27/2014, art. 125",
     "shuffleable": false
   },
   {
@@ -6132,7 +6132,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 27/2014, art. 40"
+    "reference": "Ley 27/2014, art. 40"
   },
   {
     "code": "1D04059",
@@ -6157,7 +6157,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 27/2014, art. 10"
+    "reference": "Ley 27/2014, art. 10"
   },
   {
     "code": "1D04060",
@@ -6182,7 +6182,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 27/2014, art. 12; Ley 27/2014, art. 13"
+    "reference": "Ley 27/2014, art. 12; Ley 27/2014, art. 13"
   },
   {
     "code": "1D04061",
@@ -6207,7 +6207,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 27/2014, art. 12"
+    "reference": "Ley 27/2014, art. 12"
   },
   {
     "code": "1D04062",
@@ -6232,7 +6232,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 27/2014, art. 35"
+    "reference": "Ley 27/2014, art. 35"
   },
   {
     "code": "1D04063",
@@ -6257,7 +6257,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 27/2014, art. 30"
+    "reference": "Ley 27/2014, art. 30"
   },
   {
     "code": "1D04064",
@@ -6282,7 +6282,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 27/2014, art. 28"
+    "reference": "Ley 27/2014, art. 28"
   },
   {
     "code": "1D04065",
@@ -6307,7 +6307,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 27/2014, art. 124"
+    "reference": "Ley 27/2014, art. 124"
   },
   {
     "code": "1D04066",
@@ -6332,7 +6332,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 27/2014, art. 7"
+    "reference": "Ley 27/2014, art. 7"
   },
   {
     "code": "1D04067",
@@ -6357,7 +6357,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 27/2014, art. 13"
+    "reference": "Ley 27/2014, art. 13"
   },
   {
     "code": "1D04068",
@@ -6382,7 +6382,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 27/2014, art. 125",
+    "reference": "Ley 27/2014, art. 125",
     "shuffleable": false
   },
   {
@@ -6408,7 +6408,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 27/2014, art. 10"
+    "reference": "Ley 27/2014, art. 10"
   },
   {
     "code": "1D04070",
@@ -6433,7 +6433,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 27/2014, art. 8"
+    "reference": "Ley 27/2014, art. 8"
   },
   {
     "code": "1D04071",
@@ -6458,7 +6458,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 27/2014, art. 12"
+    "reference": "Ley 27/2014, art. 12"
   },
   {
     "code": "1D04072",
@@ -6483,7 +6483,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 27/2014, art. 128"
+    "reference": "Ley 27/2014, art. 128"
   },
   {
     "code": "1D04073",
@@ -6508,7 +6508,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 27/2014, art. 128"
+    "reference": "Ley 27/2014, art. 128"
   },
   {
     "code": "1D04074",
@@ -6533,7 +6533,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 27/2014, art. 4"
+    "reference": "Ley 27/2014, art. 4"
   },
   {
     "code": "1D04075",
@@ -6558,7 +6558,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 27/2014, art. 26"
+    "reference": "Ley 27/2014, art. 26"
   },
   {
     "code": "1D04076",
@@ -6583,7 +6583,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 27/2014, art. 15",
+    "reference": "Ley 27/2014, art. 15",
     "shuffleable": false
   },
   {
@@ -6609,7 +6609,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 27/2014, art. 10"
+    "reference": "Ley 27/2014, art. 10"
   },
   {
     "code": "1D04078",
@@ -6634,7 +6634,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 27/2014, art. 12"
+    "reference": "Ley 27/2014, art. 12"
   },
   {
     "code": "1D04079",
@@ -6659,7 +6659,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 27/2014, art. 15"
+    "reference": "Ley 27/2014, art. 15"
   },
   {
     "code": "1D04080",
@@ -6684,7 +6684,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "OM HAC/1347/2024, Anexo II, Instrucciones IRPF, 2; OM HAC/1425/2025, Anexo II, Instrucciones IRPF, 2",
+    "reference": "OM HAC/1347/2024, Anexo II, Instrucciones IRPF, 2; OM HAC/1425/2025, Anexo II, Instrucciones IRPF, 2",
     "shuffleable": false
   },
   {
@@ -6710,7 +6710,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 35/2006, art. 33"
+    "reference": "Ley 35/2006, art. 33"
   },
   {
     "code": "1D04082",
@@ -6735,7 +6735,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 35/2006, art. 33"
+    "reference": "Ley 35/2006, art. 33"
   },
   {
     "code": "1D04083",
@@ -6760,7 +6760,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 35/2006, art. 38"
+    "reference": "Ley 35/2006, art. 38"
   },
   {
     "code": "1D04084",
@@ -6785,7 +6785,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 35/2006, art. 33"
+    "reference": "Ley 35/2006, art. 33"
   },
   {
     "code": "1D04085",
@@ -6810,7 +6810,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 35/2006, art. 34"
+    "reference": "Ley 35/2006, art. 34"
   },
   {
     "code": "1D04086",
@@ -6835,7 +6835,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 35/2006, art. 35"
+    "reference": "Ley 35/2006, art. 35"
   },
   {
     "code": "1D04087",
@@ -6860,7 +6860,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 35/2006, art. 39"
+    "reference": "Ley 35/2006, art. 39"
   },
   {
     "code": "1D04088",
@@ -6885,7 +6885,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 35/2006, art. 79"
+    "reference": "Ley 35/2006, art. 79"
   },
   {
     "code": "1D04089",
@@ -6910,7 +6910,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "RD 439/2007, art. 68"
+    "reference": "RD 439/2007, art. 68"
   },
   {
     "code": "1D04090",
@@ -6935,7 +6935,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 35/2006, art. 8; Ley 35/2006, art. 9; Ley 35/2006, art. 10",
+    "reference": "Ley 35/2006, art. 8; Ley 35/2006, art. 9; Ley 35/2006, art. 10",
     "shuffleable": false
   },
   {
@@ -6961,7 +6961,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 35/2006, art. 14",
+    "reference": "Ley 35/2006, art. 14",
     "shuffleable": false
   },
   {
@@ -6987,7 +6987,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 35/2006, art. 15"
+    "reference": "Ley 35/2006, art. 15"
   },
   {
     "code": "1D04093",
@@ -7012,7 +7012,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 35/2006, art. 15"
+    "reference": "Ley 35/2006, art. 15"
   },
   {
     "code": "1D04094",
@@ -7037,7 +7037,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 35/2006, art. 15"
+    "reference": "Ley 35/2006, art. 15"
   },
   {
     "code": "1D04095",
@@ -7062,7 +7062,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 35/2006, art. 45; Ley 35/2006, art. 46"
+    "reference": "Ley 35/2006, art. 45; Ley 35/2006, art. 46"
   },
   {
     "code": "1D04096",
@@ -7087,7 +7087,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 35/2006, art. 45; Ley 35/2006, art. 46"
+    "reference": "Ley 35/2006, art. 45; Ley 35/2006, art. 46"
   },
   {
     "code": "1D04097",
@@ -7112,7 +7112,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 35/2006, art. 56"
+    "reference": "Ley 35/2006, art. 56"
   },
   {
     "code": "1D04098",
@@ -7137,7 +7137,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 35/2006, art. 16"
+    "reference": "Ley 35/2006, art. 16"
   },
   {
     "code": "1D04099",
@@ -7162,7 +7162,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 35/2006, art. 17",
+    "reference": "Ley 35/2006, art. 17",
     "shuffleable": false
   },
   {
@@ -7188,7 +7188,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 35/2006, art. 19",
+    "reference": "Ley 35/2006, art. 19",
     "shuffleable": false
   },
   {
@@ -7214,7 +7214,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 35/2006, art. 21"
+    "reference": "Ley 35/2006, art. 21"
   },
   {
     "code": "1D04102",
@@ -7239,7 +7239,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 35/2006, art. 25",
+    "reference": "Ley 35/2006, art. 25",
     "shuffleable": false
   },
   {
@@ -7265,7 +7265,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 35/2006, art. 27",
+    "reference": "Ley 35/2006, art. 27",
     "shuffleable": false
   },
   {
@@ -7291,7 +7291,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 35/2006, art. 21"
+    "reference": "Ley 35/2006, art. 21"
   },
   {
     "code": "1D04105",
@@ -7316,7 +7316,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 35/2006, art. 31"
+    "reference": "Ley 35/2006, art. 31"
   },
   {
     "code": "1D04106",
@@ -7341,7 +7341,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 35/2006, art. 32"
+    "reference": "Ley 35/2006, art. 32"
   },
   {
     "code": "1D04107",
@@ -7366,7 +7366,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 35/2006, art. 30"
+    "reference": "Ley 35/2006, art. 30"
   },
   {
     "code": "1D04108",
@@ -7391,7 +7391,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 35/2006, art. 30"
+    "reference": "Ley 35/2006, art. 30"
   },
   {
     "code": "1D04109",
@@ -7416,7 +7416,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 35/2006, art. 30"
+    "reference": "Ley 35/2006, art. 30"
   },
   {
     "code": "1D04110",
@@ -7441,7 +7441,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 35/2006, art. 30"
+    "reference": "Ley 35/2006, art. 30"
   },
   {
     "code": "1D04111",
@@ -7466,7 +7466,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 35/2006, art. 30"
+    "reference": "Ley 35/2006, art. 30"
   },
   {
     "code": "1D04112",
@@ -7491,7 +7491,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 35/2006, art. 6"
+    "reference": "Ley 35/2006, art. 6"
   },
   {
     "code": "1D04113",
@@ -7516,7 +7516,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 35/2006, art. 6"
+    "reference": "Ley 35/2006, art. 6"
   },
   {
     "code": "1D04114",
@@ -7541,7 +7541,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 35/2006, art. 63"
+    "reference": "Ley 35/2006, art. 63"
   },
   {
     "code": "1D04115",
@@ -7566,7 +7566,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 35/2006, art. 7",
+    "reference": "Ley 35/2006, art. 7",
     "shuffleable": false
   },
   {
@@ -7592,7 +7592,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 35/2006, art. 8"
+    "reference": "Ley 35/2006, art. 8"
   },
   {
     "code": "1D04117",
@@ -7617,7 +7617,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 35/2006, art. 82"
+    "reference": "Ley 35/2006, art. 82"
   },
   {
     "code": "1D04118",
@@ -7642,7 +7642,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 35/2006, art. 31"
+    "reference": "Ley 35/2006, art. 31"
   },
   {
     "code": "1D04119",
@@ -7667,7 +7667,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "RD 439/2007, art. 68"
+    "reference": "RD 439/2007, art. 68"
   },
   {
     "code": "1D04120",
@@ -7692,7 +7692,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 27/2014, art. 5"
+    "reference": "Ley 27/2014, art. 5"
   },
   {
     "code": "1D04121",
@@ -7717,7 +7717,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 27/2014, art. 5"
+    "reference": "Ley 27/2014, art. 5"
   },
   {
     "code": "1D04122",
@@ -7742,7 +7742,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 27/2014, art. 10"
+    "reference": "Ley 27/2014, art. 10"
   },
   {
     "code": "1D04123",
@@ -7767,7 +7767,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 27/2014, art. 11"
+    "reference": "Ley 27/2014, art. 11"
   },
   {
     "code": "1D04124",
@@ -7792,7 +7792,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 27/2014, art. 101"
+    "reference": "Ley 27/2014, art. 101"
   },
   {
     "code": "1D04125",
@@ -7817,7 +7817,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 27/2014, art. 102; Ley 27/2014, art. 103; Ley 27/2014, art. 105"
+    "reference": "Ley 27/2014, art. 102; Ley 27/2014, art. 103; Ley 27/2014, art. 105"
   },
   {
     "code": "1D04126",
@@ -7842,7 +7842,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 27/2014, art. 12"
+    "reference": "Ley 27/2014, art. 12"
   },
   {
     "code": "1D04127",
@@ -7867,7 +7867,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 27/2014, art. 12"
+    "reference": "Ley 27/2014, art. 12"
   },
   {
     "code": "1D04128",
@@ -7892,7 +7892,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 27/2014, art. 12"
+    "reference": "Ley 27/2014, art. 12"
   },
   {
     "code": "1D04129",
@@ -7917,7 +7917,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 634/2015, art. 68",
+    "reference": "RD 634/2015, art. 68",
     "shuffleable": false
   },
   {
@@ -7943,7 +7943,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 27/2014, art. 121"
+    "reference": "Ley 27/2014, art. 121"
   },
   {
     "code": "1D04131",
@@ -7968,7 +7968,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 27/2014, art. 18"
+    "reference": "Ley 27/2014, art. 18"
   },
   {
     "code": "1D04132",
@@ -7993,7 +7993,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 27/2014, art. 20"
+    "reference": "Ley 27/2014, art. 20"
   },
   {
     "code": "1D04133",
@@ -8018,7 +8018,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 27/2014, art. 21"
+    "reference": "Ley 27/2014, art. 21"
   },
   {
     "code": "1D04134",
@@ -8043,7 +8043,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 27/2014, art. 22"
+    "reference": "Ley 27/2014, art. 22"
   },
   {
     "code": "1D04135",
@@ -8068,7 +8068,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 27/2014, art. 22"
+    "reference": "Ley 27/2014, art. 22"
   },
   {
     "code": "1D04136",
@@ -8093,7 +8093,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 27/2014, art. 23"
+    "reference": "Ley 27/2014, art. 23"
   },
   {
     "code": "1D04137",
@@ -8118,7 +8118,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 27/2014, art. 25"
+    "reference": "Ley 27/2014, art. 25"
   },
   {
     "code": "1D04138",
@@ -8143,7 +8143,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 27/2014, art. 26"
+    "reference": "Ley 27/2014, art. 26"
   },
   {
     "code": "1D04139",
@@ -8168,7 +8168,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 27/2014, art. 27",
+    "reference": "Ley 27/2014, art. 27",
     "shuffleable": false
   },
   {
@@ -8194,7 +8194,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 27/2014, art. 29",
+    "reference": "Ley 27/2014, art. 29",
     "shuffleable": false
   },
   {
@@ -8220,7 +8220,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 27/2014, art. 31",
+    "reference": "Ley 27/2014, art. 31",
     "shuffleable": false
   },
   {
@@ -8246,7 +8246,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 27/2014, art. 32"
+    "reference": "Ley 27/2014, art. 32"
   },
   {
     "code": "1D04143",
@@ -8271,7 +8271,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 27/2014, art. 33"
+    "reference": "Ley 27/2014, art. 33"
   },
   {
     "code": "1D04144",
@@ -8296,7 +8296,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 27/2014, art. 34; Ley 27/2014, art. 37; Ley 27/2014, art. 38"
+    "reference": "Ley 27/2014, art. 34; Ley 27/2014, art. 37; Ley 27/2014, art. 38"
   },
   {
     "code": "1D04145",
@@ -8321,7 +8321,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 27/2014, art. 40",
+    "reference": "Ley 27/2014, art. 40",
     "shuffleable": false
   },
   {
@@ -8347,7 +8347,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 27/2014, art. 41"
+    "reference": "Ley 27/2014, art. 41"
   },
   {
     "code": "1D04147",
@@ -8372,7 +8372,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 27/2014, art. 9"
+    "reference": "Ley 27/2014, art. 9"
   },
   {
     "code": "1D04148",
@@ -8397,7 +8397,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 27/2014, art. 8"
+    "reference": "Ley 27/2014, art. 8"
   },
   {
     "code": "1D04149",
@@ -8422,7 +8422,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "RD 1619/2012, art. 26"
+    "reference": "RD 1619/2012, art. 26"
   },
   {
     "code": "1D04150",
@@ -8447,7 +8447,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 27/2014, art. 30"
+    "reference": "Ley 27/2014, art. 30"
   },
   {
     "code": "1D04151",
@@ -8472,7 +8472,7 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 27/2014, art. 30"
+    "reference": "Ley 27/2014, art. 30"
   },
   {
     "code": "1D04152",
@@ -8497,7 +8497,7 @@
       }
     ],
     "correctOption": "A",
-    "norma": "Ley 27/2014, 30 bis"
+    "reference": "Ley 27/2014, 30 bis"
   },
   {
     "code": "1D04153",
@@ -8522,7 +8522,7 @@
       }
     ],
     "correctOption": "D",
-    "norma": "Ley 27/2014, 30 bis"
+    "reference": "Ley 27/2014, 30 bis"
   },
   {
     "code": "1D04154",
@@ -8547,7 +8547,7 @@
       }
     ],
     "correctOption": "B",
-    "norma": "Ley 27/2014, 30 bis"
+    "reference": "Ley 27/2014, 30 bis"
   },
   {
     "code": "1D04155",
@@ -8572,6 +8572,6 @@
       }
     ],
     "correctOption": "C",
-    "norma": "Ley 27/2014, 30 bis"
+    "reference": "Ley 27/2014, 30 bis"
   }
 ]
