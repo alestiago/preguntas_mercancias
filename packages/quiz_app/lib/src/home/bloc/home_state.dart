@@ -1,31 +1,12 @@
 part of 'home_bloc.dart';
 
+/// What home shows: loading, the catalog with its progress, or a failure.
+typedef HomeState = AsyncState<HomeData>;
+
+/// The catalog and the person's progress through it, once both are known.
 @immutable
-sealed class HomeState extends Equatable {
-  const HomeState();
-
-  @override
-  List<Object?> get props => const [];
-}
-
-final class HomeLoading extends HomeState {
-  const HomeLoading();
-
-  @override
-  List<Object?> get props => const [HomeLoading];
-}
-
-final class HomeLoadFailure extends HomeState {
-  const HomeLoadFailure(this.error);
-
-  final Object error;
-
-  @override
-  List<Object?> get props => [HomeLoadFailure, error];
-}
-
-final class HomeLoaded extends HomeState {
-  HomeLoaded({required this.catalog, required this.progressSnapshot})
+final class HomeData extends Equatable {
+  HomeData({required this.catalog, required this.progressSnapshot})
     : questionSummary = practiceQuestionPolicy.summarize(
         questions: catalog.questions,
         progressSnapshot: progressSnapshot,
@@ -48,13 +29,6 @@ final class HomeLoaded extends HomeState {
   Map<String, int> get pendingQuestionCountsBySection =>
       questionSummary.unansweredCountsBySection;
 
-  HomeLoaded copyWith({QuestionProgressSnapshot? progressSnapshot}) {
-    return HomeLoaded(
-      catalog: catalog,
-      progressSnapshot: progressSnapshot ?? this.progressSnapshot,
-    );
-  }
-
   @override
-  List<Object?> get props => [HomeLoaded, catalog, progressSnapshot];
+  List<Object?> get props => [catalog, progressSnapshot];
 }

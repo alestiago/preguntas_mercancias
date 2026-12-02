@@ -9,13 +9,11 @@ void main() {
   testWidgets('shows recent answers and opens one-question practice', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore();
-    final settingsStore = FakeSettingsStore(
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final settingsStore = FakeSettingsStore.closedAfterTest(
       answerShuffleEnabled: false,
       onboardingCompleted: true,
     );
-    addTearDown(progressStore.close);
-    addTearDown(settingsStore.close);
     await progressStore.recordAnswer(
       QuestionAnswerRecord(
         questionCode: '1A01001',
@@ -113,8 +111,7 @@ void main() {
   testWidgets('keeps canonical answer text after shuffled practice', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore();
-    addTearDown(progressStore.close);
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
 
     await tester.pumpApp(
       loadQuestions: (_) async => [buildQuestions().first],
@@ -142,8 +139,7 @@ void main() {
   testWidgets('displays history entries whose question is unavailable', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore();
-    addTearDown(progressStore.close);
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
     await progressStore.recordAnswer(
       QuestionAnswerRecord(
         questionCode: 'missing',
@@ -167,8 +163,7 @@ void main() {
   });
 
   testWidgets('shows a localized history failure and retries', (tester) async {
-    final progressStore = FakeQuestionProgressStore();
-    addTearDown(progressStore.close);
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
 
     await tester.pumpApp(
       loadQuestions: (_) async => buildQuestions(),

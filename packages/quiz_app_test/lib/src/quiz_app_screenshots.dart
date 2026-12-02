@@ -8,6 +8,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 
 import 'fakes/fake_question_progress_store.dart';
 import 'fakes/fake_settings_store.dart';
+import 'fixtures/question_fixtures.dart';
 import 'quiz_app_robot.dart';
 
 /// Takes the same screenshots of every app: each journey at each
@@ -32,13 +33,11 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
     bool loadFails = false,
   }) async {
     tester.useViewport(viewport);
-    final progressStore = FakeQuestionProgressStore();
-    final settingsStore = FakeSettingsStore(
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final settingsStore = FakeSettingsStore.closedAfterTest(
       answerShuffleEnabled: false,
       onboardingCompleted: onboarded,
     );
-    addTearDown(progressStore.close);
-    addTearDown(settingsStore.close);
     if (answered) {
       // The first question answered correctly, the second one not.
       for (final (index, question) in catalog.questions.take(2).indexed) {
@@ -48,9 +47,7 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
             section: question.section,
             selectedOption: index == 0
                 ? question.correctOption
-                : QuestionOption.values.firstWhere(
-                    (option) => option != question.correctOption,
-                  ),
+                : wrongOptionFor(question),
             correctOption: question.correctOption,
             answeredAt: DateTime(2026, 5, 1, 10 + index),
           ),
@@ -76,9 +73,6 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
 
   /// A question that is not answered yet, to answer it in a screenshot.
   Question firstPendingQuestion() => catalog.questions[2];
-
-  QuestionOption wrongOptionOf(Question question) => QuestionOption.values
-      .firstWhere((option) => option != question.correctOption);
 
   for (final viewport in TestViewport.all) {
     String name(String journey) => '${journey}_${viewport.name}';
@@ -121,7 +115,7 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
       final robot = await start(tester, viewport);
       await robot.openPendingPractice();
       await takeScreenshot(tester, name('practice'));
-      await robot.answer(wrongOptionOf(firstPendingQuestion()));
+      await robot.answer(wrongOptionFor(firstPendingQuestion()));
       await takeScreenshot(tester, name('practice_wrong'));
       await robot.scroll(600);
       await takeScreenshot(tester, name('practice_wrong_feedback'));

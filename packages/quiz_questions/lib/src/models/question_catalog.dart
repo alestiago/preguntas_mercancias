@@ -49,5 +49,5 @@ final class QuestionCatalog extends Equatable {
   final Map<String, List<Question>> bySection;
 
   @override
-  List<Object?> get props => [QuestionCatalog, questions, byCode, bySection];
+  List<Object?> get props => [questions, byCode, bySection];
 }

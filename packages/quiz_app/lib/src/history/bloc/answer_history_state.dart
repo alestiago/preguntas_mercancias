@@ -3,13 +3,13 @@ part of 'answer_history_bloc.dart';
 @immutable
 sealed class AnswerHistoryState extends Equatable {
   const AnswerHistoryState();
+
+  @override
+  List<Object?> get props => const [];
 }
 
 final class AnswerHistoryLoading extends AnswerHistoryState {
   const AnswerHistoryLoading();
-
-  @override
-  List<Object?> get props => const [AnswerHistoryLoading];
 }
 
 final class AnswerHistoryFailure extends AnswerHistoryState {
@@ -18,14 +18,11 @@ final class AnswerHistoryFailure extends AnswerHistoryState {
   final Object error;
 
   @override
-  List<Object?> get props => [AnswerHistoryFailure, error];
+  List<Object?> get props => [error];
 }
 
 final class AnswerHistoryEmpty extends AnswerHistoryState {
   const AnswerHistoryEmpty();
-
-  @override
-  List<Object?> get props => const [AnswerHistoryEmpty];
 }
 
 final class AnswerHistoryLoaded extends AnswerHistoryState {
@@ -48,12 +45,7 @@ final class AnswerHistoryLoaded extends AnswerHistoryState {
   }
 
   @override
-  List<Object?> get props => [
-    AnswerHistoryLoaded,
-    sections,
-    hasMore,
-    isLoadingMore,
-  ];
+  List<Object?> get props => [sections, hasMore, isLoadingMore];
 }
 
 final class AnswerHistorySection extends Equatable {
@@ -66,7 +58,7 @@ final class AnswerHistorySection extends Equatable {
   final List<AnswerHistoryEntry> entries;
 
   @override
-  List<Object?> get props => [AnswerHistorySection, date, entries];
+  List<Object?> get props => [date, entries];
 }
 
 final class AnswerHistoryEntry extends Equatable {
@@ -76,5 +68,5 @@ final class AnswerHistoryEntry extends Equatable {
   final Question? question;
 
   @override
-  List<Object?> get props => [AnswerHistoryEntry, answer, question];
+  List<Object?> get props => [answer, question];
 }

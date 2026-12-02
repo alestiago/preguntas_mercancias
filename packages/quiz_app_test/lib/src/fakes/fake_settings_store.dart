@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 
 class FakeSettingsStore implements SettingsStore {
@@ -7,6 +8,19 @@ class FakeSettingsStore implements SettingsStore {
     this._answerShuffleEnabled = true,
     this.onboardingCompleted = false,
   });
+
+  /// A store that is closed when the current test ends.
+  factory FakeSettingsStore.closedAfterTest({
+    bool answerShuffleEnabled = true,
+    bool onboardingCompleted = false,
+  }) {
+    final store = FakeSettingsStore(
+      answerShuffleEnabled: answerShuffleEnabled,
+      onboardingCompleted: onboardingCompleted,
+    );
+    addTearDown(store.close);
+    return store;
+  }
 
   bool _answerShuffleEnabled;
 

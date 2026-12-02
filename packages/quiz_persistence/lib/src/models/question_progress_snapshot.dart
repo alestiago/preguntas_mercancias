@@ -39,5 +39,5 @@ final class QuestionProgressSnapshot extends Equatable {
   }
 
   @override
-  List<Object?> get props => [QuestionProgressSnapshot, byQuestionCode];
+  List<Object?> get props => [byQuestionCode];
 }

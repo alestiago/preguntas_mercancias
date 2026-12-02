@@ -14,8 +14,9 @@ agents most often get wrong:
   `PracticeQuestionPolicy`. Session answer status is a separate concept (ADR 0002).
 - **Answer identity**: stored and compared options are canonical. Shuffling is
   display-only through `QuestionAnswerPresentation`.
-- **Async generations**: loads carry a generation number. Results from older
-  generations are dropped on purpose. Keep that guard.
+- **Async generations**: loads carry a generation number (`LoadGeneration` of
+  `dart_kit`). Results from older generations are dropped on purpose. Keep
+  that guard.
 - **Intentional no-ops**: duplicate taps, navigation during an answer write and
   duplicate reset requests are ignored on purpose. Don't "fix" them.
 - **Ownership**: stores belong to `AppDependenciesOwner`. BLoCs and Cubits are

@@ -11,7 +11,7 @@ This package intentionally has no Flutter dependency.
 | --- | --- |
 | `package:quiz_questions/quiz_questions.dart` | Questions, catalog, exam rules, bank manifest and loader |
 | `package:quiz_questions/question_ingestion.dart` | JSON codec and source-text parser, plus the domain API |
-| `package:quiz_questions/question_compiler.dart` | Bank compilation, for command-line tools only (`dart:io`) |
+| `package:quiz_questions/question_compiler.dart` | Bank compilation, for command-line tools, and `loadCompiledQuestionBank` for tests (`dart:io`) |
 
 Use the domain entry point in application and persistence code. Import the
 ingestion entry point only at a trusted input boundary or in the compiler.

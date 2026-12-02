@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test_kit/flutter_test_kit.dart';
 import 'package:quiz_app/src/practice/bloc/practice_bloc.dart';
 import 'package:quiz_app/src/practice/practice_launch.dart';
 import 'package:quiz_app/src/practice/practice_session.dart';
@@ -18,8 +19,7 @@ void main() {
     late FakeQuestionProgressStore noOpProgressStore;
 
     test('loads questions and records an answer', () async {
-      final progressStore = FakeQuestionProgressStore();
-      addTearDown(progressStore.close);
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) async => buildQuestions(),
         questionProgressStore: progressStore,
@@ -56,9 +56,8 @@ void main() {
     });
 
     test('shuffles answer presentation for loaded questions', () async {
-      final progressStore = FakeQuestionProgressStore();
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final question = buildQuestions().first;
-      addTearDown(progressStore.close);
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) async => [question],
         questionProgressStore: progressStore,
@@ -99,8 +98,7 @@ void main() {
     });
 
     test('keeps original answer order when shuffling is disabled', () async {
-      final progressStore = FakeQuestionProgressStore();
-      addTearDown(progressStore.close);
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) async => [buildQuestions().first],
         questionProgressStore: progressStore,
@@ -125,8 +123,7 @@ void main() {
     test(
       'keeps original answer order for a non-shuffleable question',
       () async {
-        final progressStore = FakeQuestionProgressStore();
-        addTearDown(progressStore.close);
+        final progressStore = FakeQuestionProgressStore.closedAfterTest();
         final nonShuffleableQuestion = Question(
           code: '1A01003',
           section: '1A',
@@ -168,8 +165,7 @@ void main() {
     );
 
     test('advances after answering', () async {
-      final progressStore = FakeQuestionProgressStore();
-      addTearDown(progressStore.close);
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) async => buildQuestions(),
         questionProgressStore: progressStore,
@@ -261,8 +257,7 @@ void main() {
     });
 
     test('skips ahead without answering', () async {
-      final progressStore = FakeQuestionProgressStore();
-      addTearDown(progressStore.close);
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) async => buildQuestions(),
         questionProgressStore: progressStore,
@@ -293,8 +288,7 @@ void main() {
     });
 
     test('goes back to a skipped question and can still answer it', () async {
-      final progressStore = FakeQuestionProgressStore();
-      addTearDown(progressStore.close);
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) async => buildQuestions(),
         questionProgressStore: progressStore,
@@ -342,8 +336,7 @@ void main() {
     test(
       'remembers each question\'s own answer when navigating back',
       () async {
-        final progressStore = FakeQuestionProgressStore();
-        addTearDown(progressStore.close);
+        final progressStore = FakeQuestionProgressStore.closedAfterTest();
         final bloc = _buildPracticeBloc(
           loadQuestions: (_) async => buildQuestions(),
           questionProgressStore: progressStore,
@@ -406,8 +399,7 @@ void main() {
     );
 
     test('jumps directly to a selected question', () async {
-      final progressStore = FakeQuestionProgressStore();
-      addTearDown(progressStore.close);
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) async => buildQuestions(),
         questionProgressStore: progressStore,
@@ -513,8 +505,7 @@ void main() {
     test(
       'review mode loops remaining questions until all are correct',
       () async {
-        final progressStore = FakeQuestionProgressStore();
-        addTearDown(progressStore.close);
+        final progressStore = FakeQuestionProgressStore.closedAfterTest();
         await progressStore.recordAnswer(
           QuestionAnswerRecord(
             questionCode: '1A01001',
@@ -612,8 +603,7 @@ void main() {
     test(
       'review mode allows repeated attempts at one incorrect question',
       () async {
-        final progressStore = FakeQuestionProgressStore();
-        addTearDown(progressStore.close);
+        final progressStore = FakeQuestionProgressStore.closedAfterTest();
         await progressStore.recordAnswer(
           QuestionAnswerRecord(
             questionCode: '1A01001',
@@ -686,8 +676,7 @@ void main() {
     );
 
     test('pending mode loops remaining unanswered questions until all are answered', () async {
-      final progressStore = FakeQuestionProgressStore();
-      addTearDown(progressStore.close);
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) async => buildQuestions(),
         questionProgressStore: progressStore,
@@ -743,10 +732,9 @@ void main() {
     });
 
     test('pending mode loads more questions when five remain', () async {
-      final progressStore = FakeQuestionProgressStore();
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final questions = buildManyQuestions(15);
       final loadMoreCalls = <Set<String>>[];
-      addTearDown(progressStore.close);
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) async => questions.take(10).toList(growable: false),
         loadMoreQuestions: (_, loadedQuestionCodes, progressSnapshot) async {
@@ -824,9 +812,8 @@ void main() {
     });
 
     test('uses hasMore for an exact-size final pending batch', () async {
-      final progressStore = FakeQuestionProgressStore();
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final questions = buildManyQuestions(11);
-      addTearDown(progressStore.close);
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) async => [questions.first],
         loadMoreQuestions: (_, _, _) async =>
@@ -854,8 +841,7 @@ void main() {
     });
 
     test('confirms exhaustion from an empty pending batch', () async {
-      final progressStore = FakeQuestionProgressStore();
-      addTearDown(progressStore.close);
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) async => [],
         loadMoreQuestions: (_, _, _) async =>
@@ -879,8 +865,7 @@ void main() {
     });
 
     test('reports exhaustion from the initial pending batch', () async {
-      final progressStore = FakeQuestionProgressStore();
-      addTearDown(progressStore.close);
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final bloc = PracticeBloc(
         launch: practiceLaunchFactory.pending(
           catalog: QuestionCatalog(buildManyQuestions(2)),
@@ -906,11 +891,10 @@ void main() {
     });
 
     test('revalidates an initial batch against newer progress', () async {
-      final progressStore = FakeQuestionProgressStore();
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final questions = buildManyQuestions(2);
       final initialBatch = Completer<List<Question>>();
       var loadStarted = false;
-      addTearDown(progressStore.close);
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) {
           loadStarted = true;
@@ -922,7 +906,7 @@ void main() {
       addTearDown(bloc.close);
 
       bloc.add(const PracticeStarted());
-      await _waitUntil(() => loadStarted);
+      await waitUntil(() => loadStarted);
       await progressStore.recordAnswer(
         QuestionAnswerRecord(
           questionCode: questions.first.code,
@@ -944,9 +928,8 @@ void main() {
     });
 
     test('filters duplicate questions from a pending batch', () async {
-      final progressStore = FakeQuestionProgressStore();
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final questions = buildManyQuestions(2);
-      addTearDown(progressStore.close);
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) async => [questions.first],
         loadMoreQuestions: (_, _, _) async =>
@@ -973,9 +956,8 @@ void main() {
     });
 
     test('rejects a non-advancing pending source', () async {
-      final progressStore = FakeQuestionProgressStore();
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final question = buildManyQuestions(1).single;
-      addTearDown(progressStore.close);
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) async => [question],
         loadMoreQuestions: (_, _, _) async =>
@@ -1004,9 +986,8 @@ void main() {
     test(
       'retries a failed pending batch without restarting the session',
       () async {
-        final progressStore = FakeQuestionProgressStore();
+        final progressStore = FakeQuestionProgressStore.closedAfterTest();
         var loadMoreCallCount = 0;
-        addTearDown(progressStore.close);
         final bloc = _buildPracticeBloc(
           loadQuestions: (_) async => [],
           loadMoreQuestions: (_, _, _) async {
@@ -1054,9 +1035,8 @@ void main() {
     test(
       'ignores a pending batch from a previously selected section',
       () async {
-        final progressStore = FakeQuestionProgressStore();
+        final progressStore = FakeQuestionProgressStore.closedAfterTest();
         final pendingBatches = <String, Completer<PendingQuestionBatch>>{};
-        addTearDown(progressStore.close);
         final bloc = _buildPracticeBloc(
           loadQuestions: (section) async => [
             buildReviewQuestions().firstWhere(
@@ -1077,9 +1057,9 @@ void main() {
         addTearDown(bloc.close);
 
         bloc.add(const PracticeStarted());
-        await _waitUntil(() => pendingBatches.containsKey('1A'));
+        await waitUntil(() => pendingBatches.containsKey('1A'));
         bloc.add(const SectionSelected('1B'));
-        await _waitUntil(() => pendingBatches.containsKey('1B'));
+        await waitUntil(() => pendingBatches.containsKey('1B'));
 
         final sectionBFuture = _waitForPracticeState(
           bloc,
@@ -1108,9 +1088,8 @@ void main() {
     );
 
     test('keeps the latest section when loads finish out of order', () async {
-      final progressStore = FakeQuestionProgressStore();
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final pendingLoads = <String, Completer<List<Question>>>{};
-      addTearDown(progressStore.close);
       final bloc = _buildPracticeBloc(
         loadQuestions: (section) {
           final completer = Completer<List<Question>>();
@@ -1123,9 +1102,9 @@ void main() {
       addTearDown(bloc.close);
 
       bloc.add(const SectionSelected('1A'));
-      await _waitUntil(() => pendingLoads.containsKey('1A'));
+      await waitUntil(() => pendingLoads.containsKey('1A'));
       bloc.add(const SectionSelected('1B'));
-      await _waitUntil(() => pendingLoads.containsKey('1B'));
+      await waitUntil(() => pendingLoads.containsKey('1B'));
 
       final latestLoadedFuture = _waitForPracticeState(
         bloc,
@@ -1179,7 +1158,7 @@ void main() {
         await nextSectionFuture;
 
         progressStore.completePendingRecords();
-        await _waitUntil(() => progressStore.recordedAnswers.length == 1);
+        await waitUntil(() => progressStore.recordedAnswers.length == 1);
         await Future<void>.delayed(Duration.zero);
 
         final currentState = bloc.state as PracticeLoaded;
@@ -1194,10 +1173,9 @@ void main() {
     test(
       'preserves navigation and answers when a pending refill finishes',
       () async {
-        final progressStore = FakeQuestionProgressStore();
+        final progressStore = FakeQuestionProgressStore.closedAfterTest();
         final refill = Completer<PendingQuestionBatch>();
         final refillStarted = Completer<void>();
-        addTearDown(progressStore.close);
         final bloc = _buildPracticeBloc(
           loadQuestions: (_) async => buildManyQuestions(6),
           loadMoreQuestions: (_, _, _) {
@@ -1267,10 +1245,9 @@ void main() {
     );
 
     test('ignores a load result that completes while closing', () async {
-      final progressStore = FakeQuestionProgressStore();
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final loadCompleter = Completer<List<Question>>();
       var loadStarted = false;
-      addTearDown(progressStore.close);
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) {
           loadStarted = true;
@@ -1280,7 +1257,7 @@ void main() {
       );
 
       bloc.add(const PracticeStarted());
-      await _waitUntil(() => loadStarted);
+      await waitUntil(() => loadStarted);
 
       final closeFuture = bloc.close();
       loadCompleter.complete(buildQuestions());
@@ -1355,25 +1332,11 @@ Future<PracticeState> _waitForPracticeState(
   PracticeBloc bloc,
   bool Function(PracticeState state) predicate,
 ) {
-  return bloc.stream
-      .firstWhere(predicate)
-      .timeout(
-        const Duration(seconds: 2),
-        onTimeout: () => throw TestFailure(
-          'Timed out waiting for a PracticeBloc transition; '
-          'current state: ${bloc.state.runtimeType}',
-        ),
-      );
-}
-
-Future<void> _waitUntil(bool Function() predicate) async {
-  final deadline = DateTime.now().add(const Duration(seconds: 2));
-  while (!predicate()) {
-    if (DateTime.now().isAfter(deadline)) {
-      throw TestFailure('Timed out waiting for a test condition.');
-    }
-    await Future<void>.delayed(Duration.zero);
-  }
+  return firstWithin(
+    bloc.stream,
+    predicate,
+    describeCurrent: () => bloc.state.runtimeType,
+  );
 }
 
 PracticeLoaded _unansweredPracticeState({

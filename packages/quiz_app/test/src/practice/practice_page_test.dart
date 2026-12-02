@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test_kit/flutter_test_kit.dart';
 import 'package:quiz_app/l10n/app_localizations.dart';
 import 'package:quiz_app/src/app/quiz_app_configuration.dart';
 import 'package:quiz_app/src/practice/practice_launch.dart';
@@ -18,8 +19,7 @@ void main() {
   testWidgets('empty sessions use each mode section-selector capability', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore();
-    addTearDown(progressStore.close);
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
     final configs = <PracticeSessionConfig>[
       const PracticeSessionConfig.standard(),
       const PracticeSessionConfig.review(),
@@ -64,12 +64,8 @@ void main() {
   });
 
   testWidgets('keeps footer pinned above scrollable content', (tester) async {
-    final progressStore = FakeQuestionProgressStore();
-    addTearDown(progressStore.close);
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    tester.view.physicalSize = const Size(390, 520);
-    tester.view.devicePixelRatio = 1;
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    tester.useViewport(const TestViewport('short', Size(390, 520)));
 
     await tester.pumpApp(
       loadQuestions: (_) async => [buildLongQuestion()],
@@ -105,9 +101,8 @@ void main() {
   testWidgets('uses the displayed answer label in correctness feedback', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore();
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
     final question = buildQuestions().first;
-    addTearDown(progressStore.close);
 
     await tester.pumpApp(
       loadQuestions: (_) async => [question],

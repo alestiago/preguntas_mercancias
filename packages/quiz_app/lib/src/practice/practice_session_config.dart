@@ -27,26 +27,12 @@ final class PendingPracticeOptions extends Equatable {
     int? initialQuestionCount,
     Map<String, int> initialQuestionCountsBySection = const {},
   }) {
-    if (batchSize <= 0) {
-      throw ArgumentError.value(
-        batchSize,
-        'batchSize',
-        'Must be greater than zero.',
-      );
+    if (batchSize < 1) {
+      throw RangeError.range(batchSize, 1, null, 'batchSize');
     }
-    if (loadThreshold < 0) {
-      throw ArgumentError.value(
-        loadThreshold,
-        'loadThreshold',
-        'Must not be negative.',
-      );
-    }
-    if (initialQuestionCount != null && initialQuestionCount < 0) {
-      throw ArgumentError.value(
-        initialQuestionCount,
-        'initialQuestionCount',
-        'Must not be negative.',
-      );
+    RangeError.checkNotNegative(loadThreshold, 'loadThreshold');
+    if (initialQuestionCount != null) {
+      RangeError.checkNotNegative(initialQuestionCount, 'initialQuestionCount');
     }
     if (initialQuestionCountsBySection.values.any((count) => count < 0)) {
       throw ArgumentError.value(
@@ -95,7 +81,6 @@ final class PendingPracticeOptions extends Equatable {
 
   @override
   List<Object?> get props => [
-    PendingPracticeOptions,
     batchSize,
     loadThreshold,
     initialQuestionCount,
@@ -206,7 +191,6 @@ final class PracticeSessionConfig extends Equatable {
 
   @override
   List<Object?> get props => [
-    PracticeSessionConfig,
     mode,
     exam,
     initialSection,

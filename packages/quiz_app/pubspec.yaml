@@ -11,10 +11,14 @@ environment:
 dependencies:
   bloc: ^9.2.1
   bloc_concurrency: ^0.3.0
+  dart_kit:
+    path: ../dart_kit
   equatable: ^3.0.0
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.1
+  flutter_kit:
+    path: ../flutter_kit
   flutter_localizations:
     sdk: flutter
   flutter_sticky_header: ^0.8.0
@@ -32,6 +36,8 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
+  flutter_test_kit:
+    path: ../flutter_test_kit
   quiz_app_test:
     path: ../quiz_app_test
 

@@ -1,6 +1,4 @@
-import 'dart:io';
-
-import 'package:quiz_questions/quiz_questions.dart';
+import 'package:quiz_questions/question_compiler.dart';
 import 'package:scs_enfermero_questions_bank/scs_enfermero_questions_bank.dart';
 import 'package:test/test.dart';
 
@@ -12,12 +10,7 @@ void main() {
   });
 
   test('loads every question', () async {
-    final catalog = await QuestionBankLoader(
-      manifest: scsEnfermeroQuestionBank,
-      loadString: (key) =>
-          File(key.replaceFirst('packages/scs_enfermero_questions_bank/', ''))
-              .readAsString(),
-    ).loadCatalog();
+    final catalog = await loadCompiledQuestionBank(scsEnfermeroQuestionBank);
 
     expect(catalog.questions, hasLength(540));
     expect(catalog.bySection.keys, ['ENF']);

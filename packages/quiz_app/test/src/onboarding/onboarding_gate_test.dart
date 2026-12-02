@@ -15,8 +15,7 @@ void main() {
   late FakeSettingsStore settingsStore;
 
   setUp(() {
-    progressStore = FakeQuestionProgressStore();
-    addTearDown(progressStore.close);
+    progressStore = FakeQuestionProgressStore.closedAfterTest();
   });
 
   Future<void> pumpAppWith(WidgetTester tester, FakeSettingsStore store) {

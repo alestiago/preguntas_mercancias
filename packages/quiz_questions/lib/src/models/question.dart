@@ -26,7 +26,7 @@ final class QuestionAnswer extends Equatable {
   final String text;
 
   @override
-  List<Object?> get props => [QuestionAnswer, option, text];
+  List<Object?> get props => [option, text];
 }
 
 /// A valid canonical question.
@@ -151,7 +151,6 @@ final class Question extends Equatable {
 
   @override
   List<Object?> get props => [
-    Question,
     code,
     section,
     prompt,

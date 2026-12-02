@@ -2,6 +2,13 @@ import 'package:quiz_questions/quiz_questions.dart';
 
 import 'test_configuration.dart';
 
+/// An option of [question] that is not its correct one, to answer it wrongly.
+QuestionOption wrongOptionFor(Question question) {
+  return QuestionOption.values.firstWhere(
+    (option) => option != question.correctOption,
+  );
+}
+
 List<Question> buildQuestions() {
   return [
     Question(

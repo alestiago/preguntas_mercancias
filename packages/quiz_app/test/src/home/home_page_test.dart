@@ -7,9 +7,8 @@ import 'package:quiz_app_test/quiz_app_test.dart';
 
 void main() {
   testWidgets('shows a localized load failure and retries', (tester) async {
-    final progressStore = FakeQuestionProgressStore();
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
     var loadCount = 0;
-    addTearDown(progressStore.close);
 
     await tester.pumpApp(
       loadQuestions: (_) async {
@@ -33,9 +32,8 @@ void main() {
   });
 
   testWidgets('starts review practice from the review count', (tester) async {
-    final progressStore = FakeQuestionProgressStore();
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
     final loadCalls = <String?>[];
-    addTearDown(progressStore.close);
     await progressStore.recordAnswer(
       QuestionAnswerRecord(
         questionCode: '1B01001',
@@ -94,9 +92,8 @@ void main() {
   testWidgets('starts pending practice from the unanswered count', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore();
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
     final loadCalls = <String?>[];
-    addTearDown(progressStore.close);
     await progressStore.recordAnswer(
       QuestionAnswerRecord(
         questionCode: '1A01001',
@@ -155,10 +152,9 @@ void main() {
   testWidgets('starts pending practice with a ten-question batch', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore();
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
     final loadCalls = <String?>[];
     final questions = buildManyQuestions(15);
-    addTearDown(progressStore.close);
 
     await tester.pumpApp(
       loadQuestions: (section) {

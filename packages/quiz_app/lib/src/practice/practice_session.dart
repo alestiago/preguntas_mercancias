@@ -135,10 +135,5 @@ final class PracticeSession extends Equatable {
   }
 
   @override
-  List<Object?> get props => [
-    PracticeSession,
-    questions,
-    answers,
-    currentIndex,
-  ];
+  List<Object?> get props => [questions, answers, currentIndex];
 }

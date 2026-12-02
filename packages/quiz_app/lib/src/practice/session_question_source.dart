@@ -14,12 +14,8 @@ final class SessionQuestionRequest extends Equatable {
     required this.progressSnapshot,
     required this.requestedSize,
   }) : excludedQuestionCodes = Set.unmodifiable(excludedQuestionCodes) {
-    if (requestedSize != null && requestedSize! <= 0) {
-      throw ArgumentError.value(
-        requestedSize,
-        'requestedSize',
-        'Must be greater than zero when supplied.',
-      );
+    if (requestedSize case final size? when size < 1) {
+      throw RangeError.range(size, 1, null, 'requestedSize');
     }
   }
 
@@ -30,7 +26,6 @@ final class SessionQuestionRequest extends Equatable {
 
   @override
   List<Object?> get props => [
-    SessionQuestionRequest,
     section,
     excludedQuestionCodes,
     progressSnapshot,
@@ -49,7 +44,7 @@ final class SessionQuestionBatch extends Equatable {
   final bool hasMore;
 
   @override
-  List<Object?> get props => [SessionQuestionBatch, questions, hasMore];
+  List<Object?> get props => [questions, hasMore];
 }
 
 abstract interface class SessionQuestionSource {

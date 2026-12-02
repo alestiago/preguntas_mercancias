@@ -119,9 +119,7 @@ void main() {
   ) async {
     final semantics = tester.ensureSemantics();
     final question = buildQuestions().first;
-    final wrongOption = QuestionOption.values.firstWhere(
-      (option) => option != question.correctOption,
-    );
+    final wrongOption = wrongOptionFor(question);
 
     await tester.pumpWidget(
       UiKitApp(

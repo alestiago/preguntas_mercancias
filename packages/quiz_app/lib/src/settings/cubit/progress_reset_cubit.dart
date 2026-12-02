@@ -33,27 +33,21 @@ final class ProgressResetCubit extends Cubit<ProgressResetState> {
 @immutable
 sealed class ProgressResetState extends Equatable {
   const ProgressResetState();
+
+  @override
+  List<Object?> get props => const [];
 }
 
 final class ProgressResetIdle extends ProgressResetState {
   const ProgressResetIdle();
-
-  @override
-  List<Object?> get props => const [ProgressResetIdle];
 }
 
 final class ProgressResetInProgress extends ProgressResetState {
   const ProgressResetInProgress();
-
-  @override
-  List<Object?> get props => const [ProgressResetInProgress];
 }
 
 final class ProgressResetSuccess extends ProgressResetState {
   const ProgressResetSuccess();
-
-  @override
-  List<Object?> get props => const [ProgressResetSuccess];
 }
 
 final class ProgressResetFailure extends ProgressResetState {
@@ -62,5 +56,5 @@ final class ProgressResetFailure extends ProgressResetState {
   final Object error;
 
   @override
-  List<Object?> get props => [ProgressResetFailure, error];
+  List<Object?> get props => [error];
 }

@@ -67,7 +67,7 @@ final class QuestionAnswerPresentation extends Equatable {
   }
 
   @override
-  List<Object?> get props => [QuestionAnswerPresentation, answers];
+  List<Object?> get props => [answers];
 }
 
 Map<QuestionOption, int> _indexAnswersByOption(

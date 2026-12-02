@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../src/support/fixture_factory.dart';
 
 void main() {
-  test('builds home progress through the real HomeLoaded policy', () {
+  test('builds home progress through the real HomeData policy', () {
     final state = WidgetbookFixtures.homeProgress(
       correctCount: 4,
       incorrectCount: 3,

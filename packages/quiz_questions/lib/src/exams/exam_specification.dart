@@ -26,7 +26,6 @@ final class ExamSpecification extends Equatable {
 
   @override
   List<Object?> get props => [
-    ExamSpecification,
     id,
     questionCount,
     draw,

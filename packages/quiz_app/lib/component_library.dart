@@ -7,7 +7,7 @@ export 'src/history/bloc/answer_history_bloc.dart'
 export 'src/history/widgets/answer_history_date_header.dart'
     show AnswerHistoryDateHeader;
 export 'src/history/widgets/answer_history_list.dart' show AnswerHistoryList;
-export 'src/home/bloc/home_bloc.dart' show HomeLoaded;
+export 'src/home/bloc/home_bloc.dart' show HomeData;
 export 'src/home/widgets/home_progress_summary.dart' show HomeProgressSummary;
 export 'src/onboarding/onboarding_content.dart'
     show OnboardingContent, OnboardingStep;

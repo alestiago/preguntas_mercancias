@@ -14,5 +14,5 @@ final class QuestionSection extends Equatable {
   String get label => title ?? code;
 
   @override
-  List<Object?> get props => [QuestionSection, code, title];
+  List<Object?> get props => [code, title];
 }

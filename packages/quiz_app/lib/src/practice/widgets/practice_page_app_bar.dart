@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_kit/flutter_kit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ui_kit/ui_kit.dart';
 
@@ -168,8 +169,7 @@ class _ScorePill extends StatelessWidget {
         ? 0
         : ((correctAttemptCount / totalAttemptCount) * 100).round();
     final useCompactLabel =
-        MediaQuery.sizeOf(context).width < 400 ||
-        MediaQuery.textScalerOf(context).scale(1) > 1.3;
+        MediaQuery.sizeOf(context).width < 400 || context.prefersLargeText;
     final visibleLabel = useCompactLabel
         ? localizations.scorePillCompact(correctAttemptCount, totalAttemptCount)
         : localizations.scorePill(

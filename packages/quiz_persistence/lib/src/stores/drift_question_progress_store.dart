@@ -103,8 +103,8 @@ final class DriftQuestionProgressStore implements QuestionProgressStore {
 
   SimpleSelectStatement<$QuestionAttemptRecordsTable, QuestionAttemptRecord>
   _answerHistorySelect(int limit) {
-    if (limit <= 0) {
-      throw ArgumentError.value(limit, 'limit', 'must be greater than zero');
+    if (limit < 1) {
+      throw RangeError.range(limit, 1, null, 'limit');
     }
 
     return _database.select(_database.questionAttemptRecords)

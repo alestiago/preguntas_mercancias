@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test_kit/flutter_test_kit.dart';
 import 'package:quiz_app/src/settings/bloc/settings_bloc.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 
@@ -23,12 +24,12 @@ void main() {
   group('SettingsBloc', () {
     FakeSettingsStore? settingsStore;
 
-    tearDown(() => settingsStore?.close());
-
     blocTest<SettingsBloc, SettingsState>(
       'loads the persisted answer shuffle preference',
       setUp: () {
-        settingsStore = FakeSettingsStore(answerShuffleEnabled: false);
+        settingsStore = FakeSettingsStore.closedAfterTest(
+          answerShuffleEnabled: false,
+        );
       },
       build: () => SettingsBloc(settingsStore: settingsStore!),
       expect: () => [
@@ -43,7 +44,7 @@ void main() {
     blocTest<SettingsBloc, SettingsState>(
       'persists answer shuffle toggles',
       setUp: () {
-        settingsStore = FakeSettingsStore();
+        settingsStore = FakeSettingsStore.closedAfterTest();
       },
       build: () => SettingsBloc(settingsStore: settingsStore!),
       act: (bloc) async {
@@ -70,7 +71,7 @@ void main() {
     blocTest<SettingsBloc, SettingsState>(
       'reflects changes made outside the bloc',
       setUp: () {
-        settingsStore = FakeSettingsStore();
+        settingsStore = FakeSettingsStore.closedAfterTest();
       },
       build: () => SettingsBloc(settingsStore: settingsStore!),
       seed: () => const SettingsLoaded(answerShuffleEnabled: true),
@@ -95,15 +96,15 @@ void main() {
       bloc.add(const AnswerShuffleToggled(false));
       bloc.add(const AnswerShuffleToggled(true));
 
-      await _waitUntil(() => controlledStore.writeCalls.length == 1);
+      await waitUntil(() => controlledStore.writeCalls.length == 1);
       expect(controlledStore.writeCalls, [false]);
 
       controlledStore.completeWrite(0);
-      await _waitUntil(() => controlledStore.writeCalls.length == 2);
+      await waitUntil(() => controlledStore.writeCalls.length == 2);
       expect(controlledStore.writeCalls, [false, true]);
 
       controlledStore.completeWrite(1);
-      await _waitUntil(
+      await waitUntil(
         () => bloc.state is SettingsLoaded && bloc.state.answerShuffleEnabled,
       );
 
@@ -118,7 +119,7 @@ void main() {
         await watchOnlyStore.close();
       });
 
-      await _waitUntil(() => bloc.state is SettingsLoaded);
+      await waitUntil(() => bloc.state is SettingsLoaded);
 
       expect(bloc.state.answerShuffleEnabled, isFalse);
     });
@@ -130,24 +131,23 @@ void main() {
         await bloc.close();
         await observedStore.close();
       });
-      await _waitUntil(() => bloc.state is SettingsLoaded);
+      await waitUntil(() => bloc.state is SettingsLoaded);
 
-      final failureFuture = bloc.stream
-          .where((state) => state is SettingsLoadFailure)
-          .cast<SettingsLoadFailure>()
-          .first
-          .timeout(const Duration(seconds: 2));
+      final failureFuture = firstWithin(
+        bloc.stream,
+        (state) => state is SettingsLoadFailure,
+      );
       final error = StateError('Settings watch failed.');
       observedStore.emitError(error);
 
-      expect((await failureFuture).error, error);
+      expect(await failureFuture, SettingsLoadFailure(error));
     });
 
     test('closing the bloc cancels its settings observation', () async {
       final observedStore = _TrackedSettingsStore();
       final bloc = SettingsBloc(settingsStore: observedStore);
 
-      await _waitUntil(() => bloc.state is SettingsLoaded);
+      await waitUntil(() => bloc.state is SettingsLoaded);
       await bloc.close();
 
       expect(observedStore.watchCancellationCount, 1);
@@ -158,7 +158,9 @@ void main() {
       blocTest<SettingsBloc, SettingsState>(
         'loads the persisted onboarding flag',
         setUp: () {
-          settingsStore = FakeSettingsStore(onboardingCompleted: false);
+          settingsStore = FakeSettingsStore.closedAfterTest(
+            onboardingCompleted: false,
+          );
         },
         build: () => SettingsBloc(settingsStore: settingsStore!),
         expect: () => [
@@ -172,7 +174,7 @@ void main() {
       blocTest<SettingsBloc, SettingsState>(
         'treats an unreadable flag as completed',
         setUp: () {
-          settingsStore = FakeSettingsStore()
+          settingsStore = FakeSettingsStore.closedAfterTest()
             ..onboardingLoadError = StateError('read failed');
         },
         build: () => SettingsBloc(settingsStore: settingsStore!),
@@ -188,7 +190,9 @@ void main() {
       blocTest<SettingsBloc, SettingsState>(
         'persists completion and emits it',
         setUp: () {
-          settingsStore = FakeSettingsStore(onboardingCompleted: false);
+          settingsStore = FakeSettingsStore.closedAfterTest(
+            onboardingCompleted: false,
+          );
         },
         build: () => SettingsBloc(settingsStore: settingsStore!),
         act: (bloc) async {
@@ -213,8 +217,9 @@ void main() {
       blocTest<SettingsBloc, SettingsState>(
         'still emits completion when the write fails',
         setUp: () {
-          settingsStore = FakeSettingsStore(onboardingCompleted: false)
-            ..onboardingWriteError = StateError('write failed');
+          settingsStore = FakeSettingsStore.closedAfterTest(
+            onboardingCompleted: false,
+          )..onboardingWriteError = StateError('write failed');
         },
         build: () => SettingsBloc(settingsStore: settingsStore!),
         act: (bloc) async {
@@ -240,7 +245,9 @@ void main() {
       blocTest<SettingsBloc, SettingsState>(
         'keeps completion when answer shuffle changes later',
         setUp: () {
-          settingsStore = FakeSettingsStore(onboardingCompleted: false);
+          settingsStore = FakeSettingsStore.closedAfterTest(
+            onboardingCompleted: false,
+          );
         },
         build: () => SettingsBloc(settingsStore: settingsStore!),
         act: (bloc) async {
@@ -259,16 +266,6 @@ void main() {
       );
     });
   });
-}
-
-Future<void> _waitUntil(bool Function() predicate) async {
-  final deadline = DateTime.now().add(const Duration(seconds: 2));
-  while (!predicate()) {
-    if (DateTime.now().isAfter(deadline)) {
-      throw TestFailure('Timed out waiting for a test condition.');
-    }
-    await Future<void>.delayed(Duration.zero);
-  }
 }
 
 final class _ControlledSettingsStore implements SettingsStore {

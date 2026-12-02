@@ -65,9 +65,7 @@ void main() {
         answers: SessionAnswers(
           selectedOptionsByQuestionCode: {
             correct.code: correct.correctOption,
-            incorrect.code: QuestionOption.values.firstWhere(
-              (option) => option != incorrect.correctOption,
-            ),
+            incorrect.code: wrongOptionFor(incorrect),
           },
           correctAttemptCount: 1,
           incorrectAttemptCount: 1,

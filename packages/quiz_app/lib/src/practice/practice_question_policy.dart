@@ -57,7 +57,6 @@ final class PracticeQuestionSummary extends Equatable {
 
   @override
   List<Object?> get props => [
-    PracticeQuestionSummary,
     totalCount,
     masteredCount,
     needsReviewCount,

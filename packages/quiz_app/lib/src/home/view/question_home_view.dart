@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_questions/quiz_questions.dart';
@@ -31,14 +32,14 @@ class QuestionHomeView extends StatelessWidget {
           appBar: AppBar(
             title: Text(context.read<QuizAppConfiguration>().title),
             actions: [
-              if (state case HomeLoaded loadedState)
+              if (state case AsyncData(value: final home))
                 IconButton(
                   key: const ValueKey('answer-history-button'),
                   tooltip: localizations.answerHistoryTitle,
-                  onPressed: () => _openAnswerHistory(context, loadedState),
+                  onPressed: () => _openAnswerHistory(context, home),
                   icon: const Icon(Icons.history),
                 ),
-              if (state is HomeLoaded)
+              if (state is AsyncData<HomeData>)
                 IconButton(
                   key: const ValueKey('settings-button'),
                   tooltip: localizations.settingsTitle,
@@ -49,27 +50,31 @@ class QuestionHomeView extends StatelessWidget {
           ),
           body: SafeArea(
             child: switch (state) {
-              HomeLoading() => const AppLoadingIndicator(),
-              HomeLoadFailure() => LoadFailurePanel(
+              AsyncLoading() => const AppLoadingIndicator(),
+              AsyncFailure() => LoadFailurePanel(
                 message: Text(localizations.homeLoadFailure),
                 onRetry: () {
                   context.read<HomeBloc>().add(const HomeRetried());
                 },
               ),
-              HomeLoaded loadedState => _HomeContent(
-                state: loadedState,
+              AsyncData(value: final home) => _HomeContent(
+                state: home,
                 onStartSimulacroPractice: () =>
-                    _openSimulacroPractice(context, loadedState),
-                onStartReviewPractice: () =>
-                    _openReviewPractice(context, loadedState),
+                    _openSimulacroPractice(context, home),
+                onStartReviewPractice: () => _openReviewPractice(context, home),
                 onStartPendingPractice: () =>
-                    _openPendingPractice(context, loadedState),
+                    _openPendingPractice(context, home),
               ),
             },
           ),
         );
       },
     );
+  }
+
+  /// Whether a session started now shuffles its answers.
+  bool _shuffleAnswers(BuildContext context) {
+    return context.read<SettingsBloc>().state.answerShuffleEnabled;
   }
 
   void _openSettings(BuildContext context) {
@@ -80,17 +85,12 @@ class QuestionHomeView extends StatelessWidget {
     AppNavigator.push<void>(context, QuestionPracticePage(launch: launch));
   }
 
-  void _openAnswerHistory(BuildContext context, HomeLoaded state) {
+  void _openAnswerHistory(BuildContext context, HomeData state) {
     AppNavigator.push<void>(context, AnswerHistoryPage(catalog: state.catalog));
   }
 
-  void _openSimulacroPractice(BuildContext context, HomeLoaded state) {
+  void _openSimulacroPractice(BuildContext context, HomeData state) {
     final exam = context.read<QuizAppConfiguration>().mainExam;
-    final shuffleAnswers = context
-        .read<SettingsBloc>()
-        .state
-        .answerShuffleEnabled;
-
     _openPractice(
       context,
       practiceLaunchFactory.simulacro(
@@ -100,36 +100,27 @@ class QuestionHomeView extends StatelessWidget {
           state.catalog,
           random: context.read<Random>(),
         ),
-        shuffleAnswers: shuffleAnswers,
+        shuffleAnswers: _shuffleAnswers(context),
       ),
     );
   }
 
-  void _openReviewPractice(BuildContext context, HomeLoaded state) {
-    final shuffleAnswers = context
-        .read<SettingsBloc>()
-        .state
-        .answerShuffleEnabled;
-
+  void _openReviewPractice(BuildContext context, HomeData state) {
     _openPractice(
       context,
       practiceLaunchFactory.review(
         catalog: state.catalog,
-        shuffleAnswers: shuffleAnswers,
+        shuffleAnswers: _shuffleAnswers(context),
       ),
     );
   }
 
-  void _openPendingPractice(BuildContext context, HomeLoaded state) {
-    final shuffleAnswers = context
-        .read<SettingsBloc>()
-        .state
-        .answerShuffleEnabled;
+  void _openPendingPractice(BuildContext context, HomeData state) {
     _openPractice(
       context,
       practiceLaunchFactory.pending(
         catalog: state.catalog,
-        shuffleAnswers: shuffleAnswers,
+        shuffleAnswers: _shuffleAnswers(context),
         options: PendingPracticeOptions(
           initialQuestionCount: state.unansweredQuestionCount,
           initialQuestionCountsBySection: state.pendingQuestionCountsBySection,
@@ -147,7 +138,7 @@ class _HomeContent extends StatelessWidget {
     required this.onStartPendingPractice,
   });
 
-  final HomeLoaded state;
+  final HomeData state;
   final VoidCallback onStartSimulacroPractice;
   final VoidCallback onStartReviewPractice;
   final VoidCallback onStartPendingPractice;

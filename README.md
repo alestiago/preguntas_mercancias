@@ -74,6 +74,7 @@ ship the same copies; the gate checks it.
 | [`packages/pm_questions_bank/`](packages/pm_questions_bank/) | Mercancías questions: sources, compiled assets, and manifest |
 | [`packages/scs_enfermero_questions_bank/`](packages/scs_enfermero_questions_bank/) | SCS nursing questions: sources, compiled assets, and manifest |
 | [`packages/ui_kit/`](packages/ui_kit/) | Design system: theme and generic components |
+| [`packages/dart_kit/`](packages/dart_kit/), [`packages/flutter_kit/`](packages/flutter_kit/) | Generic utilities that know nothing about quizzes: pure Dart (`AsyncState`, future cache, load generations) and Flutter (`BuildContext` helpers) |
 | [`packages/quiz_persistence/`](packages/quiz_persistence/) | Drift-backed attempts/progress and shared-preferences settings |
 | [`docs/decisions/`](docs/decisions/) | ADRs (behavioral and persistence decisions) and the decision log |
 | [`docs/performance/`](docs/performance/) | Reproducible measurements supporting scaling changes |

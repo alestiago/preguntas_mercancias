@@ -4,10 +4,10 @@ import 'package:quiz_questions/quiz_questions.dart';
 
 void main() {
   testWidgets('moves through onboarding, practice and an exam', (tester) async {
-    final progressStore = FakeQuestionProgressStore();
-    final settingsStore = FakeSettingsStore(answerShuffleEnabled: false);
-    addTearDown(progressStore.close);
-    addTearDown(settingsStore.close);
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final settingsStore = FakeSettingsStore.closedAfterTest(
+      answerShuffleEnabled: false,
+    );
     await tester.pumpApp(
       loadQuestions: (_) async => buildHomeQuestions(),
       questionProgressStore: progressStore,

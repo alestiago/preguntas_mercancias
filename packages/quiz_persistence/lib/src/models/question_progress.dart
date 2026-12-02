@@ -28,7 +28,6 @@ final class QuestionProgress extends Equatable {
 
   @override
   List<Object?> get props => [
-    QuestionProgress,
     questionCode,
     section,
     lastSelectedOption,

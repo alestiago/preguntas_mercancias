@@ -230,9 +230,7 @@ QuestionProgress _progress(
     section: question.section,
     lastSelectedOption: lastAnswerWasCorrect
         ? question.correctOption
-        : QuestionOption.values.firstWhere(
-            (option) => option != question.correctOption,
-          ),
+        : wrongOptionFor(question),
     correctOption: question.correctOption,
     lastAnswerWasCorrect: lastAnswerWasCorrect,
     attempts: correctAttempts + incorrectAttempts,

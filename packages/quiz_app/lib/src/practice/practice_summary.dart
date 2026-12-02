@@ -91,11 +91,5 @@ final class PracticeSummary extends Equatable {
   }
 
   @override
-  List<Object?> get props => [
-    PracticeSummary,
-    sessionQuestions,
-    answers,
-    elapsedTime,
-    scoring,
-  ];
+  List<Object?> get props => [sessionQuestions, answers, elapsedTime, scoring];
 }

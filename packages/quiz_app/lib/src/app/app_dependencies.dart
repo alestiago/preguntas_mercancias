@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:dart_kit/dart_kit.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 
 import '../questions/load_questions.dart';
@@ -12,7 +13,7 @@ final class AppDependencies {
     required this.settingsStore,
     required LoadQuestionCatalog loadQuestionCatalog,
     Random? random,
-  }) : loadQuestionCatalog = cacheQuestionCatalog(loadQuestionCatalog),
+  }) : loadQuestionCatalog = cacheSuccessfulFuture(loadQuestionCatalog),
        random = random ?? Random();
 
   /// Opens the stores and the question bank of [configuration].

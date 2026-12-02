@@ -9,10 +9,10 @@ void main() {
   testWidgets('shows version, persists shuffle, and resets progress', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore();
-    addTearDown(progressStore.close);
-    final settingsStore = FakeSettingsStore(onboardingCompleted: true);
-    addTearDown(settingsStore.close);
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final settingsStore = FakeSettingsStore.closedAfterTest(
+      onboardingCompleted: true,
+    );
     await progressStore.recordAnswer(
       QuestionAnswerRecord(
         questionCode: '1A01001',

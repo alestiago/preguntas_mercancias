@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:bloc_test/bloc_test.dart';
+import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test_kit/flutter_test_kit.dart';
 import 'package:quiz_app/src/home/bloc/home_bloc.dart';
 import 'package:quiz_app/src/practice/practice_launch.dart';
 import 'package:quiz_app/src/practice/practice_session_config.dart';
@@ -16,10 +18,8 @@ void main() {
     late FakeQuestionProgressStore progressStore;
 
     setUp(() {
-      progressStore = FakeQuestionProgressStore();
+      progressStore = FakeQuestionProgressStore.closedAfterTest();
     });
-
-    tearDown(() => progressStore.close());
 
     blocTest<HomeBloc, HomeState>(
       'loads overall progress counts from the question bank and store',
@@ -47,28 +47,30 @@ void main() {
       ),
       act: (bloc) => bloc.add(const HomeStarted()),
       expect: () => [
-        isA<HomeLoading>(),
-        isA<HomeLoaded>()
-            .having(
-              (state) => state.totalQuestionCount,
-              'total question count',
-              3,
-            )
-            .having(
-              (state) => state.correctQuestionCount,
-              'correct question count',
-              1,
-            )
-            .having(
-              (state) => state.incorrectQuestionCount,
-              'incorrect question count',
-              1,
-            )
-            .having(
-              (state) => state.unansweredQuestionCount,
-              'unanswered question count',
-              1,
-            ),
+        isA<AsyncLoading<HomeData>>(),
+        _loaded(
+          isA<HomeData>()
+              .having(
+                (state) => state.totalQuestionCount,
+                'total question count',
+                3,
+              )
+              .having(
+                (state) => state.correctQuestionCount,
+                'correct question count',
+                1,
+              )
+              .having(
+                (state) => state.incorrectQuestionCount,
+                'incorrect question count',
+                1,
+              )
+              .having(
+                (state) => state.unansweredQuestionCount,
+                'unanswered question count',
+                1,
+              ),
+        ),
       ],
     );
 
@@ -117,13 +119,13 @@ void main() {
       expect(refreshed.unansweredQuestionCount, 1);
     });
 
-    test('HomeLoaded is defensively immutable and value comparable', () {
+    test('HomeData is defensively immutable and value comparable', () {
       final questions = buildHomeQuestions();
-      final state = HomeLoaded(
+      final state = HomeData(
         catalog: QuestionCatalog(questions),
         progressSnapshot: const QuestionProgressSnapshot.empty(),
       );
-      final equalState = HomeLoaded(
+      final equalState = HomeData(
         catalog: QuestionCatalog(buildHomeQuestions()),
         progressSnapshot: const QuestionProgressSnapshot.empty(),
       );
@@ -276,23 +278,25 @@ void main() {
       ),
       act: (bloc) => bloc.add(const HomeStarted()),
       expect: () => [
-        isA<HomeLoading>(),
-        isA<HomeLoaded>()
-            .having(
-              (state) => state.correctQuestionCount,
-              'correct question count',
-              1,
-            )
-            .having(
-              (state) => state.incorrectQuestionCount,
-              'incorrect question count',
-              0,
-            )
-            .having(
-              (state) => state.unansweredQuestionCount,
-              'unanswered question count',
-              2,
-            ),
+        isA<AsyncLoading<HomeData>>(),
+        _loaded(
+          isA<HomeData>()
+              .having(
+                (state) => state.correctQuestionCount,
+                'correct question count',
+                1,
+              )
+              .having(
+                (state) => state.incorrectQuestionCount,
+                'incorrect question count',
+                0,
+              )
+              .having(
+                (state) => state.unansweredQuestionCount,
+                'unanswered question count',
+                2,
+              ),
+        ),
       ],
     );
 
@@ -309,9 +313,9 @@ void main() {
       addTearDown(bloc.close);
 
       bloc.add(const HomeStarted());
-      await _waitUntil(() => pendingLoads.length == 1);
+      await waitUntil(() => pendingLoads.length == 1);
       bloc.add(const HomeRetried());
-      await _waitUntil(() => pendingLoads.length == 2);
+      await waitUntil(() => pendingLoads.length == 2);
 
       final latestLoadedFuture = _waitForLoaded(
         bloc,
@@ -324,9 +328,9 @@ void main() {
       await Future<void>.delayed(Duration.zero);
 
       expect(latestLoaded.questions.single.prompt, 'Tercera pregunta');
-      expect((bloc.state as HomeLoaded).questions, hasLength(1));
+      expect(bloc.state.valueOrNull!.questions, hasLength(1));
       expect(
-        (bloc.state as HomeLoaded).questions.single.prompt,
+        bloc.state.valueOrNull!.questions.single.prompt,
         'Tercera pregunta',
       );
     });
@@ -357,15 +361,14 @@ void main() {
       bloc.add(const HomeStarted());
       await loadedFuture;
 
-      final failureFuture = bloc.stream
-          .where((state) => state is HomeLoadFailure)
-          .cast<HomeLoadFailure>()
-          .first
-          .timeout(const Duration(seconds: 2));
+      final failureFuture = firstWithin(
+        bloc.stream,
+        (state) => state is AsyncFailure<HomeData>,
+      );
       final error = StateError('Progress watch failed.');
       progressStore.emitSnapshotError(error);
 
-      expect((await failureFuture).error, error);
+      expect(await failureFuture, AsyncFailure<HomeData>(error));
     });
 
     test('cancels progress observation when closed', () async {
@@ -388,35 +391,30 @@ void main() {
       );
       await Future<void>.delayed(Duration.zero);
 
-      expect(bloc.state, loaded);
+      expect(bloc.state, AsyncData(loaded));
     });
   });
 }
 
-Future<HomeLoaded> _waitForLoaded(
-  HomeBloc bloc, [
-  bool Function(HomeLoaded state)? predicate,
-]) {
-  return bloc.stream
-      .where((state) => state is HomeLoaded)
-      .cast<HomeLoaded>()
-      .firstWhere(predicate ?? (_) => true)
-      .timeout(
-        const Duration(seconds: 2),
-        onTimeout: () => throw TestFailure(
-          'Timed out waiting for HomeLoaded; current state: ${bloc.state}',
-        ),
-      );
+Matcher _loaded(Matcher data) {
+  return isA<AsyncData<HomeData>>().having(
+    (state) => state.value,
+    'value',
+    data,
+  );
 }
 
-Future<void> _waitUntil(bool Function() predicate) async {
-  final deadline = DateTime.now().add(const Duration(seconds: 2));
-  while (!predicate()) {
-    if (DateTime.now().isAfter(deadline)) {
-      throw TestFailure('Timed out waiting for a test condition.');
-    }
-    await Future<void>.delayed(Duration.zero);
-  }
+Future<HomeData> _waitForLoaded(
+  HomeBloc bloc, [
+  bool Function(HomeData data)? predicate,
+]) async {
+  final state = await firstWithin(
+    bloc.stream,
+    (state) =>
+        state is AsyncData<HomeData> && (predicate?.call(state.value) ?? true),
+    describeCurrent: () => bloc.state,
+  );
+  return state.valueOrNull!;
 }
 
 final class _WatchOnlyQuestionProgressStore extends FakeQuestionProgressStore {

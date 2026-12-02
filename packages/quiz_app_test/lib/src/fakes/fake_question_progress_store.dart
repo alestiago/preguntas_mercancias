@@ -1,8 +1,18 @@
 import 'dart:async';
 
+import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 
 class FakeQuestionProgressStore implements QuestionProgressStore {
+  FakeQuestionProgressStore();
+
+  /// A store that is closed when the current test ends.
+  factory FakeQuestionProgressStore.closedAfterTest() {
+    final store = FakeQuestionProgressStore();
+    addTearDown(store.close);
+    return store;
+  }
+
   final Map<String, QuestionProgress> _progressByQuestionCode = {};
   final StreamController<QuestionProgressSnapshot> _controller =
       StreamController<QuestionProgressSnapshot>.broadcast();
@@ -25,8 +35,8 @@ class FakeQuestionProgressStore implements QuestionProgressStore {
   Future<QuestionAnswerHistoryPage> loadAnswerHistory({
     required int limit,
   }) async {
-    if (limit <= 0) {
-      throw ArgumentError.value(limit, 'limit', 'must be greater than zero');
+    if (limit < 1) {
+      throw RangeError.range(limit, 1, null, 'limit');
     }
 
     final indexedAnswers = recordedAnswers.indexed.toList(growable: false)

@@ -20,7 +20,6 @@ final class QuestionAnswerRecord extends Equatable {
 
   @override
   List<Object?> get props => [
-    QuestionAnswerRecord,
     questionCode,
     section,
     selectedOption,

@@ -14,7 +14,7 @@ class HomeProgressSummary extends StatelessWidget {
     required this.onStartPendingPractice,
   });
 
-  final HomeLoaded state;
+  final HomeData state;
   final int examQuestionCount;
   final VoidCallback onStartSimulacroPractice;
   final VoidCallback onStartReviewPractice;
@@ -126,7 +126,7 @@ class _ProgressStats extends StatelessWidget {
     required this.onStartPendingPractice,
   });
 
-  final HomeLoaded state;
+  final HomeData state;
   final int examQuestionCount;
   final VoidCallback onStartSimulacroPractice;
   final VoidCallback onStartReviewPractice;

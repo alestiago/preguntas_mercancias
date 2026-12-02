@@ -9,20 +9,8 @@ final class SessionAnswers extends Equatable {
     int correctAttemptCount = 0,
     int incorrectAttemptCount = 0,
   }) {
-    if (correctAttemptCount < 0) {
-      throw ArgumentError.value(
-        correctAttemptCount,
-        'correctAttemptCount',
-        'Must not be negative.',
-      );
-    }
-    if (incorrectAttemptCount < 0) {
-      throw ArgumentError.value(
-        incorrectAttemptCount,
-        'incorrectAttemptCount',
-        'Must not be negative.',
-      );
-    }
+    RangeError.checkNotNegative(correctAttemptCount, 'correctAttemptCount');
+    RangeError.checkNotNegative(incorrectAttemptCount, 'incorrectAttemptCount');
 
     return SessionAnswers._(
       selectedOptionsByQuestionCode: Map.unmodifiable(
@@ -97,7 +85,6 @@ final class SessionAnswers extends Equatable {
 
   @override
   List<Object?> get props => [
-    SessionAnswers,
     selectedOptionsByQuestionCode,
     correctAttemptCount,
     incorrectAttemptCount,

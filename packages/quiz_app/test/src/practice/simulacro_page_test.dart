@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test_kit/flutter_test_kit.dart';
 import 'package:quiz_app/l10n/app_localizations.dart';
 import 'package:quiz_app/src/app/quiz_app_configuration.dart';
 import 'package:quiz_app/src/practice/practice_launch.dart';
@@ -19,14 +20,10 @@ import 'package:quiz_app_test/quiz_app_test.dart';
 void main() {
   testWidgets('supports a narrow viewport with large text', (tester) async {
     final semantics = tester.ensureSemantics();
-    final progressStore = FakeQuestionProgressStore();
-    addTearDown(progressStore.close);
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    tester.view.physicalSize = const Size(320, 760);
-    tester.view.devicePixelRatio = 1;
-    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    tester.useViewport(
+      const TestViewport('narrow_large_text', Size(320, 760), textScale: 2),
+    );
 
     await _pumpSimulacroPage(
       tester,
@@ -42,9 +39,8 @@ void main() {
   });
 
   testWidgets('starts a thirty-question simulacro', (tester) async {
-    final progressStore = FakeQuestionProgressStore();
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
     final questions = buildSimulacroQuestions();
-    addTearDown(progressStore.close);
     await progressStore.recordAnswer(
       QuestionAnswerRecord(
         questionCode: questions.first.code,
@@ -84,12 +80,9 @@ void main() {
 
   testWidgets('keeps the results for the summary by default', (tester) async {
     final semantics = tester.ensureSemantics();
-    final progressStore = FakeQuestionProgressStore();
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
     final question = buildQuestions().first;
-    final wrongOption = QuestionOption.values.firstWhere(
-      (option) => option != question.correctOption,
-    );
-    addTearDown(progressStore.close);
+    final wrongOption = wrongOptionFor(question);
 
     await _pumpSimulacroPage(
       tester,
@@ -129,12 +122,9 @@ void main() {
   testWidgets('shows each result right away when the exam says so', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore();
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
     final question = buildQuestions().first;
-    final wrongOption = QuestionOption.values.firstWhere(
-      (option) => option != question.correctOption,
-    );
-    addTearDown(progressStore.close);
+    final wrongOption = wrongOptionFor(question);
 
     await _pumpSimulacroPage(
       tester,
@@ -157,9 +147,8 @@ void main() {
   testWidgets('uses the same elapsed time for the live timer and summary', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore();
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
     final sessionClock = _FakePracticeSessionClock(const Duration(seconds: 59));
-    addTearDown(progressStore.close);
 
     await _pumpSimulacroPage(
       tester,
@@ -183,10 +172,9 @@ void main() {
   });
 
   testWidgets('retry keeps the original session clock', (tester) async {
-    final progressStore = FakeQuestionProgressStore();
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
     final sessionClock = _FakePracticeSessionClock(const Duration(seconds: 5));
     var loadCount = 0;
-    addTearDown(progressStore.close);
 
     await _pumpSimulacroPage(
       tester,
@@ -216,8 +204,7 @@ void main() {
   testWidgets('opens navigation drawer and jumps to a question', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore();
-    addTearDown(progressStore.close);
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
 
     await tester.pumpApp(
       loadQuestions: (_) async => buildSimulacroQuestions(),
@@ -246,8 +233,7 @@ void main() {
   testWidgets('exits an unanswered simulacro without confirmation', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore();
-    addTearDown(progressStore.close);
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
 
     await tester.pumpApp(
       loadQuestions: (_) async => buildSimulacroQuestions(),
@@ -263,8 +249,7 @@ void main() {
   });
 
   testWidgets('cancels exiting an answered simulacro', (tester) async {
-    final progressStore = FakeQuestionProgressStore();
-    addTearDown(progressStore.close);
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
 
     await tester.pumpApp(
       loadQuestions: (_) async => buildSimulacroQuestions(),
@@ -291,8 +276,7 @@ void main() {
   });
 
   testWidgets('confirmed exit leaves an answered simulacro', (tester) async {
-    final progressStore = FakeQuestionProgressStore();
-    addTearDown(progressStore.close);
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
 
     await tester.pumpApp(
       loadQuestions: (_) async => buildSimulacroQuestions(),
@@ -315,8 +299,7 @@ void main() {
   testWidgets('system back uses the same answered-exit confirmation', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore();
-    addTearDown(progressStore.close);
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
 
     await tester.pumpApp(
       loadQuestions: (_) async => buildSimulacroQuestions(),
@@ -368,8 +351,7 @@ void main() {
   testWidgets('finishes with skipped questions represented as unanswered', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore();
-    addTearDown(progressStore.close);
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
 
     await tester.pumpApp(
       loadQuestions: (_) async => buildSimulacroQuestions(),

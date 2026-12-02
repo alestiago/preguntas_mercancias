@@ -72,7 +72,8 @@ Smaller choices (the reason for a pattern, a rejected alternative) go in
 - User-facing strings shared by every app go in `app_es.arb`, and those of one app in its configuration. Spanish is the only locale.
 - New widgets in `ui_kit`, and those exposed through a `component_library.dart`, get a Widgetbook use case. Stories mirror the source path, like Dart tests.
 - No abbreviations in new names: `ExamSpecification`, not `ExamSpec`.
-- Tests share helpers through `packages/quiz_app_test` (fakes, fixtures, `QuizAppRobot`) and `packages/flutter_test_kit` (fonts, viewports, screenshots). Add helpers there, not in one package's `test/`.
+- Tests share helpers through `packages/quiz_app_test` (fakes, fixtures, `QuizAppRobot`) and `packages/flutter_test_kit` (fonts, viewports, screenshots, `waitUntil`, `firstWithin`). Add helpers there, not in one package's `test/`.
+- Generic utilities that know nothing about quizzes go in `packages/dart_kit` (pure Dart: `AsyncState`, `cacheSuccessfulFuture`, `LoadGeneration`) or `packages/flutter_kit` (Flutter, not widgets). Widgets go in `ui_kit`.
 - Behavior changes need tests. Run tests in random order (the gate already does).
 
 ## Working in parallel

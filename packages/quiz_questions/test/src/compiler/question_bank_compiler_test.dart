@@ -57,12 +57,10 @@ void main() {
       _manifest,
       rootDirectory: root,
     );
-    final catalog = await QuestionBankLoader(
-      manifest: _manifest,
-      loadString: (key) =>
-          File('${root.path}/${key.replaceFirst('packages/some_bank/', '')}')
-              .readAsString(),
-    ).loadCatalog();
+    final catalog = await loadCompiledQuestionBank(
+      _manifest,
+      rootDirectory: root,
+    );
 
     expect(compilation.questionCounts.values, [2]);
     expect(compilation.unmatchedCodes, isEmpty);

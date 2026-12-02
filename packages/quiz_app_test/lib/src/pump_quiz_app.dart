@@ -22,10 +22,8 @@ extension PumpApp on WidgetTester {
     // Default to an onboarded user so feature journeys start on home. Tests
     // for onboarding pass their own store.
     final resolvedSettingsStore =
-        settingsStore ?? FakeSettingsStore(onboardingCompleted: true);
-    if (settingsStore == null) {
-      addTearDown(resolvedSettingsStore.close);
-    }
+        settingsStore ??
+        FakeSettingsStore.closedAfterTest(onboardingCompleted: true);
 
     await pumpWidget(
       QuizApp(

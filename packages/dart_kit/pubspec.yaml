@@ -1,0 +1,17 @@
+name: dart_kit
+description: Generic pure Dart utilities with no knowledge of quizzes or of any package of this repository.
+version: 0.1.0
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  equatable: ^3.0.0
+  meta: ^1.19.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  test: ^1.31.1

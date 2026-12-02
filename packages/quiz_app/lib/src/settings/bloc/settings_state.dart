@@ -12,9 +12,6 @@ sealed class SettingsState extends Equatable {
 
 final class SettingsLoading extends SettingsState {
   const SettingsLoading();
-
-  @override
-  List<Object?> get props => const [SettingsLoading];
 }
 
 final class SettingsLoadFailure extends SettingsState {
@@ -23,7 +20,7 @@ final class SettingsLoadFailure extends SettingsState {
   final Object error;
 
   @override
-  List<Object?> get props => [SettingsLoadFailure, error];
+  List<Object?> get props => [error];
 }
 
 final class SettingsLoaded extends SettingsState {
@@ -52,9 +49,5 @@ final class SettingsLoaded extends SettingsState {
   }
 
   @override
-  List<Object?> get props => [
-    SettingsLoaded,
-    answerShuffleEnabled,
-    onboardingCompleted,
-  ];
+  List<Object?> get props => [answerShuffleEnabled, onboardingCompleted];
 }

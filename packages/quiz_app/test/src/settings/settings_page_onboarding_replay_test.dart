@@ -15,10 +15,10 @@ void main() {
   late FakeQuestionProgressStore progressStore;
 
   setUp(() {
-    settingsStore = FakeSettingsStore(onboardingCompleted: true);
-    progressStore = FakeQuestionProgressStore();
-    addTearDown(settingsStore.close);
-    addTearDown(progressStore.close);
+    settingsStore = FakeSettingsStore.closedAfterTest(
+      onboardingCompleted: true,
+    );
+    progressStore = FakeQuestionProgressStore.closedAfterTest();
   });
 
   Future<void> pumpSettings(

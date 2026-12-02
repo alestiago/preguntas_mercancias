@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_kit/flutter_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../bloc/practice_bloc.dart';
@@ -46,8 +47,7 @@ class PracticeSessionFooter extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final stackActions =
-            constraints.maxWidth < 360 ||
-            MediaQuery.textScalerOf(context).scale(1) > 1.3;
+            constraints.maxWidth < 360 || context.prefersLargeText;
         if (stackActions) {
           return Column(
             mainAxisSize: MainAxisSize.min,

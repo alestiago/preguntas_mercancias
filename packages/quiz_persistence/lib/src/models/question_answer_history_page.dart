@@ -13,5 +13,5 @@ final class QuestionAnswerHistoryPage extends Equatable {
   final bool hasMore;
 
   @override
-  List<Object?> get props => [QuestionAnswerHistoryPage, answers, hasMore];
+  List<Object?> get props => [answers, hasMore];
 }

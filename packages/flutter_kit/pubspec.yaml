@@ -1,0 +1,18 @@
+name: flutter_kit
+description: Generic Flutter utilities with no knowledge of quizzes, the design system or any package of this repository.
+version: 0.1.0
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter

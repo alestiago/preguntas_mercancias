@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test_kit/flutter_test_kit.dart';
 import 'package:quiz_app/src/history/bloc/answer_history_bloc.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
@@ -19,7 +20,7 @@ void main() {
       await store.close();
     });
 
-    await _waitUntil(() => bloc.state is AnswerHistoryEmpty);
+    await waitUntil(() => bloc.state is AnswerHistoryEmpty);
 
     expect(bloc.state, const AnswerHistoryEmpty());
     expect(store.watchAnswerHistoryCallCount, 1);
@@ -55,7 +56,7 @@ void main() {
       await store.close();
     });
 
-    await _waitUntil(() => bloc.state is AnswerHistoryLoaded);
+    await waitUntil(() => bloc.state is AnswerHistoryLoaded);
     final loaded = bloc.state as AnswerHistoryLoaded;
 
     expect(loaded.sections, hasLength(2));
@@ -88,7 +89,7 @@ void main() {
       await store.close();
     });
 
-    await _waitUntil(() => bloc.state is AnswerHistoryLoaded);
+    await waitUntil(() => bloc.state is AnswerHistoryLoaded);
     final section = (bloc.state as AnswerHistoryLoaded).sections.single;
 
     expect(
@@ -111,11 +112,11 @@ void main() {
       await bloc.close();
       await store.close();
     });
-    await _waitUntil(() => bloc.state is AnswerHistoryEmpty);
+    await waitUntil(() => bloc.state is AnswerHistoryEmpty);
 
     final error = StateError('History failed.');
     store.emitSnapshotError(error);
-    await _waitUntil(() => bloc.state is AnswerHistoryFailure);
+    await waitUntil(() => bloc.state is AnswerHistoryFailure);
 
     expect((bloc.state as AnswerHistoryFailure).error, error);
   });
@@ -130,13 +131,13 @@ void main() {
       await bloc.close();
       await store.close();
     });
-    await _waitUntil(() => bloc.state is AnswerHistoryEmpty);
+    await waitUntil(() => bloc.state is AnswerHistoryEmpty);
 
     store.emitSnapshotError(StateError('History failed.'));
-    await _waitUntil(() => bloc.state is AnswerHistoryFailure);
+    await waitUntil(() => bloc.state is AnswerHistoryFailure);
 
     bloc.add(const AnswerHistoryRetried());
-    await _waitUntil(() => bloc.state is AnswerHistoryEmpty);
+    await waitUntil(() => bloc.state is AnswerHistoryEmpty);
 
     expect(store.watchAnswerHistoryCallCount, 2);
     expect(store.watchLimits, [100, 100]);
@@ -154,7 +155,7 @@ void main() {
       await store.close();
     });
 
-    await _waitUntil(() => bloc.state is AnswerHistoryEmpty);
+    await waitUntil(() => bloc.state is AnswerHistoryEmpty);
 
     expect(bloc.state, const AnswerHistoryEmpty());
   });
@@ -183,7 +184,7 @@ void main() {
       await store.close();
     });
 
-    await _waitUntil(
+    await waitUntil(
       () =>
           bloc.state is AnswerHistoryLoaded &&
           _entryCount(bloc.state as AnswerHistoryLoaded) == 1,
@@ -191,7 +192,7 @@ void main() {
     expect((bloc.state as AnswerHistoryLoaded).hasMore, isTrue);
 
     bloc.add(const AnswerHistoryMoreRequested());
-    await _waitUntil(
+    await waitUntil(
       () =>
           bloc.state is AnswerHistoryLoaded &&
           _entryCount(bloc.state as AnswerHistoryLoaded) == 2,
@@ -215,14 +216,14 @@ void main() {
         pageSize: 1,
       );
 
-      await _waitUntil(() => store.watches.length == 1);
+      await waitUntil(() => store.watches.length == 1);
       final firstWatch = store.watches.single;
       firstWatch.add(_historyPage(questions: [questions.first], hasMore: true));
-      await _waitUntil(() => bloc.state is AnswerHistoryLoaded);
+      await waitUntil(() => bloc.state is AnswerHistoryLoaded);
 
       bloc.add(const AnswerHistoryMoreRequested());
-      await _waitUntil(() => firstWatch.cancellationStarted.isCompleted);
-      await _waitUntil(() => store.watches.length == 2);
+      await waitUntil(() => firstWatch.cancellationStarted.isCompleted);
+      await waitUntil(() => store.watches.length == 2);
 
       expect(firstWatch.allowCancellation.isCompleted, isFalse);
       expect(store.activeWatchCount, 1);
@@ -230,7 +231,7 @@ void main() {
 
       final secondWatch = store.watches.last;
       secondWatch.add(_historyPage(questions: questions, hasMore: false));
-      await _waitUntil(
+      await waitUntil(
         () =>
             bloc.state is AnswerHistoryLoaded &&
             _entryCount(bloc.state as AnswerHistoryLoaded) == 2,
@@ -333,16 +334,6 @@ int _entryCount(AnswerHistoryLoaded state) {
     0,
     (count, section) => count + section.entries.length,
   );
-}
-
-Future<void> _waitUntil(bool Function() predicate) async {
-  final deadline = DateTime.now().add(const Duration(seconds: 2));
-  while (!predicate()) {
-    if (DateTime.now().isAfter(deadline)) {
-      throw TestFailure('Timed out waiting for a test condition.');
-    }
-    await Future<void>.delayed(Duration.zero);
-  }
 }
 
 final class _CountingQuestionProgressStore extends FakeQuestionProgressStore {

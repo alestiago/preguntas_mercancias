@@ -50,9 +50,5 @@ final class SessionQuestions extends Equatable {
   }
 
   @override
-  List<Object?> get props => [
-    SessionQuestions,
-    questions,
-    presentationsByQuestionCode,
-  ];
+  List<Object?> get props => [questions, presentationsByQuestionCode];
 }

@@ -8,6 +8,8 @@ environment:
   sdk: ^3.13.3
 
 workspace:
+  - packages/dart_kit
+  - packages/flutter_kit
   - packages/quiz_questions
   - packages/quiz_persistence
   - packages/pm_questions_bank

@@ -13,7 +13,7 @@ void main() {
   ) async {
     final semantics = tester.ensureSemantics();
     var pendingStarted = false;
-    final state = HomeLoaded(
+    final state = HomeData(
       catalog: QuestionCatalog(buildQuestions()),
       progressSnapshot: const QuestionProgressSnapshot.empty(),
     );

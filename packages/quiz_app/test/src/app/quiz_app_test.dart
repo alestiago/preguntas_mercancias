@@ -15,8 +15,7 @@ const _bank = QuestionBankManifest(
 /// A bank unlike mercancías: one section, no references, a short exam.
 void main() {
   Future<void> pumpSmallBank(WidgetTester tester) async {
-    final progressStore = FakeQuestionProgressStore();
-    addTearDown(progressStore.close);
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
     await tester.pumpApp(
       configuration: buildTestConfiguration(
         questionBank: _bank,

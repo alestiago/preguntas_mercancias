@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:bloc/bloc.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:dart_kit/dart_kit.dart';
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
@@ -45,7 +46,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
   final PracticeLaunch launch;
   final QuestionProgressStore questionProgressStore;
   final Random _answerShuffleRandom;
-  int _sessionGeneration = 0;
+  final _sessions = LoadGeneration();
 
   PracticeSessionConfig get session => launch.config;
 
@@ -65,7 +66,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
       return Future.value();
     }
 
-    final generation = ++_sessionGeneration;
+    final generation = _sessions.start();
     return _load(emit, selectedSection, generation);
   }
 
@@ -80,7 +81,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
       return;
     }
 
-    final generation = _sessionGeneration;
+    final generation = _sessions.current;
     final question = currentState.currentQuestion;
     final answeredState = currentState.copyWith(
       practiceSession: currentState.practiceSession.recordSelection(
@@ -139,7 +140,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
   ) async {
     final generation = switch (event) {
       _PendingRefillRequested(:final sessionGeneration) => sessionGeneration,
-      PendingBatchRetried() => _sessionGeneration,
+      PendingBatchRetried() => _sessions.current,
     };
     if (!_isCurrentSession(generation, emit)) {
       return;
@@ -393,7 +394,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
   bool _isCurrentSession(int generation, Emitter<PracticeState> emit) {
     // Awaited work from an older load is intentionally discarded. Cancellation
     // cannot undo I/O that already started, so generation is the commit guard.
-    return generation == _sessionGeneration && !emit.isDone && !isClosed;
+    return _sessions.isCurrent(generation) && !emit.isDone && !isClosed;
   }
 
   Map<String, QuestionAnswerPresentation> _answerPresentationsFor(
@@ -411,7 +412,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
 
   @override
   Future<void> close() {
-    _sessionGeneration += 1;
+    _sessions.invalidate();
     return super.close();
   }
 }

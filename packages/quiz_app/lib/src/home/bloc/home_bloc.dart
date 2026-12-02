@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
+import 'package:dart_kit/dart_kit.dart';
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
@@ -17,7 +18,7 @@ final class HomeBloc extends Bloc<HomeEvent, HomeState> {
   HomeBloc({
     required this.loadQuestionCatalog,
     required this.questionProgressStore,
-  }) : super(const HomeLoading()) {
+  }) : super(const AsyncLoading()) {
     on<HomeReadRequested>(_onReadRequested, transformer: restartable());
     on<_HomeProgressSnapshotChanged>(_onProgressSnapshotChanged);
     on<_HomeProgressObservationFailed>(_onProgressObservationFailed);
@@ -36,7 +37,7 @@ final class HomeBloc extends Bloc<HomeEvent, HomeState> {
   final LoadQuestionCatalog loadQuestionCatalog;
   final QuestionProgressStore questionProgressStore;
   late final StreamSubscription<QuestionProgressSnapshot> _progressSubscription;
-  int _readGeneration = 0;
+  final _reads = LoadGeneration();
   QuestionCatalog? _catalog;
   QuestionProgressSnapshot? _progressSnapshot;
 
@@ -44,8 +45,7 @@ final class HomeBloc extends Bloc<HomeEvent, HomeState> {
     HomeReadRequested event,
     Emitter<HomeState> emit,
   ) async {
-    final generation = ++_readGeneration;
-    await _loadCatalog(emit, generation);
+    await _loadCatalog(emit, _reads.start());
   }
 
   void _onProgressSnapshotChanged(
@@ -60,14 +60,14 @@ final class HomeBloc extends Bloc<HomeEvent, HomeState> {
     _HomeProgressObservationFailed event,
     Emitter<HomeState> emit,
   ) {
-    _readGeneration += 1;
+    _reads.invalidate();
     _progressSnapshot = null;
-    emit(HomeLoadFailure(event.error));
+    emit(AsyncFailure(event.error));
   }
 
   Future<void> _loadCatalog(Emitter<HomeState> emit, int generation) async {
     _catalog = null;
-    emit(const HomeLoading());
+    emit(const AsyncLoading());
 
     try {
       final catalog = await loadQuestionCatalog();
@@ -78,7 +78,7 @@ final class HomeBloc extends Bloc<HomeEvent, HomeState> {
       _emitLoadedIfReady(emit);
     } catch (error) {
       if (_isCurrentRead(generation, emit)) {
-        emit(HomeLoadFailure(error));
+        emit(AsyncFailure(error));
       }
     }
   }
@@ -90,16 +90,18 @@ final class HomeBloc extends Bloc<HomeEvent, HomeState> {
       return;
     }
 
-    emit(HomeLoaded(catalog: catalog, progressSnapshot: progressSnapshot));
+    emit(
+      AsyncData(HomeData(catalog: catalog, progressSnapshot: progressSnapshot)),
+    );
   }
 
   bool _isCurrentRead(int generation, Emitter<HomeState> emit) {
-    return generation == _readGeneration && !emit.isDone && !isClosed;
+    return _reads.isCurrent(generation) && !emit.isDone && !isClosed;
   }
 
   @override
   Future<void> close() async {
-    _readGeneration += 1;
+    _reads.invalidate();
     await _progressSubscription.cancel();
     return super.close();
   }

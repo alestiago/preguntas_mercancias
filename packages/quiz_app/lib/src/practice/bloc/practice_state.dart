@@ -7,20 +7,17 @@ enum PracticeExitPolicy { allow, confirm, blocked }
 @immutable
 sealed class PendingBatchState extends Equatable {
   const PendingBatchState();
+
+  @override
+  List<Object?> get props => const [];
 }
 
 final class PendingBatchReady extends PendingBatchState {
   const PendingBatchReady();
-
-  @override
-  List<Object?> get props => const [PendingBatchReady];
 }
 
 final class PendingBatchLoading extends PendingBatchState {
   const PendingBatchLoading();
-
-  @override
-  List<Object?> get props => const [PendingBatchLoading];
 }
 
 final class PendingBatchFailure extends PendingBatchState {
@@ -29,14 +26,11 @@ final class PendingBatchFailure extends PendingBatchState {
   final Object error;
 
   @override
-  List<Object?> get props => [PendingBatchFailure, error];
+  List<Object?> get props => [error];
 }
 
 final class PendingBatchExhausted extends PendingBatchState {
   const PendingBatchExhausted();
-
-  @override
-  List<Object?> get props => const [PendingBatchExhausted];
 }
 
 @immutable
@@ -89,7 +83,7 @@ final class PracticeLoading extends PracticeState {
   });
 
   @override
-  List<Object?> get props => [PracticeLoading, ...super.props];
+  List<Object?> get props => [...super.props];
 }
 
 final class PracticeLoadFailure extends PracticeState {
@@ -102,7 +96,7 @@ final class PracticeLoadFailure extends PracticeState {
   final Object error;
 
   @override
-  List<Object?> get props => [PracticeLoadFailure, ...super.props, error];
+  List<Object?> get props => [...super.props, error];
 }
 
 final class PracticeLoaded extends PracticeState {
@@ -232,7 +226,6 @@ final class PracticeLoaded extends PracticeState {
 
   @override
   List<Object?> get props => [
-    PracticeLoaded,
     ...super.props,
     practiceSession,
     isRecordingAnswer,

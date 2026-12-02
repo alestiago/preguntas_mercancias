@@ -94,8 +94,8 @@ pm_check_package_list() {
 # Fails if a package under packages/ depends on one it must not:
 #   - shared packages (quiz_*, ui_kit) may not use a product's (pm_*, scs_*);
 #   - one product's packages may not use another product's;
-#   - generic packages (ui_kit, *_test_kit) may not use any package of this
-#     repository.
+#   - generic packages (ui_kit, dart_kit, flutter_kit, *_test_kit) may not use
+#     any package of this repository.
 # Imports need no check of their own: the depend_on_referenced_packages lint
 # rejects an import that pubspec.yaml does not declare.
 pm_check_boundaries() {
@@ -151,7 +151,7 @@ pm_check_web_runtime() {
 # Packages that know nothing about quizzes, so they depend on no package here.
 pm_is_generic_package() {
   case "$1" in
-    ui_kit | *_test_kit) return 0 ;;
+    ui_kit | dart_kit | flutter_kit | *_test_kit) return 0 ;;
     *) return 1 ;;
   esac
 }

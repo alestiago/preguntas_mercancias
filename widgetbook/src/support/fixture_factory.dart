@@ -39,7 +39,7 @@ abstract final class WidgetbookFixtures {
     );
   }
 
-  static HomeLoaded homeProgress({
+  static HomeData homeProgress({
     required int correctCount,
     required int incorrectCount,
     required int unansweredCount,
@@ -62,7 +62,7 @@ abstract final class WidgetbookFixtures {
       questions.add(question(index: index++));
     }
 
-    return HomeLoaded(
+    return HomeData(
       catalog: QuestionCatalog(questions),
       progressSnapshot: QuestionProgressSnapshot(byQuestionCode: progress),
     );

@@ -23,11 +23,32 @@ void main() {
     expect(settingsStore.closeCallCount, 1);
   });
 
+  test('loads the catalog once, and again after a failure', () async {
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final settingsStore = FakeSettingsStore.closedAfterTest();
+    var loadCount = 0;
+    final catalog = QuestionCatalog(buildQuestions());
+    final dependencies = AppDependencies(
+      questionProgressStore: progressStore,
+      settingsStore: settingsStore,
+      loadQuestionCatalog: () async {
+        loadCount += 1;
+        if (loadCount == 1) {
+          throw StateError('First load failed.');
+        }
+        return catalog;
+      },
+    );
+
+    await expectLater(dependencies.loadQuestionCatalog(), throwsStateError);
+    expect(await dependencies.loadQuestionCatalog(), same(catalog));
+    expect(await dependencies.loadQuestionCatalog(), same(catalog));
+    expect(loadCount, 2);
+  });
+
   testWidgets('the app does not close injected dependencies', (tester) async {
-    final progressStore = FakeQuestionProgressStore();
-    final settingsStore = FakeSettingsStore();
-    addTearDown(progressStore.close);
-    addTearDown(settingsStore.close);
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final settingsStore = FakeSettingsStore.closedAfterTest();
 
     await tester.pumpWidget(
       QuizApp(

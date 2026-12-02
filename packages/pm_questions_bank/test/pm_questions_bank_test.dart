@@ -1,7 +1,5 @@
-import 'dart:io';
-
 import 'package:pm_questions_bank/pm_questions_bank.dart';
-import 'package:quiz_questions/quiz_questions.dart';
+import 'package:quiz_questions/question_compiler.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -16,12 +14,7 @@ void main() {
   });
 
   test('loads every question', () async {
-    final catalog = await QuestionBankLoader(
-      manifest: pmQuestionBank,
-      loadString: (key) =>
-          File(key.replaceFirst('packages/pm_questions_bank/', ''))
-              .readAsString(),
-    ).loadCatalog();
+    final catalog = await loadCompiledQuestionBank(pmQuestionBank);
 
     expect(catalog.questions, hasLength(4475));
     expect(

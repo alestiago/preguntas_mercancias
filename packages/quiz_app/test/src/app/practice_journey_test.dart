@@ -5,8 +5,7 @@ import 'package:quiz_app_test/quiz_app_test.dart';
 
 void main() {
   testWidgets('answers questions and updates home progress', (tester) async {
-    final progressStore = FakeQuestionProgressStore();
-    addTearDown(progressStore.close);
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
 
     await tester.pumpApp(
       loadQuestions: (_) async => buildQuestions(),
