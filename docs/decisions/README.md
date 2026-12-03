@@ -14,6 +14,8 @@ in the same change.
 | [0005](0005-question-domain-boundaries.md) | Accepted | Pure question APIs are isolated from Flutter asset and persistence adapters |
 | [0006](0006-design-system.md) | Accepted | Shared components live in `ui_kit`, take widgets, and have a style and a story |
 | [0007](0007-one-app-many-products.md) | Accepted | Products are thin shells that configure one shared app |
+| [0008](0008-user-configured-simulacros.md) | Accepted | Users configure simulacros through presets; results keep a copy of their settings |
+| [0009](0009-paused-simulacros.md) | Accepted | A simulacro in progress is saved as it goes and can be continued; one per bank |
 
 ## Writing a new ADR
 

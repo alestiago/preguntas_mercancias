@@ -20,7 +20,9 @@ another bank, brand and exam.
   the section selector is hidden.
 - An exam is an `ExamSpecification`. Draw, time limit, scoring and feedback are
   sealed types with only the variants that work, so no bank can ask for a rule
-  that would be ignored. Home offers the first exam of the bank.
+  that would be ignored. Home offers the first exam of the bank. (Since
+  2026-12-03 through the simulacro setup, which offers it first and locked,
+  next to the user's presets: see ADR 0008.)
 - By default an exam keeps the results for its summary (`EndOfExamFeedback`), as
   a real exam does: no colors, score or right answer while it runs, for sight or
   for screen readers. `ImmediateExamFeedback` shows them after each answer, as

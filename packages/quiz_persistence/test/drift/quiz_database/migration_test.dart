@@ -8,6 +8,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 
 import 'generated/schema.dart';
 import 'generated/schema_v1.dart' as v1;
+import 'generated/schema_v2.dart' as v2;
 
 // Schema dumps live in drift_schemas/quiz_database/ and the helpers in
 // generated/ are built from them by tool/regen.sh. See ADR 0004.
@@ -84,7 +85,7 @@ void main() {
     await oldDatabase.close();
 
     final database = QuizDatabase(schema.newConnection());
-    await verifier.migrateAndValidate(database, 2);
+    await verifier.migrateAndValidate(database, latestVersion);
     final store = DriftQuestionProgressStore(database, bankId: 'bank');
     addTearDown(store.close);
 
@@ -103,5 +104,94 @@ void main() {
     expect(progress.incorrectAttempts, 1);
     expect(progress.lastAnsweredAt, answeredAt);
     expect((await store.loadExamResults(limit: 10)).results, isEmpty);
+  });
+
+  test(
+    'keeps exam results as official exams when upgrading from version 2',
+    () async {
+      final startedAt = DateTime(2026, 12, 2, 18);
+      final finishedAt = DateTime(2026, 12, 2, 18, 24);
+      final schema = await verifier.schemaAt(2);
+      final oldDatabase = v2.DatabaseAtV2(schema.newConnection());
+      await oldDatabase
+          .into(oldDatabase.examResultRecords)
+          .insert(
+            v2.ExamResultRecordsCompanion.insert(
+              id: const Value(1),
+              bankId: 'bank',
+              examId: 'simulacro',
+              // Version 2 stores times as seconds since epoch.
+              startedAt: startedAt.millisecondsSinceEpoch ~/ 1000,
+              finishedAt: finishedAt.millisecondsSinceEpoch ~/ 1000,
+              elapsedMilliseconds: 24 * 60 * 1000,
+              correctCount: 1,
+              incorrectCount: 0,
+              unansweredCount: 1,
+              scoreRatio: 0.5,
+            ),
+          );
+      await oldDatabase
+          .into(oldDatabase.examResultQuestionRecords)
+          .insert(
+            v2.ExamResultQuestionRecordsCompanion.insert(
+              examResultId: 1,
+              position: 0,
+              questionCode: '1A01001',
+              section: '1A',
+              selectedOption: const Value('B'),
+              correctOption: 'B',
+            ),
+          );
+      await oldDatabase
+          .into(oldDatabase.examResultQuestionRecords)
+          .insert(
+            v2.ExamResultQuestionRecordsCompanion.insert(
+              examResultId: 1,
+              position: 1,
+              questionCode: '1B01001',
+              section: '1B',
+              correctOption: 'C',
+            ),
+          );
+      await oldDatabase.close();
+
+      final database = QuizDatabase(schema.newConnection());
+      await verifier.migrateAndValidate(database, latestVersion);
+      final store = DriftQuestionProgressStore(database, bankId: 'bank');
+      addTearDown(store.close);
+
+      final result = (await store.loadExamResults(limit: 10)).results.single;
+      expect(result.examId, 'simulacro');
+      expect(result.finishedAt, finishedAt);
+      expect(result.scoreRatio, 0.5);
+      expect(
+        result.settings,
+        const ExamResultSettings(
+          questionCount: 2,
+          feedback: EndOfExamFeedback(),
+        ),
+      );
+      expect(result.settings.isOfficialExam, isTrue);
+      expect(await store.loadExamResultQuestions(1), hasLength(2));
+    },
+  );
+
+  test('starts without presets when upgrading from version 2', () async {
+    final schema = await verifier.schemaAt(2);
+    final database = QuizDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(database, latestVersion);
+    final store = DriftExamPresetStore(
+      database,
+      bankId: 'bank',
+      defaultPresets: const [
+        ExamPreset(id: 'quick', name: 'Rápido', questionCount: 10),
+      ],
+    );
+    addTearDown(store.close);
+
+    // The bank never read its presets, so it gets the default ones.
+    expect((await store.loadPresets()).presets.map((preset) => preset.id), [
+      'quick',
+    ]);
   });
 }

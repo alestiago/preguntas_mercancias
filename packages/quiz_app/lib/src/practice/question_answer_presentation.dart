@@ -45,6 +45,26 @@ final class QuestionAnswerPresentation extends Equatable {
     return QuestionAnswerPresentation._(answers);
   }
 
+  /// The order [savedOrder] that a paused simulacro showed (ADR 0009), or
+  /// null when it doesn't hold each option of [question] once, such as after
+  /// the question changed.
+  static QuestionAnswerPresentation? inSavedOrder(
+    Question question,
+    List<QuestionOption> savedOrder,
+  ) {
+    final answersByOption = {
+      for (final answer in question.answers) answer.option: answer,
+    };
+    if (savedOrder.length != answersByOption.length ||
+        savedOrder.toSet().length != savedOrder.length ||
+        !savedOrder.every(answersByOption.containsKey)) {
+      return null;
+    }
+    return QuestionAnswerPresentation._([
+      for (final option in savedOrder) answersByOption[option]!,
+    ]);
+  }
+
   QuestionAnswerPresentation._(Iterable<QuestionAnswer> answers)
     : answers = List.unmodifiable(answers),
       _displayIndexByOption = _indexAnswersByOption(answers);

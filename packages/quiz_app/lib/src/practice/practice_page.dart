@@ -32,7 +32,12 @@ class _QuestionPracticePageState extends State<QuestionPracticePage> {
   @override
   void initState() {
     super.initState();
-    _sessionClock = widget.sessionClock ?? StopwatchPracticeSessionClock();
+    _sessionClock =
+        widget.sessionClock ??
+        StopwatchPracticeSessionClock(
+          initialElapsed:
+              widget.launch.resumedAttempt?.elapsedTime ?? Duration.zero,
+        );
   }
 
   @override

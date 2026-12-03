@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
+import 'exam_result_settings.dart';
+
 /// A finished exam, saved with the score that was shown when it finished.
 ///
 /// Its questions are stored apart, as [ExamResultQuestionRecord]s, so that a
@@ -9,6 +11,7 @@ final class ExamResultRecord extends Equatable {
   ExamResultRecord({
     required this.id,
     required this.examId,
+    required this.settings,
     required this.startedAt,
     required this.finishedAt,
     required this.elapsedTime,
@@ -29,8 +32,12 @@ final class ExamResultRecord extends Equatable {
   /// The exam session id, which its answers carry as `examSessionId`.
   final int id;
 
-  /// The `ExamSpecification.id` the exam followed.
+  /// The `ExamSpecification.id` the exam followed: the bank's exam, or the
+  /// preset it was built from.
   final String examId;
+
+  /// A copy of the settings the exam followed.
+  final ExamResultSettings settings;
   final DateTime startedAt;
   final DateTime finishedAt;
   final Duration elapsedTime;
@@ -73,6 +80,7 @@ final class ExamResultRecord extends Equatable {
   List<Object?> get props => [
     id,
     examId,
+    settings,
     startedAt,
     finishedAt,
     elapsedTime,

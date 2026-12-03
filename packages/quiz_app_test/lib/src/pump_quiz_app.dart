@@ -17,6 +17,7 @@ extension PumpApp on WidgetTester {
   Future<void> pumpApp({
     required TestQuestionLoader loadQuestions,
     required QuestionProgressStore questionProgressStore,
+    ExamPresetStore? examPresetStore,
     SettingsStore? settingsStore,
     QuestionSearch? questionSearch,
     QuizAppConfiguration? configuration,
@@ -28,6 +29,7 @@ extension PumpApp on WidgetTester {
         configuration: configuration ?? testConfiguration,
         dependencies: testAppDependencies(
           questionProgressStore: questionProgressStore,
+          examPresetStore: examPresetStore,
           settingsStore: settingsStore,
           questionSearch: questionSearch,
           loadQuestionCatalog: () async =>

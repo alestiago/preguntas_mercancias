@@ -9,8 +9,10 @@ import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
 import '../app/widgets/load_failure_panel.dart';
 import '../practice/practice_summary.dart';
+import '../practice/simulacro_origin.dart';
 import '../practice_summary/practice_summary_page.dart';
 import 'cubit/exam_result_cubit.dart';
+import 'exam_result_settings_view.dart';
 
 /// A saved simulacro, shown on the same page as when it finished.
 class ExamResultPage extends StatelessWidget {
@@ -36,7 +38,8 @@ class ExamResultPage extends StatelessWidget {
           AsyncData(value: final summary) => PracticeSummaryPage(
             summary: summary,
             returnDestination: PracticeSummaryReturnDestination.answerHistory,
-            exam: _examOfResult(context, result),
+            exam: examOfResult(context.read<QuizAppConfiguration>(), result),
+            origin: SimulacroOrigin.ofResult(result.settings),
           ),
           AsyncLoading() => const _ExamResultScaffold(
             child: AppLoadingIndicator(),
@@ -51,19 +54,6 @@ class ExamResultPage extends StatelessWidget {
       ),
     );
   }
-}
-
-/// The exam [result] followed, or null if the app no longer has it.
-ExamSpecification? _examOfResult(
-  BuildContext context,
-  ExamResultRecord result,
-) {
-  return context
-      .read<QuizAppConfiguration>()
-      .questionBank
-      .exams
-      .where((exam) => exam.id == result.examId)
-      .firstOrNull;
 }
 
 class _ExamResultScaffold extends StatelessWidget {

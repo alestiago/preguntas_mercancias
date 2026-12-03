@@ -115,6 +115,24 @@ void main() {
       expect(saving.exitPolicy, PracticeExitPolicy.blocked);
     });
 
+    test('keeps moving between questions enabled while an answer is saved, '
+        'so the footer does not flicker', () {
+      // The current question is in the middle, so both ways are open.
+      final questions = [...buildQuestions(), buildLongQuestion()];
+      final saving = _state(
+        questions: questions,
+        currentIndex: 1,
+        selections: {questions[1].code: QuestionOption.a},
+        correctAttempts: 1,
+        isRecordingAnswer: true,
+      );
+
+      expect(saving.primaryAction, PracticePrimaryAction.next);
+      expect(saving.isPrimaryActionEnabled, isTrue);
+      expect(saving.isPreviousActionEnabled, isTrue);
+      expect(saving.exitPolicy, PracticeExitPolicy.blocked);
+    });
+
     test('uses the same confirmation policy for every simulacro exit', () {
       final question = buildQuestions().first;
       final state = _state(

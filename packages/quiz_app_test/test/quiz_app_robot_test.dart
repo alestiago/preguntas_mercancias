@@ -27,11 +27,8 @@ void main() {
     await robot.answer(QuestionOption.a);
     await robot.requestExit();
 
-    expect(
-      find.text('¿Seguro que quieres salir del simulacro?'),
-      findsOneWidget,
-    );
+    expect(find.text('¿Qué quieres hacer con el simulacro?'), findsOneWidget);
     await robot.cancelDialog();
-    expect(find.text('¿Seguro que quieres salir del simulacro?'), findsNothing);
+    expect(find.text('¿Qué quieres hacer con el simulacro?'), findsNothing);
   });
 }

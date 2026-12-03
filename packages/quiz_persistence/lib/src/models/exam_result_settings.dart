@@ -1,0 +1,38 @@
+import 'package:equatable/equatable.dart';
+import 'package:quiz_questions/quiz_questions.dart';
+
+/// A copy of the settings that a saved exam followed (ADR 0008).
+///
+/// It is copied when the exam finishes, so editing or deleting the preset
+/// later doesn't change the result.
+final class ExamResultSettings extends Equatable {
+  const ExamResultSettings({
+    required this.questionCount,
+    required this.feedback,
+    this.presetName,
+    this.searchText,
+  });
+
+  /// The settings of the bank's own [exam], drawn from the whole bank.
+  ExamResultSettings.officialExam(ExamSpecification exam)
+    : this(questionCount: exam.questionCount, feedback: exam.feedback);
+
+  /// The preset's name, or null for the bank's own exam.
+  final String? presetName;
+
+  /// How many questions the settings asked for. The exam may have had fewer,
+  /// when there weren't as many to draw from.
+  final int questionCount;
+  final ExamFeedback feedback;
+
+  /// The search whose matches the questions were drawn from, or null when
+  /// they were drawn from the whole bank.
+  final String? searchText;
+
+  /// Whether the exam was the bank's own, drawn from the whole bank. Only
+  /// these scores are comparable with each other.
+  bool get isOfficialExam => presetName == null && searchText == null;
+
+  @override
+  List<Object?> get props => [presetName, questionCount, feedback, searchText];
+}

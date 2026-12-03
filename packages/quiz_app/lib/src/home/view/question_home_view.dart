@@ -6,14 +6,15 @@ import 'package:ui_kit/ui_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../app/quiz_app_configuration.dart';
 import '../../app/widgets/load_failure_panel.dart';
+import '../../exam_attempts/widgets/pending_simulacro_card.dart';
 import '../../history/history_page.dart';
 import '../../navigation/app_navigator.dart';
 import '../../practice/practice_launch.dart';
 import '../../practice/practice_page.dart';
 import '../../practice/practice_session_config.dart';
-import '../../practice/practice_launches.dart';
 import '../../search/question_search_page.dart';
 import '../../settings/bloc/settings_bloc.dart';
+import '../../simulacro_setup/simulacro_setup_page.dart';
 import '../../settings/settings_page.dart';
 import '../bloc/home_bloc.dart';
 import '../widgets/home_progress_summary.dart';
@@ -103,7 +104,10 @@ class QuestionHomeView extends StatelessWidget {
   }
 
   void _openSimulacroPractice(BuildContext context, HomeData state) {
-    _openPractice(context, newSimulacroLaunch(context, state.catalog));
+    AppNavigator.push<void>(
+      context,
+      SimulacroSetupPage(catalog: state.catalog),
+    );
   }
 
   void _openReviewPractice(BuildContext context, HomeData state) {
@@ -159,6 +163,10 @@ class _HomeContent extends StatelessWidget {
           28,
         ),
         children: [
+          PendingSimulacroSection(
+            catalog: state.catalog,
+            padding: const EdgeInsets.only(bottom: 24),
+          ),
           Text(
             localizations.homeProgressTitle,
             style: textTheme.headlineMedium?.copyWith(

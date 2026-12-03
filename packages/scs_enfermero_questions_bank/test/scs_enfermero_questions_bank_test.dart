@@ -9,6 +9,20 @@ void main() {
     expect(scsEnfermeroQuestionBank.sections.single.code, 'ENF');
   });
 
+  test('ships the simulacro presets a new user starts with', () {
+    // Their ids are stored with the user's presets (ADR 0008).
+    expect(
+      scsEnfermeroQuestionBank.defaultExamPresets.map((preset) => preset.id),
+      ['quick', 'long', 'marathon'],
+    );
+    expect(
+      scsEnfermeroQuestionBank.defaultExamPresets.map(
+        (preset) => preset.questionCount,
+      ),
+      [10, 60, 120],
+    );
+  });
+
   test('loads every question', () async {
     final catalog = await loadCompiledQuestionBank(scsEnfermeroQuestionBank);
 

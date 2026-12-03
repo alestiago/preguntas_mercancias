@@ -60,7 +60,9 @@ the ADR (or add a new one) and its tests in the same change.
 - Every schema change needs a forward migration and a migration test. See [ADR 0004](docs/decisions/0004-persistence-versioning.md).
 - `quiz_*` packages are shared and never depend on `pm_*` or `scs_*` ones, which belong to one product. See [ADR 0005](docs/decisions/0005-question-domain-boundaries.md).
 - Features never ask which app they are in. What differs goes in `QuizAppConfiguration`, and exam rules in `ExamSpecification`. See [ADR 0007](docs/decisions/0007-one-app-many-products.md).
-- Bank IDs, section and question codes, and `storageName` are stored user data. Don't change them after a release.
+- The official exam is fixed; users configure simulacros through presets, and a result keeps a copy of its settings. See [ADR 0008](docs/decisions/0008-user-configured-simulacros.md).
+- A simulacro in progress is saved with each answer and continues exactly where it was; a bank has one at most. See [ADR 0009](docs/decisions/0009-paused-simulacros.md).
+- Bank IDs, section and question codes, preset ids, and `storageName` are stored user data. Don't change them after a release.
 - Reusable components go in `packages/ui_kit`: generic, composed from widgets (even text), with an `AppFooStyle` and a story. Read [its CLAUDE.md](packages/ui_kit/CLAUDE.md) first. See [ADR 0006](docs/decisions/0006-design-system.md).
 - `quiz_questions` is pure Dart. No Flutter imports. See [ADR 0005](docs/decisions/0005-question-domain-boundaries.md).
 

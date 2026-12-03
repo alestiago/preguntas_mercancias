@@ -49,4 +49,42 @@ void main() {
       QuestionOption.values,
     );
   });
+
+  test('rebuilds the order a paused simulacro showed', () {
+    final question = buildQuestions().first;
+    const savedOrder = [
+      QuestionOption.d,
+      QuestionOption.b,
+      QuestionOption.a,
+      QuestionOption.c,
+    ];
+
+    final presentation = QuestionAnswerPresentation.inSavedOrder(
+      question,
+      savedOrder,
+    )!;
+
+    expect(presentation.answers.map((answer) => answer.option), savedOrder);
+  });
+
+  test('ignores a saved order that no longer fits the question', () {
+    final question = buildQuestions().first;
+
+    expect(
+      QuestionAnswerPresentation.inSavedOrder(question, const [
+        QuestionOption.a,
+        QuestionOption.b,
+      ]),
+      isNull,
+    );
+    expect(
+      QuestionAnswerPresentation.inSavedOrder(question, const [
+        QuestionOption.a,
+        QuestionOption.a,
+        QuestionOption.b,
+        QuestionOption.c,
+      ]),
+      isNull,
+    );
+  });
 }

@@ -270,7 +270,10 @@ void main() {
 
       await robot.openHistory();
 
-      expect(find.text('1/3 (33%)\nTiempo empleado: 24:13'), findsOneWidget);
+      expect(
+        find.text('Examen oficial\n1/3 (33%)\nTiempo empleado: 24:13'),
+        findsOneWidget,
+      );
 
       await robot.openExamResult(result.id);
 
@@ -326,6 +329,93 @@ void main() {
       semantics.dispose();
     });
 
+    testWidgets('leaves other settings out of the score trend', (tester) async {
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
+      final questions = buildSimulacroQuestions();
+      await saveExamResult(
+        progressStore,
+        questions: questions.take(4).toList(),
+        examId: testExam.id,
+        startedAt: DateTime(2026, 12, 1),
+      );
+      await saveExamResult(
+        progressStore,
+        questions: questions.take(10).toList(),
+        examId: 'quick',
+        startedAt: DateTime(2026, 12, 2),
+        settings: const ExamResultSettings(
+          presetName: 'Repaso rápido',
+          questionCount: 10,
+          feedback: ImmediateExamFeedback(),
+          searchText: 'frenos',
+        ),
+      );
+      await saveExamResult(
+        progressStore,
+        questions: questions.take(2).toList(),
+        examId: testExam.id,
+        startedAt: DateTime(2026, 12, 3),
+      );
+      await tester.pumpApp(
+        loadQuestions: (_) async => questions,
+        questionProgressStore: progressStore,
+      );
+      final semantics = tester.ensureSemantics();
+
+      await QuizAppRobot(tester).openHistory();
+
+      expect(
+        find.bySemanticsLabel(
+          'Evolución de la nota en los últimos 2 simulacros, '
+          'del más antiguo al más reciente: 25 %, 50 %.',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('Repaso rápido · Búsqueda: «frenos»\n1/10'),
+        findsOneWidget,
+      );
+      semantics.dispose();
+    });
+
+    testWidgets('retakes a preset result with the settings it had', (
+      tester,
+    ) async {
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
+      final questions = buildSimulacroQuestions();
+      // The preset no longer exists: the result keeps a copy of it.
+      final result = await saveExamResult(
+        progressStore,
+        questions: questions.take(3).toList(),
+        examId: 'custom-1',
+        startedAt: DateTime(2026, 12, 2, 18),
+        settings: const ExamResultSettings(
+          presetName: 'Mi simulacro',
+          questionCount: 3,
+          feedback: ImmediateExamFeedback(),
+        ),
+      );
+      await tester.pumpApp(
+        loadQuestions: (_) async => questions,
+        questionProgressStore: progressStore,
+      );
+      final robot = QuizAppRobot(tester);
+
+      await robot.openHistory();
+      await robot.openExamResult(result.id);
+      await robot.retakeExam();
+
+      expect(find.text('Pregunta 1 de 3'), findsOneWidget);
+      for (var index = 0; index < 3; index += 1) {
+        await robot.answer(QuestionOption.a);
+        await robot.continueSession();
+      }
+
+      final (retake, _) = progressStore.recordedExamResults.last;
+      expect(retake.examId, 'custom-1');
+      expect(retake.settings, result.settings);
+    });
+
     testWidgets('starts a simulacro from the empty tab', (tester) async {
       await tester.pumpApp(
         loadQuestions: (_) async => buildSimulacroQuestions(),
@@ -347,6 +437,8 @@ void main() {
         find.byKey(const ValueKey('exam-history-start-exam-button')),
       );
       await tester.pumpAndSettle();
+      expect(find.text('Nuevo simulacro'), findsOneWidget);
+      await robot.startSimulacro();
 
       expect(find.text('Pregunta 1 de 30'), findsOneWidget);
 

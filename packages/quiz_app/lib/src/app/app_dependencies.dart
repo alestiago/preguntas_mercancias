@@ -11,6 +11,7 @@ import 'quiz_app_configuration.dart';
 final class AppDependencies {
   AppDependencies({
     required this.questionProgressStore,
+    required this.examPresetStore,
     required this.settingsStore,
     required this.questionSearch,
     required LoadQuestionCatalog loadQuestionCatalog,
@@ -22,11 +23,14 @@ final class AppDependencies {
 
   /// Opens the stores and the question bank of [configuration].
   factory AppDependencies.open(QuizAppConfiguration configuration) {
+    final stores = openDriftStores(
+      databaseName: configuration.storageName,
+      bankId: configuration.questionBank.id,
+      defaultExamPresets: configuration.questionBank.defaultExamPresets,
+    );
     return AppDependencies(
-      questionProgressStore: DriftQuestionProgressStore.open(
-        databaseName: configuration.storageName,
-        bankId: configuration.questionBank.id,
-      ),
+      questionProgressStore: stores.questionProgressStore,
+      examPresetStore: stores.examPresetStore,
       settingsStore: SharedPreferencesSettingsStore(
         keyPrefix: configuration.storageName,
       ),
@@ -39,6 +43,7 @@ final class AppDependencies {
   }
 
   final QuestionProgressStore questionProgressStore;
+  final ExamPresetStore examPresetStore;
   final SettingsStore settingsStore;
   final QuestionSearch questionSearch;
   final LoadQuestionCatalog loadQuestionCatalog;
@@ -51,6 +56,7 @@ final class AppDependencies {
   Future<void> close() {
     return _closeFuture ??= Future.wait<void>([
       Future<void>.sync(questionProgressStore.close),
+      Future<void>.sync(examPresetStore.close),
       Future<void>.sync(settingsStore.close),
       Future<void>.sync(questionSearch.close),
     ]);

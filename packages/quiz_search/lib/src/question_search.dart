@@ -20,5 +20,12 @@ abstract interface class QuestionSearch {
   /// An empty query matches nothing.
   Future<QuestionSearchResults> search(QuestionSearchQuery query);
 
+  /// The codes of every question that matches [query], best first, without
+  /// pages or highlights, such as to draw a simulacro from them. The query's
+  /// `limit` and `offset` are ignored.
+  ///
+  /// An empty query matches nothing.
+  Future<List<String>> findAllCodes(QuestionSearchQuery query);
+
   Future<void> close();
 }

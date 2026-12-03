@@ -11,6 +11,7 @@ import 'package:quiz_app/src/practice/practice_session_clock.dart';
 import 'package:quiz_app/src/practice/practice_session_config.dart';
 import 'package:quiz_app/src/practice/practice_summary.dart';
 import 'package:quiz_app/src/practice/session_question_source.dart';
+import 'package:quiz_app/src/practice/simulacro_origin.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
@@ -258,6 +259,43 @@ void main() {
       expect(advanced.currentQuestion.prompt, 'Segunda pregunta');
     });
 
+    test('does not go back while an answer is being recorded', () async {
+      final progressStore = _SlowQuestionProgressStore();
+      addTearDown(progressStore.close);
+      final bloc = _buildPracticeBloc(
+        loadQuestions: (_) async => buildQuestions(),
+        questionProgressStore: progressStore,
+      );
+      addTearDown(bloc.close);
+
+      final loadedFuture = _waitForPracticeState(
+        bloc,
+        (state) => state is PracticeLoaded,
+      );
+      bloc.add(const PracticeStarted());
+      await loadedFuture;
+
+      final secondQuestionFuture = _waitForPracticeState(
+        bloc,
+        (state) => state is PracticeLoaded && state.currentIndex == 1,
+      );
+      bloc.add(const NextQuestionPressed());
+      await secondQuestionFuture;
+
+      final recordingFuture = _waitForPracticeState(
+        bloc,
+        (state) => state is PracticeLoaded && state.isRecordingAnswer,
+      );
+      bloc.add(const AnswerPressed(QuestionOption.b));
+      await recordingFuture;
+
+      bloc.add(const PreviousQuestionPressed());
+      await Future<void>.delayed(Duration.zero);
+
+      expect((bloc.state as PracticeLoaded).currentIndex, 1);
+      progressStore.completePendingRecords();
+    });
+
     test('skips ahead without answering', () async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final bloc = _buildPracticeBloc(
@@ -454,6 +492,39 @@ void main() {
       }
 
       blocTest<PracticeBloc, PracticeState>(
+        'saves a copy of the settings of a preset drawn from a search',
+        build: () => build(
+          session: const PracticeSessionConfig.simulacro(
+            exam: ExamSpecification(
+              id: 'quick',
+              questionCount: 10,
+              feedback: ImmediateExamFeedback(),
+            ),
+            origin: SimulacroOrigin(
+              presetName: 'Repaso rápido',
+              searchText: 'frenos',
+            ),
+          ),
+        ),
+        seed: _answeredLastQuestionState,
+        act: (bloc) => bloc.add(const PracticeFinishRequested()),
+        verify: (bloc) {
+          final (result, _) = noOpProgressStore.recordedExamResults.single;
+          expect(result.examId, 'quick');
+          expect(
+            result.settings,
+            const ExamResultSettings(
+              presetName: 'Repaso rápido',
+              questionCount: 10,
+              feedback: ImmediateExamFeedback(),
+              searchText: 'frenos',
+            ),
+          );
+          expect(result.settings.isOfficialExam, isFalse);
+        },
+      );
+
+      blocTest<PracticeBloc, PracticeState>(
         'saves a finished simulacro with its questions',
         build: build,
         seed: _answeredLastQuestionState,
@@ -466,6 +537,7 @@ void main() {
             ExamResultRecord(
               id: _simulacroStartedAt.microsecondsSinceEpoch,
               examId: testExam.id,
+              settings: ExamResultSettings.officialExam(testExam),
               startedAt: _simulacroStartedAt,
               finishedAt: _simulacroStartedAt,
               elapsedTime: const Duration(minutes: 1, seconds: 1),
@@ -1611,11 +1683,14 @@ final class _SlowQuestionProgressStore extends FakeQuestionProgressStore {
   final List<Completer<void>> _pendingRecords = [];
 
   @override
-  Future<void> recordAnswer(QuestionAnswerRecord answer) async {
+  Future<void> recordAnswer(
+    QuestionAnswerRecord answer, {
+    ExamAttemptRecord? examAttempt,
+  }) async {
     final completer = Completer<void>();
     _pendingRecords.add(completer);
     await completer.future;
-    await super.recordAnswer(answer);
+    await super.recordAnswer(answer, examAttempt: examAttempt);
   }
 
   void completePendingRecords() {

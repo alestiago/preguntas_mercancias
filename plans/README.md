@@ -38,8 +38,11 @@ Rules:
 | [ABSTRACTION_REFACTORING_PLAN.md](ABSTRACTION_REFACTORING_PLAN.md) | active |
 | [EXAM_HISTORY_PLAN.md](EXAM_HISTORY_PLAN.md) | active (all but H03 done) |
 | [QUESTION_EXPLANATIONS_PLAN.md](QUESTION_EXPLANATIONS_PLAN.md) | draft |
+| [SCS_EXPLANATIONS_PLAN.md](SCS_EXPLANATIONS_PLAN.md) | draft |
 | [QUESTION_SEARCH_PLAN.md](QUESTION_SEARCH_PLAN.md) | active (all done but the Android check) |
 | [ONBOARDING_PLAN.md](ONBOARDING_PLAN.md) | active |
 | [WHITE_LABEL_PLAN.md](WHITE_LABEL_PLAN.md) | active |
+| [SIMULACRO_PRESETS_PLAN.md](SIMULACRO_PRESETS_PLAN.md) | active |
+| [PAUSED_SIMULACROS_PLAN.md](PAUSED_SIMULACROS_PLAN.md) | active |
 | [archive/WIDGETBOOK_PLAN.md](archive/WIDGETBOOK_PLAN.md) | done |
 | [../docs/REFACTORING_REVIEW.md](../docs/REFACTORING_REVIEW.md) (R01–R27) | mostly done; see backlog |

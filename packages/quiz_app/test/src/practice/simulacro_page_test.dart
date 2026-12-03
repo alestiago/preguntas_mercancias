@@ -67,8 +67,7 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.tap(find.byKey(const ValueKey('start-simulacro-button')));
-    await tester.pumpAndSettle();
+    await QuizAppRobot(tester).openExam();
 
     expect(find.text('Simulacro'), findsOneWidget);
     expect(find.text('Pregunta 1 de 30'), findsOneWidget);
@@ -276,7 +275,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Tu progreso'), findsOneWidget);
-    expect(find.text('¿Seguro que quieres salir del simulacro?'), findsNothing);
+    expect(find.text('¿Qué quieres hacer con el simulacro?'), findsNothing);
   });
 
   testWidgets('cancels exiting an answered simulacro', (tester) async {
@@ -293,11 +292,9 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('exit-practice-button')));
     await tester.pumpAndSettle();
 
-    expect(
-      find.text('¿Seguro que quieres salir del simulacro?'),
-      findsOneWidget,
-    );
-    expect(find.text('Perderás el progreso de este intento.'), findsOneWidget);
+    expect(find.text('¿Qué quieres hacer con el simulacro?'), findsOneWidget);
+    expect(find.text('Pausar y salir'), findsOneWidget);
+    expect(find.text('Descartar intento'), findsOneWidget);
 
     await tester.tap(find.text('Cancelar'));
     await tester.pumpAndSettle();
@@ -306,7 +303,9 @@ void main() {
     expect(find.text('Pregunta 1 de 30'), findsOneWidget);
   });
 
-  testWidgets('confirmed exit leaves an answered simulacro', (tester) async {
+  testWidgets('pausing leaves an answered simulacro and keeps it', (
+    tester,
+  ) async {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
 
     await tester.pumpApp(
@@ -319,12 +318,38 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('exit-practice-button')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Salir'));
+    await tester.tap(find.text('Pausar y salir'));
     await tester.pumpAndSettle();
 
     expect(find.text('Tu progreso'), findsOneWidget);
-    expect(find.text('Pregunta 1 de 30'), findsNothing);
     expect(find.byKey(const ValueKey('exit-practice-button')), findsNothing);
+    expect(progressStore.examAttempt!.answeredCount, 1);
+    expect(find.text('Simulacro sin terminar'), findsOneWidget);
+  });
+
+  testWidgets('discarding leaves an answered simulacro and deletes it', (
+    tester,
+  ) async {
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+
+    await tester.pumpApp(
+      loadQuestions: (_) async => buildSimulacroQuestions(),
+      questionProgressStore: progressStore,
+    );
+
+    await _startSimulacro(tester);
+    await tester.tap(find.byKey(const ValueKey('answer-A')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('exit-practice-button')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Descartar intento'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Tu progreso'), findsOneWidget);
+    expect(progressStore.examAttempt, isNull);
+    // Its answer still counts for progress.
+    expect(progressStore.recordedAnswers, hasLength(1));
+    expect(find.text('Simulacro sin terminar'), findsNothing);
   });
 
   testWidgets('system back uses the same answered-exit confirmation', (
@@ -343,10 +368,7 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
 
-    expect(
-      find.text('¿Seguro que quieres salir del simulacro?'),
-      findsOneWidget,
-    );
+    expect(find.text('¿Qué quieres hacer con el simulacro?'), findsOneWidget);
 
     await tester.tap(find.text('Cancelar'));
     await tester.pumpAndSettle();
@@ -373,7 +395,7 @@ void main() {
     await tester.pump();
 
     expect(find.text('Pregunta 1 de 30'), findsOneWidget);
-    expect(find.text('¿Seguro que quieres salir del simulacro?'), findsNothing);
+    expect(find.text('¿Qué quieres hacer con el simulacro?'), findsNothing);
 
     progressStore.completePendingRecords();
     await tester.pumpAndSettle();
@@ -428,19 +450,21 @@ void main() {
 }
 
 Future<void> _startSimulacro(WidgetTester tester) async {
-  await tester.tap(find.byKey(const ValueKey('start-simulacro-button')));
-  await tester.pumpAndSettle();
+  await QuizAppRobot(tester).openExam();
 }
 
 final class _SlowQuestionProgressStore extends FakeQuestionProgressStore {
   final List<Completer<void>> _pendingRecords = [];
 
   @override
-  Future<void> recordAnswer(QuestionAnswerRecord answer) async {
+  Future<void> recordAnswer(
+    QuestionAnswerRecord answer, {
+    ExamAttemptRecord? examAttempt,
+  }) async {
     final completer = Completer<void>();
     _pendingRecords.add(completer);
     await completer.future;
-    await super.recordAnswer(answer);
+    await super.recordAnswer(answer, examAttempt: examAttempt);
   }
 
   void completePendingRecords() {

@@ -2,6 +2,8 @@ import 'package:meta/meta.dart';
 import 'package:equatable/equatable.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
+import 'simulacro_origin.dart';
+
 enum PracticeMode {
   standard,
   review,
@@ -105,6 +107,7 @@ final class PracticeSessionConfig extends Equatable {
     this.shuffleAnswers = true,
   }) : mode = PracticeMode.standard,
        exam = null,
+       origin = null,
        pendingOptions = null;
 
   const PracticeSessionConfig.review({
@@ -112,6 +115,7 @@ final class PracticeSessionConfig extends Equatable {
     this.shuffleAnswers = true,
   }) : mode = PracticeMode.review,
        exam = null,
+       origin = null,
        pendingOptions = null;
 
   factory PracticeSessionConfig.pending({
@@ -129,6 +133,7 @@ final class PracticeSessionConfig extends Equatable {
 
   const PracticeSessionConfig.simulacro({
     required ExamSpecification this.exam,
+    SimulacroOrigin this.origin = const SimulacroOrigin.officialExam(),
     this.shuffleAnswers = true,
   }) : mode = PracticeMode.simulacro,
        initialSection = null,
@@ -137,12 +142,14 @@ final class PracticeSessionConfig extends Equatable {
   const PracticeSessionConfig.mistakeReview({this.shuffleAnswers = true})
     : mode = PracticeMode.mistakeReview,
       exam = null,
+      origin = null,
       initialSection = null,
       pendingOptions = null;
 
   const PracticeSessionConfig.singleQuestion({this.shuffleAnswers = true})
     : mode = PracticeMode.singleQuestion,
       exam = null,
+      origin = null,
       initialSection = null,
       pendingOptions = null;
 
@@ -151,12 +158,17 @@ final class PracticeSessionConfig extends Equatable {
     required this.initialSection,
     required this.shuffleAnswers,
     required this.pendingOptions,
-  }) : exam = null;
+  }) : exam = null,
+       origin = null;
 
   final PracticeMode mode;
 
   /// The exam that a simulacro follows. Other modes have none.
   final ExamSpecification? exam;
+
+  /// Where a simulacro's rules and questions came from. Other modes have
+  /// none.
+  final SimulacroOrigin? origin;
 
   /// The initially selected section, or `null` to include every section.
   final String? initialSection;
@@ -232,6 +244,7 @@ final class PracticeSessionConfig extends Equatable {
   List<Object?> get props => [
     mode,
     exam,
+    origin,
     initialSection,
     shuffleAnswers,
     pendingOptions,

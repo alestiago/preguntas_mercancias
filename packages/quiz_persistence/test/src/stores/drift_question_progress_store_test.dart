@@ -246,6 +246,156 @@ void main() {
       expect(history.first.answers, isEmpty);
       expect(history.last.answers.single.questionCode, '1A01001');
     });
+    group('exam attempts', () {
+      ExamAttemptRecord attempt({
+        int id = 1,
+        int currentPosition = 0,
+        QuestionOption? firstSelection,
+      }) {
+        return ExamAttemptRecord(
+          id: id,
+          examId: 'quick',
+          settings: const ExamResultSettings(
+            presetName: 'Repaso rápido',
+            questionCount: 2,
+            feedback: ImmediateExamFeedback(),
+            searchText: 'frenos',
+          ),
+          // Whole seconds: Drift stores times in seconds.
+          startedAt: DateTime(2026, 12, 3, 9),
+          updatedAt: DateTime(2026, 12, 3, 9, 5),
+          elapsedTime: const Duration(minutes: 4, seconds: 30),
+          currentPosition: currentPosition,
+          questions: [
+            ExamAttemptQuestionRecord(
+              questionCode: '1A01001',
+              section: '1A',
+              answerOrder: const [
+                QuestionOption.c,
+                QuestionOption.a,
+                QuestionOption.b,
+                QuestionOption.d,
+              ],
+              selectedOption: firstSelection,
+            ),
+            ExamAttemptQuestionRecord(
+              questionCode: '1B01001',
+              section: '1B',
+              answerOrder: QuestionOption.values,
+            ),
+          ],
+        );
+      }
+
+      QuestionAnswerRecord answer() => QuestionAnswerRecord(
+        questionCode: '1A01001',
+        section: '1A',
+        selectedOption: QuestionOption.a,
+        correctOption: QuestionOption.a,
+        answeredAt: DateTime(2026, 12, 3, 9, 1),
+        examSessionId: 1,
+      );
+
+      test('has none at first', () async {
+        expect(await store.loadExamAttempt(), isNull);
+      });
+
+      test('saves an attempt with an answer, in one transaction', () async {
+        final saved = attempt(firstSelection: QuestionOption.a);
+
+        await store.recordAnswer(answer(), examAttempt: saved);
+
+        expect(await store.loadExamAttempt(), saved);
+        expect((await store.loadAnswerHistory(limit: 10)).answers, [answer()]);
+      });
+
+      test('saving replaces the attempt and any other of the bank', () async {
+        await store.saveExamAttempt(attempt(id: 1));
+        await store.saveExamAttempt(attempt(id: 1, currentPosition: 1));
+        expect((await store.loadExamAttempt())!.currentPosition, 1);
+
+        await store.saveExamAttempt(attempt(id: 2));
+
+        expect((await store.loadExamAttempt())!.id, 2);
+      });
+
+      test('discarding deletes the attempt but keeps its answers', () async {
+        await store.recordAnswer(answer(), examAttempt: attempt());
+
+        await store.discardExamAttempt(2);
+        expect(await store.loadExamAttempt(), isNotNull);
+        await store.discardExamAttempt(1);
+
+        expect(await store.loadExamAttempt(), isNull);
+        expect(
+          (await store.loadAnswerHistory(limit: 10)).answers,
+          hasLength(1),
+        );
+      });
+
+      test('finishing the simulacro deletes its attempt', () async {
+        await store.saveExamAttempt(attempt());
+
+        await store.recordExamResult(
+          ExamResultRecord(
+            id: 1,
+            examId: 'quick',
+            settings: attempt().settings,
+            startedAt: DateTime(2026, 12, 3, 9),
+            finishedAt: DateTime(2026, 12, 3, 9, 10),
+            elapsedTime: const Duration(minutes: 9),
+            correctCount: 0,
+            incorrectCount: 0,
+            unansweredCount: 1,
+            scoreRatio: 0,
+          ),
+          questions: const [
+            ExamResultQuestionRecord(
+              questionCode: '1A01001',
+              section: '1A',
+              selectedOption: null,
+              correctOption: QuestionOption.a,
+            ),
+          ],
+        );
+
+        expect(await store.loadExamAttempt(), isNull);
+      });
+
+      test('clearing progress deletes the attempt', () async {
+        await store.saveExamAttempt(attempt());
+
+        await store.clear();
+
+        expect(await store.loadExamAttempt(), isNull);
+      });
+
+      test('keeps banks apart', () async {
+        final otherStore = DriftQuestionProgressStore(
+          database,
+          bankId: 'other',
+          closeDatabase: () async {},
+        );
+        await store.saveExamAttempt(attempt(id: 1));
+        await otherStore.saveExamAttempt(attempt(id: 2));
+
+        expect((await store.loadExamAttempt())!.id, 1);
+        expect((await otherStore.loadExamAttempt())!.id, 2);
+        await otherStore.discardExamAttempt(1);
+        expect(await store.loadExamAttempt(), isNotNull);
+      });
+
+      test('watching emits the attempt, then every change', () async {
+        final emissions = store.watchExamAttempt().take(3).toList();
+        await pumpEventQueue();
+        await store.saveExamAttempt(attempt());
+        await pumpEventQueue();
+        await store.discardExamAttempt(1);
+
+        expect(await emissions, [null, attempt(), null]);
+      });
+    });
+
     group('exam results', () {
       ExamResultRecord result({
         int id = 1,
@@ -253,10 +403,15 @@ void main() {
         int correctCount = 1,
         int incorrectCount = 1,
         int unansweredCount = 1,
+        ExamResultSettings settings = const ExamResultSettings(
+          questionCount: 30,
+          feedback: EndOfExamFeedback(),
+        ),
       }) {
         return ExamResultRecord(
           id: id,
           examId: 'simulacro',
+          settings: settings,
           startedAt: DateTime(2026, 12, 2, 18),
           finishedAt: finishedAt ?? DateTime(2026, 12, 2, 18, 24),
           elapsedTime: const Duration(minutes: 24, seconds: 13),
@@ -295,6 +450,23 @@ void main() {
         expect(page.results, [result()]);
         expect(page.hasMore, isFalse);
         expect(await store.loadExamResultQuestions(1), questions);
+      });
+
+      test('saves the settings the exam followed', () async {
+        const settings = ExamResultSettings(
+          presetName: 'Repaso rápido',
+          questionCount: 10,
+          feedback: ImmediateExamFeedback(),
+          searchText: 'frenos',
+        );
+        await store.recordExamResult(
+          result(settings: settings),
+          questions: questions,
+        );
+
+        final saved = (await store.loadExamResults(limit: 10)).results.single;
+        expect(saved.settings, settings);
+        expect(saved.settings.isOfficialExam, isFalse);
       });
 
       test('lists results newest finished first, bounded', () async {

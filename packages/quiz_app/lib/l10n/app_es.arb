@@ -118,8 +118,6 @@
     }
   },
   "exitSimulacro": "Salir",
-  "exitSimulacroConfirmationTitle": "¿Seguro que quieres salir del simulacro?",
-  "exitSimulacroConfirmationMessage": "Perderás el progreso de este intento.",
   "correctAnswerFeedbackTitle": "Correcta",
   "incorrectAnswerFeedbackTitle": "Incorrecta",
   "incorrectAnswerVerdict": "Incorrecta · Era la {optionCode}",
@@ -269,8 +267,7 @@
         "type": "int"
       }
     }
-  }
-,
+  },
   "questionSearchTitle": "Buscar preguntas",
   "questionSearchFieldHint": "Palabras, norma o código",
   "questionSearchClear": "Borrar la búsqueda",
@@ -286,5 +283,127 @@
     }
   },
   "questionSearchFailure": "No se pudo completar la búsqueda.",
-  "questionSearchLoadMore": "Cargar más"
+  "questionSearchLoadMore": "Cargar más",
+  "backToSearch": "Volver a la búsqueda",
+  "officialExamName": "Examen oficial",
+  "officialExamLocked": "Como en el examen. No se puede modificar.",
+  "examQuestionCount": "{count, plural, =1{1 pregunta} other{{count} preguntas}}",
+  "@examQuestionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examFeedbackImmediateShort": "corrección al momento",
+  "examFeedbackEndOfExamShort": "corrección al final",
+  "examSettingsSummary": "{questionCount} · {feedback}",
+  "@examSettingsSummary": {
+    "placeholders": {
+      "questionCount": {
+        "type": "String"
+      },
+      "feedback": {
+        "type": "String"
+      }
+    }
+  },
+  "simulacroSetupTitle": "Nuevo simulacro",
+  "simulacroSetupStart": "Empezar",
+  "simulacroSetupSearchSummary": "{count, plural, =1{1 pregunta coincide} other{{count} preguntas coinciden}} con «{text}».",
+  "@simulacroSetupSearchSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "simulacroSetupAllMatches": "Todas las coincidencias",
+  "simulacroSetupNotEnoughQuestions": "No hay suficientes preguntas",
+  "simulacroSectionTitle": "Simulacros",
+  "examPresetsTitle": "Plantillas de simulacro",
+  "examPresetsSubtitle": "Elige cuántas preguntas tiene cada simulacro y cuándo ves si aciertas.",
+  "examPresetsNew": "Nueva plantilla",
+  "examPresetsRestoreDefaults": "Restaurar predeterminadas",
+  "examPresetsRestoreConfirmationTitle": "¿Restaurar las plantillas predeterminadas?",
+  "examPresetsRestoreConfirmationMessage": "Las plantillas que vienen con la app vuelven a ser como eran. Las tuyas se quedan como están.",
+  "examPresetsRestore": "Restaurar",
+  "examPresetsRestored": "Plantillas restauradas.",
+  "examPresetsEmpty": "No tienes plantillas. Crea una o restaura las predeterminadas.",
+  "examPresetsLoadFailure": "No se pudieron cargar las plantillas.",
+  "examPresetsWriteFailure": "No se pudo guardar el cambio.",
+  "examPresetEditorEditTitle": "Editar plantilla",
+  "examPresetNameLabel": "Nombre",
+  "examPresetQuestionCountLabel": "Número de preguntas",
+  "examPresetQuestionCountError": "Escribe un número del 1 al {max}.",
+  "@examPresetQuestionCountError": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "examPresetImmediateFeedbackTitle": "Ver si aciertas en cada pregunta",
+  "examPresetImmediateFeedbackSubtitle": "Si no, lo ves al final, como en el examen.",
+  "examPresetSave": "Guardar",
+  "examPresetDelete": "Borrar plantilla",
+  "examPresetDeleteConfirm": "Borrar",
+  "examPresetDeleteConfirmationTitle": "¿Borrar «{name}»?",
+  "@examPresetDeleteConfirmationTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "examPresetDeleteConfirmationMessage": "Los simulacros que ya hiciste con ella se quedan en el historial.",
+  "questionSearchStartSimulacro": "Simulacro con estos resultados",
+  "examHistorySearchOrigin": "Búsqueda: «{text}»",
+  "@examHistorySearchOrigin": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "exitSimulacroDialogTitle": "¿Qué quieres hacer con el simulacro?",
+  "exitSimulacroDialogMessage": "Si lo pausas, podrás continuarlo más tarde donde lo dejas. Si lo descartas, tus respuestas siguen contando para tu progreso, pero no se guardará en el historial.",
+  "exitSimulacroPause": "Pausar y salir",
+  "exitSimulacroDiscard": "Descartar intento",
+  "pendingSimulacroTitle": "Simulacro sin terminar",
+  "pendingSimulacroProgress": "{answeredCount} de {questionCount} respondidas · {elapsedTime}",
+  "@pendingSimulacroProgress": {
+    "placeholders": {
+      "answeredCount": {
+        "type": "int"
+      },
+      "questionCount": {
+        "type": "int"
+      },
+      "elapsedTime": {
+        "type": "String"
+      }
+    }
+  },
+  "pendingSimulacroResume": "Continuar",
+  "pendingSimulacroDiscard": "Descartar",
+  "pendingSimulacroDiscardConfirmationTitle": "¿Descartar el simulacro sin terminar?",
+  "pendingSimulacroDiscardConfirmationMessage": "Tus respuestas siguen contando para tu progreso, pero el simulacro no se guardará en el historial.",
+  "pendingSimulacroReplaceConfirmationMessage": "Tienes un simulacro a medias ({answeredCount} de {questionCount} respondidas). Si empiezas otro, se descartará.",
+  "@pendingSimulacroReplaceConfirmationMessage": {
+    "placeholders": {
+      "answeredCount": {
+        "type": "int"
+      },
+      "questionCount": {
+        "type": "int"
+      }
+    }
+  },
+  "pendingSimulacroReplaceConfirm": "Descartar y empezar",
+  "pendingSimulacroUnavailable": "Las preguntas de ese simulacro ya no están en el banco, así que se ha descartado.",
+  "examHistoryInProgressTitle": "En curso"
 }

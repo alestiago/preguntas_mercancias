@@ -6,6 +6,7 @@ import 'package:ui_kit/ui_kit.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
+import '../exam_presets/exam_presets_page.dart';
 import '../navigation/app_navigator.dart';
 import '../onboarding/onboarding_page.dart';
 import 'bloc/settings_bloc.dart';
@@ -104,6 +105,22 @@ class _SettingsView extends StatelessWidget {
                       onTap: resetInProgress
                           ? null
                           : () => _confirmResetProgress(context),
+                    ),
+                  ],
+                ),
+                _SettingsSection(
+                  key: const ValueKey('simulacro-section'),
+                  title: Text(localizations.simulacroSectionTitle),
+                  children: [
+                    ListTile(
+                      key: const ValueKey('exam-presets-tile'),
+                      title: Text(localizations.examPresetsTitle),
+                      subtitle: Text(localizations.examPresetsSubtitle),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => AppNavigator.push<void>(
+                        context,
+                        const ExamPresetsPage(),
+                      ),
                     ),
                   ],
                 ),

@@ -4,18 +4,23 @@ import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../practice/format_elapsed_time.dart';
+import '../exam_result_settings_view.dart';
 import '../history_date_time_format.dart';
 import 'exam_score_trend.dart';
 
 class ExamHistoryList extends StatelessWidget {
   const ExamHistoryList({
     super.key,
+    this.header,
     required this.results,
     required this.hasMore,
     required this.isLoadingMore,
     required this.onLoadMore,
     required this.onResultSelected,
   });
+
+  /// Above the list, such as the simulacro in progress.
+  final Widget? header;
 
   final List<ExamResultRecord> results;
   final bool hasMore;
@@ -28,14 +33,21 @@ class ExamHistoryList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // The latest simulacros, oldest first. One alone is no trend.
+    // The latest official simulacros, oldest first: scores of other
+    // settings aren't comparable (ADR 0008). One alone is no trend.
     final trend = [
-      for (final result in results.take(_trendLength).toList().reversed)
+      for (final result
+          in results
+              .where((result) => result.settings.isOfficialExam)
+              .take(_trendLength)
+              .toList()
+              .reversed)
         result.scoreRatio,
     ];
 
     return CustomScrollView(
       slivers: [
+        if (header case final header?) SliverToBoxAdapter(child: header),
         if (trend.length >= 2)
           SliverPadding(
             padding: const EdgeInsetsDirectional.fromSTEB(
@@ -83,7 +95,8 @@ class ExamHistoryList extends StatelessWidget {
   }
 }
 
-/// One finished simulacro: when it ended, its score and the time it took.
+/// One finished simulacro: when it ended, what it was, its score and the
+/// time it took.
 class ExamHistoryTile extends StatelessWidget {
   const ExamHistoryTile({super.key, required this.result, required this.onTap});
 
@@ -107,6 +120,7 @@ class ExamHistoryTile extends StatelessWidget {
       subtitle: Padding(
         padding: const EdgeInsetsDirectional.only(top: 4),
         child: Text(
+          '${describeExamResultSettings(localizations, result.settings)}\n'
           '${localizations.scorePill(result.correctCount, result.questionCount, (result.scoreRatio * 100).round())}\n'
           '${localizations.practiceSummaryElapsedTime(formatElapsedTime(result.elapsedTime))}',
         ),

@@ -19,7 +19,7 @@ export 'src/practice/question_answer_presentation.dart'
 export 'src/practice/widgets/answer_feedback.dart'
     show AnswerReferenceNote, AnswerVerdictBanner;
 export 'src/practice/widgets/exit_practice_button.dart'
-    show ExitPracticeIconButton, showExitPracticeConfirmationDialog;
+    show ExitPracticeIconButton, SimulacroExitChoice, showExitSimulacroDialog;
 export 'src/practice/widgets/practice_progress_divider.dart'
     show PracticeProgressDivider;
 export 'src/practice/widgets/practice_question_header.dart'

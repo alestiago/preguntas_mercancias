@@ -19,7 +19,7 @@ class QuestionSearchPage extends StatelessWidget {
         questionSearch: context.read<QuestionSearch>(),
         catalog: catalog,
       ),
-      child: const QuestionSearchView(),
+      child: QuestionSearchView(catalog: catalog),
     );
   }
 }

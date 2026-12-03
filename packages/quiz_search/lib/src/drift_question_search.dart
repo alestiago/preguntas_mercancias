@@ -112,6 +112,34 @@ final class DriftQuestionSearch implements QuestionSearch {
   }
 
   @override
+  Future<List<String>> findAllCodes(QuestionSearchQuery query) async {
+    final match = query.isEmpty ? null : fts5QueryFor(query.text);
+    if (match == null) {
+      return const [];
+    }
+    await _indexing;
+
+    final sections = query.sections.toList()..sort();
+    final rows = await _database
+        .customSelect(
+          'SELECT code FROM question_search_entries '
+          'WHERE question_search_entries MATCH ? AND bank_id = ? '
+          '${sections.isEmpty ? '' : 'AND section IN (${List.filled(sections.length, '?').join(', ')}) '}'
+          'ORDER BY bm25(question_search_entries, $_columnWeights), rowid',
+          variables: [
+            Variable(match),
+            Variable(bankId),
+            for (final section in sections) Variable(section),
+          ],
+          readsFrom: {_database.questionSearchEntries},
+        )
+        .get();
+    return List.unmodifiable([
+      for (final row in rows) row.read<String>('code'),
+    ]);
+  }
+
+  @override
   Future<void> close() => _database.close();
 }
 

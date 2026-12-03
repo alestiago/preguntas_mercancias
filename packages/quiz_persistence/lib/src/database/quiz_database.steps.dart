@@ -427,8 +427,516 @@ i1.GeneratedColumn<String> _column_28(String aliasedName) =>
       type: i1.DriftSqlType.string,
       $customConstraints: 'NULL',
     );
+
+final class Schema3 extends i0.VersionedSchema {
+  Schema3({required super.database}) : super(version: 3);
+  @override
+  late final List<i1.DatabaseSchemaEntity> entities = [
+    questionProgressRecords,
+    questionAttemptRecords,
+    examResultRecords,
+    examResultQuestionRecords,
+    examPresetRecords,
+    examPresetStates,
+  ];
+  late final Shape0 questionProgressRecords = Shape0(
+    source: i0.VersionedTable(
+      entityName: 'question_progress_records',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(bank_id, question_code)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_4,
+        _column_5,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_10,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape1 questionAttemptRecords = Shape1(
+    source: i0.VersionedTable(
+      entityName: 'question_attempt_records',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_11,
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_12,
+        _column_4,
+        _column_13,
+        _column_14,
+        _column_15,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape4 examResultRecords = Shape4(
+    source: i0.VersionedTable(
+      entityName: 'exam_result_records',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_16,
+        _column_0,
+        _column_17,
+        _column_18,
+        _column_19,
+        _column_20,
+        _column_21,
+        _column_22,
+        _column_23,
+        _column_24,
+        _column_25,
+        _column_29,
+        _column_30,
+        _column_31,
+        _column_32,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape3 examResultQuestionRecords = Shape3(
+    source: i0.VersionedTable(
+      entityName: 'exam_result_question_records',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(exam_result_id, position)'],
+      columns: [
+        _column_26,
+        _column_27,
+        _column_1,
+        _column_2,
+        _column_28,
+        _column_4,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape5 examPresetRecords = Shape5(
+    source: i0.VersionedTable(
+      entityName: 'exam_preset_records',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(bank_id, id)'],
+      columns: [
+        _column_0,
+        _column_33,
+        _column_34,
+        _column_35,
+        _column_31,
+        _column_27,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape6 examPresetStates = Shape6(
+    source: i0.VersionedTable(
+      entityName: 'exam_preset_states',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(bank_id)'],
+      columns: [_column_0, _column_36],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+}
+
+class Shape4 extends i0.VersionedTable {
+  Shape4({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<int> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get bankId =>
+      columnsByName['bank_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get examId =>
+      columnsByName['exam_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get startedAt =>
+      columnsByName['started_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get finishedAt =>
+      columnsByName['finished_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get elapsedMilliseconds =>
+      columnsByName['elapsed_milliseconds']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get correctCount =>
+      columnsByName['correct_count']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get incorrectCount =>
+      columnsByName['incorrect_count']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get unansweredCount =>
+      columnsByName['unanswered_count']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<double> get scoreRatio =>
+      columnsByName['score_ratio']! as i1.GeneratedColumn<double>;
+  i1.GeneratedColumn<int> get passed =>
+      columnsByName['passed']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get presetName =>
+      columnsByName['preset_name']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get requestedQuestionCount =>
+      columnsByName['requested_question_count']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get feedback =>
+      columnsByName['feedback']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get searchText =>
+      columnsByName['search_text']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<String> _column_29(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'preset_name',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL',
+    );
+i1.GeneratedColumn<int> _column_30(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'requested_question_count',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_31(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'feedback',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_32(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'search_text',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL',
+    );
+
+class Shape5 extends i0.VersionedTable {
+  Shape5({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get bankId =>
+      columnsByName['bank_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get name =>
+      columnsByName['name']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get questionCount =>
+      columnsByName['question_count']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get feedback =>
+      columnsByName['feedback']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get position =>
+      columnsByName['position']! as i1.GeneratedColumn<int>;
+}
+
+i1.GeneratedColumn<String> _column_33(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'id',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_34(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'name',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_35(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'question_count',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+
+class Shape6 extends i0.VersionedTable {
+  Shape6({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get bankId =>
+      columnsByName['bank_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get lastUsedId =>
+      columnsByName['last_used_id']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<String> _column_36(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'last_used_id',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL',
+    );
+
+final class Schema4 extends i0.VersionedSchema {
+  Schema4({required super.database}) : super(version: 4);
+  @override
+  late final List<i1.DatabaseSchemaEntity> entities = [
+    questionProgressRecords,
+    questionAttemptRecords,
+    examResultRecords,
+    examResultQuestionRecords,
+    examPresetRecords,
+    examPresetStates,
+    examAttemptRecords,
+    examAttemptQuestionRecords,
+  ];
+  late final Shape0 questionProgressRecords = Shape0(
+    source: i0.VersionedTable(
+      entityName: 'question_progress_records',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(bank_id, question_code)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_4,
+        _column_5,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+        _column_10,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape1 questionAttemptRecords = Shape1(
+    source: i0.VersionedTable(
+      entityName: 'question_attempt_records',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: [],
+      columns: [
+        _column_11,
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_12,
+        _column_4,
+        _column_13,
+        _column_14,
+        _column_15,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape4 examResultRecords = Shape4(
+    source: i0.VersionedTable(
+      entityName: 'exam_result_records',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_16,
+        _column_0,
+        _column_17,
+        _column_18,
+        _column_19,
+        _column_20,
+        _column_21,
+        _column_22,
+        _column_23,
+        _column_24,
+        _column_25,
+        _column_29,
+        _column_30,
+        _column_31,
+        _column_32,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape3 examResultQuestionRecords = Shape3(
+    source: i0.VersionedTable(
+      entityName: 'exam_result_question_records',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(exam_result_id, position)'],
+      columns: [
+        _column_26,
+        _column_27,
+        _column_1,
+        _column_2,
+        _column_28,
+        _column_4,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape5 examPresetRecords = Shape5(
+    source: i0.VersionedTable(
+      entityName: 'exam_preset_records',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(bank_id, id)'],
+      columns: [
+        _column_0,
+        _column_33,
+        _column_34,
+        _column_35,
+        _column_31,
+        _column_27,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape6 examPresetStates = Shape6(
+    source: i0.VersionedTable(
+      entityName: 'exam_preset_states',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(bank_id)'],
+      columns: [_column_0, _column_36],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape7 examAttemptRecords = Shape7(
+    source: i0.VersionedTable(
+      entityName: 'exam_attempt_records',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_16,
+        _column_0,
+        _column_17,
+        _column_29,
+        _column_30,
+        _column_31,
+        _column_32,
+        _column_18,
+        _column_37,
+        _column_20,
+        _column_38,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape8 examAttemptQuestionRecords = Shape8(
+    source: i0.VersionedTable(
+      entityName: 'exam_attempt_question_records',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(exam_attempt_id, position)'],
+      columns: [
+        _column_39,
+        _column_27,
+        _column_1,
+        _column_2,
+        _column_40,
+        _column_28,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+}
+
+class Shape7 extends i0.VersionedTable {
+  Shape7({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<int> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get bankId =>
+      columnsByName['bank_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get examId =>
+      columnsByName['exam_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get presetName =>
+      columnsByName['preset_name']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get requestedQuestionCount =>
+      columnsByName['requested_question_count']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get feedback =>
+      columnsByName['feedback']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get searchText =>
+      columnsByName['search_text']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get startedAt =>
+      columnsByName['started_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get updatedAt =>
+      columnsByName['updated_at']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get elapsedMilliseconds =>
+      columnsByName['elapsed_milliseconds']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get currentPosition =>
+      columnsByName['current_position']! as i1.GeneratedColumn<int>;
+}
+
+i1.GeneratedColumn<int> _column_37(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'updated_at',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_38(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'current_position',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+
+class Shape8 extends i0.VersionedTable {
+  Shape8({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<int> get examAttemptId =>
+      columnsByName['exam_attempt_id']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get position =>
+      columnsByName['position']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get questionCode =>
+      columnsByName['question_code']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get section =>
+      columnsByName['section']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get answerOrder =>
+      columnsByName['answer_order']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get selectedOption =>
+      columnsByName['selected_option']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<int> _column_39(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'exam_attempt_id',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_40(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'answer_order',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
 i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
+  required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
+  required Future<void> Function(i1.Migrator m, Schema4 schema) from3To4,
 }) {
   return (currentVersion, database) async {
     switch (currentVersion) {
@@ -437,6 +945,16 @@ i0.MigrationStepWithVersion migrationSteps({
         final migrator = i1.Migrator(database, schema);
         await from1To2(migrator, schema);
         return 2;
+      case 2:
+        final schema = Schema3(database: database);
+        final migrator = i1.Migrator(database, schema);
+        await from2To3(migrator, schema);
+        return 3;
+      case 3:
+        final schema = Schema4(database: database);
+        final migrator = i1.Migrator(database, schema);
+        await from3To4(migrator, schema);
+        return 4;
       default:
         throw ArgumentError.value('Unknown migration from $currentVersion');
     }
@@ -445,6 +963,12 @@ i0.MigrationStepWithVersion migrationSteps({
 
 i1.OnUpgrade stepByStep({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
+  required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
+  required Future<void> Function(i1.Migrator m, Schema4 schema) from3To4,
 }) => i0.VersionedSchema.stepByStepHelper(
-  step: migrationSteps(from1To2: from1To2),
+  step: migrationSteps(
+    from1To2: from1To2,
+    from2To3: from2To3,
+    from3To4: from3To4,
+  ),
 );

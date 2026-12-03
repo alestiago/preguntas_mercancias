@@ -13,6 +13,19 @@ void main() {
     );
   });
 
+  test('ships the simulacro presets a new user starts with', () {
+    // Their ids are stored with the user's presets (ADR 0008).
+    expect(pmQuestionBank.defaultExamPresets.map((preset) => preset.id), [
+      'quick',
+      'long',
+      'marathon',
+    ]);
+    expect(
+      pmQuestionBank.defaultExamPresets.map((preset) => preset.questionCount),
+      [10, 60, 120],
+    );
+  });
+
   test('loads every question', () async {
     final catalog = await loadCompiledQuestionBank(pmQuestionBank);
 

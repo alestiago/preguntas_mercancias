@@ -24,7 +24,73 @@ final class QuizAppRobot {
 
   Future<void> openReviewPractice() => _tapKey('home-incorrect-stat');
 
-  Future<void> openExam() => _tapKey('start-simulacro-button');
+  /// Starts a simulacro from home, with the option the setup selects (the
+  /// official exam unless another was started last).
+  Future<void> openExam() async {
+    await openSimulacroSetup();
+    await startSimulacro();
+  }
+
+  /// Opens the simulacro setup from home.
+  Future<void> openSimulacroSetup() => _tapKey('start-simulacro-button');
+
+  /// Chooses the option [optionId] (an exam or preset id, or
+  /// `all-matches`) in the open simulacro setup.
+  Future<void> chooseSimulacroOption(String optionId) =>
+      _tapKey('simulacro-option-$optionId');
+
+  /// Starts the simulacro chosen in the open setup.
+  Future<void> startSimulacro() => _tapKey('simulacro-setup-start-button');
+
+  /// Opens the preset editor from the open simulacro setup.
+  Future<void> createPresetFromSimulacroSetup() =>
+      _tapKey('simulacro-setup-new-preset-button');
+
+  /// Opens the simulacro setup with every match of the open search.
+  Future<void> startSimulacroFromSearch() =>
+      _tapKey('question-search-simulacro-button');
+
+  /// Opens the simulacro presets from the open settings.
+  Future<void> openExamPresets() => _tapKey('exam-presets-tile');
+
+  /// Opens the preset [presetId] from the open presets list.
+  Future<void> openExamPreset(String presetId) =>
+      _tapKey('exam-preset-$presetId');
+
+  /// Opens the editor for a new preset from the open presets list.
+  Future<void> createExamPreset() => _tapKey('exam-presets-new-button');
+
+  /// Fills the open preset editor and saves it. Fields left null keep their
+  /// value.
+  Future<void> savePreset({
+    String? name,
+    int? questionCount,
+    bool? immediateFeedback,
+  }) async {
+    if (name != null) {
+      await tester.enterText(
+        find.byKey(const ValueKey('exam-preset-name-field')),
+        name,
+      );
+    }
+    if (questionCount != null) {
+      await tester.enterText(
+        find.byKey(const ValueKey('exam-preset-question-count-field')),
+        '$questionCount',
+      );
+    }
+    if (immediateFeedback != null) {
+      final feedbackSwitch = find.byKey(
+        const ValueKey('exam-preset-feedback-switch'),
+      );
+      if (tester.widget<SwitchListTile>(feedbackSwitch).value !=
+          immediateFeedback) {
+        await _tap(feedbackSwitch);
+      }
+    }
+    await tester.pumpAndSettle();
+    await _tapKey('exam-preset-save-button');
+  }
 
   Future<void> openHistory() => _tapKey('answer-history-button');
 
@@ -70,6 +136,8 @@ final class QuizAppRobot {
       ValueKey(
         _exists('back-to-home-button')
             ? 'back-to-home-button'
+            : _exists('back-to-search-button')
+            ? 'back-to-search-button'
             : 'back-to-answer-history-button',
       ),
     );
@@ -131,9 +199,36 @@ final class QuizAppRobot {
 
   Future<void> closeQuestionNavigator() => _tap(find.byTooltip('Cancelar'));
 
-  /// Asks to leave an exam. A dialog asks to confirm once a question has an
-  /// answer.
+  /// Asks to leave an exam. A dialog asks to pause or discard it once a
+  /// question has an answer.
   Future<void> requestExit() => _tapKey('exit-practice-button');
+
+  /// Leaves the simulacro, keeping it to continue later.
+  Future<void> pauseSimulacro() async {
+    await requestExit();
+    await _tapKey('exit-simulacro-pause-button');
+  }
+
+  /// Leaves the simulacro for good.
+  Future<void> discardSimulacroOnExit() async {
+    await requestExit();
+    await _tapKey('exit-simulacro-discard-button');
+  }
+
+  /// Continues the simulacro in progress from its card (home, setup or
+  /// history).
+  Future<void> resumePendingSimulacro() =>
+      _tapOnTopPage('pending-simulacro-resume-button');
+
+  /// Discards the simulacro in progress from its card, confirming it.
+  Future<void> discardPendingSimulacro() async {
+    await _tapOnTopPage('pending-simulacro-discard-button');
+    await _tapKey('confirm-discard-pending-simulacro-button');
+  }
+
+  /// Confirms discarding the simulacro in progress to start another.
+  Future<void> confirmReplacingPendingSimulacro() =>
+      _tapKey('confirm-replace-pending-simulacro-button');
 
   Future<void> cancelDialog() => _tap(find.text('Cancelar'));
 
@@ -151,6 +246,15 @@ final class QuizAppRobot {
   bool _exists(String key) => find.byKey(ValueKey(key)).evaluate().isNotEmpty;
 
   Future<void> _tapKey(String key) => _tap(find.byKey(ValueKey(key)));
+
+  /// Taps [key] on the page on top: home, below it, may show the same card.
+  ///
+  /// The card is always at the top of its page, so it skips
+  /// `ensureVisible`, which would also scroll the history's tabs sideways.
+  Future<void> _tapOnTopPage(String key) async {
+    await tester.tap(find.byKey(ValueKey(key)).hitTestable().first);
+    await tester.pumpAndSettle();
+  }
 
   Future<void> _tap(Finder finder) async {
     if (finder.evaluate().isEmpty) {

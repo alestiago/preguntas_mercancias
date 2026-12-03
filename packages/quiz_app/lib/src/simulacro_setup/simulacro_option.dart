@@ -1,0 +1,101 @@
+import 'package:equatable/equatable.dart';
+import 'package:meta/meta.dart';
+import 'package:quiz_questions/quiz_questions.dart';
+
+/// One choice of the simulacro setup screen.
+@immutable
+sealed class SimulacroOption extends Equatable {
+  const SimulacroOption({required this.isAvailable});
+
+  /// Identifies the choice, and is saved as the last one used.
+  String get id;
+
+  /// The rules of a simulacro of this choice.
+  ExamSpecification get exam;
+
+  /// The preset name to save with the result, or null for none.
+  String? get presetName;
+
+  /// Whether there are enough questions to draw it.
+  final bool isAvailable;
+
+  /// Whether the next setup should select it again when it was last used.
+  bool get isRemembered;
+}
+
+/// The bank's own exam, which users can't change.
+final class OfficialExamOption extends SimulacroOption {
+  const OfficialExamOption(this.exam, {required super.isAvailable});
+
+  @override
+  final ExamSpecification exam;
+
+  @override
+  String get id => exam.id;
+
+  @override
+  String? get presetName => null;
+
+  @override
+  bool get isRemembered => true;
+
+  @override
+  List<Object?> get props => [exam, isAvailable];
+}
+
+/// A preset the user saved.
+final class PresetOption extends SimulacroOption {
+  const PresetOption(this.preset, {required super.isAvailable});
+
+  final ExamPreset preset;
+
+  @override
+  String get id => preset.id;
+
+  @override
+  ExamSpecification get exam => preset.toExamSpecification();
+
+  @override
+  String? get presetName => preset.name;
+
+  @override
+  bool get isRemembered => true;
+
+  @override
+  List<Object?> get props => [preset, isAvailable];
+}
+
+/// Every question a search matched, in random order, with the other rules of
+/// the bank's exam.
+final class AllMatchesOption extends SimulacroOption {
+  const AllMatchesOption({required this.officialExam, required this.matchCount})
+    : super(isAvailable: matchCount > 0);
+
+  /// Not a preset or exam id: it is never saved as the last one used.
+  static const optionId = 'all-matches';
+
+  final ExamSpecification officialExam;
+  final int matchCount;
+
+  @override
+  String get id => optionId;
+
+  @override
+  ExamSpecification get exam => ExamSpecification(
+    id: officialExam.id,
+    questionCount: matchCount,
+    draw: officialExam.draw,
+    timeLimit: officialExam.timeLimit,
+    scoring: officialExam.scoring,
+    feedback: officialExam.feedback,
+  );
+
+  @override
+  String? get presetName => null;
+
+  @override
+  bool get isRemembered => false;
+
+  @override
+  List<Object?> get props => [officialExam, matchCount];
+}

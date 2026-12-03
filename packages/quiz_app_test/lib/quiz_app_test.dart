@@ -2,9 +2,11 @@
 /// screenshots. For `dev_dependencies` only.
 library;
 
+export 'src/fakes/fake_exam_preset_store.dart';
 export 'src/fakes/fake_question_progress_store.dart';
 export 'src/fakes/fake_question_search.dart';
 export 'src/fakes/fake_settings_store.dart';
+export 'src/fixtures/exam_attempt_fixtures.dart';
 export 'src/fixtures/exam_result_fixtures.dart';
 export 'src/fixtures/question_fixtures.dart';
 export 'src/fixtures/test_configuration.dart';

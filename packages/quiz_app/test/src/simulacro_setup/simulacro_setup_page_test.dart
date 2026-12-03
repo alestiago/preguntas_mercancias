@@ -1,0 +1,209 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:quiz_questions/quiz_questions.dart';
+
+import 'package:quiz_app_test/quiz_app_test.dart';
+
+const _quick = ExamPreset(
+  id: 'quick',
+  name: 'Repaso rápido',
+  questionCount: 2,
+  feedback: ImmediateExamFeedback(),
+);
+const _long = ExamPreset(id: 'long', name: 'Largo', questionCount: 60);
+
+void main() {
+  late FakeQuestionProgressStore progressStore;
+  late FakeExamPresetStore presetStore;
+
+  setUp(() {
+    progressStore = FakeQuestionProgressStore.closedAfterTest();
+    presetStore = FakeExamPresetStore.closedAfterTest(
+      defaultPresets: const [_quick, _long],
+    );
+  });
+
+  Future<QuizAppRobot> pumpApp(WidgetTester tester) async {
+    await tester.pumpApp(
+      loadQuestions: (_) async => buildSimulacroQuestions(),
+      questionProgressStore: progressStore,
+      examPresetStore: presetStore,
+    );
+    return QuizAppRobot(tester);
+  }
+
+  Finder option(String id) => find.byKey(ValueKey('simulacro-option-$id'));
+
+  bool isSelected(WidgetTester tester, String id) => find
+      .descendant(
+        of: option(id),
+        matching: find.byIcon(Icons.radio_button_checked),
+      )
+      .evaluate()
+      .isNotEmpty;
+
+  bool isEnabled(WidgetTester tester, String id) =>
+      tester.widget<ListTile>(option(id)).enabled;
+
+  /// Answers both questions of the quick preset and finishes it.
+  Future<void> finishQuickPreset(QuizAppRobot robot) async {
+    await robot.answer(QuestionOption.a);
+    await robot.continueSession();
+    await robot.answer(QuestionOption.a);
+    await robot.continueSession();
+  }
+
+  testWidgets('offers the official exam first, locked and selected', (
+    tester,
+  ) async {
+    final robot = await pumpApp(tester);
+
+    await robot.openSimulacroSetup();
+
+    expect(find.text('Nuevo simulacro'), findsOneWidget);
+    expect(find.text('Examen oficial'), findsOneWidget);
+    expect(find.text('30 preguntas · corrección al final'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: option('simulacro'),
+        matching: find.byIcon(Icons.lock_outline),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Repaso rápido'), findsOneWidget);
+    expect(find.text('2 preguntas · corrección al momento'), findsOneWidget);
+    expect(
+      tester.getTopLeft(option('simulacro')).dy,
+      lessThan(tester.getTopLeft(option('quick')).dy),
+    );
+    expect(isSelected(tester, 'simulacro'), isTrue);
+
+    await robot.startSimulacro();
+
+    expect(find.text('Pregunta 1 de 30'), findsOneWidget);
+    expect(presetStore.lastUsedId, 'simulacro');
+  });
+
+  testWidgets('starts a preset and saves a copy of its settings', (
+    tester,
+  ) async {
+    final robot = await pumpApp(tester);
+
+    await robot.openSimulacroSetup();
+    await robot.chooseSimulacroOption('quick');
+    await robot.startSimulacro();
+
+    expect(find.text('Pregunta 1 de 2'), findsOneWidget);
+    await finishQuickPreset(robot);
+
+    expect(find.text('Resultado del simulacro'), findsOneWidget);
+    final (result, _) = progressStore.recordedExamResults.single;
+    expect(result.examId, 'quick');
+    expect(
+      result.settings,
+      const ExamResultSettings(
+        presetName: 'Repaso rápido',
+        questionCount: 2,
+        feedback: ImmediateExamFeedback(),
+      ),
+    );
+    expect(presetStore.lastUsedId, 'quick');
+  });
+
+  testWidgets('selects the preset started last', (tester) async {
+    presetStore.lastUsedId = 'long';
+    final robot = await pumpApp(tester);
+
+    await robot.openSimulacroSetup();
+
+    expect(isSelected(tester, 'long'), isTrue);
+    expect(isSelected(tester, 'simulacro'), isFalse);
+  });
+
+  testWidgets('creates a preset and comes back with it selected', (
+    tester,
+  ) async {
+    final robot = await pumpApp(tester);
+
+    await robot.openSimulacroSetup();
+    await robot.createPresetFromSimulacroSetup();
+    expect(find.text('Nueva plantilla'), findsWidgets);
+    await robot.savePreset(name: 'Mini', questionCount: 3);
+
+    expect(find.text('Nuevo simulacro'), findsOneWidget);
+    final created = presetStore.presets.last;
+    expect(created.name, 'Mini');
+    expect(created.id, startsWith(ExamPreset.customIdPrefix));
+    expect(isSelected(tester, created.id), isTrue);
+
+    await robot.startSimulacro();
+
+    expect(find.text('Pregunta 1 de 3'), findsOneWidget);
+  });
+
+  group('from a search', () {
+    Future<QuizAppRobot> openFromSearch(WidgetTester tester) async {
+      final robot = await pumpApp(tester);
+      await robot.openSearch();
+      // The eight questions of section 1A.
+      await robot.searchFor('1A');
+      await robot.startSimulacroFromSearch();
+      return robot;
+    }
+
+    testWidgets('disables what needs more questions than matched', (
+      tester,
+    ) async {
+      await openFromSearch(tester);
+
+      expect(find.text('8 preguntas coinciden con «1A».'), findsOneWidget);
+      expect(isEnabled(tester, 'simulacro'), isFalse);
+      expect(isEnabled(tester, 'long'), isFalse);
+      expect(isEnabled(tester, 'quick'), isTrue);
+      expect(
+        find.descendant(
+          of: option('simulacro'),
+          matching: find.textContaining('No hay suficientes preguntas'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Todas las coincidencias'), findsOneWidget);
+      expect(isSelected(tester, 'all-matches'), isTrue);
+    });
+
+    testWidgets('draws every match, all from the search', (tester) async {
+      final robot = await openFromSearch(tester);
+
+      await robot.startSimulacro();
+
+      expect(find.text('Pregunta 1 de 8'), findsOneWidget);
+      expect(find.textContaining('1A pregunta'), findsOneWidget);
+      // All matches is never remembered as the last one used.
+      expect(presetStore.lastUsedId, isNull);
+    });
+
+    testWidgets('saves the search and goes back to it', (tester) async {
+      final robot = await openFromSearch(tester);
+
+      await robot.chooseSimulacroOption('quick');
+      await robot.startSimulacro();
+      await finishQuickPreset(robot);
+
+      final (result, questions) = progressStore.recordedExamResults.single;
+      expect(result.settings.searchText, '1A');
+      expect(result.settings.presetName, 'Repaso rápido');
+      expect(result.settings.isOfficialExam, isFalse);
+      expect(questions.every((question) => question.section == '1A'), isTrue);
+      expect(find.text('Volver a la búsqueda'), findsOneWidget);
+
+      await robot.leaveSummary();
+
+      expect(find.widgetWithText(TextField, '1A'), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('question-search-simulacro-button')),
+        findsOneWidget,
+      );
+    });
+  });
+}

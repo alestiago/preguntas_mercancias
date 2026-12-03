@@ -5,16 +5,19 @@ import 'practice_summary.dart';
 
 /// Saved exams, converted to and from [PracticeSummary].
 extension PracticeSummaryExamResult on PracticeSummary {
-  /// The record that saves this summary as the result of the exam [examId].
+  /// The record that saves this summary as the result of the exam [examId],
+  /// with a copy of the [settings] it followed.
   ExamResultRecord toExamResultRecord({
     required int examSessionId,
     required String examId,
+    required ExamResultSettings settings,
     required DateTime startedAt,
     required DateTime finishedAt,
   }) {
     return ExamResultRecord(
       id: examSessionId,
       examId: examId,
+      settings: settings,
       startedAt: startedAt,
       finishedAt: finishedAt,
       elapsedTime: elapsedTime,

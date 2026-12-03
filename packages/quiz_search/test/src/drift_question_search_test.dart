@@ -153,6 +153,41 @@ void main() {
       );
     });
 
+    test('finds every matching code, best first, without pages', () async {
+      final codes = await search.findAllCodes(
+        QuestionSearchQuery(text: 'art', limit: 1, offset: 2),
+      );
+      final pages = await search.search(
+        QuestionSearchQuery(text: 'art', limit: 50),
+      );
+
+      expect(codes, hasLength(4));
+      expect(codes, [for (final hit in pages.hits) hit.questionCode]);
+    });
+
+    test('finds every code only in the given sections', () async {
+      expect(
+        await search.findAllCodes(
+          QuestionSearchQuery(text: 'ley', sections: {'1B'}),
+        ),
+        unorderedEquals(['1B02001', '1B02002']),
+      );
+      expect(
+        await search.findAllCodes(
+          QuestionSearchQuery(text: 'ley', sections: {'1A'}),
+        ),
+        isEmpty,
+      );
+    });
+
+    test('finds no codes for empty or one-character text', () async {
+      expect(await search.findAllCodes(QuestionSearchQuery(text: '')), isEmpty);
+      expect(
+        await search.findAllCodes(QuestionSearchQuery(text: 'a')),
+        isEmpty,
+      );
+    });
+
     test('marks the matching words in the prompt', () async {
       final results = await search.search(
         QuestionSearchQuery(text: 'codigo comercio'),

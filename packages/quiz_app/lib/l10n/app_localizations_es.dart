@@ -200,14 +200,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exitSimulacro => 'Salir';
 
   @override
-  String get exitSimulacroConfirmationTitle =>
-      '¿Seguro que quieres salir del simulacro?';
-
-  @override
-  String get exitSimulacroConfirmationMessage =>
-      'Perderás el progreso de este intento.';
-
-  @override
   String get correctAnswerFeedbackTitle => 'Correcta';
 
   @override
@@ -382,4 +374,203 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get questionSearchLoadMore => 'Cargar más';
+
+  @override
+  String get backToSearch => 'Volver a la búsqueda';
+
+  @override
+  String get officialExamName => 'Examen oficial';
+
+  @override
+  String get officialExamLocked => 'Como en el examen. No se puede modificar.';
+
+  @override
+  String examQuestionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count preguntas',
+      one: '1 pregunta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get examFeedbackImmediateShort => 'corrección al momento';
+
+  @override
+  String get examFeedbackEndOfExamShort => 'corrección al final';
+
+  @override
+  String examSettingsSummary(String questionCount, String feedback) {
+    return '$questionCount · $feedback';
+  }
+
+  @override
+  String get simulacroSetupTitle => 'Nuevo simulacro';
+
+  @override
+  String get simulacroSetupStart => 'Empezar';
+
+  @override
+  String simulacroSetupSearchSummary(int count, String text) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count preguntas coinciden',
+      one: '1 pregunta coincide',
+    );
+    return '$_temp0 con «$text».';
+  }
+
+  @override
+  String get simulacroSetupAllMatches => 'Todas las coincidencias';
+
+  @override
+  String get simulacroSetupNotEnoughQuestions => 'No hay suficientes preguntas';
+
+  @override
+  String get simulacroSectionTitle => 'Simulacros';
+
+  @override
+  String get examPresetsTitle => 'Plantillas de simulacro';
+
+  @override
+  String get examPresetsSubtitle =>
+      'Elige cuántas preguntas tiene cada simulacro y cuándo ves si aciertas.';
+
+  @override
+  String get examPresetsNew => 'Nueva plantilla';
+
+  @override
+  String get examPresetsRestoreDefaults => 'Restaurar predeterminadas';
+
+  @override
+  String get examPresetsRestoreConfirmationTitle =>
+      '¿Restaurar las plantillas predeterminadas?';
+
+  @override
+  String get examPresetsRestoreConfirmationMessage =>
+      'Las plantillas que vienen con la app vuelven a ser como eran. Las tuyas se quedan como están.';
+
+  @override
+  String get examPresetsRestore => 'Restaurar';
+
+  @override
+  String get examPresetsRestored => 'Plantillas restauradas.';
+
+  @override
+  String get examPresetsEmpty =>
+      'No tienes plantillas. Crea una o restaura las predeterminadas.';
+
+  @override
+  String get examPresetsLoadFailure => 'No se pudieron cargar las plantillas.';
+
+  @override
+  String get examPresetsWriteFailure => 'No se pudo guardar el cambio.';
+
+  @override
+  String get examPresetEditorEditTitle => 'Editar plantilla';
+
+  @override
+  String get examPresetNameLabel => 'Nombre';
+
+  @override
+  String get examPresetQuestionCountLabel => 'Número de preguntas';
+
+  @override
+  String examPresetQuestionCountError(int max) {
+    return 'Escribe un número del 1 al $max.';
+  }
+
+  @override
+  String get examPresetImmediateFeedbackTitle =>
+      'Ver si aciertas en cada pregunta';
+
+  @override
+  String get examPresetImmediateFeedbackSubtitle =>
+      'Si no, lo ves al final, como en el examen.';
+
+  @override
+  String get examPresetSave => 'Guardar';
+
+  @override
+  String get examPresetDelete => 'Borrar plantilla';
+
+  @override
+  String get examPresetDeleteConfirm => 'Borrar';
+
+  @override
+  String examPresetDeleteConfirmationTitle(String name) {
+    return '¿Borrar «$name»?';
+  }
+
+  @override
+  String get examPresetDeleteConfirmationMessage =>
+      'Los simulacros que ya hiciste con ella se quedan en el historial.';
+
+  @override
+  String get questionSearchStartSimulacro => 'Simulacro con estos resultados';
+
+  @override
+  String examHistorySearchOrigin(String text) {
+    return 'Búsqueda: «$text»';
+  }
+
+  @override
+  String get exitSimulacroDialogTitle => '¿Qué quieres hacer con el simulacro?';
+
+  @override
+  String get exitSimulacroDialogMessage =>
+      'Si lo pausas, podrás continuarlo más tarde donde lo dejas. Si lo descartas, tus respuestas siguen contando para tu progreso, pero no se guardará en el historial.';
+
+  @override
+  String get exitSimulacroPause => 'Pausar y salir';
+
+  @override
+  String get exitSimulacroDiscard => 'Descartar intento';
+
+  @override
+  String get pendingSimulacroTitle => 'Simulacro sin terminar';
+
+  @override
+  String pendingSimulacroProgress(
+    int answeredCount,
+    int questionCount,
+    String elapsedTime,
+  ) {
+    return '$answeredCount de $questionCount respondidas · $elapsedTime';
+  }
+
+  @override
+  String get pendingSimulacroResume => 'Continuar';
+
+  @override
+  String get pendingSimulacroDiscard => 'Descartar';
+
+  @override
+  String get pendingSimulacroDiscardConfirmationTitle =>
+      '¿Descartar el simulacro sin terminar?';
+
+  @override
+  String get pendingSimulacroDiscardConfirmationMessage =>
+      'Tus respuestas siguen contando para tu progreso, pero el simulacro no se guardará en el historial.';
+
+  @override
+  String pendingSimulacroReplaceConfirmationMessage(
+    int answeredCount,
+    int questionCount,
+  ) {
+    return 'Tienes un simulacro a medias ($answeredCount de $questionCount respondidas). Si empiezas otro, se descartará.';
+  }
+
+  @override
+  String get pendingSimulacroReplaceConfirm => 'Descartar y empezar';
+
+  @override
+  String get pendingSimulacroUnavailable =>
+      'Las preguntas de ese simulacro ya no están en el banco, así que se ha descartado.';
+
+  @override
+  String get examHistoryInProgressTitle => 'En curso';
 }

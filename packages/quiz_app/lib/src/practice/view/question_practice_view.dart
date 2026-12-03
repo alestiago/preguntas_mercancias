@@ -12,6 +12,7 @@ import '../bloc/practice_bloc.dart';
 import '../practice_question_policy.dart';
 import '../practice_session_config.dart';
 import '../practice_summary.dart';
+import '../simulacro_origin.dart';
 import '../widgets/answer_feedback.dart';
 import '../widgets/exit_practice_button.dart';
 import '../widgets/practice_page_app_bar.dart';
@@ -37,6 +38,23 @@ class QuestionPracticeView extends StatefulWidget {
 class _QuestionPracticeViewState extends State<QuestionPracticeView> {
   final _scaffoldKey = GlobalKey<ScaffoldState>();
   var _exitApproved = false;
+  late final AppLifecycleListener _lifecycleListener;
+
+  @override
+  void initState() {
+    super.initState();
+    // The app may be closed while in the background: save the simulacro
+    // where it is, so it continues there (ADR 0009).
+    _lifecycleListener = AppLifecycleListener(
+      onHide: () => context.read<PracticeBloc>().saveExamAttempt(),
+    );
+  }
+
+  @override
+  void dispose() {
+    _lifecycleListener.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -134,8 +152,18 @@ class _QuestionPracticeViewState extends State<QuestionPracticeView> {
       case PracticeExitPolicy.blocked:
         return;
       case PracticeExitPolicy.confirm:
-        final shouldExit = await showExitPracticeConfirmationDialog(context);
-        if (!shouldExit || !context.mounted) {
+        final choice = await showExitSimulacroDialog(context);
+        if (choice == null || !context.mounted) {
+          return;
+        }
+        final bloc = context.read<PracticeBloc>();
+        switch (choice) {
+          case SimulacroExitChoice.pause:
+            await bloc.saveExamAttempt();
+          case SimulacroExitChoice.discard:
+            await bloc.discardExamAttempt();
+        }
+        if (!context.mounted) {
           return;
         }
         setState(() => _exitApproved = true);
@@ -181,12 +209,14 @@ class _QuestionPracticeViewState extends State<QuestionPracticeView> {
     final messenger = ScaffoldMessenger.of(context);
     final saveFailureMessage = AppLocalizations.of(context)
         .examResultSaveFailure;
+    final session = context.read<PracticeBloc>().session;
     AppNavigator.replace<void, void>(
       context,
       PracticeSummaryPage(
         summary: summary,
         returnDestination: widget.summaryReturnDestination,
-        exam: context.read<PracticeBloc>().session.exam,
+        exam: session.exam,
+        origin: session.origin ?? const SimulacroOrigin.officialExam(),
       ),
     );
     if (examResultSaveFailed) {

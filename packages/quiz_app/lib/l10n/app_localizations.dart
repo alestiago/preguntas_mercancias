@@ -398,18 +398,6 @@ abstract class AppLocalizations {
   /// **'Salir'**
   String get exitSimulacro;
 
-  /// No description provided for @exitSimulacroConfirmationTitle.
-  ///
-  /// In es, this message translates to:
-  /// **'¿Seguro que quieres salir del simulacro?'**
-  String get exitSimulacroConfirmationTitle;
-
-  /// No description provided for @exitSimulacroConfirmationMessage.
-  ///
-  /// In es, this message translates to:
-  /// **'Perderás el progreso de este intento.'**
-  String get exitSimulacroConfirmationMessage;
-
   /// No description provided for @correctAnswerFeedbackTitle.
   ///
   /// In es, this message translates to:
@@ -691,6 +679,319 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Cargar más'**
   String get questionSearchLoadMore;
+
+  /// No description provided for @backToSearch.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver a la búsqueda'**
+  String get backToSearch;
+
+  /// No description provided for @officialExamName.
+  ///
+  /// In es, this message translates to:
+  /// **'Examen oficial'**
+  String get officialExamName;
+
+  /// No description provided for @officialExamLocked.
+  ///
+  /// In es, this message translates to:
+  /// **'Como en el examen. No se puede modificar.'**
+  String get officialExamLocked;
+
+  /// No description provided for @examQuestionCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 pregunta} other{{count} preguntas}}'**
+  String examQuestionCount(int count);
+
+  /// No description provided for @examFeedbackImmediateShort.
+  ///
+  /// In es, this message translates to:
+  /// **'corrección al momento'**
+  String get examFeedbackImmediateShort;
+
+  /// No description provided for @examFeedbackEndOfExamShort.
+  ///
+  /// In es, this message translates to:
+  /// **'corrección al final'**
+  String get examFeedbackEndOfExamShort;
+
+  /// No description provided for @examSettingsSummary.
+  ///
+  /// In es, this message translates to:
+  /// **'{questionCount} · {feedback}'**
+  String examSettingsSummary(String questionCount, String feedback);
+
+  /// No description provided for @simulacroSetupTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo simulacro'**
+  String get simulacroSetupTitle;
+
+  /// No description provided for @simulacroSetupStart.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar'**
+  String get simulacroSetupStart;
+
+  /// No description provided for @simulacroSetupSearchSummary.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 pregunta coincide} other{{count} preguntas coinciden}} con «{text}».'**
+  String simulacroSetupSearchSummary(int count, String text);
+
+  /// No description provided for @simulacroSetupAllMatches.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas las coincidencias'**
+  String get simulacroSetupAllMatches;
+
+  /// No description provided for @simulacroSetupNotEnoughQuestions.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay suficientes preguntas'**
+  String get simulacroSetupNotEnoughQuestions;
+
+  /// No description provided for @simulacroSectionTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Simulacros'**
+  String get simulacroSectionTitle;
+
+  /// No description provided for @examPresetsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Plantillas de simulacro'**
+  String get examPresetsTitle;
+
+  /// No description provided for @examPresetsSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige cuántas preguntas tiene cada simulacro y cuándo ves si aciertas.'**
+  String get examPresetsSubtitle;
+
+  /// No description provided for @examPresetsNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nueva plantilla'**
+  String get examPresetsNew;
+
+  /// No description provided for @examPresetsRestoreDefaults.
+  ///
+  /// In es, this message translates to:
+  /// **'Restaurar predeterminadas'**
+  String get examPresetsRestoreDefaults;
+
+  /// No description provided for @examPresetsRestoreConfirmationTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Restaurar las plantillas predeterminadas?'**
+  String get examPresetsRestoreConfirmationTitle;
+
+  /// No description provided for @examPresetsRestoreConfirmationMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Las plantillas que vienen con la app vuelven a ser como eran. Las tuyas se quedan como están.'**
+  String get examPresetsRestoreConfirmationMessage;
+
+  /// No description provided for @examPresetsRestore.
+  ///
+  /// In es, this message translates to:
+  /// **'Restaurar'**
+  String get examPresetsRestore;
+
+  /// No description provided for @examPresetsRestored.
+  ///
+  /// In es, this message translates to:
+  /// **'Plantillas restauradas.'**
+  String get examPresetsRestored;
+
+  /// No description provided for @examPresetsEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No tienes plantillas. Crea una o restaura las predeterminadas.'**
+  String get examPresetsEmpty;
+
+  /// No description provided for @examPresetsLoadFailure.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudieron cargar las plantillas.'**
+  String get examPresetsLoadFailure;
+
+  /// No description provided for @examPresetsWriteFailure.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo guardar el cambio.'**
+  String get examPresetsWriteFailure;
+
+  /// No description provided for @examPresetEditorEditTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar plantilla'**
+  String get examPresetEditorEditTitle;
+
+  /// No description provided for @examPresetNameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre'**
+  String get examPresetNameLabel;
+
+  /// No description provided for @examPresetQuestionCountLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Número de preguntas'**
+  String get examPresetQuestionCountLabel;
+
+  /// No description provided for @examPresetQuestionCountError.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe un número del 1 al {max}.'**
+  String examPresetQuestionCountError(int max);
+
+  /// No description provided for @examPresetImmediateFeedbackTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver si aciertas en cada pregunta'**
+  String get examPresetImmediateFeedbackTitle;
+
+  /// No description provided for @examPresetImmediateFeedbackSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Si no, lo ves al final, como en el examen.'**
+  String get examPresetImmediateFeedbackSubtitle;
+
+  /// No description provided for @examPresetSave.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar'**
+  String get examPresetSave;
+
+  /// No description provided for @examPresetDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar plantilla'**
+  String get examPresetDelete;
+
+  /// No description provided for @examPresetDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar'**
+  String get examPresetDeleteConfirm;
+
+  /// No description provided for @examPresetDeleteConfirmationTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Borrar «{name}»?'**
+  String examPresetDeleteConfirmationTitle(String name);
+
+  /// No description provided for @examPresetDeleteConfirmationMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Los simulacros que ya hiciste con ella se quedan en el historial.'**
+  String get examPresetDeleteConfirmationMessage;
+
+  /// No description provided for @questionSearchStartSimulacro.
+  ///
+  /// In es, this message translates to:
+  /// **'Simulacro con estos resultados'**
+  String get questionSearchStartSimulacro;
+
+  /// No description provided for @examHistorySearchOrigin.
+  ///
+  /// In es, this message translates to:
+  /// **'Búsqueda: «{text}»'**
+  String examHistorySearchOrigin(String text);
+
+  /// No description provided for @exitSimulacroDialogTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué quieres hacer con el simulacro?'**
+  String get exitSimulacroDialogTitle;
+
+  /// No description provided for @exitSimulacroDialogMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Si lo pausas, podrás continuarlo más tarde donde lo dejas. Si lo descartas, tus respuestas siguen contando para tu progreso, pero no se guardará en el historial.'**
+  String get exitSimulacroDialogMessage;
+
+  /// No description provided for @exitSimulacroPause.
+  ///
+  /// In es, this message translates to:
+  /// **'Pausar y salir'**
+  String get exitSimulacroPause;
+
+  /// No description provided for @exitSimulacroDiscard.
+  ///
+  /// In es, this message translates to:
+  /// **'Descartar intento'**
+  String get exitSimulacroDiscard;
+
+  /// No description provided for @pendingSimulacroTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Simulacro sin terminar'**
+  String get pendingSimulacroTitle;
+
+  /// No description provided for @pendingSimulacroProgress.
+  ///
+  /// In es, this message translates to:
+  /// **'{answeredCount} de {questionCount} respondidas · {elapsedTime}'**
+  String pendingSimulacroProgress(
+    int answeredCount,
+    int questionCount,
+    String elapsedTime,
+  );
+
+  /// No description provided for @pendingSimulacroResume.
+  ///
+  /// In es, this message translates to:
+  /// **'Continuar'**
+  String get pendingSimulacroResume;
+
+  /// No description provided for @pendingSimulacroDiscard.
+  ///
+  /// In es, this message translates to:
+  /// **'Descartar'**
+  String get pendingSimulacroDiscard;
+
+  /// No description provided for @pendingSimulacroDiscardConfirmationTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Descartar el simulacro sin terminar?'**
+  String get pendingSimulacroDiscardConfirmationTitle;
+
+  /// No description provided for @pendingSimulacroDiscardConfirmationMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus respuestas siguen contando para tu progreso, pero el simulacro no se guardará en el historial.'**
+  String get pendingSimulacroDiscardConfirmationMessage;
+
+  /// No description provided for @pendingSimulacroReplaceConfirmationMessage.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienes un simulacro a medias ({answeredCount} de {questionCount} respondidas). Si empiezas otro, se descartará.'**
+  String pendingSimulacroReplaceConfirmationMessage(
+    int answeredCount,
+    int questionCount,
+  );
+
+  /// No description provided for @pendingSimulacroReplaceConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'Descartar y empezar'**
+  String get pendingSimulacroReplaceConfirm;
+
+  /// No description provided for @pendingSimulacroUnavailable.
+  ///
+  /// In es, this message translates to:
+  /// **'Las preguntas de ese simulacro ya no están en el banco, así que se ha descartado.'**
+  String get pendingSimulacroUnavailable;
+
+  /// No description provided for @examHistoryInProgressTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'En curso'**
+  String get examHistoryInProgressTitle;
 }
 
 class _AppLocalizationsDelegate

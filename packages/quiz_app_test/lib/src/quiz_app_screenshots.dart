@@ -6,8 +6,10 @@ import 'package:quiz_app/quiz_app.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
+import 'fakes/fake_exam_preset_store.dart';
 import 'fakes/fake_question_progress_store.dart';
 import 'fakes/fake_settings_store.dart';
+import 'fixtures/exam_attempt_fixtures.dart';
 import 'fixtures/exam_result_fixtures.dart';
 import 'fixtures/question_fixtures.dart';
 import 'quiz_app_robot.dart';
@@ -34,6 +36,7 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
     bool answered = true,
     bool onboarded = true,
     bool loadFails = false,
+    bool paused = false,
   }) async {
     tester.useViewport(viewport);
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
@@ -83,11 +86,24 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
       }
     }
 
+    if (paused) {
+      // A simulacro of the main exam paused at its thirteenth question.
+      progressStore.examAttempt = buildExamAttempt(
+        catalog.questions.take(configuration.mainExam.questionCount).toList(),
+        examId: configuration.mainExam.id,
+        answeredCount: 12,
+        currentPosition: 12,
+      );
+    }
+
     await tester.pumpWidget(
       QuizApp(
         configuration: configuration,
         dependencies: testAppDependencies(
           questionProgressStore: progressStore,
+          examPresetStore: FakeExamPresetStore.closedAfterTest(
+            defaultPresets: configuration.questionBank.defaultExamPresets,
+          ),
           settingsStore: settingsStore,
           loadQuestionCatalog: () async =>
               loadFails ? throw StateError('Load failed.') : catalog,
@@ -98,6 +114,12 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
     await tester.pumpAndSettle();
     return QuizAppRobot(tester);
   }
+
+  /// A long word of the first question, so every bank has search results.
+  String firstLongWord() => RegExp(
+    r'[\p{L}]{6,}',
+    unicode: true,
+  ).firstMatch(catalog.questions.first.prompt)!.group(0)!;
 
   /// A question that is not answered yet, to answer it in a screenshot.
   Question firstPendingQuestion() => catalog.questions[2];
@@ -148,16 +170,51 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
       await takeScreenshot(tester, name('history_empty'));
     });
 
+    screenshotTest('paused simulacro (${viewport.name})', (tester) async {
+      final robot = await start(tester, viewport, paused: true);
+      await takeScreenshot(tester, name('home_paused_simulacro'));
+      await robot.openHistory();
+      await takeScreenshot(tester, name('history_in_progress'));
+      await robot.resumePendingSimulacro();
+      await takeScreenshot(tester, name('exam_resumed'));
+    });
+
+    screenshotTest('simulacro setup (${viewport.name})', (tester) async {
+      final robot = await start(tester, viewport);
+      await robot.openSimulacroSetup();
+      await takeScreenshot(tester, name('simulacro_setup'));
+      await robot.createPresetFromSimulacroSetup();
+      await takeScreenshot(tester, name('simulacro_setup_new_preset'));
+    });
+
+    screenshotTest('simulacro from a search (${viewport.name})', (
+      tester,
+    ) async {
+      final robot = await start(tester, viewport);
+      await robot.openSearch();
+      await robot.searchFor(firstLongWord());
+      await robot.startSimulacroFromSearch();
+      await takeScreenshot(tester, name('simulacro_setup_search'));
+    });
+
+    screenshotTest('simulacro presets (${viewport.name})', (tester) async {
+      final robot = await start(tester, viewport);
+      await robot.openSettings();
+      await robot.openExamPresets();
+      await takeScreenshot(tester, name('settings_exam_presets'));
+      final firstPreset =
+          configuration.questionBank.defaultExamPresets.firstOrNull;
+      if (firstPreset != null) {
+        await robot.openExamPreset(firstPreset.id);
+        await takeScreenshot(tester, name('settings_exam_preset_editor'));
+      }
+    });
+
     screenshotTest('search (${viewport.name})', (tester) async {
       final robot = await start(tester, viewport);
       await robot.openSearch();
       await takeScreenshot(tester, name('search'));
-      // A long word of the first question, so every bank has results.
-      final word = RegExp(
-        r'[\p{L}]{6,}',
-        unicode: true,
-      ).firstMatch(catalog.questions.first.prompt)!.group(0)!;
-      await robot.searchFor(word);
+      await robot.searchFor(firstLongWord());
       await takeScreenshot(tester, name('search_results'));
       await robot.searchFor('zzzz');
       await takeScreenshot(tester, name('search_no_results'));

@@ -19,6 +19,10 @@ final class QuizAppConfiguration {
   }) : assert(
          questionBank.exams.isNotEmpty,
          'Home offers the first exam of the bank.',
+       ),
+       assert(
+         _hasDistinctExamIds(questionBank),
+         'Preset ids must differ from each other and from exam ids.',
        );
 
   final String title;
@@ -33,6 +37,15 @@ final class QuizAppConfiguration {
   /// Where the questions come from, when that must be cited.
   final String? questionCredits;
 
-  /// The exam that home offers.
+  /// The exam that home offers. Users can't change it (ADR 0008).
   ExamSpecification get mainExam => questionBank.exams.first;
+
+  static bool _hasDistinctExamIds(QuestionBankManifest questionBank) {
+    final ids = [
+      for (final exam in questionBank.exams) exam.id,
+      for (final preset in questionBank.defaultExamPresets) preset.id,
+    ];
+    return ids.toSet().length == ids.length &&
+        !ids.any((id) => id.startsWith(ExamPreset.customIdPrefix));
+  }
 }

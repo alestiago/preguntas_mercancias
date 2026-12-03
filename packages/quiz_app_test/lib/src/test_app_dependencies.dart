@@ -5,6 +5,7 @@ import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:quiz_search/quiz_search.dart';
 
+import 'fakes/fake_exam_preset_store.dart';
 import 'fakes/fake_question_progress_store.dart';
 import 'fakes/fake_question_search.dart';
 import 'fakes/fake_settings_store.dart';
@@ -17,6 +18,7 @@ import 'fakes/fake_settings_store.dart';
 /// checks; let the rest default, so adding a dependency changes one place.
 AppDependencies testAppDependencies({
   QuestionProgressStore? questionProgressStore,
+  ExamPresetStore? examPresetStore,
   SettingsStore? settingsStore,
   QuestionSearch? questionSearch,
   LoadQuestionCatalog? loadQuestionCatalog,
@@ -25,6 +27,7 @@ AppDependencies testAppDependencies({
   return AppDependencies(
     questionProgressStore:
         questionProgressStore ?? FakeQuestionProgressStore.closedAfterTest(),
+    examPresetStore: examPresetStore ?? FakeExamPresetStore.closedAfterTest(),
     settingsStore:
         settingsStore ??
         FakeSettingsStore.closedAfterTest(onboardingCompleted: true),

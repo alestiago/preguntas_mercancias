@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/practice/exam_result_records.dart';
 import 'package:quiz_app/src/practice/practice_summary.dart';
+import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
@@ -24,6 +25,7 @@ void main() {
     final result = summary.toExamResultRecord(
       examSessionId: 7,
       examId: testExam.id,
+      settings: ExamResultSettings.officialExam(testExam),
       startedAt: DateTime(2026, 12, 2, 18),
       finishedAt: DateTime(2026, 12, 2, 18, 3),
     );
@@ -45,6 +47,7 @@ void main() {
     final result = summary.toExamResultRecord(
       examSessionId: 7,
       examId: testExam.id,
+      settings: ExamResultSettings.officialExam(testExam),
       startedAt: DateTime(2026, 12, 2, 18),
       finishedAt: DateTime(2026, 12, 2, 18, 3),
     );

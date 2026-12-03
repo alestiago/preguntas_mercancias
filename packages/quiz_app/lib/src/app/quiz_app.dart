@@ -33,6 +33,9 @@ final class QuizApp extends StatelessWidget {
         RepositoryProvider<QuestionProgressStore>.value(
           value: dependencies.questionProgressStore,
         ),
+        RepositoryProvider<ExamPresetStore>.value(
+          value: dependencies.examPresetStore,
+        ),
         RepositoryProvider<SettingsStore>.value(
           value: dependencies.settingsStore,
         ),

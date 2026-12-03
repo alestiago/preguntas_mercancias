@@ -9,14 +9,20 @@ option identity and does not depend on Flutter asset loading.
 
 | API | Production implementation | Data |
 | --- | --- | --- |
-| `QuestionProgressStore` | `DriftQuestionProgressStore` | Every answer attempt, per-question aggregate counts, last selection, timestamps, and finished exams with their questions |
+| `QuestionProgressStore` | `DriftQuestionProgressStore` | Every answer attempt, per-question aggregate counts, last selection, timestamps, and finished exams with their questions and a copy of their settings, and the simulacro in progress (ADR 0009) |
+| `ExamPresetStore` | `DriftExamPresetStore` | Simulacro presets of a bank (the bank's defaults copied on first read), and the last exam or preset started (ADR 0008) |
 | `SettingsStore` | `SharedPreferencesSettingsStore` | Whether answer choices are shuffled; whether onboarding was completed |
 
 `QuestionProgressStore.recordAnswer` writes the attempt and its aggregate
 progress in one database transaction. `recordExamResult` writes an exam and
 its questions in one transaction, and rejects questions that don't add up to
-the exam's counts. Clearing progress removes attempts, progress and exams
-together.
+the exam's counts. Clearing progress removes attempts, progress, exams and the simulacro in
+progress together, and keeps presets.
+A bank has one simulacro in progress at most: saving one replaces any other.
+`recordAnswer(answer, examAttempt: …)` saves the answer and the attempt in
+one transaction, and `recordExamResult` deletes the attempt with its id.
+`openDriftStores` opens both Drift stores on one database file; each store
+must be closed, and the database closes with the last one.
 The settings store is independent, so resetting question progress does not
 reset the shuffle preference. When no preference has been saved,
 `SharedPreferencesSettingsStore` defaults answer shuffling to enabled and
@@ -70,7 +76,7 @@ fvm dart run build_runner build
 
 Do not edit generated Drift code by hand.
 
-The current schema version is 2. Every schema change must follow the accepted
+The current schema version is 4. Every schema change must follow the accepted
 [persistence versioning decision](../../docs/decisions/0004-persistence-versioning.md):
 increment the schema version, provide a forward migration, and test upgrades
 from every supported prior version. Silently deleting user progress is not a

@@ -7,13 +7,15 @@ import 'question_fixtures.dart';
 /// simulacro finishes: the first question answered correctly, the second one
 /// wrongly, and the rest left unanswered.
 ///
-/// Its id is [startedAt] in microseconds since epoch, like the app's.
+/// Its id is [startedAt] in microseconds since epoch, like the app's. Without
+/// [settings], it was the bank's own exam, with results at the end.
 Future<ExamResultRecord> saveExamResult(
   QuestionProgressStore store, {
   required List<Question> questions,
   required String examId,
   required DateTime startedAt,
   Duration elapsedTime = const Duration(minutes: 24, seconds: 13),
+  ExamResultSettings? settings,
 }) async {
   final records = [
     for (final (index, question) in questions.indexed)
@@ -33,6 +35,12 @@ Future<ExamResultRecord> saveExamResult(
   final result = ExamResultRecord(
     id: startedAt.microsecondsSinceEpoch,
     examId: examId,
+    settings:
+        settings ??
+        ExamResultSettings(
+          questionCount: questions.length,
+          feedback: const EndOfExamFeedback(),
+        ),
     startedAt: startedAt,
     finishedAt: startedAt.add(elapsedTime),
     elapsedTime: elapsedTime,

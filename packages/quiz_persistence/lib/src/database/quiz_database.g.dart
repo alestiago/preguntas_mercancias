@@ -1438,6 +1438,49 @@ class $ExamResultRecordsTable extends ExamResultRecords
       'CHECK ("passed" IN (0, 1))',
     ),
   );
+  static const VerificationMeta _presetNameMeta = const VerificationMeta(
+    'presetName',
+  );
+  @override
+  late final GeneratedColumn<String> presetName = GeneratedColumn<String>(
+    'preset_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _requestedQuestionCountMeta =
+      const VerificationMeta('requestedQuestionCount');
+  @override
+  late final GeneratedColumn<int> requestedQuestionCount = GeneratedColumn<int>(
+    'requested_question_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _feedbackMeta = const VerificationMeta(
+    'feedback',
+  );
+  @override
+  late final GeneratedColumn<String> feedback = GeneratedColumn<String>(
+    'feedback',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _searchTextMeta = const VerificationMeta(
+    'searchText',
+  );
+  @override
+  late final GeneratedColumn<String> searchText = GeneratedColumn<String>(
+    'search_text',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1451,6 +1494,10 @@ class $ExamResultRecordsTable extends ExamResultRecords
     unansweredCount,
     scoreRatio,
     passed,
+    presetName,
+    requestedQuestionCount,
+    feedback,
+    searchText,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1557,6 +1604,37 @@ class $ExamResultRecordsTable extends ExamResultRecords
         passed.isAcceptableOrUnknown(data['passed']!, _passedMeta),
       );
     }
+    if (data.containsKey('preset_name')) {
+      context.handle(
+        _presetNameMeta,
+        presetName.isAcceptableOrUnknown(data['preset_name']!, _presetNameMeta),
+      );
+    }
+    if (data.containsKey('requested_question_count')) {
+      context.handle(
+        _requestedQuestionCountMeta,
+        requestedQuestionCount.isAcceptableOrUnknown(
+          data['requested_question_count']!,
+          _requestedQuestionCountMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_requestedQuestionCountMeta);
+    }
+    if (data.containsKey('feedback')) {
+      context.handle(
+        _feedbackMeta,
+        feedback.isAcceptableOrUnknown(data['feedback']!, _feedbackMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_feedbackMeta);
+    }
+    if (data.containsKey('search_text')) {
+      context.handle(
+        _searchTextMeta,
+        searchText.isAcceptableOrUnknown(data['search_text']!, _searchTextMeta),
+      );
+    }
     return context;
   }
 
@@ -1610,6 +1688,22 @@ class $ExamResultRecordsTable extends ExamResultRecords
         DriftSqlType.bool,
         data['${effectivePrefix}passed'],
       ),
+      presetName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}preset_name'],
+      ),
+      requestedQuestionCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}requested_question_count'],
+      )!,
+      feedback: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}feedback'],
+      )!,
+      searchText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}search_text'],
+      ),
     );
   }
 
@@ -1634,6 +1728,19 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
 
   /// Null until exams have a passing criterion (plans/EXAM_HISTORY_PLAN.md).
   final bool? passed;
+
+  /// The preset's name, or null for the bank's own exam.
+  final String? presetName;
+
+  /// How many questions the settings asked for. The exam may have had fewer.
+  final int requestedQuestionCount;
+
+  /// `immediate` or `endOfExam`.
+  final String feedback;
+
+  /// The search whose matches the questions were drawn from, or null when
+  /// they were drawn from the whole bank.
+  final String? searchText;
   const ExamResultRow({
     required this.id,
     required this.bankId,
@@ -1646,6 +1753,10 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
     required this.unansweredCount,
     required this.scoreRatio,
     this.passed,
+    this.presetName,
+    required this.requestedQuestionCount,
+    required this.feedback,
+    this.searchText,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1662,6 +1773,14 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
     map['score_ratio'] = Variable<double>(scoreRatio);
     if (!nullToAbsent || passed != null) {
       map['passed'] = Variable<bool>(passed);
+    }
+    if (!nullToAbsent || presetName != null) {
+      map['preset_name'] = Variable<String>(presetName);
+    }
+    map['requested_question_count'] = Variable<int>(requestedQuestionCount);
+    map['feedback'] = Variable<String>(feedback);
+    if (!nullToAbsent || searchText != null) {
+      map['search_text'] = Variable<String>(searchText);
     }
     return map;
   }
@@ -1681,6 +1800,14 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
       passed: passed == null && nullToAbsent
           ? const Value.absent()
           : Value(passed),
+      presetName: presetName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(presetName),
+      requestedQuestionCount: Value(requestedQuestionCount),
+      feedback: Value(feedback),
+      searchText: searchText == null && nullToAbsent
+          ? const Value.absent()
+          : Value(searchText),
     );
   }
 
@@ -1703,6 +1830,12 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
       unansweredCount: serializer.fromJson<int>(json['unansweredCount']),
       scoreRatio: serializer.fromJson<double>(json['scoreRatio']),
       passed: serializer.fromJson<bool?>(json['passed']),
+      presetName: serializer.fromJson<String?>(json['presetName']),
+      requestedQuestionCount: serializer.fromJson<int>(
+        json['requestedQuestionCount'],
+      ),
+      feedback: serializer.fromJson<String>(json['feedback']),
+      searchText: serializer.fromJson<String?>(json['searchText']),
     );
   }
   @override
@@ -1720,6 +1853,10 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
       'unansweredCount': serializer.toJson<int>(unansweredCount),
       'scoreRatio': serializer.toJson<double>(scoreRatio),
       'passed': serializer.toJson<bool?>(passed),
+      'presetName': serializer.toJson<String?>(presetName),
+      'requestedQuestionCount': serializer.toJson<int>(requestedQuestionCount),
+      'feedback': serializer.toJson<String>(feedback),
+      'searchText': serializer.toJson<String?>(searchText),
     };
   }
 
@@ -1735,6 +1872,10 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
     int? unansweredCount,
     double? scoreRatio,
     Value<bool?> passed = const Value.absent(),
+    Value<String?> presetName = const Value.absent(),
+    int? requestedQuestionCount,
+    String? feedback,
+    Value<String?> searchText = const Value.absent(),
   }) => ExamResultRow(
     id: id ?? this.id,
     bankId: bankId ?? this.bankId,
@@ -1747,6 +1888,11 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
     unansweredCount: unansweredCount ?? this.unansweredCount,
     scoreRatio: scoreRatio ?? this.scoreRatio,
     passed: passed.present ? passed.value : this.passed,
+    presetName: presetName.present ? presetName.value : this.presetName,
+    requestedQuestionCount:
+        requestedQuestionCount ?? this.requestedQuestionCount,
+    feedback: feedback ?? this.feedback,
+    searchText: searchText.present ? searchText.value : this.searchText,
   );
   ExamResultRow copyWithCompanion(ExamResultRecordsCompanion data) {
     return ExamResultRow(
@@ -1773,6 +1919,16 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
           ? data.scoreRatio.value
           : this.scoreRatio,
       passed: data.passed.present ? data.passed.value : this.passed,
+      presetName: data.presetName.present
+          ? data.presetName.value
+          : this.presetName,
+      requestedQuestionCount: data.requestedQuestionCount.present
+          ? data.requestedQuestionCount.value
+          : this.requestedQuestionCount,
+      feedback: data.feedback.present ? data.feedback.value : this.feedback,
+      searchText: data.searchText.present
+          ? data.searchText.value
+          : this.searchText,
     );
   }
 
@@ -1789,7 +1945,11 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
           ..write('incorrectCount: $incorrectCount, ')
           ..write('unansweredCount: $unansweredCount, ')
           ..write('scoreRatio: $scoreRatio, ')
-          ..write('passed: $passed')
+          ..write('passed: $passed, ')
+          ..write('presetName: $presetName, ')
+          ..write('requestedQuestionCount: $requestedQuestionCount, ')
+          ..write('feedback: $feedback, ')
+          ..write('searchText: $searchText')
           ..write(')'))
         .toString();
   }
@@ -1807,6 +1967,10 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
     unansweredCount,
     scoreRatio,
     passed,
+    presetName,
+    requestedQuestionCount,
+    feedback,
+    searchText,
   );
   @override
   bool operator ==(Object other) =>
@@ -1822,7 +1986,11 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
           other.incorrectCount == this.incorrectCount &&
           other.unansweredCount == this.unansweredCount &&
           other.scoreRatio == this.scoreRatio &&
-          other.passed == this.passed);
+          other.passed == this.passed &&
+          other.presetName == this.presetName &&
+          other.requestedQuestionCount == this.requestedQuestionCount &&
+          other.feedback == this.feedback &&
+          other.searchText == this.searchText);
 }
 
 class ExamResultRecordsCompanion extends UpdateCompanion<ExamResultRow> {
@@ -1837,6 +2005,10 @@ class ExamResultRecordsCompanion extends UpdateCompanion<ExamResultRow> {
   final Value<int> unansweredCount;
   final Value<double> scoreRatio;
   final Value<bool?> passed;
+  final Value<String?> presetName;
+  final Value<int> requestedQuestionCount;
+  final Value<String> feedback;
+  final Value<String?> searchText;
   const ExamResultRecordsCompanion({
     this.id = const Value.absent(),
     this.bankId = const Value.absent(),
@@ -1849,6 +2021,10 @@ class ExamResultRecordsCompanion extends UpdateCompanion<ExamResultRow> {
     this.unansweredCount = const Value.absent(),
     this.scoreRatio = const Value.absent(),
     this.passed = const Value.absent(),
+    this.presetName = const Value.absent(),
+    this.requestedQuestionCount = const Value.absent(),
+    this.feedback = const Value.absent(),
+    this.searchText = const Value.absent(),
   });
   ExamResultRecordsCompanion.insert({
     this.id = const Value.absent(),
@@ -1862,6 +2038,10 @@ class ExamResultRecordsCompanion extends UpdateCompanion<ExamResultRow> {
     required int unansweredCount,
     required double scoreRatio,
     this.passed = const Value.absent(),
+    this.presetName = const Value.absent(),
+    required int requestedQuestionCount,
+    required String feedback,
+    this.searchText = const Value.absent(),
   }) : bankId = Value(bankId),
        examId = Value(examId),
        startedAt = Value(startedAt),
@@ -1870,7 +2050,9 @@ class ExamResultRecordsCompanion extends UpdateCompanion<ExamResultRow> {
        correctCount = Value(correctCount),
        incorrectCount = Value(incorrectCount),
        unansweredCount = Value(unansweredCount),
-       scoreRatio = Value(scoreRatio);
+       scoreRatio = Value(scoreRatio),
+       requestedQuestionCount = Value(requestedQuestionCount),
+       feedback = Value(feedback);
   static Insertable<ExamResultRow> custom({
     Expression<int>? id,
     Expression<String>? bankId,
@@ -1883,6 +2065,10 @@ class ExamResultRecordsCompanion extends UpdateCompanion<ExamResultRow> {
     Expression<int>? unansweredCount,
     Expression<double>? scoreRatio,
     Expression<bool>? passed,
+    Expression<String>? presetName,
+    Expression<int>? requestedQuestionCount,
+    Expression<String>? feedback,
+    Expression<String>? searchText,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -1897,6 +2083,11 @@ class ExamResultRecordsCompanion extends UpdateCompanion<ExamResultRow> {
       if (unansweredCount != null) 'unanswered_count': unansweredCount,
       if (scoreRatio != null) 'score_ratio': scoreRatio,
       if (passed != null) 'passed': passed,
+      if (presetName != null) 'preset_name': presetName,
+      if (requestedQuestionCount != null)
+        'requested_question_count': requestedQuestionCount,
+      if (feedback != null) 'feedback': feedback,
+      if (searchText != null) 'search_text': searchText,
     });
   }
 
@@ -1912,6 +2103,10 @@ class ExamResultRecordsCompanion extends UpdateCompanion<ExamResultRow> {
     Value<int>? unansweredCount,
     Value<double>? scoreRatio,
     Value<bool?>? passed,
+    Value<String?>? presetName,
+    Value<int>? requestedQuestionCount,
+    Value<String>? feedback,
+    Value<String?>? searchText,
   }) {
     return ExamResultRecordsCompanion(
       id: id ?? this.id,
@@ -1925,6 +2120,11 @@ class ExamResultRecordsCompanion extends UpdateCompanion<ExamResultRow> {
       unansweredCount: unansweredCount ?? this.unansweredCount,
       scoreRatio: scoreRatio ?? this.scoreRatio,
       passed: passed ?? this.passed,
+      presetName: presetName ?? this.presetName,
+      requestedQuestionCount:
+          requestedQuestionCount ?? this.requestedQuestionCount,
+      feedback: feedback ?? this.feedback,
+      searchText: searchText ?? this.searchText,
     );
   }
 
@@ -1964,6 +2164,20 @@ class ExamResultRecordsCompanion extends UpdateCompanion<ExamResultRow> {
     if (passed.present) {
       map['passed'] = Variable<bool>(passed.value);
     }
+    if (presetName.present) {
+      map['preset_name'] = Variable<String>(presetName.value);
+    }
+    if (requestedQuestionCount.present) {
+      map['requested_question_count'] = Variable<int>(
+        requestedQuestionCount.value,
+      );
+    }
+    if (feedback.present) {
+      map['feedback'] = Variable<String>(feedback.value);
+    }
+    if (searchText.present) {
+      map['search_text'] = Variable<String>(searchText.value);
+    }
     return map;
   }
 
@@ -1980,7 +2194,11 @@ class ExamResultRecordsCompanion extends UpdateCompanion<ExamResultRow> {
           ..write('incorrectCount: $incorrectCount, ')
           ..write('unansweredCount: $unansweredCount, ')
           ..write('scoreRatio: $scoreRatio, ')
-          ..write('passed: $passed')
+          ..write('passed: $passed, ')
+          ..write('presetName: $presetName, ')
+          ..write('requestedQuestionCount: $requestedQuestionCount, ')
+          ..write('feedback: $feedback, ')
+          ..write('searchText: $searchText')
           ..write(')'))
         .toString();
   }
@@ -2447,6 +2665,1780 @@ class ExamResultQuestionRecordsCompanion
   }
 }
 
+class $ExamPresetRecordsTable extends ExamPresetRecords
+    with TableInfo<$ExamPresetRecordsTable, ExamPresetRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ExamPresetRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _bankIdMeta = const VerificationMeta('bankId');
+  @override
+  late final GeneratedColumn<String> bankId = GeneratedColumn<String>(
+    'bank_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _questionCountMeta = const VerificationMeta(
+    'questionCount',
+  );
+  @override
+  late final GeneratedColumn<int> questionCount = GeneratedColumn<int>(
+    'question_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _feedbackMeta = const VerificationMeta(
+    'feedback',
+  );
+  @override
+  late final GeneratedColumn<String> feedback = GeneratedColumn<String>(
+    'feedback',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    bankId,
+    id,
+    name,
+    questionCount,
+    feedback,
+    position,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'exam_preset_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ExamPresetRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('bank_id')) {
+      context.handle(
+        _bankIdMeta,
+        bankId.isAcceptableOrUnknown(data['bank_id']!, _bankIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bankIdMeta);
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('question_count')) {
+      context.handle(
+        _questionCountMeta,
+        questionCount.isAcceptableOrUnknown(
+          data['question_count']!,
+          _questionCountMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_questionCountMeta);
+    }
+    if (data.containsKey('feedback')) {
+      context.handle(
+        _feedbackMeta,
+        feedback.isAcceptableOrUnknown(data['feedback']!, _feedbackMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_feedbackMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {bankId, id};
+  @override
+  ExamPresetRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ExamPresetRow(
+      bankId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bank_id'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      questionCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}question_count'],
+      )!,
+      feedback: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}feedback'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+    );
+  }
+
+  @override
+  $ExamPresetRecordsTable createAlias(String alias) {
+    return $ExamPresetRecordsTable(attachedDatabase, alias);
+  }
+}
+
+class ExamPresetRow extends DataClass implements Insertable<ExamPresetRow> {
+  final String bankId;
+
+  /// Stored user data: built-in ids come from the bank, the user's own start
+  /// with `custom-`.
+  final String id;
+  final String name;
+  final int questionCount;
+
+  /// `immediate` or `endOfExam`.
+  final String feedback;
+
+  /// Where the preset is shown: smaller first.
+  final int position;
+  const ExamPresetRow({
+    required this.bankId,
+    required this.id,
+    required this.name,
+    required this.questionCount,
+    required this.feedback,
+    required this.position,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['bank_id'] = Variable<String>(bankId);
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    map['question_count'] = Variable<int>(questionCount);
+    map['feedback'] = Variable<String>(feedback);
+    map['position'] = Variable<int>(position);
+    return map;
+  }
+
+  ExamPresetRecordsCompanion toCompanion(bool nullToAbsent) {
+    return ExamPresetRecordsCompanion(
+      bankId: Value(bankId),
+      id: Value(id),
+      name: Value(name),
+      questionCount: Value(questionCount),
+      feedback: Value(feedback),
+      position: Value(position),
+    );
+  }
+
+  factory ExamPresetRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ExamPresetRow(
+      bankId: serializer.fromJson<String>(json['bankId']),
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      questionCount: serializer.fromJson<int>(json['questionCount']),
+      feedback: serializer.fromJson<String>(json['feedback']),
+      position: serializer.fromJson<int>(json['position']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'bankId': serializer.toJson<String>(bankId),
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'questionCount': serializer.toJson<int>(questionCount),
+      'feedback': serializer.toJson<String>(feedback),
+      'position': serializer.toJson<int>(position),
+    };
+  }
+
+  ExamPresetRow copyWith({
+    String? bankId,
+    String? id,
+    String? name,
+    int? questionCount,
+    String? feedback,
+    int? position,
+  }) => ExamPresetRow(
+    bankId: bankId ?? this.bankId,
+    id: id ?? this.id,
+    name: name ?? this.name,
+    questionCount: questionCount ?? this.questionCount,
+    feedback: feedback ?? this.feedback,
+    position: position ?? this.position,
+  );
+  ExamPresetRow copyWithCompanion(ExamPresetRecordsCompanion data) {
+    return ExamPresetRow(
+      bankId: data.bankId.present ? data.bankId.value : this.bankId,
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      questionCount: data.questionCount.present
+          ? data.questionCount.value
+          : this.questionCount,
+      feedback: data.feedback.present ? data.feedback.value : this.feedback,
+      position: data.position.present ? data.position.value : this.position,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExamPresetRow(')
+          ..write('bankId: $bankId, ')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('questionCount: $questionCount, ')
+          ..write('feedback: $feedback, ')
+          ..write('position: $position')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(bankId, id, name, questionCount, feedback, position);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ExamPresetRow &&
+          other.bankId == this.bankId &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.questionCount == this.questionCount &&
+          other.feedback == this.feedback &&
+          other.position == this.position);
+}
+
+class ExamPresetRecordsCompanion extends UpdateCompanion<ExamPresetRow> {
+  final Value<String> bankId;
+  final Value<String> id;
+  final Value<String> name;
+  final Value<int> questionCount;
+  final Value<String> feedback;
+  final Value<int> position;
+  final Value<int> rowid;
+  const ExamPresetRecordsCompanion({
+    this.bankId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.questionCount = const Value.absent(),
+    this.feedback = const Value.absent(),
+    this.position = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ExamPresetRecordsCompanion.insert({
+    required String bankId,
+    required String id,
+    required String name,
+    required int questionCount,
+    required String feedback,
+    required int position,
+    this.rowid = const Value.absent(),
+  }) : bankId = Value(bankId),
+       id = Value(id),
+       name = Value(name),
+       questionCount = Value(questionCount),
+       feedback = Value(feedback),
+       position = Value(position);
+  static Insertable<ExamPresetRow> custom({
+    Expression<String>? bankId,
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<int>? questionCount,
+    Expression<String>? feedback,
+    Expression<int>? position,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (bankId != null) 'bank_id': bankId,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (questionCount != null) 'question_count': questionCount,
+      if (feedback != null) 'feedback': feedback,
+      if (position != null) 'position': position,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ExamPresetRecordsCompanion copyWith({
+    Value<String>? bankId,
+    Value<String>? id,
+    Value<String>? name,
+    Value<int>? questionCount,
+    Value<String>? feedback,
+    Value<int>? position,
+    Value<int>? rowid,
+  }) {
+    return ExamPresetRecordsCompanion(
+      bankId: bankId ?? this.bankId,
+      id: id ?? this.id,
+      name: name ?? this.name,
+      questionCount: questionCount ?? this.questionCount,
+      feedback: feedback ?? this.feedback,
+      position: position ?? this.position,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (bankId.present) {
+      map['bank_id'] = Variable<String>(bankId.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (questionCount.present) {
+      map['question_count'] = Variable<int>(questionCount.value);
+    }
+    if (feedback.present) {
+      map['feedback'] = Variable<String>(feedback.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExamPresetRecordsCompanion(')
+          ..write('bankId: $bankId, ')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('questionCount: $questionCount, ')
+          ..write('feedback: $feedback, ')
+          ..write('position: $position, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ExamPresetStatesTable extends ExamPresetStates
+    with TableInfo<$ExamPresetStatesTable, ExamPresetStateRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ExamPresetStatesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _bankIdMeta = const VerificationMeta('bankId');
+  @override
+  late final GeneratedColumn<String> bankId = GeneratedColumn<String>(
+    'bank_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lastUsedIdMeta = const VerificationMeta(
+    'lastUsedId',
+  );
+  @override
+  late final GeneratedColumn<String> lastUsedId = GeneratedColumn<String>(
+    'last_used_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [bankId, lastUsedId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'exam_preset_states';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ExamPresetStateRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('bank_id')) {
+      context.handle(
+        _bankIdMeta,
+        bankId.isAcceptableOrUnknown(data['bank_id']!, _bankIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bankIdMeta);
+    }
+    if (data.containsKey('last_used_id')) {
+      context.handle(
+        _lastUsedIdMeta,
+        lastUsedId.isAcceptableOrUnknown(
+          data['last_used_id']!,
+          _lastUsedIdMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {bankId};
+  @override
+  ExamPresetStateRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ExamPresetStateRow(
+      bankId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bank_id'],
+      )!,
+      lastUsedId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}last_used_id'],
+      ),
+    );
+  }
+
+  @override
+  $ExamPresetStatesTable createAlias(String alias) {
+    return $ExamPresetStatesTable(attachedDatabase, alias);
+  }
+}
+
+class ExamPresetStateRow extends DataClass
+    implements Insertable<ExamPresetStateRow> {
+  final String bankId;
+
+  /// The exam or preset of the last simulacro started, if any.
+  final String? lastUsedId;
+  const ExamPresetStateRow({required this.bankId, this.lastUsedId});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['bank_id'] = Variable<String>(bankId);
+    if (!nullToAbsent || lastUsedId != null) {
+      map['last_used_id'] = Variable<String>(lastUsedId);
+    }
+    return map;
+  }
+
+  ExamPresetStatesCompanion toCompanion(bool nullToAbsent) {
+    return ExamPresetStatesCompanion(
+      bankId: Value(bankId),
+      lastUsedId: lastUsedId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(lastUsedId),
+    );
+  }
+
+  factory ExamPresetStateRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ExamPresetStateRow(
+      bankId: serializer.fromJson<String>(json['bankId']),
+      lastUsedId: serializer.fromJson<String?>(json['lastUsedId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'bankId': serializer.toJson<String>(bankId),
+      'lastUsedId': serializer.toJson<String?>(lastUsedId),
+    };
+  }
+
+  ExamPresetStateRow copyWith({
+    String? bankId,
+    Value<String?> lastUsedId = const Value.absent(),
+  }) => ExamPresetStateRow(
+    bankId: bankId ?? this.bankId,
+    lastUsedId: lastUsedId.present ? lastUsedId.value : this.lastUsedId,
+  );
+  ExamPresetStateRow copyWithCompanion(ExamPresetStatesCompanion data) {
+    return ExamPresetStateRow(
+      bankId: data.bankId.present ? data.bankId.value : this.bankId,
+      lastUsedId: data.lastUsedId.present
+          ? data.lastUsedId.value
+          : this.lastUsedId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExamPresetStateRow(')
+          ..write('bankId: $bankId, ')
+          ..write('lastUsedId: $lastUsedId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(bankId, lastUsedId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ExamPresetStateRow &&
+          other.bankId == this.bankId &&
+          other.lastUsedId == this.lastUsedId);
+}
+
+class ExamPresetStatesCompanion extends UpdateCompanion<ExamPresetStateRow> {
+  final Value<String> bankId;
+  final Value<String?> lastUsedId;
+  final Value<int> rowid;
+  const ExamPresetStatesCompanion({
+    this.bankId = const Value.absent(),
+    this.lastUsedId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ExamPresetStatesCompanion.insert({
+    required String bankId,
+    this.lastUsedId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : bankId = Value(bankId);
+  static Insertable<ExamPresetStateRow> custom({
+    Expression<String>? bankId,
+    Expression<String>? lastUsedId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (bankId != null) 'bank_id': bankId,
+      if (lastUsedId != null) 'last_used_id': lastUsedId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ExamPresetStatesCompanion copyWith({
+    Value<String>? bankId,
+    Value<String?>? lastUsedId,
+    Value<int>? rowid,
+  }) {
+    return ExamPresetStatesCompanion(
+      bankId: bankId ?? this.bankId,
+      lastUsedId: lastUsedId ?? this.lastUsedId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (bankId.present) {
+      map['bank_id'] = Variable<String>(bankId.value);
+    }
+    if (lastUsedId.present) {
+      map['last_used_id'] = Variable<String>(lastUsedId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExamPresetStatesCompanion(')
+          ..write('bankId: $bankId, ')
+          ..write('lastUsedId: $lastUsedId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ExamAttemptRecordsTable extends ExamAttemptRecords
+    with TableInfo<$ExamAttemptRecordsTable, ExamAttemptRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ExamAttemptRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _bankIdMeta = const VerificationMeta('bankId');
+  @override
+  late final GeneratedColumn<String> bankId = GeneratedColumn<String>(
+    'bank_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _examIdMeta = const VerificationMeta('examId');
+  @override
+  late final GeneratedColumn<String> examId = GeneratedColumn<String>(
+    'exam_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _presetNameMeta = const VerificationMeta(
+    'presetName',
+  );
+  @override
+  late final GeneratedColumn<String> presetName = GeneratedColumn<String>(
+    'preset_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _requestedQuestionCountMeta =
+      const VerificationMeta('requestedQuestionCount');
+  @override
+  late final GeneratedColumn<int> requestedQuestionCount = GeneratedColumn<int>(
+    'requested_question_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _feedbackMeta = const VerificationMeta(
+    'feedback',
+  );
+  @override
+  late final GeneratedColumn<String> feedback = GeneratedColumn<String>(
+    'feedback',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _searchTextMeta = const VerificationMeta(
+    'searchText',
+  );
+  @override
+  late final GeneratedColumn<String> searchText = GeneratedColumn<String>(
+    'search_text',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _startedAtMeta = const VerificationMeta(
+    'startedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> startedAt = GeneratedColumn<DateTime>(
+    'started_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _elapsedMillisecondsMeta =
+      const VerificationMeta('elapsedMilliseconds');
+  @override
+  late final GeneratedColumn<int> elapsedMilliseconds = GeneratedColumn<int>(
+    'elapsed_milliseconds',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currentPositionMeta = const VerificationMeta(
+    'currentPosition',
+  );
+  @override
+  late final GeneratedColumn<int> currentPosition = GeneratedColumn<int>(
+    'current_position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    bankId,
+    examId,
+    presetName,
+    requestedQuestionCount,
+    feedback,
+    searchText,
+    startedAt,
+    updatedAt,
+    elapsedMilliseconds,
+    currentPosition,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'exam_attempt_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ExamAttemptRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('bank_id')) {
+      context.handle(
+        _bankIdMeta,
+        bankId.isAcceptableOrUnknown(data['bank_id']!, _bankIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_bankIdMeta);
+    }
+    if (data.containsKey('exam_id')) {
+      context.handle(
+        _examIdMeta,
+        examId.isAcceptableOrUnknown(data['exam_id']!, _examIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_examIdMeta);
+    }
+    if (data.containsKey('preset_name')) {
+      context.handle(
+        _presetNameMeta,
+        presetName.isAcceptableOrUnknown(data['preset_name']!, _presetNameMeta),
+      );
+    }
+    if (data.containsKey('requested_question_count')) {
+      context.handle(
+        _requestedQuestionCountMeta,
+        requestedQuestionCount.isAcceptableOrUnknown(
+          data['requested_question_count']!,
+          _requestedQuestionCountMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_requestedQuestionCountMeta);
+    }
+    if (data.containsKey('feedback')) {
+      context.handle(
+        _feedbackMeta,
+        feedback.isAcceptableOrUnknown(data['feedback']!, _feedbackMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_feedbackMeta);
+    }
+    if (data.containsKey('search_text')) {
+      context.handle(
+        _searchTextMeta,
+        searchText.isAcceptableOrUnknown(data['search_text']!, _searchTextMeta),
+      );
+    }
+    if (data.containsKey('started_at')) {
+      context.handle(
+        _startedAtMeta,
+        startedAt.isAcceptableOrUnknown(data['started_at']!, _startedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startedAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('elapsed_milliseconds')) {
+      context.handle(
+        _elapsedMillisecondsMeta,
+        elapsedMilliseconds.isAcceptableOrUnknown(
+          data['elapsed_milliseconds']!,
+          _elapsedMillisecondsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_elapsedMillisecondsMeta);
+    }
+    if (data.containsKey('current_position')) {
+      context.handle(
+        _currentPositionMeta,
+        currentPosition.isAcceptableOrUnknown(
+          data['current_position']!,
+          _currentPositionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_currentPositionMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ExamAttemptRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ExamAttemptRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      bankId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}bank_id'],
+      )!,
+      examId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}exam_id'],
+      )!,
+      presetName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}preset_name'],
+      ),
+      requestedQuestionCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}requested_question_count'],
+      )!,
+      feedback: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}feedback'],
+      )!,
+      searchText: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}search_text'],
+      ),
+      startedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}started_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      elapsedMilliseconds: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}elapsed_milliseconds'],
+      )!,
+      currentPosition: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}current_position'],
+      )!,
+    );
+  }
+
+  @override
+  $ExamAttemptRecordsTable createAlias(String alias) {
+    return $ExamAttemptRecordsTable(attachedDatabase, alias);
+  }
+}
+
+class ExamAttemptRow extends DataClass implements Insertable<ExamAttemptRow> {
+  /// The session id that its answers carry as `examSessionId`, and its result
+  /// will have.
+  final int id;
+  final String bankId;
+  final String examId;
+  final String? presetName;
+  final int requestedQuestionCount;
+  final String feedback;
+  final String? searchText;
+  final DateTime startedAt;
+  final DateTime updatedAt;
+
+  /// The time spent answering, without the time paused.
+  final int elapsedMilliseconds;
+
+  /// The position of the question shown when it was saved.
+  final int currentPosition;
+  const ExamAttemptRow({
+    required this.id,
+    required this.bankId,
+    required this.examId,
+    this.presetName,
+    required this.requestedQuestionCount,
+    required this.feedback,
+    this.searchText,
+    required this.startedAt,
+    required this.updatedAt,
+    required this.elapsedMilliseconds,
+    required this.currentPosition,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['bank_id'] = Variable<String>(bankId);
+    map['exam_id'] = Variable<String>(examId);
+    if (!nullToAbsent || presetName != null) {
+      map['preset_name'] = Variable<String>(presetName);
+    }
+    map['requested_question_count'] = Variable<int>(requestedQuestionCount);
+    map['feedback'] = Variable<String>(feedback);
+    if (!nullToAbsent || searchText != null) {
+      map['search_text'] = Variable<String>(searchText);
+    }
+    map['started_at'] = Variable<DateTime>(startedAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    map['elapsed_milliseconds'] = Variable<int>(elapsedMilliseconds);
+    map['current_position'] = Variable<int>(currentPosition);
+    return map;
+  }
+
+  ExamAttemptRecordsCompanion toCompanion(bool nullToAbsent) {
+    return ExamAttemptRecordsCompanion(
+      id: Value(id),
+      bankId: Value(bankId),
+      examId: Value(examId),
+      presetName: presetName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(presetName),
+      requestedQuestionCount: Value(requestedQuestionCount),
+      feedback: Value(feedback),
+      searchText: searchText == null && nullToAbsent
+          ? const Value.absent()
+          : Value(searchText),
+      startedAt: Value(startedAt),
+      updatedAt: Value(updatedAt),
+      elapsedMilliseconds: Value(elapsedMilliseconds),
+      currentPosition: Value(currentPosition),
+    );
+  }
+
+  factory ExamAttemptRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ExamAttemptRow(
+      id: serializer.fromJson<int>(json['id']),
+      bankId: serializer.fromJson<String>(json['bankId']),
+      examId: serializer.fromJson<String>(json['examId']),
+      presetName: serializer.fromJson<String?>(json['presetName']),
+      requestedQuestionCount: serializer.fromJson<int>(
+        json['requestedQuestionCount'],
+      ),
+      feedback: serializer.fromJson<String>(json['feedback']),
+      searchText: serializer.fromJson<String?>(json['searchText']),
+      startedAt: serializer.fromJson<DateTime>(json['startedAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      elapsedMilliseconds: serializer.fromJson<int>(
+        json['elapsedMilliseconds'],
+      ),
+      currentPosition: serializer.fromJson<int>(json['currentPosition']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'bankId': serializer.toJson<String>(bankId),
+      'examId': serializer.toJson<String>(examId),
+      'presetName': serializer.toJson<String?>(presetName),
+      'requestedQuestionCount': serializer.toJson<int>(requestedQuestionCount),
+      'feedback': serializer.toJson<String>(feedback),
+      'searchText': serializer.toJson<String?>(searchText),
+      'startedAt': serializer.toJson<DateTime>(startedAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'elapsedMilliseconds': serializer.toJson<int>(elapsedMilliseconds),
+      'currentPosition': serializer.toJson<int>(currentPosition),
+    };
+  }
+
+  ExamAttemptRow copyWith({
+    int? id,
+    String? bankId,
+    String? examId,
+    Value<String?> presetName = const Value.absent(),
+    int? requestedQuestionCount,
+    String? feedback,
+    Value<String?> searchText = const Value.absent(),
+    DateTime? startedAt,
+    DateTime? updatedAt,
+    int? elapsedMilliseconds,
+    int? currentPosition,
+  }) => ExamAttemptRow(
+    id: id ?? this.id,
+    bankId: bankId ?? this.bankId,
+    examId: examId ?? this.examId,
+    presetName: presetName.present ? presetName.value : this.presetName,
+    requestedQuestionCount:
+        requestedQuestionCount ?? this.requestedQuestionCount,
+    feedback: feedback ?? this.feedback,
+    searchText: searchText.present ? searchText.value : this.searchText,
+    startedAt: startedAt ?? this.startedAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    elapsedMilliseconds: elapsedMilliseconds ?? this.elapsedMilliseconds,
+    currentPosition: currentPosition ?? this.currentPosition,
+  );
+  ExamAttemptRow copyWithCompanion(ExamAttemptRecordsCompanion data) {
+    return ExamAttemptRow(
+      id: data.id.present ? data.id.value : this.id,
+      bankId: data.bankId.present ? data.bankId.value : this.bankId,
+      examId: data.examId.present ? data.examId.value : this.examId,
+      presetName: data.presetName.present
+          ? data.presetName.value
+          : this.presetName,
+      requestedQuestionCount: data.requestedQuestionCount.present
+          ? data.requestedQuestionCount.value
+          : this.requestedQuestionCount,
+      feedback: data.feedback.present ? data.feedback.value : this.feedback,
+      searchText: data.searchText.present
+          ? data.searchText.value
+          : this.searchText,
+      startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      elapsedMilliseconds: data.elapsedMilliseconds.present
+          ? data.elapsedMilliseconds.value
+          : this.elapsedMilliseconds,
+      currentPosition: data.currentPosition.present
+          ? data.currentPosition.value
+          : this.currentPosition,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExamAttemptRow(')
+          ..write('id: $id, ')
+          ..write('bankId: $bankId, ')
+          ..write('examId: $examId, ')
+          ..write('presetName: $presetName, ')
+          ..write('requestedQuestionCount: $requestedQuestionCount, ')
+          ..write('feedback: $feedback, ')
+          ..write('searchText: $searchText, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('elapsedMilliseconds: $elapsedMilliseconds, ')
+          ..write('currentPosition: $currentPosition')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    bankId,
+    examId,
+    presetName,
+    requestedQuestionCount,
+    feedback,
+    searchText,
+    startedAt,
+    updatedAt,
+    elapsedMilliseconds,
+    currentPosition,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ExamAttemptRow &&
+          other.id == this.id &&
+          other.bankId == this.bankId &&
+          other.examId == this.examId &&
+          other.presetName == this.presetName &&
+          other.requestedQuestionCount == this.requestedQuestionCount &&
+          other.feedback == this.feedback &&
+          other.searchText == this.searchText &&
+          other.startedAt == this.startedAt &&
+          other.updatedAt == this.updatedAt &&
+          other.elapsedMilliseconds == this.elapsedMilliseconds &&
+          other.currentPosition == this.currentPosition);
+}
+
+class ExamAttemptRecordsCompanion extends UpdateCompanion<ExamAttemptRow> {
+  final Value<int> id;
+  final Value<String> bankId;
+  final Value<String> examId;
+  final Value<String?> presetName;
+  final Value<int> requestedQuestionCount;
+  final Value<String> feedback;
+  final Value<String?> searchText;
+  final Value<DateTime> startedAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> elapsedMilliseconds;
+  final Value<int> currentPosition;
+  const ExamAttemptRecordsCompanion({
+    this.id = const Value.absent(),
+    this.bankId = const Value.absent(),
+    this.examId = const Value.absent(),
+    this.presetName = const Value.absent(),
+    this.requestedQuestionCount = const Value.absent(),
+    this.feedback = const Value.absent(),
+    this.searchText = const Value.absent(),
+    this.startedAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.elapsedMilliseconds = const Value.absent(),
+    this.currentPosition = const Value.absent(),
+  });
+  ExamAttemptRecordsCompanion.insert({
+    this.id = const Value.absent(),
+    required String bankId,
+    required String examId,
+    this.presetName = const Value.absent(),
+    required int requestedQuestionCount,
+    required String feedback,
+    this.searchText = const Value.absent(),
+    required DateTime startedAt,
+    required DateTime updatedAt,
+    required int elapsedMilliseconds,
+    required int currentPosition,
+  }) : bankId = Value(bankId),
+       examId = Value(examId),
+       requestedQuestionCount = Value(requestedQuestionCount),
+       feedback = Value(feedback),
+       startedAt = Value(startedAt),
+       updatedAt = Value(updatedAt),
+       elapsedMilliseconds = Value(elapsedMilliseconds),
+       currentPosition = Value(currentPosition);
+  static Insertable<ExamAttemptRow> custom({
+    Expression<int>? id,
+    Expression<String>? bankId,
+    Expression<String>? examId,
+    Expression<String>? presetName,
+    Expression<int>? requestedQuestionCount,
+    Expression<String>? feedback,
+    Expression<String>? searchText,
+    Expression<DateTime>? startedAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? elapsedMilliseconds,
+    Expression<int>? currentPosition,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (bankId != null) 'bank_id': bankId,
+      if (examId != null) 'exam_id': examId,
+      if (presetName != null) 'preset_name': presetName,
+      if (requestedQuestionCount != null)
+        'requested_question_count': requestedQuestionCount,
+      if (feedback != null) 'feedback': feedback,
+      if (searchText != null) 'search_text': searchText,
+      if (startedAt != null) 'started_at': startedAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (elapsedMilliseconds != null)
+        'elapsed_milliseconds': elapsedMilliseconds,
+      if (currentPosition != null) 'current_position': currentPosition,
+    });
+  }
+
+  ExamAttemptRecordsCompanion copyWith({
+    Value<int>? id,
+    Value<String>? bankId,
+    Value<String>? examId,
+    Value<String?>? presetName,
+    Value<int>? requestedQuestionCount,
+    Value<String>? feedback,
+    Value<String?>? searchText,
+    Value<DateTime>? startedAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? elapsedMilliseconds,
+    Value<int>? currentPosition,
+  }) {
+    return ExamAttemptRecordsCompanion(
+      id: id ?? this.id,
+      bankId: bankId ?? this.bankId,
+      examId: examId ?? this.examId,
+      presetName: presetName ?? this.presetName,
+      requestedQuestionCount:
+          requestedQuestionCount ?? this.requestedQuestionCount,
+      feedback: feedback ?? this.feedback,
+      searchText: searchText ?? this.searchText,
+      startedAt: startedAt ?? this.startedAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      elapsedMilliseconds: elapsedMilliseconds ?? this.elapsedMilliseconds,
+      currentPosition: currentPosition ?? this.currentPosition,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (bankId.present) {
+      map['bank_id'] = Variable<String>(bankId.value);
+    }
+    if (examId.present) {
+      map['exam_id'] = Variable<String>(examId.value);
+    }
+    if (presetName.present) {
+      map['preset_name'] = Variable<String>(presetName.value);
+    }
+    if (requestedQuestionCount.present) {
+      map['requested_question_count'] = Variable<int>(
+        requestedQuestionCount.value,
+      );
+    }
+    if (feedback.present) {
+      map['feedback'] = Variable<String>(feedback.value);
+    }
+    if (searchText.present) {
+      map['search_text'] = Variable<String>(searchText.value);
+    }
+    if (startedAt.present) {
+      map['started_at'] = Variable<DateTime>(startedAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (elapsedMilliseconds.present) {
+      map['elapsed_milliseconds'] = Variable<int>(elapsedMilliseconds.value);
+    }
+    if (currentPosition.present) {
+      map['current_position'] = Variable<int>(currentPosition.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExamAttemptRecordsCompanion(')
+          ..write('id: $id, ')
+          ..write('bankId: $bankId, ')
+          ..write('examId: $examId, ')
+          ..write('presetName: $presetName, ')
+          ..write('requestedQuestionCount: $requestedQuestionCount, ')
+          ..write('feedback: $feedback, ')
+          ..write('searchText: $searchText, ')
+          ..write('startedAt: $startedAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('elapsedMilliseconds: $elapsedMilliseconds, ')
+          ..write('currentPosition: $currentPosition')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ExamAttemptQuestionRecordsTable extends ExamAttemptQuestionRecords
+    with TableInfo<$ExamAttemptQuestionRecordsTable, ExamAttemptQuestionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ExamAttemptQuestionRecordsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _examAttemptIdMeta = const VerificationMeta(
+    'examAttemptId',
+  );
+  @override
+  late final GeneratedColumn<int> examAttemptId = GeneratedColumn<int>(
+    'exam_attempt_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _questionCodeMeta = const VerificationMeta(
+    'questionCode',
+  );
+  @override
+  late final GeneratedColumn<String> questionCode = GeneratedColumn<String>(
+    'question_code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sectionMeta = const VerificationMeta(
+    'section',
+  );
+  @override
+  late final GeneratedColumn<String> section = GeneratedColumn<String>(
+    'section',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _answerOrderMeta = const VerificationMeta(
+    'answerOrder',
+  );
+  @override
+  late final GeneratedColumn<String> answerOrder = GeneratedColumn<String>(
+    'answer_order',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _selectedOptionMeta = const VerificationMeta(
+    'selectedOption',
+  );
+  @override
+  late final GeneratedColumn<String> selectedOption = GeneratedColumn<String>(
+    'selected_option',
+    aliasedName,
+    true,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 1,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    examAttemptId,
+    position,
+    questionCode,
+    section,
+    answerOrder,
+    selectedOption,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'exam_attempt_question_records';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ExamAttemptQuestionRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('exam_attempt_id')) {
+      context.handle(
+        _examAttemptIdMeta,
+        examAttemptId.isAcceptableOrUnknown(
+          data['exam_attempt_id']!,
+          _examAttemptIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_examAttemptIdMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_positionMeta);
+    }
+    if (data.containsKey('question_code')) {
+      context.handle(
+        _questionCodeMeta,
+        questionCode.isAcceptableOrUnknown(
+          data['question_code']!,
+          _questionCodeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_questionCodeMeta);
+    }
+    if (data.containsKey('section')) {
+      context.handle(
+        _sectionMeta,
+        section.isAcceptableOrUnknown(data['section']!, _sectionMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sectionMeta);
+    }
+    if (data.containsKey('answer_order')) {
+      context.handle(
+        _answerOrderMeta,
+        answerOrder.isAcceptableOrUnknown(
+          data['answer_order']!,
+          _answerOrderMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_answerOrderMeta);
+    }
+    if (data.containsKey('selected_option')) {
+      context.handle(
+        _selectedOptionMeta,
+        selectedOption.isAcceptableOrUnknown(
+          data['selected_option']!,
+          _selectedOptionMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {examAttemptId, position};
+  @override
+  ExamAttemptQuestionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ExamAttemptQuestionRow(
+      examAttemptId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}exam_attempt_id'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+      questionCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}question_code'],
+      )!,
+      section: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}section'],
+      )!,
+      answerOrder: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}answer_order'],
+      )!,
+      selectedOption: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}selected_option'],
+      ),
+    );
+  }
+
+  @override
+  $ExamAttemptQuestionRecordsTable createAlias(String alias) {
+    return $ExamAttemptQuestionRecordsTable(attachedDatabase, alias);
+  }
+}
+
+class ExamAttemptQuestionRow extends DataClass
+    implements Insertable<ExamAttemptQuestionRow> {
+  final int examAttemptId;
+  final int position;
+  final String questionCode;
+  final String section;
+
+  /// The options in the order they are shown, such as `CABD`.
+  final String answerOrder;
+
+  /// Null while the question is unanswered.
+  final String? selectedOption;
+  const ExamAttemptQuestionRow({
+    required this.examAttemptId,
+    required this.position,
+    required this.questionCode,
+    required this.section,
+    required this.answerOrder,
+    this.selectedOption,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['exam_attempt_id'] = Variable<int>(examAttemptId);
+    map['position'] = Variable<int>(position);
+    map['question_code'] = Variable<String>(questionCode);
+    map['section'] = Variable<String>(section);
+    map['answer_order'] = Variable<String>(answerOrder);
+    if (!nullToAbsent || selectedOption != null) {
+      map['selected_option'] = Variable<String>(selectedOption);
+    }
+    return map;
+  }
+
+  ExamAttemptQuestionRecordsCompanion toCompanion(bool nullToAbsent) {
+    return ExamAttemptQuestionRecordsCompanion(
+      examAttemptId: Value(examAttemptId),
+      position: Value(position),
+      questionCode: Value(questionCode),
+      section: Value(section),
+      answerOrder: Value(answerOrder),
+      selectedOption: selectedOption == null && nullToAbsent
+          ? const Value.absent()
+          : Value(selectedOption),
+    );
+  }
+
+  factory ExamAttemptQuestionRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ExamAttemptQuestionRow(
+      examAttemptId: serializer.fromJson<int>(json['examAttemptId']),
+      position: serializer.fromJson<int>(json['position']),
+      questionCode: serializer.fromJson<String>(json['questionCode']),
+      section: serializer.fromJson<String>(json['section']),
+      answerOrder: serializer.fromJson<String>(json['answerOrder']),
+      selectedOption: serializer.fromJson<String?>(json['selectedOption']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'examAttemptId': serializer.toJson<int>(examAttemptId),
+      'position': serializer.toJson<int>(position),
+      'questionCode': serializer.toJson<String>(questionCode),
+      'section': serializer.toJson<String>(section),
+      'answerOrder': serializer.toJson<String>(answerOrder),
+      'selectedOption': serializer.toJson<String?>(selectedOption),
+    };
+  }
+
+  ExamAttemptQuestionRow copyWith({
+    int? examAttemptId,
+    int? position,
+    String? questionCode,
+    String? section,
+    String? answerOrder,
+    Value<String?> selectedOption = const Value.absent(),
+  }) => ExamAttemptQuestionRow(
+    examAttemptId: examAttemptId ?? this.examAttemptId,
+    position: position ?? this.position,
+    questionCode: questionCode ?? this.questionCode,
+    section: section ?? this.section,
+    answerOrder: answerOrder ?? this.answerOrder,
+    selectedOption: selectedOption.present
+        ? selectedOption.value
+        : this.selectedOption,
+  );
+  ExamAttemptQuestionRow copyWithCompanion(
+    ExamAttemptQuestionRecordsCompanion data,
+  ) {
+    return ExamAttemptQuestionRow(
+      examAttemptId: data.examAttemptId.present
+          ? data.examAttemptId.value
+          : this.examAttemptId,
+      position: data.position.present ? data.position.value : this.position,
+      questionCode: data.questionCode.present
+          ? data.questionCode.value
+          : this.questionCode,
+      section: data.section.present ? data.section.value : this.section,
+      answerOrder: data.answerOrder.present
+          ? data.answerOrder.value
+          : this.answerOrder,
+      selectedOption: data.selectedOption.present
+          ? data.selectedOption.value
+          : this.selectedOption,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExamAttemptQuestionRow(')
+          ..write('examAttemptId: $examAttemptId, ')
+          ..write('position: $position, ')
+          ..write('questionCode: $questionCode, ')
+          ..write('section: $section, ')
+          ..write('answerOrder: $answerOrder, ')
+          ..write('selectedOption: $selectedOption')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    examAttemptId,
+    position,
+    questionCode,
+    section,
+    answerOrder,
+    selectedOption,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ExamAttemptQuestionRow &&
+          other.examAttemptId == this.examAttemptId &&
+          other.position == this.position &&
+          other.questionCode == this.questionCode &&
+          other.section == this.section &&
+          other.answerOrder == this.answerOrder &&
+          other.selectedOption == this.selectedOption);
+}
+
+class ExamAttemptQuestionRecordsCompanion
+    extends UpdateCompanion<ExamAttemptQuestionRow> {
+  final Value<int> examAttemptId;
+  final Value<int> position;
+  final Value<String> questionCode;
+  final Value<String> section;
+  final Value<String> answerOrder;
+  final Value<String?> selectedOption;
+  final Value<int> rowid;
+  const ExamAttemptQuestionRecordsCompanion({
+    this.examAttemptId = const Value.absent(),
+    this.position = const Value.absent(),
+    this.questionCode = const Value.absent(),
+    this.section = const Value.absent(),
+    this.answerOrder = const Value.absent(),
+    this.selectedOption = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ExamAttemptQuestionRecordsCompanion.insert({
+    required int examAttemptId,
+    required int position,
+    required String questionCode,
+    required String section,
+    required String answerOrder,
+    this.selectedOption = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : examAttemptId = Value(examAttemptId),
+       position = Value(position),
+       questionCode = Value(questionCode),
+       section = Value(section),
+       answerOrder = Value(answerOrder);
+  static Insertable<ExamAttemptQuestionRow> custom({
+    Expression<int>? examAttemptId,
+    Expression<int>? position,
+    Expression<String>? questionCode,
+    Expression<String>? section,
+    Expression<String>? answerOrder,
+    Expression<String>? selectedOption,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (examAttemptId != null) 'exam_attempt_id': examAttemptId,
+      if (position != null) 'position': position,
+      if (questionCode != null) 'question_code': questionCode,
+      if (section != null) 'section': section,
+      if (answerOrder != null) 'answer_order': answerOrder,
+      if (selectedOption != null) 'selected_option': selectedOption,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ExamAttemptQuestionRecordsCompanion copyWith({
+    Value<int>? examAttemptId,
+    Value<int>? position,
+    Value<String>? questionCode,
+    Value<String>? section,
+    Value<String>? answerOrder,
+    Value<String?>? selectedOption,
+    Value<int>? rowid,
+  }) {
+    return ExamAttemptQuestionRecordsCompanion(
+      examAttemptId: examAttemptId ?? this.examAttemptId,
+      position: position ?? this.position,
+      questionCode: questionCode ?? this.questionCode,
+      section: section ?? this.section,
+      answerOrder: answerOrder ?? this.answerOrder,
+      selectedOption: selectedOption ?? this.selectedOption,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (examAttemptId.present) {
+      map['exam_attempt_id'] = Variable<int>(examAttemptId.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (questionCode.present) {
+      map['question_code'] = Variable<String>(questionCode.value);
+    }
+    if (section.present) {
+      map['section'] = Variable<String>(section.value);
+    }
+    if (answerOrder.present) {
+      map['answer_order'] = Variable<String>(answerOrder.value);
+    }
+    if (selectedOption.present) {
+      map['selected_option'] = Variable<String>(selectedOption.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ExamAttemptQuestionRecordsCompanion(')
+          ..write('examAttemptId: $examAttemptId, ')
+          ..write('position: $position, ')
+          ..write('questionCode: $questionCode, ')
+          ..write('section: $section, ')
+          ..write('answerOrder: $answerOrder, ')
+          ..write('selectedOption: $selectedOption, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$QuizDatabase extends GeneratedDatabase {
   _$QuizDatabase(QueryExecutor e) : super(e);
   $QuizDatabaseManager get managers => $QuizDatabaseManager(this);
@@ -2458,6 +4450,15 @@ abstract class _$QuizDatabase extends GeneratedDatabase {
       $ExamResultRecordsTable(this);
   late final $ExamResultQuestionRecordsTable examResultQuestionRecords =
       $ExamResultQuestionRecordsTable(this);
+  late final $ExamPresetRecordsTable examPresetRecords =
+      $ExamPresetRecordsTable(this);
+  late final $ExamPresetStatesTable examPresetStates = $ExamPresetStatesTable(
+    this,
+  );
+  late final $ExamAttemptRecordsTable examAttemptRecords =
+      $ExamAttemptRecordsTable(this);
+  late final $ExamAttemptQuestionRecordsTable examAttemptQuestionRecords =
+      $ExamAttemptQuestionRecordsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2467,6 +4468,10 @@ abstract class _$QuizDatabase extends GeneratedDatabase {
     questionAttemptRecords,
     examResultRecords,
     examResultQuestionRecords,
+    examPresetRecords,
+    examPresetStates,
+    examAttemptRecords,
+    examAttemptQuestionRecords,
   ];
 }
 
@@ -3155,6 +5160,10 @@ typedef $$ExamResultRecordsTableCreateCompanionBuilder =
       required int unansweredCount,
       required double scoreRatio,
       Value<bool?> passed,
+      Value<String?> presetName,
+      required int requestedQuestionCount,
+      required String feedback,
+      Value<String?> searchText,
     });
 typedef $$ExamResultRecordsTableUpdateCompanionBuilder =
     ExamResultRecordsCompanion Function({
@@ -3169,6 +5178,10 @@ typedef $$ExamResultRecordsTableUpdateCompanionBuilder =
       Value<int> unansweredCount,
       Value<double> scoreRatio,
       Value<bool?> passed,
+      Value<String?> presetName,
+      Value<int> requestedQuestionCount,
+      Value<String> feedback,
+      Value<String?> searchText,
     });
 
 class $$ExamResultRecordsTableFilterComposer
@@ -3232,6 +5245,26 @@ class $$ExamResultRecordsTableFilterComposer
 
   ColumnFilters<bool> get passed => $composableBuilder(
     column: $table.passed,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get presetName => $composableBuilder(
+    column: $table.presetName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get requestedQuestionCount => $composableBuilder(
+    column: $table.requestedQuestionCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get feedback => $composableBuilder(
+    column: $table.feedback,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get searchText => $composableBuilder(
+    column: $table.searchText,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -3299,6 +5332,26 @@ class $$ExamResultRecordsTableOrderingComposer
     column: $table.passed,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get presetName => $composableBuilder(
+    column: $table.presetName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get requestedQuestionCount => $composableBuilder(
+    column: $table.requestedQuestionCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get feedback => $composableBuilder(
+    column: $table.feedback,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get searchText => $composableBuilder(
+    column: $table.searchText,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ExamResultRecordsTableAnnotationComposer
@@ -3354,6 +5407,24 @@ class $$ExamResultRecordsTableAnnotationComposer
 
   GeneratedColumn<bool> get passed =>
       $composableBuilder(column: $table.passed, builder: (column) => column);
+
+  GeneratedColumn<String> get presetName => $composableBuilder(
+    column: $table.presetName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get requestedQuestionCount => $composableBuilder(
+    column: $table.requestedQuestionCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get feedback =>
+      $composableBuilder(column: $table.feedback, builder: (column) => column);
+
+  GeneratedColumn<String> get searchText => $composableBuilder(
+    column: $table.searchText,
+    builder: (column) => column,
+  );
 }
 
 class $$ExamResultRecordsTableTableManager
@@ -3407,6 +5478,10 @@ class $$ExamResultRecordsTableTableManager
                 Value<int> unansweredCount = const Value.absent(),
                 Value<double> scoreRatio = const Value.absent(),
                 Value<bool?> passed = const Value.absent(),
+                Value<String?> presetName = const Value.absent(),
+                Value<int> requestedQuestionCount = const Value.absent(),
+                Value<String> feedback = const Value.absent(),
+                Value<String?> searchText = const Value.absent(),
               }) => ExamResultRecordsCompanion(
                 id: id,
                 bankId: bankId,
@@ -3419,6 +5494,10 @@ class $$ExamResultRecordsTableTableManager
                 unansweredCount: unansweredCount,
                 scoreRatio: scoreRatio,
                 passed: passed,
+                presetName: presetName,
+                requestedQuestionCount: requestedQuestionCount,
+                feedback: feedback,
+                searchText: searchText,
               ),
           createCompanionCallback:
               ({
@@ -3433,6 +5512,10 @@ class $$ExamResultRecordsTableTableManager
                 required int unansweredCount,
                 required double scoreRatio,
                 Value<bool?> passed = const Value.absent(),
+                Value<String?> presetName = const Value.absent(),
+                required int requestedQuestionCount,
+                required String feedback,
+                Value<String?> searchText = const Value.absent(),
               }) => ExamResultRecordsCompanion.insert(
                 id: id,
                 bankId: bankId,
@@ -3445,6 +5528,10 @@ class $$ExamResultRecordsTableTableManager
                 unansweredCount: unansweredCount,
                 scoreRatio: scoreRatio,
                 passed: passed,
+                presetName: presetName,
+                requestedQuestionCount: requestedQuestionCount,
+                feedback: feedback,
+                searchText: searchText,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -3738,6 +5825,1009 @@ typedef $$ExamResultQuestionRecordsTableProcessedTableManager =
       ExamResultQuestionRow,
       PrefetchHooks Function()
     >;
+typedef $$ExamPresetRecordsTableCreateCompanionBuilder =
+    ExamPresetRecordsCompanion Function({
+      required String bankId,
+      required String id,
+      required String name,
+      required int questionCount,
+      required String feedback,
+      required int position,
+      Value<int> rowid,
+    });
+typedef $$ExamPresetRecordsTableUpdateCompanionBuilder =
+    ExamPresetRecordsCompanion Function({
+      Value<String> bankId,
+      Value<String> id,
+      Value<String> name,
+      Value<int> questionCount,
+      Value<String> feedback,
+      Value<int> position,
+      Value<int> rowid,
+    });
+
+class $$ExamPresetRecordsTableFilterComposer
+    extends Composer<_$QuizDatabase, $ExamPresetRecordsTable> {
+  $$ExamPresetRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get bankId => $composableBuilder(
+    column: $table.bankId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get questionCount => $composableBuilder(
+    column: $table.questionCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get feedback => $composableBuilder(
+    column: $table.feedback,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ExamPresetRecordsTableOrderingComposer
+    extends Composer<_$QuizDatabase, $ExamPresetRecordsTable> {
+  $$ExamPresetRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get bankId => $composableBuilder(
+    column: $table.bankId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get questionCount => $composableBuilder(
+    column: $table.questionCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get feedback => $composableBuilder(
+    column: $table.feedback,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ExamPresetRecordsTableAnnotationComposer
+    extends Composer<_$QuizDatabase, $ExamPresetRecordsTable> {
+  $$ExamPresetRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get bankId =>
+      $composableBuilder(column: $table.bankId, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<int> get questionCount => $composableBuilder(
+    column: $table.questionCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get feedback =>
+      $composableBuilder(column: $table.feedback, builder: (column) => column);
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+}
+
+class $$ExamPresetRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$QuizDatabase,
+          $ExamPresetRecordsTable,
+          ExamPresetRow,
+          $$ExamPresetRecordsTableFilterComposer,
+          $$ExamPresetRecordsTableOrderingComposer,
+          $$ExamPresetRecordsTableAnnotationComposer,
+          $$ExamPresetRecordsTableCreateCompanionBuilder,
+          $$ExamPresetRecordsTableUpdateCompanionBuilder,
+          (
+            ExamPresetRow,
+            BaseReferences<
+              _$QuizDatabase,
+              $ExamPresetRecordsTable,
+              ExamPresetRow
+            >,
+          ),
+          ExamPresetRow,
+          PrefetchHooks Function()
+        > {
+  $$ExamPresetRecordsTableTableManager(
+    _$QuizDatabase db,
+    $ExamPresetRecordsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ExamPresetRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ExamPresetRecordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ExamPresetRecordsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> bankId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> questionCount = const Value.absent(),
+                Value<String> feedback = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExamPresetRecordsCompanion(
+                bankId: bankId,
+                id: id,
+                name: name,
+                questionCount: questionCount,
+                feedback: feedback,
+                position: position,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String bankId,
+                required String id,
+                required String name,
+                required int questionCount,
+                required String feedback,
+                required int position,
+                Value<int> rowid = const Value.absent(),
+              }) => ExamPresetRecordsCompanion.insert(
+                bankId: bankId,
+                id: id,
+                name: name,
+                questionCount: questionCount,
+                feedback: feedback,
+                position: position,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ExamPresetRecordsTable, ExamPresetRow>(table),
+                  BaseReferences<
+                    _$QuizDatabase,
+                    $ExamPresetRecordsTable,
+                    ExamPresetRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ExamPresetRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$QuizDatabase,
+      $ExamPresetRecordsTable,
+      ExamPresetRow,
+      $$ExamPresetRecordsTableFilterComposer,
+      $$ExamPresetRecordsTableOrderingComposer,
+      $$ExamPresetRecordsTableAnnotationComposer,
+      $$ExamPresetRecordsTableCreateCompanionBuilder,
+      $$ExamPresetRecordsTableUpdateCompanionBuilder,
+      (
+        ExamPresetRow,
+        BaseReferences<_$QuizDatabase, $ExamPresetRecordsTable, ExamPresetRow>,
+      ),
+      ExamPresetRow,
+      PrefetchHooks Function()
+    >;
+typedef $$ExamPresetStatesTableCreateCompanionBuilder =
+    ExamPresetStatesCompanion Function({
+      required String bankId,
+      Value<String?> lastUsedId,
+      Value<int> rowid,
+    });
+typedef $$ExamPresetStatesTableUpdateCompanionBuilder =
+    ExamPresetStatesCompanion Function({
+      Value<String> bankId,
+      Value<String?> lastUsedId,
+      Value<int> rowid,
+    });
+
+class $$ExamPresetStatesTableFilterComposer
+    extends Composer<_$QuizDatabase, $ExamPresetStatesTable> {
+  $$ExamPresetStatesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get bankId => $composableBuilder(
+    column: $table.bankId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get lastUsedId => $composableBuilder(
+    column: $table.lastUsedId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ExamPresetStatesTableOrderingComposer
+    extends Composer<_$QuizDatabase, $ExamPresetStatesTable> {
+  $$ExamPresetStatesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get bankId => $composableBuilder(
+    column: $table.bankId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get lastUsedId => $composableBuilder(
+    column: $table.lastUsedId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ExamPresetStatesTableAnnotationComposer
+    extends Composer<_$QuizDatabase, $ExamPresetStatesTable> {
+  $$ExamPresetStatesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get bankId =>
+      $composableBuilder(column: $table.bankId, builder: (column) => column);
+
+  GeneratedColumn<String> get lastUsedId => $composableBuilder(
+    column: $table.lastUsedId,
+    builder: (column) => column,
+  );
+}
+
+class $$ExamPresetStatesTableTableManager
+    extends
+        RootTableManager<
+          _$QuizDatabase,
+          $ExamPresetStatesTable,
+          ExamPresetStateRow,
+          $$ExamPresetStatesTableFilterComposer,
+          $$ExamPresetStatesTableOrderingComposer,
+          $$ExamPresetStatesTableAnnotationComposer,
+          $$ExamPresetStatesTableCreateCompanionBuilder,
+          $$ExamPresetStatesTableUpdateCompanionBuilder,
+          (
+            ExamPresetStateRow,
+            BaseReferences<
+              _$QuizDatabase,
+              $ExamPresetStatesTable,
+              ExamPresetStateRow
+            >,
+          ),
+          ExamPresetStateRow,
+          PrefetchHooks Function()
+        > {
+  $$ExamPresetStatesTableTableManager(
+    _$QuizDatabase db,
+    $ExamPresetStatesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ExamPresetStatesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ExamPresetStatesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ExamPresetStatesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> bankId = const Value.absent(),
+                Value<String?> lastUsedId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExamPresetStatesCompanion(
+                bankId: bankId,
+                lastUsedId: lastUsedId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String bankId,
+                Value<String?> lastUsedId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExamPresetStatesCompanion.insert(
+                bankId: bankId,
+                lastUsedId: lastUsedId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ExamPresetStatesTable, ExamPresetStateRow>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$QuizDatabase,
+                    $ExamPresetStatesTable,
+                    ExamPresetStateRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ExamPresetStatesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$QuizDatabase,
+      $ExamPresetStatesTable,
+      ExamPresetStateRow,
+      $$ExamPresetStatesTableFilterComposer,
+      $$ExamPresetStatesTableOrderingComposer,
+      $$ExamPresetStatesTableAnnotationComposer,
+      $$ExamPresetStatesTableCreateCompanionBuilder,
+      $$ExamPresetStatesTableUpdateCompanionBuilder,
+      (
+        ExamPresetStateRow,
+        BaseReferences<
+          _$QuizDatabase,
+          $ExamPresetStatesTable,
+          ExamPresetStateRow
+        >,
+      ),
+      ExamPresetStateRow,
+      PrefetchHooks Function()
+    >;
+typedef $$ExamAttemptRecordsTableCreateCompanionBuilder =
+    ExamAttemptRecordsCompanion Function({
+      Value<int> id,
+      required String bankId,
+      required String examId,
+      Value<String?> presetName,
+      required int requestedQuestionCount,
+      required String feedback,
+      Value<String?> searchText,
+      required DateTime startedAt,
+      required DateTime updatedAt,
+      required int elapsedMilliseconds,
+      required int currentPosition,
+    });
+typedef $$ExamAttemptRecordsTableUpdateCompanionBuilder =
+    ExamAttemptRecordsCompanion Function({
+      Value<int> id,
+      Value<String> bankId,
+      Value<String> examId,
+      Value<String?> presetName,
+      Value<int> requestedQuestionCount,
+      Value<String> feedback,
+      Value<String?> searchText,
+      Value<DateTime> startedAt,
+      Value<DateTime> updatedAt,
+      Value<int> elapsedMilliseconds,
+      Value<int> currentPosition,
+    });
+
+class $$ExamAttemptRecordsTableFilterComposer
+    extends Composer<_$QuizDatabase, $ExamAttemptRecordsTable> {
+  $$ExamAttemptRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get bankId => $composableBuilder(
+    column: $table.bankId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get examId => $composableBuilder(
+    column: $table.examId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get presetName => $composableBuilder(
+    column: $table.presetName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get requestedQuestionCount => $composableBuilder(
+    column: $table.requestedQuestionCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get feedback => $composableBuilder(
+    column: $table.feedback,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get searchText => $composableBuilder(
+    column: $table.searchText,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get elapsedMilliseconds => $composableBuilder(
+    column: $table.elapsedMilliseconds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get currentPosition => $composableBuilder(
+    column: $table.currentPosition,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ExamAttemptRecordsTableOrderingComposer
+    extends Composer<_$QuizDatabase, $ExamAttemptRecordsTable> {
+  $$ExamAttemptRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get bankId => $composableBuilder(
+    column: $table.bankId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get examId => $composableBuilder(
+    column: $table.examId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get presetName => $composableBuilder(
+    column: $table.presetName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get requestedQuestionCount => $composableBuilder(
+    column: $table.requestedQuestionCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get feedback => $composableBuilder(
+    column: $table.feedback,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get searchText => $composableBuilder(
+    column: $table.searchText,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get startedAt => $composableBuilder(
+    column: $table.startedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get elapsedMilliseconds => $composableBuilder(
+    column: $table.elapsedMilliseconds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get currentPosition => $composableBuilder(
+    column: $table.currentPosition,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ExamAttemptRecordsTableAnnotationComposer
+    extends Composer<_$QuizDatabase, $ExamAttemptRecordsTable> {
+  $$ExamAttemptRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get bankId =>
+      $composableBuilder(column: $table.bankId, builder: (column) => column);
+
+  GeneratedColumn<String> get examId =>
+      $composableBuilder(column: $table.examId, builder: (column) => column);
+
+  GeneratedColumn<String> get presetName => $composableBuilder(
+    column: $table.presetName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get requestedQuestionCount => $composableBuilder(
+    column: $table.requestedQuestionCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get feedback =>
+      $composableBuilder(column: $table.feedback, builder: (column) => column);
+
+  GeneratedColumn<String> get searchText => $composableBuilder(
+    column: $table.searchText,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get startedAt =>
+      $composableBuilder(column: $table.startedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get elapsedMilliseconds => $composableBuilder(
+    column: $table.elapsedMilliseconds,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get currentPosition => $composableBuilder(
+    column: $table.currentPosition,
+    builder: (column) => column,
+  );
+}
+
+class $$ExamAttemptRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$QuizDatabase,
+          $ExamAttemptRecordsTable,
+          ExamAttemptRow,
+          $$ExamAttemptRecordsTableFilterComposer,
+          $$ExamAttemptRecordsTableOrderingComposer,
+          $$ExamAttemptRecordsTableAnnotationComposer,
+          $$ExamAttemptRecordsTableCreateCompanionBuilder,
+          $$ExamAttemptRecordsTableUpdateCompanionBuilder,
+          (
+            ExamAttemptRow,
+            BaseReferences<
+              _$QuizDatabase,
+              $ExamAttemptRecordsTable,
+              ExamAttemptRow
+            >,
+          ),
+          ExamAttemptRow,
+          PrefetchHooks Function()
+        > {
+  $$ExamAttemptRecordsTableTableManager(
+    _$QuizDatabase db,
+    $ExamAttemptRecordsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ExamAttemptRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ExamAttemptRecordsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ExamAttemptRecordsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> bankId = const Value.absent(),
+                Value<String> examId = const Value.absent(),
+                Value<String?> presetName = const Value.absent(),
+                Value<int> requestedQuestionCount = const Value.absent(),
+                Value<String> feedback = const Value.absent(),
+                Value<String?> searchText = const Value.absent(),
+                Value<DateTime> startedAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> elapsedMilliseconds = const Value.absent(),
+                Value<int> currentPosition = const Value.absent(),
+              }) => ExamAttemptRecordsCompanion(
+                id: id,
+                bankId: bankId,
+                examId: examId,
+                presetName: presetName,
+                requestedQuestionCount: requestedQuestionCount,
+                feedback: feedback,
+                searchText: searchText,
+                startedAt: startedAt,
+                updatedAt: updatedAt,
+                elapsedMilliseconds: elapsedMilliseconds,
+                currentPosition: currentPosition,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String bankId,
+                required String examId,
+                Value<String?> presetName = const Value.absent(),
+                required int requestedQuestionCount,
+                required String feedback,
+                Value<String?> searchText = const Value.absent(),
+                required DateTime startedAt,
+                required DateTime updatedAt,
+                required int elapsedMilliseconds,
+                required int currentPosition,
+              }) => ExamAttemptRecordsCompanion.insert(
+                id: id,
+                bankId: bankId,
+                examId: examId,
+                presetName: presetName,
+                requestedQuestionCount: requestedQuestionCount,
+                feedback: feedback,
+                searchText: searchText,
+                startedAt: startedAt,
+                updatedAt: updatedAt,
+                elapsedMilliseconds: elapsedMilliseconds,
+                currentPosition: currentPosition,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ExamAttemptRecordsTable, ExamAttemptRow>(table),
+                  BaseReferences<
+                    _$QuizDatabase,
+                    $ExamAttemptRecordsTable,
+                    ExamAttemptRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ExamAttemptRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$QuizDatabase,
+      $ExamAttemptRecordsTable,
+      ExamAttemptRow,
+      $$ExamAttemptRecordsTableFilterComposer,
+      $$ExamAttemptRecordsTableOrderingComposer,
+      $$ExamAttemptRecordsTableAnnotationComposer,
+      $$ExamAttemptRecordsTableCreateCompanionBuilder,
+      $$ExamAttemptRecordsTableUpdateCompanionBuilder,
+      (
+        ExamAttemptRow,
+        BaseReferences<
+          _$QuizDatabase,
+          $ExamAttemptRecordsTable,
+          ExamAttemptRow
+        >,
+      ),
+      ExamAttemptRow,
+      PrefetchHooks Function()
+    >;
+typedef $$ExamAttemptQuestionRecordsTableCreateCompanionBuilder =
+    ExamAttemptQuestionRecordsCompanion Function({
+      required int examAttemptId,
+      required int position,
+      required String questionCode,
+      required String section,
+      required String answerOrder,
+      Value<String?> selectedOption,
+      Value<int> rowid,
+    });
+typedef $$ExamAttemptQuestionRecordsTableUpdateCompanionBuilder =
+    ExamAttemptQuestionRecordsCompanion Function({
+      Value<int> examAttemptId,
+      Value<int> position,
+      Value<String> questionCode,
+      Value<String> section,
+      Value<String> answerOrder,
+      Value<String?> selectedOption,
+      Value<int> rowid,
+    });
+
+class $$ExamAttemptQuestionRecordsTableFilterComposer
+    extends Composer<_$QuizDatabase, $ExamAttemptQuestionRecordsTable> {
+  $$ExamAttemptQuestionRecordsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get examAttemptId => $composableBuilder(
+    column: $table.examAttemptId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get questionCode => $composableBuilder(
+    column: $table.questionCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get section => $composableBuilder(
+    column: $table.section,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get answerOrder => $composableBuilder(
+    column: $table.answerOrder,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get selectedOption => $composableBuilder(
+    column: $table.selectedOption,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ExamAttemptQuestionRecordsTableOrderingComposer
+    extends Composer<_$QuizDatabase, $ExamAttemptQuestionRecordsTable> {
+  $$ExamAttemptQuestionRecordsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get examAttemptId => $composableBuilder(
+    column: $table.examAttemptId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get questionCode => $composableBuilder(
+    column: $table.questionCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get section => $composableBuilder(
+    column: $table.section,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get answerOrder => $composableBuilder(
+    column: $table.answerOrder,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get selectedOption => $composableBuilder(
+    column: $table.selectedOption,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ExamAttemptQuestionRecordsTableAnnotationComposer
+    extends Composer<_$QuizDatabase, $ExamAttemptQuestionRecordsTable> {
+  $$ExamAttemptQuestionRecordsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get examAttemptId => $composableBuilder(
+    column: $table.examAttemptId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  GeneratedColumn<String> get questionCode => $composableBuilder(
+    column: $table.questionCode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get section =>
+      $composableBuilder(column: $table.section, builder: (column) => column);
+
+  GeneratedColumn<String> get answerOrder => $composableBuilder(
+    column: $table.answerOrder,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get selectedOption => $composableBuilder(
+    column: $table.selectedOption,
+    builder: (column) => column,
+  );
+}
+
+class $$ExamAttemptQuestionRecordsTableTableManager
+    extends
+        RootTableManager<
+          _$QuizDatabase,
+          $ExamAttemptQuestionRecordsTable,
+          ExamAttemptQuestionRow,
+          $$ExamAttemptQuestionRecordsTableFilterComposer,
+          $$ExamAttemptQuestionRecordsTableOrderingComposer,
+          $$ExamAttemptQuestionRecordsTableAnnotationComposer,
+          $$ExamAttemptQuestionRecordsTableCreateCompanionBuilder,
+          $$ExamAttemptQuestionRecordsTableUpdateCompanionBuilder,
+          (
+            ExamAttemptQuestionRow,
+            BaseReferences<
+              _$QuizDatabase,
+              $ExamAttemptQuestionRecordsTable,
+              ExamAttemptQuestionRow
+            >,
+          ),
+          ExamAttemptQuestionRow,
+          PrefetchHooks Function()
+        > {
+  $$ExamAttemptQuestionRecordsTableTableManager(
+    _$QuizDatabase db,
+    $ExamAttemptQuestionRecordsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ExamAttemptQuestionRecordsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$ExamAttemptQuestionRecordsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$ExamAttemptQuestionRecordsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> examAttemptId = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<String> questionCode = const Value.absent(),
+                Value<String> section = const Value.absent(),
+                Value<String> answerOrder = const Value.absent(),
+                Value<String?> selectedOption = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExamAttemptQuestionRecordsCompanion(
+                examAttemptId: examAttemptId,
+                position: position,
+                questionCode: questionCode,
+                section: section,
+                answerOrder: answerOrder,
+                selectedOption: selectedOption,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required int examAttemptId,
+                required int position,
+                required String questionCode,
+                required String section,
+                required String answerOrder,
+                Value<String?> selectedOption = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ExamAttemptQuestionRecordsCompanion.insert(
+                examAttemptId: examAttemptId,
+                position: position,
+                questionCode: questionCode,
+                section: section,
+                answerOrder: answerOrder,
+                selectedOption: selectedOption,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $ExamAttemptQuestionRecordsTable,
+                    ExamAttemptQuestionRow
+                  >(table),
+                  BaseReferences<
+                    _$QuizDatabase,
+                    $ExamAttemptQuestionRecordsTable,
+                    ExamAttemptQuestionRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ExamAttemptQuestionRecordsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$QuizDatabase,
+      $ExamAttemptQuestionRecordsTable,
+      ExamAttemptQuestionRow,
+      $$ExamAttemptQuestionRecordsTableFilterComposer,
+      $$ExamAttemptQuestionRecordsTableOrderingComposer,
+      $$ExamAttemptQuestionRecordsTableAnnotationComposer,
+      $$ExamAttemptQuestionRecordsTableCreateCompanionBuilder,
+      $$ExamAttemptQuestionRecordsTableUpdateCompanionBuilder,
+      (
+        ExamAttemptQuestionRow,
+        BaseReferences<
+          _$QuizDatabase,
+          $ExamAttemptQuestionRecordsTable,
+          ExamAttemptQuestionRow
+        >,
+      ),
+      ExamAttemptQuestionRow,
+      PrefetchHooks Function()
+    >;
 
 class $QuizDatabaseManager {
   final _$QuizDatabase _db;
@@ -3758,5 +6848,17 @@ class $QuizDatabaseManager {
       $$ExamResultQuestionRecordsTableTableManager(
         _db,
         _db.examResultQuestionRecords,
+      );
+  $$ExamPresetRecordsTableTableManager get examPresetRecords =>
+      $$ExamPresetRecordsTableTableManager(_db, _db.examPresetRecords);
+  $$ExamPresetStatesTableTableManager get examPresetStates =>
+      $$ExamPresetStatesTableTableManager(_db, _db.examPresetStates);
+  $$ExamAttemptRecordsTableTableManager get examAttemptRecords =>
+      $$ExamAttemptRecordsTableTableManager(_db, _db.examAttemptRecords);
+  $$ExamAttemptQuestionRecordsTableTableManager
+  get examAttemptQuestionRecords =>
+      $$ExamAttemptQuestionRecordsTableTableManager(
+        _db,
+        _db.examAttemptQuestionRecords,
       );
 }

@@ -6,9 +6,9 @@ import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../app/widgets/load_failure_panel.dart';
+import '../../exam_attempts/widgets/pending_simulacro_card.dart';
 import '../../navigation/app_navigator.dart';
-import '../../practice/practice_page.dart';
-import '../../practice/practice_launches.dart';
+import '../../simulacro_setup/simulacro_setup_page.dart';
 import '../bloc/exam_history_bloc.dart';
 import '../exam_result_page.dart';
 import '../widgets/exam_history_list.dart';
@@ -33,14 +33,22 @@ class ExamHistoryView extends StatelessWidget {
         ),
         // "From now on" matters: simulacros taken before they were saved
         // can't be recovered, and users would think the app lost them.
-        ExamHistoryEmpty() => AppMessagePanel(
-          icon: const Icon(Icons.fact_check_outlined),
-          message: Text(localizations.examHistoryEmpty),
-          action: FilledButton(
-            key: const ValueKey('exam-history-start-exam-button'),
-            onPressed: () => _startSimulacro(context),
-            child: Text(localizations.examHistoryStartExam),
-          ),
+        ExamHistoryEmpty() => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _inProgress(context),
+            Expanded(
+              child: AppMessagePanel(
+                icon: const Icon(Icons.fact_check_outlined),
+                message: Text(localizations.examHistoryEmpty),
+                action: FilledButton(
+                  key: const ValueKey('exam-history-start-exam-button'),
+                  onPressed: () => _startSimulacro(context),
+                  child: Text(localizations.examHistoryStartExam),
+                ),
+              ),
+            ),
+          ],
         ),
         ExamHistoryLoaded(
           :final results,
@@ -48,6 +56,7 @@ class ExamHistoryView extends StatelessWidget {
           :final isLoadingMore,
         ) =>
           ExamHistoryList(
+            header: _inProgress(context),
             results: results,
             hasMore: hasMore,
             isLoadingMore: isLoadingMore,
@@ -57,6 +66,25 @@ class ExamHistoryView extends StatelessWidget {
             onResultSelected: (result) => _openResult(context, result),
           ),
       },
+    );
+  }
+
+  /// The simulacro in progress, if any. Continuing it replaces the history,
+  /// so its summary goes home, like a new one.
+  Widget _inProgress(BuildContext context) {
+    return AppContentFrame(
+      heightFactor: 1,
+      child: PendingSimulacroSection(
+        catalog: catalog,
+        title: Text(AppLocalizations.of(context).examHistoryInProgressTitle),
+        replacesRoute: true,
+        padding: const EdgeInsets.fromLTRB(
+          AppLayout.pageHorizontalInset,
+          16,
+          AppLayout.pageHorizontalInset,
+          8,
+        ),
+      ),
     );
   }
 
@@ -71,7 +99,7 @@ class ExamHistoryView extends StatelessWidget {
   void _startSimulacro(BuildContext context) {
     AppNavigator.replace<void, void>(
       context,
-      QuestionPracticePage(launch: newSimulacroLaunch(context, catalog)),
+      SimulacroSetupPage(catalog: catalog),
     );
   }
 }

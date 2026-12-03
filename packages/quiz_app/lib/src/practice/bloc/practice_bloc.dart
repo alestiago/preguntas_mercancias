@@ -19,6 +19,7 @@ import '../practice_session_config.dart';
 import '../session_answers.dart';
 import '../session_question_source.dart';
 import '../session_questions.dart';
+import '../simulacro_origin.dart';
 
 part 'practice_event.dart';
 part 'practice_state.dart';
@@ -32,7 +33,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
     Random? answerShuffleRandom,
   }) : sessionClock = sessionClock ?? StopwatchPracticeSessionClock(),
        _now = now ?? DateTime.now,
-       _startedAt = (now ?? DateTime.now)(),
+       _startedAt = launch.resumedAttempt?.startedAt ?? (now ?? DateTime.now)(),
        _answerShuffleRandom = answerShuffleRandom ?? Random(),
        super(
          PracticeLoading(
@@ -67,11 +68,16 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
 
   SessionQuestionSource get questionSource => launch.source;
 
-  /// Identifies a simulacro's answers and its saved result: its start time in
-  /// microseconds since epoch. Only one simulacro runs at a time on a device,
-  /// so it is unique. Null outside a simulacro.
-  int? get examSessionId =>
-      session.exam == null ? null : _startedAt.microsecondsSinceEpoch;
+  /// Identifies a simulacro's answers, its saved attempt and its result: its
+  /// start time in microseconds since epoch, kept when it continues after a
+  /// pause. Only one simulacro runs at a time on a device, so it is unique.
+  /// Null outside a simulacro.
+  int? get examSessionId => session.exam == null
+      ? null
+      : launch.resumedAttempt?.id ?? _startedAt.microsecondsSinceEpoch;
+
+  /// Whether the user discarded this simulacro, so nothing saves it again.
+  var _examAttemptDiscarded = false;
 
   Future<void> _onLoadRequested(
     PracticeLoadRequested event,
@@ -123,6 +129,8 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
           correctOption: question.correctOption,
           examSessionId: examSessionId,
         ),
+        // A simulacro is saved with each answer, so it can continue later.
+        examAttempt: _examAttemptOf(answeredState),
       );
       if (!_isCurrentSession(generation, emit)) {
         return;
@@ -376,6 +384,8 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
           summary.toExamResultRecord(
             examSessionId: examSessionId,
             examId: exam.id,
+            settings: (session.origin ?? const SimulacroOrigin.officialExam())
+                .settingsFor(exam),
             startedAt: _startedAt,
             finishedAt: _now(),
           ),
@@ -395,6 +405,131 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
       latestState.copyWith(
         summary: summary,
         examResultSaveFailed: examResultSaveFailed,
+      ),
+    );
+  }
+
+  /// Saves the simulacro in progress as it is now, to continue it later: when
+  /// the user pauses it or the app goes to the background (ADR 0009).
+  ///
+  /// Does nothing outside a simulacro, before its first answer, once it
+  /// finished or after it was discarded. A failure is reported, not thrown:
+  /// the attempt saved with the last answer remains.
+  Future<void> saveExamAttempt() async {
+    final currentState = state;
+    if (currentState is! PracticeLoaded || currentState.summary != null) {
+      return;
+    }
+    final attempt = _examAttemptOf(currentState);
+    if (attempt == null) {
+      return;
+    }
+    try {
+      await questionProgressStore.saveExamAttempt(attempt);
+    } catch (error, stackTrace) {
+      addError(error, stackTrace);
+    }
+  }
+
+  /// Deletes the simulacro in progress, when the user leaves it for good. Its
+  /// answers keep counting for progress.
+  Future<void> discardExamAttempt() async {
+    final id = examSessionId;
+    if (id == null) {
+      return;
+    }
+    _examAttemptDiscarded = true;
+    try {
+      await questionProgressStore.discardExamAttempt(id);
+    } catch (error, stackTrace) {
+      addError(error, stackTrace);
+    }
+  }
+
+  /// The simulacro of [state] as an attempt to save, or null when there is
+  /// nothing to save: outside a simulacro, without answers, or once
+  /// discarded.
+  ExamAttemptRecord? _examAttemptOf(PracticeLoaded state) {
+    final exam = session.exam;
+    final id = examSessionId;
+    if (exam == null ||
+        id == null ||
+        _examAttemptDiscarded ||
+        state.questions.isEmpty ||
+        !state.answers.hasSelections) {
+      return null;
+    }
+    final presentations =
+        state.practiceSession.questions.presentationsByQuestionCode;
+    return ExamAttemptRecord(
+      id: id,
+      examId: exam.id,
+      settings: (session.origin ?? const SimulacroOrigin.officialExam())
+          .settingsFor(exam),
+      startedAt: _startedAt,
+      updatedAt: _now(),
+      elapsedTime: sessionClock.elapsed,
+      currentPosition: state.currentIndex,
+      questions: [
+        for (final question in state.questions)
+          ExamAttemptQuestionRecord(
+            questionCode: question.code,
+            section: question.section,
+            answerOrder: [
+              for (final answer in presentations[question.code]!.answers)
+                answer.option,
+            ],
+            selectedOption: state.answers.selectedOptionFor(question),
+          ),
+      ],
+    );
+  }
+
+  /// The session that continues [attempt] with [questions], the ones of the
+  /// attempt still in the bank, in its order.
+  PracticeSession _resumedSession(
+    ExamAttemptRecord attempt,
+    List<Question> questions,
+  ) {
+    final savedByCode = {
+      for (final saved in attempt.questions) saved.questionCode: saved,
+    };
+    final presentations = _answerPresentationsFor(questions);
+    final selections = <String, QuestionOption>{};
+    var correctCount = 0;
+    for (final question in questions) {
+      final saved = savedByCode[question.code]!;
+      if (QuestionAnswerPresentation.inSavedOrder(question, saved.answerOrder)
+          case final presentation?) {
+        presentations[question.code] = presentation;
+      }
+      if (saved.selectedOption case final option?) {
+        selections[question.code] = option;
+        if (question.isCorrect(option)) {
+          correctCount += 1;
+        }
+      }
+    }
+    // The question shown when it was saved, or the next one still in the
+    // bank.
+    final savedCodes = [
+      for (final saved in attempt.questions) saved.questionCode,
+    ];
+    final remainingCodes = {for (final question in questions) question.code};
+    final currentCode = savedCodes
+        .skip(attempt.currentPosition)
+        .followedBy(savedCodes.take(attempt.currentPosition).toList().reversed)
+        .firstWhere(remainingCodes.contains);
+    return PracticeSession.fromQuestions(
+      questions: questions,
+      presentationsByQuestionCode: presentations,
+      answers: SessionAnswers(
+        selectedOptionsByQuestionCode: selections,
+        correctAttemptCount: correctCount,
+        incorrectAttemptCount: selections.length - correctCount,
+      ),
+      currentIndex: questions.indexWhere(
+        (question) => question.code == currentCode,
       ),
     );
   }
@@ -434,12 +569,17 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
         mode: session.mode,
         progressSnapshot: progressSnapshot,
       );
+      final resumedAttempt = launch.resumedAttempt;
       final loadedState = PracticeLoaded(
         selectedSection: selectedSection,
-        practiceSession: PracticeSession.fromQuestions(
-          questions: loadedQuestions,
-          presentationsByQuestionCode: _answerPresentationsFor(loadedQuestions),
-        ),
+        practiceSession: resumedAttempt != null && loadedQuestions.isNotEmpty
+            ? _resumedSession(resumedAttempt, loadedQuestions)
+            : PracticeSession.fromQuestions(
+                questions: loadedQuestions,
+                presentationsByQuestionCode: _answerPresentationsFor(
+                  loadedQuestions,
+                ),
+              ),
         progressSnapshot: progressSnapshot,
         pendingBatchState: pendingOptions != null && batch.hasMore
             ? const PendingBatchReady()

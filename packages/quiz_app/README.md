@@ -25,9 +25,12 @@ question-asset ownership, generation, and the full quality gate.
 | `lib/src/home/` | Catalog summary and practice entry points |
 | `lib/src/practice/` | Session configuration, eligibility policy, summaries, BLoC state transitions, and practice UI |
 | `lib/src/practice_summary/` | Completed simulacro/single-question summary |
-| `lib/src/history/` | History in two tabs: saved simulacros (reopen a result) and the bounded, incrementally expanded attempt history (one-question launch) |
-| `lib/src/search/` | Question search as you type (by code, prompt, answers or law), with a section filter; opens a result on its own. Backed by `QuestionSearch` from `quiz_search` |
-| `lib/src/settings/` | Answer-shuffle preference and progress reset |
+| `lib/src/simulacro_setup/` | Chooses the next simulacro: the official exam (locked), a preset or, from a search, all its matches (ADR 0008) |
+| `lib/src/exam_attempts/` | The simulacro in progress: its card (home, setup, history), continuing and discarding it, and asking before another replaces it (ADR 0009) |
+| `lib/src/exam_presets/` | Simulacro presets: the list in settings and the editor shared with the setup screen |
+| `lib/src/history/` | History in two tabs: saved simulacros (reopen a result, with the settings it had) and the bounded, incrementally expanded attempt history (one-question launch) |
+| `lib/src/search/` | Question search as you type (by code, prompt, answers or law), with a section filter; opens a result on its own, or starts a simulacro of every match. Backed by `QuestionSearch` from `quiz_search` |
+| `lib/src/settings/` | Answer-shuffle preference, simulacro presets entry and progress reset |
 | `lib/src/questions/` | Adapter for loading the bank |
 | `lib/src/navigation/` | Central page-route construction |
 | `lib/l10n/` | Spanish ARB source and generated localization classes |

@@ -55,6 +55,22 @@ class ExamResultRecords extends Table {
   /// Null until exams have a passing criterion (plans/EXAM_HISTORY_PLAN.md).
   BoolColumn get passed => boolean().nullable()();
 
+  // A copy of the settings the exam followed (ADR 0008), so editing or
+  // deleting a preset doesn't change old results.
+
+  /// The preset's name, or null for the bank's own exam.
+  TextColumn get presetName => text().nullable()();
+
+  /// How many questions the settings asked for. The exam may have had fewer.
+  IntColumn get requestedQuestionCount => integer()();
+
+  /// `immediate` or `endOfExam`.
+  TextColumn get feedback => text()();
+
+  /// The search whose matches the questions were drawn from, or null when
+  /// they were drawn from the whole bank.
+  TextColumn get searchText => text().nullable()();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -79,12 +95,99 @@ class ExamResultQuestionRecords extends Table {
   Set<Column<Object>> get primaryKey => {examResultId, position};
 }
 
+/// The simulacro in progress of a bank, saved with each answer (ADR 0009).
+/// A bank has one at most.
+@DataClassName('ExamAttemptRow')
+class ExamAttemptRecords extends Table {
+  /// The session id that its answers carry as `examSessionId`, and its result
+  /// will have.
+  IntColumn get id => integer()();
+  TextColumn get bankId => text()();
+  TextColumn get examId => text()();
+
+  // A copy of the settings, as in [ExamResultRecords].
+  TextColumn get presetName => text().nullable()();
+  IntColumn get requestedQuestionCount => integer()();
+  TextColumn get feedback => text()();
+  TextColumn get searchText => text().nullable()();
+
+  DateTimeColumn get startedAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  /// The time spent answering, without the time paused.
+  IntColumn get elapsedMilliseconds => integer()();
+
+  /// The position of the question shown when it was saved.
+  IntColumn get currentPosition => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// The questions of one [ExamAttemptRecords] row, in the order they are
+/// asked.
+@DataClassName('ExamAttemptQuestionRow')
+class ExamAttemptQuestionRecords extends Table {
+  IntColumn get examAttemptId => integer()();
+  IntColumn get position => integer()();
+  TextColumn get questionCode => text()();
+  TextColumn get section => text()();
+
+  /// The options in the order they are shown, such as `CABD`.
+  TextColumn get answerOrder => text()();
+
+  /// Null while the question is unanswered.
+  TextColumn get selectedOption =>
+      text().withLength(min: 1, max: 1).nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {examAttemptId, position};
+}
+
+/// One simulacro preset of a bank (ADR 0008).
+@DataClassName('ExamPresetRow')
+class ExamPresetRecords extends Table {
+  TextColumn get bankId => text()();
+
+  /// Stored user data: built-in ids come from the bank, the user's own start
+  /// with `custom-`.
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  IntColumn get questionCount => integer()();
+
+  /// `immediate` or `endOfExam`.
+  TextColumn get feedback => text()();
+
+  /// Where the preset is shown: smaller first.
+  IntColumn get position => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {bankId, id};
+}
+
+/// The presets of a bank as a whole. A bank without a row has never read its
+/// presets, so its built-in ones haven't been copied yet.
+@DataClassName('ExamPresetStateRow')
+class ExamPresetStates extends Table {
+  TextColumn get bankId => text()();
+
+  /// The exam or preset of the last simulacro started, if any.
+  TextColumn get lastUsedId => text().nullable()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {bankId};
+}
+
 @DriftDatabase(
   tables: [
     QuestionProgressRecords,
     QuestionAttemptRecords,
     ExamResultRecords,
     ExamResultQuestionRecords,
+    ExamPresetRecords,
+    ExamPresetStates,
+    ExamAttemptRecords,
+    ExamAttemptQuestionRecords,
   ],
 )
 final class QuizDatabase extends _$QuizDatabase {
@@ -97,7 +200,7 @@ final class QuizDatabase extends _$QuizDatabase {
   QuizDatabase.named(String name) : super(openDatabaseFile(name));
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 4;
 
   /// Forward migrations from every released version (ADR 0004). Each step is
   /// tested in test/drift/quiz_database/migration_test.dart.
@@ -113,6 +216,37 @@ final class QuizDatabase extends _$QuizDatabase {
             schema.questionAttemptRecords,
             schema.questionAttemptRecords.examSessionId,
           );
+        },
+        // Simulacro presets, and results that keep their settings (ADR 0008).
+        from2To3: (m, schema) async {
+          await m.createTable(schema.examPresetRecords);
+          await m.createTable(schema.examPresetStates);
+          // Every result saved before followed the bank's exam, from the whole
+          // bank, with its results at the end: the only kind there was.
+          final results = schema.examResultRecords;
+          await m.alterTable(
+            TableMigration(
+              results,
+              newColumns: [
+                results.presetName,
+                results.requestedQuestionCount,
+                results.feedback,
+                results.searchText,
+              ],
+              columnTransformer: {
+                results.requestedQuestionCount:
+                    results.correctCount +
+                    results.incorrectCount +
+                    results.unansweredCount,
+                results.feedback: const Constant('endOfExam'),
+              },
+            ),
+          );
+        },
+        // Simulacros in progress (ADR 0009). None were saved before.
+        from3To4: (m, schema) async {
+          await m.createTable(schema.examAttemptRecords);
+          await m.createTable(schema.examAttemptQuestionRecords);
         },
       ),
     );

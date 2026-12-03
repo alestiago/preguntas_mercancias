@@ -24,6 +24,20 @@ class FakeQuestionProgressStore implements QuestionProgressStore {
   recordedExamResults = [];
   int closeCallCount = 0;
 
+  /// The bank's simulacro in progress. Tests may set it before the app reads
+  /// it.
+  ExamAttemptRecord? examAttempt;
+
+  /// Every attempt saved, oldest first, with answers or on their own.
+  final List<ExamAttemptRecord> savedExamAttempts = [];
+
+  /// When set, saving an attempt on its own fails with it. Saving one with an
+  /// answer still works, as the answer's transaction does.
+  Object? examAttemptSaveError;
+
+  final StreamController<ExamAttemptRecord?> _attemptController =
+      StreamController<ExamAttemptRecord?>.broadcast();
+
   @override
   Future<QuestionProgressSnapshot> loadSnapshot() async {
     return _snapshot;
@@ -63,8 +77,14 @@ class FakeQuestionProgressStore implements QuestionProgressStore {
   }
 
   @override
-  Future<void> recordAnswer(QuestionAnswerRecord answer) async {
+  Future<void> recordAnswer(
+    QuestionAnswerRecord answer, {
+    ExamAttemptRecord? examAttempt,
+  }) async {
     recordedAnswers.add(answer);
+    if (examAttempt != null) {
+      _replaceExamAttempt(examAttempt);
+    }
 
     final existing = _progressByQuestionCode[answer.questionCode];
     if (existing == null) {
@@ -109,7 +129,42 @@ class FakeQuestionProgressStore implements QuestionProgressStore {
       throw StateError('An exam result with id ${result.id} already exists.');
     }
     recordedExamResults.add((result, List.unmodifiable(questions)));
+    if (examAttempt?.id == result.id) {
+      examAttempt = null;
+      _attemptController.add(null);
+    }
     _controller.add(_snapshot);
+  }
+
+  @override
+  Future<void> saveExamAttempt(ExamAttemptRecord attempt) async {
+    if (examAttemptSaveError case final error?) {
+      throw error;
+    }
+    _replaceExamAttempt(attempt);
+  }
+
+  void _replaceExamAttempt(ExamAttemptRecord attempt) {
+    examAttempt = attempt;
+    savedExamAttempts.add(attempt);
+    _attemptController.add(attempt);
+  }
+
+  @override
+  Future<ExamAttemptRecord?> loadExamAttempt() async => examAttempt;
+
+  @override
+  Stream<ExamAttemptRecord?> watchExamAttempt() async* {
+    yield examAttempt;
+    yield* _attemptController.stream;
+  }
+
+  @override
+  Future<void> discardExamAttempt(int id) async {
+    if (examAttempt?.id == id) {
+      examAttempt = null;
+      _attemptController.add(null);
+    }
   }
 
   @override
@@ -160,6 +215,10 @@ class FakeQuestionProgressStore implements QuestionProgressStore {
 
   @override
   Future<void> clear() async {
+    if (examAttempt != null) {
+      examAttempt = null;
+      _attemptController.add(null);
+    }
     recordedExamResults.clear();
     recordedAnswers.clear();
     _progressByQuestionCode.clear();
@@ -173,6 +232,7 @@ class FakeQuestionProgressStore implements QuestionProgressStore {
   @override
   Future<void> close() {
     closeCallCount += 1;
+    unawaited(_attemptController.close());
     return _controller.close();
   }
 

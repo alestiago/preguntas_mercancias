@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_questions/quiz_questions.dart';
+import 'package:quiz_search/quiz_search.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
@@ -10,11 +11,17 @@ import '../../navigation/app_navigator.dart';
 import '../../practice/practice_launches.dart';
 import '../../practice/practice_page.dart';
 import '../../practice/widgets/practice_section_selector.dart';
+import '../../practice_summary/practice_summary_page.dart';
+import '../../simulacro_setup/searched_questions.dart';
+import '../../simulacro_setup/simulacro_setup_page.dart';
 import '../bloc/question_search_bloc.dart';
 import '../widgets/question_search_result_tile.dart';
 
 class QuestionSearchView extends StatefulWidget {
-  const QuestionSearchView({super.key});
+  const QuestionSearchView({super.key, required this.catalog});
+
+  /// The questions searched, to start a simulacro of the matches.
+  final QuestionCatalog catalog;
 
   @override
   State<QuestionSearchView> createState() => _QuestionSearchViewState();
@@ -89,7 +96,12 @@ class _QuestionSearchViewState extends State<QuestionSearchView> {
                       .read<QuestionSearchBloc>()
                       .add(QuestionSearchSectionChanged(section)),
                 ),
-              Expanded(child: _QuestionSearchBody(state: state)),
+              Expanded(
+                child: _QuestionSearchBody(
+                  state: state,
+                  catalog: widget.catalog,
+                ),
+              ),
             ],
           ),
         ),
@@ -99,9 +111,10 @@ class _QuestionSearchViewState extends State<QuestionSearchView> {
 }
 
 class _QuestionSearchBody extends StatelessWidget {
-  const _QuestionSearchBody({required this.state});
+  const _QuestionSearchBody({required this.state, required this.catalog});
 
   final QuestionSearchState state;
+  final QuestionCatalog catalog;
 
   @override
   Widget build(BuildContext context) {
@@ -155,15 +168,19 @@ class _QuestionSearchBody extends StatelessWidget {
             message: Text(localizations.questionSearchNoResults(text.trim())),
           ),
         ),
-      final QuestionSearchReady ready => _QuestionSearchResults(state: ready),
+      final QuestionSearchReady ready => _QuestionSearchResults(
+        state: ready,
+        catalog: catalog,
+      ),
     };
   }
 }
 
 class _QuestionSearchResults extends StatelessWidget {
-  const _QuestionSearchResults({required this.state});
+  const _QuestionSearchResults({required this.state, required this.catalog});
 
   final QuestionSearchReady state;
+  final QuestionCatalog catalog;
 
   @override
   Widget build(BuildContext context) {
@@ -174,34 +191,64 @@ class _QuestionSearchResults extends StatelessWidget {
       children: [
         AppContentFrame(
           heightFactor: 1,
-          child: ListView.separated(
-            key: const ValueKey('question-search-results'),
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            itemCount: matches.length + (state.hasMore ? 1 : 0),
-            separatorBuilder: (_, _) => const Divider(height: 1),
-            itemBuilder: (context, index) {
-              if (index == matches.length) {
-                return Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Center(
-                    child: state.isLoadingMore
-                        ? const AppLoadingIndicator()
-                        : FilledButton.tonal(
-                            key: const ValueKey('question-search-load-more'),
-                            onPressed: () => context
-                                .read<QuestionSearchBloc>()
-                                .add(const QuestionSearchMoreRequested()),
-                            child: Text(localizations.questionSearchLoadMore),
-                          ),
-                  ),
-                );
-              }
-              final match = matches[index];
-              return QuestionSearchResultTile(
-                match: match,
-                onTap: () => _openQuestion(context, match.question),
-              );
-            },
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppLayout.pageHorizontalInset,
+                  8,
+                  AppLayout.pageHorizontalInset,
+                  8,
+                ),
+                child: FilledButton.tonalIcon(
+                  key: const ValueKey('question-search-simulacro-button'),
+                  // The results are stale while a new search runs.
+                  onPressed: state.status == QuestionSearchStatus.done
+                      ? () => _startSimulacro(context)
+                      : null,
+                  icon: const Icon(Icons.fact_check_outlined),
+                  label: Text(localizations.questionSearchStartSimulacro),
+                ),
+              ),
+              const Divider(height: 1),
+              Expanded(
+                child: ListView.separated(
+                  key: const ValueKey('question-search-results'),
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  itemCount: matches.length + (state.hasMore ? 1 : 0),
+                  separatorBuilder: (_, _) => const Divider(height: 1),
+                  itemBuilder: (context, index) {
+                    if (index == matches.length) {
+                      return Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Center(
+                          child: state.isLoadingMore
+                              ? const AppLoadingIndicator()
+                              : FilledButton.tonal(
+                                  key: const ValueKey(
+                                    'question-search-load-more',
+                                  ),
+                                  onPressed: () => context
+                                      .read<QuestionSearchBloc>()
+                                      .add(const QuestionSearchMoreRequested()),
+                                  child: Text(
+                                    localizations.questionSearchLoadMore,
+                                  ),
+                                ),
+                        ),
+                      );
+                    }
+                    final match = matches[index];
+                    return QuestionSearchResultTile(
+                      match: match,
+                      onTap: () => _openQuestion(context, match.question),
+                    );
+                  },
+                ),
+              ),
+            ],
           ),
         ),
         // The previous results stay while a new search runs.
@@ -220,6 +267,38 @@ class _QuestionSearchResults extends StatelessWidget {
     AppNavigator.push<void>(
       context,
       QuestionPracticePage(launch: newSingleQuestionLaunch(context, question)),
+    );
+  }
+
+  /// Opens the simulacro setup with every question the search matched, not
+  /// only the loaded ones (ADR 0008).
+  Future<void> _startSimulacro(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final localizations = AppLocalizations.of(context);
+    final List<String> codes;
+    try {
+      codes = await context.read<QuestionSearch>().findAllCodes(
+        QuestionSearchQuery(text: state.text, sections: {?state.section}),
+      );
+    } catch (_) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(localizations.questionSearchFailure)),
+      );
+      return;
+    }
+    if (!context.mounted) {
+      return;
+    }
+    await AppNavigator.push<void>(
+      context,
+      SimulacroSetupPage(
+        catalog: catalog,
+        searchedQuestions: SearchedQuestions(
+          text: state.text.trim(),
+          questions: [for (final code in codes) ?catalog.byCode[code]],
+        ),
+        summaryReturnDestination: PracticeSummaryReturnDestination.search,
+      ),
     );
   }
 }

@@ -201,14 +201,22 @@ final class PracticeLoaded extends PracticeState {
     };
   }
 
+  // Moving to another question stays enabled while the answer is saved: the
+  // bloc ignores it until the write ends. Disabling it would make the button
+  // flicker off and on with every answer. Finishing and restarting wait for
+  // the write, but they are disabled before the answer anyway.
   bool get isPrimaryActionEnabled {
-    if (isRecordingAnswer || isAwaitingPendingBatch) {
+    if (isAwaitingPendingBatch) {
       return false;
     }
-    return primaryAction == PracticePrimaryAction.next || answered;
+    return switch (primaryAction) {
+      PracticePrimaryAction.next => true,
+      PracticePrimaryAction.finish ||
+      PracticePrimaryAction.restart => answered && !isRecordingAnswer,
+    };
   }
 
-  bool get isPreviousActionEnabled => currentIndex > 0 && !isRecordingAnswer;
+  bool get isPreviousActionEnabled => currentIndex > 0;
 
   double get progress =>
       questions.isEmpty ? 0 : (currentIndex + 1) / questions.length;

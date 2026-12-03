@@ -1,3 +1,4 @@
+import '../exams/exam_preset.dart';
 import '../exams/exam_specification.dart';
 import 'question_section.dart';
 
@@ -9,6 +10,7 @@ final class QuestionBankManifest {
     required this.edition,
     required this.sections,
     required this.exams,
+    this.defaultExamPresets = const [],
     this.filePrefix = '',
   });
 
@@ -26,6 +28,11 @@ final class QuestionBankManifest {
 
   /// The exams to practice for, most important first.
   final List<ExamSpecification> exams;
+
+  /// The simulacro presets a new user starts with, in the order they are
+  /// shown (ADR 0008). Their ids are stored user data, and none may equal the
+  /// id of one of [exams].
+  final List<ExamPreset> defaultExamPresets;
 
   /// Precedes the section code in file names.
   final String filePrefix;

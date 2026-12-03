@@ -9,16 +9,14 @@ final exitPracticeIconButtonComponent = WidgetbookComponent(
   name: 'ExitPracticeIconButton',
   useCases: [
     WidgetbookUseCase(
-      name: 'Confirmation flow',
+      name: 'Pause or discard flow',
       builder: (_) => UseCaseFrame(
         builder: (context) => Center(
           child: ExitPracticeIconButton(
             onPressed: () async {
-              final confirmed = await showExitPracticeConfirmationDialog(
-                context,
-              );
-              if (context.mounted && confirmed) {
-                showCallbackNotification(context, 'onPressed');
+              final choice = await showExitSimulacroDialog(context);
+              if (context.mounted && choice != null) {
+                showCallbackNotification(context, choice.name);
               }
             },
           ),

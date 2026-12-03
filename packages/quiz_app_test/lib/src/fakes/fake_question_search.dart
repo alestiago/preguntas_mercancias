@@ -50,25 +50,8 @@ class FakeQuestionSearch implements QuestionSearch {
       throw error;
     }
 
-    final catalog = _catalog;
     final words = _wordsOf(_fold(query.text));
-    if (catalog == null || words.every((word) => word.length < 2)) {
-      return QuestionSearchResults.empty;
-    }
-
-    final matches = [
-      for (final question in catalog.questions)
-        if ((query.sections.isEmpty ||
-                query.sections.contains(question.section)) &&
-            words.every(
-              (word) => _fieldsOf(question).any(
-                (field) =>
-                    _wordsOf(_fold(field))
-                        .any((fieldWord) => fieldWord.startsWith(word)),
-              ),
-            ))
-          question,
-    ];
+    final matches = _matches(query, words);
     final page = matches.skip(query.offset).take(query.limit + 1).toList();
 
     return QuestionSearchResults(
@@ -87,6 +70,39 @@ class FakeQuestionSearch implements QuestionSearch {
       ],
       hasMore: page.length > query.limit,
     );
+  }
+
+  @override
+  Future<List<String>> findAllCodes(QuestionSearchQuery query) async {
+    queries.add(query);
+    final error = searchError;
+    if (error != null) {
+      throw error;
+    }
+    return [
+      for (final question in _matches(query, _wordsOf(_fold(query.text))))
+        question.code,
+    ];
+  }
+
+  List<Question> _matches(QuestionSearchQuery query, List<String> words) {
+    final catalog = _catalog;
+    if (catalog == null || words.every((word) => word.length < 2)) {
+      return const [];
+    }
+    return [
+      for (final question in catalog.questions)
+        if ((query.sections.isEmpty ||
+                query.sections.contains(question.section)) &&
+            words.every(
+              (word) => _fieldsOf(question).any(
+                (field) =>
+                    _wordsOf(_fold(field))
+                        .any((fieldWord) => fieldWord.startsWith(word)),
+              ),
+            ))
+          question,
+    ];
   }
 
   @override

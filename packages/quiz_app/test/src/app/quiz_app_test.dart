@@ -55,8 +55,7 @@ void main() {
           .data,
       '2',
     );
-    await tester.tap(find.byKey(const ValueKey('start-simulacro-button')));
-    await tester.pumpAndSettle();
+    await QuizAppRobot(tester).openExam();
 
     expect(find.text('Pregunta 1 de 2'), findsOneWidget);
   });

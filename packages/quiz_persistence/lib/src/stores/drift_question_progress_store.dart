@@ -1,12 +1,19 @@
 import 'package:drift/drift.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
+import '../database/exam_feedback_codes.dart';
 import '../database/quiz_database.dart';
 import '../models/models.dart';
 import 'question_progress_store.dart';
 
 final class DriftQuestionProgressStore implements QuestionProgressStore {
-  DriftQuestionProgressStore(this._database, {required this.bankId});
+  /// A store of [bankId] in [_database], which [close] closes. Stores that
+  /// share the database pass [closeDatabase] instead (see `openDriftStores`).
+  DriftQuestionProgressStore(
+    this._database, {
+    required this.bankId,
+    Future<void> Function()? closeDatabase,
+  }) : _closeDatabase = closeDatabase ?? _database.close;
 
   factory DriftQuestionProgressStore.open({
     required String databaseName,
@@ -19,6 +26,7 @@ final class DriftQuestionProgressStore implements QuestionProgressStore {
   }
 
   final QuizDatabase _database;
+  final Future<void> Function() _closeDatabase;
 
   /// The question bank whose answers this store reads, writes and clears.
   final String bankId;
@@ -50,8 +58,14 @@ final class DriftQuestionProgressStore implements QuestionProgressStore {
   }
 
   @override
-  Future<void> recordAnswer(QuestionAnswerRecord answer) {
+  Future<void> recordAnswer(
+    QuestionAnswerRecord answer, {
+    ExamAttemptRecord? examAttempt,
+  }) {
     return _database.transaction(() async {
+      if (examAttempt != null) {
+        await _replaceExamAttempt(examAttempt);
+      }
       await _database
           .into(_database.questionAttemptRecords)
           .insert(_attemptCompanionFor(bankId, answer));
@@ -94,7 +108,136 @@ final class DriftQuestionProgressStore implements QuestionProgressStore {
             _examResultQuestionCompanionFor(result.id, position, question),
         ]);
       });
+      // A finished simulacro is no longer in progress (ADR 0009).
+      await _deleteExamAttempts(id: result.id);
     });
+  }
+
+  @override
+  Future<void> saveExamAttempt(ExamAttemptRecord attempt) {
+    return _database.transaction(() => _replaceExamAttempt(attempt));
+  }
+
+  @override
+  Future<ExamAttemptRecord?> loadExamAttempt() => _readExamAttempt();
+
+  @override
+  Stream<ExamAttemptRecord?> watchExamAttempt() {
+    return _database
+        .customSelect(
+          'SELECT 1',
+          readsFrom: {
+            _database.examAttemptRecords,
+            _database.examAttemptQuestionRecords,
+          },
+        )
+        .watch()
+        .asyncMap((_) => _readExamAttempt());
+  }
+
+  @override
+  Future<void> discardExamAttempt(int id) {
+    return _database.transaction(() => _deleteExamAttempts(id: id));
+  }
+
+  /// Deletes this bank's simulacro in progress, or only the one [id].
+  Future<void> _deleteExamAttempts({int? id}) async {
+    final attempts = _database.examAttemptRecords;
+    final ids = _database.selectOnly(attempts)
+      ..addColumns([attempts.id])
+      ..where(
+        attempts.bankId.equals(bankId) &
+            (id == null ? const Constant(true) : attempts.id.equals(id)),
+      );
+    await (_database.delete(
+      _database.examAttemptQuestionRecords,
+    )..where((question) => question.examAttemptId.isInQuery(ids))).go();
+    await (_database.delete(attempts)..where(
+          (attempt) =>
+              attempt.bankId.equals(bankId) &
+              (id == null ? const Constant(true) : attempt.id.equals(id)),
+        ))
+        .go();
+  }
+
+  /// Saves [attempt] in place of this bank's simulacro in progress. Call it
+  /// in a transaction.
+  Future<void> _replaceExamAttempt(ExamAttemptRecord attempt) async {
+    await _deleteExamAttempts();
+    await _database
+        .into(_database.examAttemptRecords)
+        .insert(_examAttemptCompanionFor(bankId, attempt));
+    await _database.batch((batch) {
+      batch.insertAll(_database.examAttemptQuestionRecords, [
+        for (final (position, question) in attempt.questions.indexed)
+          ExamAttemptQuestionRecordsCompanion.insert(
+            examAttemptId: attempt.id,
+            position: position,
+            questionCode: question.questionCode,
+            section: question.section,
+            answerOrder: question.answerOrder
+                .map((option) => option.code)
+                .join(),
+            selectedOption: Value(question.selectedOption?.code),
+          ),
+      ]);
+    });
+  }
+
+  Future<ExamAttemptRecord?> _readExamAttempt() async {
+    final row =
+        await (_database.select(_database.examAttemptRecords)
+              ..where((attempt) => attempt.bankId.equals(bankId))
+              ..orderBy([
+                (attempt) => OrderingTerm(
+                  expression: attempt.id,
+                  mode: OrderingMode.desc,
+                ),
+              ])
+              ..limit(1))
+            .getSingleOrNull();
+    if (row == null) {
+      return null;
+    }
+    final questionRows =
+        await (_database.select(_database.examAttemptQuestionRecords)
+              ..where((question) => question.examAttemptId.equals(row.id))
+              ..orderBy([
+                (question) => OrderingTerm(expression: question.position),
+              ]))
+            .get();
+    if (questionRows.isEmpty) {
+      return null;
+    }
+    return ExamAttemptRecord(
+      id: row.id,
+      examId: row.examId,
+      settings: ExamResultSettings(
+        presetName: row.presetName,
+        questionCount: row.requestedQuestionCount,
+        feedback: examFeedbackFromCode(row.feedback),
+        searchText: row.searchText,
+      ),
+      startedAt: row.startedAt,
+      updatedAt: row.updatedAt,
+      elapsedTime: Duration(milliseconds: row.elapsedMilliseconds),
+      currentPosition: row.currentPosition.clamp(0, questionRows.length - 1),
+      questions: [
+        for (final question in questionRows)
+          ExamAttemptQuestionRecord(
+            questionCode: question.questionCode,
+            section: question.section,
+            answerOrder: [
+              for (final code in question.answerOrder.split(''))
+                QuestionOption.fromCode(code),
+            ],
+            selectedOption: switch (question.selectedOption) {
+              final code? => QuestionOption.fromCode(code),
+              null => null,
+            },
+          ),
+      ],
+    );
   }
 
   @override
@@ -151,6 +294,7 @@ final class DriftQuestionProgressStore implements QuestionProgressStore {
   @override
   Future<void> clear() {
     return _database.transaction(() async {
+      await _deleteExamAttempts();
       final results = _database.examResultRecords;
       await (_database.delete(_database.examResultQuestionRecords)..where(
             (question) => question.examResultId.isInQuery(
@@ -174,7 +318,7 @@ final class DriftQuestionProgressStore implements QuestionProgressStore {
 
   @override
   Future<void> close() {
-    return _database.close();
+    return _closeDatabase();
   }
 
   SimpleSelectStatement<$QuestionProgressRecordsTable, QuestionProgressRecord>
@@ -257,6 +401,10 @@ ExamResultRecordsCompanion _examResultCompanionFor(
     unansweredCount: result.unansweredCount,
     scoreRatio: result.scoreRatio,
     passed: Value(result.passed),
+    presetName: Value(result.settings.presetName),
+    requestedQuestionCount: result.settings.questionCount,
+    feedback: examFeedbackCode(result.settings.feedback),
+    searchText: Value(result.settings.searchText),
   );
 }
 
@@ -289,6 +437,12 @@ ExamResultRecord _examResultFromRow(ExamResultRow row) {
   return ExamResultRecord(
     id: row.id,
     examId: row.examId,
+    settings: ExamResultSettings(
+      presetName: row.presetName,
+      questionCount: row.requestedQuestionCount,
+      feedback: examFeedbackFromCode(row.feedback),
+      searchText: row.searchText,
+    ),
     startedAt: row.startedAt,
     finishedAt: row.finishedAt,
     elapsedTime: Duration(milliseconds: row.elapsedMilliseconds),
@@ -391,5 +545,24 @@ QuestionAnswerHistoryPage _answerHistoryPageFromRows(
             examSessionId: row.examSessionId,
           ),
         ),
+  );
+}
+
+ExamAttemptRecordsCompanion _examAttemptCompanionFor(
+  String bankId,
+  ExamAttemptRecord attempt,
+) {
+  return ExamAttemptRecordsCompanion.insert(
+    id: Value(attempt.id),
+    bankId: bankId,
+    examId: attempt.examId,
+    presetName: Value(attempt.settings.presetName),
+    requestedQuestionCount: attempt.settings.questionCount,
+    feedback: examFeedbackCode(attempt.settings.feedback),
+    searchText: Value(attempt.settings.searchText),
+    startedAt: attempt.startedAt,
+    updatedAt: attempt.updatedAt,
+    elapsedMilliseconds: attempt.elapsedTime.inMilliseconds,
+    currentPosition: attempt.currentPosition,
   );
 }

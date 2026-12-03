@@ -31,10 +31,34 @@ abstract interface class QuestionProgressStore {
   Stream<QuestionAnswerHistoryPage> watchAnswerHistory({required int limit});
 
   /// Atomically appends [answer] and updates its aggregate question progress.
-  Future<void> recordAnswer(QuestionAnswerRecord answer);
+  ///
+  /// With [examAttempt], the simulacro that [answer] belongs to, as it is
+  /// with [answer], is saved in the same transaction, like
+  /// [saveExamAttempt].
+  Future<void> recordAnswer(
+    QuestionAnswerRecord answer, {
+    ExamAttemptRecord? examAttempt,
+  });
+
+  /// Saves [attempt] as this bank's simulacro in progress, replacing the one
+  /// with its id and any other of the bank: a bank has one at most
+  /// (ADR 0009).
+  Future<void> saveExamAttempt(ExamAttemptRecord attempt);
+
+  /// Loads this bank's simulacro in progress, if any.
+  Future<ExamAttemptRecord?> loadExamAttempt();
+
+  /// Emits this bank's simulacro in progress (or null) on subscription and on
+  /// observed changes. Errors and cross-store visibility follow
+  /// [watchSnapshot].
+  Stream<ExamAttemptRecord?> watchExamAttempt();
+
+  /// Deletes the simulacro in progress [id]. Its answers stay. Does nothing if
+  /// there is none.
+  Future<void> discardExamAttempt(int id);
 
   /// Atomically saves a finished exam and its [questions], in the order they
-  /// were asked.
+  /// were asked, and deletes the simulacro in progress with its id.
   ///
   /// Throws an [ArgumentError] if [questions] don't add up to the counts of
   /// [result] (see [ExamResultRecord.checkQuestions]). Saving a second result
@@ -65,8 +89,8 @@ abstract interface class QuestionProgressStore {
     int examResultId,
   );
 
-  /// Removes all answer attempts, aggregate question progress and saved exam
-  /// results.
+  /// Removes all answer attempts, aggregate question progress, saved exam
+  /// results and the simulacro in progress.
   Future<void> clear();
 
   /// Releases resources owned by this store.

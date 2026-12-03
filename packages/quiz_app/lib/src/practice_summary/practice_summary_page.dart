@@ -6,14 +6,16 @@ import 'package:ui_kit/ui_kit.dart';
 import '../../l10n/app_localizations.dart';
 import '../navigation/app_navigator.dart';
 import '../practice/format_elapsed_time.dart';
+import '../exam_attempts/exam_attempt_actions.dart';
 import '../practice/practice_launch.dart';
 import '../practice/practice_page.dart';
 import '../practice/practice_question_policy.dart' show SessionQuestionStatus;
 import '../practice/practice_summary.dart';
+import '../practice/simulacro_origin.dart';
 import '../practice/widgets/session_question_status_badge.dart';
 import '../settings/bloc/settings_bloc.dart';
 
-enum PracticeSummaryReturnDestination { home, answerHistory }
+enum PracticeSummaryReturnDestination { home, answerHistory, search }
 
 class PracticeSummaryPage extends StatelessWidget {
   const PracticeSummaryPage({
@@ -21,6 +23,7 @@ class PracticeSummaryPage extends StatelessWidget {
     required this.summary,
     required this.returnDestination,
     this.exam,
+    this.origin = const SimulacroOrigin.officialExam(),
   });
 
   final PracticeSummary summary;
@@ -30,6 +33,9 @@ class PracticeSummaryPage extends StatelessWidget {
   /// retake it and to review its mistakes. Null for other sessions, or when
   /// the exam no longer exists.
   final ExamSpecification? exam;
+
+  /// Where [exam]'s rules and questions came from. A retake keeps it.
+  final SimulacroOrigin origin;
 
   /// The questions still in the bank, in the order they were asked.
   List<Question> get _questionsInBank => [
@@ -127,13 +133,18 @@ class PracticeSummaryPage extends StatelessWidget {
   }
 
   /// Replaces this summary with the new attempt, whose own summary goes back
-  /// where this one would.
-  void _retakeExam(BuildContext context, ExamSpecification exam) {
-    AppNavigator.replace<void, void>(
+  /// where this one would. A simulacro in progress must be discarded first
+  /// (ADR 0009).
+  Future<void> _retakeExam(BuildContext context, ExamSpecification exam) async {
+    if (!await confirmReplacingExamAttempt(context) || !context.mounted) {
+      return;
+    }
+    await AppNavigator.replace<void, void>(
       context,
       QuestionPracticePage(
         launch: practiceLaunchFactory.simulacro(
           exam: exam,
+          origin: origin,
           questions: _questionsInBank,
           shuffleAnswers: _shuffleAnswers(context),
         ),
@@ -244,11 +255,13 @@ extension on PracticeSummaryReturnDestination {
     PracticeSummaryReturnDestination.home => 'back-to-home-button',
     PracticeSummaryReturnDestination.answerHistory =>
       'back-to-answer-history-button',
+    PracticeSummaryReturnDestination.search => 'back-to-search-button',
   };
 
   String label(AppLocalizations localizations) => switch (this) {
     PracticeSummaryReturnDestination.home => localizations.backToHome,
     PracticeSummaryReturnDestination.answerHistory =>
       localizations.backToAnswerHistory,
+    PracticeSummaryReturnDestination.search => localizations.backToSearch,
   };
 }
