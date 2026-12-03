@@ -26,6 +26,107 @@ void main() {
     expect(store.watchAnswerHistoryCallCount, 1);
   });
 
+  group('simulacros', () {
+    late FakeQuestionProgressStore store;
+    late AnswerHistoryBloc bloc;
+    final [first, second] = buildQuestions();
+    final finishedAt = DateTime(2026, 12, 2, 18);
+
+    Future<void> answer(
+      Question question,
+      QuestionOption option, {
+      int? examSessionId,
+      int minute = 0,
+    }) {
+      return store.recordAnswer(
+        QuestionAnswerRecord(
+          questionCode: question.code,
+          section: question.section,
+          selectedOption: option,
+          correctOption: question.correctOption,
+          answeredAt: finishedAt.add(Duration(minutes: minute)),
+          examSessionId: examSessionId,
+        ),
+      );
+    }
+
+    setUp(() async {
+      store = FakeQuestionProgressStore();
+      // A finished simulacro (id 1), an abandoned one (id 2), and practice.
+      final result = await saveExamResult(
+        store,
+        questions: [first, second],
+        examId: testExam.id,
+        startedAt: DateTime.fromMicrosecondsSinceEpoch(1),
+      );
+      expect(result.id, 1);
+      await answer(first, first.correctOption, examSessionId: 1, minute: 1);
+      await answer(second, wrongOptionFor(second), examSessionId: 1, minute: 2);
+      await answer(first, wrongOptionFor(first), examSessionId: 2, minute: 3);
+      await answer(second, second.correctOption, minute: 4);
+      bloc = AnswerHistoryBloc(
+        questionProgressStore: store,
+        catalog: QuestionCatalog(buildQuestions()),
+      );
+    });
+
+    tearDown(() async {
+      await bloc.close();
+      await store.close();
+    });
+
+    test('fold into one row only when finished', () async {
+      await waitUntil(() => bloc.state is AnswerHistoryLoaded);
+
+      final section = (bloc.state as AnswerHistoryLoaded).sections.single;
+      expect(section.entries, hasLength(4));
+      final items = section.items;
+      expect(items, hasLength(3));
+      expect(
+        items[0],
+        isA<AnswerHistoryEntry>().having(
+          (entry) => entry.answer.examSessionId,
+          'examSessionId',
+          isNull,
+        ),
+      );
+      expect(
+        items[1],
+        isA<AnswerHistoryEntry>().having(
+          (entry) => entry.answer.examSessionId,
+          'examSessionId',
+          2,
+        ),
+      );
+      expect(
+        items[2],
+        isA<AnswerHistoryExamGroup>()
+            .having((group) => group.result.id, 'result.id', 1)
+            .having((group) => group.entries, 'entries', hasLength(2)),
+      );
+    });
+
+    test('filter to the incorrect answers and back', () async {
+      await waitUntil(() => bloc.state is AnswerHistoryLoaded);
+
+      bloc.add(const AnswerHistoryFilterChanged(onlyIncorrect: true));
+      await waitUntil(() => (bloc.state as AnswerHistoryLoaded).onlyIncorrect);
+
+      final entries =
+          (bloc.state as AnswerHistoryLoaded).sections.single.entries;
+      expect(entries, hasLength(2));
+      expect(entries.every((entry) => !entry.answer.isCorrect), isTrue);
+
+      bloc.add(const AnswerHistoryFilterChanged(onlyIncorrect: false));
+      await waitUntil(() => !(bloc.state as AnswerHistoryLoaded).onlyIncorrect);
+
+      expect(
+        (bloc.state as AnswerHistoryLoaded).sections.single.entries,
+        hasLength(4),
+      );
+    });
+  });
+
   test('groups recent answers and retains missing questions', () async {
     final store = _CountingQuestionProgressStore();
     final questions = buildQuestions();

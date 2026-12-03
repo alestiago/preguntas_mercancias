@@ -7,7 +7,9 @@ import 'package:flutter_test_kit/flutter_test_kit.dart';
 import 'package:quiz_app/src/practice/bloc/practice_bloc.dart';
 import 'package:quiz_app/src/practice/practice_launch.dart';
 import 'package:quiz_app/src/practice/practice_session.dart';
+import 'package:quiz_app/src/practice/practice_session_clock.dart';
 import 'package:quiz_app/src/practice/practice_session_config.dart';
+import 'package:quiz_app/src/practice/practice_summary.dart';
 import 'package:quiz_app/src/practice/session_question_source.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
@@ -382,6 +384,223 @@ void main() {
         expect(back.selectedOption, QuestionOption.b);
       },
     );
+
+    test(
+      'mistake review brings a wrong answer back until it is right',
+      () async {
+        final progressStore = FakeQuestionProgressStore.closedAfterTest();
+        final bloc = _buildPracticeBloc(
+          loadQuestions: (_) async => [buildQuestions().first],
+          questionProgressStore: progressStore,
+          session: const PracticeSessionConfig.mistakeReview(),
+        );
+        addTearDown(bloc.close);
+        Future<PracticeLoaded> next(bool Function(PracticeLoaded) test) async {
+          return await bloc.stream.firstWhere(
+            (state) => state is PracticeLoaded && test(state),
+          ) as PracticeLoaded;
+        }
+
+        final loaded = next((state) => true);
+        bloc.add(const PracticeStarted());
+        await loaded;
+
+        final wrong = next(
+          (state) => state.answered && !state.isRecordingAnswer,
+        );
+        bloc.add(const AnswerPressed(QuestionOption.a));
+        expect((await wrong).primaryAction, PracticePrimaryAction.next);
+
+        final reopened = next((state) => !state.answered);
+        bloc.add(const NextQuestionPressed());
+        expect((await reopened).currentQuestion.code, '1A01001');
+
+        final right = next(
+          (state) => state.answered && !state.isRecordingAnswer,
+        );
+        bloc.add(const AnswerPressed(QuestionOption.b));
+        final finished = await right;
+
+        expect(finished.primaryAction, PracticePrimaryAction.finish);
+        expect(finished.incorrectAttemptCount, 1);
+        expect(finished.correctAttemptCount, 1);
+        expect(progressStore.recordedAnswers, hasLength(2));
+      },
+    );
+
+    group('finishing a session', () {
+      late _FakePracticeSessionClock sessionClock;
+
+      setUp(() {
+        noOpProgressStore = FakeQuestionProgressStore();
+        sessionClock = _FakePracticeSessionClock(
+          const Duration(minutes: 1, seconds: 1),
+        );
+      });
+
+      tearDown(() => noOpProgressStore.close());
+
+      PracticeBloc build({
+        PracticeSessionConfig session = _simulacro,
+        FakeQuestionProgressStore? store,
+      }) {
+        return _buildPracticeBloc(
+          loadQuestions: (_) async => buildQuestions(),
+          questionProgressStore: store ?? noOpProgressStore,
+          session: session,
+          sessionClock: sessionClock,
+          now: () => _simulacroStartedAt,
+        );
+      }
+
+      blocTest<PracticeBloc, PracticeState>(
+        'saves a finished simulacro with its questions',
+        build: build,
+        seed: _answeredLastQuestionState,
+        act: (bloc) => bloc.add(const PracticeFinishRequested()),
+        verify: (bloc) {
+          final (result, questions) =
+              noOpProgressStore.recordedExamResults.single;
+          expect(
+            result,
+            ExamResultRecord(
+              id: _simulacroStartedAt.microsecondsSinceEpoch,
+              examId: testExam.id,
+              startedAt: _simulacroStartedAt,
+              finishedAt: _simulacroStartedAt,
+              elapsedTime: const Duration(minutes: 1, seconds: 1),
+              correctCount: 1,
+              incorrectCount: 0,
+              unansweredCount: 1,
+              scoreRatio: 0.5,
+            ),
+          );
+          final [first, second] = buildQuestions();
+          expect(questions, [
+            ExamResultQuestionRecord(
+              questionCode: first.code,
+              section: first.section,
+              selectedOption: null,
+              correctOption: first.correctOption,
+            ),
+            ExamResultQuestionRecord(
+              questionCode: second.code,
+              section: second.section,
+              selectedOption: QuestionOption.a,
+              correctOption: second.correctOption,
+            ),
+          ]);
+          expect(bloc.state, isA<PracticeLoaded>());
+          expect((bloc.state as PracticeLoaded).examResultSaveFailed, isFalse);
+        },
+      );
+
+      test('still shows the summary when saving it fails', () async {
+        final store = _FailingExamResultStore();
+        addTearDown(store.close);
+        final bloc = build(store: store);
+        addTearDown(bloc.close);
+        bloc
+          ..emit(_answeredLastQuestionState())
+          ..add(const PracticeFinishRequested());
+        final finished = await bloc.stream.firstWhere(
+          (state) => state is PracticeLoaded && state.summary != null,
+        );
+
+        expect((finished as PracticeLoaded).examResultSaveFailed, isTrue);
+      });
+
+      test('tags simulacro answers with the session id, only there', () async {
+        final simulacro = build();
+        final practice = build(session: const PracticeSessionConfig.standard());
+        addTearDown(simulacro.close);
+        addTearDown(practice.close);
+
+        for (final bloc in [simulacro, practice]) {
+          bloc
+            ..emit(_unansweredPracticeState(session: bloc.session))
+            ..add(const AnswerPressed(QuestionOption.b));
+          await bloc.stream.firstWhere(
+            (state) => state is PracticeLoaded && !state.isRecordingAnswer,
+          );
+        }
+
+        expect(
+          noOpProgressStore.recordedAnswers.map(
+            (answer) => answer.examSessionId,
+          ),
+          [_simulacroStartedAt.microsecondsSinceEpoch, null],
+        );
+      });
+
+      blocTest<PracticeBloc, PracticeState>(
+        'freezes the summary of a simulacro with the session clock time',
+        build: build,
+        seed: _answeredLastQuestionState,
+        act: (bloc) => bloc.add(const PracticeFinishRequested()),
+        expect: () => [
+          isA<PracticeLoaded>().having(
+            (state) => state.summary,
+            'summary',
+            isA<PracticeSummary>()
+                .having(
+                  (summary) => summary.elapsedTime,
+                  'elapsedTime',
+                  const Duration(minutes: 1, seconds: 1),
+                )
+                .having(
+                  (summary) => summary.correctQuestionCount,
+                  'correctQuestionCount',
+                  1,
+                )
+                .having(
+                  (summary) => summary.unansweredQuestionCount,
+                  'unansweredQuestionCount',
+                  1,
+                ),
+          ),
+        ],
+      );
+
+      blocTest<PracticeBloc, PracticeState>(
+        'freezes the summary only once',
+        build: build,
+        seed: _answeredLastQuestionState,
+        act: (bloc) async {
+          bloc.add(const PracticeFinishRequested());
+          await Future<void>.delayed(Duration.zero);
+          sessionClock.elapsed = const Duration(minutes: 5);
+          bloc.add(const PracticeFinishRequested());
+        },
+        expect: () => [
+          isA<PracticeLoaded>().having(
+            (state) => state.summary?.elapsedTime,
+            'summary.elapsedTime',
+            const Duration(minutes: 1, seconds: 1),
+          ),
+        ],
+      );
+
+      blocTest<PracticeBloc, PracticeState>(
+        'ignores a finish request before the last question is answered',
+        build: build,
+        seed: () =>
+            _unansweredPracticeState(currentIndex: 1, session: _simulacro),
+        act: (bloc) => bloc.add(const PracticeFinishRequested()),
+        expect: () => <PracticeState>[],
+      );
+
+      blocTest<PracticeBloc, PracticeState>(
+        'ignores a finish request from a session without a summary',
+        build: () =>
+            build(session: const PracticeSessionConfig.singleQuestion()),
+        seed: () => _answeredLastQuestionState(
+          session: const PracticeSessionConfig.singleQuestion(),
+        ),
+        act: (bloc) => bloc.add(const PracticeFinishRequested()),
+        expect: () => <PracticeState>[],
+      );
+    });
 
     blocTest<PracticeBloc, PracticeState>(
       'does not go back past the first question',
@@ -1282,6 +1501,8 @@ PracticeBloc _buildPracticeBloc({
   _LoadMoreQuestions? loadMoreQuestions,
   required QuestionProgressStore questionProgressStore,
   PracticeSessionConfig session = const PracticeSessionConfig.standard(),
+  PracticeSessionClock? sessionClock,
+  DateTime Function()? now,
   Random? answerShuffleRandom,
 }) {
   return PracticeBloc(
@@ -1294,6 +1515,8 @@ PracticeBloc _buildPracticeBloc({
       ),
     ),
     questionProgressStore: questionProgressStore,
+    sessionClock: sessionClock,
+    now: now,
     answerShuffleRandom: answerShuffleRandom,
   );
 }
@@ -1351,6 +1574,37 @@ PracticeLoaded _unansweredPracticeState({
       currentIndex: currentIndex,
     ),
   );
+}
+
+const _simulacro = PracticeSessionConfig.simulacro(exam: testExam);
+
+final _simulacroStartedAt = DateTime(2026, 12, 2, 18);
+
+final class _FailingExamResultStore extends FakeQuestionProgressStore {
+  @override
+  Future<void> recordExamResult(
+    ExamResultRecord result, {
+    required List<ExamResultQuestionRecord> questions,
+  }) {
+    throw StateError('Disk full.');
+  }
+}
+
+/// The second and last question answered correctly, the first one skipped.
+PracticeLoaded _answeredLastQuestionState({
+  PracticeSessionConfig session = _simulacro,
+}) {
+  final state = _unansweredPracticeState(currentIndex: 1, session: session);
+  return state.copyWith(
+    practiceSession: state.practiceSession.recordSelection(QuestionOption.a),
+  );
+}
+
+final class _FakePracticeSessionClock implements PracticeSessionClock {
+  _FakePracticeSessionClock(this.elapsed);
+
+  @override
+  Duration elapsed;
 }
 
 final class _SlowQuestionProgressStore extends FakeQuestionProgressStore {

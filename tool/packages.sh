@@ -4,7 +4,8 @@
 #
 # To add a package or app, add it to `workspace:` in the root pubspec.yaml.
 # Everything else is read from its files: pubspec.yaml (Flutter or Dart,
-# dependents), l10n.yaml, build_runner, and tools/compile_question_assets.dart.
+# dependents), l10n.yaml, build_runner, drift_schemas/ and
+# tools/compile_question_assets.dart.
 
 # The repository root: set by the scripts in tool/, else the working directory.
 pm_root() {
@@ -62,10 +63,20 @@ pm_has_question_compiler() {
   [[ -f "$(pm_root)/$1/tools/compile_question_assets.dart" ]]
 }
 
+# Packages whose Drift databases keep one schema dump per version (ADR 0004).
+pm_has_drift_schemas() {
+  [[ -d "$(pm_root)/$1/drift_schemas" ]]
+}
+
 # Git pathspecs of the checked-in generated output owned by the given package.
 pm_generated_paths() {
   if pm_has_build_runner "$1"; then
     echo ":(glob)$1/lib/**/*.g.dart"
+  fi
+  if pm_has_drift_schemas "$1"; then
+    echo ":(glob)$1/drift_schemas/**"
+    echo ":(glob)$1/lib/**/*.steps.dart"
+    echo ":(glob)$1/test/drift/*/generated/**"
   fi
   if pm_has_l10n "$1"; then
     echo ":(glob)$1/lib/l10n/app_localizations*.dart"

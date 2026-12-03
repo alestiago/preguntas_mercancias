@@ -121,10 +121,11 @@ must not be edited by hand.
 | --- | --- | --- |
 | Flutter localization classes | `packages/quiz_app` | `fvm flutter gen-l10n` |
 | Drift database code | `packages/quiz_persistence` | `fvm dart run build_runner build` |
+| Drift schema dumps, migration steps and schema test helpers | `packages/quiz_persistence` | `fvm dart run drift_dev make-migrations`, then `schema generate` (see its [README](packages/quiz_persistence/README.md#schema-dumps-and-migrations)) |
 | Compiled question JSON | `packages/pm_questions_bank` | `fvm dart run tools/compile_question_assets.dart` |
 
-`fvm exec ./tool/regen.sh` runs all three generators (or pass package names to
-run a subset). The repository verification script runs them too and fails if
+`fvm exec ./tool/regen.sh` runs all of these generators (or pass package names
+to run a subset). The repository verification script runs them too and fails if
 they leave tracked output different from the committed files. On a merge
 conflict in generated output, resolve the source conflict first, then
 regenerate (see [docs/workflow.md](docs/workflow.md)).

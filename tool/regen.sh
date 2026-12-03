@@ -39,6 +39,20 @@ for package in $(pm_canonical_order "$selected"); do
       (cd "$repository_root/$package" && dart run build_runner build)
     fi
   fi
+  if pm_has_drift_schemas "$package"; then
+    # Dumps the schema of a new schemaVersion, and fails if the tables changed
+    # without one. Migration helpers come with the second version; the test
+    # helpers are generated for every version so that tests can use them now.
+    echo "==> Dumping Drift schemas ($package)"
+    (cd "$repository_root/$package" && dart run drift_dev make-migrations)
+    for schema_directory in "$repository_root/$package"/drift_schemas/*/; do
+      database="$(basename "$schema_directory")"
+      echo "==> Generating Drift schema test helpers ($package, $database)"
+      (cd "$repository_root/$package" &&
+        dart run drift_dev schema generate --data-classes --companions \
+          "drift_schemas/$database/" "test/drift/$database/generated/")
+    done
+  fi
   if pm_has_l10n "$package"; then
     echo "==> Generating localizations ($package)"
     (cd "$repository_root/$package" && flutter gen-l10n)

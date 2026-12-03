@@ -27,4 +27,33 @@ void main() {
     final lineHeight = tester.getSize(find.text('Anterior')).height;
     expect(tester.getSize(find.text('Siguiente')).height, lineHeight);
   });
+
+  testWidgets('grows a banner in above the actions', (tester) async {
+    Widget footer({Widget? banner}) => Scaffold(
+      bottomNavigationBar: PracticeSessionFooter(
+        primaryAction: PracticePrimaryAction.next,
+        isPrimaryActionEnabled: true,
+        isPreviousActionEnabled: true,
+        onPrimaryAction: () {},
+        onPreviousQuestion: () {},
+        banner: banner,
+      ),
+    );
+
+    await tester.pumpLocalizedPage(footer());
+    final heightWithoutBanner = tester
+        .getSize(find.byType(PracticeSessionFooter))
+        .height;
+
+    await tester.pumpLocalizedPage(footer(banner: const Text('Verdict')));
+
+    expect(
+      tester.getBottomLeft(find.text('Verdict')).dy,
+      lessThan(tester.getTopLeft(find.text('Siguiente')).dy),
+    );
+    expect(
+      tester.getSize(find.byType(PracticeSessionFooter)).height,
+      greaterThan(heightWithoutBanner),
+    );
+  });
 }

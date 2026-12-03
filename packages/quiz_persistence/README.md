@@ -1,7 +1,7 @@
 # quiz_persistence
 
 Persistence adapters for Preguntas Mercancías. The package stores question
-attempts and aggregate progress in Drift, and device preferences (answer
+attempts, aggregate progress and finished exams in Drift, and device preferences (answer
 shuffle, onboarding completion) in shared preferences. It depends on the pure `quiz_questions` domain for canonical
 option identity and does not depend on Flutter asset loading.
 
@@ -9,11 +9,14 @@ option identity and does not depend on Flutter asset loading.
 
 | API | Production implementation | Data |
 | --- | --- | --- |
-| `QuestionProgressStore` | `DriftQuestionProgressStore` | Every answer attempt, per-question aggregate counts, last selection, and timestamps |
+| `QuestionProgressStore` | `DriftQuestionProgressStore` | Every answer attempt, per-question aggregate counts, last selection, timestamps, and finished exams with their questions |
 | `SettingsStore` | `SharedPreferencesSettingsStore` | Whether answer choices are shuffled; whether onboarding was completed |
 
 `QuestionProgressStore.recordAnswer` writes the attempt and its aggregate
-progress in one database transaction. Clearing progress removes both tables.
+progress in one database transaction. `recordExamResult` writes an exam and
+its questions in one transaction, and rejects questions that don't add up to
+the exam's counts. Clearing progress removes attempts, progress and exams
+together.
 The settings store is independent, so resetting question progress does not
 reset the shuffle preference. When no preference has been saved,
 `SharedPreferencesSettingsStore` defaults answer shuffling to enabled and
@@ -31,6 +34,11 @@ The public interfaces in `lib/src/stores` are the source of truth. In summary:
   Drift breaks equal timestamps by newest insertion first. Increasing the
   limit grows the prefix without offset drift when new attempts arrive, but
   callers must not use tie order as record identity.
+- Exam results follow the same rules: bounded, newest finished first, with
+  equal finish times ordered by the larger id first. Their questions load
+  apart, in the order they were asked. `loadExamResultsByIds` finds the
+  results that answers' `examSessionId`s belong to; abandoned exams have
+  none.
 - Drift watchers observe writes made by another store backed by the same
   database. The shared-preferences watcher only reports successful writes made
   through its own store instance.
@@ -62,11 +70,44 @@ fvm dart run build_runner build
 
 Do not edit generated Drift code by hand.
 
-The current schema version is 1. Every schema change must follow the accepted
+The current schema version is 2. Every schema change must follow the accepted
 [persistence versioning decision](../../docs/decisions/0004-persistence-versioning.md):
 increment the schema version, provide a forward migration, and test upgrades
 from every supported prior version. Silently deleting user progress is not a
 migration strategy.
+
+## Schema dumps and migrations
+
+`drift_schemas/quiz_database/` holds one JSON dump of the schema per version.
+`build.yaml` points Drift's `make-migrations` command at it. `tool/regen.sh`
+runs that command:
+
+- it dumps the schema when `schemaVersion` is new;
+- it fails when the tables changed but `schemaVersion` did not;
+- from the second version on, it generates
+  `lib/src/database/quiz_database.steps.dart`, with a typed `stepByStep`
+  helper for writing each migration.
+
+It also regenerates the schema test helpers in
+`test/drift/quiz_database/generated/`. All of this output is generated, so
+never edit it by hand.
+
+[`migration_test.dart`](test/drift/quiz_database/migration_test.dart) checks
+three things:
+
+- `schemaVersion` is the latest dumped version;
+- a new database matches the latest dump;
+- every older version upgrades to the latest one.
+
+To change the schema:
+
+1. Edit the tables and increment `schemaVersion`.
+2. Run `fvm exec ./tool/regen.sh packages/quiz_persistence`. It dumps the new
+   version and generates the `stepByStep` helper.
+3. Write the forward migration with `stepByStep` in `QuizDatabase.migration`.
+4. Add a test to `migration_test.dart` that writes rows at the old version and
+   checks they survive the upgrade (`verifier.schemaAt` and the generated
+   `schema_vN.dart` data classes).
 
 ## Web runtime
 

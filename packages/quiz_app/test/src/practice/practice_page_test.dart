@@ -130,10 +130,36 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('answer-A')));
     await tester.pumpAndSettle();
 
-    expect(
-      find.text('Respuesta correcta: $displayedOption. Respuesta B'),
-      findsOneWidget,
+    expect(find.text('Incorrecta · Era la $displayedOption'), findsOneWidget);
+  });
+
+  testWidgets('shows the verdict in the footer, in view of a long question', (
+    tester,
+  ) async {
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    tester.useViewport(const TestViewport('short', Size(390, 520)));
+
+    await tester.pumpApp(
+      loadQuestions: (_) async => [buildLongQuestion()],
+      questionProgressStore: progressStore,
     );
+    await tester.tap(find.byKey(const ValueKey('home-unanswered-stat')));
+    await tester.pumpAndSettle();
+
+    final wrongAnswer = find.byKey(const ValueKey('answer-B'));
+    await tester.ensureVisible(wrongAnswer);
+    await tester.pumpAndSettle();
+    await tester.tap(wrongAnswer);
+    await tester.pumpAndSettle();
+
+    final verdict = find.descendant(
+      of: find.byKey(const ValueKey('practice-session-footer')),
+      matching: find.textContaining('Incorrecta · Era la'),
+    );
+    expect(verdict, findsOneWidget);
+    expect(tester.getTopLeft(verdict).dy, greaterThanOrEqualTo(0));
+    expect(tester.getBottomLeft(verdict).dy, lessThanOrEqualTo(520));
+    expect(find.text('Norma: Norma larga'), findsOneWidget);
   });
 }
 

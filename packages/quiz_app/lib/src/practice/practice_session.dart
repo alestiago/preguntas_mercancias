@@ -89,14 +89,15 @@ final class PracticeSession extends Equatable {
   PracticeSession moveToNext() => moveTo(currentIndex + 1);
 
   PracticeSession? moveToNextEligible({
-    required PracticeMode mode,
+    required PracticeSessionConfig config,
     required QuestionProgressSnapshot progressSnapshot,
   }) {
     final nextIndex = practiceQuestionPolicy.nextEligibleIndex(
       questions: questions.questions,
       currentIndex: currentIndex,
-      mode: mode,
+      mode: config.mode,
       progressSnapshot: progressSnapshot,
+      sessionAnswers: answers,
     );
     if (nextIndex == null) {
       return null;
@@ -105,7 +106,7 @@ final class PracticeSession extends Equatable {
     final nextQuestion = questions.questions[nextIndex];
     return _copyWith(
       currentIndex: nextIndex,
-      answers: mode == PracticeMode.review
+      answers: config.reopensIncorrectAnswers
           ? answers.reopenQuestion(nextQuestion.code)
           : answers,
     );

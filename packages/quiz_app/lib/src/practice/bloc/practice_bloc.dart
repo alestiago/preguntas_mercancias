@@ -8,9 +8,12 @@ import 'package:meta/meta.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
+import '../exam_result_records.dart';
 import '../practice_launch.dart';
 import '../practice_question_policy.dart';
 import '../practice_session.dart';
+import '../practice_session_clock.dart';
+import '../practice_summary.dart';
 import '../question_answer_presentation.dart';
 import '../practice_session_config.dart';
 import '../session_answers.dart';
@@ -24,8 +27,13 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
   PracticeBloc({
     required this.launch,
     required this.questionProgressStore,
+    PracticeSessionClock? sessionClock,
+    DateTime Function()? now,
     Random? answerShuffleRandom,
-  }) : _answerShuffleRandom = answerShuffleRandom ?? Random(),
+  }) : sessionClock = sessionClock ?? StopwatchPracticeSessionClock(),
+       _now = now ?? DateTime.now,
+       _startedAt = (now ?? DateTime.now)(),
+       _answerShuffleRandom = answerShuffleRandom ?? Random(),
        super(
          PracticeLoading(
            selectedSection: launch.config.initialSection,
@@ -41,16 +49,29 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
     on<NextQuestionPressed>(_onNextQuestionPressed);
     on<PreviousQuestionPressed>(_onPreviousQuestionPressed);
     on<QuestionNavigationPressed>(_onQuestionNavigationPressed);
+    on<PracticeFinishRequested>(_onFinishRequested, transformer: droppable());
   }
 
   final PracticeLaunch launch;
   final QuestionProgressStore questionProgressStore;
+
+  /// Measures the session. The live timer and the summary both read it, so
+  /// they always agree.
+  final PracticeSessionClock sessionClock;
+  final DateTime Function() _now;
+  final DateTime _startedAt;
   final Random _answerShuffleRandom;
   final _sessions = LoadGeneration();
 
   PracticeSessionConfig get session => launch.config;
 
   SessionQuestionSource get questionSource => launch.source;
+
+  /// Identifies a simulacro's answers and its saved result: its start time in
+  /// microseconds since epoch. Only one simulacro runs at a time on a device,
+  /// so it is unique. Null outside a simulacro.
+  int? get examSessionId =>
+      session.exam == null ? null : _startedAt.microsecondsSinceEpoch;
 
   Future<void> _onLoadRequested(
     PracticeLoadRequested event,
@@ -100,6 +121,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
           section: question.section,
           selectedOption: event.option,
           correctOption: question.correctOption,
+          examSessionId: examSessionId,
         ),
       );
       if (!_isCurrentSession(generation, emit)) {
@@ -264,7 +286,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
 
     if (currentState.isFilteredPracticeMode) {
       final nextSession = currentState.practiceSession.moveToNextEligible(
-        mode: currentState.mode,
+        config: currentState.session,
         progressSnapshot: currentState.progressSnapshot,
       );
       if (nextSession != null) {
@@ -319,6 +341,60 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
     emit(
       currentState.copyWith(
         practiceSession: currentState.practiceSession.moveTo(event.index),
+      ),
+    );
+  }
+
+  Future<void> _onFinishRequested(
+    PracticeFinishRequested event,
+    Emitter<PracticeState> emit,
+  ) async {
+    final currentState = state;
+    // A second finish request, or one before the session can finish, is
+    // ignored on purpose: the summary is frozen once.
+    if (currentState is! PracticeLoaded ||
+        currentState.summary != null ||
+        currentState.session.completionDestination !=
+            PracticeCompletionDestination.summary ||
+        currentState.primaryAction != PracticePrimaryAction.finish ||
+        !currentState.isPrimaryActionEnabled) {
+      return;
+    }
+
+    final summary = PracticeSummary.fromSession(
+      session: currentState.practiceSession,
+      elapsedTime: sessionClock.elapsed,
+      scoring: session.scoring,
+    );
+    var examResultSaveFailed = false;
+    final exam = session.exam;
+    final examSessionId = this.examSessionId;
+    if (exam != null && examSessionId != null) {
+      // A failed save still shows the result: the person earned it.
+      try {
+        await questionProgressStore.recordExamResult(
+          summary.toExamResultRecord(
+            examSessionId: examSessionId,
+            examId: exam.id,
+            startedAt: _startedAt,
+            finishedAt: _now(),
+          ),
+          questions: summary.toExamResultQuestionRecords(),
+        );
+      } catch (error, stackTrace) {
+        examResultSaveFailed = true;
+        addError(error, stackTrace);
+      }
+    }
+
+    final latestState = state;
+    if (latestState is! PracticeLoaded) {
+      return;
+    }
+    emit(
+      latestState.copyWith(
+        summary: summary,
+        examResultSaveFailed: examResultSaveFailed,
       ),
     );
   }

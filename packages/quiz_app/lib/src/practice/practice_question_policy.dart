@@ -3,6 +3,7 @@ import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'practice_session_config.dart';
+import 'session_answers.dart';
 
 const practiceQuestionPolicy = PracticeQuestionPolicy();
 
@@ -95,16 +96,24 @@ final class PracticeQuestionPolicy {
         : SessionQuestionStatus.incorrect;
   }
 
+  /// Whether [question] still belongs in a [mode] session.
+  ///
+  /// Review and pending modes ask lifetime progress. Mistake review asks only
+  /// [sessionAnswers]: a question stays until it is answered correctly in the
+  /// session, even if it was right once before (ADR 0002 keeps that mastery).
   bool isEligible({
     required Question question,
     required PracticeMode mode,
     required QuestionProgressSnapshot progressSnapshot,
+    SessionAnswers sessionAnswers = const SessionAnswers.empty(),
   }) {
     final status = lifetimeStatusFor(question, progressSnapshot);
 
     return switch (mode) {
       PracticeMode.review => status == LifetimeQuestionStatus.needsReview,
       PracticeMode.pending => status == LifetimeQuestionStatus.unanswered,
+      PracticeMode.mistakeReview =>
+        sessionAnswers.selectedOptionFor(question) != question.correctOption,
       PracticeMode.standard ||
       PracticeMode.simulacro ||
       PracticeMode.singleQuestion => true,
@@ -121,6 +130,7 @@ final class PracticeQuestionPolicy {
     required int currentIndex,
     required PracticeMode mode,
     required QuestionProgressSnapshot progressSnapshot,
+    SessionAnswers sessionAnswers = const SessionAnswers.empty(),
   }) {
     if (questions.isEmpty) {
       return null;
@@ -135,6 +145,7 @@ final class PracticeQuestionPolicy {
         question: questions[index],
         mode: mode,
         progressSnapshot: progressSnapshot,
+        sessionAnswers: sessionAnswers,
       )) {
         return index;
       }
@@ -147,6 +158,7 @@ final class PracticeQuestionPolicy {
     required Iterable<Question> questions,
     required PracticeMode mode,
     required QuestionProgressSnapshot progressSnapshot,
+    SessionAnswers sessionAnswers = const SessionAnswers.empty(),
     String? section,
     Set<String> excludedQuestionCodes = const {},
     int? limit,
@@ -157,6 +169,7 @@ final class PracticeQuestionPolicy {
       questions: questions,
       mode: mode,
       progressSnapshot: progressSnapshot,
+      sessionAnswers: sessionAnswers,
       section: section,
       excludedQuestionCodes: excludedQuestionCodes,
     );
@@ -170,6 +183,7 @@ final class PracticeQuestionPolicy {
     required Iterable<Question> questions,
     required PracticeMode mode,
     required QuestionProgressSnapshot progressSnapshot,
+    required SessionAnswers sessionAnswers,
     required String? section,
     required Set<String> excludedQuestionCodes,
   }) sync* {
@@ -182,6 +196,7 @@ final class PracticeQuestionPolicy {
             question: question,
             mode: mode,
             progressSnapshot: progressSnapshot,
+            sessionAnswers: sessionAnswers,
           )) {
         continue;
       }

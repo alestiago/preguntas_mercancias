@@ -79,8 +79,90 @@ final class DriftQuestionProgressStore implements QuestionProgressStore {
   }
 
   @override
+  Future<void> recordExamResult(
+    ExamResultRecord result, {
+    required List<ExamResultQuestionRecord> questions,
+  }) {
+    result.checkQuestions(questions);
+    return _database.transaction(() async {
+      await _database
+          .into(_database.examResultRecords)
+          .insert(_examResultCompanionFor(bankId, result));
+      await _database.batch((batch) {
+        batch.insertAll(_database.examResultQuestionRecords, [
+          for (final (position, question) in questions.indexed)
+            _examResultQuestionCompanionFor(result.id, position, question),
+        ]);
+      });
+    });
+  }
+
+  @override
+  Future<ExamResultHistoryPage> loadExamResults({required int limit}) async {
+    final rows = await _examResultsSelect(limit).get();
+    return _examResultHistoryPageFromRows(rows, limit);
+  }
+
+  @override
+  Stream<ExamResultHistoryPage> watchExamResults({required int limit}) {
+    return _examResultsSelect(limit)
+        .watch()
+        .map((rows) => _examResultHistoryPageFromRows(rows, limit));
+  }
+
+  @override
+  Future<Map<int, ExamResultRecord>> loadExamResultsByIds(
+    Iterable<int> ids,
+  ) async {
+    final idSet = ids.toSet();
+    if (idSet.isEmpty) {
+      return const {};
+    }
+    final rows =
+        await (_database.select(_database.examResultRecords)..where(
+              (result) => result.bankId.equals(bankId) & result.id.isIn(idSet),
+            ))
+            .get();
+    return {for (final row in rows) row.id: _examResultFromRow(row)};
+  }
+
+  @override
+  Future<List<ExamResultQuestionRecord>> loadExamResultQuestions(
+    int examResultId,
+  ) async {
+    final questions = _database.examResultQuestionRecords;
+    final results = _database.examResultRecords;
+    final query =
+        _database.select(questions).join([
+            innerJoin(results, results.id.equalsExp(questions.examResultId)),
+          ])
+          ..where(
+            questions.examResultId.equals(examResultId) &
+                results.bankId.equals(bankId),
+          )
+          ..orderBy([OrderingTerm(expression: questions.position)]);
+    final rows = await query.get();
+    return [
+      for (final row in rows)
+        _examResultQuestionFromRow(row.readTable(questions)),
+    ];
+  }
+
+  @override
   Future<void> clear() {
     return _database.transaction(() async {
+      final results = _database.examResultRecords;
+      await (_database.delete(_database.examResultQuestionRecords)..where(
+            (question) => question.examResultId.isInQuery(
+              _database.selectOnly(results)
+                ..addColumns([results.id])
+                ..where(results.bankId.equals(bankId)),
+            ),
+          ))
+          .go();
+      await (_database.delete(
+        results,
+      )..where((result) => result.bankId.equals(bankId))).go();
       await (_database.delete(
         _database.questionAttemptRecords,
       )..where((record) => record.bankId.equals(bankId))).go();
@@ -121,6 +203,26 @@ final class DriftQuestionProgressStore implements QuestionProgressStore {
       // materializing the complete history.
       ..limit(limit + 1);
   }
+
+  SimpleSelectStatement<$ExamResultRecordsTable, ExamResultRow>
+  _examResultsSelect(int limit) {
+    if (limit < 1) {
+      throw RangeError.range(limit, 1, null, 'limit');
+    }
+
+    return _database.select(_database.examResultRecords)
+      ..where((result) => result.bankId.equals(bankId))
+      ..orderBy([
+        (result) => OrderingTerm(
+          expression: result.finishedAt,
+          mode: OrderingMode.desc,
+        ),
+        (result) =>
+            OrderingTerm(expression: result.id, mode: OrderingMode.desc),
+      ])
+      // One extra row tells whether older results exist.
+      ..limit(limit + 1);
+  }
 }
 
 QuestionAttemptRecordsCompanion _attemptCompanionFor(
@@ -135,6 +237,78 @@ QuestionAttemptRecordsCompanion _attemptCompanionFor(
     correctOption: answer.correctOption.code,
     isCorrect: answer.isCorrect,
     answeredAt: answer.answeredAt,
+    examSessionId: Value(answer.examSessionId),
+  );
+}
+
+ExamResultRecordsCompanion _examResultCompanionFor(
+  String bankId,
+  ExamResultRecord result,
+) {
+  return ExamResultRecordsCompanion.insert(
+    id: Value(result.id),
+    bankId: bankId,
+    examId: result.examId,
+    startedAt: result.startedAt,
+    finishedAt: result.finishedAt,
+    elapsedMilliseconds: result.elapsedTime.inMilliseconds,
+    correctCount: result.correctCount,
+    incorrectCount: result.incorrectCount,
+    unansweredCount: result.unansweredCount,
+    scoreRatio: result.scoreRatio,
+    passed: Value(result.passed),
+  );
+}
+
+ExamResultQuestionRecordsCompanion _examResultQuestionCompanionFor(
+  int examResultId,
+  int position,
+  ExamResultQuestionRecord question,
+) {
+  return ExamResultQuestionRecordsCompanion.insert(
+    examResultId: examResultId,
+    position: position,
+    questionCode: question.questionCode,
+    section: question.section,
+    selectedOption: Value(question.selectedOption?.code),
+    correctOption: question.correctOption.code,
+  );
+}
+
+ExamResultHistoryPage _examResultHistoryPageFromRows(
+  List<ExamResultRow> rows,
+  int limit,
+) {
+  return ExamResultHistoryPage(
+    hasMore: rows.length > limit,
+    results: rows.take(limit).map(_examResultFromRow),
+  );
+}
+
+ExamResultRecord _examResultFromRow(ExamResultRow row) {
+  return ExamResultRecord(
+    id: row.id,
+    examId: row.examId,
+    startedAt: row.startedAt,
+    finishedAt: row.finishedAt,
+    elapsedTime: Duration(milliseconds: row.elapsedMilliseconds),
+    correctCount: row.correctCount,
+    incorrectCount: row.incorrectCount,
+    unansweredCount: row.unansweredCount,
+    scoreRatio: row.scoreRatio,
+    passed: row.passed,
+  );
+}
+
+ExamResultQuestionRecord _examResultQuestionFromRow(ExamResultQuestionRow row) {
+  final selectedOption = row.selectedOption;
+  return ExamResultQuestionRecord(
+    questionCode: row.questionCode,
+    section: row.section,
+    selectedOption: selectedOption == null
+        ? null
+        : QuestionOption.fromCode(selectedOption),
+    correctOption: QuestionOption.fromCode(row.correctOption),
   );
 }
 
@@ -214,6 +388,7 @@ QuestionAnswerHistoryPage _answerHistoryPageFromRows(
             selectedOption: QuestionOption.fromCode(row.selectedOption),
             correctOption: QuestionOption.fromCode(row.correctOption),
             answeredAt: row.answeredAt,
+            examSessionId: row.examSessionId,
           ),
         ),
   );

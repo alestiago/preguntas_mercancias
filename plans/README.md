@@ -36,8 +36,9 @@ Rules:
 | Plan | Status |
 | --- | --- |
 | [ABSTRACTION_REFACTORING_PLAN.md](ABSTRACTION_REFACTORING_PLAN.md) | active |
-| [EXAM_HISTORY_PLAN.md](EXAM_HISTORY_PLAN.md) | draft |
+| [EXAM_HISTORY_PLAN.md](EXAM_HISTORY_PLAN.md) | active (all but H03 done) |
 | [QUESTION_EXPLANATIONS_PLAN.md](QUESTION_EXPLANATIONS_PLAN.md) | draft |
+| [QUESTION_SEARCH_PLAN.md](QUESTION_SEARCH_PLAN.md) | draft |
 | [ONBOARDING_PLAN.md](ONBOARDING_PLAN.md) | active |
 | [WHITE_LABEL_PLAN.md](WHITE_LABEL_PLAN.md) | active |
 | [archive/WIDGETBOOK_PLAN.md](archive/WIDGETBOOK_PLAN.md) | done |

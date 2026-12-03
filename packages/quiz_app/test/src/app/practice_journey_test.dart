@@ -33,8 +33,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('answer-A')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Incorrecta'), findsOneWidget);
-    expect(find.textContaining('Respuesta correcta:'), findsOneWidget);
+    expect(find.textContaining('Incorrecta · Era la'), findsOneWidget);
     expect(find.text('0/1 (0%)'), findsOneWidget);
 
     final nextButton = find.byKey(const ValueKey('next-question-button'));

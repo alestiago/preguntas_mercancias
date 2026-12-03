@@ -16,7 +16,8 @@ export 'src/practice/bloc/practice_bloc.dart' show PracticePrimaryAction;
 export 'src/practice/practice_question_policy.dart' show SessionQuestionStatus;
 export 'src/practice/question_answer_presentation.dart'
     show QuestionAnswerPresentation;
-export 'src/practice/widgets/answer_feedback.dart' show AnswerFeedbackSwitcher;
+export 'src/practice/widgets/answer_feedback.dart'
+    show AnswerReferenceNote, AnswerVerdictBanner;
 export 'src/practice/widgets/exit_practice_button.dart'
     show ExitPracticeIconButton, showExitPracticeConfirmationDialog;
 export 'src/practice/widgets/practice_progress_divider.dart'

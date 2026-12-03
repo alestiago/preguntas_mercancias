@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../navigation/app_navigator.dart';
 import '../practice/format_elapsed_time.dart';
-import '../practice/practice_question_policy.dart';
+import '../practice/practice_launch.dart';
+import '../practice/practice_page.dart';
+import '../practice/practice_question_policy.dart' show SessionQuestionStatus;
 import '../practice/practice_summary.dart';
 import '../practice/widgets/session_question_status_badge.dart';
+import '../settings/bloc/settings_bloc.dart';
 
 enum PracticeSummaryReturnDestination { home, answerHistory }
 
@@ -16,10 +20,27 @@ class PracticeSummaryPage extends StatelessWidget {
     super.key,
     required this.summary,
     required this.returnDestination,
+    this.exam,
   });
 
   final PracticeSummary summary;
   final PracticeSummaryReturnDestination returnDestination;
+
+  /// The exam this summary is the result of. When set, the page offers to
+  /// retake it and to review its mistakes. Null for other sessions, or when
+  /// the exam no longer exists.
+  final ExamSpecification? exam;
+
+  /// The questions still in the bank, in the order they were asked.
+  List<Question> get _questionsInBank => [
+    for (final question in summary.questions) ?question.question,
+  ];
+
+  /// The questions missed or skipped that are still in the bank.
+  List<Question> get _mistakesInBank => [
+    for (final question in summary.questions)
+      if (!question.isCorrect) ?question.question,
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -49,26 +70,74 @@ class PracticeSummaryPage extends StatelessWidget {
             SliverList.separated(
               itemCount: summary.questions.length,
               separatorBuilder: (_, _) => const Divider(height: 1),
-              itemBuilder: (context, index) {
-                final question = summary.questions[index];
-                return _SummaryQuestionTile(
-                  question: question,
-                  selectedOption: summary.selectedOptionFor(question),
-                );
-              },
+              itemBuilder: (context, index) =>
+                  _SummaryQuestionTile(question: summary.questions[index]),
             ),
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.all(AppLayout.pageHorizontalInset),
-                child: FilledButton(
-                  key: ValueKey(returnDestination.buttonKey),
-                  onPressed: () => AppNavigator.pop(context),
-                  child: Text(returnDestination.label(localizations)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 8,
+                  children: [
+                    if (exam != null && _mistakesInBank.isNotEmpty)
+                      FilledButton.tonal(
+                        key: const ValueKey('review-mistakes-button'),
+                        onPressed: () => _reviewMistakes(context),
+                        child: Text(
+                          localizations.practiceSummaryReviewMistakes,
+                        ),
+                      ),
+                    if (exam case final exam? when _questionsInBank.isNotEmpty)
+                      FilledButton.tonal(
+                        key: const ValueKey('retake-exam-button'),
+                        onPressed: () => _retakeExam(context, exam),
+                        child: Text(localizations.practiceSummaryRetakeExam),
+                      ),
+                    FilledButton(
+                      key: ValueKey(returnDestination.buttonKey),
+                      onPressed: () => AppNavigator.pop(context),
+                      child: Text(returnDestination.label(localizations)),
+                    ),
+                  ],
                 ),
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  bool _shuffleAnswers(BuildContext context) {
+    return context.read<SettingsBloc>().state.answerShuffleEnabled;
+  }
+
+  /// Pushes the review, so finishing it comes back to this summary.
+  void _reviewMistakes(BuildContext context) {
+    AppNavigator.push<void>(
+      context,
+      QuestionPracticePage(
+        launch: practiceLaunchFactory.mistakeReview(
+          questions: _mistakesInBank,
+          shuffleAnswers: _shuffleAnswers(context),
+        ),
+      ),
+    );
+  }
+
+  /// Replaces this summary with the new attempt, whose own summary goes back
+  /// where this one would.
+  void _retakeExam(BuildContext context, ExamSpecification exam) {
+    AppNavigator.replace<void, void>(
+      context,
+      QuestionPracticePage(
+        launch: practiceLaunchFactory.simulacro(
+          exam: exam,
+          questions: _questionsInBank,
+          shuffleAnswers: _shuffleAnswers(context),
+        ),
+        summaryReturnDestination: returnDestination,
       ),
     );
   }
@@ -127,43 +196,45 @@ class _SummaryHeader extends StatelessWidget {
 }
 
 class _SummaryQuestionTile extends StatelessWidget {
-  const _SummaryQuestionTile({
-    required this.question,
-    required this.selectedOption,
-  });
+  const _SummaryQuestionTile({required this.question});
 
-  final Question question;
-  final QuestionOption? selectedOption;
+  final PracticeSummaryQuestion question;
 
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
-    final selectedOption = this.selectedOption;
-    final status = practiceQuestionPolicy.sessionStatusFor(
-      question,
-      selectedOption,
-    );
+    final status = question.isCorrect
+        ? SessionQuestionStatus.correct
+        : question.isAnswered
+        ? SessionQuestionStatus.incorrect
+        : SessionQuestionStatus.unanswered;
+    final code = switch (status) {
+      SessionQuestionStatus.unanswered =>
+        '${question.questionCode} · ${localizations.practiceSummaryUnanswered}',
+      SessionQuestionStatus.incorrect ||
+      SessionQuestionStatus.correct => question.questionCode,
+    };
+    // An exam may keep the results for this page, so it is the first place
+    // where the person sees the right answer. A question that left the bank
+    // has no text to show.
+    final correctAnswerText = question.question?.correctAnswer.text;
+    final showsCorrectAnswer =
+        status != SessionQuestionStatus.correct && correctAnswerText != null;
 
     return ListTile(
-      key: ValueKey('summary-question-${question.code}'),
+      key: ValueKey('summary-question-${question.questionCode}'),
       leading: SessionQuestionStatusBadge.summary(status: status),
       title: Text(
-        question.prompt,
+        question.question?.prompt ?? localizations.answerHistoryUnknownQuestion,
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
         style: const TextStyle(fontWeight: AppTypography.emphasizedWeight),
       ),
-      // An exam may keep the results for this page, so it is the first place
-      // where the person sees the right answer.
-      subtitle: Text(switch (status) {
-        SessionQuestionStatus.unanswered =>
-          '${question.code} · ${localizations.practiceSummaryUnanswered}\n'
-              '${localizations.practiceSummaryCorrectAnswer(question.correctAnswer.text)}',
-        SessionQuestionStatus.incorrect =>
-          '${question.code}\n'
-              '${localizations.practiceSummaryCorrectAnswer(question.correctAnswer.text)}',
-        SessionQuestionStatus.correct => question.code,
-      }),
+      subtitle: Text(
+        showsCorrectAnswer
+            ? '$code\n${localizations.practiceSummaryCorrectAnswer(correctAnswerText)}'
+            : code,
+      ),
     );
   }
 }

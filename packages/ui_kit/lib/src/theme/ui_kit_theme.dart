@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart' as material;
 import 'package:flutter/widgets.dart';
 
+import '../banner/app_banner.dart';
 import '../confirm_dialog/app_confirm_dialog.dart';
 import '../content_frame/app_content_frame.dart';
 import '../internal/material_theme.dart';
@@ -54,6 +55,7 @@ class _UiKitScope extends InheritedWidget {
 class UiKitThemeData {
   const UiKitThemeData({
     required this.colors,
+    this.bannerStyle,
     this.confirmDialogStyle,
     this.contentFrameStyle,
     this.loadingIndicatorStyle,
@@ -64,6 +66,7 @@ class UiKitThemeData {
   });
 
   final UiKitColors colors;
+  final AppBannerStyle? bannerStyle;
   final AppConfirmDialogStyle? confirmDialogStyle;
   final AppContentFrameStyle? contentFrameStyle;
   final AppLoadingIndicatorStyle? loadingIndicatorStyle;

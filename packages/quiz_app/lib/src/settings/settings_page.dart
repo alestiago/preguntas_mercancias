@@ -10,6 +10,7 @@ import '../navigation/app_navigator.dart';
 import '../onboarding/onboarding_page.dart';
 import 'bloc/settings_bloc.dart';
 import 'cubit/progress_reset_cubit.dart';
+import 'question_credits_page.dart';
 
 const appVersion = '1.0.0+1';
 
@@ -40,6 +41,9 @@ class _SettingsView extends StatelessWidget {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
+    final questionCredits = context
+        .read<QuizAppConfiguration>()
+        .questionCredits;
 
     return BlocConsumer<ProgressResetCubit, ProgressResetState>(
       listener: (context, state) {
@@ -60,76 +64,91 @@ class _SettingsView extends StatelessWidget {
           appBar: AppBar(title: Text(localizations.settingsTitle)),
           body: SafeArea(
             child: ListView(
+              padding: const EdgeInsets.only(bottom: 24),
               children: [
-                ListTile(
-                  leading: const Icon(Icons.info_outline),
-                  title: Text(localizations.appVersion),
-                  subtitle: const Text(appVersion),
-                ),
-                if (context.read<QuizAppConfiguration>().questionCredits
-                    case final credits?) ...[
-                  const Divider(height: 1),
-                  ListTile(
-                    key: const ValueKey('question-credits-tile'),
-                    leading: const Icon(Icons.source_outlined),
-                    title: Text(localizations.questionCredits),
-                    subtitle: Text(credits),
-                  ),
-                ],
-                const Divider(height: 1),
-                BlocBuilder<SettingsBloc, SettingsState>(
-                  builder: (context, state) {
-                    return SwitchListTile(
-                      key: const ValueKey('shuffle-answers-switch'),
-                      secondary: const Icon(Icons.shuffle),
-                      title: Text(localizations.shuffleAnswersTitle),
-                      subtitle: Text(localizations.shuffleAnswersSubtitle),
-                      value: state.answerShuffleEnabled,
-                      onChanged: state is SettingsLoaded
-                          ? (enabled) => context.read<SettingsBloc>().add(
-                              AnswerShuffleToggled(enabled),
-                            )
-                          : null,
-                    );
-                  },
-                ),
-                const Divider(height: 1),
-                ListTile(
-                  key: const ValueKey('reset-progress-tile'),
-                  leading: resetInProgress
-                      ? const SizedBox.square(
-                          dimension: 24,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : Icon(Icons.restart_alt, color: colorScheme.error),
-                  title: Text(
-                    localizations.resetProgress,
-                    style: TextStyle(
-                      color: colorScheme.error,
-                      fontWeight: FontWeight.w700,
+                _SettingsSection(
+                  key: const ValueKey('study-section'),
+                  title: Text(localizations.studySectionTitle),
+                  children: [
+                    BlocBuilder<SettingsBloc, SettingsState>(
+                      builder: (context, state) {
+                        return SwitchListTile(
+                          key: const ValueKey('shuffle-answers-switch'),
+                          title: Text(localizations.shuffleAnswersTitle),
+                          subtitle: Text(localizations.shuffleAnswersSubtitle),
+                          value: state.answerShuffleEnabled,
+                          onChanged: state is SettingsLoaded
+                              ? (enabled) => context.read<SettingsBloc>().add(
+                                  AnswerShuffleToggled(enabled),
+                                )
+                              : null,
+                        );
+                      },
                     ),
-                  ),
-                  onTap: resetInProgress
-                      ? null
-                      : () => _confirmResetProgress(context),
-                ),
-                if (showDeveloperOptions) ...[
-                  const Divider(height: 1),
-                  ListTile(
-                    key: const ValueKey('replay-onboarding-tile'),
-                    leading: const Icon(Icons.slideshow_outlined),
-                    title: Text(localizations.replayOnboarding),
-                    subtitle: Text(localizations.replayOnboardingSubtitle),
-                    onTap: () => AppNavigator.push<void>(
-                      context,
-                      Builder(
-                        builder: (onboardingContext) => OnboardingPage(
-                          onFinished: () => AppNavigator.pop(onboardingContext),
+                    ListTile(
+                      key: const ValueKey('reset-progress-tile'),
+                      title: Text(
+                        localizations.resetProgress,
+                        style: TextStyle(
+                          color: colorScheme.error,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
+                      subtitle: Text(localizations.resetProgressSubtitle),
+                      trailing: resetInProgress
+                          ? const SizedBox.square(
+                              dimension: 24,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : null,
+                      onTap: resetInProgress
+                          ? null
+                          : () => _confirmResetProgress(context),
                     ),
+                  ],
+                ),
+                if (showDeveloperOptions)
+                  _SettingsSection(
+                    key: const ValueKey('developer-options-section'),
+                    title: Text(localizations.developerOptionsTitle),
+                    children: [
+                      ListTile(
+                        key: const ValueKey('replay-onboarding-tile'),
+                        title: Text(localizations.replayOnboarding),
+                        subtitle: Text(localizations.replayOnboardingSubtitle),
+                        onTap: () => AppNavigator.push<void>(
+                          context,
+                          Builder(
+                            builder: (onboardingContext) => OnboardingPage(
+                              onFinished: () =>
+                                  AppNavigator.pop(onboardingContext),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ],
+                _SettingsSection(
+                  key: const ValueKey('information-section'),
+                  title: Text(localizations.informationSectionTitle),
+                  children: [
+                    ListTile(
+                      key: const ValueKey('app-version-tile'),
+                      title: Text(localizations.appVersion),
+                      subtitle: const Text(appVersion),
+                    ),
+                    if (questionCredits case final credits?)
+                      ListTile(
+                        key: const ValueKey('question-credits-tile'),
+                        title: Text(localizations.questionCredits),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => AppNavigator.push<void>(
+                          context,
+                          QuestionCreditsPage(credits: credits),
+                        ),
+                      ),
+                  ],
+                ),
               ],
             ),
           ),
@@ -156,5 +175,75 @@ class _SettingsView extends StatelessWidget {
     }
 
     await context.read<ProgressResetCubit>().reset();
+  }
+}
+
+/// A titled group of settings on one card, styled like the app's other cards,
+/// with a line between its [children]. On wide screens it keeps the width of
+/// the app's content.
+class _SettingsSection extends StatelessWidget {
+  const _SettingsSection({
+    required this.title,
+    required this.children,
+    super.key,
+  });
+
+  final Widget title;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = UiKitTheme.of(context).colors;
+
+    return AppContentFrame(
+      heightFactor: 1,
+      style: const AppContentFrameStyle(
+        padding: EdgeInsets.symmetric(
+          horizontal: AppLayout.pageHorizontalInset,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            header: true,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(4, 24, 4, 8),
+              child: DefaultTextStyle.merge(
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: colors.onSurface,
+                ),
+                child: title,
+              ),
+            ),
+          ),
+          AppSurface(
+            style: const AppSurfaceStyle(padding: EdgeInsets.zero),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(AppLayout.cardRadius),
+              child: Material(
+                type: MaterialType.transparency,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final (index, child) in children.indexed) ...[
+                      if (index > 0)
+                        Divider(
+                          height: 1,
+                          indent: 16,
+                          endIndent: 16,
+                          color: colors.outlineVariant,
+                        ),
+                      child,
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

@@ -4,6 +4,9 @@
 # (see docs/workflow.md).
 packages/*/assets/*_json/** linguist-generated=true
 **/*.g.dart linguist-generated=true
+**/*.steps.dart linguist-generated=true
+packages/*/drift_schemas/** linguist-generated=true
+packages/*/test/drift/*/generated/** linguist-generated=true
 **/lib/l10n/app_localizations*.dart linguist-generated=true
 
 # Archival upstream copy of the question bank. Nothing reads it.

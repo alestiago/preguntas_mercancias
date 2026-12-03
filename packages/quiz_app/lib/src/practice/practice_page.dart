@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 
+import '../practice_summary/practice_summary_page.dart';
 import 'bloc/practice_bloc.dart';
 import 'practice_launch.dart';
 import 'practice_session_clock.dart';
@@ -12,10 +13,14 @@ class QuestionPracticePage extends StatefulWidget {
     super.key,
     required this.launch,
     this.sessionClock,
+    this.summaryReturnDestination = PracticeSummaryReturnDestination.home,
   });
 
   final PracticeLaunch launch;
   final PracticeSessionClock? sessionClock;
+
+  /// Where the summary goes back to, for a session that ends with one.
+  final PracticeSummaryReturnDestination summaryReturnDestination;
 
   @override
   State<QuestionPracticePage> createState() => _QuestionPracticePageState();
@@ -36,8 +41,11 @@ class _QuestionPracticePageState extends State<QuestionPracticePage> {
       create: (_) => PracticeBloc(
         launch: widget.launch,
         questionProgressStore: context.read<QuestionProgressStore>(),
+        sessionClock: _sessionClock,
       )..add(const PracticeStarted()),
-      child: QuestionPracticeView(sessionClock: _sessionClock),
+      child: QuestionPracticeView(
+        summaryReturnDestination: widget.summaryReturnDestination,
+      ),
     );
   }
 }

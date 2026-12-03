@@ -33,7 +33,40 @@ abstract interface class QuestionProgressStore {
   /// Atomically appends [answer] and updates its aggregate question progress.
   Future<void> recordAnswer(QuestionAnswerRecord answer);
 
-  /// Removes all answer attempts and aggregate question progress.
+  /// Atomically saves a finished exam and its [questions], in the order they
+  /// were asked.
+  ///
+  /// Throws an [ArgumentError] if [questions] don't add up to the counts of
+  /// [result] (see [ExamResultRecord.checkQuestions]). Saving a second result
+  /// with the same id fails.
+  Future<void> recordExamResult(
+    ExamResultRecord result, {
+    required List<ExamResultQuestionRecord> questions,
+  });
+
+  /// Loads at most [limit] saved exam results, newest finished first.
+  ///
+  /// Equal finish times are ordered by the larger id first. The returned page
+  /// reports whether increasing [limit] can reveal older results.
+  Future<ExamResultHistoryPage> loadExamResults({required int limit});
+
+  /// Emits a bounded prefix of saved exam results on subscription and on
+  /// observed changes. Ordering, errors, and cross-store visibility follow
+  /// [loadExamResults] and [watchSnapshot].
+  Stream<ExamResultHistoryPage> watchExamResults({required int limit});
+
+  /// Loads the saved exam results among [ids], by id. Ids without a saved
+  /// result in this store's bank, such as abandoned exams, are left out.
+  Future<Map<int, ExamResultRecord>> loadExamResultsByIds(Iterable<int> ids);
+
+  /// Loads the questions of the saved exam [examResultId], in the order they
+  /// were asked. Empty if this store's bank has no such result.
+  Future<List<ExamResultQuestionRecord>> loadExamResultQuestions(
+    int examResultId,
+  );
+
+  /// Removes all answer attempts, aggregate question progress and saved exam
+  /// results.
   Future<void> clear();
 
   /// Releases resources owned by this store.

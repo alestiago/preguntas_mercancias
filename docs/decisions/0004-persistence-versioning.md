@@ -43,3 +43,7 @@ compatibility decision in addition to a schema migration.
 
 - [`packages/quiz_persistence/lib/src/database/quiz_database.dart`](../../packages/quiz_persistence/lib/src/database/quiz_database.dart)
 - [`packages/quiz_persistence/test/`](../../packages/quiz_persistence/test/)
+- [`packages/quiz_persistence/drift_schemas/`](../../packages/quiz_persistence/drift_schemas/):
+  one schema dump per version, kept by `tool/regen.sh`
+- [`packages/quiz_persistence/test/drift/quiz_database/migration_test.dart`](../../packages/quiz_persistence/test/drift/quiz_database/migration_test.dart):
+  point 5 above

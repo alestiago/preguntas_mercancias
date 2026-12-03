@@ -12,6 +12,7 @@ class PracticeSessionFooter extends StatelessWidget {
     required this.isPreviousActionEnabled,
     required this.onPrimaryAction,
     required this.onPreviousQuestion,
+    this.banner,
   });
 
   final PracticePrimaryAction primaryAction;
@@ -19,6 +20,10 @@ class PracticeSessionFooter extends StatelessWidget {
   final bool isPreviousActionEnabled;
   final VoidCallback onPrimaryAction;
   final VoidCallback onPreviousQuestion;
+
+  /// Shown above the actions, such as the verdict of the answered question.
+  /// It grows in and out when it appears or goes away.
+  final Widget? banner;
 
   @override
   Widget build(BuildContext context) {
@@ -44,6 +49,50 @@ class PracticeSessionFooter extends StatelessWidget {
       }),
     );
 
+    final banner = this.banner;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AnimatedSize(
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOutCubic,
+          alignment: Alignment.bottomCenter,
+          child: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 150),
+            child: banner == null
+                ? const SizedBox(
+                    key: ValueKey('no-banner'),
+                    width: double.infinity,
+                  )
+                : Padding(
+                    key: ValueKey(banner.key),
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: banner,
+                  ),
+          ),
+        ),
+        _PracticeSessionActions(
+          previousButton: previousButton,
+          primaryButton: primaryButton,
+        ),
+      ],
+    );
+  }
+}
+
+class _PracticeSessionActions extends StatelessWidget {
+  const _PracticeSessionActions({
+    required this.previousButton,
+    required this.primaryButton,
+  });
+
+  final Widget previousButton;
+  final Widget primaryButton;
+
+  @override
+  Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final stackActions =

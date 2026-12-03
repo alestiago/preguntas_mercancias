@@ -83,6 +83,21 @@ final class PracticeLaunchFactory {
     );
   }
 
+  /// Practice of [questions] until each is answered correctly, such as the
+  /// questions missed in a simulacro.
+  PracticeLaunch mistakeReview({
+    required Iterable<Question> questions,
+    required bool shuffleAnswers,
+  }) {
+    const mode = PracticeMode.mistakeReview;
+    return PracticeLaunch(
+      config: PracticeSessionConfig.mistakeReview(
+        shuffleAnswers: shuffleAnswers,
+      ),
+      source: FixedSessionQuestionSource(questions: questions, mode: mode),
+    );
+  }
+
   PracticeLaunch singleQuestion({
     required Question question,
     required bool shuffleAnswers,

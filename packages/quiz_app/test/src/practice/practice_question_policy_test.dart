@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/practice/practice_question_policy.dart';
 import 'package:quiz_app/src/practice/practice_session_config.dart';
+import 'package:quiz_app/src/practice/session_answers.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
@@ -185,6 +186,65 @@ void main() {
       expect(
         policy.sessionStatusFor(question, QuestionOption.a),
         SessionQuestionStatus.incorrect,
+      );
+    });
+
+    test('mistake review keeps a question until it is right in session', () {
+      final [question, other] = buildQuestions();
+      // Lifetime mastery doesn't matter: the question was right once before.
+      final mastered = QuestionProgressSnapshot(
+        byQuestionCode: {
+          question.code: QuestionProgress(
+            questionCode: question.code,
+            section: question.section,
+            lastSelectedOption: question.correctOption,
+            correctOption: question.correctOption,
+            lastAnswerWasCorrect: true,
+            attempts: 1,
+            correctAttempts: 1,
+            incorrectAttempts: 0,
+            firstAnsweredAt: DateTime(2026),
+            lastAnsweredAt: DateTime(2026),
+          ),
+        },
+      );
+      bool eligible(SessionAnswers answers) => policy.isEligible(
+        question: question,
+        mode: PracticeMode.mistakeReview,
+        progressSnapshot: mastered,
+        sessionAnswers: answers,
+      );
+
+      expect(eligible(const SessionAnswers.empty()), isTrue);
+      expect(
+        eligible(
+          SessionAnswers(
+            selectedOptionsByQuestionCode: {question.code: QuestionOption.a},
+            incorrectAttemptCount: 1,
+          ),
+        ),
+        isTrue,
+      );
+      expect(
+        eligible(
+          SessionAnswers(
+            selectedOptionsByQuestionCode: {question.code: QuestionOption.b},
+            correctAttemptCount: 1,
+          ),
+        ),
+        isFalse,
+      );
+      expect(
+        policy.selectEligible(
+          questions: [question, other],
+          mode: PracticeMode.mistakeReview,
+          progressSnapshot: mastered,
+          sessionAnswers: SessionAnswers(
+            selectedOptionsByQuestionCode: {question.code: QuestionOption.b},
+            correctAttemptCount: 1,
+          ),
+        ),
+        [other],
       );
     });
 

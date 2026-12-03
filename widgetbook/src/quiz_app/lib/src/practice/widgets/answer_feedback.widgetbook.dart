@@ -6,53 +6,56 @@ import 'package:widgetbook/widgetbook.dart';
 import '../../../../../support/fixture_factory.dart';
 import '../../../../../support/use_case_frame.dart';
 
-final answerFeedbackSwitcherComponent = WidgetbookComponent(
-  name: 'AnswerFeedbackSwitcher',
+final answerVerdictBannerComponent = WidgetbookComponent(
+  name: 'AnswerVerdictBanner',
   useCases: [
     WidgetbookUseCase(
       name: 'Interactive',
       builder: (context) {
-        final answered = context.knobs.boolean(
-          label: 'Answered',
-          initialValue: true,
-        );
         final selectedOption = context.knobs.object.segmented(
           label: 'Selected option',
           options: QuestionOption.values,
           initialOption: QuestionOption.a,
           labelBuilder: (option) => option.code,
         );
-        final question = WidgetbookFixtures.question();
 
-        return UseCaseFrame(
-          builder: (_) => AnswerFeedbackSwitcher(
-            answered: answered,
-            question: question,
-            answerPresentation: QuestionAnswerPresentation.inSourceOrder(
-              question,
-            ),
-            selectedOption: answered ? selectedOption : null,
-          ),
-        );
+        return _verdictUseCase(selectedOption);
       },
     ),
     WidgetbookUseCase(
       name: 'Correct',
-      builder: (_) => _feedbackUseCase(QuestionOption.c),
+      builder: (_) => _verdictUseCase(QuestionOption.c),
     ),
     WidgetbookUseCase(
       name: 'Incorrect',
-      builder: (_) => _feedbackUseCase(QuestionOption.a),
+      builder: (_) => _verdictUseCase(QuestionOption.a),
     ),
-    WidgetbookUseCase(name: 'Hidden', builder: (_) => _feedbackUseCase(null)),
   ],
 );
 
-Widget _feedbackUseCase(QuestionOption? selectedOption) {
+final answerReferenceNoteComponent = WidgetbookComponent(
+  name: 'AnswerReferenceNote',
+  useCases: [
+    WidgetbookUseCase(
+      name: 'Default',
+      builder: (context) {
+        final reference = context.knobs.string(
+          label: 'Reference',
+          initialValue: WidgetbookFixtures.question().reference ?? '',
+        );
+
+        return UseCaseFrame(
+          builder: (_) => AnswerReferenceNote(reference: reference),
+        );
+      },
+    ),
+  ],
+);
+
+Widget _verdictUseCase(QuestionOption selectedOption) {
   final question = WidgetbookFixtures.question();
   return UseCaseFrame(
-    builder: (_) => AnswerFeedbackSwitcher(
-      answered: selectedOption != null,
+    builder: (_) => AnswerVerdictBanner(
       question: question,
       answerPresentation: QuestionAnswerPresentation.inSourceOrder(question),
       selectedOption: selectedOption,

@@ -53,6 +53,12 @@ final class QuestionNavigationPressed extends PracticeEvent {
   final int index;
 }
 
+/// Asks to finish a session that ends with a summary. The bloc freezes the
+/// summary into [PracticeLoaded.summary].
+final class PracticeFinishRequested extends PracticeEvent {
+  const PracticeFinishRequested();
+}
+
 final class RetryPressed extends PracticeLoadRequested {
   const RetryPressed();
 }

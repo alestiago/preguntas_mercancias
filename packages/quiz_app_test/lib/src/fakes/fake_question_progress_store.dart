@@ -18,6 +18,10 @@ class FakeQuestionProgressStore implements QuestionProgressStore {
       StreamController<QuestionProgressSnapshot>.broadcast();
 
   final List<QuestionAnswerRecord> recordedAnswers = [];
+
+  /// Saved exam results with their questions, in the order they were saved.
+  final List<(ExamResultRecord, List<ExamResultQuestionRecord>)>
+  recordedExamResults = [];
   int closeCallCount = 0;
 
   @override
@@ -96,7 +100,67 @@ class FakeQuestionProgressStore implements QuestionProgressStore {
   }
 
   @override
+  Future<void> recordExamResult(
+    ExamResultRecord result, {
+    required List<ExamResultQuestionRecord> questions,
+  }) async {
+    result.checkQuestions(questions);
+    if (recordedExamResults.any((entry) => entry.$1.id == result.id)) {
+      throw StateError('An exam result with id ${result.id} already exists.');
+    }
+    recordedExamResults.add((result, List.unmodifiable(questions)));
+    _controller.add(_snapshot);
+  }
+
+  @override
+  Future<ExamResultHistoryPage> loadExamResults({required int limit}) async {
+    if (limit < 1) {
+      throw RangeError.range(limit, 1, null, 'limit');
+    }
+
+    final results = [for (final entry in recordedExamResults) entry.$1]
+      ..sort((a, b) {
+        final finishOrder = b.finishedAt.compareTo(a.finishedAt);
+        return finishOrder != 0 ? finishOrder : b.id.compareTo(a.id);
+      });
+    return ExamResultHistoryPage(
+      results: results.take(limit),
+      hasMore: results.length > limit,
+    );
+  }
+
+  @override
+  Stream<ExamResultHistoryPage> watchExamResults({required int limit}) async* {
+    yield await loadExamResults(limit: limit);
+    yield* _controller.stream.asyncMap((_) => loadExamResults(limit: limit));
+  }
+
+  @override
+  Future<Map<int, ExamResultRecord>> loadExamResultsByIds(
+    Iterable<int> ids,
+  ) async {
+    final idSet = ids.toSet();
+    return {
+      for (final (result, _) in recordedExamResults)
+        if (idSet.contains(result.id)) result.id: result,
+    };
+  }
+
+  @override
+  Future<List<ExamResultQuestionRecord>> loadExamResultQuestions(
+    int examResultId,
+  ) async {
+    for (final (result, questions) in recordedExamResults) {
+      if (result.id == examResultId) {
+        return questions;
+      }
+    }
+    return const [];
+  }
+
+  @override
   Future<void> clear() async {
+    recordedExamResults.clear();
     recordedAnswers.clear();
     _progressByQuestionCode.clear();
     _controller.add(_snapshot);

@@ -93,7 +93,7 @@ void main() {
     await tester.tap(find.byKey(ValueKey('answer-${wrongOption.code}')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Incorrecta'), findsNothing);
+    expect(find.textContaining('Incorrecta'), findsNothing);
     expect(find.textContaining('Respuesta correcta'), findsNothing);
     expect(find.bySemanticsLabel(RegExp('Incorrecta')), findsNothing);
     expect(find.byIcon(Icons.cancel), findsNothing);
@@ -140,7 +140,7 @@ void main() {
     await tester.tap(find.byKey(ValueKey('answer-${wrongOption.code}')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Incorrecta'), findsOneWidget);
+    expect(find.textContaining('Incorrecta · Era la'), findsOneWidget);
     expect(find.text('0/1 (0%)'), findsOneWidget);
   });
 
@@ -169,6 +169,37 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Tiempo empleado: 01:01'), findsOneWidget);
+  });
+
+  testWidgets('saves the finished simulacro, or says it could not', (
+    tester,
+  ) async {
+    for (final failing in [false, true]) {
+      final progressStore = failing
+          ? _FailingExamResultStore()
+          : FakeQuestionProgressStore();
+      addTearDown(progressStore.close);
+
+      await _pumpSimulacroPage(
+        tester,
+        progressStore: progressStore,
+        sessionClock: _FakePracticeSessionClock(Duration.zero),
+        loadQuestions: (_) async => [buildQuestions().first],
+      );
+      await tester.tap(find.byKey(const ValueKey('answer-A')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('next-question-button')));
+      await tester.pump();
+      await tester.pump();
+
+      expect(find.text('Resultado del simulacro'), findsOneWidget);
+      expect(
+        find.text('No se pudo guardar el simulacro en el historial.'),
+        failing ? findsOneWidget : findsNothing,
+      );
+      expect(progressStore.recordedExamResults, hasLength(failing ? 0 : 1));
+      await tester.pumpWidget(const SizedBox());
+    }
   });
 
   testWidgets('retry keeps the original session clock', (tester) async {
@@ -477,5 +508,15 @@ final class _TestSessionQuestionSource implements SessionQuestionSource {
       questions: await loadQuestions(request.section),
       hasMore: false,
     );
+  }
+}
+
+final class _FailingExamResultStore extends FakeQuestionProgressStore {
+  @override
+  Future<void> recordExamResult(
+    ExamResultRecord result, {
+    required List<ExamResultQuestionRecord> questions,
+  }) {
+    throw StateError('Disk full.');
   }
 }

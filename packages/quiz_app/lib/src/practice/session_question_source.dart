@@ -111,11 +111,14 @@ final class FixedSessionQuestionSource implements SessionQuestionSource {
     required Iterable<Question> questions,
     required this.mode,
   }) : questions = List.unmodifiable(questions) {
-    if (mode != PracticeMode.simulacro && mode != PracticeMode.singleQuestion) {
+    if (mode != PracticeMode.simulacro &&
+        mode != PracticeMode.singleQuestion &&
+        mode != PracticeMode.mistakeReview) {
       throw ArgumentError.value(
         mode,
         'mode',
-        'Fixed sources support simulacro and single-question practice.',
+        'Fixed sources support simulacro, single-question and mistake review '
+            'practice.',
       );
     }
   }

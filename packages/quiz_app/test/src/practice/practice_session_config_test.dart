@@ -5,11 +5,12 @@ import 'package:quiz_app_test/quiz_app_test.dart';
 
 void main() {
   group('PracticeSessionConfig', () {
-    test('defines capabilities for all five modes', () {
+    test('defines capabilities for every mode', () {
       final cases = [
         (
           config: const PracticeSessionConfig.standard(),
           mode: PracticeMode.standard,
+          reopensIncorrectAnswers: false,
           allowsSections: true,
           allowsNavigation: false,
           showsElapsedTime: false,
@@ -22,6 +23,7 @@ void main() {
         (
           config: const PracticeSessionConfig.review(),
           mode: PracticeMode.review,
+          reopensIncorrectAnswers: true,
           allowsSections: true,
           allowsNavigation: false,
           showsElapsedTime: false,
@@ -35,6 +37,7 @@ void main() {
         (
           config: PracticeSessionConfig.pending(),
           mode: PracticeMode.pending,
+          reopensIncorrectAnswers: false,
           allowsSections: true,
           allowsNavigation: false,
           showsElapsedTime: false,
@@ -48,6 +51,7 @@ void main() {
         (
           config: const PracticeSessionConfig.simulacro(exam: testExam),
           mode: PracticeMode.simulacro,
+          reopensIncorrectAnswers: false,
           allowsSections: false,
           allowsNavigation: true,
           showsElapsedTime: true,
@@ -61,6 +65,7 @@ void main() {
         (
           config: const PracticeSessionConfig.singleQuestion(),
           mode: PracticeMode.singleQuestion,
+          reopensIncorrectAnswers: false,
           allowsSections: false,
           allowsNavigation: false,
           showsElapsedTime: false,
@@ -71,7 +76,23 @@ void main() {
               PracticeCompletionPolicy.finishAtTerminalQuestionAllowingSkipped,
           destination: PracticeCompletionDestination.previousRoute,
         ),
+        (
+          config: const PracticeSessionConfig.mistakeReview(),
+          mode: PracticeMode.mistakeReview,
+          reopensIncorrectAnswers: true,
+          allowsSections: false,
+          allowsNavigation: false,
+          showsElapsedTime: false,
+          showsExitAction: false,
+          confirmsExit: false,
+          usesFilteredEligibility: true,
+          completionPolicy:
+              PracticeCompletionPolicy.finishWhenEligibleQuestionsExhausted,
+          destination: PracticeCompletionDestination.previousRoute,
+        ),
       ];
+
+      expect(cases.map((testCase) => testCase.mode), PracticeMode.values);
 
       for (final testCase in cases) {
         final config = testCase.config;
@@ -84,6 +105,10 @@ void main() {
         expect(
           config.usesFilteredQuestionEligibility,
           testCase.usesFilteredEligibility,
+        );
+        expect(
+          config.reopensIncorrectAnswers,
+          testCase.reopensIncorrectAnswers,
         );
         expect(config.completionPolicy, testCase.completionPolicy);
         expect(config.completionDestination, testCase.destination);

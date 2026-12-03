@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quiz_app/src/practice/practice_session.dart';
 import 'package:quiz_app/src/practice/practice_summary.dart';
-import 'package:quiz_app/src/practice/session_answers.dart';
 import 'package:quiz_app/src/practice_summary/practice_summary_page.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
@@ -14,20 +12,10 @@ void main() {
   ) async {
     final semantics = tester.ensureSemantics();
     final questions = buildQuestions();
-    final summary = PracticeSummary(
-      session: PracticeSession.fromQuestions(
-        questions: questions,
-        answers: SessionAnswers(
-          selectedOptionsByQuestionCode: {
-            questions.first.code: QuestionOption.b,
-            questions.last.code: QuestionOption.b,
-          },
-          correctAttemptCount: 1,
-          incorrectAttemptCount: 1,
-        ),
-      ),
-      elapsedTime: const Duration(minutes: 1, seconds: 1),
-    );
+    final summary = _summaryOf(questions, {
+      questions.first.code: QuestionOption.b,
+      questions.last.code: QuestionOption.b,
+    }, elapsedTime: const Duration(minutes: 1, seconds: 1));
 
     await tester.pumpLocalizedPage(
       PracticeSummaryPage(
@@ -59,18 +47,12 @@ void main() {
   ) async {
     final questions = buildQuestions();
     final [correct, incorrect, ...] = questions;
-    final summary = PracticeSummary(
-      session: PracticeSession.fromQuestions(
-        questions: [correct, incorrect],
-        answers: SessionAnswers(
-          selectedOptionsByQuestionCode: {
-            correct.code: correct.correctOption,
-            incorrect.code: wrongOptionFor(incorrect),
-          },
-          correctAttemptCount: 1,
-          incorrectAttemptCount: 1,
-        ),
-      ),
+    final summary = _summaryOf(
+      [correct, incorrect],
+      {
+        correct.code: correct.correctOption,
+        incorrect.code: wrongOptionFor(incorrect),
+      },
       elapsedTime: Duration.zero,
     );
 
@@ -93,8 +75,9 @@ void main() {
   ) async {
     final semantics = tester.ensureSemantics();
     final question = buildQuestions().first;
-    final summary = PracticeSummary(
-      session: PracticeSession.fromQuestions(questions: [question]),
+    final summary = _summaryOf(
+      [question],
+      const {},
       elapsedTime: Duration.zero,
     );
 
@@ -117,4 +100,142 @@ void main() {
     expect(find.text('Volver al inicio'), findsNothing);
     semantics.dispose();
   });
+
+  testWidgets('shows a question that left the bank by its code', (
+    tester,
+  ) async {
+    final summary = PracticeSummary(
+      questions: const [
+        PracticeSummaryQuestion(
+          questionCode: '1Z99999',
+          section: '1Z',
+          correctOption: QuestionOption.c,
+          selectedOption: QuestionOption.a,
+          question: null,
+        ),
+      ],
+      elapsedTime: Duration.zero,
+      scoreRatio: 0,
+    );
+
+    await tester.pumpLocalizedPage(
+      PracticeSummaryPage(
+        summary: summary,
+        returnDestination: PracticeSummaryReturnDestination.answerHistory,
+      ),
+    );
+
+    expect(find.text('Pregunta no disponible'), findsOneWidget);
+    expect(find.text('1Z99999'), findsOneWidget);
+    expect(find.text('0/1 (0%)'), findsOneWidget);
+  });
+
+  group('studying from a result', () {
+    testWidgets('reviews the missed questions, then comes back', (
+      tester,
+    ) async {
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
+      await tester.pumpApp(
+        loadQuestions: (_) async => buildQuestions(),
+        questionProgressStore: progressStore,
+      );
+      final robot = QuizAppRobot(tester);
+
+      await robot.openExam();
+      await robot.answer(QuestionOption.a);
+      await robot.continueSession();
+      await robot.answer(QuestionOption.a);
+      await robot.continueSession();
+      await robot.reviewMistakes();
+
+      expect(find.text('Repasar falladas'), findsOneWidget);
+      expect(find.text('Primera pregunta'), findsOneWidget);
+
+      await robot.answer(QuestionOption.b);
+      await robot.continueSession();
+
+      expect(find.text('Resultado del simulacro'), findsOneWidget);
+      expect(find.text('1/2 (50%)'), findsOneWidget);
+    });
+
+    testWidgets('retakes a saved simulacro and comes back to the history', (
+      tester,
+    ) async {
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
+      final questions = buildQuestions();
+      final result = await saveExamResult(
+        progressStore,
+        questions: questions,
+        examId: testExam.id,
+        startedAt: DateTime(2026, 12, 2, 18),
+      );
+      await tester.pumpApp(
+        loadQuestions: (_) async => questions,
+        questionProgressStore: progressStore,
+      );
+      final robot = QuizAppRobot(tester);
+
+      await robot.openHistory();
+      await robot.openExamResult(result.id);
+      await robot.retakeExam();
+
+      expect(find.text('Pregunta 1 de 2'), findsOneWidget);
+      expect(find.text(questions.first.prompt), findsOneWidget);
+
+      await robot.answer(questions.first.correctOption);
+      await robot.continueSession();
+      await robot.answer(questions.last.correctOption);
+      await robot.continueSession();
+
+      expect(find.text('2/2 (100%)'), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('review-mistakes-button')),
+        findsNothing,
+      );
+
+      await robot.leaveSummary();
+
+      expect(progressStore.recordedExamResults, hasLength(2));
+      expect(find.byKey(const ValueKey('history-exams-tab')), findsOneWidget);
+    });
+
+    testWidgets('offers no study actions without an exam', (tester) async {
+      await tester.pumpLocalizedPage(
+        PracticeSummaryPage(
+          summary: _summaryOf(
+            buildQuestions(),
+            const {},
+            elapsedTime: Duration.zero,
+          ),
+          returnDestination: PracticeSummaryReturnDestination.home,
+        ),
+      );
+
+      expect(
+        find.byKey(const ValueKey('review-mistakes-button')),
+        findsNothing,
+      );
+      expect(find.byKey(const ValueKey('retake-exam-button')), findsNothing);
+    });
+  });
+}
+
+PracticeSummary _summaryOf(
+  List<Question> questions,
+  Map<String, QuestionOption> selectedOptionsByQuestionCode, {
+  required Duration elapsedTime,
+}) {
+  final entries = [
+    for (final question in questions)
+      PracticeSummaryQuestion.of(
+        question,
+        selectedOption: selectedOptionsByQuestionCode[question.code],
+      ),
+  ];
+  final correctCount = entries.where((entry) => entry.isCorrect).length;
+  return PracticeSummary(
+    questions: entries,
+    elapsedTime: elapsedTime,
+    scoreRatio: entries.isEmpty ? 0 : correctCount / entries.length,
+  );
 }

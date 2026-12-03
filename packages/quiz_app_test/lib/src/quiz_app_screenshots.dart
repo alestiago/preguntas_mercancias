@@ -8,6 +8,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 
 import 'fakes/fake_question_progress_store.dart';
 import 'fakes/fake_settings_store.dart';
+import 'fixtures/exam_result_fixtures.dart';
 import 'fixtures/question_fixtures.dart';
 import 'quiz_app_robot.dart';
 
@@ -19,6 +20,7 @@ import 'quiz_app_robot.dart';
 /// exam draw), so a difference between two runs is a difference in the app.
 void runQuizAppScreenshots(QuizAppConfiguration configuration) {
   late QuestionCatalog catalog;
+  final savedExamStartedAt = DateTime(2026, 5, 1, 9);
 
   setUpAll(() async {
     await loadAppFonts();
@@ -50,6 +52,31 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
                 : wrongOptionFor(question),
             correctOption: question.correctOption,
             answeredAt: DateTime(2026, 5, 1, 10 + index),
+          ),
+        );
+      }
+      // Three simulacros, so the history shows a trend: 25 %, 50 %, 33 %.
+      for (final (daysBefore, questionCount) in [(2, 4), (1, 2), (0, 3)]) {
+        await saveExamResult(
+          progressStore,
+          questions: catalog.questions.take(questionCount).toList(),
+          examId: configuration.mainExam.id,
+          startedAt: savedExamStartedAt.subtract(Duration(days: daysBefore)),
+        );
+      }
+      // The latest simulacro's answers, which fold into one history row.
+      // They repeat the outcomes above, so home doesn't change.
+      for (final (index, question) in catalog.questions.take(2).indexed) {
+        await progressStore.recordAnswer(
+          QuestionAnswerRecord(
+            questionCode: question.code,
+            section: question.section,
+            selectedOption: index == 0
+                ? question.correctOption
+                : wrongOptionFor(question),
+            correctOption: question.correctOption,
+            answeredAt: savedExamStartedAt.add(Duration(minutes: 5 + index)),
+            examSessionId: savedExamStartedAt.microsecondsSinceEpoch,
           ),
         );
       }
@@ -101,6 +128,23 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
       final robot = await start(tester, viewport);
       await robot.openHistory();
       await takeScreenshot(tester, name('history'));
+      await robot.openExamResult(savedExamStartedAt.microsecondsSinceEpoch);
+      await takeScreenshot(tester, name('history_exam_result'));
+    });
+
+    screenshotTest('history answers (${viewport.name})', (tester) async {
+      final robot = await start(tester, viewport);
+      await robot.openHistory();
+      await robot.showAnswerHistory();
+      await takeScreenshot(tester, name('history_answers'));
+    });
+
+    screenshotTest('history without simulacros (${viewport.name})', (
+      tester,
+    ) async {
+      final robot = await start(tester, viewport, answered: false);
+      await robot.openHistory();
+      await takeScreenshot(tester, name('history_empty'));
     });
 
     screenshotTest('settings (${viewport.name})', (tester) async {
@@ -110,6 +154,15 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
       await robot.requestProgressReset();
       await takeScreenshot(tester, name('settings_reset_dialog'));
     });
+
+    if (configuration.questionCredits != null) {
+      screenshotTest('question credits (${viewport.name})', (tester) async {
+        final robot = await start(tester, viewport);
+        await robot.openSettings();
+        await robot.openQuestionCredits();
+        await takeScreenshot(tester, name('settings_question_credits'));
+      });
+    }
 
     screenshotTest('practice (${viewport.name})', (tester) async {
       final robot = await start(tester, viewport);

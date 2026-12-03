@@ -207,6 +207,7 @@ extension _PracticeStateTitle on PracticeState {
     return switch (mode) {
       PracticeMode.pending => localizations.pendingQuestions,
       PracticeMode.review => localizations.reviewPracticeTitle,
+      PracticeMode.mistakeReview => localizations.mistakeReviewTitle,
       PracticeMode.simulacro => localizations.startSimulacro,
       PracticeMode.standard ||
       PracticeMode.singleQuestion => context.read<QuizAppConfiguration>().title,

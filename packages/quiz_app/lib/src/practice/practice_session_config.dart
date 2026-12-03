@@ -2,7 +2,17 @@ import 'package:meta/meta.dart';
 import 'package:equatable/equatable.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
-enum PracticeMode { standard, review, pending, simulacro, singleQuestion }
+enum PracticeMode {
+  standard,
+  review,
+  pending,
+  simulacro,
+  singleQuestion,
+
+  /// The questions of a finished simulacro that were missed, until each is
+  /// answered correctly in this session (plans/EXAM_HISTORY_PLAN.md, H05).
+  mistakeReview,
+}
 
 /// Describes what ends a practice session.
 enum PracticeCompletionPolicy {
@@ -124,6 +134,12 @@ final class PracticeSessionConfig extends Equatable {
        initialSection = null,
        pendingOptions = null;
 
+  const PracticeSessionConfig.mistakeReview({this.shuffleAnswers = true})
+    : mode = PracticeMode.mistakeReview,
+      exam = null,
+      initialSection = null,
+      pendingOptions = null;
+
   const PracticeSessionConfig.singleQuestion({this.shuffleAnswers = true})
     : mode = PracticeMode.singleQuestion,
       exam = null,
@@ -147,8 +163,14 @@ final class PracticeSessionConfig extends Equatable {
   final bool shuffleAnswers;
   final PendingPracticeOptions? pendingOptions;
 
-  bool get allowsSectionSelection =>
-      mode != PracticeMode.simulacro && mode != PracticeMode.singleQuestion;
+  bool get allowsSectionSelection => switch (mode) {
+    PracticeMode.standard ||
+    PracticeMode.review ||
+    PracticeMode.pending => true,
+    PracticeMode.simulacro ||
+    PracticeMode.singleQuestion ||
+    PracticeMode.mistakeReview => false,
+  };
 
   bool get allowsQuestionNavigation => mode == PracticeMode.simulacro;
 
@@ -170,14 +192,30 @@ final class PracticeSessionConfig extends Equatable {
 
   bool get confirmsExitAfterAnswer => mode == PracticeMode.simulacro;
 
-  bool get usesFilteredQuestionEligibility =>
-      mode == PracticeMode.review || mode == PracticeMode.pending;
+  bool get usesFilteredQuestionEligibility => switch (mode) {
+    PracticeMode.review ||
+    PracticeMode.pending ||
+    PracticeMode.mistakeReview => true,
+    PracticeMode.standard ||
+    PracticeMode.simulacro ||
+    PracticeMode.singleQuestion => false,
+  };
+
+  /// Whether a wrong answer reopens when its question comes round again, so
+  /// it can be retried until it is right (ADR 0001).
+  bool get reopensIncorrectAnswers => switch (mode) {
+    PracticeMode.review || PracticeMode.mistakeReview => true,
+    PracticeMode.standard ||
+    PracticeMode.pending ||
+    PracticeMode.simulacro ||
+    PracticeMode.singleQuestion => false,
+  };
 
   PracticeCompletionPolicy get completionPolicy => switch (mode) {
     PracticeMode.standard => PracticeCompletionPolicy.restartAtTerminalQuestion,
     PracticeMode.simulacro || PracticeMode.singleQuestion =>
       PracticeCompletionPolicy.finishAtTerminalQuestionAllowingSkipped,
-    PracticeMode.review || PracticeMode.pending =>
+    PracticeMode.review || PracticeMode.pending || PracticeMode.mistakeReview =>
       PracticeCompletionPolicy.finishWhenEligibleQuestionsExhausted,
   };
 
@@ -186,7 +224,8 @@ final class PracticeSessionConfig extends Equatable {
     PracticeMode.simulacro => PracticeCompletionDestination.summary,
     PracticeMode.review ||
     PracticeMode.pending ||
-    PracticeMode.singleQuestion => PracticeCompletionDestination.previousRoute,
+    PracticeMode.singleQuestion ||
+    PracticeMode.mistakeReview => PracticeCompletionDestination.previousRoute,
   };
 
   @override

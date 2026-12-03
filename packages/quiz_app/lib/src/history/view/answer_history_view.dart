@@ -12,6 +12,7 @@ import '../../settings/bloc/settings_bloc.dart';
 import '../bloc/answer_history_bloc.dart';
 import '../widgets/answer_history_list.dart';
 
+/// The answers tab of the history: every answer, newest first.
 class AnswerHistoryView extends StatelessWidget {
   const AnswerHistoryView({super.key});
 
@@ -19,40 +20,40 @@ class AnswerHistoryView extends StatelessWidget {
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
 
-    return Scaffold(
-      appBar: AppBar(title: Text(localizations.answerHistoryTitle)),
-      body: SafeArea(
-        child: BlocBuilder<AnswerHistoryBloc, AnswerHistoryState>(
-          builder: (context, state) => switch (state) {
-            AnswerHistoryLoading() => const AppLoadingIndicator(),
-            AnswerHistoryFailure() => LoadFailurePanel(
-              message: Text(localizations.answerHistoryLoadFailure),
-              onRetry: () => context.read<AnswerHistoryBloc>().add(
-                const AnswerHistoryRetried(),
-              ),
-            ),
-            AnswerHistoryEmpty() => AppMessagePanel(
-              icon: const Icon(Icons.history),
-              message: Text(localizations.answerHistoryEmpty),
-            ),
-            AnswerHistoryLoaded(
-              :final sections,
-              :final hasMore,
-              :final isLoadingMore,
-            ) =>
-              AnswerHistoryList(
-                sections: sections,
-                hasMore: hasMore,
-                isLoadingMore: isLoadingMore,
-                onLoadMore: () => context.read<AnswerHistoryBloc>().add(
-                  const AnswerHistoryMoreRequested(),
-                ),
-                onQuestionSelected: (question) =>
-                    _openQuestionPractice(context, question),
-              ),
-          },
+    return BlocBuilder<AnswerHistoryBloc, AnswerHistoryState>(
+      builder: (context, state) => switch (state) {
+        AnswerHistoryLoading() => const AppLoadingIndicator(),
+        AnswerHistoryFailure() => LoadFailurePanel(
+          message: Text(localizations.answerHistoryLoadFailure),
+          onRetry: () => context.read<AnswerHistoryBloc>().add(
+            const AnswerHistoryRetried(),
+          ),
         ),
-      ),
+        AnswerHistoryEmpty() => AppMessagePanel(
+          icon: const Icon(Icons.history),
+          message: Text(localizations.answerHistoryEmpty),
+        ),
+        AnswerHistoryLoaded(
+          :final sections,
+          :final hasMore,
+          :final isLoadingMore,
+          :final onlyIncorrect,
+        ) =>
+          AnswerHistoryList(
+            sections: sections,
+            hasMore: hasMore,
+            isLoadingMore: isLoadingMore,
+            onlyIncorrect: onlyIncorrect,
+            onOnlyIncorrectChanged: (onlyIncorrect) => context
+                .read<AnswerHistoryBloc>()
+                .add(AnswerHistoryFilterChanged(onlyIncorrect: onlyIncorrect)),
+            onLoadMore: () => context.read<AnswerHistoryBloc>().add(
+              const AnswerHistoryMoreRequested(),
+            ),
+            onQuestionSelected: (question) =>
+                _openQuestionPractice(context, question),
+          ),
+      },
     );
   }
 

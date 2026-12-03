@@ -77,6 +77,8 @@ in any of these files:
 - `packages/pm_questions_bank/assets/pm_260326_json/*`
 - `packages/quiz_persistence/lib/src/database/*.g.dart`
 - `packages/quiz_app/lib/l10n/app_localizations*.dart`
+- `packages/quiz_persistence/lib/src/database/*.steps.dart` and
+  `packages/quiz_persistence/test/drift/*/generated/*`
 
 **don't merge them by hand.** Resolve the *source* conflict (the `.txt`
 corpus, the schema `.dart` file or `app_es.arb`) first. Then:
@@ -86,6 +88,11 @@ git checkout --theirs -- <generated paths>   # either side works
 fvm exec ./tool/regen.sh
 git add <generated paths>
 ```
+
+A conflict in `packages/quiz_persistence/drift_schemas/` is different: two
+branches added the same schema version. Neither side is right. The branch that
+lands second takes the next `schemaVersion`, deletes its own dump of the
+version it no longer owns, and regenerates.
 
 `bootstrap.sh` turns on `git rerere`, so git remembers conflict resolutions
 you repeat across rebases. `.gitattributes` marks these files as generated, so

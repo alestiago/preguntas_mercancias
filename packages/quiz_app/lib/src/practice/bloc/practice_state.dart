@@ -106,12 +106,22 @@ final class PracticeLoaded extends PracticeState {
     required this.practiceSession,
     this.isRecordingAnswer = false,
     this.pendingBatchState = const PendingBatchExhausted(),
+    this.summary,
+    this.examResultSaveFailed = false,
     super.progressSnapshot,
   });
 
   final PracticeSession practiceSession;
   final bool isRecordingAnswer;
   final PendingBatchState pendingBatchState;
+
+  /// The frozen result, once a session that ends with a summary has finished.
+  /// Null until then, and always null for other sessions.
+  final PracticeSummary? summary;
+
+  /// Whether saving the finished simulacro to the history failed. The summary
+  /// still shows.
+  final bool examResultSaveFailed;
 
   List<Question> get questions => practiceSession.questions.questions;
 
@@ -157,6 +167,7 @@ final class PracticeLoaded extends PracticeState {
       questions: questions,
       mode: mode,
       progressSnapshot: progressSnapshot,
+      sessionAnswers: answers,
     );
   }
 
@@ -209,6 +220,8 @@ final class PracticeLoaded extends PracticeState {
     bool? isRecordingAnswer,
     PendingBatchState? pendingBatchState,
     QuestionProgressSnapshot? progressSnapshot,
+    PracticeSummary? summary,
+    bool? examResultSaveFailed,
   }) {
     return PracticeLoaded(
       selectedSection: selectedSection,
@@ -216,6 +229,8 @@ final class PracticeLoaded extends PracticeState {
       practiceSession: practiceSession ?? this.practiceSession,
       isRecordingAnswer: isRecordingAnswer ?? this.isRecordingAnswer,
       pendingBatchState: pendingBatchState ?? this.pendingBatchState,
+      summary: summary ?? this.summary,
+      examResultSaveFailed: examResultSaveFailed ?? this.examResultSaveFailed,
       progressSnapshot: progressSnapshot ?? this.progressSnapshot,
     );
   }
@@ -230,5 +245,7 @@ final class PracticeLoaded extends PracticeState {
     practiceSession,
     isRecordingAnswer,
     pendingBatchState,
+    summary,
+    examResultSaveFailed,
   ];
 }

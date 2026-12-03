@@ -165,7 +165,7 @@ void main() {
   );
 
   group('PracticeLaunchFactory', () {
-    test('builds matching sources for all five modes', () {
+    test('builds matching sources for every mode', () {
       final catalog = QuestionCatalog(buildQuestions());
       final question = catalog.questions.first;
       final launches = [
@@ -186,6 +186,10 @@ void main() {
         ),
         practiceLaunchFactory.singleQuestion(
           question: question,
+          shuffleAnswers: false,
+        ),
+        practiceLaunchFactory.mistakeReview(
+          questions: catalog.questions,
           shuffleAnswers: false,
         ),
       ];

@@ -133,7 +133,7 @@ Represent save status and recoverable failures in state. Distinguish “answer n
 
 ### R04 — Replace mode booleans with typed session configuration
 
-**Evidence:** [QuestionPracticePage](../packages/quiz_app/lib/src/practice/practice_page.dart), constructor at line 16; [PracticeBloc](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart), constructor; [PracticeState](../packages/quiz_app/lib/src/practice/bloc/practice_state.dart); [history launch](../packages/quiz_app/lib/src/history/answer_history_page.dart), line 39.
+**Evidence:** [QuestionPracticePage](../packages/quiz_app/lib/src/practice/practice_page.dart), constructor at line 16; [PracticeBloc](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart), constructor; [PracticeState](../packages/quiz_app/lib/src/practice/bloc/practice_state.dart); [history launch](../packages/quiz_app/lib/src/history/history_page.dart), line 39.
 
 `isReviewMode`, `isPendingMode`, and `isSimulacroMode` are propagated through pages, BLoCs, and states. Exclusivity is only asserted in the BLoC constructor. History reuses `isSimulacroMode: true` for one-question practice and leaves `shuffleAnswers` at its default, while home explicitly reads settings.
 
@@ -192,7 +192,7 @@ Give the session one elapsed-time source. A Dart `Stopwatch` is enough for elaps
 
 ### R09 — Put history and settings operations behind feature state
 
-**Evidence:** [AnswerHistoryPage](../packages/quiz_app/lib/src/history/answer_history_page.dart), `_AnswerHistoryBody.build` and `_historySectionsFor`; [SettingsPage](../packages/quiz_app/lib/src/settings/settings_page.dart), reset callback.
+**Evidence:** [AnswerHistoryPage](../packages/quiz_app/lib/src/history/history_page.dart), `_AnswerHistoryBody.build` and `_historySectionsFor`; [SettingsPage](../packages/quiz_app/lib/src/settings/settings_page.dart), reset callback.
 
 History creates `watchAnswerHistory()` inside `build`, builds a catalog index, joins records to questions, and groups dates in the view library. A rebuild of that widget creates a new stream instance. Settings directly clears storage and controls operation feedback in the widget.
 
@@ -224,7 +224,7 @@ Make production dependency creation a single composition-root responsibility and
 
 ### R12 — Split large page libraries by responsibility
 
-**Evidence:** [practice page](../packages/quiz_app/lib/src/practice/practice_page.dart), 940 lines; [home page](../packages/quiz_app/lib/src/home/home_page.dart), 601; [history page](../packages/quiz_app/lib/src/history/answer_history_page.dart), 356.
+**Evidence:** [practice page](../packages/quiz_app/lib/src/practice/practice_page.dart), 940 lines; [home page](../packages/quiz_app/lib/src/home/home_page.dart), 601; [history page](../packages/quiz_app/lib/src/history/history_page.dart), 356.
 
 These files already use small widget classes, which is good. The remaining problem is that navigation, business extensions, styles, and many independently meaningful widgets share the same library. Private views also make isolated tests less convenient.
 
@@ -234,7 +234,7 @@ Keep page files focused on injection. Move views into `view/` and meaningful com
 
 ### R13 — Share loading, error, and empty-state presentation
 
-**Evidence:** [home loading/error widgets](../packages/quiz_app/lib/src/home/home_page.dart), line 462; [practice loading/error widgets](../packages/quiz_app/lib/src/practice/practice_page.dart), line 813; [history state widgets](../packages/quiz_app/lib/src/history/answer_history_page.dart).
+**Evidence:** [home loading/error widgets](../packages/quiz_app/lib/src/home/home_page.dart), line 462; [practice loading/error widgets](../packages/quiz_app/lib/src/practice/practice_page.dart), line 813; [history state widgets](../packages/quiz_app/lib/src/history/history_page.dart).
 
 Three identical loading indicators and near-identical error layouts are maintained separately. History errors show only the raw exception, while the other pages add a localized heading and retry.
 
@@ -264,7 +264,7 @@ Make public snapshots defensively immutable. Define which counts represent attem
 
 ### R16 — Separate answer identity from shuffled presentation
 
-**Evidence:** [PracticeBloc shuffling](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart), `_questionWithShuffledAnswers`; [practice display mapping](../packages/quiz_app/lib/src/practice/practice_page.dart), `_QuestionDisplayOptions` at line 931; [history lookup](../packages/quiz_app/lib/src/history/answer_history_page.dart), `_QuestionAnswerTextLookup`; [Question](../packages/quiz_questions/lib/src/models/question.dart), `answerFor`.
+**Evidence:** [PracticeBloc shuffling](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart), `_questionWithShuffledAnswers`; [practice display mapping](../packages/quiz_app/lib/src/practice/practice_page.dart), `_QuestionDisplayOptions` at line 931; [history lookup](../packages/quiz_app/lib/src/history/history_page.dart), `_QuestionAnswerTextLookup`; [Question](../packages/quiz_questions/lib/src/models/question.dart), `answerFor`.
 
 Shuffling reconstructs a whole `Question`, requiring every future model field to be copied manually. UI labels use display positions, while persisted answers correctly use canonical option identity. Different widgets implement their own lookup/fallback rules.
 
@@ -344,7 +344,7 @@ Public storage interfaces need contracts for initial stream emission, ordering, 
 
 ### R24 — Finish localization, semantics, and responsive layout cleanup
 
-**Evidence:** [app-bar localization](../packages/quiz_app/lib/src/practice/widgets/practice_page_app_bar.dart), literal `Por Repasar` at line 179; [Spanish ARB](../packages/quiz_app/lib/l10n/app_es.arb); [history formatting](../packages/quiz_app/lib/src/history/answer_history_page.dart); [practice answer layout](../packages/quiz_app/lib/src/practice/practice_page.dart), absolute left alignment and unflexed feedback title; [question header](../packages/quiz_app/lib/src/practice/widgets/practice_question_header.dart).
+**Evidence:** [app-bar localization](../packages/quiz_app/lib/src/practice/widgets/practice_page_app_bar.dart), literal `Por Repasar` at line 179; [Spanish ARB](../packages/quiz_app/lib/l10n/app_es.arb); [history formatting](../packages/quiz_app/lib/src/history/history_page.dart); [practice answer layout](../packages/quiz_app/lib/src/practice/practice_page.dart), absolute left alignment and unflexed feedback title; [question header](../packages/quiz_app/lib/src/practice/widgets/practice_question_header.dart).
 
 Use the existing localization generation for the review title and new failures. Keep locale formatting in one presentation helper; prefer locale-aware date/time formats where product requirements permit, and define local/UTC conversion before grouping dates. Use named insets and directional alignment when the position follows text direction. Spanish is the sole current locale, so full RTL support is conditional; the inexpensive directional choices can be made during touched-widget cleanup. [VGV localization](https://engineering.verygood.ventures/development/internationalization/localization/), [directionality](https://engineering.verygood.ventures/development/internationalization/text_directionality/).
 
@@ -364,7 +364,7 @@ Replace template branding and establish the real Android identifier/signing conf
 
 ### R26 — Bound work on large histories and long practice sessions
 
-**Evidence:** [Drift history query](../packages/quiz_persistence/lib/src/stores/drift_question_progress_store.dart), `_answerHistorySelect`; [history grouping](../packages/quiz_app/lib/src/history/answer_history_page.dart); [filtered navigation](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart), `_nextFilteredState`; [home getters](../packages/quiz_app/lib/src/home/bloc/home_state.dart); [question drawer](../packages/quiz_app/lib/src/practice/widgets/question_navigation_drawer.dart).
+**Evidence:** [Drift history query](../packages/quiz_persistence/lib/src/stores/drift_question_progress_store.dart), `_answerHistorySelect`; [history grouping](../packages/quiz_app/lib/src/history/history_page.dart); [filtered navigation](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart), `_nextFilteredState`; [home getters](../packages/quiz_app/lib/src/home/bloc/home_state.dart); [question drawer](../packages/quiz_app/lib/src/practice/widgets/question_navigation_drawer.dart).
 
 History loads every attempt and regroups them on updates. Home counts repeatedly reconstruct code sets. Filtered navigation performs repeated `indexOf` searches, which can become quadratic. The drawer eagerly builds every tile with a `GlobalKey`; it is currently limited to simulacro mode, typically only 30 questions, so this is low priority.
 

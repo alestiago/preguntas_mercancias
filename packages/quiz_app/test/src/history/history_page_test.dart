@@ -42,6 +42,10 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('answer-history-button')));
     await tester.pumpAndSettle();
 
+    await tester.tap(find.byKey(const ValueKey('history-answers-tab')));
+
+    await tester.pumpAndSettle();
+
     expect(find.text('Historial'), findsOneWidget);
     expect(find.text('dom, 2 ago 2026'), findsOneWidget);
     expect(
@@ -132,6 +136,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('answer-history-button')));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('history-answers-tab')));
+    await tester.pumpAndSettle();
 
     expect(find.text('Elegida: Respuesta A'), findsOneWidget);
   });
@@ -156,6 +162,8 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('answer-history-button')));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('history-answers-tab')));
+    await tester.pumpAndSettle();
 
     expect(find.text('Pregunta no disponible'), findsOneWidget);
     expect(find.text('Elegida: C'), findsOneWidget);
@@ -171,6 +179,8 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('answer-history-button')));
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('history-answers-tab')));
+    await tester.pumpAndSettle();
 
     progressStore.emitSnapshotError(StateError('private storage details'));
     await tester.pumpAndSettle();
@@ -185,5 +195,192 @@ void main() {
       find.text('Todavía no has respondido ninguna pregunta.'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('folds a simulacro\'s answers and filters incorrect ones', (
+    tester,
+  ) async {
+    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final [first, second] = buildQuestions();
+    final result = await saveExamResult(
+      progressStore,
+      questions: [first, second],
+      examId: testExam.id,
+      startedAt: DateTime(2026, 12, 2, 18),
+    );
+    for (final (index, question) in [first, second].indexed) {
+      await progressStore.recordAnswer(
+        QuestionAnswerRecord(
+          questionCode: question.code,
+          section: question.section,
+          selectedOption: index == 0
+              ? question.correctOption
+              : wrongOptionFor(question),
+          correctOption: question.correctOption,
+          answeredAt: DateTime(2026, 12, 2, 18, index + 1),
+          examSessionId: result.id,
+        ),
+      );
+    }
+    await tester.pumpApp(
+      loadQuestions: (_) async => buildQuestions(),
+      questionProgressStore: progressStore,
+    );
+    final robot = QuizAppRobot(tester);
+
+    await robot.openHistory();
+    await robot.showAnswerHistory();
+
+    expect(find.text('Simulacro · 1/2 (50%)'), findsOneWidget);
+    expect(find.text(first.prompt), findsNothing);
+
+    await tester.tap(find.text('Simulacro · 1/2 (50%)'));
+    await tester.pumpAndSettle();
+
+    expect(find.text(first.prompt), findsOneWidget);
+    expect(find.text(second.prompt), findsOneWidget);
+
+    await tester.tap(
+      find.byKey(const ValueKey('answer-history-only-incorrect-filter')),
+    );
+    await tester.pumpAndSettle();
+
+    // The simulacro stays open, now with its incorrect answer only.
+    expect(find.text(first.prompt), findsNothing);
+    expect(find.text(second.prompt), findsOneWidget);
+  });
+
+  group('simulacros tab', () {
+    testWidgets('lists a saved simulacro and reopens its result', (
+      tester,
+    ) async {
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
+      final questions = buildSimulacroQuestions();
+      final result = await saveExamResult(
+        progressStore,
+        questions: questions.take(3).toList(),
+        examId: testExam.id,
+        startedAt: DateTime(2026, 12, 2, 18),
+      );
+      await tester.pumpApp(
+        loadQuestions: (_) async => questions,
+        questionProgressStore: progressStore,
+      );
+      final robot = QuizAppRobot(tester);
+
+      await robot.openHistory();
+
+      expect(find.text('1/3 (33%)\nTiempo empleado: 24:13'), findsOneWidget);
+
+      await robot.openExamResult(result.id);
+
+      expect(find.text('Resultado del simulacro'), findsOneWidget);
+      expect(find.text('1/3 (33%)'), findsOneWidget);
+      expect(find.text('Tiempo empleado: 24:13'), findsOneWidget);
+      expect(find.text(questions.first.prompt), findsOneWidget);
+
+      await robot.leaveSummary();
+
+      expect(
+        find.byKey(ValueKey('exam-history-result-${result.id}')),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('shows the score trend from two simulacros on', (tester) async {
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
+      final questions = buildSimulacroQuestions();
+      await saveExamResult(
+        progressStore,
+        questions: questions.take(4).toList(),
+        examId: testExam.id,
+        startedAt: DateTime(2026, 12, 1),
+      );
+      await tester.pumpApp(
+        loadQuestions: (_) async => questions,
+        questionProgressStore: progressStore,
+      );
+      final robot = QuizAppRobot(tester);
+      final semantics = tester.ensureSemantics();
+
+      await robot.openHistory();
+
+      expect(find.text('Evolución de la nota'), findsNothing);
+
+      await saveExamResult(
+        progressStore,
+        questions: questions.take(2).toList(),
+        examId: testExam.id,
+        startedAt: DateTime(2026, 12, 2),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Evolución de la nota'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(
+          'Evolución de la nota en los últimos 2 simulacros, '
+          'del más antiguo al más reciente: 25 %, 50 %.',
+        ),
+        findsOneWidget,
+      );
+      semantics.dispose();
+    });
+
+    testWidgets('starts a simulacro from the empty tab', (tester) async {
+      await tester.pumpApp(
+        loadQuestions: (_) async => buildSimulacroQuestions(),
+        questionProgressStore: FakeQuestionProgressStore.closedAfterTest(),
+      );
+      final robot = QuizAppRobot(tester);
+
+      await robot.openHistory();
+
+      expect(
+        find.text(
+          'Aún no has terminado ningún simulacro. '
+          'Los que termines a partir de ahora aparecerán aquí.',
+        ),
+        findsOneWidget,
+      );
+
+      await tester.tap(
+        find.byKey(const ValueKey('exam-history-start-exam-button')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Pregunta 1 de 30'), findsOneWidget);
+
+      await robot.requestExit();
+
+      // The simulacro replaced the history, so leaving it goes home.
+      expect(
+        find.byKey(const ValueKey('start-simulacro-button')),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('shows a simulacro once it is finished', (tester) async {
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
+      await tester.pumpApp(
+        loadQuestions: (_) async => buildQuestions(),
+        questionProgressStore: progressStore,
+      );
+      final robot = QuizAppRobot(tester);
+
+      await robot.openExam();
+      await robot.answer(QuestionOption.b);
+      await robot.continueSession();
+      await robot.answer(QuestionOption.b);
+      await robot.continueSession();
+      await robot.leaveSummary();
+      await robot.openHistory();
+
+      final result = progressStore.recordedExamResults.single.$1;
+      expect(
+        find.byKey(ValueKey('exam-history-result-${result.id}')),
+        findsOneWidget,
+      );
+      expect(find.textContaining('1/2 (50%)'), findsOneWidget);
+    });
   });
 }

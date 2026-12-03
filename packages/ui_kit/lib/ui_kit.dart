@@ -1,4 +1,5 @@
 export 'src/app/ui_kit_app.dart';
+export 'src/banner/app_banner.dart';
 export 'src/confirm_dialog/app_confirm_dialog.dart';
 export 'src/content_frame/app_content_frame.dart';
 export 'src/loading_indicator/app_loading_indicator.dart';

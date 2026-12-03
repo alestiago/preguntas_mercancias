@@ -106,7 +106,7 @@ void main() {
       );
 
       final moved = session.moveToNextEligible(
-        mode: PracticeMode.review,
+        config: const PracticeSessionConfig.review(),
         progressSnapshot: QuestionProgressSnapshot(
           byQuestionCode: {question.code: _incorrectProgress(question)},
         ),

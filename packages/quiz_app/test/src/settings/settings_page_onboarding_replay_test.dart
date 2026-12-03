@@ -43,12 +43,15 @@ void main() {
     await pumpSettings(tester, showDeveloperOptions: false);
 
     expect(find.byKey(_replayTile), findsNothing);
+    expect(find.text('Opciones de desarrollador'), findsNothing);
   });
 
   testWidgets('replays onboarding and returns without touching the flag', (
     tester,
   ) async {
     await pumpSettings(tester, showDeveloperOptions: true);
+
+    expect(find.text('Opciones de desarrollador'), findsOneWidget);
 
     await tester.tap(find.byKey(_replayTile));
     await tester.pumpAndSettle();

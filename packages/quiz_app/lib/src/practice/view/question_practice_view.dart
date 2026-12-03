@@ -10,7 +10,6 @@ import '../../navigation/app_navigator.dart';
 import '../../practice_summary/practice_summary_page.dart';
 import '../bloc/practice_bloc.dart';
 import '../practice_question_policy.dart';
-import '../practice_session_clock.dart';
 import '../practice_session_config.dart';
 import '../practice_summary.dart';
 import '../widgets/answer_feedback.dart';
@@ -24,9 +23,12 @@ import '../widgets/practice_session_footer.dart';
 import '../widgets/question_navigation_drawer.dart';
 
 class QuestionPracticeView extends StatefulWidget {
-  const QuestionPracticeView({super.key, required this.sessionClock});
+  const QuestionPracticeView({
+    super.key,
+    this.summaryReturnDestination = PracticeSummaryReturnDestination.home,
+  });
 
-  final PracticeSessionClock sessionClock;
+  final PracticeSummaryReturnDestination summaryReturnDestination;
 
   @override
   State<QuestionPracticeView> createState() => _QuestionPracticeViewState();
@@ -38,7 +40,15 @@ class _QuestionPracticeViewState extends State<QuestionPracticeView> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<PracticeBloc, PracticeState>(
+    return BlocConsumer<PracticeBloc, PracticeState>(
+      listenWhen: (previous, current) =>
+          _summaryOf(previous) == null && _summaryOf(current) != null,
+      listener: (context, state) => _showSummary(
+        context,
+        _summaryOf(state)!,
+        examResultSaveFailed:
+            state is PracticeLoaded && state.examResultSaveFailed,
+      ),
       builder: (context, state) {
         final footerState =
             state is PracticeLoaded && state.questions.isNotEmpty
@@ -71,7 +81,7 @@ class _QuestionPracticeViewState extends State<QuestionPracticeView> {
                 : null,
             appBar: PracticePageAppBar(
               state: state,
-              sessionClock: widget.sessionClock,
+              sessionClock: context.read<PracticeBloc>().sessionClock,
               onExitRequested: () => _requestExit(context, state),
               onOpenQuestionNavigator: _openQuestionNavigator,
             ),
@@ -89,6 +99,7 @@ class _QuestionPracticeViewState extends State<QuestionPracticeView> {
                       onPreviousQuestion: () => context
                           .read<PracticeBloc>()
                           .add(const PreviousQuestionPressed()),
+                      banner: _answerVerdictBannerFor(footerState),
                     ),
                   ),
             body: SafeArea(
@@ -144,7 +155,7 @@ class _QuestionPracticeViewState extends State<QuestionPracticeView> {
       case PracticePrimaryAction.finish:
         switch (state.session.completionDestination) {
           case PracticeCompletionDestination.summary:
-            _finishWithSummary(context, state);
+            context.read<PracticeBloc>().add(const PracticeFinishRequested());
           case PracticeCompletionDestination.previousRoute:
             AppNavigator.pop(context);
           case null:
@@ -157,20 +168,30 @@ class _QuestionPracticeViewState extends State<QuestionPracticeView> {
     }
   }
 
-  void _finishWithSummary(BuildContext context, PracticeLoaded state) {
-    final summary = PracticeSummary(
-      session: state.practiceSession,
-      elapsedTime: widget.sessionClock.elapsed,
-      scoring: state.session.scoring,
-    );
+  static PracticeSummary? _summaryOf(PracticeState state) {
+    return state is PracticeLoaded ? state.summary : null;
+  }
 
+  void _showSummary(
+    BuildContext context,
+    PracticeSummary summary, {
+    required bool examResultSaveFailed,
+  }) {
+    // The messenger outlives this route, so the message shows on the summary.
+    final messenger = ScaffoldMessenger.of(context);
+    final saveFailureMessage = AppLocalizations.of(context)
+        .examResultSaveFailure;
     AppNavigator.replace<void, void>(
       context,
       PracticeSummaryPage(
         summary: summary,
-        returnDestination: PracticeSummaryReturnDestination.home,
+        returnDestination: widget.summaryReturnDestination,
+        exam: context.read<PracticeBloc>().session.exam,
       ),
     );
+    if (examResultSaveFailed) {
+      messenger.showSnackBar(SnackBar(content: Text(saveFailureMessage)));
+    }
   }
 
   void _openQuestionNavigator() {
@@ -308,13 +329,11 @@ class _PracticeContentLayout extends StatelessWidget {
             onAnswer: onAnswer,
             showsResult: state.session.showsAnswerResults,
           ),
-          const SizedBox(height: 16),
-          AnswerFeedbackSwitcher(
-            answered: state.answered && state.session.showsAnswerResults,
-            question: question,
-            answerPresentation: state.currentAnswerPresentation,
-            selectedOption: state.selectedOption,
-          ),
+          if (question.reference case final reference?
+              when state.showsCurrentAnswerResult) ...[
+            const SizedBox(height: 16),
+            AnswerReferenceNote(reference: reference),
+          ],
           if (state.pendingBatchState case PendingBatchLoading()) ...[
             const SizedBox(height: 16),
             const LinearProgressIndicator(
@@ -378,32 +397,22 @@ class _PendingBatchFailurePanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
-    final colorScheme = Theme.of(context).colorScheme;
+    final colors = UiKitTheme.of(context).colors;
 
-    return AppSurface(
+    return AppBanner(
       key: const ValueKey('pending-batch-failure'),
-      style: AppSurfaceStyle(
-        color: colorScheme.errorContainer,
-        side: BorderSide.none,
+      icon: const Icon(Icons.error_outline),
+      style: AppBannerStyle(
+        backgroundColor: colors.incorrectContainer,
+        iconColor: colors.onIncorrectContainer,
+        textStyle: TextStyle(color: colors.onIncorrectContainer),
       ),
-      child: Row(
-        children: [
-          Icon(Icons.error_outline, color: colorScheme.onErrorContainer),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              localizations.practiceLoadFailure,
-              style: TextStyle(color: colorScheme.onErrorContainer),
-            ),
-          ),
-          const SizedBox(width: 12),
-          TextButton(
-            key: const ValueKey('pending-batch-retry-button'),
-            onPressed: onRetry,
-            child: Text(localizations.retry),
-          ),
-        ],
+      action: TextButton(
+        key: const ValueKey('pending-batch-retry-button'),
+        onPressed: onRetry,
+        child: Text(localizations.retry),
       ),
+      child: Text(localizations.practiceLoadFailure),
     );
   }
 }
@@ -453,8 +462,26 @@ bool _showsSectionSelector(
   return session.allowsSectionSelection && sections.length > 1;
 }
 
+/// The verdict for the footer, once the current question is answered in a
+/// session that shows results.
+Widget? _answerVerdictBannerFor(PracticeLoaded state) {
+  final selectedOption = state.selectedOption;
+  if (selectedOption == null || !state.showsCurrentAnswerResult) {
+    return null;
+  }
+
+  return AnswerVerdictBanner(
+    key: ValueKey(state.currentQuestion.code),
+    question: state.currentQuestion,
+    answerPresentation: state.currentAnswerPresentation,
+    selectedOption: selectedOption,
+  );
+}
+
 extension _PracticeLoadedPresentation on PracticeLoaded {
   int get displayQuestionNumber => currentIndex + 1;
+
+  bool get showsCurrentAnswerResult => answered && session.showsAnswerResults;
 
   int get displayQuestionCount {
     final pendingOptions = session.pendingOptions;

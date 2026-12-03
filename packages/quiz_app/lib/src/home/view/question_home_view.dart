@@ -1,19 +1,17 @@
-import 'dart:math';
-
 import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../app/quiz_app_configuration.dart';
 import '../../app/widgets/load_failure_panel.dart';
-import '../../history/answer_history_page.dart';
+import '../../history/history_page.dart';
 import '../../navigation/app_navigator.dart';
 import '../../practice/practice_launch.dart';
 import '../../practice/practice_page.dart';
 import '../../practice/practice_session_config.dart';
+import '../../practice/simulacro_launches.dart';
 import '../../settings/bloc/settings_bloc.dart';
 import '../../settings/settings_page.dart';
 import '../bloc/home_bloc.dart';
@@ -86,23 +84,11 @@ class QuestionHomeView extends StatelessWidget {
   }
 
   void _openAnswerHistory(BuildContext context, HomeData state) {
-    AppNavigator.push<void>(context, AnswerHistoryPage(catalog: state.catalog));
+    AppNavigator.push<void>(context, HistoryPage(catalog: state.catalog));
   }
 
   void _openSimulacroPractice(BuildContext context, HomeData state) {
-    final exam = context.read<QuizAppConfiguration>().mainExam;
-    _openPractice(
-      context,
-      practiceLaunchFactory.simulacro(
-        exam: exam,
-        questions: drawExamQuestions(
-          exam,
-          state.catalog,
-          random: context.read<Random>(),
-        ),
-        shuffleAnswers: _shuffleAnswers(context),
-      ),
-    );
+    _openPractice(context, newSimulacroLaunch(context, state.catalog));
   }
 
   void _openReviewPractice(BuildContext context, HomeData state) {

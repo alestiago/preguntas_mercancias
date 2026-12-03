@@ -25,7 +25,7 @@ question-asset ownership, generation, and the full quality gate.
 | `lib/src/home/` | Catalog summary and practice entry points |
 | `lib/src/practice/` | Session configuration, eligibility policy, summaries, BLoC state transitions, and practice UI |
 | `lib/src/practice_summary/` | Completed simulacro/single-question summary |
-| `lib/src/history/` | Bounded, incrementally expanded attempt history and one-question launch |
+| `lib/src/history/` | History in two tabs: saved simulacros (reopen a result) and the bounded, incrementally expanded attempt history (one-question launch) |
 | `lib/src/settings/` | Answer-shuffle preference and progress reset |
 | `lib/src/questions/` | Adapter for loading the bank |
 | `lib/src/navigation/` | Central page-route construction |

@@ -148,11 +148,101 @@ abstract class AppLocalizations {
   /// **'Pregunta no disponible'**
   String get answerHistoryUnknownQuestion;
 
+  /// No description provided for @answerHistoryOnlyIncorrect.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo falladas'**
+  String get answerHistoryOnlyIncorrect;
+
+  /// No description provided for @answerHistoryNoIncorrect.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay respuestas falladas entre las cargadas.'**
+  String get answerHistoryNoIncorrect;
+
+  /// No description provided for @answerHistoryExamGroupTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Simulacro · {score}'**
+  String answerHistoryExamGroupTitle(String score);
+
+  /// No description provided for @answerHistoryExamGroupAnswers.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 respuesta} other{{count} respuestas}}'**
+  String answerHistoryExamGroupAnswers(int count);
+
+  /// No description provided for @historyExamsTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Simulacros'**
+  String get historyExamsTab;
+
+  /// No description provided for @historyAnswersTab.
+  ///
+  /// In es, this message translates to:
+  /// **'Respuestas'**
+  String get historyAnswersTab;
+
+  /// No description provided for @examHistoryEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no has terminado ningún simulacro. Los que termines a partir de ahora aparecerán aquí.'**
+  String get examHistoryEmpty;
+
+  /// No description provided for @examHistoryStartExam.
+  ///
+  /// In es, this message translates to:
+  /// **'Hacer un simulacro'**
+  String get examHistoryStartExam;
+
+  /// No description provided for @examHistoryLoadFailure.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo cargar el historial de simulacros.'**
+  String get examHistoryLoadFailure;
+
+  /// No description provided for @examResultLoadFailure.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo cargar el simulacro.'**
+  String get examResultLoadFailure;
+
+  /// No description provided for @examScoreTrendTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Evolución de la nota'**
+  String get examScoreTrendTitle;
+
+  /// No description provided for @examScoreTrendSemantics.
+  ///
+  /// In es, this message translates to:
+  /// **'Evolución de la nota en los últimos {count} simulacros, del más antiguo al más reciente: {scores}.'**
+  String examScoreTrendSemantics(int count, String scores);
+
   /// No description provided for @settingsTitle.
   ///
   /// In es, this message translates to:
   /// **'Ajustes'**
   String get settingsTitle;
+
+  /// No description provided for @studySectionTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Estudio'**
+  String get studySectionTitle;
+
+  /// No description provided for @informationSectionTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Información'**
+  String get informationSectionTitle;
+
+  /// No description provided for @developerOptionsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Opciones de desarrollador'**
+  String get developerOptionsTitle;
 
   /// No description provided for @appVersion.
   ///
@@ -175,7 +265,7 @@ abstract class AppLocalizations {
   /// No description provided for @shuffleAnswersSubtitle.
   ///
   /// In es, this message translates to:
-  /// **'Cambia el orden de las opciones al mostrar cada pregunta. Las preguntas cuyas respuestas hacen referencia a otras opciones (por ejemplo, \"todas las anteriores\") nunca se aleatorizan.'**
+  /// **'Mezcla el orden de las respuestas, si la pregunta lo permite, para que no las memorices por su posición.'**
   String get shuffleAnswersSubtitle;
 
   /// No description provided for @resetProgress.
@@ -183,6 +273,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Reiniciar progreso'**
   String get resetProgress;
+
+  /// No description provided for @resetProgressSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Borra tus respuestas, estadísticas y simulacros.'**
+  String get resetProgressSubtitle;
 
   /// No description provided for @resetProgressConfirmationTitle.
   ///
@@ -193,7 +289,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetProgressConfirmationMessage.
   ///
   /// In es, this message translates to:
-  /// **'Se borrarán tus respuestas y estadísticas. Esta acción no se puede deshacer.'**
+  /// **'Se borrarán tus respuestas, estadísticas y simulacros. Esta acción no se puede deshacer.'**
   String get resetProgressConfirmationMessage;
 
   /// No description provided for @cancel.
@@ -325,6 +421,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Incorrecta'**
   String get incorrectAnswerFeedbackTitle;
+
+  /// No description provided for @incorrectAnswerVerdict.
+  ///
+  /// In es, this message translates to:
+  /// **'Incorrecta · Era la {optionCode}'**
+  String incorrectAnswerVerdict(String optionCode);
 
   /// No description provided for @answerOptionSemantics.
   ///
@@ -469,6 +571,30 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Volver al historial'**
   String get backToAnswerHistory;
+
+  /// No description provided for @mistakeReviewTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Repasar falladas'**
+  String get mistakeReviewTitle;
+
+  /// No description provided for @practiceSummaryReviewMistakes.
+  ///
+  /// In es, this message translates to:
+  /// **'Repasar falladas'**
+  String get practiceSummaryReviewMistakes;
+
+  /// No description provided for @practiceSummaryRetakeExam.
+  ///
+  /// In es, this message translates to:
+  /// **'Repetir simulacro'**
+  String get practiceSummaryRetakeExam;
+
+  /// No description provided for @examResultSaveFailure.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo guardar el simulacro en el historial.'**
+  String get examResultSaveFailure;
 
   /// No description provided for @replayOnboarding.
   ///

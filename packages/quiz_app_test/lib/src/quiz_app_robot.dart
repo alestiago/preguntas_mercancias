@@ -28,7 +28,54 @@ final class QuizAppRobot {
 
   Future<void> openHistory() => _tapKey('answer-history-button');
 
+  /// Shows the answers tab of the open history.
+  Future<void> showAnswerHistory() => _tapKey('history-answers-tab');
+
+  /// Shows the simulacros tab of the open history, where it opens.
+  Future<void> showExamHistory() => _tapKey('history-exams-tab');
+
+  /// Leaves a simulacro summary with its bottom button ("Volver al inicio" or
+  /// "Volver al historial"), scrolling down to it first.
+  Future<void> leaveSummary() async {
+    final button = find.byKey(
+      ValueKey(
+        _exists('back-to-home-button')
+            ? 'back-to-home-button'
+            : 'back-to-answer-history-button',
+      ),
+    );
+    await tester.scrollUntilVisible(
+      button,
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await _tap(button);
+  }
+
+  /// Reviews the missed questions from a simulacro summary.
+  Future<void> reviewMistakes() => _tapSummaryAction('review-mistakes-button');
+
+  /// Retakes the exam from a simulacro summary.
+  Future<void> retakeExam() => _tapSummaryAction('retake-exam-button');
+
+  Future<void> _tapSummaryAction(String key) async {
+    final button = find.byKey(ValueKey(key));
+    await tester.scrollUntilVisible(
+      button,
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await _tap(button);
+  }
+
+  /// Opens the saved simulacro [examResultId] from the simulacros tab.
+  Future<void> openExamResult(int examResultId) =>
+      _tapKey('exam-history-result-$examResultId');
+
   Future<void> openSettings() => _tapKey('settings-button');
+
+  /// Opens the question credits from the open settings.
+  Future<void> openQuestionCredits() => _tapKey('question-credits-tile');
 
   /// Answers the current question with [option], identified by its canonical
   /// letter, not by where it is shown.

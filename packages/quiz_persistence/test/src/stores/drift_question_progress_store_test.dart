@@ -246,5 +246,147 @@ void main() {
       expect(history.first.answers, isEmpty);
       expect(history.last.answers.single.questionCode, '1A01001');
     });
+    group('exam results', () {
+      ExamResultRecord result({
+        int id = 1,
+        DateTime? finishedAt,
+        int correctCount = 1,
+        int incorrectCount = 1,
+        int unansweredCount = 1,
+      }) {
+        return ExamResultRecord(
+          id: id,
+          examId: 'simulacro',
+          startedAt: DateTime(2026, 12, 2, 18),
+          finishedAt: finishedAt ?? DateTime(2026, 12, 2, 18, 24),
+          elapsedTime: const Duration(minutes: 24, seconds: 13),
+          correctCount: correctCount,
+          incorrectCount: incorrectCount,
+          unansweredCount: unansweredCount,
+          scoreRatio: 1 / 3,
+        );
+      }
+
+      const questions = [
+        ExamResultQuestionRecord(
+          questionCode: '1A01001',
+          section: '1A',
+          selectedOption: QuestionOption.b,
+          correctOption: QuestionOption.b,
+        ),
+        ExamResultQuestionRecord(
+          questionCode: '1B01001',
+          section: '1B',
+          selectedOption: QuestionOption.a,
+          correctOption: QuestionOption.c,
+        ),
+        ExamResultQuestionRecord(
+          questionCode: '1C01001',
+          section: '1C',
+          selectedOption: null,
+          correctOption: QuestionOption.d,
+        ),
+      ];
+
+      test('saves a result and its questions in order', () async {
+        await store.recordExamResult(result(), questions: questions);
+
+        final page = await store.loadExamResults(limit: 10);
+        expect(page.results, [result()]);
+        expect(page.hasMore, isFalse);
+        expect(await store.loadExamResultQuestions(1), questions);
+      });
+
+      test('lists results newest finished first, bounded', () async {
+        await store.recordExamResult(
+          result(id: 1, finishedAt: DateTime(2026, 12, 1)),
+          questions: questions,
+        );
+        await store.recordExamResult(
+          result(id: 2, finishedAt: DateTime(2026, 12, 3)),
+          questions: questions,
+        );
+        await store.recordExamResult(
+          result(id: 3, finishedAt: DateTime(2026, 12, 2)),
+          questions: questions,
+        );
+
+        final page = await store.loadExamResults(limit: 2);
+
+        expect(page.results.map((result) => result.id), [2, 3]);
+        expect(page.hasMore, isTrue);
+      });
+
+      test('rejects questions that do not match the counts', () async {
+        expect(
+          () => store.recordExamResult(
+            result(correctCount: 3, incorrectCount: 0, unansweredCount: 0),
+            questions: questions,
+          ),
+          throwsArgumentError,
+        );
+        expect((await store.loadExamResults(limit: 10)).results, isEmpty);
+      });
+
+      test('rejects a non-positive limit', () {
+        expect(() => store.loadExamResults(limit: 0), throwsRangeError);
+      });
+
+      test('keeps banks apart and clears only its own bank', () async {
+        final otherStore = DriftQuestionProgressStore(
+          database,
+          bankId: 'other',
+        );
+        await store.recordExamResult(result(id: 1), questions: questions);
+        await otherStore.recordExamResult(result(id: 2), questions: questions);
+
+        expect((await store.loadExamResults(limit: 10)).results.single.id, 1);
+        expect(await store.loadExamResultQuestions(2), isEmpty);
+
+        await store.clear();
+
+        expect((await store.loadExamResults(limit: 10)).results, isEmpty);
+        expect(await store.loadExamResultQuestions(1), isEmpty);
+        expect(await otherStore.loadExamResultQuestions(2), questions);
+      });
+
+      test('watchExamResults emits current results and later ones', () async {
+        final pagesFuture = store.watchExamResults(limit: 10).take(2).toList();
+        await pumpEventQueue();
+
+        await store.recordExamResult(result(), questions: questions);
+        final pages = await pagesFuture;
+
+        expect(pages.first.results, isEmpty);
+        expect(pages.last.results, [result()]);
+      });
+
+      test('loads results by id, leaving out unknown ones', () async {
+        final otherStore = DriftQuestionProgressStore(
+          database,
+          bankId: 'other',
+        );
+        await store.recordExamResult(result(id: 1), questions: questions);
+        await otherStore.recordExamResult(result(id: 2), questions: questions);
+
+        expect(await store.loadExamResultsByIds([1, 2, 3]), {1: result(id: 1)});
+        expect(await store.loadExamResultsByIds(const []), isEmpty);
+      });
+
+      test('keeps the exam session id of an answer', () async {
+        await store.recordAnswer(
+          QuestionAnswerRecord(
+            questionCode: '1A01001',
+            section: '1A',
+            selectedOption: QuestionOption.b,
+            correctOption: QuestionOption.b,
+            examSessionId: 7,
+          ),
+        );
+
+        final history = await store.loadAnswerHistory(limit: 10);
+        expect(history.answers.single.examSessionId, 7);
+      });
+    });
   });
 }

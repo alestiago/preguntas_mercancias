@@ -1,6 +1,6 @@
 ---
-status: draft
-updated: 2026-12-02
+status: active
+updated: 2026-12-03
 issue: none yet (not opened on purpose; open one per item once approved)
 ---
 
@@ -48,7 +48,7 @@ Non-goals:
 | --- | --- | --- |
 | Answer history (one row per attempt, grouped by day, paged) | [`history/`](../packages/quiz_app/lib/src/history/) | Becomes the "Respuestas" tab unchanged |
 | Every answer is written immediately, also in simulacros | [`PracticeBloc._onAnswerPressed`](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart) | Simulacro attempts already feed progress (ADR 0002) |
-| Frozen result of a session | [`PracticeSummary`](../packages/quiz_app/lib/src/practice/practice_summary.dart) | What we persist. It is built and then thrown away in `_finishWithSummary` ([`question_practice_view.dart`](../packages/quiz_app/lib/src/practice/view/question_practice_view.dart)) |
+| Frozen result of a session | [`PracticeSummary`](../packages/quiz_app/lib/src/practice/practice_summary.dart) | What we persist. `PracticeBloc` freezes it on finish (P02) and then nothing keeps it |
 | Result page | [`PracticeSummaryPage`](../packages/quiz_app/lib/src/practice_summary/practice_summary_page.dart) | Already has `PracticeSummaryReturnDestination.answerHistory` and the string `backToAnswerHistory`, which nothing uses yet |
 | Exam rules | [`ExamSpecification`](../packages/quiz_questions/lib/src/exams/exam_specification.dart) | `id`, `questionCount`, `draw`, `timeLimit`, `scoring`, `feedback`. **No passing score.** The result page hard-codes `scoreRatio >= 0.5` to choose its icon |
 | Schema | [`quiz_database.dart`](../packages/quiz_persistence/lib/src/database/quiz_database.dart) | Version 1, two tables, no migration code or schema dumps yet |
@@ -213,10 +213,13 @@ Decisions:
     benefit.
 - **Migration.** Going from v1 to v2 creates the two tables and adds the
   nullable column. Existing attempts keep `examSessionId = null`.
-  - This is the repo's first migration. Before touching the tables, dump the v1
-    schema (`drift_dev schema dump`), then the v2 one, and test the upgrade
-    with Drift's generated schema helpers and `SchemaVerifier` (ADR 0004 §5).
-  - Also check that attempts and progress survive the upgrade unchanged.
+  - This is the repo's first migration. P01 already dumped v1 and set up the
+    tests. Follow "Schema dumps and migrations" in the
+    [quiz_persistence README](../packages/quiz_persistence/README.md):
+    `tool/regen.sh` dumps v2 and generates the `stepByStep` helper, and
+    `migration_test.dart` already checks the upgrade from v1.
+  - Also add a data test there: attempts and progress written at v1 survive
+    the upgrade unchanged.
   - If the app is still unreleased when this lands, the migration is still
     written. It is cheap, and it exercises the path the next change will need.
 
@@ -249,18 +252,21 @@ Future<ExamResultRecord?> loadExamResult(int id);
 
 ### App (`quiz_app`)
 
-- **Saving.** The write belongs in `PracticeBloc`, not the view.
-  1. A new `PracticeFinishRequested` event records the result for simulacro
-     sessions (`config.exam != null`).
-  2. The bloc then emits a state the view reacts to by navigating.
-  3. A failed write still navigates and reports the failure for the snackbar.
-
-  `_finishWithSummary` stops building the summary itself.
-- **Rebuilding a summary.** Add `PracticeSummary.restored(...)`, built from
-  questions, selected options, elapsed time and the frozen score, without a
-  live `PracticeSession`. Missing questions are represented explicitly, so the
-  page can show "Pregunta no disponible" (today the page needs a full
-  `Question` for every row).
+- **Saving.** Since P02, `PracticeBloc` freezes the summary on
+  `PracticeFinishRequested` (`PracticeLoaded.summary`), and the view only
+  navigates. H02 adds the write to that handler:
+  1. It writes the result for simulacro sessions (`config.exam != null`)
+     before it emits the summary.
+  2. A failed write still emits the summary and reports the failure for the
+     snackbar.
+- **Rebuilding a summary.** Since P03, `PracticeSummary` is built from plain
+  data (questions, selected options, elapsed time, scoring), and
+  `PracticeSummary.fromSession` freezes a live session. H04 still needs two
+  things:
+  - Missing questions are represented explicitly, so the page can show
+    "Pregunta no disponible". Today the page needs a full `Question` for every
+    row.
+  - The frozen `scoreRatio` is shown instead of recomputing it.
 - **History.**
   - `history/` gains a small `ExamHistoryBloc`, with the same loading, empty,
     failure and paged states as `AnswerHistoryBloc`, plus an
@@ -302,16 +308,28 @@ Future<ExamResultRecord?> loadExamResult(int id);
 
 | ID | Item | Phase | Depends on |
 | --- | --- | --- | --- |
-| H01 | Schema v2, migration with schema dumps and upgrade test, store API, fake | 1 | — |
-| H02 | Save the result on finish, with `examSessionId` on attempts and the snackbar on failure | 1 | H01 |
-| H04 | History tabs, simulacro list, empty state, reopen result with `PracticeSummary.restored` | 1 | H01, H02 |
-| H05 | "Repetir simulacro" and "Repasar falladas" (new mode, ADR 0003) | 2 | H04 |
-| H06 | Score trend chart | 3 | H04 (H03 adds the passing line) |
-| H07 | Fold simulacro answers in "Respuestas", plus the "Solo falladas" filter | 3 | H02 |
+| P01 | Drift migration setup: v1 schema dump, `migration_test.dart`, `regen.sh` and hook (done) | prep | — |
+| P02 | `PracticeBloc` owns the session clock and freezes the summary on `PracticeFinishRequested` (done) | prep | — |
+| P03 | `PracticeSummary` from plain data, plus `PracticeSummary.fromSession` (done) | prep | — |
+| H01 | Schema v2, migration and its data test, store API, fake (done) | 1 | P01 |
+| H02 | Save the result on finish, with `examSessionId` on attempts and the snackbar on failure (done) | 1 | H01, P02 |
+| H04 | History tabs, simulacro list, empty state, reopen a result (missing questions, frozen score) (done) | 1 | H01, H02, P03 |
+| H05 | "Repetir simulacro" and "Repasar falladas" (`PracticeMode.mistakeReview`, ADR 0001 and 0003) (done) | 2 | H04 |
+| H06 | Score trend chart (done) | 3 | H04 (H03 adds the passing line) |
+| H07 | Fold simulacro answers in "Respuestas", plus the "Solo falladas" filter (done) | 3 | H02 |
 | H03 | `ExamPassingCriterion` in `ExamSpecification`, banks' criteria, "Aprobado" / "Suspendido" on the result page and the cards | later | H04, Q2 |
 
 H01 touches the Drift schema and H02, H04 and H05 touch `app_es.arb`. Both are
 shared hotspots, so keep those edits small and rebase often.
+
+Everything but H03 was implemented on 2026-12-03. The plan stays `active`
+until H03 lands (or is dropped). Two points changed while implementing:
+
+- The store API keeps a result apart from its questions:
+  `recordExamResult(result, questions:)`, `loadExamResults`,
+  `watchExamResults`, `loadExamResultQuestions` and `loadExamResultsByIds`,
+  instead of one `loadExamResult` with its questions.
+- The history uses a `TabBar` in the app bar rather than a segmented control.
 
 Each item, in the same change:
 

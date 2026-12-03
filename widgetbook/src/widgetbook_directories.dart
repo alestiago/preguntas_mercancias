@@ -17,6 +17,7 @@ import 'quiz_app/lib/src/practice/widgets/practice_question_panel.widgetbook.dar
 import 'quiz_app/lib/src/practice/widgets/practice_section_selector.widgetbook.dart';
 import 'quiz_app/lib/src/practice/widgets/practice_session_footer.widgetbook.dart';
 import 'quiz_app/lib/src/practice/widgets/session_question_status_badge.widgetbook.dart';
+import 'ui_kit/lib/src/banner/app_banner.widgetbook.dart';
 import 'ui_kit/lib/src/confirm_dialog/app_confirm_dialog.widgetbook.dart';
 import 'ui_kit/lib/src/content_frame/app_content_frame.widgetbook.dart';
 import 'ui_kit/lib/src/loading_indicator/app_loading_indicator.widgetbook.dart';
@@ -35,6 +36,7 @@ final widgetbookDirectories = <WidgetbookNode>[
           WidgetbookFolder(
             name: 'src',
             children: [
+              WidgetbookFolder(name: 'banner', children: [appBannerComponent]),
               WidgetbookFolder(
                 name: 'confirm_dialog',
                 children: [appConfirmDialogComponent],
@@ -111,7 +113,8 @@ final widgetbookDirectories = <WidgetbookNode>[
                   WidgetbookFolder(
                     name: 'widgets',
                     children: [
-                      answerFeedbackSwitcherComponent,
+                      answerReferenceNoteComponent,
+                      answerVerdictBannerComponent,
                       exitPracticeIconButtonComponent,
                       practiceProgressDividerComponent,
                       practiceQuestionHeaderComponent,

@@ -81,8 +81,13 @@ void main() {
 
   testWidgets('settings cite the source of the questions', (tester) async {
     await pumpSmallBank(tester);
-    await tester.tap(find.byKey(const ValueKey('settings-button')));
-    await tester.pumpAndSettle();
+    final robot = QuizAppRobot(tester);
+    await robot.openSettings();
+
+    expect(find.text('Fuente de las preguntas'), findsOneWidget);
+    expect(find.text('Fuente de prueba'), findsNothing);
+
+    await robot.openQuestionCredits();
 
     expect(find.text('Fuente de prueba'), findsOneWidget);
   });

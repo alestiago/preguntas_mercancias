@@ -10,6 +10,12 @@ wrong:
   database.
 - **Generated code**: `lib/src/database/quiz_database.g.dart` is
   produced by `fvm dart run build_runner build`. Never edit it by hand.
+- **Schema dumps**: `drift_schemas/`, `*.steps.dart` and
+  `test/drift/*/generated/` come from `tool/regen.sh` (Drift's
+  `make-migrations`). A dump is fixed once its version exists. If regen says
+  the schema "differs from the current schema", you changed tables without
+  incrementing `schemaVersion`. Steps for a schema change are in the README
+  ("Schema dumps and migrations").
 - **`build_runner` says "Tried to delete from package not in the build"**: a file
   was renamed in a dependency. Delete `.dart_tool/build` and run it again.
 - **Public API**: `lib/quiz_persistence.dart` must not export the Drift database

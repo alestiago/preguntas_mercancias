@@ -5,167 +5,141 @@ import 'package:quiz_app/src/practice/session_answers.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 void main() {
+  final questionA = _question(code: '1A01001', correctOption: QuestionOption.b);
+  final questionB = _question(code: '1A01002', correctOption: QuestionOption.a);
+  final questionC = _question(code: '1A01003', correctOption: QuestionOption.d);
+
   group('PracticeSummary', () {
-    final questionA = _question(
-      code: '1A01001',
-      correctOption: QuestionOption.b,
-    );
-    final questionB = _question(
-      code: '1A01002',
-      correctOption: QuestionOption.a,
-    );
-
-    test('reports the total question count', () {
-      final summary = _summary(
-        questions: [questionA, questionB],
-        selectedOptionsByQuestionCode: const {},
-        correctAttemptCount: 0,
-        incorrectAttemptCount: 0,
+    test('counts correct, incorrect and unanswered questions', () {
+      final summary = PracticeSummary(
+        questions: [
+          PracticeSummaryQuestion.of(
+            questionA,
+            selectedOption: QuestionOption.b,
+          ),
+          PracticeSummaryQuestion.of(
+            questionB,
+            selectedOption: QuestionOption.b,
+          ),
+          PracticeSummaryQuestion.of(questionC, selectedOption: null),
+        ],
         elapsedTime: Duration.zero,
+        scoreRatio: 1 / 3,
       );
 
-      expect(summary.totalQuestionCount, 2);
-    });
-
-    test('isCorrect reflects the selected option', () {
-      final summary = _summary(
-        questions: [questionA, questionB],
-        selectedOptionsByQuestionCode: {
-          questionA.code: QuestionOption.b,
-          questionB.code: QuestionOption.b,
-        },
-        correctAttemptCount: 1,
-        incorrectAttemptCount: 1,
-        elapsedTime: const Duration(minutes: 5),
-      );
-
-      expect(summary.isCorrect(questionA), isTrue);
-      expect(summary.isCorrect(questionB), isFalse);
-    });
-
-    test('isCorrect is false when the question was not answered', () {
-      final summary = _summary(
-        questions: [questionA],
-        selectedOptionsByQuestionCode: const {},
-        correctAttemptCount: 0,
-        incorrectAttemptCount: 0,
-        elapsedTime: Duration.zero,
-      );
-
-      expect(summary.isCorrect(questionA), isFalse);
-    });
-
-    test('scoreRatio divides correct answers by the total', () {
-      final summary = _summary(
-        questions: [questionA, questionB],
-        selectedOptionsByQuestionCode: {
-          questionA.code: QuestionOption.b,
-          questionB.code: QuestionOption.b,
-        },
-        correctAttemptCount: 3,
-        incorrectAttemptCount: 4,
-        elapsedTime: Duration.zero,
-      );
-
-      expect(summary.scoreRatio, 0.5);
+      expect(summary.totalQuestionCount, 3);
       expect(summary.answeredQuestionCount, 2);
       expect(summary.correctQuestionCount, 1);
       expect(summary.incorrectQuestionCount, 1);
-      expect(summary.unansweredQuestionCount, 0);
-      expect(summary.correctAttemptCount, 3);
-      expect(summary.incorrectAttemptCount, 4);
+      expect(summary.unansweredQuestionCount, 1);
     });
 
-    test('scoreRatio is zero when there are no questions', () {
-      final summary = _summary(
-        questions: const [],
-        selectedOptionsByQuestionCode: const {},
-        correctAttemptCount: 0,
-        incorrectAttemptCount: 0,
+    test('scores a question without its text by its saved options', () {
+      const missing = PracticeSummaryQuestion(
+        questionCode: '1Z99999',
+        section: '1Z',
+        correctOption: QuestionOption.c,
+        selectedOption: QuestionOption.c,
+        question: null,
+      );
+      final summary = PracticeSummary(
+        questions: const [missing],
         elapsedTime: Duration.zero,
+        scoreRatio: 1,
       );
 
-      expect(summary.scoreRatio, 0);
+      expect(missing.isCorrect, isTrue);
+      expect(summary.correctQuestionCount, 1);
     });
 
     test('supports value equality', () {
-      final summaryA = _summary(
-        questions: [questionA],
-        selectedOptionsByQuestionCode: {questionA.code: QuestionOption.b},
-        correctAttemptCount: 1,
-        incorrectAttemptCount: 0,
+      PracticeSummary summary() => PracticeSummary(
+        questions: [
+          PracticeSummaryQuestion.of(
+            questionA,
+            selectedOption: QuestionOption.b,
+          ),
+        ],
         elapsedTime: const Duration(minutes: 1),
-      );
-      final summaryB = _summary(
-        questions: [questionA],
-        selectedOptionsByQuestionCode: {questionA.code: QuestionOption.b},
-        correctAttemptCount: 1,
-        incorrectAttemptCount: 0,
-        elapsedTime: const Duration(minutes: 1),
+        scoreRatio: 1,
       );
 
-      expect(summaryA, summaryB);
-      expect(summaryA.hashCode, summaryB.hashCode);
+      expect(summary(), summary());
+      expect(summary().hashCode, summary().hashCode);
     });
 
-    test('defensively copies questions and selected options', () {
-      final questions = [questionA];
-      final selectedOptions = {questionA.code: QuestionOption.b};
-      final summary = _summary(
+    test('defensively copies its questions', () {
+      final questions = [
+        PracticeSummaryQuestion.of(questionA, selectedOption: QuestionOption.b),
+      ];
+      final summary = PracticeSummary(
         questions: questions,
-        selectedOptionsByQuestionCode: selectedOptions,
-        correctAttemptCount: 1,
-        incorrectAttemptCount: 0,
         elapsedTime: Duration.zero,
+        scoreRatio: 1,
       );
 
       questions.clear();
-      selectedOptions.clear();
 
-      expect(summary.questions, [questionA]);
-      expect(summary.selectedOptionsByQuestionCode, {
-        questionA.code: QuestionOption.b,
-      });
+      expect(summary.questions, hasLength(1));
       expect(() => summary.questions.clear(), throwsUnsupportedError);
-      expect(
-        () => summary.selectedOptionsByQuestionCode.clear(),
-        throwsUnsupportedError,
-      );
     });
 
-    test('rejects attempt totals below the selected results', () {
-      expect(
-        () => _summary(
-          questions: [questionA],
-          selectedOptionsByQuestionCode: {questionA.code: QuestionOption.b},
-          correctAttemptCount: 0,
-          incorrectAttemptCount: 0,
+    group('fromSession', () {
+      test('freezes the questions, selections and score of a session', () {
+        final summary = PracticeSummary.fromSession(
+          session: PracticeSession.fromQuestions(
+            questions: [questionA, questionB],
+            answers: SessionAnswers(
+              selectedOptionsByQuestionCode: {questionA.code: QuestionOption.b},
+              correctAttemptCount: 1,
+            ),
+          ),
+          elapsedTime: const Duration(minutes: 2),
+        );
+
+        expect(
+          summary,
+          PracticeSummary(
+            questions: [
+              PracticeSummaryQuestion.of(
+                questionA,
+                selectedOption: QuestionOption.b,
+              ),
+              PracticeSummaryQuestion.of(questionB, selectedOption: null),
+            ],
+            elapsedTime: const Duration(minutes: 2),
+            scoreRatio: 0.5,
+          ),
+        );
+      });
+
+      test('scores an empty session as zero', () {
+        final summary = PracticeSummary.fromSession(
+          session: PracticeSession.fromQuestions(questions: const []),
           elapsedTime: Duration.zero,
-        ),
-        throwsArgumentError,
-      );
+        );
+
+        expect(summary.scoreRatio, 0);
+      });
+
+      test('rejects attempt totals below the selected results', () {
+        expect(
+          () => PracticeSummary.fromSession(
+            session: PracticeSession.fromQuestions(
+              questions: [questionA],
+              answers: SessionAnswers(
+                selectedOptionsByQuestionCode: {
+                  questionA.code: QuestionOption.b,
+                },
+              ),
+            ),
+            elapsedTime: Duration.zero,
+          ),
+          throwsArgumentError,
+        );
+      });
     });
   });
-}
-
-PracticeSummary _summary({
-  required Iterable<Question> questions,
-  required Map<String, QuestionOption> selectedOptionsByQuestionCode,
-  required int correctAttemptCount,
-  required int incorrectAttemptCount,
-  required Duration elapsedTime,
-}) {
-  return PracticeSummary(
-    session: PracticeSession.fromQuestions(
-      questions: questions,
-      answers: SessionAnswers(
-        selectedOptionsByQuestionCode: selectedOptionsByQuestionCode,
-        correctAttemptCount: correctAttemptCount,
-        incorrectAttemptCount: incorrectAttemptCount,
-      ),
-    ),
-    elapsedTime: elapsedTime,
-  );
 }
 
 Question _question({

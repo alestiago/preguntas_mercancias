@@ -49,7 +49,67 @@ class AppLocalizationsEs extends AppLocalizations {
   String get answerHistoryUnknownQuestion => 'Pregunta no disponible';
 
   @override
+  String get answerHistoryOnlyIncorrect => 'Solo falladas';
+
+  @override
+  String get answerHistoryNoIncorrect =>
+      'No hay respuestas falladas entre las cargadas.';
+
+  @override
+  String answerHistoryExamGroupTitle(String score) {
+    return 'Simulacro · $score';
+  }
+
+  @override
+  String answerHistoryExamGroupAnswers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count respuestas',
+      one: '1 respuesta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get historyExamsTab => 'Simulacros';
+
+  @override
+  String get historyAnswersTab => 'Respuestas';
+
+  @override
+  String get examHistoryEmpty =>
+      'Aún no has terminado ningún simulacro. Los que termines a partir de ahora aparecerán aquí.';
+
+  @override
+  String get examHistoryStartExam => 'Hacer un simulacro';
+
+  @override
+  String get examHistoryLoadFailure =>
+      'No se pudo cargar el historial de simulacros.';
+
+  @override
+  String get examResultLoadFailure => 'No se pudo cargar el simulacro.';
+
+  @override
+  String get examScoreTrendTitle => 'Evolución de la nota';
+
+  @override
+  String examScoreTrendSemantics(int count, String scores) {
+    return 'Evolución de la nota en los últimos $count simulacros, del más antiguo al más reciente: $scores.';
+  }
+
+  @override
   String get settingsTitle => 'Ajustes';
+
+  @override
+  String get studySectionTitle => 'Estudio';
+
+  @override
+  String get informationSectionTitle => 'Información';
+
+  @override
+  String get developerOptionsTitle => 'Opciones de desarrollador';
 
   @override
   String get appVersion => 'Versión';
@@ -62,17 +122,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get shuffleAnswersSubtitle =>
-      'Cambia el orden de las opciones al mostrar cada pregunta. Las preguntas cuyas respuestas hacen referencia a otras opciones (por ejemplo, \"todas las anteriores\") nunca se aleatorizan.';
+      'Mezcla el orden de las respuestas, si la pregunta lo permite, para que no las memorices por su posición.';
 
   @override
   String get resetProgress => 'Reiniciar progreso';
+
+  @override
+  String get resetProgressSubtitle =>
+      'Borra tus respuestas, estadísticas y simulacros.';
 
   @override
   String get resetProgressConfirmationTitle => 'Reiniciar progreso';
 
   @override
   String get resetProgressConfirmationMessage =>
-      'Se borrarán tus respuestas y estadísticas. Esta acción no se puede deshacer.';
+      'Se borrarán tus respuestas, estadísticas y simulacros. Esta acción no se puede deshacer.';
 
   @override
   String get cancel => 'Cancelar';
@@ -148,6 +212,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get incorrectAnswerFeedbackTitle => 'Incorrecta';
+
+  @override
+  String incorrectAnswerVerdict(String optionCode) {
+    return 'Incorrecta · Era la $optionCode';
+  }
 
   @override
   String answerOptionSemantics(String optionCode, String answerText) {
@@ -246,6 +315,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get backToAnswerHistory => 'Volver al historial';
+
+  @override
+  String get mistakeReviewTitle => 'Repasar falladas';
+
+  @override
+  String get practiceSummaryReviewMistakes => 'Repasar falladas';
+
+  @override
+  String get practiceSummaryRetakeExam => 'Repetir simulacro';
+
+  @override
+  String get examResultSaveFailure =>
+      'No se pudo guardar el simulacro en el historial.';
 
   @override
   String get replayOnboarding => 'Ver introducción';

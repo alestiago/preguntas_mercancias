@@ -1,6 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
+import 'exam_result_record.dart';
+
 final class QuestionAnswerRecord extends Equatable {
   QuestionAnswerRecord({
     required this.questionCode,
@@ -8,6 +10,7 @@ final class QuestionAnswerRecord extends Equatable {
     required this.selectedOption,
     required this.correctOption,
     DateTime? answeredAt,
+    this.examSessionId,
   }) : answeredAt = answeredAt ?? DateTime.now();
 
   final String questionCode;
@@ -15,6 +18,11 @@ final class QuestionAnswerRecord extends Equatable {
   final QuestionOption selectedOption;
   final QuestionOption correctOption;
   final DateTime answeredAt;
+
+  /// The simulacro this answer was given in, or null outside one. A finished
+  /// simulacro has an [ExamResultRecord] with this id; an abandoned one has
+  /// none.
+  final int? examSessionId;
 
   bool get isCorrect => selectedOption == correctOption;
 
@@ -25,5 +33,6 @@ final class QuestionAnswerRecord extends Equatable {
     selectedOption,
     correctOption,
     answeredAt,
+    examSessionId,
   ];
 }
