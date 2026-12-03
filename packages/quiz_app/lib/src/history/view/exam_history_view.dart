@@ -8,7 +8,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../app/widgets/load_failure_panel.dart';
 import '../../navigation/app_navigator.dart';
 import '../../practice/practice_page.dart';
-import '../../practice/simulacro_launches.dart';
+import '../../practice/practice_launches.dart';
 import '../bloc/exam_history_bloc.dart';
 import '../exam_result_page.dart';
 import '../widgets/exam_history_list.dart';

@@ -10,10 +10,11 @@ void main() {
   test('closes every owned dependency exactly once', () async {
     final progressStore = FakeQuestionProgressStore();
     final settingsStore = FakeSettingsStore();
-    final dependencies = AppDependencies(
+    final search = FakeQuestionSearch();
+    final dependencies = testAppDependencies(
       questionProgressStore: progressStore,
       settingsStore: settingsStore,
-      loadQuestionCatalog: () async => QuestionCatalog(const []),
+      questionSearch: search,
     );
 
     await dependencies.close();
@@ -21,6 +22,35 @@ void main() {
 
     expect(progressStore.closeCallCount, 1);
     expect(settingsStore.closeCallCount, 1);
+    expect(search.closeCallCount, 1);
+  });
+
+  test('starts indexing the catalog for search once it loads', () async {
+    final search = FakeQuestionSearch.closedAfterTest();
+    final dependencies = testAppDependencies(
+      questionSearch: search,
+      loadQuestionCatalog: () async => QuestionCatalog(buildQuestions()),
+    );
+    expect(search.ensureIndexedCallCount, 0);
+
+    await dependencies.loadQuestionCatalog();
+    await dependencies.loadQuestionCatalog();
+
+    expect(search.ensureIndexedCallCount, 1);
+  });
+
+  test('a failed background indexing does not fail the load', () async {
+    final search = FakeQuestionSearch.closedAfterTest()
+      ..indexError = StateError('Index failed.');
+    final catalog = QuestionCatalog(buildQuestions());
+    final dependencies = testAppDependencies(
+      questionSearch: search,
+      loadQuestionCatalog: () async => catalog,
+    );
+
+    expect(await dependencies.loadQuestionCatalog(), same(catalog));
+    await pumpEventQueue();
+    expect(search.ensureIndexedCallCount, 1);
   });
 
   test('loads the catalog once, and again after a failure', () async {
@@ -28,7 +58,7 @@ void main() {
     final settingsStore = FakeSettingsStore.closedAfterTest();
     var loadCount = 0;
     final catalog = QuestionCatalog(buildQuestions());
-    final dependencies = AppDependencies(
+    final dependencies = testAppDependencies(
       questionProgressStore: progressStore,
       settingsStore: settingsStore,
       loadQuestionCatalog: () async {
@@ -53,10 +83,9 @@ void main() {
     await tester.pumpWidget(
       QuizApp(
         configuration: testConfiguration,
-        dependencies: AppDependencies(
+        dependencies: testAppDependencies(
           questionProgressStore: progressStore,
           settingsStore: settingsStore,
-          loadQuestionCatalog: () async => QuestionCatalog(const []),
         ),
       ),
     );
@@ -75,10 +104,9 @@ void main() {
 
     await tester.pumpWidget(
       AppDependenciesOwner(
-        dependencies: AppDependencies(
+        dependencies: testAppDependencies(
           questionProgressStore: progressStore,
           settingsStore: settingsStore,
-          loadQuestionCatalog: () async => QuestionCatalog(const []),
         ),
         onCloseError: (error, _) => errors.add(error),
         child: const SizedBox.shrink(),

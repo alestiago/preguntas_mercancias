@@ -107,7 +107,7 @@ void main() {
     await tester.pumpWidget(
       QuizApp(
         configuration: testConfiguration,
-        dependencies: AppDependencies(
+        dependencies: testAppDependencies(
           questionProgressStore: progressStore,
           settingsStore: store,
           loadQuestionCatalog: () async => QuestionCatalog(buildQuestions()),

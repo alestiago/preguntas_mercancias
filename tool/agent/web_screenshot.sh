@@ -4,6 +4,14 @@
 # launch (a fresh profile, so onboarding appears).
 #
 #   tool/agent/web_screenshot.sh <app> [--size 400x800] [--out file.png] [--no-build]
+#       [--step <step>]...
+#
+# Steps move through the real app before the final capture: click:X,Y,
+# type:TEXT, wait:SECONDS and shot:FILE.png (see capture_page.dart). Console
+# errors of the page are printed. Example, at 400x800:
+#
+#   tool/agent/web_screenshot.sh pm_app --no-build --step click:200,700 \
+#       --step wait:1 --step shot:build/web_screenshots/after_click.png
 #
 # Default output: build/web_screenshots/<app>.png. Needs Google Chrome and
 # python3. For interactive runs, use `fvm flutter run -d chrome` in apps/<app>.
@@ -14,16 +22,18 @@ repository_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 readonly repository_root
 
 app="${1:-}"
-[[ -n "$app" && "$app" != -* ]] || { sed -n '3,10p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+[[ -n "$app" && "$app" != -* ]] || { sed -n '3,18p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
 shift
 size="400x800"
 out="$repository_root/build/web_screenshots/$app.png"
 build=true
+steps=()
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --size) size="$2"; shift 2 ;;
     --out) out="$2"; shift 2 ;;
     --no-build) build=false; shift ;;
+    --step) steps+=(--step "$2"); shift 2 ;;
     *) echo "Unknown option: $1" >&2; exit 2 ;;
   esac
 done
@@ -53,5 +63,5 @@ done
 
 mkdir -p "$(dirname "$out")"
 dart run "$repository_root/tool/agent/capture_page.dart" \
-  "http://127.0.0.1:$port/" "$out" "${size%x*}" "${size#*x}"
+  "http://127.0.0.1:$port/" "$out" "${size%x*}" "${size#*x}" ${steps[@]+"${steps[@]}"}
 echo "Saved $out"

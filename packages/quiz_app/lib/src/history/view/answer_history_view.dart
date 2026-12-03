@@ -6,9 +6,8 @@ import 'package:ui_kit/ui_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../app/widgets/load_failure_panel.dart';
 import '../../navigation/app_navigator.dart';
-import '../../practice/practice_launch.dart';
+import '../../practice/practice_launches.dart';
 import '../../practice/practice_page.dart';
-import '../../settings/bloc/settings_bloc.dart';
 import '../bloc/answer_history_bloc.dart';
 import '../widgets/answer_history_list.dart';
 
@@ -58,19 +57,9 @@ class AnswerHistoryView extends StatelessWidget {
   }
 
   void _openQuestionPractice(BuildContext context, Question question) {
-    final shuffleAnswers = context
-        .read<SettingsBloc>()
-        .state
-        .answerShuffleEnabled;
-
     AppNavigator.push<void>(
       context,
-      QuestionPracticePage(
-        launch: practiceLaunchFactory.singleQuestion(
-          question: question,
-          shuffleAnswers: shuffleAnswers,
-        ),
-      ),
+      QuestionPracticePage(launch: newSingleQuestionLaunch(context, question)),
     );
   }
 }

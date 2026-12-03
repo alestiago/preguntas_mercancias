@@ -11,6 +11,7 @@ import 'fakes/fake_settings_store.dart';
 import 'fixtures/exam_result_fixtures.dart';
 import 'fixtures/question_fixtures.dart';
 import 'quiz_app_robot.dart';
+import 'test_app_dependencies.dart';
 
 /// Takes the same screenshots of every app: each journey at each
 /// [TestViewport], with the app's real questions.
@@ -85,7 +86,7 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
     await tester.pumpWidget(
       QuizApp(
         configuration: configuration,
-        dependencies: AppDependencies(
+        dependencies: testAppDependencies(
           questionProgressStore: progressStore,
           settingsStore: settingsStore,
           loadQuestionCatalog: () async =>
@@ -145,6 +146,21 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
       final robot = await start(tester, viewport, answered: false);
       await robot.openHistory();
       await takeScreenshot(tester, name('history_empty'));
+    });
+
+    screenshotTest('search (${viewport.name})', (tester) async {
+      final robot = await start(tester, viewport);
+      await robot.openSearch();
+      await takeScreenshot(tester, name('search'));
+      // A long word of the first question, so every bank has results.
+      final word = RegExp(
+        r'[\p{L}]{6,}',
+        unicode: true,
+      ).firstMatch(catalog.questions.first.prompt)!.group(0)!;
+      await robot.searchFor(word);
+      await takeScreenshot(tester, name('search_results'));
+      await robot.searchFor('zzzz');
+      await takeScreenshot(tester, name('search_no_results'));
     });
 
     screenshotTest('settings (${viewport.name})', (tester) async {

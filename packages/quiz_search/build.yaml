@@ -1,0 +1,13 @@
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          # The index is an FTS5 table. No `databases:` or schema_dir here: the
+          # index is rebuilt instead of migrated, so it keeps no schema dumps
+          # (ADR 0004, plans/QUESTION_SEARCH_PLAN.md §4.1).
+          sql:
+            dialect: sqlite
+            options:
+              modules:
+                - fts5

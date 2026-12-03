@@ -28,6 +28,35 @@ final class QuizAppRobot {
 
   Future<void> openHistory() => _tapKey('answer-history-button');
 
+  Future<void> openSearch() => _tapKey('question-search-button');
+
+  /// Types [text] in the open search and waits for its results, past the
+  /// pause the search waits for while typing.
+  Future<void> searchFor(String text) async {
+    await tester.enterText(
+      find.byKey(const ValueKey('question-search-field')),
+      text,
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+  }
+
+  /// Opens the search result for the question with [questionCode].
+  Future<void> openSearchResult(String questionCode) async {
+    final result = find.byKey(ValueKey('question-search-result-$questionCode'));
+    if (result.evaluate().isEmpty) {
+      await tester.scrollUntilVisible(
+        result,
+        200,
+        scrollable: find.descendant(
+          of: find.byKey(const ValueKey('question-search-results')),
+          matching: find.byType(Scrollable),
+        ),
+      );
+    }
+    await _tap(result);
+  }
+
   /// Shows the answers tab of the open history.
   Future<void> showAnswerHistory() => _tapKey('history-answers-tab');
 

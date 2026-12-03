@@ -6,7 +6,7 @@ to people too. They are not part of the quality gate: CI never runs them.
 | Tool | What it does |
 | --- | --- |
 | `screenshots.sh` | Screenshot sets of every app; compare before and after a change |
-| `web_screenshot.sh` | Builds an app for the web and captures it in Chrome |
+| `web_screenshot.sh` | Builds an app for the web and captures it in Chrome, optionally after clicks and typing (`--step`), printing page console errors |
 | `capture_page.dart` | Drives Chrome through its DevTools protocol (used by `web_screenshot.sh`) |
 | `new_package.sh` | Creates a workspace package with the repository's conventions |
 

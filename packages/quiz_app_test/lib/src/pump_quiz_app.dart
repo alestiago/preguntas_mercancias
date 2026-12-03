@@ -5,10 +5,11 @@ import 'package:quiz_app/quiz_app.dart';
 import 'package:quiz_app/component_library.dart' show AppLocalizations;
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
+import 'package:quiz_search/quiz_search.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import 'fixtures/test_configuration.dart';
-import 'fakes/fake_settings_store.dart';
+import 'test_app_dependencies.dart';
 
 typedef TestQuestionLoader = Future<List<Question>> Function(String? section);
 
@@ -17,20 +18,18 @@ extension PumpApp on WidgetTester {
     required TestQuestionLoader loadQuestions,
     required QuestionProgressStore questionProgressStore,
     SettingsStore? settingsStore,
+    QuestionSearch? questionSearch,
     QuizAppConfiguration? configuration,
   }) async {
-    // Default to an onboarded user so feature journeys start on home. Tests
-    // for onboarding pass their own store.
-    final resolvedSettingsStore =
-        settingsStore ??
-        FakeSettingsStore.closedAfterTest(onboardingCompleted: true);
-
+    // Settings default to an onboarded user so feature journeys start on
+    // home. Tests for onboarding pass their own store.
     await pumpWidget(
       QuizApp(
         configuration: configuration ?? testConfiguration,
-        dependencies: AppDependencies(
+        dependencies: testAppDependencies(
           questionProgressStore: questionProgressStore,
-          settingsStore: resolvedSettingsStore,
+          settingsStore: settingsStore,
+          questionSearch: questionSearch,
           loadQuestionCatalog: () async =>
               QuestionCatalog(await loadQuestions(null)),
         ),

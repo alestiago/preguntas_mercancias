@@ -1,7 +1,7 @@
 # ADR 0004: Persistence versioning
 
 - Status: Accepted
-- Scope: Drift database schema
+- Scope: Drift databases that hold user data
 
 ## Context
 
@@ -30,6 +30,15 @@ The question-bank edition is independent of the database schema version.
 Changes that reinterpret stored question codes require a documented mapping or
 compatibility decision in addition to a schema migration.
 
+This record covers databases that hold user data, today `QuizDatabase`. A
+database whose whole content is derived from the bundled question assets, such
+as a search index, holds nothing that cannot be rebuilt. It may drop and
+rebuild its tables on any schema change instead of migrating, on three
+conditions: it lives in its own database file, it never stores user data, and
+a decision record names it. A user-data table never goes in such a database.
+Today there is one: `QuestionSearchDatabase` in `quiz_search` (2026-12-03,
+see the decision log).
+
 ## Consequences
 
 - Checked-in generated code changes travel with schema declarations and
@@ -47,3 +56,5 @@ compatibility decision in addition to a schema migration.
   one schema dump per version, kept by `tool/regen.sh`
 - [`packages/quiz_persistence/test/drift/quiz_database/migration_test.dart`](../../packages/quiz_persistence/test/drift/quiz_database/migration_test.dart):
   point 5 above
+- [`packages/quiz_search/lib/src/database/question_search_database.dart`](../../packages/quiz_search/lib/src/database/question_search_database.dart):
+  the derived database, which drops and recreates its tables instead

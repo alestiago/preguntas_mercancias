@@ -1,7 +1,18 @@
 // Captures a web page with Chrome through the DevTools protocol, after the
 // Flutter app on it has drawn. Used by web_screenshot.sh.
 //
-//   dart run tool/agent/capture_page.dart <url> <out.png> <width> <height>
+//   dart run tool/agent/capture_page.dart <url> <out.png> <width> <height> \
+//       [--step <step>]...
+//
+// Steps run in order after the app has drawn, before the final capture:
+//
+//   click:X,Y      click at X,Y (logical pixels from the top left)
+//   type:TEXT      type TEXT into whatever has focus
+//   wait:SECONDS   wait, for example for a search or an animation
+//   shot:FILE.png  capture now as well
+//
+// Errors the page logs to its console, and uncaught exceptions, are printed
+// to stderr, so a failure in the real app shows up.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -11,11 +22,22 @@ const _defaultChrome =
     '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 Future<void> main(List<String> arguments) async {
-  if (arguments.length != 4) {
-    stderr.writeln('Usage: capture_page.dart <url> <out.png> <width> <height>');
+  if (arguments.length < 4 || arguments.length.isOdd) {
+    stderr.writeln(
+      'Usage: capture_page.dart <url> <out.png> <width> <height> '
+      '[--step <step>]...',
+    );
     exit(2);
   }
-  final [url, out, width, height] = arguments;
+  final [url, out, width, height, ...rest] = arguments;
+  final steps = <String>[];
+  for (var index = 0; index < rest.length; index += 2) {
+    if (rest[index] != '--step') {
+      stderr.writeln('Unknown option: ${rest[index]}');
+      exit(2);
+    }
+    steps.add(rest[index + 1]);
+  }
   final profile = await Directory.systemTemp.createTemp('capture_page');
   final port = await _freePort();
   final chrome = await Process.start(
@@ -37,16 +59,56 @@ Future<void> main(List<String> arguments) async {
       'deviceScaleFactor': 1,
       'mobile': false,
     });
+    await page.send('Runtime.enable');
     await page.send('Page.navigate', {'url': url});
     await _waitForFlutter(page);
-    final shot = await page.send('Page.captureScreenshot', {'format': 'png'});
-    await File(out).writeAsBytes(base64Decode(shot['data'] as String));
+    for (final step in steps) {
+      await _run(page, step);
+    }
+    await _capture(page, out);
     await page.close();
   } finally {
     chrome.kill();
     await chrome.exitCode;
     await profile.delete(recursive: true);
   }
+}
+
+Future<void> _run(_Page page, String step) async {
+  final separator = step.indexOf(':');
+  final kind = separator < 0 ? step : step.substring(0, separator);
+  final argument = separator < 0 ? '' : step.substring(separator + 1);
+  switch (kind) {
+    case 'click':
+      final [x, y] = argument.split(',').map(double.parse).toList();
+      for (final type in ['mouseMoved', 'mousePressed', 'mouseReleased']) {
+        await page.send('Input.dispatchMouseEvent', {
+          'type': type,
+          'x': x,
+          'y': y,
+          'button': 'left',
+          'buttons': type == 'mousePressed' ? 1 : 0,
+          'clickCount': 1,
+        });
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+    case 'type':
+      await page.send('Input.insertText', {'text': argument});
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+    case 'wait':
+      await Future<void>.delayed(
+        Duration(milliseconds: (double.parse(argument) * 1000).round()),
+      );
+    case 'shot':
+      await _capture(page, argument);
+    default:
+      throw ArgumentError.value(step, 'step', 'Unknown step');
+  }
+}
+
+Future<void> _capture(_Page page, String path) async {
+  final shot = await page.send('Page.captureScreenshot', {'format': 'png'});
+  await File(path).writeAsBytes(base64Decode(shot['data'] as String));
 }
 
 /// Waits until Flutter has created its view and the page has been still for a
@@ -107,6 +169,7 @@ final class _Page {
   _Page(this._socket) {
     _socket.listen((message) {
       final json = jsonDecode(message as String) as Map<String, Object?>;
+      _reportPageError(json);
       final pending = _pending.remove(json['id']);
       if (pending == null) {
         return;
@@ -134,4 +197,25 @@ final class _Page {
   }
 
   Future<void> close() => _socket.close();
+
+  /// Prints console errors and uncaught exceptions of the page to stderr.
+  static void _reportPageError(Map<String, Object?> json) {
+    final parameters = json['params'];
+    if (parameters is! Map<String, Object?>) {
+      return;
+    }
+    switch (json['method']) {
+      case 'Runtime.exceptionThrown':
+        final details = parameters['exceptionDetails'] as Map?;
+        final exception = details?['exception'] as Map?;
+        stderr.writeln(
+          'Page exception: ${exception?['description'] ?? details?['text']}',
+        );
+      case 'Runtime.consoleAPICalled' when parameters['type'] == 'error':
+        final arguments = (parameters['args'] as List? ?? const [])
+            .cast<Map>()
+            .map((argument) => argument['value'] ?? argument['description']);
+        stderr.writeln('Page console error: ${arguments.join(' ')}');
+    }
+  }
 }

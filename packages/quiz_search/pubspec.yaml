@@ -1,0 +1,28 @@
+name: quiz_search
+description: Question search for the quiz apps, backed by a disposable index of the bundled questions.
+version: 0.1.0
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  crypto: ^3.0.7
+  drift: ^2.34.3
+  equatable: ^3.0.0
+  flutter:
+    sdk: flutter
+  quiz_persistence:
+    path: ../quiz_persistence
+  quiz_questions:
+    path: ../quiz_questions
+
+dev_dependencies:
+  build_runner: ^2.10.4
+  drift_dev: ^2.34.3
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  sqlite3: ^3.5.0

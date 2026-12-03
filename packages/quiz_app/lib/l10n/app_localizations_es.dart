@@ -351,4 +351,35 @@ class AppLocalizationsEs extends AppLocalizations {
   String onboardingPageIndicatorSemantics(int current, int total) {
     return 'Página $current de $total';
   }
+
+  @override
+  String get questionSearchTitle => 'Buscar preguntas';
+
+  @override
+  String get questionSearchFieldHint => 'Palabras, norma o código';
+
+  @override
+  String get questionSearchClear => 'Borrar la búsqueda';
+
+  @override
+  String get questionSearchPreparing => 'Preparando la búsqueda…';
+
+  @override
+  String get questionSearchPreparationFailure =>
+      'No se pudo preparar la búsqueda.';
+
+  @override
+  String get questionSearchIdle =>
+      'Busca por palabras del enunciado o de las respuestas, por norma (por ejemplo, Ley 16/1987) o por código de pregunta.';
+
+  @override
+  String questionSearchNoResults(String query) {
+    return 'Ninguna pregunta contiene «$query».';
+  }
+
+  @override
+  String get questionSearchFailure => 'No se pudo completar la búsqueda.';
+
+  @override
+  String get questionSearchLoadMore => 'Cargar más';
 }

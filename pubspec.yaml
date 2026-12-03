@@ -12,6 +12,7 @@ workspace:
   - packages/flutter_kit
   - packages/quiz_questions
   - packages/quiz_persistence
+  - packages/quiz_search
   - packages/pm_questions_bank
   - packages/scs_enfermero_questions_bank
   - packages/ui_kit

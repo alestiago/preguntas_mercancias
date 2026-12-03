@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:quiz_search/quiz_search.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../l10n/app_localizations.dart';
@@ -34,6 +35,9 @@ final class QuizApp extends StatelessWidget {
         ),
         RepositoryProvider<SettingsStore>.value(
           value: dependencies.settingsStore,
+        ),
+        RepositoryProvider<QuestionSearch>.value(
+          value: dependencies.questionSearch,
         ),
       ],
       child: BlocProvider<SettingsBloc>(

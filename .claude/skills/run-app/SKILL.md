@@ -40,7 +40,23 @@ fvm exec ./tool/agent/web_screenshot.sh pm_app --no-build --size 1000x700
 ```
 
 Saves `build/web_screenshots/pm_app.png`, then read it with the Read tool. It
-uses a fresh browser profile, so the app opens on onboarding. It waits until
+uses a fresh browser profile, so the app opens on onboarding.
+
+To check a flow in the real app (real Drift database, real assets), add steps:
+
+```sh
+d=build/web_screenshots
+fvm exec ./tool/agent/web_screenshot.sh pm_app --no-build --out $d/last.png \
+  --step click:361,31 --step wait:4 \
+  --step click:299,27 --step wait:3 --step "type:16/1987" --step wait:3 \
+  --step shot:$d/search.png
+```
+
+At 400x800 that skips onboarding, opens the search and searches a law. Steps
+are `click:X,Y`, `type:TEXT`, `wait:SECONDS` and `shot:FILE.png`. Coordinates
+come from a previous capture: the web build draws with other fonts than the
+test screenshots, so positions differ slightly. Quote a step with spaces, and
+give `--out` a file no step writes. Console errors of the page are printed. It waits until
 Flutter has drawn (`tool/agent/capture_page.dart` drives Chrome through its
 DevTools protocol), so a blank image means the app failed to start: run it
 interactively to see the error.

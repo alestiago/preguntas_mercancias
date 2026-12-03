@@ -11,7 +11,8 @@ import '../../navigation/app_navigator.dart';
 import '../../practice/practice_launch.dart';
 import '../../practice/practice_page.dart';
 import '../../practice/practice_session_config.dart';
-import '../../practice/simulacro_launches.dart';
+import '../../practice/practice_launches.dart';
+import '../../search/question_search_page.dart';
 import '../../settings/bloc/settings_bloc.dart';
 import '../../settings/settings_page.dart';
 import '../bloc/home_bloc.dart';
@@ -30,6 +31,13 @@ class QuestionHomeView extends StatelessWidget {
           appBar: AppBar(
             title: Text(context.read<QuizAppConfiguration>().title),
             actions: [
+              if (state case AsyncData(value: final home))
+                IconButton(
+                  key: const ValueKey('question-search-button'),
+                  tooltip: localizations.questionSearchTitle,
+                  onPressed: () => _openSearch(context, home),
+                  icon: const Icon(Icons.search),
+                ),
               if (state case AsyncData(value: final home))
                 IconButton(
                   key: const ValueKey('answer-history-button'),
@@ -81,6 +89,13 @@ class QuestionHomeView extends StatelessWidget {
 
   void _openPractice(BuildContext context, PracticeLaunch launch) {
     AppNavigator.push<void>(context, QuestionPracticePage(launch: launch));
+  }
+
+  void _openSearch(BuildContext context, HomeData state) {
+    AppNavigator.push<void>(
+      context,
+      QuestionSearchPage(catalog: state.catalog),
+    );
   }
 
   void _openAnswerHistory(BuildContext context, HomeData state) {

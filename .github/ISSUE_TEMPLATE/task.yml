@@ -33,6 +33,7 @@ body:
         - label: packages/pm_questions_bank
         - label: packages/scs_enfermero_questions_bank
         - label: packages/quiz_persistence
+        - label: packages/quiz_search
         - label: tool / CI
   - type: textarea
     id: decisions

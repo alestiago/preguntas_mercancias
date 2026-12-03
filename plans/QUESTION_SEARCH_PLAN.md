@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 updated: 2026-12-03
 issue: none yet (open one per item once approved)
 ---
@@ -52,7 +52,9 @@ Non-goals (first version):
 | User-data database | [`QuizDatabase`](../packages/quiz_persistence/lib/src/database/quiz_database.dart) | Progress, attempts, exam results. Governed by ADR 0004. **The index does not go here** (§4.1) |
 | Web SQLite runtime | `apps/*/web/sqlite3.wasm` | Checked on 2026-12-03: it contains FTS5 with the `unicode61`, `remove_diacritics` and `trigram` tokenizers |
 | Native SQLite in `flutter test` | `sqlite3` 3.5.0 (SQLite 3.53.3) | Checked on 2026-12-03 with `NativeDatabase.memory()`: an FTS5 table with `unicode61 remove_diacritics 2`, prefix queries, `snippet()` and `bm25()` all work |
-| One-question practice | `PracticeLaunchFactory.singleQuestion` in [`practice_launch.dart`](../packages/quiz_app/lib/src/practice/practice_launch.dart) | What a tapped result opens |
+| One-question practice | `newSingleQuestionLaunch` in [`practice_launches.dart`](../packages/quiz_app/lib/src/practice/practice_launches.dart) | What a tapped result opens. The history already uses it |
+| Opening a database file | `openDatabaseFile()`, exported by [`package:quiz_persistence/database_file.dart`](../packages/quiz_persistence/lib/database_file.dart) | `QuestionSearchDatabase` opens its file through it, like `QuizDatabase` |
+| Test dependencies | `testAppDependencies` in [`quiz_app_test`](../packages/quiz_app_test/lib/src/test_app_dependencies.dart) | Gets a `FakeQuestionSearch` default, so no test changes when the store is added |
 
 ## 3. UX
 
@@ -65,7 +67,7 @@ Non-goals (first version):
 - **States:** "Preparando la búsqueda…" while the index is being built (first
   launch or new edition), a hint before typing, "Sin resultados" with the
   query, and an error with retry.
-- **Tap:** opens the question on its own (`singleQuestion`). Back returns to
+- **Tap:** opens the question on its own (`newSingleQuestionLaunch`). Back returns to
   the search with the query and scroll position kept.
 
 The copy is shared by every app, so it goes in `app_es.arb`.
@@ -75,7 +77,8 @@ The copy is shared by every app, so it goes in `app_es.arb`.
 ### 4.1 A separate, disposable database
 
 The index lives in its own Drift database, `QuestionSearchDatabase`, in its
-own file (`<storageName>_search`), not in `QuizDatabase`.
+own file (`<storageName>_search`) and its own package, `quiz_search`, not in
+`QuizDatabase` or `quiz_persistence`.
 
 - `QuizDatabase` holds user data, which ADR 0004 says must never be lost or
   recreated. The index holds nothing that cannot be rebuilt from the assets.
@@ -87,12 +90,13 @@ own file (`<storageName>_search`), not in `QuizDatabase`.
 - The cost: SQL cannot join search hits with progress tables. Phase 2 filters
   by progress in Dart, on the set of matching codes, which is cheap.
 
-This exception to ADR 0004 is recorded in a new ADR (S05).
+ADR 0004 already allows this kind of database (amended on 2026-12-03). S05
+records this one by name.
 
 ### 4.2 Schema
 
 Declared in a `.drift` file, with the `fts5` module enabled in
-`quiz_persistence/build.yaml` (`sql: { options: { modules: [fts5] } }`):
+`quiz_search/build.yaml` (`sql: { options: { modules: [fts5] } }`):
 
 ```sql
 CREATE VIRTUAL TABLE question_search USING fts5(
@@ -132,7 +136,6 @@ After the catalog loads, the app calls `ensureIndexed(bankId, catalog)`:
 Building runs in the background after home appears. Drift runs queries off the
 UI thread already (a background isolate on Android, a web worker on the web).
 The search screen shows "Preparando la búsqueda…" until the build finishes.
-The spike (S00) measures how long the build takes.
 
 ### 4.4 Queries
 
@@ -144,8 +147,9 @@ A pure query builder:
    `16/1987` becomes `16` and `1987`.
 2. Quotes each token and adds a prefix star: `"16"* "1987"*`, which FTS5
    combines with AND.
-3. Returns no query for empty input. A one-character token is allowed only for
-   a code (prefix queries on single letters match too much).
+3. Returns no query when every word has one character (prefix queries on
+   single letters match too much). One-character words next to longer ones
+   stay: `art 6`.
 
 The search runs:
 
@@ -169,9 +173,9 @@ so they never clash with question text. The S03 tests settle the final weights.
 
 | Piece | Package | Notes |
 | --- | --- | --- |
-| `QuestionSearch` interface, `QuestionSearchQuery`, `QuestionSearchHit` | `quiz_questions` | Pure Dart (ADR 0005). A hit carries the code, the highlighted spans and the rank, not a `Question` |
-| FTS5 query builder | `quiz_persistence` | Pure function. It is FTS5-specific, so it stays next to its only user |
-| `QuestionSearchDatabase`, `DriftQuestionSearch` | `quiz_persistence` | The public API exports the store, never the database (package rule) |
+| `QuestionSearch` interface, `QuestionSearchQuery`, `QuestionSearchResults`, `QuestionSearchHit`, `HighlightedText` | `quiz_search` | Done (S01). A hit carries the code and highlighted snippets, not a `Question` |
+| FTS5 query builder | `quiz_search` | Pure function, next to its only user |
+| `QuestionSearchDatabase`, `DriftQuestionSearch` | `quiz_search` | The public API exports the implementation, never the database. Opens its file with `openDatabaseFile()` from `package:quiz_persistence/database_file.dart` |
 | `FakeQuestionSearch` | `quiz_app_test` | Simple in-memory matching. Keeps the store contract (hits ordered, bank-scoped) |
 | `QuestionSearchBloc`, page, view, widgets | `quiz_app/lib/src/search/` | Feature-first layout |
 | Highlighted text widget | `ui_kit` | Generic `AppHighlightedText` with an `AppHighlightedTextStyle` and a story, if nothing in `ui_kit` covers it |
@@ -179,24 +183,38 @@ so they never clash with question text. The S03 tests settle the final weights.
 `AppDependencies.open` creates the search store from `storageName` and the
 bank id, and `close()` closes it.
 
+Why a package of its own (decided 2026-12-03):
+
+- It makes the line between user data and derived data physical.
+  `quiz_persistence` keeps "never recreate"; `quiz_search` holds only what can
+  be rebuilt.
+- `tool/regen.sh` dumps schemas only in packages with a `drift_schemas/`
+  directory, so the index stays out of migrations without configuration.
+- Search work doesn't touch the user-data schema, a shared hotspot.
+- The contract is not in `quiz_questions`: every package depends on it, so a
+  feature contract there would recheck the whole repo on each change, and its
+  only consumer, `quiz_app`, is Flutter anyway. Contract and implementation
+  share one package because only Drift and the test fake implement it.
+
 ## 5. Items
 
 | ID | Item | Done when |
 | --- | --- | --- |
-| S00 | **Spike: platforms and timings.** Prove FTS5 works with the app's Drift setup on an Android device and in the web build. `flutter test` is already confirmed (§2). Measure building the index and typical queries with 4,475 questions on a low-end Android device and in Chrome | Numbers in `docs/performance/question_search.md`. If any platform lacks FTS5, stop and revisit this plan |
-| S01 | Domain types and `QuestionSearch` interface in `quiz_questions`, plus `FakeQuestionSearch` in `quiz_app_test` | Types tested, analyzer clean |
-| S02 | `QuestionSearchDatabase`: schema, drop-and-rebuild upgrade, `ensureIndexed` with fingerprint | Tests: fresh build, no rebuild when unchanged, rebuild after a content change, two banks don't mix |
-| S03 | Query builder and `DriftQuestionSearch.search` | Tests: accents, case, prefixes, `16/1987`, quotes and operators typed by the user, empty and one-character input, code lookup, section filter, ranking order, paging |
-| S04 | Search feature in `quiz_app`: bloc (debounced with `restartable()`), page, entry point on home, strings, opening a result | Bloc and widget tests with the fake, a `QuizAppRobot` flow, before/after screenshots |
-| S05 | Records: ADR 0008 "The search index is a derived, disposable cache", a note in ADR 0004 that it covers user data only, `quiz_persistence` README and CLAUDE.md | Docs merged in the same change as S02 |
+| S00 | **Dropped 2026-12-03.** The product owner decided not to measure timings: Drift + FTS5 is assumed fast enough at this size. FTS5 support is already checked in the web runtime and in `flutter test` (§2). S04 checks it on Android by running the app | — |
+| S01 | **Done 2026-12-03.** `quiz_search` package with the `QuestionSearch` contract and its models. `FakeQuestionSearch` in `quiz_app_test` moves to S04, its first user | Types tested, analyzer clean |
+| S02 | **Done 2026-12-03.** `QuestionSearchDatabase` and `QuestionSearchIndex` in `quiz_search`: schema, drop-and-rebuild upgrade, `ensureIndexed` with fingerprint | Tests: fresh build, no rebuild when unchanged, rebuild after a content change, two banks don't mix |
+| S03 | **Done 2026-12-03.** Query builder (`fts5QueryFor`) and `DriftQuestionSearch.search` | Tests: accents, case, prefixes, `16/1987`, quotes and operators typed by the user, empty and one-character input, code lookup, section filter, ranking order, paging |
+| S04 | **Done 2026-12-03, except the Android check** (no device on the machine that built it; the web build was checked with `web_screenshot.sh --step`). `FakeQuestionSearch` in `quiz_app_test` (default in `testAppDependencies`) and the search feature in `quiz_app`: bloc (debounced with `restartable()`), page, entry point on home, strings, opening a result | Bloc and widget tests with the fake, a `QuizAppRobot` flow, before/after screenshots, and a search that works in the real app on Android and web |
+| S05 | **Done 2026-12-03, with S02.** Records: a decision-log entry (or ADR 0008) naming the search index as a derived database under ADR 0004, and the `quiz_persistence` README. ADR 0004, `quiz_persistence/CLAUDE.md` and `quiz_search/CLAUDE.md` already cover the rule (2026-12-03) | Docs merged in the same change as S02 |
 
-S01 and S00 can run in parallel. S02 and S03 depend on S00, and S04 on S01.
+Everything is done except checking the search on an Android device. After that, mark this plan `done` and move it to `archive/`.
 
 ## 6. Risks
 
-- **First-launch cost.** Inserting 4,475 rows into FTS5 should take well under
-  a few seconds, but S00 must measure it on a slow phone. If it's too slow,
-  ship a prebuilt index database as an asset, generated by `tool/regen.sh`.
+- **First-launch cost.** Building the index inserts 4,475 rows once per
+  edition, in the background. It is not measured (S00 was dropped). If it
+  ever feels slow on a real phone, ship a prebuilt index database as an
+  asset, generated by `tool/regen.sh`.
 - **Web storage.** The browser may evict the database. The fingerprint check
   then rebuilds the index on the next launch. No user data is at risk.
 - **Two copies in memory and on disk.** The catalog stays in memory and the

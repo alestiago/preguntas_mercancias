@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
-import 'package:drift_flutter/drift_flutter.dart';
 
+import 'open_database_file.dart';
 import 'quiz_database.steps.dart';
 
 part 'quiz_database.g.dart';
@@ -94,16 +94,7 @@ final class QuizDatabase extends _$QuizDatabase {
   ///
   /// Renaming it makes an app open an empty database, so users lose their
   /// progress. Apps that share a web origin need different names.
-  QuizDatabase.named(String name)
-    : super(
-        driftDatabase(
-          name: name,
-          web: DriftWebOptions(
-            sqlite3Wasm: Uri.parse('sqlite3.wasm'),
-            driftWorker: Uri.parse('drift_worker.js'),
-          ),
-        ),
-      );
+  QuizDatabase.named(String name) : super(openDatabaseFile(name));
 
   @override
   int get schemaVersion => 2;

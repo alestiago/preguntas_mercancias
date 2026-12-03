@@ -270,4 +270,21 @@
       }
     }
   }
+,
+  "questionSearchTitle": "Buscar preguntas",
+  "questionSearchFieldHint": "Palabras, norma o código",
+  "questionSearchClear": "Borrar la búsqueda",
+  "questionSearchPreparing": "Preparando la búsqueda…",
+  "questionSearchPreparationFailure": "No se pudo preparar la búsqueda.",
+  "questionSearchIdle": "Busca por palabras del enunciado o de las respuestas, por norma (por ejemplo, Ley 16/1987) o por código de pregunta.",
+  "questionSearchNoResults": "Ninguna pregunta contiene «{query}».",
+  "@questionSearchNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "questionSearchFailure": "No se pudo completar la búsqueda.",
+  "questionSearchLoadMore": "Cargar más"
 }

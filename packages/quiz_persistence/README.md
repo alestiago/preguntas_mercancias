@@ -111,9 +111,11 @@ To change the schema:
 
 ## Web runtime
 
-`QuizDatabase.named()` expects `sqlite3.wasm` and
-`drift_worker.js` at the web application root. The app currently supplies them
-under `apps/pm_app/web`; keep deployment output compatible with those URIs.
+Every database opens its file through `openDatabaseFile()`
+(`package:quiz_persistence/database_file.dart` for other packages), which expects
+`sqlite3.wasm` and `drift_worker.js` at the web application root. Each app
+supplies them in its `web/` directory, and `tool/verify.sh` checks that every
+app ships the same copies. Keep deployment output compatible with those URIs.
 
 ## Test and analyze
 

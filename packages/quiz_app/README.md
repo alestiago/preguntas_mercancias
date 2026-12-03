@@ -26,6 +26,7 @@ question-asset ownership, generation, and the full quality gate.
 | `lib/src/practice/` | Session configuration, eligibility policy, summaries, BLoC state transitions, and practice UI |
 | `lib/src/practice_summary/` | Completed simulacro/single-question summary |
 | `lib/src/history/` | History in two tabs: saved simulacros (reopen a result) and the bounded, incrementally expanded attempt history (one-question launch) |
+| `lib/src/search/` | Question search as you type (by code, prompt, answers or law), with a section filter; opens a result on its own. Backed by `QuestionSearch` from `quiz_search` |
 | `lib/src/settings/` | Answer-shuffle preference and progress reset |
 | `lib/src/questions/` | Adapter for loading the bank |
 | `lib/src/navigation/` | Central page-route construction |
@@ -33,8 +34,8 @@ question-asset ownership, generation, and the full quality gate.
 
 Pages create feature-specific BLoCs or Cubits. Application-scoped stores are
 injected and remain owned by `AppDependenciesOwner`; feature state objects must
-not close them. Tests replace those dependencies through the helpers under
-`test/helpers`.
+not close them. Tests replace those dependencies with `testAppDependencies`
+and the fakes of `quiz_app_test`.
 
 ## State and event conventions
 

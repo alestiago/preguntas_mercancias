@@ -7,7 +7,12 @@ wrong:
   bump `schemaVersion`, write an explicit forward migration from every
   supported version, keep user data, regenerate, and test both a fresh
   database and upgrades. Never fix a migration problem by recreating the
-  database.
+  database. The only exception is a database derived entirely from the
+  bundled assets (such as a search index), in its own file, as ADR 0004
+  describes. Never put user data in one.
+- **Opening a database**: always through `openDatabaseFile()`, so every
+  database shares the web runtime (`sqlite3.wasm`, `drift_worker.js`). Other
+  packages import it from `package:quiz_persistence/database_file.dart`.
 - **Generated code**: `lib/src/database/quiz_database.g.dart` is
   produced by `fvm dart run build_runner build`. Never edit it by hand.
 - **Schema dumps**: `drift_schemas/`, `*.steps.dart` and
@@ -19,7 +24,9 @@ wrong:
 - **`build_runner` says "Tried to delete from package not in the build"**: a file
   was renamed in a dependency. Delete `.dart_tool/build` and run it again.
 - **Public API**: `lib/quiz_persistence.dart` must not export the Drift database
-  or generated row types. The app uses stores and models only.
+  or generated row types. The app uses stores and models only. The second
+  entry point, `lib/database_file.dart`, exports `openDatabaseFile()` and
+  nothing else.
 - **Contracts are observable behavior**: watch streams emit the current value
   first, history is newest-first and bounded, and `recordAnswer` is one
   transaction. Fakes in `packages/quiz_app_test/lib/src/fakes/` must keep these contracts too.

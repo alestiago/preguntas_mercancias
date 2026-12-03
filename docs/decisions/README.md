@@ -10,7 +10,7 @@ in the same change.
 | [0001](0001-review-retry-semantics.md) | Accepted | Review retries remain open until a question is answered correctly |
 | [0002](0002-ever-correct-progress.md) | Accepted | A question is mastered after any persisted correct attempt |
 | [0003](0003-session-completion.md) | Accepted | Completion depends on the explicit session mode |
-| [0004](0004-persistence-versioning.md) | Accepted | Persisted data evolves through tested forward migrations |
+| [0004](0004-persistence-versioning.md) | Accepted | Persisted user data evolves through tested forward migrations |
 | [0005](0005-question-domain-boundaries.md) | Accepted | Pure question APIs are isolated from Flutter asset and persistence adapters |
 | [0006](0006-design-system.md) | Accepted | Shared components live in `ui_kit`, take widgets, and have a style and a story |
 | [0007](0007-one-app-many-products.md) | Accepted | Products are thin shells that configure one shared app |

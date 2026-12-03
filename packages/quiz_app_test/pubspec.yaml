@@ -22,6 +22,8 @@ dependencies:
     path: ../quiz_persistence
   quiz_questions:
     path: ../quiz_questions
+  quiz_search:
+    path: ../quiz_search
   ui_kit:
     path: ../ui_kit
 

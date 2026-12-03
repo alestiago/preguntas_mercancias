@@ -1,0 +1,20 @@
+-- The search index of every bank, derived from the bundled questions. It is
+-- dropped and rebuilt rather than migrated (ADR 0004).
+
+-- One row per question. `unicode61` with `remove_diacritics 2` ignores case
+-- and accents. Only code, prompt, answers and reference are searched.
+CREATE VIRTUAL TABLE question_search_entries USING fts5(
+  bank_id UNINDEXED,
+  code,
+  section UNINDEXED,
+  prompt,
+  answers,
+  reference,
+  tokenize = 'unicode61 remove_diacritics 2'
+);
+
+-- The fingerprint of the catalog each bank's rows were built from.
+CREATE TABLE question_search_bank_states (
+  bank_id TEXT NOT NULL PRIMARY KEY,
+  fingerprint TEXT NOT NULL
+);

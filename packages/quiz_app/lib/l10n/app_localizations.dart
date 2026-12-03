@@ -637,6 +637,60 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Página {current} de {total}'**
   String onboardingPageIndicatorSemantics(int current, int total);
+
+  /// No description provided for @questionSearchTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar preguntas'**
+  String get questionSearchTitle;
+
+  /// No description provided for @questionSearchFieldHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Palabras, norma o código'**
+  String get questionSearchFieldHint;
+
+  /// No description provided for @questionSearchClear.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar la búsqueda'**
+  String get questionSearchClear;
+
+  /// No description provided for @questionSearchPreparing.
+  ///
+  /// In es, this message translates to:
+  /// **'Preparando la búsqueda…'**
+  String get questionSearchPreparing;
+
+  /// No description provided for @questionSearchPreparationFailure.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo preparar la búsqueda.'**
+  String get questionSearchPreparationFailure;
+
+  /// No description provided for @questionSearchIdle.
+  ///
+  /// In es, this message translates to:
+  /// **'Busca por palabras del enunciado o de las respuestas, por norma (por ejemplo, Ley 16/1987) o por código de pregunta.'**
+  String get questionSearchIdle;
+
+  /// No description provided for @questionSearchNoResults.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguna pregunta contiene «{query}».'**
+  String questionSearchNoResults(String query);
+
+  /// No description provided for @questionSearchFailure.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo completar la búsqueda.'**
+  String get questionSearchFailure;
+
+  /// No description provided for @questionSearchLoadMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargar más'**
+  String get questionSearchLoadMore;
 }
 
 class _AppLocalizationsDelegate
