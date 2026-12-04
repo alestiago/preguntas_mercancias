@@ -3,7 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_test_kit/flutter_test_kit.dart';
-import 'package:quiz_app/src/practice/question_answer_presentation.dart';
+import 'package:quiz_app/src/practice/session/question_answer_presentation.dart';
 import 'package:quiz_app/src/practice/widgets/answer_feedback.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 

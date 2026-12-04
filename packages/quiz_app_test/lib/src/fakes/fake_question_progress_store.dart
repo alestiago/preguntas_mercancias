@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 
@@ -44,36 +45,25 @@ class FakeQuestionProgressStore implements QuestionProgressStore {
   }
 
   @override
-  Stream<QuestionProgressSnapshot> watchSnapshot() async* {
-    yield _snapshot;
-    yield* _controller.stream;
-  }
+  Stream<QuestionProgressSnapshot> watchSnapshot() =>
+      _watch(() => _snapshot, _controller.stream);
 
   @override
-  Future<QuestionAnswerHistoryPage> loadAnswerHistory({
+  Stream<ListPage<QuestionAnswerRecord>> watchAnswerHistory({
     required int limit,
-  }) async {
-    if (limit < 1) {
-      throw RangeError.range(limit, 1, null, 'limit');
-    }
-
-    final indexedAnswers = recordedAnswers.indexed.toList(growable: false)
-      ..sort((a, b) {
-        final timestampOrder = b.$2.answeredAt.compareTo(a.$2.answeredAt);
-        return timestampOrder != 0 ? timestampOrder : b.$1.compareTo(a.$1);
-      });
-    return QuestionAnswerHistoryPage(
-      answers: indexedAnswers.take(limit).map((entry) => entry.$2),
-      hasMore: indexedAnswers.length > limit,
-    );
-  }
-
-  @override
-  Stream<QuestionAnswerHistoryPage> watchAnswerHistory({
-    required int limit,
-  }) async* {
-    yield await loadAnswerHistory(limit: limit);
-    yield* _controller.stream.asyncMap((_) => loadAnswerHistory(limit: limit));
+  }) {
+    _checkLimit(limit);
+    return _watchRead(() {
+      final indexedAnswers = recordedAnswers.indexed.toList(growable: false)
+        ..sort((a, b) {
+          final timestampOrder = b.$2.answeredAt.compareTo(a.$2.answeredAt);
+          return timestampOrder != 0 ? timestampOrder : b.$1.compareTo(a.$1);
+        });
+      return ListPage(
+        items: indexedAnswers.take(limit).map((entry) => entry.$2),
+        hasMore: indexedAnswers.length > limit,
+      );
+    });
   }
 
   @override
@@ -86,35 +76,10 @@ class FakeQuestionProgressStore implements QuestionProgressStore {
       _replaceExamAttempt(examAttempt);
     }
 
-    final existing = _progressByQuestionCode[answer.questionCode];
-    if (existing == null) {
-      _progressByQuestionCode[answer.questionCode] = QuestionProgress(
-        questionCode: answer.questionCode,
-        section: answer.section,
-        lastSelectedOption: answer.selectedOption,
-        correctOption: answer.correctOption,
-        lastAnswerWasCorrect: answer.isCorrect,
-        attempts: 1,
-        correctAttempts: answer.isCorrect ? 1 : 0,
-        incorrectAttempts: answer.isCorrect ? 0 : 1,
-        firstAnsweredAt: answer.answeredAt,
-        lastAnsweredAt: answer.answeredAt,
-      );
-    } else {
-      _progressByQuestionCode[answer.questionCode] = QuestionProgress(
-        questionCode: answer.questionCode,
-        section: answer.section,
-        lastSelectedOption: answer.selectedOption,
-        correctOption: answer.correctOption,
-        lastAnswerWasCorrect: answer.isCorrect,
-        attempts: existing.attempts + 1,
-        correctAttempts: existing.correctAttempts + (answer.isCorrect ? 1 : 0),
-        incorrectAttempts:
-            existing.incorrectAttempts + (answer.isCorrect ? 0 : 1),
-        firstAnsweredAt: existing.firstAnsweredAt,
-        lastAnsweredAt: answer.answeredAt,
-      );
-    }
+    _progressByQuestionCode[answer.questionCode] = QuestionProgress.afterAnswer(
+      answer,
+      previous: _progressByQuestionCode[answer.questionCode],
+    );
 
     _controller.add(_snapshot);
   }
@@ -154,10 +119,8 @@ class FakeQuestionProgressStore implements QuestionProgressStore {
   Future<ExamAttemptRecord?> loadExamAttempt() async => examAttempt;
 
   @override
-  Stream<ExamAttemptRecord?> watchExamAttempt() async* {
-    yield examAttempt;
-    yield* _attemptController.stream;
-  }
+  Stream<ExamAttemptRecord?> watchExamAttempt() =>
+      _watch(() => examAttempt, _attemptController.stream);
 
   @override
   Future<void> discardExamAttempt(int id) async {
@@ -168,26 +131,19 @@ class FakeQuestionProgressStore implements QuestionProgressStore {
   }
 
   @override
-  Future<ExamResultHistoryPage> loadExamResults({required int limit}) async {
-    if (limit < 1) {
-      throw RangeError.range(limit, 1, null, 'limit');
-    }
-
-    final results = [for (final entry in recordedExamResults) entry.$1]
-      ..sort((a, b) {
-        final finishOrder = b.finishedAt.compareTo(a.finishedAt);
-        return finishOrder != 0 ? finishOrder : b.id.compareTo(a.id);
-      });
-    return ExamResultHistoryPage(
-      results: results.take(limit),
-      hasMore: results.length > limit,
-    );
-  }
-
-  @override
-  Stream<ExamResultHistoryPage> watchExamResults({required int limit}) async* {
-    yield await loadExamResults(limit: limit);
-    yield* _controller.stream.asyncMap((_) => loadExamResults(limit: limit));
+  Stream<ListPage<ExamResultRecord>> watchExamResults({required int limit}) {
+    _checkLimit(limit);
+    return _watchRead(() {
+      final results = [for (final entry in recordedExamResults) entry.$1]
+        ..sort((a, b) {
+          final finishOrder = b.finishedAt.compareTo(a.finishedAt);
+          return finishOrder != 0 ? finishOrder : b.id.compareTo(a.id);
+        });
+      return ListPage(
+        items: results.take(limit),
+        hasMore: results.length > limit,
+      );
+    });
   }
 
   @override
@@ -234,6 +190,31 @@ class FakeQuestionProgressStore implements QuestionProgressStore {
     closeCallCount += 1;
     unawaited(_attemptController.close());
     return _controller.close();
+  }
+
+  /// Emits [current] on listen, then [changes]. It listens to [changes] at
+  /// once, as the store's own streams do, so no change is missed.
+  static Stream<T> _watch<T>(T Function() current, Stream<T> changes) {
+    return Stream.multi((listener) {
+      listener.add(current());
+      final subscription = changes.listen(
+        listener.add,
+        onError: listener.addError,
+        onDone: listener.close,
+      );
+      listener.onCancel = subscription.cancel;
+    });
+  }
+
+  /// Emits [read] on listen, then again after every change, with the errors
+  /// of [emitSnapshotError].
+  Stream<T> _watchRead<T>(T Function() read) =>
+      _watch(read, _controller.stream.map((_) => read()));
+
+  static void _checkLimit(int limit) {
+    if (limit < 1) {
+      throw RangeError.range(limit, 1, null, 'limit');
+    }
   }
 
   QuestionProgressSnapshot get _snapshot {

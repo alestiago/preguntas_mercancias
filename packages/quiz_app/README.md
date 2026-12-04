@@ -20,18 +20,17 @@ question-asset ownership, generation, and the full quality gate.
 | `lib/quiz_app.dart` | Public API for products |
 | `lib/component_library.dart` | Widgets shown in Widgetbook |
 | `lib/src/app/quiz_app_configuration.dart` | Everything that differs between products |
-| `lib/src/app/` | Composition, dependency lifetime, and app-wide widgets built on `ui_kit` |
+| `lib/src/app/` | Composition, dependency lifetime, and loading the bank's assets |
+| `lib/src/shared/` | Helpers several features use: state helpers (`state/`), widgets (`widgets/`), exam settings text and time formatting |
 | `lib/src/onboarding/` | First-launch onboarding pages and the gate that picks onboarding or home |
 | `lib/src/home/` | Catalog summary and practice entry points |
-| `lib/src/practice/` | Session configuration, eligibility policy, summaries, BLoC state transitions, and practice UI |
-| `lib/src/practice_summary/` | Completed simulacro/single-question summary |
+| `lib/src/practice/` | Practice and simulacro sessions: the model (`session/`), how a session starts (`launch/`), its result and summary page (`summary/`), the BLoC and the UI |
 | `lib/src/simulacro_setup/` | Chooses the next simulacro: the official exam (locked), a preset or, from a search, all its matches (ADR 0008) |
 | `lib/src/exam_attempts/` | The simulacro in progress: its card (home, setup, history), continuing and discarding it, and asking before another replaces it (ADR 0009) |
 | `lib/src/exam_presets/` | Simulacro presets: the list in settings and the editor shared with the setup screen |
 | `lib/src/history/` | History in two tabs: saved simulacros (reopen a result, with the settings it had) and the bounded, incrementally expanded attempt history (one-question launch) |
 | `lib/src/search/` | Question search as you type (by code, prompt, answers or law), with a section filter; opens a result on its own, or starts a simulacro of every match. Backed by `QuestionSearch` from `quiz_search` |
 | `lib/src/settings/` | Answer-shuffle preference, simulacro presets entry and progress reset |
-| `lib/src/questions/` | Adapter for loading the bank |
 | `lib/src/navigation/` | Central page-route construction |
 | `lib/l10n/` | Spanish ARB source and generated localization classes |
 
@@ -41,6 +40,15 @@ not close them. Tests replace those dependencies with `testAppDependencies`
 and the fakes of `quiz_app_test`.
 
 ## State and event conventions
+
+- A feature keeps its Blocs in `bloc/` and its Cubits in `cubit/`. Helpers
+  that more than one feature uses go in `lib/src/shared/`, not `app/`, which
+  holds only composition.
+- Loading, failure and data states use `AsyncState` (`dart_kit`), and views
+  show them with `AsyncStateView`. An empty list is data, not its own state.
+- Shared state helpers live in `lib/src/shared/state/`: `PagedListCubit` for a
+  list watched a page at a time, `StreamWatching` for a Cubit that follows one
+  stream, and `ActionCubit` for one-shot actions such as a save or a reset.
 
 - Session kind and completion behavior come from `PracticeSessionConfig`; do
   not add another boolean mode flag.

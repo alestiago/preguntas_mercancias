@@ -16,15 +16,3 @@ final class HomeStarted extends HomeReadRequested {
 final class HomeRetried extends HomeReadRequested {
   const HomeRetried();
 }
-
-final class _HomeProgressSnapshotChanged extends HomeEvent {
-  const _HomeProgressSnapshotChanged(this.progressSnapshot);
-
-  final QuestionProgressSnapshot progressSnapshot;
-}
-
-final class _HomeProgressObservationFailed extends HomeEvent {
-  const _HomeProgressObservationFailed(this.error);
-
-  final Object error;
-}

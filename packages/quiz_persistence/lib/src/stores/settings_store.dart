@@ -5,13 +5,9 @@
 /// creates a store owns it and must call [close] after all consumers have
 /// stopped listening; injected feature state objects must not close the store.
 abstract interface class SettingsStore {
-  /// Loads the current answer-shuffle preference.
-  ///
-  /// Implementations return their documented default when no value was saved.
-  Future<bool> loadAnswerShuffleEnabled();
-
-  /// Emits the current value on subscription, then successful writes made
-  /// through this store instance.
+  /// Emits the current answer-shuffle preference on subscription, then
+  /// successful writes made through this store instance. Without a saved
+  /// value, it emits the implementation's documented default.
   ///
   /// Read and write failures are emitted or returned as errors. Changes made
   /// outside this store instance are not observed automatically.

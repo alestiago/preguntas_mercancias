@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quiz_app/src/shared/state/action_cubit.dart';
 import 'package:quiz_app/src/exam_presets/cubit/exam_preset_editor_cubit.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
@@ -26,7 +27,7 @@ void main() {
   test('creates a preset with a custom id', () async {
     final cubit = build();
 
-    await cubit.save(
+    final saved = await cubit.save(
       name: 'Mía',
       questionCount: 15,
       feedback: const ImmediateExamFeedback(),
@@ -38,8 +39,8 @@ void main() {
       questionCount: 15,
       feedback: ImmediateExamFeedback(),
     );
-    expect(cubit.state.status, ExamPresetEditorStatus.saved);
-    expect(cubit.state.savedPreset, created);
+    expect(saved, created);
+    expect(cubit.state, ActionStatus.success);
     expect(store.presets, [_long, created]);
   });
 
@@ -58,18 +59,15 @@ void main() {
   test('deletes the preset being edited', () async {
     final cubit = build(preset: _long);
 
-    await cubit.delete();
-
-    expect(cubit.state.status, ExamPresetEditorStatus.deleted);
+    expect(await cubit.delete(), isTrue);
     expect(store.presets, isEmpty);
   });
 
   test('a new preset has nothing to delete', () async {
     final cubit = build();
 
-    await cubit.delete();
-
-    expect(cubit.state.status, ExamPresetEditorStatus.editing);
+    expect(await cubit.delete(), isFalse);
+    expect(cubit.state, ActionStatus.idle);
     expect(store.presets, [_long]);
   });
 
@@ -77,13 +75,14 @@ void main() {
     final cubit = build(preset: _long);
     store.writeError = StateError('Write failed.');
 
-    await cubit.save(
+    final saved = await cubit.save(
       name: 'Largo',
       questionCount: 80,
       feedback: const EndOfExamFeedback(),
     );
 
-    expect(cubit.state.status, ExamPresetEditorStatus.failure);
+    expect(saved, isNull);
+    expect(cubit.state, ActionStatus.failure);
     expect(store.presets, [_long]);
   });
 }

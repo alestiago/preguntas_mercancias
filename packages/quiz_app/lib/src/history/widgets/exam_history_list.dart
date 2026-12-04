@@ -3,8 +3,9 @@ import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
-import '../../practice/format_elapsed_time.dart';
-import '../exam_result_settings_view.dart';
+import '../../shared/exam_settings.dart';
+import '../../shared/format_elapsed_time.dart';
+import '../../shared/widgets/load_more_button.dart';
 import '../history_date_time_format.dart';
 import 'exam_score_trend.dart';
 
@@ -84,20 +85,11 @@ class ExamHistoryList extends StatelessWidget {
         ),
         if (hasMore)
           SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Center(
-                child: isLoadingMore
-                    ? const AppLoadingIndicator()
-                    : AppButton(
-                        key: const ValueKey('exam-history-load-more'),
-                        kind: AppButtonKind.secondary,
-                        onPressed: onLoadMore,
-                        child: Text(
-                          AppLocalizations.of(context).answerHistoryLoadMore,
-                        ),
-                      ),
-              ),
+            child: LoadMoreButton(
+              key: const ValueKey('exam-history-load-more'),
+              isLoading: isLoadingMore,
+              onPressed: onLoadMore,
+              label: Text(AppLocalizations.of(context).answerHistoryLoadMore),
             ),
           ),
       ],

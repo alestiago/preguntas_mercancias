@@ -248,6 +248,13 @@ void main() {
     // The simulacro stays open, now with its incorrect answer only.
     expect(find.text(first.prompt), findsNothing);
     expect(find.text(second.prompt), findsOneWidget);
+
+    // The filter survives a visit to the other tab.
+    await robot.showExamHistory();
+    await robot.showAnswerHistory();
+
+    expect(find.text(first.prompt), findsNothing);
+    expect(find.text(second.prompt), findsOneWidget);
   });
 
   group('simulacros tab', () {

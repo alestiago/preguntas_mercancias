@@ -5,17 +5,17 @@ import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../app/quiz_app_configuration.dart';
-import '../../app/widgets/load_failure_panel.dart';
 import '../../exam_attempts/widgets/pending_simulacro_card.dart';
 import '../../history/history_page.dart';
 import '../../navigation/app_navigator.dart';
-import '../../practice/practice_launch.dart';
+import '../../practice/launch/practice_launch.dart';
 import '../../practice/practice_page.dart';
-import '../../practice/practice_session_config.dart';
+import '../../practice/session/practice_session_config.dart';
 import '../../search/question_search_page.dart';
 import '../../settings/bloc/settings_bloc.dart';
-import '../../simulacro_setup/simulacro_setup_page.dart';
 import '../../settings/settings_page.dart';
+import '../../shared/widgets/async_state_view.dart';
+import '../../simulacro_setup/simulacro_setup_page.dart';
 import '../bloc/home_bloc.dart';
 import '../widgets/home_progress_summary.dart';
 
@@ -56,15 +56,11 @@ class QuestionHomeView extends StatelessWidget {
             ],
           ),
           body: SafeArea(
-            child: switch (state) {
-              AsyncLoading() => const AppLoadingIndicator(),
-              AsyncFailure() => LoadFailurePanel(
-                message: Text(localizations.homeLoadFailure),
-                onRetry: () {
-                  context.read<HomeBloc>().add(const HomeRetried());
-                },
-              ),
-              AsyncData(value: final home) => _HomeContent(
+            child: AsyncStateView(
+              state: state,
+              failureMessage: Text(localizations.homeLoadFailure),
+              onRetry: () => context.read<HomeBloc>().add(const HomeRetried()),
+              builder: (context, home) => _HomeContent(
                 state: home,
                 onStartSimulacroPractice: () =>
                     _openSimulacroPractice(context, home),
@@ -72,7 +68,7 @@ class QuestionHomeView extends StatelessWidget {
                 onStartPendingPractice: () =>
                     _openPendingPractice(context, home),
               ),
-            },
+            ),
           ),
         );
       },

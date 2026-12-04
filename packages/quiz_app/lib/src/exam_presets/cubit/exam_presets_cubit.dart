@@ -1,29 +1,26 @@
-import 'dart:async';
-
 import 'package:bloc/bloc.dart';
 import 'package:dart_kit/dart_kit.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 
+import '../../shared/state/stream_watching.dart';
+
 /// Watches the simulacro presets, and restores the default ones.
-final class ExamPresetsCubit extends Cubit<AsyncState<ExamPresetList>> {
+final class ExamPresetsCubit extends Cubit<AsyncState<ExamPresetList>>
+    with StreamWatching {
   ExamPresetsCubit({required this.examPresetStore})
     : super(const AsyncState.loading());
 
   final ExamPresetStore examPresetStore;
-  StreamSubscription<ExamPresetList>? _subscription;
 
   /// Starts watching the presets, again after a failure.
   void watch() {
-    unawaited(_subscription?.cancel());
     if (state is! AsyncLoading<ExamPresetList>) {
       emit(const AsyncState.loading());
     }
-    _subscription = examPresetStore.watchPresets().listen(
-      (list) => emit(AsyncState.data(list)),
-      onError: (Object error, StackTrace stackTrace) {
-        addError(error, stackTrace);
-        emit(AsyncState.failure(error));
-      },
+    listenTo(
+      examPresetStore.watchPresets(),
+      onData: (list) => emit(AsyncState.data(list)),
+      onError: (error) => emit(AsyncState.failure(error)),
     );
   }
 
@@ -36,11 +33,5 @@ final class ExamPresetsCubit extends Cubit<AsyncState<ExamPresetList>> {
       addError(error, stackTrace);
       return false;
     }
-  }
-
-  @override
-  Future<void> close() async {
-    await _subscription?.cancel();
-    return super.close();
   }
 }

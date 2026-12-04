@@ -98,7 +98,7 @@ void main() {
             .value,
         isFalse,
       );
-      expect(await settingsStore.loadAnswerShuffleEnabled(), isFalse);
+      expect(await settingsStore.watchAnswerShuffleEnabled().first, isFalse);
 
       await tester.tap(find.text('Aleatorización inteligente de respuestas'));
       await tester.pumpAndSettle();
@@ -114,7 +114,7 @@ void main() {
             .value,
         isTrue,
       );
-      expect(await settingsStore.loadAnswerShuffleEnabled(), isTrue);
+      expect(await settingsStore.watchAnswerShuffleEnabled().first, isTrue);
 
       await tester.tap(find.byKey(const ValueKey('reset-progress-tile')));
       await tester.pumpAndSettle();

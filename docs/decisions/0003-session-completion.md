@@ -43,8 +43,8 @@ requires confirmation; leaving an unanswered one does not.
 
 ## Related code
 
-- [`packages/quiz_app/lib/src/practice/practice_session_config.dart`](../../packages/quiz_app/lib/src/practice/practice_session_config.dart)
-- [`packages/quiz_app/lib/src/practice/practice_session.dart`](../../packages/quiz_app/lib/src/practice/practice_session.dart)
+- [`packages/quiz_app/lib/src/practice/session/practice_session_config.dart`](../../packages/quiz_app/lib/src/practice/session/practice_session_config.dart)
+- [`packages/quiz_app/lib/src/practice/session/practice_session.dart`](../../packages/quiz_app/lib/src/practice/session/practice_session.dart)
 - [`packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart`](../../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart)
-- [`packages/quiz_app/lib/src/practice/session_question_source.dart`](../../packages/quiz_app/lib/src/practice/session_question_source.dart)
-- [`packages/quiz_app/lib/src/practice_summary/`](../../packages/quiz_app/lib/src/practice_summary/)
+- [`packages/quiz_app/lib/src/practice/session/session_question_source.dart`](../../packages/quiz_app/lib/src/practice/session/session_question_source.dart)
+- [`packages/quiz_app/lib/src/practice/summary/`](../../packages/quiz_app/lib/src/practice/summary/)

@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/practice/bloc/practice_bloc.dart';
-import 'package:quiz_app/src/practice/practice_session.dart';
-import 'package:quiz_app/src/practice/practice_session_config.dart';
-import 'package:quiz_app/src/practice/session_answers.dart';
+import 'package:quiz_app/src/practice/session/practice_session.dart';
+import 'package:quiz_app/src/practice/session/practice_session_config.dart';
+import 'package:quiz_app/src/practice/session/session_answers.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';

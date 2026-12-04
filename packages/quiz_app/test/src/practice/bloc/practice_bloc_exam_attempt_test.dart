@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/practice/bloc/practice_bloc.dart';
-import 'package:quiz_app/src/practice/practice_launch.dart';
-import 'package:quiz_app/src/practice/practice_session_clock.dart';
+import 'package:quiz_app/src/practice/launch/practice_launch.dart';
+import 'package:quiz_app/src/practice/session/practice_session_clock.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 

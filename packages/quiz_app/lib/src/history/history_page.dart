@@ -3,8 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
-import 'bloc/answer_history_bloc.dart';
-import 'bloc/exam_history_bloc.dart';
+import 'answer_history.dart';
 import 'view/history_view.dart';
 
 /// The history: saved simulacros and every answer, in two tabs.
@@ -15,17 +14,18 @@ class HistoryPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final store = context.read<QuestionProgressStore>();
     return MultiBlocProvider(
       providers: [
         BlocProvider(
-          create: (context) => ExamHistoryBloc(
-            questionProgressStore: context.read<QuestionProgressStore>(),
+          create: (_) => ExamHistoryCubit(
+            watch: (limit) => store.watchExamResults(limit: limit),
           ),
         ),
         BlocProvider(
-          create: (context) => AnswerHistoryBloc(
-            questionProgressStore: context.read<QuestionProgressStore>(),
-            catalog: catalog,
+          create: (_) => AnswerHistoryCubit(
+            watch: (limit) => watchAnswerHistory(store, catalog, limit: limit),
+            pageSize: 100,
           ),
         ),
       ],

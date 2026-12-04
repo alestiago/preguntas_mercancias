@@ -16,9 +16,9 @@ import 'package:meta/meta.dart';
 /// Two states are equal only if their type arguments are too, so
 /// `AsyncLoading<int>()` is not equal to `AsyncLoading<String>()`.
 ///
-/// Use it for a state that has exactly these three cases. A state with more,
-/// such as an empty result or fields shared by every case, is clearer as its
-/// own sealed class.
+/// Use it for a state that has these three cases. An empty result is data,
+/// such as an empty list. A state with more cases, or with fields shared by
+/// every case, is clearer as its own sealed class.
 @immutable
 sealed class AsyncState<T> extends Equatable {
   const AsyncState();

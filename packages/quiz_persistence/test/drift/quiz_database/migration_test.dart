@@ -89,8 +89,8 @@ void main() {
     final store = DriftQuestionProgressStore(database, bankId: 'bank');
     addTearDown(store.close);
 
-    final history = await store.loadAnswerHistory(limit: 10);
-    expect(history.answers, [
+    final history = await store.watchAnswerHistory(limit: 10).first;
+    expect(history.items, [
       QuestionAnswerRecord(
         questionCode: '1A01001',
         section: '1A',
@@ -103,7 +103,7 @@ void main() {
     expect(progress.attempts, 1);
     expect(progress.incorrectAttempts, 1);
     expect(progress.lastAnsweredAt, answeredAt);
-    expect((await store.loadExamResults(limit: 10)).results, isEmpty);
+    expect((await store.watchExamResults(limit: 10).first).items, isEmpty);
   });
 
   test(
@@ -160,7 +160,8 @@ void main() {
       final store = DriftQuestionProgressStore(database, bankId: 'bank');
       addTearDown(store.close);
 
-      final result = (await store.loadExamResults(limit: 10)).results.single;
+      final result =
+          (await store.watchExamResults(limit: 10).first).items.single;
       expect(result.examId, 'simulacro');
       expect(result.finishedAt, finishedAt);
       expect(result.scoreRatio, 0.5);

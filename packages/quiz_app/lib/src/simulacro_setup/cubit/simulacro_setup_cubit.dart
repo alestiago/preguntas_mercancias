@@ -1,23 +1,22 @@
-import 'dart:async';
-
 import 'package:bloc/bloc.dart';
+import 'package:dart_kit/dart_kit.dart';
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
+import '../../shared/state/stream_watching.dart';
 import '../simulacro_option.dart';
-
-part 'simulacro_setup_state.dart';
 
 /// The choices of the simulacro setup screen: the official exam, the user's
 /// presets and, for a search, all its matches (ADR 0008).
-final class SimulacroSetupCubit extends Cubit<SimulacroSetupState> {
+final class SimulacroSetupCubit extends Cubit<AsyncState<SimulacroChoices>>
+    with StreamWatching {
   SimulacroSetupCubit({
     required this.examPresetStore,
     required this.officialExam,
     this.matchCount,
-  }) : super(const SimulacroSetupLoading());
+  }) : super(const AsyncState.loading());
 
   final ExamPresetStore examPresetStore;
   final ExamSpecification officialExam;
@@ -26,33 +25,33 @@ final class SimulacroSetupCubit extends Cubit<SimulacroSetupState> {
   /// from the whole bank. Choices that ask for more are disabled.
   final int? matchCount;
 
-  StreamSubscription<ExamPresetList>? _subscription;
-
   /// The choice the user made, kept when the presets change. It may name a
   /// preset that isn't listed yet, such as one just created.
   String? _chosenId;
 
   /// Starts watching the presets, again after a failure.
   void watch() {
-    unawaited(_subscription?.cancel());
-    if (state is! SimulacroSetupLoading) {
-      emit(const SimulacroSetupLoading());
+    if (state is! AsyncLoading<SimulacroChoices>) {
+      emit(const AsyncState.loading());
     }
-    _subscription = examPresetStore.watchPresets().listen(
-      (list) => emit(_readyState(list.presets, lastUsedId: list.lastUsedId)),
-      onError: (Object error, StackTrace stackTrace) {
-        addError(error, stackTrace);
-        emit(SimulacroSetupFailure(error));
-      },
+    listenTo(
+      examPresetStore.watchPresets(),
+      onData: (list) => emit(
+        AsyncState.data(_choices(list.presets, lastUsedId: list.lastUsedId)),
+      ),
+      onError: (error) => emit(AsyncState.failure(error)),
     );
   }
 
   /// Chooses the option [id]. An option that isn't available is ignored.
   void select(String id) {
     _chosenId = id;
-    final current = state;
-    if (current is SimulacroSetupReady) {
-      emit(_readyState(current.presets, lastUsedId: current.lastUsedId));
+    if (state.valueOrNull case final current?) {
+      emit(
+        AsyncState.data(
+          _choices(current.presets, lastUsedId: current.lastUsedId),
+        ),
+      );
     }
   }
 
@@ -69,7 +68,7 @@ final class SimulacroSetupCubit extends Cubit<SimulacroSetupState> {
     }
   }
 
-  SimulacroSetupReady _readyState(
+  SimulacroChoices _choices(
     List<ExamPreset> presets, {
     required String? lastUsedId,
   }) {
@@ -101,17 +100,41 @@ final class SimulacroSetupCubit extends Cubit<SimulacroSetupState> {
       ...available,
     ].firstWhere((id) => available.contains(id), orElse: () => null);
 
-    return SimulacroSetupReady(
+    return SimulacroChoices(
       options: options,
       selectedId: selectedId,
       presets: presets,
       lastUsedId: lastUsedId,
     );
   }
+}
+
+/// The options of the setup, and the one chosen.
+@immutable
+final class SimulacroChoices extends Equatable {
+  SimulacroChoices({
+    required Iterable<SimulacroOption> options,
+    required this.selectedId,
+    required Iterable<ExamPreset> presets,
+    required this.lastUsedId,
+  }) : options = List.unmodifiable(options),
+       presets = List.unmodifiable(presets);
+
+  /// In the order they are shown: the official exam first.
+  final List<SimulacroOption> options;
+
+  /// The chosen option, or null when none is available.
+  final String? selectedId;
+
+  /// The saved presets the options came from.
+  final List<ExamPreset> presets;
+
+  /// The saved id of the last exam or preset started.
+  final String? lastUsedId;
+
+  SimulacroOption? get selectedOption =>
+      options.where((option) => option.id == selectedId).firstOrNull;
 
   @override
-  Future<void> close() async {
-    await _subscription?.cancel();
-    return super.close();
-  }
+  List<Object?> get props => [options, selectedId, presets, lastUsedId];
 }

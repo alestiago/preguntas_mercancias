@@ -14,13 +14,13 @@ void main() {
     tearDown(() => store.close());
 
     test('defaults answer shuffle to enabled', () async {
-      expect(await store.loadAnswerShuffleEnabled(), isTrue);
+      expect(await store.watchAnswerShuffleEnabled().first, isTrue);
     });
 
     test('persists answer shuffle preference', () async {
       await store.setAnswerShuffleEnabled(false);
 
-      expect(await store.loadAnswerShuffleEnabled(), isFalse);
+      expect(await store.watchAnswerShuffleEnabled().first, isFalse);
     });
 
     test('emits updates to watchers', () async {
@@ -69,7 +69,7 @@ void main() {
       await pumpEventQueue();
 
       expect(values, [true]);
-      expect(await failingStore.loadAnswerShuffleEnabled(), isTrue);
+      expect(await failingStore.watchAnswerShuffleEnabled().first, isTrue);
     });
 
     group('onboarding completed', () {
@@ -104,7 +104,7 @@ void main() {
       test('does not affect the answer shuffle preference', () async {
         await store.setOnboardingCompleted(true);
 
-        expect(await store.loadAnswerShuffleEnabled(), isTrue);
+        expect(await store.watchAnswerShuffleEnabled().first, isTrue);
       });
     });
 

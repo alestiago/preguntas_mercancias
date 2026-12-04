@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quiz_app/src/practice/practice_question_policy.dart';
+import 'package:quiz_app/src/practice/session/practice_question_policy.dart';
 import 'package:quiz_app/src/practice/widgets/session_question_status_badge.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';

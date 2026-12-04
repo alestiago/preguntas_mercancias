@@ -10,7 +10,7 @@ packages/*/test/drift/*/generated/** linguist-generated=true
 **/lib/l10n/app_localizations*.dart linguist-generated=true
 
 # Archival upstream copy of the question bank. Nothing reads it.
-pm_260326/** linguist-vendored=true
+packages/*_questions_bank/upstream/** linguist-vendored=true
 
 # Keep shell scripts executable-friendly on every platform.
 *.sh text eol=lf

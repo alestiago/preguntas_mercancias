@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quiz_app/src/history/bloc/answer_history_bloc.dart';
+import 'package:quiz_app/src/history/answer_history.dart';
 import 'package:quiz_app/src/history/widgets/answer_history_list.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';

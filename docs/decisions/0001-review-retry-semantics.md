@@ -41,6 +41,6 @@ back/forward navigation and summaries.
 ## Related code
 
 - [`packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart`](../../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart)
-- [`packages/quiz_app/lib/src/practice/session_answers.dart`](../../packages/quiz_app/lib/src/practice/session_answers.dart)
-- [`packages/quiz_app/lib/src/practice/practice_question_policy.dart`](../../packages/quiz_app/lib/src/practice/practice_question_policy.dart)
+- [`packages/quiz_app/lib/src/practice/session/session_answers.dart`](../../packages/quiz_app/lib/src/practice/session/session_answers.dart)
+- [`packages/quiz_app/lib/src/practice/session/practice_question_policy.dart`](../../packages/quiz_app/lib/src/practice/session/practice_question_policy.dart)
 - [`packages/quiz_app/test/src/practice/bloc/practice_bloc_test.dart`](../../packages/quiz_app/test/src/practice/bloc/practice_bloc_test.dart)

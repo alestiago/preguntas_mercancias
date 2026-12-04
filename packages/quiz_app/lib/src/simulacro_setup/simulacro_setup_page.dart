@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
@@ -8,17 +9,17 @@ import 'package:ui_kit/ui_kit.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
-import '../app/widgets/load_failure_panel.dart';
 import '../exam_attempts/exam_attempt_actions.dart';
 import '../exam_attempts/widgets/pending_simulacro_card.dart';
 import '../exam_presets/exam_preset_editor_page.dart';
-import '../exam_presets/exam_settings_text.dart';
 import '../navigation/app_navigator.dart';
-import '../practice/practice_launch.dart';
+import '../practice/launch/practice_launch.dart';
+import '../practice/launch/simulacro_origin.dart';
 import '../practice/practice_page.dart';
-import '../practice/simulacro_origin.dart';
-import '../practice_summary/practice_summary_page.dart';
+import '../practice/summary/practice_summary_page.dart';
 import '../settings/bloc/settings_bloc.dart';
+import '../shared/exam_settings.dart';
+import '../shared/widgets/async_state_view.dart';
 import 'cubit/simulacro_setup_cubit.dart';
 import 'searched_questions.dart';
 import 'simulacro_option.dart';
@@ -67,19 +68,17 @@ class _SimulacroSetupView extends StatelessWidget {
     return Scaffold(
       appBar: AppTopBar(title: Text(localizations.simulacroSetupTitle)),
       body: SafeArea(
-        child: BlocBuilder<SimulacroSetupCubit, SimulacroSetupState>(
-          builder: (context, state) => switch (state) {
-            SimulacroSetupLoading() => const AppLoadingIndicator(),
-            SimulacroSetupFailure() => LoadFailurePanel(
-              message: Text(localizations.examPresetsLoadFailure),
-              onRetry: () => context.read<SimulacroSetupCubit>().watch(),
-            ),
-            final SimulacroSetupReady ready => _SimulacroSetupContent(
-              state: ready,
+        child: BlocBuilder<SimulacroSetupCubit, AsyncState<SimulacroChoices>>(
+          builder: (context, state) => AsyncStateView(
+            state: state,
+            failureMessage: Text(localizations.examPresetsLoadFailure),
+            onRetry: context.read<SimulacroSetupCubit>().watch,
+            builder: (context, choices) => _SimulacroSetupContent(
+              state: choices,
               page: page,
               onStart: (option) => _start(context, option),
             ),
-          },
+          ),
         ),
       ),
     );
@@ -128,7 +127,7 @@ class _SimulacroSetupContent extends StatelessWidget {
     required this.onStart,
   });
 
-  final SimulacroSetupReady state;
+  final SimulacroChoices state;
   final SimulacroSetupPage page;
   final ValueChanged<SimulacroOption> onStart;
 

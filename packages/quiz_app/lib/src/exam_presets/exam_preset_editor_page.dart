@@ -7,6 +7,7 @@ import 'package:ui_kit/ui_kit.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../navigation/app_navigator.dart';
+import '../shared/state/action_cubit.dart';
 import 'cubit/exam_preset_editor_cubit.dart';
 
 /// Creates a simulacro preset, or edits or deletes [preset].
@@ -91,22 +92,12 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
     final localizations = AppLocalizations.of(context);
     final preset = widget.preset;
 
-    return BlocConsumer<ExamPresetEditorCubit, ExamPresetEditorState>(
-      listener: (context, state) {
-        switch (state.status) {
-          case ExamPresetEditorStatus.saved:
-            AppNavigator.pop(context, state.savedPreset);
-          case ExamPresetEditorStatus.deleted:
-            AppNavigator.pop(context);
-          case ExamPresetEditorStatus.failure:
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(localizations.examPresetsWriteFailure)),
-            );
-          case ExamPresetEditorStatus.editing || ExamPresetEditorStatus.saving:
-            break;
-        }
-      },
-      builder: (context, state) => Scaffold(
+    return BlocConsumer<ExamPresetEditorCubit, ActionStatus>(
+      listenWhen: (_, status) => status == ActionStatus.failure,
+      listener: (context, _) => ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(localizations.examPresetsWriteFailure)),
+      ),
+      builder: (context, status) => Scaffold(
         appBar: AppTopBar(
           title: Text(
             preset == null
@@ -118,7 +109,7 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
               IconButton(
                 key: const ValueKey('exam-preset-delete-button'),
                 tooltip: localizations.examPresetDelete,
-                onPressed: state.isBusy
+                onPressed: status == ActionStatus.inProgress
                     ? null
                     : () => _confirmDelete(context, preset),
                 icon: const Icon(Icons.delete_outline),
@@ -179,7 +170,9 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
                   const SizedBox(height: AppSpacing.space28),
                   AppButton(
                     key: const ValueKey('exam-preset-save-button'),
-                    onPressed: state.isBusy ? null : () => _save(context),
+                    onPressed: status == ActionStatus.inProgress
+                        ? null
+                        : () => _save(context),
                     child: Text(localizations.examPresetSave),
                   ),
                 ],
@@ -197,13 +190,13 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
     return count == null ? null : localizations.examQuestionCount(count);
   }
 
-  void _save(BuildContext context) {
+  Future<void> _save(BuildContext context) async {
     final count = _questionCount;
     if (!_formKey.currentState!.validate() || count == null) {
       return;
     }
     final typedName = _nameController.text.trim();
-    context.read<ExamPresetEditorCubit>().save(
+    final saved = await context.read<ExamPresetEditorCubit>().save(
       name: typedName.isEmpty
           ? AppLocalizations.of(context).examQuestionCount(count)
           : typedName,
@@ -212,6 +205,9 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
           ? const ImmediateExamFeedback()
           : const EndOfExamFeedback(),
     );
+    if (saved != null && context.mounted) {
+      AppNavigator.pop(context, saved);
+    }
   }
 
   Future<void> _confirmDelete(BuildContext context, ExamPreset preset) async {
@@ -227,8 +223,8 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
         key: const ValueKey('confirm-delete-exam-preset-button'),
       ),
     );
-    if (confirmed) {
-      await cubit.delete();
+    if (confirmed && await cubit.delete() && context.mounted) {
+      AppNavigator.pop(context);
     }
   }
 }

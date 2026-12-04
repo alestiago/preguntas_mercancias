@@ -6,12 +6,12 @@ import 'package:ui_kit/ui_kit.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
-import '../history/exam_result_settings_view.dart';
 import '../navigation/app_navigator.dart';
-import '../practice/practice_launch.dart';
+import '../practice/launch/practice_launch.dart';
 import '../practice/practice_page.dart';
-import '../practice_summary/practice_summary_page.dart';
+import '../practice/summary/practice_summary_page.dart';
 import '../settings/bloc/settings_bloc.dart';
+import '../shared/exam_settings.dart';
 
 // What any screen can do with the simulacro in progress (ADR 0009).
 

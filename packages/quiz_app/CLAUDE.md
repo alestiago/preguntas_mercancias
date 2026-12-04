@@ -8,14 +8,15 @@ agents most often get wrong:
 - **Exam rules**: they come from `ExamSpecification`. A new kind of draw, time
   limit or scoring is a new variant of its sealed type.
 - **Session modes**: behavior comes from `PracticeSessionConfig`
-  (`lib/src/practice/practice_session_config.dart`). Never add boolean mode
+  (`lib/src/practice/session/practice_session_config.dart`). Never add boolean mode
   flags. A new mode must pick an explicit completion policy (ADR 0003).
 - **Eligibility vs. session status**: lifetime eligibility is
   `PracticeQuestionPolicy`. Session answer status is a separate concept (ADR 0002).
 - **Answer identity**: stored and compared options are canonical. Shuffling is
   display-only through `QuestionAnswerPresentation`.
 - **Async generations**: loads carry a generation number (`LoadGeneration` of
-  `dart_kit`). Results from older generations are dropped on purpose. Keep
+  `dart_kit`), or run in a `restartable()` handler whose emitter a newer load
+  cancels (`HomeBloc`). Results from older loads are dropped on purpose. Keep
   that guard.
 - **Intentional no-ops**: duplicate taps, navigation during an answer write and
   duplicate reset requests are ignored on purpose. Don't "fix" them.

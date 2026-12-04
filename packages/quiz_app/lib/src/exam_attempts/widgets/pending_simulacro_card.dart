@@ -5,9 +5,9 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
-import '../../history/exam_result_settings_view.dart';
-import '../../practice/format_elapsed_time.dart';
-import '../../practice_summary/practice_summary_page.dart';
+import '../../practice/summary/practice_summary_page.dart';
+import '../../shared/exam_settings.dart';
+import '../../shared/format_elapsed_time.dart';
 import '../cubit/pending_exam_attempt_cubit.dart';
 import '../exam_attempt_actions.dart';
 

@@ -37,14 +37,11 @@ case "$file" in
     block "generated localizations (source: app_es.arb in the same folder)." ;;
 esac
 
-# Archival upstream copy at the repository root (not the package assets copy).
-if [[ "$file" == */pm_260326/* && "$file" != */assets/pm_260326/* ]]; then
-  root_candidate="${file%%/pm_260326/*}"
-  if [[ -f "$root_candidate/.fvmrc" ]]; then
-    echo "Blocked: $file is in the archival upstream copy, which nothing reads." >&2
-    echo "Fix questions in packages/pm_questions_bank/assets/pm_260326/ and recompile." >&2
-    exit 2
-  fi
+# Archival upstream copies of a bank's questions, which nothing reads.
+if [[ "$file" == */packages/*_questions_bank/upstream/* ]]; then
+  echo "Blocked: $file is in an archival upstream copy, which nothing reads." >&2
+  echo "Fix questions in the package's assets/<edition>/ and recompile." >&2
+  exit 2
 fi
 
 exit 0

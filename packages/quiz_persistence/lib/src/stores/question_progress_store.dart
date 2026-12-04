@@ -1,3 +1,5 @@
+import 'package:dart_kit/dart_kit.dart';
+
 import '../models/models.dart';
 
 /// Durable question-attempt and aggregate-progress storage.
@@ -17,18 +19,17 @@ abstract interface class QuestionProgressStore {
   /// same underlying database.
   Stream<QuestionProgressSnapshot> watchSnapshot();
 
-  /// Loads at most [limit] immutable answer attempts, newest first.
+  /// Emits at most [limit] immutable answer attempts, newest first, on
+  /// subscription and on observed changes.
   ///
-  /// Equal timestamps are ordered by newest insertion first. The returned
-  /// page reports whether increasing [limit] can reveal older attempts. Callers
-  /// must not use the relative order of equal timestamps as record identity.
-  Future<QuestionAnswerHistoryPage> loadAnswerHistory({required int limit});
-
-  /// Emits a bounded history prefix on subscription and observed changes.
-  ///
-  /// Ordering, errors, and cross-store visibility follow
-  /// [loadAnswerHistory] and [watchSnapshot].
-  Stream<QuestionAnswerHistoryPage> watchAnswerHistory({required int limit});
+  /// Equal timestamps are ordered by newest insertion first. The page reports
+  /// whether increasing [limit] can reveal older attempts. Callers must not
+  /// use the relative order of equal timestamps as record identity. Errors
+  /// and cross-store visibility follow [watchSnapshot]. A [limit] below one
+  /// throws a [RangeError].
+  Stream<ListPage<QuestionAnswerRecord>> watchAnswerHistory({
+    required int limit,
+  });
 
   /// Atomically appends [answer] and updates its aggregate question progress.
   ///
@@ -68,16 +69,14 @@ abstract interface class QuestionProgressStore {
     required List<ExamResultQuestionRecord> questions,
   });
 
-  /// Loads at most [limit] saved exam results, newest finished first.
+  /// Emits at most [limit] saved exam results, newest finished first, on
+  /// subscription and on observed changes.
   ///
-  /// Equal finish times are ordered by the larger id first. The returned page
-  /// reports whether increasing [limit] can reveal older results.
-  Future<ExamResultHistoryPage> loadExamResults({required int limit});
-
-  /// Emits a bounded prefix of saved exam results on subscription and on
-  /// observed changes. Ordering, errors, and cross-store visibility follow
-  /// [loadExamResults] and [watchSnapshot].
-  Stream<ExamResultHistoryPage> watchExamResults({required int limit});
+  /// Equal finish times are ordered by the larger id first. The page reports
+  /// whether increasing [limit] can reveal older results. Errors and
+  /// cross-store visibility follow [watchSnapshot]. A [limit] below one
+  /// throws a [RangeError].
+  Stream<ListPage<ExamResultRecord>> watchExamResults({required int limit});
 
   /// Loads the saved exam results among [ids], by id. Ids without a saved
   /// result in this store's bank, such as abandoned exams, are left out.

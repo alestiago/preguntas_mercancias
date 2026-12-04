@@ -102,8 +102,8 @@ inputs are under
 The JSON files in `assets/pm_260326_json/` are generated, checked-in runtime
 assets.
 
-The top-level [`pm_260326/`](pm_260326/) directory is an archival copy of the
-upstream source files. It is not read by the compiler or the app. Make source
+[`packages/pm_questions_bank/upstream/pm_260326/`](packages/pm_questions_bank/upstream/pm_260326/)
+is an archival copy of the upstream source files. It is not read by the compiler or the app. Make source
 corrections in the package asset directory and regenerate JSON; update the
 archive separately only when deliberately replacing the archived upstream
 edition.

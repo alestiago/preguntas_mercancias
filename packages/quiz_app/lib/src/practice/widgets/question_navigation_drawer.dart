@@ -4,7 +4,7 @@ import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../bloc/practice_bloc.dart';
-import '../practice_question_policy.dart';
+import '../session/practice_question_policy.dart';
 import 'session_question_status_badge.dart';
 
 class QuestionNavigationDrawer extends StatefulWidget {

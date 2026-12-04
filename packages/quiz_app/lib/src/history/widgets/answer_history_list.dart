@@ -5,8 +5,9 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
-import '../../practice/format_elapsed_time.dart';
-import '../bloc/answer_history_bloc.dart';
+import '../../shared/format_elapsed_time.dart';
+import '../../shared/widgets/load_more_button.dart';
+import '../answer_history.dart';
 import '../history_date_time_format.dart';
 import 'answer_history_date_header.dart';
 
@@ -78,20 +79,11 @@ class AnswerHistoryList extends StatelessWidget {
           ),
         if (hasMore)
           SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Center(
-                child: isLoadingMore
-                    ? const AppLoadingIndicator()
-                    : AppButton(
-                        kind: AppButtonKind.secondary,
-                        key: const ValueKey('answer-history-load-more'),
-                        onPressed: onLoadMore,
-                        child: Text(
-                          AppLocalizations.of(context).answerHistoryLoadMore,
-                        ),
-                      ),
-              ),
+            child: LoadMoreButton(
+              key: const ValueKey('answer-history-load-more'),
+              isLoading: isLoadingMore,
+              onPressed: onLoadMore,
+              label: Text(localizations.answerHistoryLoadMore),
             ),
           ),
       ],

@@ -19,6 +19,20 @@ final class ExamPreset extends Equatable {
   /// the id of a built-in preset or of an exam.
   static const customIdPrefix = 'custom-';
 
+  /// The presets a bank ships when it has no reason for others: a short
+  /// review, a long simulacro and a marathon. Their ids are stored user data
+  /// (ADR 0008).
+  static const standardPresets = [
+    ExamPreset(
+      id: 'quick',
+      name: 'Repaso rápido',
+      questionCount: 10,
+      feedback: ImmediateExamFeedback(),
+    ),
+    ExamPreset(id: 'long', name: 'Simulacro largo', questionCount: 60),
+    ExamPreset(id: 'marathon', name: 'Maratón', questionCount: 120),
+  ];
+
   /// Stored user data: it must not change once released.
   final String id;
   final String name;

@@ -7,10 +7,10 @@ import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../app/quiz_app_configuration.dart';
+import '../../shared/format_elapsed_time.dart';
 import '../bloc/practice_bloc.dart';
-import '../format_elapsed_time.dart';
-import '../practice_session_clock.dart';
-import '../practice_session_config.dart';
+import '../session/practice_session_clock.dart';
+import '../session/practice_session_config.dart';
 import 'exit_practice_button.dart';
 
 class PracticePageAppBar extends StatelessWidget

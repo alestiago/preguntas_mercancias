@@ -1,3 +1,4 @@
+import 'package:dart_kit/dart_kit.dart';
 import 'package:drift/drift.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
@@ -43,18 +44,12 @@ final class DriftQuestionProgressStore implements QuestionProgressStore {
   }
 
   @override
-  Future<QuestionAnswerHistoryPage> loadAnswerHistory({
+  Stream<ListPage<QuestionAnswerRecord>> watchAnswerHistory({
     required int limit,
-  }) async {
-    final rows = await _answerHistorySelect(limit).get();
-    return _answerHistoryPageFromRows(rows, limit);
-  }
-
-  @override
-  Stream<QuestionAnswerHistoryPage> watchAnswerHistory({required int limit}) {
+  }) {
     return _answerHistorySelect(limit)
         .watch()
-        .map((rows) => _answerHistoryPageFromRows(rows, limit));
+        .map((rows) => _pageOf(rows, limit, _answerFromRow));
   }
 
   @override
@@ -70,25 +65,23 @@ final class DriftQuestionProgressStore implements QuestionProgressStore {
           .into(_database.questionAttemptRecords)
           .insert(_attemptCompanionFor(bankId, answer));
 
-      final existing =
+      final previous =
           await (_progressSelect()..where(
                 (record) => record.questionCode.equals(answer.questionCode),
               ))
               .getSingleOrNull();
-
-      if (existing == null) {
-        await _database
-            .into(_database.questionProgressRecords)
-            .insert(_newProgressCompanionFor(bankId, answer));
-        return;
-      }
-
-      await (_database.update(_database.questionProgressRecords)..where(
-            (record) =>
-                record.bankId.equals(bankId) &
-                record.questionCode.equals(answer.questionCode),
-          ))
-          .write(_updatedProgressCompanionFor(existing, answer));
+      await _database
+          .into(_database.questionProgressRecords)
+          .insert(
+            _progressCompanionFor(
+              bankId,
+              QuestionProgress.afterAnswer(
+                answer,
+                previous: previous == null ? null : _progressFromRow(previous),
+              ),
+            ),
+            mode: InsertMode.insertOrReplace,
+          );
     });
   }
 
@@ -241,16 +234,10 @@ final class DriftQuestionProgressStore implements QuestionProgressStore {
   }
 
   @override
-  Future<ExamResultHistoryPage> loadExamResults({required int limit}) async {
-    final rows = await _examResultsSelect(limit).get();
-    return _examResultHistoryPageFromRows(rows, limit);
-  }
-
-  @override
-  Stream<ExamResultHistoryPage> watchExamResults({required int limit}) {
+  Stream<ListPage<ExamResultRecord>> watchExamResults({required int limit}) {
     return _examResultsSelect(limit)
         .watch()
-        .map((rows) => _examResultHistoryPageFromRows(rows, limit));
+        .map((rows) => _pageOf(rows, limit, _examResultFromRow));
   }
 
   @override
@@ -423,16 +410,6 @@ ExamResultQuestionRecordsCompanion _examResultQuestionCompanionFor(
   );
 }
 
-ExamResultHistoryPage _examResultHistoryPageFromRows(
-  List<ExamResultRow> rows,
-  int limit,
-) {
-  return ExamResultHistoryPage(
-    hasMore: rows.length > limit,
-    results: rows.take(limit).map(_examResultFromRow),
-  );
-}
-
 ExamResultRecord _examResultFromRow(ExamResultRow row) {
   return ExamResultRecord(
     id: row.id,
@@ -466,42 +443,37 @@ ExamResultQuestionRecord _examResultQuestionFromRow(ExamResultQuestionRow row) {
   );
 }
 
-QuestionProgressRecordsCompanion _newProgressCompanionFor(
+QuestionProgressRecordsCompanion _progressCompanionFor(
   String bankId,
-  QuestionAnswerRecord answer,
+  QuestionProgress progress,
 ) {
   return QuestionProgressRecordsCompanion.insert(
     bankId: bankId,
-    questionCode: answer.questionCode,
-    section: answer.section,
-    lastSelectedOption: answer.selectedOption.code,
-    correctOption: answer.correctOption.code,
-    lastAnswerWasCorrect: answer.isCorrect,
-    attempts: 1,
-    correctAttempts: answer.isCorrect ? 1 : 0,
-    incorrectAttempts: answer.isCorrect ? 0 : 1,
-    firstAnsweredAt: answer.answeredAt,
-    lastAnsweredAt: answer.answeredAt,
+    questionCode: progress.questionCode,
+    section: progress.section,
+    lastSelectedOption: progress.lastSelectedOption.code,
+    correctOption: progress.correctOption.code,
+    lastAnswerWasCorrect: progress.lastAnswerWasCorrect,
+    attempts: progress.attempts,
+    correctAttempts: progress.correctAttempts,
+    incorrectAttempts: progress.incorrectAttempts,
+    firstAnsweredAt: progress.firstAnsweredAt,
+    lastAnsweredAt: progress.lastAnsweredAt,
   );
 }
 
-QuestionProgressRecordsCompanion _updatedProgressCompanionFor(
-  QuestionProgressRecord existing,
-  QuestionAnswerRecord answer,
-) {
-  return QuestionProgressRecordsCompanion(
-    section: Value(answer.section),
-    lastSelectedOption: Value(answer.selectedOption.code),
-    correctOption: Value(answer.correctOption.code),
-    lastAnswerWasCorrect: Value(answer.isCorrect),
-    attempts: Value(existing.attempts + 1),
-    correctAttempts: Value(
-      existing.correctAttempts + (answer.isCorrect ? 1 : 0),
-    ),
-    incorrectAttempts: Value(
-      existing.incorrectAttempts + (answer.isCorrect ? 0 : 1),
-    ),
-    lastAnsweredAt: Value(answer.answeredAt),
+QuestionProgress _progressFromRow(QuestionProgressRecord row) {
+  return QuestionProgress(
+    questionCode: row.questionCode,
+    section: row.section,
+    lastSelectedOption: QuestionOption.fromCode(row.lastSelectedOption),
+    correctOption: QuestionOption.fromCode(row.correctOption),
+    lastAnswerWasCorrect: row.lastAnswerWasCorrect,
+    attempts: row.attempts,
+    correctAttempts: row.correctAttempts,
+    incorrectAttempts: row.incorrectAttempts,
+    firstAnsweredAt: row.firstAnsweredAt,
+    lastAnsweredAt: row.lastAnsweredAt,
   );
 }
 
@@ -510,41 +482,25 @@ QuestionProgressSnapshot _snapshotFromRows(
 ) {
   return QuestionProgressSnapshot(
     byQuestionCode: {
-      for (final row in rows)
-        row.questionCode: QuestionProgress(
-          questionCode: row.questionCode,
-          section: row.section,
-          lastSelectedOption: QuestionOption.fromCode(row.lastSelectedOption),
-          correctOption: QuestionOption.fromCode(row.correctOption),
-          lastAnswerWasCorrect: row.lastAnswerWasCorrect,
-          attempts: row.attempts,
-          correctAttempts: row.correctAttempts,
-          incorrectAttempts: row.incorrectAttempts,
-          firstAnsweredAt: row.firstAnsweredAt,
-          lastAnsweredAt: row.lastAnsweredAt,
-        ),
+      for (final row in rows) row.questionCode: _progressFromRow(row),
     },
   );
 }
 
-QuestionAnswerHistoryPage _answerHistoryPageFromRows(
-  List<QuestionAttemptRecord> rows,
-  int limit,
-) {
-  return QuestionAnswerHistoryPage(
-    hasMore: rows.length > limit,
-    answers: rows
-        .take(limit)
-        .map(
-          (row) => QuestionAnswerRecord(
-            questionCode: row.questionCode,
-            section: row.section,
-            selectedOption: QuestionOption.fromCode(row.selectedOption),
-            correctOption: QuestionOption.fromCode(row.correctOption),
-            answeredAt: row.answeredAt,
-            examSessionId: row.examSessionId,
-          ),
-        ),
+/// A page of [limit] records from [rows], which hold one more row when older
+/// records exist.
+ListPage<T> _pageOf<Row, T>(List<Row> rows, int limit, T Function(Row) map) {
+  return ListPage.fromPrefix([for (final row in rows) map(row)], limit: limit);
+}
+
+QuestionAnswerRecord _answerFromRow(QuestionAttemptRecord row) {
+  return QuestionAnswerRecord(
+    questionCode: row.questionCode,
+    section: row.section,
+    selectedOption: QuestionOption.fromCode(row.selectedOption),
+    correctOption: QuestionOption.fromCode(row.correctOption),
+    answeredAt: row.answeredAt,
+    examSessionId: row.examSessionId,
   );
 }
 

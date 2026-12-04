@@ -64,7 +64,7 @@ void main() {
         ),
       ],
       verify: (_) async {
-        expect(await settingsStore!.loadAnswerShuffleEnabled(), isFalse);
+        expect(await settingsStore!.watchAnswerShuffleEnabled().first, isFalse);
       },
     );
 
@@ -109,19 +109,6 @@ void main() {
       );
 
       expect(controlledStore.answerShuffleEnabled, isTrue);
-    });
-
-    test('initializes from the watch stream only', () async {
-      final watchOnlyStore = _WatchOnlySettingsStore();
-      final bloc = SettingsBloc(settingsStore: watchOnlyStore);
-      addTearDown(() async {
-        await bloc.close();
-        await watchOnlyStore.close();
-      });
-
-      await waitUntil(() => bloc.state is SettingsLoaded);
-
-      expect(bloc.state.answerShuffleEnabled, isFalse);
     });
 
     test('surfaces observation errors', () async {
@@ -275,9 +262,6 @@ final class _ControlledSettingsStore implements SettingsStore {
   bool answerShuffleEnabled = true;
 
   @override
-  Future<bool> loadAnswerShuffleEnabled() async => answerShuffleEnabled;
-
-  @override
   Stream<bool> watchAnswerShuffleEnabled() async* {
     yield answerShuffleEnabled;
     yield* _controller.stream;
@@ -307,17 +291,6 @@ final class _ControlledSettingsStore implements SettingsStore {
 
   @override
   Future<void> close() => _controller.close();
-}
-
-final class _WatchOnlySettingsStore extends FakeSettingsStore {
-  _WatchOnlySettingsStore() : super(answerShuffleEnabled: false);
-
-  @override
-  Future<bool> loadAnswerShuffleEnabled() {
-    throw StateError(
-      'SettingsBloc must initialize from watchAnswerShuffleEnabled().',
-    );
-  }
 }
 
 final class _TrackedSettingsStore extends FakeSettingsStore {

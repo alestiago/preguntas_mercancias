@@ -52,7 +52,7 @@ Non-goals (first version):
 | User-data database | [`QuizDatabase`](../packages/quiz_persistence/lib/src/database/quiz_database.dart) | Progress, attempts, exam results. Governed by ADR 0004. **The index does not go here** (§4.1) |
 | Web SQLite runtime | `apps/*/web/sqlite3.wasm` | Checked on 2026-12-03: it contains FTS5 with the `unicode61`, `remove_diacritics` and `trigram` tokenizers |
 | Native SQLite in `flutter test` | `sqlite3` 3.5.0 (SQLite 3.53.3) | Checked on 2026-12-03 with `NativeDatabase.memory()`: an FTS5 table with `unicode61 remove_diacritics 2`, prefix queries, `snippet()` and `bm25()` all work |
-| One-question practice | `newSingleQuestionLaunch` in [`practice_launches.dart`](../packages/quiz_app/lib/src/practice/practice_launches.dart) | What a tapped result opens. The history already uses it |
+| One-question practice | `newSingleQuestionLaunch` in [`practice_launches.dart`](../packages/quiz_app/lib/src/practice/launch/practice_launches.dart) | What a tapped result opens. The history already uses it |
 | Opening a database file | `openDatabaseFile()`, exported by [`package:quiz_persistence/database_file.dart`](../packages/quiz_persistence/lib/database_file.dart) | `QuestionSearchDatabase` opens its file through it, like `QuizDatabase` |
 | Test dependencies | `testAppDependencies` in [`quiz_app_test`](../packages/quiz_app_test/lib/src/test_app_dependencies.dart) | Gets a `FakeQuestionSearch` default, so no test changes when the store is added |
 

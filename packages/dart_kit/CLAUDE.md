@@ -5,8 +5,11 @@
   Flutter helpers go in `flutter_kit`, test helpers in `flutter_test_kit`.
 - **When to add something**: it has two real uses today, or it replaces code
   that is generic but was written inside a feature. One use stays where it is.
-- **`AsyncState` is for exactly three cases** (loading, data, failure). A state
-  with an empty case, or with fields every case shares, keeps its own sealed
-  class (see `AnswerHistoryState`, `PracticeState`).
+- **`AsyncState` is for states with loading, data and failure**. An empty
+  result is data (an empty list), not a fourth case. A state with fields every
+  case shares, or with more cases, keeps its own sealed class (see
+  `PracticeState`, `SettingsState`).
+- **`ListPage`** is the first items of a list and whether more follow. Stores
+  return it for bounded, newest-first lists.
 
 Check: `fvm exec ../../tool/verify.sh --only dart_kit` (dart analyze, dart test).

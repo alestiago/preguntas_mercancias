@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 
-import '../practice_summary/practice_summary_page.dart';
 import 'bloc/practice_bloc.dart';
-import 'practice_launch.dart';
-import 'practice_session_clock.dart';
+import 'launch/practice_launch.dart';
+import 'session/practice_session_clock.dart';
+import 'summary/practice_summary_page.dart';
 import 'view/question_practice_view.dart';
 
 class QuestionPracticePage extends StatefulWidget {

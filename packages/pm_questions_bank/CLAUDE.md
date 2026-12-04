@@ -4,8 +4,8 @@ See [README.md](README.md) for the source format. Rules agents most often get
 wrong:
 
 - **Edit the right copy**: the canonical source is `assets/pm_260326/pm1*.txt`.
-  The repo-root `pm_260326/` folder is an archive that nothing reads. Never
-  edit it to fix a question.
+  `upstream/pm_260326/` is an archive that nothing reads. Never edit it to fix
+  a question.
 - **Never edit `assets/pm_260326_json/`**: run
   `fvm dart run tools/compile_question_assets.dart` from this folder, then
   review the JSON diff. It should touch only the questions you changed.

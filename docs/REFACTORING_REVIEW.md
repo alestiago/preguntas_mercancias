@@ -172,7 +172,7 @@ Return a named batch result containing questions and `hasMore` or an equivalent 
 
 ### R07 — Centralize navigation, completion, and exit policies
 
-**Evidence:** [home navigation](../packages/quiz_app/lib/src/home/home_page.dart), `_openPractice`; [practice navigation](../packages/quiz_app/lib/src/practice/practice_page.dart), `PopScope` at line 90 and `_finishSimulacro` at line 167; [footer decisions](../packages/quiz_app/lib/src/practice/widgets/practice_session_footer.dart); [exit button](../packages/quiz_app/lib/src/practice/widgets/exit_practice_button.dart); [summary navigation](../packages/quiz_app/lib/src/practice_summary/practice_summary_page.dart).
+**Evidence:** [home navigation](../packages/quiz_app/lib/src/home/home_page.dart), `_openPractice`; [practice navigation](../packages/quiz_app/lib/src/practice/practice_page.dart), `PopScope` at line 90 and `_finishSimulacro` at line 167; [footer decisions](../packages/quiz_app/lib/src/practice/widgets/practice_session_footer.dart); [exit button](../packages/quiz_app/lib/src/practice/widgets/exit_practice_button.dart); [summary navigation](../packages/quiz_app/lib/src/practice/summary/practice_summary_page.dart).
 
 The footer and BLoC independently calculate terminal actions. The footer permits finishing when the last question is answered even if earlier questions were skipped, while `PracticeSummary` documentation says every question is answered. The custom exit button confirms leaving an answered exam, but `PopScope` only blocks while saving; it does not apply the same confirmation to system back. A history-launched summary's “back to home” action simply pops to history.
 
@@ -182,7 +182,7 @@ Have session state expose the available primary action and a completion policy. 
 
 ### R08 — Use one session clock and elapsed-time formatter
 
-**Evidence:** [app-bar timer](../packages/quiz_app/lib/src/practice/widgets/practice_page_app_bar.dart), `_SimulacroElapsedTimerState` at line 96; [practice page](../packages/quiz_app/lib/src/practice/practice_page.dart), `_startedAt` at line 77; [summary formatter](../packages/quiz_app/lib/src/practice_summary/practice_summary_page.dart), line 141.
+**Evidence:** [app-bar timer](../packages/quiz_app/lib/src/practice/widgets/practice_page_app_bar.dart), `_SimulacroElapsedTimerState` at line 96; [practice page](../packages/quiz_app/lib/src/practice/practice_page.dart), `_startedAt` at line 77; [summary formatter](../packages/quiz_app/lib/src/practice/summary/practice_summary_page.dart), line 141.
 
 The visible timer counts periodic callbacks. The summary independently subtracts two wall-clock timestamps. These can disagree after delayed callbacks, backgrounding, or system-clock changes. The same duration formatting logic exists in two files.
 
@@ -244,7 +244,7 @@ Extract a small app-local loading indicator and message panel with message, icon
 
 ### R14 — Centralize theme tokens and answer-status presentation
 
-**Evidence:** [app theme](../apps/pm_app/lib/main.dart); [practice styles](../packages/quiz_app/lib/src/practice/practice_page.dart), `_AnswerOptionStyle` and `_AnswerFeedbackStyle`; [progress divider](../packages/quiz_app/lib/src/practice/widgets/practice_progress_divider.dart); [drawer styles](../packages/quiz_app/lib/src/practice/widgets/question_navigation_drawer.dart); [summary](../packages/quiz_app/lib/src/practice_summary/practice_summary_page.dart).
+**Evidence:** [app theme](../apps/pm_app/lib/main.dart); [practice styles](../packages/quiz_app/lib/src/practice/practice_page.dart), `_AnswerOptionStyle` and `_AnswerFeedbackStyle`; [progress divider](../packages/quiz_app/lib/src/practice/widgets/practice_progress_divider.dart); [drawer styles](../packages/quiz_app/lib/src/practice/widgets/question_navigation_drawer.dart); [summary](../packages/quiz_app/lib/src/practice/summary/practice_summary_page.dart).
 
 Success/error colors and container variants recur across home, feedback, history, drawer, and summary. Width 860 and related spacing also recur. Separate status enums and mapping logic describe the same per-session pending/correct/incorrect result. The progress divider currently renders both correct and incorrect completed segments green; that may deliberately mean “answered,” so it must not be silently recolored during extraction.
 
@@ -254,7 +254,7 @@ Create an app theme module with typography, layout constants, and semantic resul
 
 ### R15 — Make state snapshots immutable and equality consistent
 
-**Evidence:** [PracticeLoaded](../packages/quiz_app/lib/src/practice/bloc/practice_state.dart), line 48; [PracticeSummary](../packages/quiz_app/lib/src/practice/practice_summary.dart); [HomeState](../packages/quiz_app/lib/src/home/bloc/home_state.dart); [progress model equality](../packages/quiz_persistence/lib/src/models/question_progress.dart).
+**Evidence:** [PracticeLoaded](../packages/quiz_app/lib/src/practice/bloc/practice_state.dart), line 48; [PracticeSummary](../packages/quiz_app/lib/src/practice/summary/practice_summary.dart); [HomeState](../packages/quiz_app/lib/src/home/bloc/home_state.dart); [progress model equality](../packages/quiz_persistence/lib/src/models/question_progress.dart).
 
 `PracticeLoaded` and `PracticeSummary` accept mutable lists/maps without defensive copying, unlike `Question` and `QuestionProgressSnapshot`. BLoC states have identity equality, while domain models maintain manual equality/hash implementations. Separate supplied counts can disagree with selected answers; review attempts also mean that attempt totals cannot always be derived from the latest-selection map.
 
@@ -274,7 +274,7 @@ Extract a small immutable answer presentation/order model or a named question tr
 
 ### R17 — Add a reusable catalog and validated section metadata
 
-**Evidence:** [loadQuestionsFromBank](../packages/quiz_app/lib/src/questions/load_questions.dart); [QuestionBankLoader](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart), sections/path map and `loadSection`; [home state getters](../packages/quiz_app/lib/src/home/bloc/home_state.dart); [simulacro sampling](../packages/quiz_questions/lib/src/exams/draw_exam_questions.dart); [compiler section list](../packages/pm_questions_bank/tools/compile_question_assets.dart), line 8.
+**Evidence:** [loadQuestionsFromBank](../packages/quiz_app/lib/src/app/load_questions.dart); [QuestionBankLoader](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart), sections/path map and `loadSection`; [home state getters](../packages/quiz_app/lib/src/home/bloc/home_state.dart); [simulacro sampling](../packages/quiz_questions/lib/src/exams/draw_exam_questions.dart); [compiler section list](../packages/pm_questions_bank/tools/compile_question_assets.dart), line 8.
 
 The loader recreates decoded/validated models on each load; a new loader is constructed by the default callback. Flutter's string caching does not cache these domain objects. Home/history also recreate indices. Sections are independently listed in the loader, asset-path map, and compiler, and sampling derives supported sections from the Flutter loader.
 
@@ -284,7 +284,7 @@ Introduce a small immutable question catalog with ordered questions, code lookup
 
 ### R18 — Separate pure domain APIs from Flutter and serialization
 
-**Evidence:** [question-bank README](../packages/pm_questions_bank/README.md) calls it Dart-only; [pubspec](../packages/pm_questions_bank/pubspec.yaml) and [loader](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart) depend on Flutter; [primary barrel](../packages/pm_questions_bank/lib/pm_questions_bank.dart) exports models, loader, and parser together; [persistence barrel](../packages/quiz_persistence/lib/quiz_persistence.dart) exposes the database; [summary model](../packages/quiz_app/lib/src/practice/practice_summary.dart) belongs to practice results.
+**Evidence:** [question-bank README](../packages/pm_questions_bank/README.md) calls it Dart-only; [pubspec](../packages/pm_questions_bank/pubspec.yaml) and [loader](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart) depend on Flutter; [primary barrel](../packages/pm_questions_bank/lib/pm_questions_bank.dart) exports models, loader, and parser together; [persistence barrel](../packages/quiz_persistence/lib/quiz_persistence.dart) exposes the database; [summary model](../packages/quiz_app/lib/src/practice/summary/practice_summary.dart) belongs to practice results.
 
 Start with accurate documentation and narrow entry points for pure models/parser versus Flutter asset loading. Move `PracticeSummary` to the practice/domain owner. If non-Flutter reuse is needed, split the pure domain from asset and persistence adapters at package level, not just by selective imports. BLoCs can use `package:meta` for annotations instead of importing Flutter foundation once their dependency graph is pure.
 
@@ -294,7 +294,7 @@ Keep JSON parsing/validation at the ingestion boundary and make direct model-con
 
 ### R19 — Make question-asset compilation reproducible
 
-**Evidence:** [compiler](../packages/pm_questions_bank/tools/compile_question_assets.dart); [TXT parser](../packages/quiz_questions/lib/src/parsers/question_text_parser.dart); source directories [root corpus](../pm_260326/) and [packaged corpus](../packages/pm_questions_bank/assets/pm_260326/); [generated JSON](../packages/pm_questions_bank/assets/pm_260326_json/).
+**Evidence:** [compiler](../packages/pm_questions_bank/tools/compile_question_assets.dart); [TXT parser](../packages/quiz_questions/lib/src/parsers/question_text_parser.dart); source directories [archived upstream corpus](../packages/pm_questions_bank/upstream/pm_260326/) and [packaged corpus](../packages/pm_questions_bank/assets/pm_260326/); [generated JSON](../packages/pm_questions_bank/assets/pm_260326_json/).
 
 The eight root TXT files and their packaged copies are currently byte-identical. There is no documented canonical owner. Compilation relies on the working directory, writes each output before validating later sections, treats a missing non-shuffleable list as empty, and only warns about unmatched override codes. The parser overwrites repeated field labels and errors lack source line numbers.
 

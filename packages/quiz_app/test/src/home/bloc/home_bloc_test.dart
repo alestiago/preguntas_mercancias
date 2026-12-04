@@ -5,9 +5,9 @@ import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_test_kit/flutter_test_kit.dart';
 import 'package:quiz_app/src/home/bloc/home_bloc.dart';
-import 'package:quiz_app/src/practice/practice_launch.dart';
-import 'package:quiz_app/src/practice/practice_session_config.dart';
-import 'package:quiz_app/src/practice/session_question_source.dart';
+import 'package:quiz_app/src/practice/launch/practice_launch.dart';
+import 'package:quiz_app/src/practice/session/practice_session_config.dart';
+import 'package:quiz_app/src/practice/session/session_question_source.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 

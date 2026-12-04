@@ -2,7 +2,7 @@
 library;
 
 export 'l10n/app_localizations.dart' show AppLocalizations;
-export 'src/history/bloc/answer_history_bloc.dart'
+export 'src/history/answer_history.dart'
     show AnswerHistoryEntry, AnswerHistorySection;
 export 'src/history/widgets/answer_history_date_header.dart'
     show AnswerHistoryDateHeader;
@@ -13,8 +13,9 @@ export 'src/onboarding/onboarding_content.dart'
     show OnboardingContent, OnboardingStep;
 export 'src/onboarding/view/onboarding_view.dart' show OnboardingView;
 export 'src/practice/bloc/practice_bloc.dart' show PracticePrimaryAction;
-export 'src/practice/practice_question_policy.dart' show SessionQuestionStatus;
-export 'src/practice/question_answer_presentation.dart'
+export 'src/practice/session/practice_question_policy.dart'
+    show SessionQuestionStatus;
+export 'src/practice/session/question_answer_presentation.dart'
     show QuestionAnswerPresentation;
 export 'src/practice/widgets/answer_feedback.dart'
     show AnswerReferenceNote, AnswerVerdictBanner;

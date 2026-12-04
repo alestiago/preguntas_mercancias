@@ -1,3 +1,4 @@
+import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/simulacro_setup/cubit/simulacro_setup_cubit.dart';
 import 'package:quiz_app/src/simulacro_setup/simulacro_option.dart';
@@ -28,8 +29,8 @@ void main() {
     return cubit;
   }
 
-  SimulacroSetupReady readyOf(SimulacroSetupCubit cubit) =>
-      cubit.state as SimulacroSetupReady;
+  SimulacroChoices readyOf(SimulacroSetupCubit cubit) =>
+      cubit.state.valueOrNull!;
 
   test('lists the official exam, then the presets', () async {
     final cubit = await watching();
@@ -98,17 +99,17 @@ void main() {
 
     await cubit.recordStarted(readyOf(cubit).options.first);
 
-    expect(cubit.state, isA<SimulacroSetupReady>());
+    expect(cubit.state, isA<AsyncData<SimulacroChoices>>());
   });
 
   test('fails when the presets do not load, and retries', () async {
     store.loadError = StateError('Load failed.');
     final cubit = await watching();
-    expect(cubit.state, isA<SimulacroSetupFailure>());
+    expect(cubit.state, isA<AsyncFailure<SimulacroChoices>>());
 
     store.loadError = null;
     cubit.watch();
     await pumpEventQueue();
-    expect(cubit.state, isA<SimulacroSetupReady>());
+    expect(cubit.state, isA<AsyncData<SimulacroChoices>>());
   });
 }

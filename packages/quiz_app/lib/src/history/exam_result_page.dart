@@ -7,12 +7,12 @@ import 'package:ui_kit/ui_kit.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
-import '../app/widgets/load_failure_panel.dart';
-import '../practice/practice_summary.dart';
-import '../practice/simulacro_origin.dart';
-import '../practice_summary/practice_summary_page.dart';
+import '../practice/launch/simulacro_origin.dart';
+import '../practice/summary/practice_summary.dart';
+import '../practice/summary/practice_summary_page.dart';
+import '../shared/exam_settings.dart';
+import '../shared/widgets/load_failure_panel.dart';
 import 'cubit/exam_result_cubit.dart';
-import 'exam_result_settings_view.dart';
 
 /// A saved simulacro, shown on the same page as when it finished.
 class ExamResultPage extends StatelessWidget {

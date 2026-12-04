@@ -33,12 +33,6 @@ final class SharedPreferencesSettingsStore implements SettingsStore {
   int _revision = 0;
 
   @override
-  Future<bool> loadAnswerShuffleEnabled() async {
-    await _initialize();
-    return _currentValue!;
-  }
-
-  @override
   Stream<bool> watchAnswerShuffleEnabled() {
     return Stream.multi((listener) {
       var cancelled = false;

@@ -39,9 +39,6 @@ class FakeSettingsStore implements SettingsStore {
   int closeCallCount = 0;
 
   @override
-  Future<bool> loadAnswerShuffleEnabled() async => _answerShuffleEnabled;
-
-  @override
   Stream<bool> watchAnswerShuffleEnabled() async* {
     yield _answerShuffleEnabled;
     yield* _controller.stream;

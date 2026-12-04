@@ -39,7 +39,7 @@ void main() {
       expect(otherProgress.lastAnswerWasCorrect, isFalse);
       expect((await store.watchSnapshot().first).progressFor('1')!.attempts, 1);
       expect(
-        (await otherStore.loadAnswerHistory(limit: 10)).answers,
+        (await otherStore.watchAnswerHistory(limit: 10).first).items,
         hasLength(2),
       );
 
@@ -47,7 +47,10 @@ void main() {
 
       expect((await otherStore.loadSnapshot()).answeredQuestionCount, 0);
       expect((await store.loadSnapshot()).answeredQuestionCount, 1);
-      expect((await store.loadAnswerHistory(limit: 10)).answers, hasLength(1));
+      expect(
+        (await store.watchAnswerHistory(limit: 10).first).items,
+        hasLength(1),
+      );
     });
 
     test('records progress for a question', () async {
@@ -127,9 +130,9 @@ void main() {
         ),
       );
 
-      final history = await store.loadAnswerHistory(limit: 100);
+      final history = await store.watchAnswerHistory(limit: 100).first;
 
-      expect(history.answers.map((answer) => answer.questionCode), [
+      expect(history.items.map((answer) => answer.questionCode), [
         '1B01001',
         '1A01001',
       ]);
@@ -152,15 +155,15 @@ void main() {
           );
         }
 
-        final firstPrefix = await store.loadAnswerHistory(limit: 2);
-        final expandedPrefix = await store.loadAnswerHistory(limit: 3);
+        final firstPrefix = await store.watchAnswerHistory(limit: 2).first;
+        final expandedPrefix = await store.watchAnswerHistory(limit: 3).first;
 
-        expect(firstPrefix.answers.map((answer) => answer.questionCode), [
+        expect(firstPrefix.items.map((answer) => answer.questionCode), [
           '1A01003',
           '1A01002',
         ]);
         expect(firstPrefix.hasMore, isTrue);
-        expect(expandedPrefix.answers.map((answer) => answer.questionCode), [
+        expect(expandedPrefix.items.map((answer) => answer.questionCode), [
           '1A01003',
           '1A01002',
           '1A01001',
@@ -170,7 +173,7 @@ void main() {
     );
 
     test('rejects a non-positive history limit', () async {
-      expect(() => store.loadAnswerHistory(limit: 0), throwsArgumentError);
+      expect(() => store.watchAnswerHistory(limit: 0), throwsArgumentError);
     });
 
     test('watchSnapshot emits the current value and later writes', () async {
@@ -243,8 +246,8 @@ void main() {
       );
       final history = await historyFuture;
 
-      expect(history.first.answers, isEmpty);
-      expect(history.last.answers.single.questionCode, '1A01001');
+      expect(history.first.items, isEmpty);
+      expect(history.last.items.single.questionCode, '1A01001');
     });
     group('exam attempts', () {
       ExamAttemptRecord attempt({
@@ -306,7 +309,9 @@ void main() {
         await store.recordAnswer(answer(), examAttempt: saved);
 
         expect(await store.loadExamAttempt(), saved);
-        expect((await store.loadAnswerHistory(limit: 10)).answers, [answer()]);
+        expect((await store.watchAnswerHistory(limit: 10).first).items, [
+          answer(),
+        ]);
       });
 
       test('saving replaces the attempt and any other of the bank', () async {
@@ -328,7 +333,7 @@ void main() {
 
         expect(await store.loadExamAttempt(), isNull);
         expect(
-          (await store.loadAnswerHistory(limit: 10)).answers,
+          (await store.watchAnswerHistory(limit: 10).first).items,
           hasLength(1),
         );
       });
@@ -446,8 +451,8 @@ void main() {
       test('saves a result and its questions in order', () async {
         await store.recordExamResult(result(), questions: questions);
 
-        final page = await store.loadExamResults(limit: 10);
-        expect(page.results, [result()]);
+        final page = await store.watchExamResults(limit: 10).first;
+        expect(page.items, [result()]);
         expect(page.hasMore, isFalse);
         expect(await store.loadExamResultQuestions(1), questions);
       });
@@ -464,7 +469,8 @@ void main() {
           questions: questions,
         );
 
-        final saved = (await store.loadExamResults(limit: 10)).results.single;
+        final saved =
+            (await store.watchExamResults(limit: 10).first).items.single;
         expect(saved.settings, settings);
         expect(saved.settings.isOfficialExam, isFalse);
       });
@@ -483,9 +489,9 @@ void main() {
           questions: questions,
         );
 
-        final page = await store.loadExamResults(limit: 2);
+        final page = await store.watchExamResults(limit: 2).first;
 
-        expect(page.results.map((result) => result.id), [2, 3]);
+        expect(page.items.map((result) => result.id), [2, 3]);
         expect(page.hasMore, isTrue);
       });
 
@@ -497,11 +503,11 @@ void main() {
           ),
           throwsArgumentError,
         );
-        expect((await store.loadExamResults(limit: 10)).results, isEmpty);
+        expect((await store.watchExamResults(limit: 10).first).items, isEmpty);
       });
 
       test('rejects a non-positive limit', () {
-        expect(() => store.loadExamResults(limit: 0), throwsRangeError);
+        expect(() => store.watchExamResults(limit: 0), throwsRangeError);
       });
 
       test('keeps banks apart and clears only its own bank', () async {
@@ -512,12 +518,15 @@ void main() {
         await store.recordExamResult(result(id: 1), questions: questions);
         await otherStore.recordExamResult(result(id: 2), questions: questions);
 
-        expect((await store.loadExamResults(limit: 10)).results.single.id, 1);
+        expect(
+          (await store.watchExamResults(limit: 10).first).items.single.id,
+          1,
+        );
         expect(await store.loadExamResultQuestions(2), isEmpty);
 
         await store.clear();
 
-        expect((await store.loadExamResults(limit: 10)).results, isEmpty);
+        expect((await store.watchExamResults(limit: 10).first).items, isEmpty);
         expect(await store.loadExamResultQuestions(1), isEmpty);
         expect(await otherStore.loadExamResultQuestions(2), questions);
       });
@@ -529,8 +538,8 @@ void main() {
         await store.recordExamResult(result(), questions: questions);
         final pages = await pagesFuture;
 
-        expect(pages.first.results, isEmpty);
-        expect(pages.last.results, [result()]);
+        expect(pages.first.items, isEmpty);
+        expect(pages.last.items, [result()]);
       });
 
       test('loads results by id, leaving out unknown ones', () async {
@@ -556,8 +565,8 @@ void main() {
           ),
         );
 
-        final history = await store.loadAnswerHistory(limit: 10);
-        expect(history.answers.single.examSessionId, 7);
+        final history = await store.watchAnswerHistory(limit: 10).first;
+        expect(history.items.single.examSessionId, 7);
       });
     });
   });

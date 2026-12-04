@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/l10n/app_localizations.dart';
-import 'package:quiz_app/src/practice/question_answer_presentation.dart';
+import 'package:quiz_app/src/practice/session/question_answer_presentation.dart';
 import 'package:quiz_app/src/practice/widgets/practice_question_panel.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';

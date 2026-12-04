@@ -9,6 +9,7 @@ import '../app/quiz_app_configuration.dart';
 import '../exam_presets/exam_presets_page.dart';
 import '../navigation/app_navigator.dart';
 import '../onboarding/onboarding_page.dart';
+import '../shared/state/action_cubit.dart';
 import 'bloc/settings_bloc.dart';
 import 'cubit/progress_reset_cubit.dart';
 import 'question_credits_page.dart';
@@ -46,12 +47,12 @@ class _SettingsView extends StatelessWidget {
         .read<QuizAppConfiguration>()
         .questionCredits;
 
-    return BlocConsumer<ProgressResetCubit, ProgressResetState>(
-      listener: (context, state) {
-        final message = switch (state) {
-          ProgressResetSuccess() => localizations.progressReset,
-          ProgressResetFailure() => localizations.progressResetFailure,
-          ProgressResetIdle() || ProgressResetInProgress() => null,
+    return BlocConsumer<ProgressResetCubit, ActionStatus>(
+      listener: (context, status) {
+        final message = switch (status) {
+          ActionStatus.success => localizations.progressReset,
+          ActionStatus.failure => localizations.progressResetFailure,
+          ActionStatus.idle || ActionStatus.inProgress => null,
         };
         if (message != null) {
           ScaffoldMessenger.of(context)
@@ -59,7 +60,7 @@ class _SettingsView extends StatelessWidget {
         }
       },
       builder: (context, resetState) {
-        final resetInProgress = resetState is ProgressResetInProgress;
+        final resetInProgress = resetState == ActionStatus.inProgress;
 
         return Scaffold(
           appBar: AppTopBar(title: Text(localizations.settingsTitle)),

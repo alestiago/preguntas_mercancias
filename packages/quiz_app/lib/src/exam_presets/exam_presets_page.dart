@@ -6,10 +6,10 @@ import 'package:ui_kit/ui_kit.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
-import '../app/widgets/load_failure_panel.dart';
+import '../shared/exam_settings.dart';
+import '../shared/widgets/async_state_view.dart';
 import 'cubit/exam_presets_cubit.dart';
 import 'exam_preset_editor_page.dart';
-import 'exam_settings_text.dart';
 
 /// The simulacro presets, from the settings: the official exam, which can't
 /// change, then the user's presets to edit, delete or add to (ADR 0008).
@@ -79,14 +79,12 @@ class _ExamPresetsView extends StatelessWidget {
       ),
       body: SafeArea(
         child: BlocBuilder<ExamPresetsCubit, AsyncState<ExamPresetList>>(
-          builder: (context, state) => switch (state) {
-            AsyncLoading() => const AppLoadingIndicator(),
-            AsyncFailure() => LoadFailurePanel(
-              message: Text(localizations.examPresetsLoadFailure),
-              onRetry: () => context.read<ExamPresetsCubit>().watch(),
-            ),
-            AsyncData(value: final list) => _ExamPresetList(list: list),
-          },
+          builder: (context, state) => AsyncStateView(
+            state: state,
+            failureMessage: Text(localizations.examPresetsLoadFailure),
+            onRetry: context.read<ExamPresetsCubit>().watch,
+            builder: (context, list) => _ExamPresetList(list: list),
+          ),
         ),
       ),
     );

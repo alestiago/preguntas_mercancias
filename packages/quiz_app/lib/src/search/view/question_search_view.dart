@@ -5,14 +5,15 @@ import 'package:quiz_search/quiz_search.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
-import '../../app/quiz_app_illustrations.dart';
 import '../../app/quiz_app_configuration.dart';
-import '../../app/widgets/load_failure_panel.dart';
+import '../../app/quiz_app_illustrations.dart';
 import '../../navigation/app_navigator.dart';
-import '../../practice/practice_launches.dart';
+import '../../practice/launch/practice_launches.dart';
 import '../../practice/practice_page.dart';
+import '../../practice/summary/practice_summary_page.dart';
 import '../../practice/widgets/practice_section_selector.dart';
-import '../../practice_summary/practice_summary_page.dart';
+import '../../shared/widgets/load_failure_panel.dart';
+import '../../shared/widgets/load_more_button.dart';
 import '../../simulacro_setup/searched_questions.dart';
 import '../../simulacro_setup/simulacro_setup_page.dart';
 import '../bloc/question_search_bloc.dart';
@@ -243,24 +244,13 @@ class _QuestionSearchResults extends StatelessWidget {
                   ),
                   itemBuilder: (context, index) {
                     if (index == matches.length) {
-                      return Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Center(
-                          child: state.isLoadingMore
-                              ? const AppLoadingIndicator()
-                              : AppButton(
-                                  kind: AppButtonKind.secondary,
-                                  key: const ValueKey(
-                                    'question-search-load-more',
-                                  ),
-                                  onPressed: () => context
-                                      .read<QuestionSearchBloc>()
-                                      .add(const QuestionSearchMoreRequested()),
-                                  child: Text(
-                                    localizations.questionSearchLoadMore,
-                                  ),
-                                ),
+                      return LoadMoreButton(
+                        key: const ValueKey('question-search-load-more'),
+                        isLoading: state.isLoadingMore,
+                        onPressed: () => context.read<QuestionSearchBloc>().add(
+                          const QuestionSearchMoreRequested(),
                         ),
+                        label: Text(localizations.questionSearchLoadMore),
                       );
                     }
                     final match = matches[index];

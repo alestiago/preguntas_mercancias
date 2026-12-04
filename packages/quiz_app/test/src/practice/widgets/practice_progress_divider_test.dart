@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/l10n/app_localizations.dart';
-import 'package:quiz_app/src/practice/practice_question_policy.dart';
+import 'package:quiz_app/src/practice/session/practice_question_policy.dart';
 import 'package:quiz_app/src/practice/widgets/practice_progress_divider.dart';
 import 'package:ui_kit/ui_kit.dart';
 

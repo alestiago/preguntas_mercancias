@@ -3,8 +3,8 @@ import 'package:dart_kit/dart_kit.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
-import '../../practice/exam_result_records.dart';
-import '../../practice/practice_summary.dart';
+import '../../practice/summary/exam_result_records.dart';
+import '../../practice/summary/practice_summary.dart';
 
 /// Loads the questions of one saved simulacro and rebuilds its summary.
 final class ExamResultCubit extends Cubit<AsyncState<PracticeSummary>> {

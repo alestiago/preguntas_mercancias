@@ -2,8 +2,6 @@
 // this application's `src` directory. Those files are not package libraries.
 // ignore_for_file: avoid_relative_lib_imports
 
-import 'package:widgetbook/widgetbook.dart';
-
 import 'pm_app/lib/src/onboarding/onboarding_road.widgetbook.dart';
 import 'quiz_app/lib/src/history/widgets/answer_history_date_header.widgetbook.dart';
 import 'quiz_app/lib/src/history/widgets/answer_history_list.widgetbook.dart';
@@ -17,6 +15,7 @@ import 'quiz_app/lib/src/practice/widgets/practice_question_panel.widgetbook.dar
 import 'quiz_app/lib/src/practice/widgets/practice_section_selector.widgetbook.dart';
 import 'quiz_app/lib/src/practice/widgets/practice_session_footer.widgetbook.dart';
 import 'quiz_app/lib/src/practice/widgets/session_question_status_badge.widgetbook.dart';
+import 'support/directory_tree.dart';
 import 'ui_kit/lib/src/banner/app_banner.widgetbook.dart';
 import 'ui_kit/lib/src/button/app_button.widgetbook.dart';
 import 'ui_kit/lib/src/choice_tile/app_choice_tile.widgetbook.dart';
@@ -39,166 +38,45 @@ import 'ui_kit/lib/src/switch/app_switch.widgetbook.dart';
 import 'ui_kit/lib/src/text_field/app_text_field.widgetbook.dart';
 import 'ui_kit/lib/src/top_bar/app_top_bar.widgetbook.dart';
 
-final widgetbookDirectories = <WidgetbookNode>[
-  WidgetbookCategory(
-    name: 'ui_kit',
-    children: [
-      WidgetbookFolder(
-        name: 'lib',
-        children: [
-          WidgetbookFolder(
-            name: 'src',
-            children: [
-              WidgetbookFolder(name: 'banner', children: [appBannerComponent]),
-              WidgetbookFolder(name: 'button', children: [appButtonComponent]),
-              WidgetbookFolder(
-                name: 'choice_tile',
-                children: [appChoiceTileComponent],
-              ),
-              WidgetbookFolder(
-                name: 'confirm_dialog',
-                children: [appConfirmDialogComponent],
-              ),
-              WidgetbookFolder(
-                name: 'content_frame',
-                children: [appContentFrameComponent],
-              ),
-              WidgetbookFolder(
-                name: 'list_row',
-                children: [appListRowComponent],
-              ),
-              WidgetbookFolder(
-                name: 'list_section',
-                children: [appListSectionComponent],
-              ),
-              WidgetbookFolder(
-                name: 'loading_indicator',
-                children: [appLoadingIndicatorComponent],
-              ),
-              WidgetbookFolder(
-                name: 'message_panel',
-                children: [appMessagePanelComponent],
-              ),
-              WidgetbookFolder(
-                name: 'number_stepper',
-                children: [appNumberStepperComponent],
-              ),
-              WidgetbookFolder(name: 'pill', children: [appPillComponent]),
-              WidgetbookFolder(
-                name: 'progress_bar',
-                children: [appProgressBarComponent],
-              ),
-              WidgetbookFolder(
-                name: 'segmented_control',
-                children: [appSegmentedControlComponent],
-              ),
-              WidgetbookFolder(name: 'sheet', children: [appSheetComponent]),
-              WidgetbookFolder(name: 'stat', children: [appStatComponent]),
-              WidgetbookFolder(
-                name: 'status_badge',
-                children: [appStatusBadgeComponent],
-              ),
-              WidgetbookFolder(
-                name: 'step_indicator',
-                children: [appStepIndicatorComponent],
-              ),
-              WidgetbookFolder(
-                name: 'surface',
-                children: [appSurfaceComponent],
-              ),
-              WidgetbookFolder(name: 'switch', children: [appSwitchComponent]),
-              WidgetbookFolder(
-                name: 'text_field',
-                children: [appTextFieldComponent],
-              ),
-              WidgetbookFolder(name: 'top_bar', children: [appTopBarComponent]),
-            ],
-          ),
-        ],
-      ),
-    ],
-  ),
-  WidgetbookCategory(
-    name: 'quiz_app',
-    children: [
-      WidgetbookFolder(
-        name: 'lib',
-        children: [
-          WidgetbookFolder(
-            name: 'src',
-            children: [
-              WidgetbookFolder(
-                name: 'home',
-                children: [
-                  WidgetbookFolder(
-                    name: 'widgets',
-                    children: [homeProgressSummaryComponent],
-                  ),
-                ],
-              ),
-              WidgetbookFolder(
-                name: 'onboarding',
-                children: [
-                  WidgetbookFolder(
-                    name: 'view',
-                    children: [onboardingViewComponent],
-                  ),
-                ],
-              ),
-              WidgetbookFolder(
-                name: 'history',
-                children: [
-                  WidgetbookFolder(
-                    name: 'widgets',
-                    children: [
-                      answerHistoryDateHeaderComponent,
-                      answerHistoryListComponent,
-                    ],
-                  ),
-                ],
-              ),
-              WidgetbookFolder(
-                name: 'practice',
-                children: [
-                  WidgetbookFolder(
-                    name: 'widgets',
-                    children: [
-                      answerReferenceNoteComponent,
-                      answerVerdictBannerComponent,
-                      exitPracticeIconButtonComponent,
-                      practiceProgressDividerComponent,
-                      practiceQuestionHeaderComponent,
-                      practiceQuestionPanelComponent,
-                      practiceSectionSelectorComponent,
-                      practiceSessionFooterComponent,
-                      sessionQuestionStatusBadgeComponent,
-                    ],
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ],
-      ),
-    ],
-  ),
-  WidgetbookCategory(
-    name: 'pm_app',
-    children: [
-      WidgetbookFolder(
-        name: 'lib',
-        children: [
-          WidgetbookFolder(
-            name: 'src',
-            children: [
-              WidgetbookFolder(
-                name: 'onboarding',
-                children: [onboardingRoadComponent],
-              ),
-            ],
-          ),
-        ],
-      ),
-    ],
-  ),
-];
+/// Every story, by the folder of the source file it shows.
+final widgetbookDirectories = directoryTree({
+  'ui_kit/lib/src/banner': [appBannerComponent],
+  'ui_kit/lib/src/button': [appButtonComponent],
+  'ui_kit/lib/src/choice_tile': [appChoiceTileComponent],
+  'ui_kit/lib/src/confirm_dialog': [appConfirmDialogComponent],
+  'ui_kit/lib/src/content_frame': [appContentFrameComponent],
+  'ui_kit/lib/src/list_row': [appListRowComponent],
+  'ui_kit/lib/src/list_section': [appListSectionComponent],
+  'ui_kit/lib/src/loading_indicator': [appLoadingIndicatorComponent],
+  'ui_kit/lib/src/message_panel': [appMessagePanelComponent],
+  'ui_kit/lib/src/number_stepper': [appNumberStepperComponent],
+  'ui_kit/lib/src/pill': [appPillComponent],
+  'ui_kit/lib/src/progress_bar': [appProgressBarComponent],
+  'ui_kit/lib/src/segmented_control': [appSegmentedControlComponent],
+  'ui_kit/lib/src/sheet': [appSheetComponent],
+  'ui_kit/lib/src/stat': [appStatComponent],
+  'ui_kit/lib/src/status_badge': [appStatusBadgeComponent],
+  'ui_kit/lib/src/step_indicator': [appStepIndicatorComponent],
+  'ui_kit/lib/src/surface': [appSurfaceComponent],
+  'ui_kit/lib/src/switch': [appSwitchComponent],
+  'ui_kit/lib/src/text_field': [appTextFieldComponent],
+  'ui_kit/lib/src/top_bar': [appTopBarComponent],
+  'quiz_app/lib/src/home/widgets': [homeProgressSummaryComponent],
+  'quiz_app/lib/src/onboarding/view': [onboardingViewComponent],
+  'quiz_app/lib/src/history/widgets': [
+    answerHistoryDateHeaderComponent,
+    answerHistoryListComponent,
+  ],
+  'quiz_app/lib/src/practice/widgets': [
+    answerReferenceNoteComponent,
+    answerVerdictBannerComponent,
+    exitPracticeIconButtonComponent,
+    practiceProgressDividerComponent,
+    practiceQuestionHeaderComponent,
+    practiceQuestionPanelComponent,
+    practiceSectionSelectorComponent,
+    practiceSessionFooterComponent,
+    sessionQuestionStatusBadgeComponent,
+  ],
+  'pm_app/lib/src/onboarding': [onboardingRoadComponent],
+});

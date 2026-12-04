@@ -1,6 +1,6 @@
 ---
 status: active
-updated: 2026-11-06
+updated: 2026-12-04
 issue: see plans/backlog.md (A07–A10 open)
 ---
 
@@ -9,6 +9,25 @@ issue: see plans/backlog.md (A07–A10 open)
 Reviewed **2026-09-19**, against **`b5be853`**. This is a proposed follow-up to the recent refactoring, based on the current implementation rather than the earlier refactoring backlog. No application changes or dependency installations are included.
 
 The best remaining opportunities are a shared question catalog, a coherent session-launch contract, a smaller session model, and simpler stream ownership. Favor small value objects, composition, and existing BLoC facilities. Introduce an abstract interface where implementations actually vary; most of the opportunities below do not need inheritance.
+
+## Follow-up of 2026-12-04
+
+A second review, after search, presets, history and paused simulacros, led to
+these changes (details in `docs/decisions/log.md`, 2026-12-04):
+
+- Done: one `PagedListCubit` for both histories, with `ListPage` from the
+  stores and one `LoadMoreButton`; `AsyncState` with `AsyncStateView` for
+  loading, failure and data; `StreamWatching` for Cubits that follow a stream;
+  `ActionCubit` for one-shot actions; `PracticeBloc._updateLoaded`; `HomeBloc`
+  on `emit.forEach`; store methods that only tests used removed;
+  `QuestionProgress.afterAnswer`; the Widgetbook tree built from a flat map;
+  `ExamPreset.standardPresets` shared by both banks.
+- Dropped: Drift type converters (they change the fixed schema dumps), and an
+  `AppDivider`, a muted `AppPill` and a confirm-dialog wrapper (more code than
+  they remove).
+- Still open: replacing the fakes with in-memory Drift (try one test file
+  first), a `WatchedValue` for the settings store (A08), and question search
+  paging, which appends by offset and doesn't fit `PagedListCubit`.
 
 ## Baseline and evaluation
 
@@ -44,7 +63,7 @@ Priorities: **P1** = strongest next candidates; **P2** = useful focused follow-u
 
 ### A01 — Share an immutable question catalog
 
-**Evidence:** [question loading](../packages/quiz_app/lib/src/questions/load_questions.dart), [home state](../packages/quiz_app/lib/src/home/bloc/home_state.dart), [history BLoC](../packages/quiz_app/lib/src/history/bloc/answer_history_bloc.dart), and [simulacro selection](../packages/quiz_questions/lib/src/exams/draw_exam_questions.dart).
+**Evidence:** [question loading](../packages/quiz_app/lib/src/app/load_questions.dart), [home state](../packages/quiz_app/lib/src/home/bloc/home_state.dart), [history BLoC](../packages/quiz_app/lib/src/history/answer_history.dart), and [simulacro selection](../packages/quiz_questions/lib/src/exams/draw_exam_questions.dart).
 
 `loadQuestionsFromBank` constructs a loader on every call; the loader decodes and validates section JSON each time. Home owns a full question list, history builds `_questionsByCode`, and simulacro selection repeatedly filters that list by section. These are different views of the same catalog.
 
@@ -87,7 +106,7 @@ The source selects candidates by delegating to the existing policy; it must not 
 
 ### A04 — Give session answers and transitions one owner
 
-**Evidence:** [PracticeLoaded](../packages/quiz_app/lib/src/practice/bloc/practice_state.dart) carries questions, two question-code maps, counters, cursor, progress, and transport status. Its `copyWith` reconstructs and normalizes collections even for cursor changes. [PracticeBloc](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart) separately implements answer accounting, retry reopening, restart, append, and navigation. [PracticeSummary](../packages/quiz_app/lib/src/practice/practice_summary.dart) repeats the answer-map/counter vocabulary and question-result calculations.
+**Evidence:** [PracticeLoaded](../packages/quiz_app/lib/src/practice/bloc/practice_state.dart) carries questions, two question-code maps, counters, cursor, progress, and transport status. Its `copyWith` reconstructs and normalizes collections even for cursor changes. [PracticeBloc](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart) separately implements answer accounting, retry reopening, restart, append, and navigation. [PracticeSummary](../packages/quiz_app/lib/src/practice/summary/practice_summary.dart) repeats the answer-map/counter vocabulary and question-result calculations.
 
 **Proposed concepts:**
 
@@ -103,7 +122,7 @@ Begin with `SessionAnswers`; extract the other concepts only where they remove r
 
 ### A05 — Finish centralizing mode capabilities
 
-**Evidence:** [PracticeSessionConfig](../packages/quiz_app/lib/src/practice/practice_session_config.dart) repeats pending defaults in four non-pending constructors. The [practice view](../packages/quiz_app/lib/src/practice/view/question_practice_view.dart) repeats the same section-selector condition in empty and populated states and switches modes for completion routing. The [app bar](../packages/quiz_app/lib/src/practice/widgets/practice_page_app_bar.dart) makes additional mode decisions.
+**Evidence:** [PracticeSessionConfig](../packages/quiz_app/lib/src/practice/session/practice_session_config.dart) repeats pending defaults in four non-pending constructors. The [practice view](../packages/quiz_app/lib/src/practice/view/question_practice_view.dart) repeats the same section-selector condition in empty and populated states and switches modes for completion routing. The [app bar](../packages/quiz_app/lib/src/practice/widgets/practice_page_app_bar.dart) makes additional mode decisions.
 
 **Proposed concept:** extend the existing config with derived capabilities such as `allowsSectionSelection`, `showsElapsedTime`, and `completionDestination`. Bundle batch size, threshold, and optional initial totals into validated `PendingPracticeOptions`, present only for pending mode. Alternatively use sealed config variants if a trial is simpler; do not introduce both a strategy hierarchy and a parallel capability object.
 
@@ -113,7 +132,7 @@ Begin with `SessionAnswers`; extract the other concepts only where they remove r
 
 ### A06 — Let BLoC handlers own observed streams
 
-**Evidence:** [HomeBloc](../packages/quiz_app/lib/src/home/bloc/home_bloc.dart), [SettingsBloc](../packages/quiz_app/lib/src/settings/bloc/settings_bloc.dart), and [AnswerHistoryBloc](../packages/quiz_app/lib/src/history/bloc/answer_history_bloc.dart) manually subscribe, convert callbacks to private events, map errors, and cancel in `close`. History retry and load-more both cancel observation, read a prefix, then start a watcher that already promises an initial prefix.
+**Evidence:** [HomeBloc](../packages/quiz_app/lib/src/home/bloc/home_bloc.dart), [SettingsBloc](../packages/quiz_app/lib/src/settings/bloc/settings_bloc.dart), and [AnswerHistoryBloc](../packages/quiz_app/lib/src/history/answer_history.dart) manually subscribe, convert callbacks to private events, map errors, and cancel in `close`. History retry and load-more both cancel observation, read a prefix, then start a watcher that already promises an initial prefix.
 
 **Proposed concept:** an observation-request handler that awaits/returns `emit.forEach`, with `onData` and `onError` mapping to feature states. BLoC already provides this subscription lifecycle. [Emitter.forEach documentation](https://pub.dev/documentation/bloc/latest/bloc/Emitter/forEach.html).
 
@@ -127,7 +146,7 @@ Then simplify settings observation. Home is less mechanical because it joins cat
 
 ### A07 — Trial generated immutable data and state classes
 
-**Evidence:** [practice state](../packages/quiz_app/lib/src/practice/bloc/practice_state.dart), [history state](../packages/quiz_app/lib/src/history/bloc/answer_history_state.dart), [settings state](../packages/quiz_app/lib/src/settings/bloc/settings_state.dart), and [reset state](../packages/quiz_app/lib/src/settings/cubit/progress_reset_cubit.dart) repeat fields, constructors, equality lists, and copying. Equatable already handles equality comparison, but maintaining `props` and `copyWith` remains manual.
+**Evidence:** [practice state](../packages/quiz_app/lib/src/practice/bloc/practice_state.dart), [history state](../packages/quiz_app/lib/src/history/answer_history.dart), [settings state](../packages/quiz_app/lib/src/settings/bloc/settings_state.dart), and [reset state](../packages/quiz_app/lib/src/settings/cubit/progress_reset_cubit.dart) repeat fields, constructors, equality lists, and copying. Equatable already handles equality comparison, but maintaining `props` and `copyWith` remains manual.
 
 **Package option:** Freezed generates immutable data classes/unions, equality, and copying. It needs `freezed_annotation`, a generator, and `build_runner`; JSON generation is optional and unnecessary for these states. [Freezed documentation](https://pub.dev/packages/freezed).
 
@@ -159,7 +178,7 @@ Then simplify settings observation. Home is less mechanical because it joins cat
 
 ### A10 — Reuse the question-status badge
 
-**Evidence:** [QuestionNavigationDrawer](../packages/quiz_app/lib/src/practice/widgets/question_navigation_drawer.dart) defines `_QuestionStatusIcon` and its style object. [PracticeSummaryPage](../packages/quiz_app/lib/src/practice_summary/practice_summary_page.dart) repeats the semantic label, avatar, color selection, and icon switch.
+**Evidence:** [QuestionNavigationDrawer](../packages/quiz_app/lib/src/practice/widgets/question_navigation_drawer.dart) defines `_QuestionStatusIcon` and its style object. [PracticeSummaryPage](../packages/quiz_app/lib/src/practice/summary/practice_summary_page.dart) repeats the semantic label, avatar, color selection, and icon switch.
 
 **Proposed concept:** a small `SessionQuestionStatusBadge` that reuses the existing localized-label extension and theme. Preserve the current difference in unanswered icons with a narrowly scoped parameter or named presentation variant.
 

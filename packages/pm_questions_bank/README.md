@@ -15,11 +15,11 @@ opaque corpus version; changing editions is a deliberate data update.
 | `assets/pm_260326/non_shuffleable.txt` | Canonical positional-answer overrides |
 | `assets/pm_260326_json/*.json` | Generated, checked-in runtime assets |
 | `tools/compile_question_assets.dart` | Deterministic source-to-JSON compiler |
+| `upstream/pm_260326/` | Archival copy of the upstream text files. Nothing reads it |
 
-The repository-level `../../pm_260326/` directory is an archival copy of the
-upstream text files. The compiler does not read it. Make corrections in this
-package's source directory, regenerate, and review the JSON diff. Only update
-the root archive when intentionally replacing its archived upstream copy.
+Make corrections in `assets/pm_260326/`, regenerate, and review the JSON diff.
+Only update `upstream/` when intentionally replacing the archived upstream
+copy.
 
 ## Source format
 

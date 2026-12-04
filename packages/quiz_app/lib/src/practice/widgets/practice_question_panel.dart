@@ -3,7 +3,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
-import '../question_answer_presentation.dart';
+import '../session/question_answer_presentation.dart';
 
 class PracticeQuestionPanel extends StatelessWidget {
   const PracticeQuestionPanel({

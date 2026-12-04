@@ -8,18 +8,18 @@ import 'package:meta/meta.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
-import '../exam_result_records.dart';
-import '../practice_launch.dart';
-import '../practice_question_policy.dart';
-import '../practice_session.dart';
-import '../practice_session_clock.dart';
-import '../practice_summary.dart';
-import '../question_answer_presentation.dart';
-import '../practice_session_config.dart';
-import '../session_answers.dart';
-import '../session_question_source.dart';
-import '../session_questions.dart';
-import '../simulacro_origin.dart';
+import '../launch/practice_launch.dart';
+import '../launch/simulacro_origin.dart';
+import '../session/practice_question_policy.dart';
+import '../session/practice_session.dart';
+import '../session/practice_session_clock.dart';
+import '../session/practice_session_config.dart';
+import '../session/question_answer_presentation.dart';
+import '../session/session_answers.dart';
+import '../session/session_question_source.dart';
+import '../session/session_questions.dart';
+import '../summary/exam_result_records.dart';
+import '../summary/practice_summary.dart';
 
 part 'practice_event.dart';
 part 'practice_state.dart';
@@ -119,7 +119,6 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
 
     emit(answeredState);
 
-    final PracticeLoaded recordedState;
     try {
       await questionProgressStore.recordAnswer(
         QuestionAnswerRecord(
@@ -137,26 +136,23 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
       }
 
       final progressSnapshot = await questionProgressStore.loadSnapshot();
-      if (!_isCurrentSession(generation, emit)) {
-        return;
-      }
-
-      final latestState = state;
-      if (latestState is! PracticeLoaded) {
-        return;
-      }
-      recordedState = latestState.copyWith(
-        progressSnapshot: progressSnapshot,
-        isRecordingAnswer: false,
+      final recorded = _updateLoaded(
+        generation,
+        emit,
+        (latest) => latest.copyWith(
+          progressSnapshot: progressSnapshot,
+          isRecordingAnswer: false,
+        ),
       );
-      emit(recordedState);
-    } catch (error, stackTrace) {
-      if (_isCurrentSession(generation, emit)) {
-        final latestState = state;
-        if (latestState is PracticeLoaded) {
-          emit(latestState.copyWith(isRecordingAnswer: false));
-        }
+      if (!recorded) {
+        return;
       }
+    } catch (error, stackTrace) {
+      _updateLoaded(
+        generation,
+        emit,
+        (latest) => latest.copyWith(isRecordingAnswer: false),
+      );
       addError(error, stackTrace);
       return;
     }
@@ -219,51 +215,37 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
         ),
       );
     } catch (error, stackTrace) {
-      if (_isCurrentSession(generation, emit)) {
-        final latestState = state;
-        if (latestState is PracticeLoaded) {
-          emit(
-            latestState.copyWith(pendingBatchState: PendingBatchFailure(error)),
-          );
-        }
-      }
+      _updateLoaded(
+        generation,
+        emit,
+        (latest) =>
+            latest.copyWith(pendingBatchState: PendingBatchFailure(error)),
+      );
       addError(error, stackTrace);
       return;
     }
-    if (!_isCurrentSession(generation, emit)) {
-      return;
-    }
 
-    final latestState = state;
-    if (latestState is! PracticeLoaded) {
-      return;
-    }
-    final latestQuestionCodes = latestState.questions
-        .map((question) => question.code)
-        .toSet();
-    final pendingQuestions = practiceQuestionPolicy.selectEligible(
-      questions: batch.questions,
-      mode: PracticeMode.pending,
-      progressSnapshot: latestState.progressSnapshot,
-      excludedQuestionCodes: latestQuestionCodes,
-    );
-    if (pendingQuestions.isEmpty && batch.hasMore) {
-      emit(
-        latestState.copyWith(
+    _updateLoaded(generation, emit, (latest) {
+      final pendingQuestions = practiceQuestionPolicy.selectEligible(
+        questions: batch.questions,
+        mode: PracticeMode.pending,
+        progressSnapshot: latest.progressSnapshot,
+        excludedQuestionCodes: {
+          for (final question in latest.questions) question.code,
+        },
+      );
+      if (pendingQuestions.isEmpty && batch.hasMore) {
+        return latest.copyWith(
           pendingBatchState: PendingBatchFailure(
             StateError(
               'The pending question source reported more results but '
               'returned no new questions.',
             ),
           ),
-        ),
-      );
-      return;
-    }
-
-    emit(
-      latestState.copyWith(
-        practiceSession: latestState.practiceSession.appendQuestions(
+        );
+      }
+      return latest.copyWith(
+        practiceSession: latest.practiceSession.appendQuestions(
           SessionQuestions(
             questions: pendingQuestions,
             presentationsByQuestionCode: _answerPresentationsFor(
@@ -274,20 +256,17 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
         pendingBatchState: batch.hasMore
             ? const PendingBatchReady()
             : const PendingBatchExhausted(),
-      ),
-    );
+      );
+    });
   }
 
   void _onNextQuestionPressed(
     NextQuestionPressed event,
     Emitter<PracticeState> emit,
   ) {
-    final currentState = state;
-    if (currentState is! PracticeLoaded || currentState.isRecordingAnswer) {
-      return;
-    }
-
-    if (!currentState.isPrimaryActionEnabled ||
+    final currentState = _navigableState;
+    if (currentState == null ||
+        !currentState.isPrimaryActionEnabled ||
         currentState.primaryAction == PracticePrimaryAction.finish) {
       return;
     }
@@ -319,10 +298,8 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
     PreviousQuestionPressed event,
     Emitter<PracticeState> emit,
   ) {
-    final currentState = state;
-    if (currentState is! PracticeLoaded ||
-        currentState.currentIndex == 0 ||
-        currentState.isRecordingAnswer) {
+    final currentState = _navigableState;
+    if (currentState == null || currentState.currentIndex == 0) {
       return;
     }
 
@@ -337,12 +314,10 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
     QuestionNavigationPressed event,
     Emitter<PracticeState> emit,
   ) {
-    final currentState = state;
-    if (currentState is! PracticeLoaded || currentState.isRecordingAnswer) {
-      return;
-    }
-
-    if (event.index < 0 || event.index >= currentState.questions.length) {
+    final currentState = _navigableState;
+    if (currentState == null ||
+        event.index < 0 ||
+        event.index >= currentState.questions.length) {
       return;
     }
 
@@ -397,16 +372,14 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
       }
     }
 
-    final latestState = state;
-    if (latestState is! PracticeLoaded) {
-      return;
+    if (state case final PracticeLoaded latest) {
+      emit(
+        latest.copyWith(
+          summary: summary,
+          examResultSaveFailed: examResultSaveFailed,
+        ),
+      );
     }
-    emit(
-      latestState.copyWith(
-        summary: summary,
-        examResultSaveFailed: examResultSaveFailed,
-      ),
-    );
   }
 
   /// Saves the simulacro in progress as it is now, to continue it later: when
@@ -612,6 +585,32 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
     // cannot undo I/O that already started, so generation is the commit guard.
     return _sessions.isCurrent(generation) && !emit.isDone && !isClosed;
   }
+
+  /// Emits [update] of the loaded state, when [generation] is still the
+  /// current session and the state is still loaded. Returns whether it did:
+  /// the result of older work is dropped on purpose.
+  bool _updateLoaded(
+    int generation,
+    Emitter<PracticeState> emit,
+    PracticeLoaded Function(PracticeLoaded latest) update,
+  ) {
+    if (!_isCurrentSession(generation, emit)) {
+      return false;
+    }
+    final latest = state;
+    if (latest is! PracticeLoaded) {
+      return false;
+    }
+    emit(update(latest));
+    return true;
+  }
+
+  /// The loaded state while the user may move between questions. Moving
+  /// while an answer is being recorded is ignored on purpose.
+  PracticeLoaded? get _navigableState => switch (state) {
+    final PracticeLoaded loaded when !loaded.isRecordingAnswer => loaded,
+    _ => null,
+  };
 
   Map<String, QuestionAnswerPresentation> _answerPresentationsFor(
     Iterable<Question> questions,

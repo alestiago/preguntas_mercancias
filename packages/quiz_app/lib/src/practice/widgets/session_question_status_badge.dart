@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
-import '../practice_question_policy.dart';
-import '../session_question_status_localizations.dart';
+import '../session/practice_question_policy.dart';
+import 'session_question_status_localizations.dart';
 
 class SessionQuestionStatusBadge extends StatelessWidget {
   /// With [showsResult] false, an answered question only shows that it was

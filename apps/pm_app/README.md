@@ -10,6 +10,12 @@ Preguntas Mercancías: the mercancías product. The features are in
 | `lib/src/onboarding/` | The truck illustration |
 | `assets/`, `android/`, `web/` | Art and platform runners |
 
+## Icon
+
+`app_icon/` holds the icon at every size, the source of the Android launcher
+icons and the web icons. Nothing reads it at build time: copy a changed icon
+into `android/` and `web/` by hand.
+
 ## Run
 
 ```sh

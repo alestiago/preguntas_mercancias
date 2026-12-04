@@ -5,7 +5,7 @@ import 'package:dart_kit/dart_kit.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_search/quiz_search.dart';
 
-import '../questions/load_questions.dart';
+import 'load_questions.dart';
 import 'quiz_app_configuration.dart';
 
 final class AppDependencies {
