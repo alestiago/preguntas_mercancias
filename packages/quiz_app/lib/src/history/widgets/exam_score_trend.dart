@@ -19,7 +19,8 @@ class ExamScoreTrend extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
-    final theme = Theme.of(context);
+    final theme = UiKitTheme.of(context);
+    final colors = theme.colors;
     final textScaler = MediaQuery.textScalerOf(context);
     final percentages = [
       for (final ratio in scoreRatios) (ratio * 100).round(),
@@ -37,8 +38,10 @@ class ExamScoreTrend extends StatelessWidget {
           children: [
             Text(
               localizations.examScoreTrendTitle,
-              style: theme.textTheme.titleSmall?.copyWith(
-                fontWeight: AppTypography.strongWeight,
+              style: theme.typography.body.copyWith(
+                fontSize: 15.5,
+                fontWeight: FontWeight.w600,
+                color: colors.onSurface,
               ),
             ),
             const SizedBox(height: 8),
@@ -50,15 +53,16 @@ class ExamScoreTrend extends StatelessWidget {
               child: CustomPaint(
                 painter: _ScoreTrendPainter(
                   percentages: percentages,
-                  lineColor: theme.colorScheme.primary,
-                  surfaceColor: theme.scaffoldBackgroundColor,
-                  gridColor: theme.colorScheme.outlineVariant,
-                  axisLabelStyle: theme.textTheme.labelSmall!.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+                  lineColor: colors.accent,
+                  surfaceColor: colors.background,
+                  gridColor: colors.outline,
+                  axisLabelStyle: theme.typography.label.copyWith(
+                    fontSize: 11.5,
+                    color: colors.onSurfaceMuted,
                   ),
-                  valueLabelStyle: theme.textTheme.labelMedium!.copyWith(
-                    color: theme.colorScheme.onSurface,
-                    fontWeight: AppTypography.strongWeight,
+                  valueLabelStyle: theme.typography.label.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: colors.onSurface,
                   ),
                   textScaler: textScaler,
                   textDirection: Directionality.of(context),

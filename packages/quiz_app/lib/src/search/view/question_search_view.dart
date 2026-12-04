@@ -5,6 +5,7 @@ import 'package:quiz_search/quiz_search.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../app/quiz_app_illustrations.dart';
 import '../../app/quiz_app_configuration.dart';
 import '../../app/widgets/load_failure_panel.dart';
 import '../../navigation/app_navigator.dart';
@@ -51,16 +52,22 @@ class _QuestionSearchViewState extends State<QuestionSearchView> {
     final sections = context.read<QuizAppConfiguration>().questionBank.sections;
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppTopBar(
         title: TextField(
           key: const ValueKey('question-search-field'),
           controller: _controller,
           focusNode: _focusNode,
           autofocus: true,
           textInputAction: TextInputAction.search,
+          style: UiKitTheme.of(context).typography.body,
           decoration: InputDecoration(
             hintText: localizations.questionSearchFieldHint,
-            border: InputBorder.none,
+            isDense: true,
+            prefixIcon: const Icon(Icons.search, size: 20),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.space12,
+              vertical: AppSpacing.space8 + 2,
+            ),
           ),
           onChanged: (text) => context.read<QuestionSearchBloc>().add(
             QuestionSearchTextChanged(text),
@@ -141,6 +148,7 @@ class _QuestionSearchBody extends StatelessWidget {
       ),
       QuestionSearchReady(status: QuestionSearchStatus.idle) => _Centered(
         child: AppMessagePanel(
+          illustration: QuizAppIllustrations.of(context).search,
           icon: const Icon(Icons.search),
           message: Text(localizations.questionSearchIdle),
         ),
@@ -164,6 +172,7 @@ class _QuestionSearchBody extends StatelessWidget {
           when matches.isEmpty =>
         _Centered(
           child: AppMessagePanel(
+            illustration: QuizAppIllustrations.of(context).search,
             icon: const Icon(Icons.search_off),
             message: Text(localizations.questionSearchNoResults(text.trim())),
           ),
@@ -197,28 +206,41 @@ class _QuestionSearchResults extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(
                   AppLayout.pageHorizontalInset,
-                  8,
+                  AppSpacing.space4,
                   AppLayout.pageHorizontalInset,
-                  8,
+                  AppSpacing.space4,
                 ),
-                child: FilledButton.tonalIcon(
-                  key: const ValueKey('question-search-simulacro-button'),
-                  // The results are stale while a new search runs.
-                  onPressed: state.status == QuestionSearchStatus.done
-                      ? () => _startSimulacro(context)
-                      : null,
-                  icon: const Icon(Icons.fact_check_outlined),
-                  label: Text(localizations.questionSearchStartSimulacro),
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: AppButton(
+                    key: const ValueKey('question-search-simulacro-button'),
+                    kind: AppButtonKind.quiet,
+                    // The results are stale while a new search runs.
+                    onPressed: state.status == QuestionSearchStatus.done
+                        ? () => _startSimulacro(context)
+                        : null,
+                    leading: const Icon(Icons.timer_outlined),
+                    child: Text(localizations.questionSearchStartSimulacro),
+                  ),
                 ),
               ),
-              const Divider(height: 1),
               Expanded(
                 child: ListView.separated(
                   key: const ValueKey('question-search-results'),
                   keyboardDismissBehavior:
                       ScrollViewKeyboardDismissBehavior.onDrag,
                   itemCount: matches.length + (state.hasMore ? 1 : 0),
-                  separatorBuilder: (_, _) => const Divider(height: 1),
+                  separatorBuilder: (context, _) => Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppLayout.pageHorizontalInset,
+                    ),
+                    child: SizedBox(
+                      height: AppLayout.hairline,
+                      child: ColoredBox(
+                        color: UiKitTheme.of(context).colors.outline,
+                      ),
+                    ),
+                  ),
                   itemBuilder: (context, index) {
                     if (index == matches.length) {
                       return Padding(
@@ -226,7 +248,8 @@ class _QuestionSearchResults extends StatelessWidget {
                         child: Center(
                           child: state.isLoadingMore
                               ? const AppLoadingIndicator()
-                              : FilledButton.tonal(
+                              : AppButton(
+                                  kind: AppButtonKind.secondary,
                                   key: const ValueKey(
                                     'question-search-load-more',
                                   ),

@@ -4,6 +4,9 @@ A thin shell over [`quiz_app`](../../packages/quiz_app/CLAUDE.md). Rules:
 
 - **No features here.** If another product could want it, it goes in `quiz_app`
   or `ui_kit`. This package has configuration, brand, art and runners.
+- **Assets go through `Assets`** (`lib/gen/assets.gen.dart`, flutter_gen), never
+  a path string. After adding or renaming a file in `assets/`, run
+  `fvm exec ../../tool/regen.sh pm_app` and commit the generated file with it.
 - **`storageName` is user data** after a release: changing it loses progress.
 - **Onboarding copy** must match how the app behaves.
 - **Widgetbook**: a widget exported from `lib/component_library.dart` needs a use

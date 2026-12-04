@@ -24,7 +24,7 @@ const testQuestionBank = QuestionBankManifest(
 );
 
 final testTheme = UiKitThemeData(
-  colors: UiKitColors.fromSeed(const Color(0xFF136F63)),
+  colors: UiKitColors.fromAccent(const Color(0xFF136F63)),
 );
 
 final testConfiguration = buildTestConfiguration();

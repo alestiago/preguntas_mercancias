@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../quiz_app_illustrations.dart';
 
 /// Tells the user that something failed to load and lets them retry.
 class LoadFailurePanel extends StatelessWidget {
@@ -17,15 +18,14 @@ class LoadFailurePanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppMessagePanel(
-      style: AppMessagePanelStyle(
-        iconColor: Theme.of(context).colorScheme.error,
-      ),
-      icon: const Icon(Icons.error_outline),
+      illustration: QuizAppIllustrations.of(context).loadFailure,
+      icon: const Icon(Icons.cloud_off_outlined),
       message: message,
-      action: FilledButton.icon(
+      action: AppButton(
+        kind: AppButtonKind.secondary,
         onPressed: onRetry,
-        icon: const Icon(Icons.refresh),
-        label: Text(AppLocalizations.of(context).retry),
+        leading: const Icon(Icons.refresh),
+        child: Text(AppLocalizations.of(context).retry),
       ),
     );
   }

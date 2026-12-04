@@ -78,3 +78,11 @@ steps:
     check: code --list-extensions | grep -qix dart-code.flutter
     run: code --install-extension Dart-Code.flutter
     uninstall: code --uninstall-extension Dart-Code.flutter
+
+  # --- Agent tools --------------------------------------------------------
+  # tool/agent/prepare_illustration.py turns drawings on paper into assets.
+  - id: preguntas-mercancias-pillow
+    title: Pillow for python3 (tool/agent/prepare_illustration.py)
+    check: python3 -c 'import PIL'
+    run: python3 -m pip install --user Pillow
+    uninstall: python3 -m pip uninstall --yes Pillow

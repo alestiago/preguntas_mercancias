@@ -46,25 +46,13 @@ class AnswerVerdictBanner extends StatelessWidget {
     return AppBanner(
       semanticLabel: semanticLabel,
       icon: Icon(isCorrect ? Icons.check_circle : Icons.cancel),
-      style: isCorrect
-          ? AppBannerStyle(
-              backgroundColor: colors.correctContainer,
-              side: BorderSide(color: colors.correct),
-              iconColor: colors.correct,
-              textStyle: TextStyle(
-                color: colors.onCorrectContainer,
-                fontWeight: AppTypography.emphasizedWeight,
-              ),
-            )
-          : AppBannerStyle(
-              backgroundColor: colors.incorrectContainer,
-              side: BorderSide(color: colors.incorrect),
-              iconColor: colors.incorrect,
-              textStyle: TextStyle(
-                color: colors.onIncorrectContainer,
-                fontWeight: AppTypography.emphasizedWeight,
-              ),
-            ),
+      style: AppBannerStyle(
+        iconColor: isCorrect ? colors.correct : colors.incorrect,
+        textStyle: TextStyle(
+          color: isCorrect ? colors.onCorrectContainer : colors.incorrect,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
       child: Text(
         isCorrect
             ? localizations.correctAnswerFeedbackTitle
@@ -85,7 +73,8 @@ class AnswerReferenceNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = Theme.of(context).colorScheme.onSurfaceVariant;
+    final theme = UiKitTheme.of(context);
+    final color = theme.colors.onSurfaceMuted;
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,7 +84,11 @@ class AnswerReferenceNote extends StatelessWidget {
         Expanded(
           child: Text(
             AppLocalizations.of(context).questionReference(reference),
-            style: TextStyle(color: color, height: 1.3),
+            style: theme.typography.label.copyWith(
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+              color: color,
+            ),
           ),
         ),
       ],

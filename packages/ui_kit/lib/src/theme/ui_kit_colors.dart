@@ -1,76 +1,118 @@
-import 'package:flutter/material.dart' as material;
 import 'package:flutter/widgets.dart';
 
 /// The colors of a brand, by role.
+///
+/// Mostly white and neutral: the brand shows through one [accent]. Text roles
+/// meet WCAG AA (4.5:1) on [background], and mark roles, such as [review],
+/// meet 3:1. [review] is for marks only (dots, bars, icons); text about it
+/// uses [reviewText].
 @immutable
 class UiKitColors {
   const UiKitColors({
-    required this.seed,
-    required this.primary,
-    required this.onPrimary,
-    required this.primaryContainer,
-    required this.onPrimaryContainer,
-    required this.secondaryContainer,
-    required this.onSecondaryContainer,
+    required this.accent,
+    required this.onAccent,
+    required this.accentContainer,
+    required this.onAccentContainer,
     required this.background,
     required this.surface,
+    required this.surfaceMuted,
     required this.onSurface,
-    required this.onSurfaceVariant,
+    required this.onSurfaceMuted,
     required this.outline,
-    required this.outlineVariant,
+    required this.outlineStrong,
+    required this.track,
     required this.correct,
     required this.correctContainer,
     required this.onCorrectContainer,
     required this.incorrect,
     required this.incorrectContainer,
     required this.onIncorrectContainer,
+    required this.review,
+    required this.reviewText,
+    required this.reviewContainer,
+    required this.scrim,
   });
 
-  /// Derives every role from one brand color. Result colors (correct and
-  /// incorrect) don't follow the brand.
-  factory UiKitColors.fromSeed(Color seed) {
-    final scheme = material.ColorScheme.fromSeed(seedColor: seed);
+  /// Fixed neutrals and status colors around one brand [accent].
+  ///
+  /// The accent container is a light tint of [accent]. A correct answer uses
+  /// the accent unless [correct] is given.
+  factory UiKitColors.fromAccent(Color accent, {Color? correct}) {
+    final accentContainer = _tint(accent, 0.10);
+    final onAccentContainer = _shade(accent, 0.30);
+    final correctColor = correct ?? accent;
     return UiKitColors(
-      seed: seed,
-      primary: scheme.primary,
-      onPrimary: scheme.onPrimary,
-      primaryContainer: scheme.primaryContainer,
-      onPrimaryContainer: scheme.onPrimaryContainer,
-      secondaryContainer: scheme.secondaryContainer,
-      onSecondaryContainer: scheme.onSecondaryContainer,
-      background: const Color(0xFFF6F7F9),
-      surface: scheme.surface,
-      onSurface: scheme.onSurface,
-      onSurfaceVariant: scheme.onSurfaceVariant,
-      outline: scheme.outline,
-      outlineVariant: scheme.outlineVariant,
-      correct: const Color(0xFF2E7D32),
-      correctContainer: const Color(0xFFE8F5E9),
-      onCorrectContainer: const Color(0xFF1B5E20),
-      incorrect: const Color(0xFFC62828),
-      incorrectContainer: const Color(0xFFFFEBEE),
-      onIncorrectContainer: const Color(0xFFB71C1C),
+      accent: accent,
+      onAccent: accent.computeLuminance() > 0.4 ? _ink : _white,
+      accentContainer: accentContainer,
+      onAccentContainer: onAccentContainer,
+      background: _white,
+      surface: _white,
+      surfaceMuted: const Color(0xFFF7F6F2),
+      onSurface: _ink,
+      onSurfaceMuted: const Color(0xFF656B71),
+      outline: const Color(0xFFE6E4DF),
+      outlineStrong: const Color(0xFF949088),
+      track: const Color(0xFFECEAE5),
+      correct: correctColor,
+      correctContainer: correct == null
+          ? accentContainer
+          : _tint(correct, 0.10),
+      onCorrectContainer: correct == null
+          ? onAccentContainer
+          : _shade(correct, 0.30),
+      incorrect: const Color(0xFFB3473A),
+      incorrectContainer: const Color(0xFFF9ECE9),
+      onIncorrectContainer: const Color(0xFF8E3328),
+      review: const Color(0xFFB0692A),
+      reviewText: const Color(0xFF8F5420),
+      reviewContainer: const Color(0xFFF7EEE4),
+      scrim: const Color(0x661F2328),
     );
   }
 
-  /// The brand color that roles not listed here derive from.
-  final Color seed;
-  final Color primary;
-  final Color onPrimary;
-  final Color primaryContainer;
-  final Color onPrimaryContainer;
-  final Color secondaryContainer;
-  final Color onSecondaryContainer;
+  static const _white = Color(0xFFFFFFFF);
+  static const _ink = Color(0xFF1F2328);
+
+  static Color _tint(Color color, double amount) =>
+      Color.lerp(_white, color, amount)!;
+
+  static Color _shade(Color color, double amount) =>
+      Color.lerp(color, const Color(0xFF000000), amount)!;
+
+  /// The brand color: primary actions, selection, mastered questions.
+  final Color accent;
+
+  /// Text and icons on [accent].
+  final Color onAccent;
+
+  /// A light tint of [accent], behind selected or highlighted content.
+  final Color accentContainer;
+
+  /// Text and icons on [accentContainer].
+  final Color onAccentContainer;
 
   /// Behind the whole page.
   final Color background;
 
-  /// Behind grouped content.
+  /// Behind grouped content, such as cards and sheets.
   final Color surface;
+
+  /// A faint fill: icon badges, segmented controls, chips.
+  final Color surfaceMuted;
   final Color onSurface;
-  final Color onSurfaceVariant;
+
+  /// Secondary text: subtitles, labels, captions.
+  final Color onSurfaceMuted;
+
+  /// Hairlines between and around content.
   final Color outline;
-  final Color outlineVariant;
+
+  /// Boundaries that must stand out, such as an unselected radio button.
+  final Color outlineStrong;
+
+  /// The empty part of a progress bar.
+  final Color track;
   final Color correct;
   final Color correctContainer;
   final Color onCorrectContainer;
@@ -78,47 +120,63 @@ class UiKitColors {
   final Color incorrectContainer;
   final Color onIncorrectContainer;
 
+  /// Marks for what needs another look, such as a dot or a bar. Not for text.
+  final Color review;
+
+  /// Text about what needs another look.
+  final Color reviewText;
+  final Color reviewContainer;
+
+  /// Over the page, behind dialogs and sheets.
+  final Color scrim;
+
   UiKitColors copyWith({
-    Color? seed,
-    Color? primary,
-    Color? onPrimary,
-    Color? primaryContainer,
-    Color? onPrimaryContainer,
-    Color? secondaryContainer,
-    Color? onSecondaryContainer,
+    Color? accent,
+    Color? onAccent,
+    Color? accentContainer,
+    Color? onAccentContainer,
     Color? background,
     Color? surface,
+    Color? surfaceMuted,
     Color? onSurface,
-    Color? onSurfaceVariant,
+    Color? onSurfaceMuted,
     Color? outline,
-    Color? outlineVariant,
+    Color? outlineStrong,
+    Color? track,
     Color? correct,
     Color? correctContainer,
     Color? onCorrectContainer,
     Color? incorrect,
     Color? incorrectContainer,
     Color? onIncorrectContainer,
+    Color? review,
+    Color? reviewText,
+    Color? reviewContainer,
+    Color? scrim,
   }) {
     return UiKitColors(
-      seed: seed ?? this.seed,
-      primary: primary ?? this.primary,
-      onPrimary: onPrimary ?? this.onPrimary,
-      primaryContainer: primaryContainer ?? this.primaryContainer,
-      onPrimaryContainer: onPrimaryContainer ?? this.onPrimaryContainer,
-      secondaryContainer: secondaryContainer ?? this.secondaryContainer,
-      onSecondaryContainer: onSecondaryContainer ?? this.onSecondaryContainer,
+      accent: accent ?? this.accent,
+      onAccent: onAccent ?? this.onAccent,
+      accentContainer: accentContainer ?? this.accentContainer,
+      onAccentContainer: onAccentContainer ?? this.onAccentContainer,
       background: background ?? this.background,
       surface: surface ?? this.surface,
+      surfaceMuted: surfaceMuted ?? this.surfaceMuted,
       onSurface: onSurface ?? this.onSurface,
-      onSurfaceVariant: onSurfaceVariant ?? this.onSurfaceVariant,
+      onSurfaceMuted: onSurfaceMuted ?? this.onSurfaceMuted,
       outline: outline ?? this.outline,
-      outlineVariant: outlineVariant ?? this.outlineVariant,
+      outlineStrong: outlineStrong ?? this.outlineStrong,
+      track: track ?? this.track,
       correct: correct ?? this.correct,
       correctContainer: correctContainer ?? this.correctContainer,
       onCorrectContainer: onCorrectContainer ?? this.onCorrectContainer,
       incorrect: incorrect ?? this.incorrect,
       incorrectContainer: incorrectContainer ?? this.incorrectContainer,
       onIncorrectContainer: onIncorrectContainer ?? this.onIncorrectContainer,
+      review: review ?? this.review,
+      reviewText: reviewText ?? this.reviewText,
+      reviewContainer: reviewContainer ?? this.reviewContainer,
+      scrim: scrim ?? this.scrim,
     );
   }
 }

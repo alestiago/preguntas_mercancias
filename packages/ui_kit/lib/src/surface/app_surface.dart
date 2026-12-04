@@ -43,7 +43,7 @@ class AppSurfaceStyle {
     final colors = UiKitTheme.of(context).colors;
     return AppSurfaceStyle(
       color: colors.surface,
-      side: BorderSide(color: colors.outlineVariant),
+      side: BorderSide(color: colors.outline),
       borderRadius: BorderRadius.circular(AppLayout.cardRadius),
       padding: const EdgeInsets.all(16),
     );

@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart' as material;
 import 'package:flutter/widgets.dart';
 
+import '../button/app_button.dart';
 import '../theme/ui_kit_theme.dart';
+import '../theme/ui_kit_tokens.dart';
 
 /// Asks the user to confirm or cancel an action.
+///
+/// The actions are stacked: the confirm button over the cancel one, both as
+/// wide as the dialog.
 class AppConfirmDialog extends StatelessWidget {
   const AppConfirmDialog({
     super.key,
@@ -52,39 +57,57 @@ class AppConfirmDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = AppConfirmDialogStyle.of(context).merge(this.style);
 
-    // AlertDialog and the buttons style their slots from these values.
-    return material.AlertDialog(
+    return material.Dialog(
       backgroundColor: style.backgroundColor,
-      titleTextStyle: style.titleTextStyle,
-      contentTextStyle: style.contentTextStyle,
-      title: title,
-      content: content,
-      actions: [
-        material.TextButton(
-          style: material.TextButton.styleFrom(
-            foregroundColor: style.cancelColor,
+      // Large text may not fit: the content scrolls.
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: style.padding!,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Semantics(
+                header: true,
+                child: DefaultTextStyle.merge(
+                  style: style.titleTextStyle,
+                  child: title,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.space8),
+              DefaultTextStyle.merge(
+                style: style.contentTextStyle,
+                child: content,
+              ),
+              const SizedBox(height: AppSpacing.space24),
+              AppButton(
+                onPressed: onConfirm,
+                style: AppButtonStyle(
+                  backgroundColor: style.confirmColor,
+                  foregroundColor: style.onConfirmColor,
+                ),
+                child: confirmLabel,
+              ),
+              const SizedBox(height: AppSpacing.space4),
+              AppButton(
+                kind: AppButtonKind.quiet,
+                onPressed: onCancel,
+                style: AppButtonStyle(foregroundColor: style.cancelColor),
+                child: cancelLabel,
+              ),
+            ],
           ),
-          onPressed: onCancel,
-          child: cancelLabel,
         ),
-        material.FilledButton(
-          style: material.FilledButton.styleFrom(
-            backgroundColor: style.confirmColor,
-            foregroundColor: style.onConfirmColor,
-          ),
-          onPressed: onConfirm,
-          child: confirmLabel,
-        ),
-      ],
+      ),
     );
   }
 }
 
-/// Properties left null follow the theme.
 @immutable
 class AppConfirmDialogStyle {
   const AppConfirmDialogStyle({
     this.backgroundColor,
+    this.padding,
     this.titleTextStyle,
     this.contentTextStyle,
     this.cancelColor,
@@ -99,10 +122,32 @@ class AppConfirmDialogStyle {
   }
 
   static AppConfirmDialogStyle _defaultsOf(BuildContext context) {
-    return const AppConfirmDialogStyle();
+    final theme = UiKitTheme.of(context);
+    final colors = theme.colors;
+    return AppConfirmDialogStyle(
+      backgroundColor: colors.surface,
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.space24,
+        AppSpacing.space24,
+        AppSpacing.space24,
+        AppSpacing.space16,
+      ),
+      titleTextStyle: theme.typography.heading.copyWith(
+        color: colors.onSurface,
+      ),
+      contentTextStyle: theme.typography.body.copyWith(
+        fontSize: 14.5,
+        height: 1.45,
+        color: colors.onSurfaceMuted,
+      ),
+      cancelColor: colors.accent,
+      confirmColor: colors.accent,
+      onConfirmColor: colors.onAccent,
+    );
   }
 
   final Color? backgroundColor;
+  final EdgeInsetsGeometry? padding;
   final TextStyle? titleTextStyle;
   final TextStyle? contentTextStyle;
 
@@ -118,6 +163,7 @@ class AppConfirmDialogStyle {
   AppConfirmDialogStyle merge(AppConfirmDialogStyle? other) {
     return AppConfirmDialogStyle(
       backgroundColor: other?.backgroundColor ?? backgroundColor,
+      padding: other?.padding ?? padding,
       titleTextStyle:
           titleTextStyle?.merge(other?.titleTextStyle) ?? other?.titleTextStyle,
       contentTextStyle:

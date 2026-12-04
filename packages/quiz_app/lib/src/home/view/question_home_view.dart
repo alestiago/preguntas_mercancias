@@ -29,7 +29,7 @@ class QuestionHomeView extends StatelessWidget {
         final localizations = AppLocalizations.of(context);
 
         return Scaffold(
-          appBar: AppBar(
+          appBar: AppTopBar(
             title: Text(context.read<QuizAppConfiguration>().title),
             actions: [
               if (state case AsyncData(value: final home))
@@ -150,38 +150,19 @@ class _HomeContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final colorScheme = Theme.of(context).colorScheme;
-    final localizations = AppLocalizations.of(context);
-
     return AppContentFrame(
       child: ListView(
         padding: const EdgeInsetsDirectional.fromSTEB(
           AppLayout.pageHorizontalInset,
-          24,
+          AppSpacing.space16,
           AppLayout.pageHorizontalInset,
-          28,
+          AppSpacing.space28,
         ),
         children: [
           PendingSimulacroSection(
             catalog: state.catalog,
-            padding: const EdgeInsets.only(bottom: 24),
+            padding: const EdgeInsets.only(bottom: AppSpacing.space28),
           ),
-          Text(
-            localizations.homeProgressTitle,
-            style: textTheme.headlineMedium?.copyWith(
-              fontWeight: AppTypography.strongWeight,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            localizations.questionsInBank(state.totalQuestionCount),
-            style: textTheme.bodyLarge?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          const SizedBox(height: 28),
           HomeProgressSummary(
             state: state,
             examQuestionCount: context

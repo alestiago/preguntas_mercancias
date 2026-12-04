@@ -107,7 +107,7 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
         }
       },
       builder: (context, state) => Scaffold(
-        appBar: AppBar(
+        appBar: AppTopBar(
           title: Text(
             preset == null
                 ? localizations.examPresetsNew
@@ -144,7 +144,7 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.space20),
                   TextFormField(
                     key: const ValueKey('exam-preset-question-count-field'),
                     controller: _questionCountController,
@@ -160,19 +160,24 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
                         : null,
                   ),
                   const SizedBox(height: 8),
-                  SwitchListTile(
+                  AppListRow(
                     key: const ValueKey('exam-preset-feedback-switch'),
-                    contentPadding: EdgeInsets.zero,
                     title: Text(localizations.examPresetImmediateFeedbackTitle),
                     subtitle: Text(
                       localizations.examPresetImmediateFeedbackSubtitle,
                     ),
-                    value: _immediateFeedback,
-                    onChanged: (value) =>
-                        setState(() => _immediateFeedback = value),
+                    trailing: AppSwitch(
+                      value: _immediateFeedback,
+                      onChanged: (value) =>
+                          setState(() => _immediateFeedback = value),
+                    ),
+                    onTap: () => setState(
+                      () => _immediateFeedback = !_immediateFeedback,
+                    ),
+                    showsChevron: false,
                   ),
-                  const SizedBox(height: 24),
-                  FilledButton(
+                  const SizedBox(height: AppSpacing.space28),
+                  AppButton(
                     key: const ValueKey('exam-preset-save-button'),
                     onPressed: state.isBusy ? null : () => _save(context),
                     child: Text(localizations.examPresetSave),

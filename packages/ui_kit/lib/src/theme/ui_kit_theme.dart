@@ -2,15 +2,29 @@ import 'package:flutter/material.dart' as material;
 import 'package:flutter/widgets.dart';
 
 import '../banner/app_banner.dart';
+import '../button/app_button.dart';
+import '../choice_tile/app_choice_tile.dart';
 import '../confirm_dialog/app_confirm_dialog.dart';
 import '../content_frame/app_content_frame.dart';
 import '../internal/material_theme.dart';
+import '../list_row/app_list_row.dart';
+import '../list_section/app_list_section.dart';
 import '../loading_indicator/app_loading_indicator.dart';
 import '../message_panel/app_message_panel.dart';
+import '../number_stepper/app_number_stepper.dart';
 import '../pill/app_pill.dart';
+import '../progress_bar/app_progress_bar.dart';
+import '../segmented_control/app_segmented_control.dart';
+import '../sheet/app_sheet.dart';
+import '../stat/app_stat.dart';
 import '../status_badge/app_status_badge.dart';
+import '../step_indicator/app_step_indicator.dart';
 import '../surface/app_surface.dart';
+import '../switch/app_switch.dart';
+import '../text_field/app_text_field.dart';
+import '../top_bar/app_top_bar.dart';
 import 'ui_kit_colors.dart';
+import 'ui_kit_typography.dart';
 
 /// Provides a brand's look to every component below it.
 class UiKitTheme extends StatelessWidget {
@@ -47,7 +61,8 @@ class _UiKitScope extends InheritedWidget {
   bool updateShouldNotify(_UiKitScope oldWidget) => data != oldWidget.data;
 }
 
-/// A brand's colors, and the component styles that differ from the defaults.
+/// A brand's colors and type, and the component styles that differ from the
+/// defaults.
 ///
 /// A component's own `style` wins over these styles, and these win over the
 /// defaults derived from [colors].
@@ -55,23 +70,51 @@ class _UiKitScope extends InheritedWidget {
 class UiKitThemeData {
   const UiKitThemeData({
     required this.colors,
+    this.typography = const UiKitTypography.standard(),
     this.bannerStyle,
+    this.buttonStyle,
+    this.choiceTileStyle,
     this.confirmDialogStyle,
     this.contentFrameStyle,
+    this.listRowStyle,
+    this.listSectionStyle,
     this.loadingIndicatorStyle,
     this.messagePanelStyle,
+    this.numberStepperStyle,
     this.pillStyle,
+    this.progressBarStyle,
+    this.segmentedControlStyle,
+    this.sheetStyle,
+    this.statStyle,
     this.statusBadgeStyle,
+    this.stepIndicatorStyle,
     this.surfaceStyle,
+    this.switchStyle,
+    this.textFieldStyle,
+    this.topBarStyle,
   });
 
   final UiKitColors colors;
+  final UiKitTypography typography;
   final AppBannerStyle? bannerStyle;
+  final AppButtonStyle? buttonStyle;
+  final AppChoiceTileStyle? choiceTileStyle;
   final AppConfirmDialogStyle? confirmDialogStyle;
   final AppContentFrameStyle? contentFrameStyle;
+  final AppListRowStyle? listRowStyle;
+  final AppListSectionStyle? listSectionStyle;
   final AppLoadingIndicatorStyle? loadingIndicatorStyle;
   final AppMessagePanelStyle? messagePanelStyle;
+  final AppNumberStepperStyle? numberStepperStyle;
   final AppPillStyle? pillStyle;
+  final AppProgressBarStyle? progressBarStyle;
+  final AppSegmentedControlStyle? segmentedControlStyle;
+  final AppSheetStyle? sheetStyle;
+  final AppStatStyle? statStyle;
   final AppStatusBadgeStyle? statusBadgeStyle;
+  final AppStepIndicatorStyle? stepIndicatorStyle;
   final AppSurfaceStyle? surfaceStyle;
+  final AppSwitchStyle? switchStyle;
+  final AppTextFieldStyle? textFieldStyle;
+  final AppTopBarStyle? topBarStyle;
 }

@@ -11,47 +11,28 @@ class AnswerHistoryDateHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final theme = UiKitTheme.of(context);
+    final colors = theme.colors;
     final formattedDate = HistoryDateTimeFormat.date(context, section.date);
+    final style = theme.typography.label.copyWith(color: colors.onSurfaceMuted);
 
     return DecoratedBox(
       key: ValueKey('answer-history-date-header-$formattedDate'),
-      decoration: BoxDecoration(
-        color: colorScheme.surface,
-        border: Border(
-          top: BorderSide(color: colorScheme.outlineVariant),
-          bottom: BorderSide(color: colorScheme.outlineVariant),
-        ),
-      ),
+      decoration: BoxDecoration(color: colors.background),
       child: SafeArea(
         top: false,
         bottom: false,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          padding: const EdgeInsets.fromLTRB(
+            AppLayout.pageHorizontalInset,
+            AppSpacing.space16,
+            AppLayout.pageHorizontalInset,
+            AppSpacing.space4,
+          ),
           child: Row(
             children: [
-              Text(
-                formattedDate,
-                style: textTheme.titleSmall?.copyWith(
-                  fontWeight: AppTypography.strongWeight,
-                ),
-              ),
-              const Spacer(),
-              AppPill(
-                style: AppPillStyle(
-                  backgroundColor: colorScheme.secondaryContainer,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 4,
-                  ),
-                  textStyle: textTheme.labelLarge?.copyWith(
-                    color: colorScheme.onSecondaryContainer,
-                    fontWeight: AppTypography.strongWeight,
-                  ),
-                ),
-                child: Text('${section.entries.length}'),
-              ),
+              Expanded(child: Text(formattedDate, style: style)),
+              Text('${section.entries.length}', style: style),
             ],
           ),
         ),

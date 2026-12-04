@@ -53,41 +53,42 @@ class PracticeSummaryPage extends StatelessWidget {
     final localizations = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text(localizations.practiceSummaryTitle)),
+      appBar: AppTopBar(title: Text(localizations.practiceSummaryTitle)),
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
             SliverToBoxAdapter(child: _SummaryHeader(summary: summary)),
             SliverPadding(
-              padding: const EdgeInsetsDirectional.fromSTEB(
-                AppLayout.pageHorizontalInset,
-                8,
-                AppLayout.pageHorizontalInset,
-                8,
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppLayout.pageHorizontalInset,
               ),
               sliver: SliverToBoxAdapter(
-                child: Text(
-                  localizations.practiceSummaryQuestionsTitle,
-                  style: Theme.of(context).textTheme.titleMedium
-                      ?.copyWith(fontWeight: AppTypography.strongWeight),
+                child: AppListSection(
+                  label: Text(localizations.practiceSummaryQuestionsTitle),
+                  dividerIndent: 52,
+                  children: [
+                    for (final question in summary.questions)
+                      _SummaryQuestionTile(question: question),
+                  ],
                 ),
               ),
             ),
-            SliverList.separated(
-              itemCount: summary.questions.length,
-              separatorBuilder: (_, _) => const Divider(height: 1),
-              itemBuilder: (context, index) =>
-                  _SummaryQuestionTile(question: summary.questions[index]),
-            ),
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.all(AppLayout.pageHorizontalInset),
+                padding: const EdgeInsets.fromLTRB(
+                  AppLayout.pageHorizontalInset,
+                  AppSpacing.space24,
+                  AppLayout.pageHorizontalInset,
+                  AppSpacing.space20,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: 8,
+                  spacing: AppSpacing.space8 + 2,
                   children: [
-                    if (exam != null && _mistakesInBank.isNotEmpty)
-                      FilledButton.tonal(
+                    // Reviewing the mistakes is the next step to suggest;
+                    // without mistakes, going back is.
+                    if (_showsReviewMistakes)
+                      AppButton(
                         key: const ValueKey('review-mistakes-button'),
                         onPressed: () => _reviewMistakes(context),
                         child: Text(
@@ -95,13 +96,17 @@ class PracticeSummaryPage extends StatelessWidget {
                         ),
                       ),
                     if (exam case final exam? when _questionsInBank.isNotEmpty)
-                      FilledButton.tonal(
+                      AppButton(
                         key: const ValueKey('retake-exam-button'),
+                        kind: AppButtonKind.secondary,
                         onPressed: () => _retakeExam(context, exam),
                         child: Text(localizations.practiceSummaryRetakeExam),
                       ),
-                    FilledButton(
+                    AppButton(
                       key: ValueKey(returnDestination.buttonKey),
+                      kind: _showsReviewMistakes
+                          ? AppButtonKind.secondary
+                          : AppButtonKind.primary,
                       onPressed: () => AppNavigator.pop(context),
                       child: Text(returnDestination.label(localizations)),
                     ),
@@ -114,6 +119,8 @@ class PracticeSummaryPage extends StatelessWidget {
       ),
     );
   }
+
+  bool get _showsReviewMistakes => exam != null && _mistakesInBank.isNotEmpty;
 
   bool _shuffleAnswers(BuildContext context) {
     return context.read<SettingsBloc>().state.answerShuffleEnabled;
@@ -162,42 +169,59 @@ class _SummaryHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
-    final textTheme = Theme.of(context).textTheme;
-    final colorScheme = Theme.of(context).colorScheme;
+    final theme = UiKitTheme.of(context);
+    final colors = theme.colors;
     final scorePercentage = (summary.scoreRatio * 100).round();
+    final incorrectCount = summary.questions
+        .where((question) => question.isAnswered && !question.isCorrect)
+        .length;
 
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(
         AppLayout.pageHorizontalInset,
-        24,
+        AppSpacing.space12,
         AppLayout.pageHorizontalInset,
-        16,
+        AppSpacing.space28,
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            summary.scoreRatio >= 0.5 ? Icons.emoji_events : Icons.flag,
-            size: 48,
-            color: colorScheme.primary,
-          ),
-          const SizedBox(height: 12),
           Text(
             localizations.scorePill(
               summary.correctQuestionCount,
               summary.totalQuestionCount,
               scorePercentage,
             ),
-            style: textTheme.headlineSmall?.copyWith(
-              fontWeight: AppTypography.strongWeight,
+            style: theme.typography.title.copyWith(
+              fontSize: 36,
+              color: colors.onSurface,
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: AppSpacing.space4),
           Text(
             localizations.practiceSummaryElapsedTime(
               formatElapsedTime(summary.elapsedTime),
             ),
-            style: textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurfaceVariant,
+            style: theme.typography.body.copyWith(
+              fontSize: 14.5,
+              color: colors.onSurfaceMuted,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.space16),
+          // The score above already says it for screen readers.
+          ExcludeSemantics(
+            child: AppProgressBar(
+              total: summary.totalQuestionCount,
+              segments: [
+                AppProgressSegment(
+                  value: summary.correctQuestionCount,
+                  color: colors.correct,
+                ),
+                AppProgressSegment(
+                  value: incorrectCount,
+                  color: colors.incorrect,
+                ),
+              ],
             ),
           ),
         ],
@@ -232,14 +256,14 @@ class _SummaryQuestionTile extends StatelessWidget {
     final showsCorrectAnswer =
         status != SessionQuestionStatus.correct && correctAnswerText != null;
 
-    return ListTile(
+    return AppListRow(
       key: ValueKey('summary-question-${question.questionCode}'),
       leading: SessionQuestionStatusBadge.summary(status: status),
       title: Text(
         question.question?.prompt ?? localizations.answerHistoryUnknownQuestion,
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
-        style: const TextStyle(fontWeight: AppTypography.emphasizedWeight),
+        style: const TextStyle(fontSize: 14.5),
       ),
       subtitle: Text(
         showsCorrectAnswer

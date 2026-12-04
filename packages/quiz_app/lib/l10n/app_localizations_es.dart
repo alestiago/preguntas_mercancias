@@ -16,16 +16,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homeProgressTitle => 'Tu progreso';
 
   @override
-  String questionsInBank(int count) {
+  String homeCorrectOfTotal(int count, int total) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count preguntas en el banco',
-      one: '1 pregunta en el banco',
-      zero: '0 preguntas en el banco',
+      other: 'correctas',
+      one: 'correcta',
     );
-    return '$_temp0';
+    return '$_temp0 de $total';
   }
+
+  @override
+  String get homePracticeSectionTitle => 'Practicar';
+
+  @override
+  String get homeReviewSubtitle => 'Vuelven hasta que las aciertes';
+
+  @override
+  String get homePendingSubtitle => 'Las que aún no has respondido';
+
+  @override
+  String get homeSimulacroSubtitle => 'Preguntas como en el examen';
 
   @override
   String get answerHistoryTitle => 'Historial';

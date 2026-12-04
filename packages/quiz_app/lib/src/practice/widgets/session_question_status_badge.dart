@@ -24,12 +24,21 @@ class SessionQuestionStatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final color = switch (status) {
-      SessionQuestionStatus.unanswered => colorScheme.onSurfaceVariant,
-      _ when !showsResult => colorScheme.primary,
-      SessionQuestionStatus.correct => UiKitTheme.of(context).colors.correct,
-      SessionQuestionStatus.incorrect => colorScheme.error,
+    final colors = UiKitTheme.of(context).colors;
+    final (color, background) = switch (status) {
+      SessionQuestionStatus.unanswered => (
+        colors.onSurfaceMuted,
+        colors.surfaceMuted,
+      ),
+      _ when !showsResult => (colors.accent, colors.accentContainer),
+      SessionQuestionStatus.correct => (
+        colors.correct,
+        colors.correctContainer,
+      ),
+      SessionQuestionStatus.incorrect => (
+        colors.incorrect,
+        colors.incorrectContainer,
+      ),
     };
     final icon = switch (status) {
       SessionQuestionStatus.unanswered => _unansweredIcon,
@@ -43,7 +52,12 @@ class SessionQuestionStatusBadge extends StatelessWidget {
         AppLocalizations.of(context),
         showsResult: showsResult,
       ),
-      style: AppStatusBadgeStyle(color: color),
+      style: AppStatusBadgeStyle(
+        color: color,
+        backgroundColor: background,
+        radius: 15,
+        iconSize: 17,
+      ),
       child: Icon(icon),
     );
   }

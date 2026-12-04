@@ -72,6 +72,7 @@ pm_has_drift_schemas() {
 pm_generated_paths() {
   if pm_has_build_runner "$1"; then
     echo ":(glob)$1/lib/**/*.g.dart"
+    echo ":(glob)$1/lib/gen/*.gen.dart"
   fi
   if pm_has_drift_schemas "$1"; then
     echo ":(glob)$1/drift_schemas/**"

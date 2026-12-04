@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ui_kit/ui_kit.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 /// Moves through the app the way a user does. Each step taps, then waits for
@@ -83,8 +84,15 @@ final class QuizAppRobot {
       final feedbackSwitch = find.byKey(
         const ValueKey('exam-preset-feedback-switch'),
       );
-      if (tester.widget<SwitchListTile>(feedbackSwitch).value !=
-          immediateFeedback) {
+      final feedbackValue = tester
+          .widget<AppSwitch>(
+            find.descendant(
+              of: feedbackSwitch,
+              matching: find.byType(AppSwitch),
+            ),
+          )
+          .value;
+      if (feedbackValue != immediateFeedback) {
         await _tap(feedbackSwitch);
       }
     }

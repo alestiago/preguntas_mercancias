@@ -45,6 +45,7 @@ A hook in `.claude/settings.json` blocks these; regenerate instead.
 | `packages/quiz_search/lib/src/database/*.g.dart` | `question_search_tables.drift` and `question_search_database.dart` | `tool/regen.sh` |
 | `packages/quiz_persistence/drift_schemas/`, `*.steps.dart`, `test/drift/*/generated/` | `quiz_database.dart` and its `schemaVersion` | `tool/regen.sh` |
 | `packages/quiz_app/lib/l10n/app_localizations*.dart` | `packages/quiz_app/lib/l10n/app_es.arb` | `tool/regen.sh` |
+| `apps/*/lib/gen/assets.gen.dart` (flutter_gen) | The app's `assets/` and the `flutter:` and `flutter_gen:` sections of its `pubspec.yaml` | `tool/regen.sh` |
 | `pm_260326/` (repo root) | Archival upstream copy. Not read by anything. Fix questions in the package assets instead. | — |
 
 Commit generated output in the same change as its source.

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ui_kit/ui_kit.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import '../../../l10n/app_localizations.dart';
@@ -19,26 +20,51 @@ class HistoryView extends StatelessWidget {
     return DefaultTabController(
       length: 2,
       child: Scaffold(
-        appBar: AppBar(
-          title: Text(localizations.answerHistoryTitle),
-          bottom: TabBar(
-            tabs: [
-              Tab(
-                key: const ValueKey('history-exams-tab'),
-                text: localizations.historyExamsTab,
-              ),
-              Tab(
-                key: const ValueKey('history-answers-tab'),
-                text: localizations.historyAnswersTab,
-              ),
-            ],
-          ),
-        ),
+        appBar: AppTopBar(title: Text(localizations.answerHistoryTitle)),
         body: SafeArea(
-          child: TabBarView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              ExamHistoryView(catalog: catalog),
-              const AnswerHistoryView(),
+              AppContentFrame(
+                style: const AppContentFrameStyle(
+                  padding: EdgeInsets.fromLTRB(
+                    AppLayout.pageHorizontalInset,
+                    AppSpacing.space4,
+                    AppLayout.pageHorizontalInset,
+                    AppSpacing.space8,
+                  ),
+                ),
+                child: Builder(
+                  builder: (context) {
+                    final controller = DefaultTabController.of(context);
+                    return ListenableBuilder(
+                      listenable: controller,
+                      builder: (context, _) => AppSegmentedControl(
+                        selectedIndex: controller.index,
+                        onChanged: controller.animateTo,
+                        segments: [
+                          Text(
+                            localizations.historyExamsTab,
+                            key: const ValueKey('history-exams-tab'),
+                          ),
+                          Text(
+                            localizations.historyAnswersTab,
+                            key: const ValueKey('history-answers-tab'),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ),
+              Expanded(
+                child: TabBarView(
+                  children: [
+                    ExamHistoryView(catalog: catalog),
+                    const AnswerHistoryView(),
+                  ],
+                ),
+              ),
             ],
           ),
         ),

@@ -74,10 +74,10 @@ void main() {
     final resultColors = theme.colors;
 
     expect(stripSegmentBoxes.map((segment) => segment.color), [
-      theme.colors.outline,
+      theme.colors.outlineStrong,
       resultColors.correct,
     ]);
-    expect(decoration.color, theme.colors.primary);
+    expect(decoration.color, theme.colors.accent);
     expect(decoration.border, Border.all(color: theme.colors.surface));
     expect(
       decoration.borderRadius,
@@ -116,10 +116,10 @@ void main() {
     final resultColors = theme.colors;
 
     expect(stripSegmentBoxes.map((segment) => segment.color), [
-      theme.colors.outline,
+      theme.colors.outlineStrong,
       resultColors.correct,
     ]);
-    expect(decoration.color, theme.colors.primary);
+    expect(decoration.color, theme.colors.accent);
   });
 
   testWidgets('announces each segment status and the current question', (

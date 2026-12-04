@@ -54,17 +54,21 @@ class AppPillStyle {
   }
 
   static AppPillStyle _defaultsOf(BuildContext context) {
-    final colors = UiKitTheme.of(context).colors;
+    final theme = UiKitTheme.of(context);
+    final colors = theme.colors;
     return AppPillStyle(
-      backgroundColor: colors.primaryContainer,
+      backgroundColor: colors.accentContainer,
       borderRadius: BorderRadius.circular(AppLayout.pillRadius),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      textStyle: TextStyle(
-        color: colors.onPrimaryContainer,
-        fontWeight: AppTypography.strongWeight,
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.space12,
+        vertical: 6,
       ),
-      iconSize: 18,
-      iconColor: colors.onPrimaryContainer,
+      textStyle: theme.typography.label.copyWith(
+        color: colors.onAccentContainer,
+        fontWeight: FontWeight.w600,
+      ),
+      iconSize: 16,
+      iconColor: colors.onAccentContainer,
     );
   }
 

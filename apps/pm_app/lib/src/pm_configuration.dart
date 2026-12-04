@@ -1,6 +1,8 @@
 import 'package:pm_questions_bank/pm_questions_bank.dart';
 import 'package:quiz_app/quiz_app.dart';
 
+import '../gen/assets.gen.dart';
+import 'illustrations/pm_illustrations.dart';
 import 'onboarding/onboarding_road.dart';
 import 'theme/pm_theme.dart';
 
@@ -10,6 +12,12 @@ final pmConfiguration = QuizAppConfiguration(
   theme: PmTheme.light,
   questionBank: pmQuestionBank,
   storageName: 'preguntas_mercancias',
+  illustrations: QuizAppIllustrations(
+    home: PmIllustrations.image(Assets.illustrations.pallet),
+    emptyExamHistory: PmIllustrations.image(Assets.illustrations.truckKeys),
+    search: PmIllustrations.image(Assets.illustrations.roadMap),
+    loadFailure: PmIllustrations.image(Assets.illustrations.trafficCone),
+  ),
   onboarding: OnboardingContent(
     illustrationBuilder: (context, page, pageCount) =>
         OnboardingRoad(page: page, pageCount: pageCount),

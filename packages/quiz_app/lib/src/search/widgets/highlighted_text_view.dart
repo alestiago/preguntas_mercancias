@@ -15,11 +15,11 @@ class HighlightedTextView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final colors = UiKitTheme.of(context).colors;
     final highlightStyle = TextStyle(
-      fontWeight: AppTypography.strongWeight,
-      color: colorScheme.onSecondaryContainer,
-      backgroundColor: colorScheme.secondaryContainer,
+      fontWeight: FontWeight.w600,
+      color: colors.onSurface,
+      backgroundColor: colors.reviewContainer,
     );
 
     return Text.rich(

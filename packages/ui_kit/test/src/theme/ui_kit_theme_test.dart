@@ -12,7 +12,7 @@ void main() {
     await tester.pumpUiKit(
       pill,
       theme: UiKitThemeData(
-        colors: testTheme.colors.copyWith(onPrimaryContainer: Colors.orange),
+        colors: testTheme.colors.copyWith(onAccentContainer: Colors.orange),
       ),
     );
 
@@ -26,10 +26,7 @@ void main() {
     );
 
     expect(tester.renderedStyleOf('pill').color, Colors.purple);
-    expect(
-      tester.renderedStyleOf('pill').fontWeight,
-      AppTypography.strongWeight,
-    );
+    expect(tester.renderedStyleOf('pill').fontWeight, FontWeight.w600);
   });
 
   testWidgets("a component's own style wins over it", (tester) async {
@@ -54,7 +51,7 @@ void main() {
         },
       ),
       theme: UiKitThemeData(
-        colors: testTheme.colors.copyWith(primary: Colors.orange),
+        colors: testTheme.colors.copyWith(accent: Colors.orange),
       ),
     );
 

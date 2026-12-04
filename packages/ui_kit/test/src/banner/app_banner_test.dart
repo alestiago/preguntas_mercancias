@@ -11,12 +11,12 @@ void main() {
     );
 
     final style = tester.renderedStyleOf('Message');
-    expect(style.color, testTheme.colors.onSecondaryContainer);
-    expect(style.fontWeight, FontWeight.w600);
-    expect(tester.getSize(find.byType(Icon)), const Size.square(22));
+    expect(style.color, testTheme.colors.onSurface);
+    expect(style.fontWeight, FontWeight.w500);
+    expect(tester.getSize(find.byType(Icon)), const Size.square(18));
     expect(
       IconTheme.of(tester.element(find.byType(Icon))).color,
-      testTheme.colors.onSecondaryContainer,
+      testTheme.colors.onSurfaceMuted,
     );
   });
 
@@ -34,7 +34,7 @@ void main() {
 
     final style = tester.renderedStyleOf('Message');
     expect(style.color, Colors.green);
-    expect(style.fontWeight, FontWeight.w600);
+    expect(style.fontWeight, FontWeight.w500);
     expect(IconTheme.of(tester.element(find.byType(Icon))).color, Colors.green);
   });
 

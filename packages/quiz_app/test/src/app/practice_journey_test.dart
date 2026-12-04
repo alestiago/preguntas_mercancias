@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ui_kit/ui_kit.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
 
@@ -13,7 +14,7 @@ void main() {
     );
 
     expect(find.text('Tu progreso'), findsOneWidget);
-    expect(find.text('2 preguntas en el banco'), findsOneWidget);
+    expect(find.text('correctas de 2'), findsOneWidget);
     expect(find.byKey(const ValueKey('home-unanswered-count')), findsOneWidget);
     expect(find.byKey(const ValueKey('start-practice-button')), findsNothing);
 
@@ -112,7 +113,7 @@ void main() {
 Finder _answerButtonsFinder() {
   return find.byWidgetPredicate((widget) {
     final key = widget.key;
-    return widget is OutlinedButton &&
+    return widget is AppChoiceTile &&
         key is ValueKey<String> &&
         key.value.startsWith('answer-');
   });

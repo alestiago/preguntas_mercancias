@@ -44,5 +44,6 @@ Rules:
 | [WHITE_LABEL_PLAN.md](WHITE_LABEL_PLAN.md) | active |
 | [SIMULACRO_PRESETS_PLAN.md](SIMULACRO_PRESETS_PLAN.md) | active |
 | [PAUSED_SIMULACROS_PLAN.md](PAUSED_SIMULACROS_PLAN.md) | active |
+| [DESIGN_REFRESH_PLAN.md](DESIGN_REFRESH_PLAN.md) | active (all D items done; P01–P05 open) |
 | [archive/WIDGETBOOK_PLAN.md](archive/WIDGETBOOK_PLAN.md) | done |
 | [../docs/REFACTORING_REVIEW.md](../docs/REFACTORING_REVIEW.md) (R01–R27) | mostly done; see backlog |

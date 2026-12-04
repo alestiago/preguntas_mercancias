@@ -11,15 +11,12 @@ void main() {
     );
 
     final style = tester.renderedStyleOf('Message');
-    final expected = Theme.of(tester.element(find.text('Message')))
-        .textTheme
-        .titleMedium!;
-    expect(style.fontSize, expected.fontSize);
-    expect(style.fontWeight, expected.fontWeight);
-    expect(tester.getSize(find.byType(Icon)), const Size.square(42));
+    expect(style.fontSize, testTheme.typography.body.fontSize);
+    expect(style.color, testTheme.colors.onSurfaceMuted);
+    expect(tester.getSize(find.byType(Icon)), const Size.square(28));
     expect(
       IconTheme.of(tester.element(find.byType(Icon))).color,
-      testTheme.colors.onSurfaceVariant,
+      testTheme.colors.onSurfaceMuted,
     );
   });
 
@@ -36,11 +33,8 @@ void main() {
     );
 
     final style = tester.renderedStyleOf('Message');
-    final expected = Theme.of(tester.element(find.text('Message')))
-        .textTheme
-        .titleMedium!;
     expect(style.color, Colors.orange);
-    expect(style.fontSize, expected.fontSize);
+    expect(style.fontSize, testTheme.typography.body.fontSize);
     expect(
       IconTheme.of(tester.element(find.byType(Icon))).color,
       Colors.purple,
@@ -63,5 +57,32 @@ void main() {
     await tester.tap(find.text('Retry'));
 
     expect(actionCount, 1);
+  });
+
+  testWidgets('styles an optional title', (tester) async {
+    await tester.pumpUiKit(
+      const AppMessagePanel(
+        icon: Icon(Icons.error),
+        title: Text('Title'),
+        message: Text('Message'),
+      ),
+    );
+
+    final style = tester.renderedStyleOf('Title');
+    expect(style.fontSize, testTheme.typography.heading.fontSize);
+    expect(style.color, testTheme.colors.onSurface);
+  });
+
+  testWidgets('shows an illustration instead of the icon', (tester) async {
+    await tester.pumpUiKit(
+      const AppMessagePanel(
+        icon: Icon(Icons.error),
+        illustration: SizedBox(key: Key('art'), width: 400, height: 400),
+        message: Text('Message'),
+      ),
+    );
+
+    expect(find.byIcon(Icons.error), findsNothing);
+    expect(tester.getSize(find.byKey(const Key('art'))).height, 150);
   });
 }

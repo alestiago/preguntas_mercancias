@@ -2,14 +2,18 @@
   "@@locale": "es",
   "allSections": "Todas",
   "homeProgressTitle": "Tu progreso",
-  "questionsInBank": "{count, plural, =0{0 preguntas en el banco} =1{1 pregunta en el banco} other{{count} preguntas en el banco}}",
-  "@questionsInBank": {
+  "homeCorrectOfTotal": "{count, plural, =1{correcta} other{correctas}} de {total}",
+  "@homeCorrectOfTotal": {
+    "description": "Under the big number of correct questions on home.",
     "placeholders": {
-      "count": {
-        "type": "int"
-      }
+      "count": {"type": "int"},
+      "total": {"type": "int"}
     }
   },
+  "homePracticeSectionTitle": "Practicar",
+  "homeReviewSubtitle": "Vuelven hasta que las aciertes",
+  "homePendingSubtitle": "Las que aún no has respondido",
+  "homeSimulacroSubtitle": "Preguntas como en el examen",
   "answerHistoryTitle": "Historial",
   "answerHistoryEmpty": "Todavía no has respondido ninguna pregunta.",
   "answerHistoryLoadFailure": "No se pudo cargar el historial.",

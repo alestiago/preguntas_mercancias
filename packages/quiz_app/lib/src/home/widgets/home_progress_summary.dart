@@ -2,8 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../app/quiz_app_illustrations.dart';
 import '../bloc/home_bloc.dart';
 
+/// Home's progress: the number of correct questions, a bar with what is
+/// correct, to review and pending, and the ways to practice.
+///
+/// On wide screens the progress and the ways to practice sit side by side.
 class HomeProgressSummary extends StatelessWidget {
   const HomeProgressSummary({
     super.key,
@@ -20,105 +25,182 @@ class HomeProgressSummary extends StatelessWidget {
   final VoidCallback onStartReviewPractice;
   final VoidCallback onStartPendingPractice;
 
+  /// From this width, the progress and the actions go in two columns.
+  static const _twoColumnWidth = 720.0;
+
   @override
   Widget build(BuildContext context) {
+    final progress = _Progress(state: state);
+    final actions = _PracticeActions(
+      state: state,
+      examQuestionCount: examQuestionCount,
+      onStartSimulacroPractice: onStartSimulacroPractice,
+      onStartReviewPractice: onStartReviewPractice,
+      onStartPendingPractice: onStartPendingPractice,
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth >= _twoColumnWidth) {
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: progress),
+              const SizedBox(width: 56),
+              Expanded(child: actions),
+            ],
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [progress, const SizedBox(height: 32), actions],
+        );
+      },
+    );
+  }
+}
+
+class _Progress extends StatelessWidget {
+  const _Progress({required this.state});
+
+  final HomeData state;
+
+  @override
+  Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
+    final theme = UiKitTheme.of(context);
+    final colors = theme.colors;
+    final type = theme.typography;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _ProgressSummaryBar(
-          correctCount: state.correctQuestionCount,
-          incorrectCount: state.incorrectQuestionCount,
-          unansweredCount: state.unansweredQuestionCount,
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: MergeSemantics(
+                key: const ValueKey('home-correct-stat'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      localizations.homeProgressTitle,
+                      style: type.label.copyWith(
+                        fontSize: 14,
+                        color: colors.onSurfaceMuted,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.space4),
+                    Text(
+                      '${state.correctQuestionCount}',
+                      key: const ValueKey('home-correct-count'),
+                      style: type.display.copyWith(color: colors.onSurface),
+                    ),
+                    Text(
+                      localizations.homeCorrectOfTotal(
+                        state.correctQuestionCount,
+                        state.totalQuestionCount,
+                      ),
+                      style: type.body.copyWith(
+                        fontSize: 14.5,
+                        color: colors.onSurfaceMuted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            if (QuizAppIllustrations.of(context).home case final illustration?)
+              ExcludeSemantics(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: 120,
+                    maxHeight: 120,
+                  ),
+                  child: illustration,
+                ),
+              ),
+          ],
         ),
-        const SizedBox(height: 18),
-        _ProgressStats(
-          state: state,
-          examQuestionCount: examQuestionCount,
-          onStartSimulacroPractice: onStartSimulacroPractice,
-          onStartReviewPractice: onStartReviewPractice,
-          onStartPendingPractice: onStartPendingPractice,
+        const SizedBox(height: AppSpacing.space20),
+        AppProgressBar(
+          key: const ValueKey('home-progress-bar'),
+          total: state.totalQuestionCount,
+          segments: [
+            AppProgressSegment(
+              value: state.correctQuestionCount,
+              color: colors.correct,
+            ),
+            AppProgressSegment(
+              value: state.incorrectQuestionCount,
+              color: colors.review,
+            ),
+          ],
+          semanticLabel: localizations.homeProgressSemantics(
+            state.correctQuestionCount,
+            state.incorrectQuestionCount,
+            state.unansweredQuestionCount,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.space12),
+        ExcludeSemantics(
+          child: Wrap(
+            spacing: AppSpacing.space16,
+            runSpacing: AppSpacing.space4,
+            children: [
+              _LegendEntry(
+                color: colors.correct,
+                label: localizations.correctQuestions,
+              ),
+              _LegendEntry(
+                color: colors.review,
+                label: localizations.questionsToReview,
+              ),
+              _LegendEntry(
+                color: colors.outlineStrong,
+                label: localizations.pendingQuestions,
+              ),
+            ],
+          ),
         ),
       ],
     );
   }
 }
 
-class _ProgressSummaryBar extends StatelessWidget {
-  const _ProgressSummaryBar({
-    required this.correctCount,
-    required this.incorrectCount,
-    required this.unansweredCount,
-  });
+class _LegendEntry extends StatelessWidget {
+  const _LegendEntry({required this.color, required this.label});
 
-  final int correctCount;
-  final int incorrectCount;
-  final int unansweredCount;
-
-  int get _total => correctCount + incorrectCount + unansweredCount;
+  final Color color;
+  final String label;
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final resultColors = UiKitTheme.of(context).colors;
-    final localizations = AppLocalizations.of(context);
-
-    if (_total == 0) {
-      return Semantics(
-        label: localizations.homeProgressSemantics(0, 0, 0),
-        child: ExcludeSemantics(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: colorScheme.surfaceContainerHighest,
-              borderRadius: BorderRadius.circular(AppLayout.pillRadius),
-            ),
-            child: const SizedBox(height: 18),
+    final theme = UiKitTheme.of(context);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: 6),
+        Text(
+          label,
+          style: theme.typography.label.copyWith(
+            fontWeight: FontWeight.w400,
+            color: theme.colors.onSurfaceMuted,
           ),
         ),
-      );
-    }
-
-    return Semantics(
-      label: localizations.homeProgressSemantics(
-        correctCount,
-        incorrectCount,
-        unansweredCount,
-      ),
-      child: ExcludeSemantics(
-        child: ClipRRect(
-          key: const ValueKey('home-progress-bar'),
-          borderRadius: BorderRadius.circular(AppLayout.pillRadius),
-          child: SizedBox(
-            height: 18,
-            child: Row(
-              children: [
-                if (correctCount > 0)
-                  Expanded(
-                    flex: correctCount,
-                    child: ColoredBox(color: resultColors.correct),
-                  ),
-                if (incorrectCount > 0)
-                  Expanded(
-                    flex: incorrectCount,
-                    child: ColoredBox(color: colorScheme.error),
-                  ),
-                if (unansweredCount > 0)
-                  Expanded(
-                    flex: unansweredCount,
-                    child: ColoredBox(
-                      color: colorScheme.surfaceContainerHighest,
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ),
-      ),
+      ],
     );
   }
 }
 
-class _ProgressStats extends StatelessWidget {
-  const _ProgressStats({
+class _PracticeActions extends StatelessWidget {
+  const _PracticeActions({
     required this.state,
     required this.examQuestionCount,
     required this.onStartSimulacroPractice,
@@ -135,49 +217,43 @@ class _ProgressStats extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
-    final resultColors = UiKitTheme.of(context).colors;
+    final colors = UiKitTheme.of(context).colors;
 
-    return Wrap(
-      spacing: 10,
-      runSpacing: 10,
+    return AppListSection(
+      label: Text(localizations.homePracticeSectionTitle),
+      dividerIndent: 52,
       children: [
-        _ProgressStat(
-          key: const ValueKey('home-correct-stat'),
-          countKey: const ValueKey('home-correct-count'),
-          icon: Icons.check_circle,
-          label: localizations.correctQuestions,
-          count: state.correctQuestionCount,
-          color: resultColors.correct,
-        ),
-        _ProgressStat(
+        _ActionRow(
           key: const ValueKey('home-incorrect-stat'),
-          countKey: const ValueKey('home-incorrect-count'),
-          icon: Icons.error,
-          label: localizations.questionsToReview,
+          icon: Icons.replay,
+          iconColor: colors.review,
+          title: localizations.questionsToReview,
+          subtitle: localizations.homeReviewSubtitle,
           count: state.incorrectQuestionCount,
-          color: Theme.of(context).colorScheme.error,
           onTap: state.incorrectQuestionCount > 0
               ? onStartReviewPractice
               : null,
         ),
-        _ProgressStat(
+        _ActionRow(
           key: const ValueKey('home-unanswered-stat'),
           countKey: const ValueKey('home-unanswered-count'),
-          icon: Icons.radio_button_unchecked,
-          label: localizations.pendingQuestions,
+          icon: Icons.add,
+          iconColor: colors.onSurface,
+          title: localizations.pendingQuestions,
+          subtitle: localizations.homePendingSubtitle,
           count: state.unansweredQuestionCount,
-          color: Theme.of(context).colorScheme.onSurfaceVariant,
           onTap: state.unansweredQuestionCount > 0
               ? onStartPendingPractice
               : null,
         ),
-        _ProgressStat(
+        _ActionRow(
           key: const ValueKey('start-simulacro-button'),
           countKey: const ValueKey('home-simulacro-count'),
-          icon: Icons.quiz,
-          label: localizations.startSimulacro,
+          icon: Icons.timer_outlined,
+          iconColor: colors.accent,
+          title: localizations.startSimulacro,
+          subtitle: localizations.homeSimulacroSubtitle,
           count: examQuestionCount,
-          color: Theme.of(context).colorScheme.primary,
           onTap: onStartSimulacroPractice,
         ),
       ],
@@ -185,82 +261,43 @@ class _ProgressStats extends StatelessWidget {
   }
 }
 
-class _ProgressStat extends StatelessWidget {
-  const _ProgressStat({
+class _ActionRow extends StatelessWidget {
+  const _ActionRow({
     super.key,
-    required this.countKey,
+    this.countKey,
     required this.icon,
-    required this.label,
+    required this.iconColor,
+    required this.title,
+    required this.subtitle,
     required this.count,
-    required this.color,
-    this.onTap,
+    required this.onTap,
   });
 
-  final Key countKey;
+  final Key? countKey;
   final IconData icon;
-  final String label;
+  final Color iconColor;
+  final String title;
+  final String subtitle;
   final int count;
-  final Color color;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
+    final enabled = onTap != null;
     return Semantics(
-      button: onTap != null,
-      enabled: onTap != null,
-      child: Material(
-        color: colorScheme.surface,
-        shape: RoundedRectangleBorder(
-          side: BorderSide(color: colorScheme.outlineVariant),
-          borderRadius: BorderRadius.circular(AppLayout.cardRadius),
-        ),
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(AppLayout.cardRadius),
-          child: SizedBox(
-            width: 170,
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Row(
-                children: [
-                  Icon(icon, color: color),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          label,
-                          style: textTheme.labelLarge?.copyWith(
-                            color: colorScheme.onSurfaceVariant,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          '$count',
-                          key: countKey,
-                          style: textTheme.titleLarge?.copyWith(
-                            fontWeight: AppTypography.strongWeight,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (onTap != null) ...[
-                    const SizedBox(width: 6),
-                    Icon(
-                      Icons.chevron_right,
-                      color: colorScheme.onSurfaceVariant,
-                    ),
-                  ],
-                ],
-              ),
-            ),
+      enabled: enabled,
+      child: Opacity(
+        opacity: enabled ? 1 : 0.5,
+        child: AppListRow(
+          leading: AppStatusBadge(
+            style: AppStatusBadgeStyle(color: iconColor),
+            child: Icon(icon),
           ),
+          title: Text(title),
+          subtitle: Text(subtitle),
+          trailing: Text('$count', key: countKey),
+          onTap: onTap,
+          showsChevron: true,
         ),
       ),
     );

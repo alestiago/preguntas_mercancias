@@ -3,8 +3,11 @@ import 'package:flutter/widgets.dart';
 import '../theme/ui_kit_theme.dart';
 import '../theme/ui_kit_tokens.dart';
 
-/// A tinted strip with an icon, a short message and an optional action, for a
-/// status that appears after something happens, such as a result or a failure.
+/// An icon, a short message and an optional action, for a status that appears
+/// after something happens, such as a result or a failure.
+///
+/// By default it sits inline, without a fill. A style can give it a background
+/// and an outline.
 ///
 /// Screen readers announce it when it appears.
 class AppBanner extends StatelessWidget {
@@ -99,21 +102,22 @@ class AppBannerStyle {
   }
 
   static AppBannerStyle _defaultsOf(BuildContext context) {
-    final colors = UiKitTheme.of(context).colors;
+    final theme = UiKitTheme.of(context);
+    final colors = theme.colors;
     return AppBannerStyle(
-      backgroundColor: colors.secondaryContainer,
+      backgroundColor: const Color(0x00000000),
       side: BorderSide.none,
       borderRadius: BorderRadius.circular(AppLayout.cardRadius),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      textStyle: TextStyle(
-        color: colors.onSecondaryContainer,
-        fontWeight: FontWeight.w600,
-        height: 1.25,
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.space8),
+      textStyle: theme.typography.body.copyWith(
+        fontSize: 14.5,
+        fontWeight: FontWeight.w500,
+        color: colors.onSurface,
       ),
-      iconSize: 22,
-      iconColor: colors.onSecondaryContainer,
-      iconSpacing: 10,
-      actionSpacing: 12,
+      iconSize: 18,
+      iconColor: colors.onSurfaceMuted,
+      iconSpacing: AppSpacing.space8,
+      actionSpacing: AppSpacing.space12,
     );
   }
 

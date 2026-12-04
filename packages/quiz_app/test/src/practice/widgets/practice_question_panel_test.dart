@@ -61,22 +61,17 @@ void main() {
 
     final theme = testTheme;
     final resultColors = theme.colors;
-    final correctButton = tester.widget<OutlinedButton>(
-      find.byKey(const ValueKey('answer-B')),
-    );
-    final incorrectButton = tester.widget<OutlinedButton>(
-      find.byKey(const ValueKey('answer-A')),
-    );
-    const disabled = {WidgetState.disabled};
+    Color? fillOf(String key) => tester
+        .widget<Material>(
+          find.descendant(
+            of: find.byKey(ValueKey(key)),
+            matching: find.byType(Material),
+          ),
+        )
+        .color;
 
-    expect(
-      correctButton.style?.backgroundColor?.resolve(disabled),
-      resultColors.correctContainer,
-    );
-    expect(
-      incorrectButton.style?.backgroundColor?.resolve(disabled),
-      theme.colors.incorrectContainer,
-    );
+    expect(fillOf('answer-B'), resultColors.correctContainer);
+    expect(fillOf('answer-A'), theme.colors.incorrectContainer);
   });
 
   testWidgets('announces canonical selection and result status', (

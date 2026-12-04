@@ -63,7 +63,9 @@ class PendingSimulacroSection extends StatelessWidget {
                     child: Semantics(
                       header: true,
                       child: DefaultTextStyle.merge(
-                        style: Theme.of(context).textTheme.titleSmall,
+                        style: UiKitTheme.of(context).typography.label.copyWith(
+                          color: UiKitTheme.of(context).colors.onSurfaceMuted,
+                        ),
                         child: title,
                       ),
                     ),
@@ -104,37 +106,52 @@ class PendingSimulacroCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
-    final theme = Theme.of(context);
+    final theme = UiKitTheme.of(context);
+    final colors = theme.colors;
+    final type = theme.typography;
 
     return AppSurface(
       key: const ValueKey('pending-simulacro-card'),
+      style: AppSurfaceStyle(
+        color: colors.accentContainer,
+        side: BorderSide.none,
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(
-                Icons.pause_circle_outline,
-                color: theme.colorScheme.primary,
-                size: 32,
+              AppStatusBadge(
+                style: AppStatusBadgeStyle(
+                  color: colors.accent,
+                  backgroundColor: colors.surface,
+                ),
+                child: const Icon(Icons.pause),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: AppSpacing.space12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 4,
+                  spacing: AppSpacing.space2,
                   children: [
                     Text(
                       localizations.pendingSimulacroTitle,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: AppTypography.strongWeight,
+                      style: type.body.copyWith(
+                        fontSize: 15.5,
+                        fontWeight: FontWeight.w600,
+                        color: colors.onSurface,
                       ),
                     ),
                     Text(
                       describeExamResultSettings(
                         localizations,
                         attempt.settings,
+                      ),
+                      style: type.label.copyWith(
+                        fontWeight: FontWeight.w400,
+                        color: colors.onSurfaceMuted,
                       ),
                     ),
                     Text(
@@ -143,8 +160,9 @@ class PendingSimulacroCard extends StatelessWidget {
                         attempt.questions.length,
                         formatElapsedTime(attempt.elapsedTime),
                       ),
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
+                      style: type.label.copyWith(
+                        fontWeight: FontWeight.w400,
+                        color: colors.onSurfaceMuted,
                       ),
                     ),
                   ],
@@ -152,21 +170,34 @@ class PendingSimulacroCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
-          Wrap(
-            alignment: WrapAlignment.end,
-            spacing: 8,
-            runSpacing: 8,
+          const SizedBox(height: AppSpacing.space12),
+          AppProgressBar(
+            total: attempt.questions.length,
+            segments: [
+              AppProgressSegment(
+                value: attempt.answeredCount,
+                color: colors.accent,
+              ),
+            ],
+            style: AppProgressBarStyle(height: 4, trackColor: colors.surface),
+          ),
+          const SizedBox(height: AppSpacing.space12),
+          Row(
             children: [
-              TextButton(
+              AppButton(
                 key: const ValueKey('pending-simulacro-discard-button'),
+                kind: AppButtonKind.quiet,
                 onPressed: onDiscard,
                 child: Text(localizations.pendingSimulacroDiscard),
               ),
-              FilledButton(
-                key: const ValueKey('pending-simulacro-resume-button'),
-                onPressed: onResume,
-                child: Text(localizations.pendingSimulacroResume),
+              const SizedBox(width: AppSpacing.space8),
+              Expanded(
+                child: AppButton(
+                  key: const ValueKey('pending-simulacro-resume-button'),
+                  onPressed: onResume,
+                  style: const AppButtonStyle(height: 44),
+                  child: Text(localizations.pendingSimulacroResume),
+                ),
               ),
             ],
           ),

@@ -270,10 +270,8 @@ void main() {
 
       await robot.openHistory();
 
-      expect(
-        find.text('Examen oficial\n1/3 (33%)\nTiempo empleado: 24:13'),
-        findsOneWidget,
-      );
+      expect(find.text('Examen oficial · 24:13'), findsOneWidget);
+      expect(find.text('1/3'), findsOneWidget);
 
       await robot.openExamResult(result.id);
 
@@ -372,9 +370,10 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.textContaining('Repaso rápido · Búsqueda: «frenos»\n1/10'),
+        find.textContaining('Repaso rápido · Búsqueda: «frenos» ·'),
         findsOneWidget,
       );
+      expect(find.text('1/10'), findsOneWidget);
       semantics.dispose();
     });
 
@@ -472,7 +471,7 @@ void main() {
         find.byKey(ValueKey('exam-history-result-${result.id}')),
         findsOneWidget,
       );
-      expect(find.textContaining('1/2 (50%)'), findsOneWidget);
+      expect(find.text('1/2'), findsOneWidget);
     });
   });
 }

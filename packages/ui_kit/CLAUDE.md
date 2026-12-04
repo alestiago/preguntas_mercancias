@@ -29,6 +29,15 @@ The design system shared by the quiz apps. The reasons are in
   Looks belong in the style. Data, callbacks and layout behavior are widget
   parameters.
 - **Every component has a story and a test** at the mirrored path.
+- **Type and color come from the theme.** Text styles are
+  `UiKitTheme.of(context).typography` (bundled Inter, weights 400–600 only).
+  Colors are `UiKitColors` roles: `review` is for marks, so text about review
+  uses `reviewText`. `test/src/theme/ui_kit_colors_test.dart` checks contrast.
+- **No shadows, no elevation.** Separate content with hairlines
+  (`colors.outline`, `AppLayout.hairline`) and spacing (`AppSpacing`).
+- **The Material theme is only for leftovers.** `internal/material_theme.dart`
+  styles the Material widgets that screens still use. When a component
+  replaces one, delete its theme too.
 
 ## Add a component
 

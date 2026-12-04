@@ -52,26 +52,35 @@ class ExamHistoryList extends StatelessWidget {
           SliverPadding(
             padding: const EdgeInsetsDirectional.fromSTEB(
               AppLayout.pageHorizontalInset,
-              16,
+              AppSpacing.space16,
               AppLayout.pageHorizontalInset,
-              16,
+              AppSpacing.space24,
             ),
             sliver: SliverToBoxAdapter(
               child: ExamScoreTrend(scoreRatios: trend),
             ),
           ),
-        if (trend.length >= 2)
-          const SliverToBoxAdapter(child: Divider(height: 1)),
-        SliverList.separated(
-          itemCount: results.length,
-          separatorBuilder: (_, _) => const Divider(height: 1),
-          itemBuilder: (context, index) {
-            final result = results[index];
-            return ExamHistoryTile(
-              result: result,
-              onTap: () => onResultSelected(result),
-            );
-          },
+        SliverPadding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppLayout.pageHorizontalInset,
+          ),
+          sliver: SliverList.separated(
+            itemCount: results.length,
+            separatorBuilder: (context, _) => Padding(
+              padding: const EdgeInsetsDirectional.only(start: 60),
+              child: SizedBox(
+                height: AppLayout.hairline,
+                child: ColoredBox(color: UiKitTheme.of(context).colors.outline),
+              ),
+            ),
+            itemBuilder: (context, index) {
+              final result = results[index];
+              return ExamHistoryTile(
+                result: result,
+                onTap: () => onResultSelected(result),
+              );
+            },
+          ),
         ),
         if (hasMore)
           SliverToBoxAdapter(
@@ -80,8 +89,9 @@ class ExamHistoryList extends StatelessWidget {
               child: Center(
                 child: isLoadingMore
                     ? const AppLoadingIndicator()
-                    : FilledButton.tonal(
+                    : AppButton(
                         key: const ValueKey('exam-history-load-more'),
+                        kind: AppButtonKind.secondary,
                         onPressed: onLoadMore,
                         child: Text(
                           AppLocalizations.of(context).answerHistoryLoadMore,
@@ -108,24 +118,46 @@ class ExamHistoryTile extends StatelessWidget {
     final localizations = AppLocalizations.of(context);
     final finishedAt = result.finishedAt;
 
-    return ListTile(
+    final theme = UiKitTheme.of(context);
+    final colors = theme.colors;
+    final percentage = (result.scoreRatio * 100).round();
+    final passed = result.scoreRatio >= 0.5;
+
+    return AppListRow(
       key: ValueKey('exam-history-result-${result.id}'),
       onTap: onTap,
-      leading: const Icon(Icons.fact_check_outlined),
+      leading: Container(
+        width: 46,
+        height: 38,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: passed ? colors.accentContainer : colors.surfaceMuted,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Text(
+          '$percentage %',
+          style: theme.typography.label.copyWith(
+            fontWeight: FontWeight.w600,
+            color: passed ? colors.onAccentContainer : colors.onSurfaceMuted,
+          ),
+        ),
+      ),
       title: Text(
         '${HistoryDateTimeFormat.date(context, finishedAt)}, '
         '${HistoryDateTimeFormat.time(context, finishedAt)}',
-        style: const TextStyle(fontWeight: AppTypography.emphasizedWeight),
       ),
-      subtitle: Padding(
-        padding: const EdgeInsetsDirectional.only(top: 4),
-        child: Text(
-          '${describeExamResultSettings(localizations, result.settings)}\n'
-          '${localizations.scorePill(result.correctCount, result.questionCount, (result.scoreRatio * 100).round())}\n'
-          '${localizations.practiceSummaryElapsedTime(formatElapsedTime(result.elapsedTime))}',
+      subtitle: Text(
+        '${describeExamResultSettings(localizations, result.settings)}'
+        ' · ${formatElapsedTime(result.elapsedTime)}',
+      ),
+      trailing: Text(
+        '${result.correctCount}/${result.questionCount}',
+        semanticsLabel: localizations.scorePill(
+          result.correctCount,
+          result.questionCount,
+          percentage,
         ),
       ),
-      trailing: const Icon(Icons.chevron_right),
     );
   }
 }

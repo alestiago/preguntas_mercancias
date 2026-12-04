@@ -65,7 +65,6 @@ class _PracticeProgressSegment extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
     final resultColors = UiKitTheme.of(context).colors;
     final localizations = AppLocalizations.of(context);
     final semanticsLabel = localizations.questionProgressStatus(
@@ -83,12 +82,8 @@ class _PracticeProgressSegment extends StatelessWidget {
         child: Container(
           height: 7,
           decoration: BoxDecoration(
-            color: status.color(
-              colorScheme: colorScheme,
-              resultColors: resultColors,
-              isCurrent: true,
-            ),
-            border: Border.all(color: colorScheme.surface),
+            color: status.color(resultColors: resultColors, isCurrent: true),
+            border: Border.all(color: resultColors.surface),
             borderRadius: BorderRadius.circular(AppLayout.pillRadius),
           ),
         ),
@@ -102,11 +97,7 @@ class _PracticeProgressSegment extends StatelessWidget {
       child: SizedBox(
         height: 3,
         child: ColoredBox(
-          color: status.color(
-            colorScheme: colorScheme,
-            resultColors: resultColors,
-            isCurrent: false,
-          ),
+          color: status.color(resultColors: resultColors, isCurrent: false),
         ),
       ),
     );
@@ -114,16 +105,12 @@ class _PracticeProgressSegment extends StatelessWidget {
 }
 
 extension _SessionQuestionStatusProgressColor on SessionQuestionStatus {
-  Color color({
-    required ColorScheme colorScheme,
-    required UiKitColors resultColors,
-    required bool isCurrent,
-  }) {
+  Color color({required UiKitColors resultColors, required bool isCurrent}) {
     return switch (this) {
-      _ when isCurrent => colorScheme.primary,
+      _ when isCurrent => resultColors.accent,
       SessionQuestionStatus.correct ||
       SessionQuestionStatus.incorrect => resultColors.correct,
-      SessionQuestionStatus.unanswered => colorScheme.outline,
+      SessionQuestionStatus.unanswered => resultColors.outlineStrong,
     };
   }
 }

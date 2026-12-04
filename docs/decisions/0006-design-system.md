@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Scope: shared components, theme and Widgetbook
-- Date: 2026-12-01
+- Date: 2026-12-01 (look and type: 2026-12-04)
 - Issue: #8
 
 ## Context
@@ -30,6 +30,18 @@ parameter, and styling was repeated at call sites.
   Material widgets that apps still use directly match.
 - Each component has a Widgetbook story and a test. Stories and tests mirror the
   source path from the package name, as Dart tests do.
+- The look (since the design refresh, 2026-12): mostly white, with one brand
+  accent. `UiKitColors.fromAccent` derives every role from it around fixed
+  neutrals and status colors. Hairlines separate content; nothing has a
+  shadow or an elevation. The ochre `review` role is for marks only (dots,
+  bars, icons), because it is below 4.5:1 on white; text uses `reviewText`.
+  A test checks the contrast of every text and mark role.
+- `ui_kit` bundles Inter (400, 500, 600; SIL Open Font License) and gives its
+  text styles as `UiKitTypography`. `UiKitApp` adds the font's license to the
+  app's licenses.
+- Screens draw buttons, bars, rows, choices, switches and fields with `ui_kit`
+  components. The Material theme only styles the few Material widgets left
+  (chips, form fields, dialogs, sheets, the drawer, snack bars).
 
 ## Alternatives considered
 
@@ -46,9 +58,14 @@ parameter, and styling was repeated at call sites.
 - Call sites choose content; the component keeps it consistent.
 - A caller can still pass a styled `Text`, which overrides the slot. Reviewers
   should ask for a style property instead.
-- Features may still use Material widgets and `Theme.of` directly. New shared
-  pieces go through `ui_kit` instead.
+- Features read colors and text styles from `UiKitTheme.of(context)`, not
+  `Theme.of`. A Material widget that a component replaces should not come
+  back into a screen.
+- The design refresh added its components (`AppButton` to `AppSheet`) before
+  screens used them, as an exception to "two real uses": each had them in the
+  approved mocks (plans/DESIGN_REFRESH_PLAN.md).
 - Enforced by `packages/ui_kit/test/conventions_test.dart`,
+  `packages/ui_kit/test/src/theme/ui_kit_colors_test.dart` (contrast),
   `widgetbook/test/stories_mirror_sources_test.dart`,
   `widgetbook/test/ui_kit_stories_render_test.dart` and the boundary check in
   `tool/verify.sh`.

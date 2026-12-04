@@ -25,7 +25,7 @@ class OnboardingStepView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
+    final theme = UiKitTheme.of(context);
 
     return Column(
       children: [
@@ -40,21 +40,22 @@ class OnboardingStepView extends StatelessWidget {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: textMaxWidth),
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       step.title,
                       key: const ValueKey('onboarding-step-title'),
-                      textAlign: TextAlign.center,
-                      style: textTheme.headlineSmall?.copyWith(
-                        fontWeight: AppTypography.emphasizedWeight,
+                      style: theme.typography.title.copyWith(
+                        color: theme.colors.onSurface,
                       ),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: AppSpacing.space12),
                     Text(
                       step.body,
                       key: const ValueKey('onboarding-step-body'),
-                      textAlign: TextAlign.center,
-                      style: textTheme.bodyLarge,
+                      style: theme.typography.bodyLarge.copyWith(
+                        color: theme.colors.onSurfaceMuted,
+                      ),
                     ),
                   ],
                 ),

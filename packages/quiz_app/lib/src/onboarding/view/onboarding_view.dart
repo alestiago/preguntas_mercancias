@@ -39,10 +39,6 @@ class OnboardingView extends StatefulWidget {
 class _OnboardingViewState extends State<OnboardingView> {
   static const _pageTransition = Duration(milliseconds: 300);
 
-  static final _primaryActionStyle = FilledButton.styleFrom(
-    minimumSize: const Size.fromHeight(52),
-  );
-
   /// The back and skip row: 48 tall buttons with 8 of padding around.
   static const _topBarHeight = 64.0;
 
@@ -107,7 +103,6 @@ class _OnboardingViewState extends State<OnboardingView> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final colorScheme = Theme.of(context).colorScheme;
     final mediaQuery = MediaQuery.of(context);
     final sceneTop = mediaQuery.padding.top + _topBarHeight;
     final illustrationBuilder = widget.content.illustrationBuilder;
@@ -148,7 +143,7 @@ class _OnboardingViewState extends State<OnboardingView> {
                               key: const ValueKey(
                                 'onboarding-illustration-band',
                               ),
-                              color: colorScheme.primaryContainer,
+                              color: UiKitTheme.of(context).colors.background,
                             ),
                           ),
                         // The pages cover the band too, so swiping over the
@@ -211,34 +206,40 @@ class _OnboardingViewState extends State<OnboardingView> {
               SafeArea(
                 top: false,
                 child: AppContentFrame(
-                  child: Column(
-                    children: [
-                      const SizedBox(height: 8),
-                      OnboardingPageIndicator(
-                        pageCount: _steps.length,
-                        currentIndex: _currentIndex,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(
-                          AppLayout.pageHorizontalInset,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppLayout.pageHorizontalInset,
+                      AppSpacing.space8,
+                      AppLayout.pageHorizontalInset,
+                      AppSpacing.space20,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Center(
+                          child: OnboardingPageIndicator(
+                            pageCount: _steps.length,
+                            currentIndex: _currentIndex,
+                          ),
                         ),
+                        const SizedBox(height: AppSpacing.space20),
                         // The main action spans the full width at the
                         // bottom, within thumb reach.
-                        child: _isLastPage
-                            ? FilledButton(
-                                key: const ValueKey('onboarding-start-button'),
-                                style: _primaryActionStyle,
-                                onPressed: widget.onFinished,
-                                child: Text(l10n.onboardingStart),
-                              )
-                            : FilledButton.tonal(
-                                key: const ValueKey('onboarding-next-button'),
-                                style: _primaryActionStyle,
-                                onPressed: _goToNextPage,
-                                child: Text(l10n.onboardingNext),
-                              ),
-                      ),
-                    ],
+                        if (_isLastPage)
+                          AppButton(
+                            key: const ValueKey('onboarding-start-button'),
+                            onPressed: widget.onFinished,
+                            child: Text(l10n.onboardingStart),
+                          )
+                        else
+                          AppButton(
+                            key: const ValueKey('onboarding-next-button'),
+                            onPressed: _goToNextPage,
+                            trailing: const Icon(Icons.arrow_forward),
+                            child: Text(l10n.onboardingNext),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -277,8 +278,14 @@ class _OnboardingViewState extends State<OnboardingView> {
                 maintainSize: true,
                 maintainAnimation: true,
                 maintainState: true,
-                child: TextButton(
+                child: AppButton(
                   key: const ValueKey('onboarding-skip-button'),
+                  kind: AppButtonKind.quiet,
+                  style: AppButtonStyle(
+                    foregroundColor: UiKitTheme.of(context)
+                        .colors
+                        .onSurfaceMuted,
+                  ),
                   onPressed: _isLastPage ? null : widget.onFinished,
                   child: Text(l10n.onboardingSkip),
                 ),

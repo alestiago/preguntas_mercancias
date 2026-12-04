@@ -1,7 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../gen/assets.gen.dart';
 
 /// The onboarding illustration: a truck driving between the pages.
 ///
@@ -20,8 +21,8 @@ class OnboardingRoad extends StatelessWidget {
   const OnboardingRoad({super.key, required this.page, required this.pageCount})
     : assert(pageCount > 0);
 
-  static const bodyAsset = 'assets/onboarding/truck_body.svg';
-  static const wheelAsset = 'assets/onboarding/truck_wheel.svg';
+  static String get bodyAsset => Assets.onboarding.truckBody.path;
+  static String get wheelAsset => Assets.onboarding.truckWheel.path;
 
   /// Amber accent shared with the app icon proposals. Only the next milestone
   /// uses it, so it reads as "where you are going".
@@ -67,7 +68,7 @@ class OnboardingRoad extends StatelessWidget {
                 top: bodyOrigin.dy + bounce * scale,
                 width: OnboardingRoadGeometry.bodyWidth * scale,
                 height: OnboardingRoadGeometry.bodyHeight * scale,
-                child: SvgPicture.asset(bodyAsset),
+                child: Assets.onboarding.truckBody.svg(),
               ),
               for (final (index, centre)
                   in OnboardingRoadGeometry.wheelCentres.indexed)
@@ -79,7 +80,7 @@ class OnboardingRoad extends StatelessWidget {
                   child: Transform.rotate(
                     key: ValueKey('onboarding-road-wheel-$index'),
                     angle: geometry.wheelAngle,
-                    child: SvgPicture.asset(wheelAsset),
+                    child: Assets.onboarding.truckWheel.svg(),
                   ),
                 ),
             ],

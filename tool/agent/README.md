@@ -9,6 +9,7 @@ to people too. They are not part of the quality gate: CI never runs them.
 | `web_screenshot.sh` | Builds an app for the web and captures it in Chrome, optionally after clicks and typing (`--step`), printing page console errors |
 | `capture_page.dart` | Drives Chrome through its DevTools protocol (used by `web_screenshot.sh`) |
 | `new_package.sh` | Creates a workspace package with the repository's conventions |
+| `prepare_illustration.py` | Turns a drawing on paper into an asset: removes the paper and its shadows, crops the empty space and scales it (to `build/illustrations/`) |
 
 The skill in `.claude/skills/run-app/` explains when to use which.
 
@@ -23,7 +24,9 @@ faster. Keep them safe and dependable for the next person:
   Guard every `rm` (`"${variable:?}"`). Don't touch tracked files unless that is
   the tool's job, like `new_package.sh`.
 - **Plain dependencies**: bash 3.2 (the macOS default), git, FVM, Dart, python3.
-  Dart scripts use only `dart:` libraries, so they run without `pub get`.
+  Dart scripts use only `dart:` libraries, so they run without `pub get`. A tool
+  that needs more adds it to `profiles/preguntas-mercancias.yaml` (nido), as
+  `prepare_illustration.py` does with Pillow, and says so when it is missing.
 - **Document it**: a usage comment at the top, a row in the table above, and the
   skill if it changes how to run or look at an app.
 - **Shared gate scripts stay in `tool/`** (`verify.sh`, `regen.sh`,

@@ -10,7 +10,7 @@ void main() {
 
     expect(
       tester.getSize(find.byType(CircularProgressIndicator)),
-      const Size.square(36),
+      const Size.square(32),
     );
   });
 

@@ -41,7 +41,7 @@ class _SettingsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
-    final colorScheme = Theme.of(context).colorScheme;
+    final colors = UiKitTheme.of(context).colors;
     final questionCredits = context
         .read<QuizAppConfiguration>()
         .questionCredits;
@@ -62,7 +62,7 @@ class _SettingsView extends StatelessWidget {
         final resetInProgress = resetState is ProgressResetInProgress;
 
         return Scaffold(
-          appBar: AppBar(title: Text(localizations.settingsTitle)),
+          appBar: AppTopBar(title: Text(localizations.settingsTitle)),
           body: SafeArea(
             child: ListView(
               padding: const EdgeInsets.only(bottom: 24),
@@ -73,38 +73,48 @@ class _SettingsView extends StatelessWidget {
                   children: [
                     BlocBuilder<SettingsBloc, SettingsState>(
                       builder: (context, state) {
-                        return SwitchListTile(
+                        final onChanged = state is SettingsLoaded
+                            ? (bool enabled) => context
+                                  .read<SettingsBloc>()
+                                  .add(AnswerShuffleToggled(enabled))
+                            : null;
+                        return AppListRow(
                           key: const ValueKey('shuffle-answers-switch'),
                           title: Text(localizations.shuffleAnswersTitle),
                           subtitle: Text(localizations.shuffleAnswersSubtitle),
-                          value: state.answerShuffleEnabled,
-                          onChanged: state is SettingsLoaded
-                              ? (enabled) => context.read<SettingsBloc>().add(
-                                  AnswerShuffleToggled(enabled),
-                                )
-                              : null,
+                          trailing: AppSwitch(
+                            value: state.answerShuffleEnabled,
+                            onChanged: onChanged,
+                          ),
+                          onTap: onChanged == null
+                              ? null
+                              : () => onChanged(!state.answerShuffleEnabled),
+                          showsChevron: false,
                         );
                       },
                     ),
-                    ListTile(
+                    AppListRow(
                       key: const ValueKey('reset-progress-tile'),
                       title: Text(
                         localizations.resetProgress,
-                        style: TextStyle(
-                          color: colorScheme.error,
-                          fontWeight: FontWeight.w700,
-                        ),
+                        style: TextStyle(color: colors.incorrect),
                       ),
                       subtitle: Text(localizations.resetProgressSubtitle),
                       trailing: resetInProgress
                           ? const SizedBox.square(
                               dimension: 24,
-                              child: CircularProgressIndicator(strokeWidth: 2),
+                              child: AppLoadingIndicator(
+                                style: AppLoadingIndicatorStyle(
+                                  dimension: 20,
+                                  strokeWidth: 2,
+                                ),
+                              ),
                             )
                           : null,
                       onTap: resetInProgress
                           ? null
                           : () => _confirmResetProgress(context),
+                      showsChevron: false,
                     ),
                   ],
                 ),
@@ -112,11 +122,10 @@ class _SettingsView extends StatelessWidget {
                   key: const ValueKey('simulacro-section'),
                   title: Text(localizations.simulacroSectionTitle),
                   children: [
-                    ListTile(
+                    AppListRow(
                       key: const ValueKey('exam-presets-tile'),
                       title: Text(localizations.examPresetsTitle),
                       subtitle: Text(localizations.examPresetsSubtitle),
-                      trailing: const Icon(Icons.chevron_right),
                       onTap: () => AppNavigator.push<void>(
                         context,
                         const ExamPresetsPage(),
@@ -129,7 +138,7 @@ class _SettingsView extends StatelessWidget {
                     key: const ValueKey('developer-options-section'),
                     title: Text(localizations.developerOptionsTitle),
                     children: [
-                      ListTile(
+                      AppListRow(
                         key: const ValueKey('replay-onboarding-tile'),
                         title: Text(localizations.replayOnboarding),
                         subtitle: Text(localizations.replayOnboardingSubtitle),
@@ -149,16 +158,21 @@ class _SettingsView extends StatelessWidget {
                   key: const ValueKey('information-section'),
                   title: Text(localizations.informationSectionTitle),
                   children: [
-                    ListTile(
+                    AppListRow(
                       key: const ValueKey('app-version-tile'),
                       title: Text(localizations.appVersion),
-                      subtitle: const Text(appVersion),
+                      trailing: Text(
+                        appVersion,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w400,
+                          color: colors.onSurfaceMuted,
+                        ),
+                      ),
                     ),
                     if (questionCredits case final credits?)
-                      ListTile(
+                      AppListRow(
                         key: const ValueKey('question-credits-tile'),
                         title: Text(localizations.questionCredits),
-                        trailing: const Icon(Icons.chevron_right),
                         onTap: () => AppNavigator.push<void>(
                           context,
                           QuestionCreditsPage(credits: credits),
@@ -195,9 +209,8 @@ class _SettingsView extends StatelessWidget {
   }
 }
 
-/// A titled group of settings on one card, styled like the app's other cards,
-/// with a line between its [children]. On wide screens it keeps the width of
-/// the app's content.
+/// A titled group of settings, with a hairline between its [children]. On
+/// wide screens it keeps the width of the app's content.
 class _SettingsSection extends StatelessWidget {
   const _SettingsSection({
     required this.title,
@@ -210,57 +223,17 @@ class _SettingsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = UiKitTheme.of(context).colors;
-
     return AppContentFrame(
       heightFactor: 1,
       style: const AppContentFrameStyle(
-        padding: EdgeInsets.symmetric(
-          horizontal: AppLayout.pageHorizontalInset,
+        padding: EdgeInsets.fromLTRB(
+          AppLayout.pageHorizontalInset,
+          AppSpacing.space24,
+          AppLayout.pageHorizontalInset,
+          0,
         ),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Semantics(
-            header: true,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(4, 24, 4, 8),
-              child: DefaultTextStyle.merge(
-                style: theme.textTheme.titleSmall?.copyWith(
-                  color: colors.onSurface,
-                ),
-                child: title,
-              ),
-            ),
-          ),
-          AppSurface(
-            style: const AppSurfaceStyle(padding: EdgeInsets.zero),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(AppLayout.cardRadius),
-              child: Material(
-                type: MaterialType.transparency,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (final (index, child) in children.indexed) ...[
-                      if (index > 0)
-                        Divider(
-                          height: 1,
-                          indent: 16,
-                          endIndent: 16,
-                          color: colors.outlineVariant,
-                        ),
-                      child,
-                    ],
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+      child: AppListSection(label: title, children: children),
     );
   }
 }

@@ -24,10 +24,7 @@ void main() {
 
     final decoration = decorationOf(tester);
     expect(decoration.color, testTheme.colors.surface);
-    expect(
-      decoration.border,
-      Border.all(color: testTheme.colors.outlineVariant),
-    );
+    expect(decoration.border, Border.all(color: testTheme.colors.outline));
     expect(tester.getSize(find.byType(AppSurface)), const Size.square(42));
   });
 

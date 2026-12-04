@@ -65,7 +65,7 @@ class _SimulacroSetupView extends StatelessWidget {
     final localizations = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text(localizations.simulacroSetupTitle)),
+      appBar: AppTopBar(title: Text(localizations.simulacroSetupTitle)),
       body: SafeArea(
         child: BlocBuilder<SimulacroSetupCubit, SimulacroSetupState>(
           builder: (context, state) => switch (state) {
@@ -144,27 +144,20 @@ class _SimulacroSetupContent extends StatelessWidget {
         children: [
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.symmetric(vertical: 8),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppLayout.pageHorizontalInset,
+                vertical: AppSpacing.space12,
+              ),
               children: [
                 PendingSimulacroSection(
                   catalog: page.catalog,
                   replacesRoute: true,
                   summaryReturnDestination: page.summaryReturnDestination,
-                  padding: const EdgeInsets.fromLTRB(
-                    AppLayout.pageHorizontalInset,
-                    8,
-                    AppLayout.pageHorizontalInset,
-                    8,
-                  ),
+                  padding: const EdgeInsets.only(bottom: AppSpacing.space16),
                 ),
                 if (searched != null)
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppLayout.pageHorizontalInset,
-                      8,
-                      AppLayout.pageHorizontalInset,
-                      8,
-                    ),
+                    padding: const EdgeInsets.only(bottom: AppSpacing.space16),
                     child: Text(
                       localizations.simulacroSetupSearchSummary(
                         searched.questions.length,
@@ -173,34 +166,36 @@ class _SimulacroSetupContent extends StatelessWidget {
                       key: const ValueKey('simulacro-setup-search-summary'),
                     ),
                   ),
-                for (final option in state.options)
+                for (final option in state.options) ...[
                   _SimulacroOptionTile(
                     option: option,
                     isSelected: option.id == state.selectedId,
                     onSelected: () =>
                         context.read<SimulacroSetupCubit>().select(option.id),
                   ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppLayout.pageHorizontalInset,
-                    vertical: 8,
-                  ),
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: TextButton.icon(
-                      key: const ValueKey('simulacro-setup-new-preset-button'),
-                      onPressed: () => _createPreset(context),
-                      icon: const Icon(Icons.add),
-                      label: Text(localizations.examPresetsNew),
-                    ),
+                  const SizedBox(height: AppSpacing.space8 + 2),
+                ],
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: AppButton(
+                    key: const ValueKey('simulacro-setup-new-preset-button'),
+                    kind: AppButtonKind.quiet,
+                    onPressed: () => _createPreset(context),
+                    leading: const Icon(Icons.add),
+                    child: Text(localizations.examPresetsNew),
                   ),
                 ),
               ],
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(AppLayout.pageHorizontalInset),
-            child: FilledButton(
+            padding: const EdgeInsets.fromLTRB(
+              AppLayout.pageHorizontalInset,
+              AppSpacing.space8,
+              AppLayout.pageHorizontalInset,
+              AppSpacing.space20,
+            ),
+            child: AppButton(
               key: const ValueKey('simulacro-setup-start-button'),
               onPressed: selected == null ? null : () => onStart(selected),
               child: Text(localizations.simulacroSetupStart),
@@ -247,29 +242,43 @@ class _SimulacroOptionTile extends StatelessWidget {
       feedback: exam.feedback,
     );
 
+    final theme = UiKitTheme.of(context);
     return Semantics(
       inMutuallyExclusiveGroup: true,
       checked: isSelected,
-      child: ListTile(
-        key: ValueKey('simulacro-option-${option.id}'),
-        enabled: option.isAvailable,
-        selected: isSelected,
-        onTap: onSelected,
-        leading: Icon(
-          isSelected ? Icons.radio_button_checked : Icons.radio_button_off,
+      child: Opacity(
+        opacity: option.isAvailable ? 1 : 0.5,
+        child: AppChoiceTile(
+          key: ValueKey('simulacro-option-${option.id}'),
+          state: isSelected ? AppChoiceState.selected : AppChoiceState.idle,
+          onTap: option.isAvailable ? onSelected : null,
+          trailing: option is OfficialExamOption
+              ? Tooltip(
+                  message: localizations.officialExamLocked,
+                  child: Icon(
+                    Icons.lock_outline,
+                    size: 18,
+                    color: theme.colors.onSurfaceMuted,
+                  ),
+                )
+              : null,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+              const SizedBox(height: AppSpacing.space2),
+              Text(
+                option.isAvailable
+                    ? settings
+                    : '$settings\n${localizations.simulacroSetupNotEnoughQuestions}',
+                style: theme.typography.label.copyWith(
+                  fontWeight: FontWeight.w400,
+                  color: theme.colors.onSurfaceMuted,
+                ),
+              ),
+            ],
+          ),
         ),
-        title: Text(title),
-        subtitle: Text(
-          option.isAvailable
-              ? settings
-              : '$settings\n${localizations.simulacroSetupNotEnoughQuestions}',
-        ),
-        trailing: option is OfficialExamOption
-            ? Tooltip(
-                message: localizations.officialExamLocked,
-                child: const Icon(Icons.lock_outline),
-              )
-            : null,
       ),
     );
   }

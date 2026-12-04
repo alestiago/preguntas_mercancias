@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ui_kit/ui_kit.dart';
 
 import '../../l10n/app_localizations.dart';
 
@@ -15,17 +16,21 @@ class QuestionCreditsPage extends StatelessWidget {
     final localizations = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: Text(localizations.questionCredits)),
+      appBar: AppTopBar(title: Text(localizations.questionCredits)),
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            Text(
-              credits,
-              key: const ValueKey('question-credits-text'),
-              style: Theme.of(context).textTheme.bodyLarge,
-            ),
-          ],
+        child: AppContentFrame(
+          child: ListView(
+            padding: const EdgeInsets.all(AppLayout.pageHorizontalInset),
+            children: [
+              Text(
+                credits,
+                key: const ValueKey('question-credits-text'),
+                style: UiKitTheme.of(context).typography.bodyLarge.copyWith(
+                  color: UiKitTheme.of(context).colors.onSurfaceMuted,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

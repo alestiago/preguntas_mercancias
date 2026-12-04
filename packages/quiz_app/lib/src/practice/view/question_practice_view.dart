@@ -338,9 +338,9 @@ class _PracticeContentLayout extends StatelessWidget {
       style: const AppContentFrameStyle(
         padding: EdgeInsetsDirectional.fromSTEB(
           AppLayout.pageHorizontalInset,
-          8,
+          AppSpacing.space16,
           AppLayout.pageHorizontalInset,
-          24,
+          AppSpacing.space24,
         ),
       ),
       child: Column(
@@ -352,6 +352,7 @@ class _PracticeContentLayout extends StatelessWidget {
             questionCount: state.displayQuestionCount,
             onOpenQuestionNavigator: onOpenQuestionNavigator,
           ),
+          const SizedBox(height: AppSpacing.space8),
           PracticeQuestionPanel(
             question: question,
             answerPresentation: state.currentAnswerPresentation,
@@ -390,28 +391,21 @@ class _PracticeSessionFooterBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final colors = UiKitTheme.of(context).colors;
 
     return DecoratedBox(
       key: const ValueKey('practice-session-footer'),
       decoration: BoxDecoration(
-        color: colorScheme.surface,
-        border: Border(top: BorderSide(color: colorScheme.outlineVariant)),
-        boxShadow: [
-          BoxShadow(
-            color: colorScheme.shadow.withValues(alpha: 0.08),
-            blurRadius: 12,
-            offset: const Offset(0, -4),
-          ),
-        ],
+        color: colors.background,
+        border: Border(top: BorderSide(color: colors.outline)),
       ),
       child: SafeArea(
         top: false,
         minimum: const EdgeInsets.fromLTRB(
           AppLayout.pageHorizontalInset,
-          12,
+          AppSpacing.space12,
           AppLayout.pageHorizontalInset,
-          16,
+          AppSpacing.space20,
         ),
         child: AppContentFrame(heightFactor: 1, child: child),
       ),
@@ -434,11 +428,16 @@ class _PendingBatchFailurePanel extends StatelessWidget {
       icon: const Icon(Icons.error_outline),
       style: AppBannerStyle(
         backgroundColor: colors.incorrectContainer,
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.space12,
+          vertical: AppSpacing.space4,
+        ),
         iconColor: colors.onIncorrectContainer,
         textStyle: TextStyle(color: colors.onIncorrectContainer),
       ),
-      action: TextButton(
+      action: AppButton(
         key: const ValueKey('pending-batch-retry-button'),
+        kind: AppButtonKind.quiet,
         onPressed: onRetry,
         child: Text(localizations.retry),
       ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ui_kit/ui_kit.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
@@ -35,16 +36,11 @@ void main() {
 
   Finder option(String id) => find.byKey(ValueKey('simulacro-option-$id'));
 
-  bool isSelected(WidgetTester tester, String id) => find
-      .descendant(
-        of: option(id),
-        matching: find.byIcon(Icons.radio_button_checked),
-      )
-      .evaluate()
-      .isNotEmpty;
+  bool isSelected(WidgetTester tester, String id) =>
+      tester.widget<AppChoiceTile>(option(id)).state == AppChoiceState.selected;
 
   bool isEnabled(WidgetTester tester, String id) =>
-      tester.widget<ListTile>(option(id)).enabled;
+      tester.widget<AppChoiceTile>(option(id)).onTap != null;
 
   /// Answers both questions of the quick preset and finishes it.
   Future<void> finishQuickPreset(QuizAppRobot robot) async {

@@ -37,7 +37,7 @@ class _ExamPresetsView extends StatelessWidget {
     final localizations = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppTopBar(
         title: Text(localizations.examPresetsTitle),
         actions: [
           PopupMenuButton<_ExamPresetsMenuAction>(
@@ -57,11 +57,25 @@ class _ExamPresetsView extends StatelessWidget {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        key: const ValueKey('exam-presets-new-button'),
-        onPressed: () => ExamPresetEditorPage.open(context),
-        icon: const Icon(Icons.add),
-        label: Text(localizations.examPresetsNew),
+      bottomNavigationBar: SafeArea(
+        child: AppContentFrame(
+          heightFactor: 1,
+          style: const AppContentFrameStyle(
+            padding: EdgeInsets.fromLTRB(
+              AppLayout.pageHorizontalInset,
+              AppSpacing.space8,
+              AppLayout.pageHorizontalInset,
+              AppSpacing.space20,
+            ),
+          ),
+          child: AppButton(
+            key: const ValueKey('exam-presets-new-button'),
+            kind: AppButtonKind.secondary,
+            onPressed: () => ExamPresetEditorPage.open(context),
+            leading: const Icon(Icons.add),
+            child: Text(localizations.examPresetsNew),
+          ),
+        ),
       ),
       body: SafeArea(
         child: BlocBuilder<ExamPresetsCubit, AsyncState<ExamPresetList>>(
@@ -118,56 +132,67 @@ class _ExamPresetList extends StatelessWidget {
     final localizations = AppLocalizations.of(context);
     final officialExam = context.read<QuizAppConfiguration>().mainExam;
 
+    final theme = UiKitTheme.of(context);
+
     return AppContentFrame(
       child: ListView(
-        // Room for the floating button over the last preset.
-        padding: const EdgeInsets.only(bottom: 96),
+        padding: const EdgeInsets.fromLTRB(
+          AppLayout.pageHorizontalInset,
+          AppSpacing.space8,
+          AppLayout.pageHorizontalInset,
+          AppSpacing.space24,
+        ),
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppLayout.pageHorizontalInset,
-              16,
-              AppLayout.pageHorizontalInset,
-              8,
+          Text(
+            localizations.examPresetsSubtitle,
+            style: theme.typography.body.copyWith(
+              height: 1.45,
+              color: theme.colors.onSurfaceMuted,
             ),
-            child: Text(localizations.examPresetsSubtitle),
           ),
-          ListTile(
-            key: const ValueKey('exam-preset-official'),
-            leading: const Icon(Icons.verified_outlined),
-            title: Text(localizations.officialExamName),
-            subtitle: Text(
-              '${describeExamSettings(localizations, questionCount: officialExam.questionCount, feedback: officialExam.feedback)}\n'
-              '${localizations.officialExamLocked}',
-            ),
-            trailing: const Icon(Icons.lock_outline),
+          const SizedBox(height: AppSpacing.space12),
+          AppListSection(
+            children: [
+              AppListRow(
+                key: const ValueKey('exam-preset-official'),
+                title: Text(localizations.officialExamName),
+                subtitle: Text(
+                  '${describeExamSettings(localizations, questionCount: officialExam.questionCount, feedback: officialExam.feedback)}\n'
+                  '${localizations.officialExamLocked}',
+                ),
+                trailing: Icon(
+                  Icons.lock_outline,
+                  size: 18,
+                  color: theme.colors.onSurfaceMuted,
+                ),
+              ),
+              for (final preset in list.presets)
+                AppListRow(
+                  key: ValueKey('exam-preset-${preset.id}'),
+                  title: Text(preset.name),
+                  subtitle: Text(
+                    describeExamSettings(
+                      localizations,
+                      questionCount: preset.questionCount,
+                      feedback: preset.feedback,
+                    ),
+                  ),
+                  onTap: () =>
+                      ExamPresetEditorPage.open(context, preset: preset),
+                ),
+            ],
           ),
-          const Divider(height: 1),
           if (list.presets.isEmpty)
             Padding(
-              padding: const EdgeInsets.all(AppLayout.pageHorizontalInset),
+              padding: const EdgeInsets.only(top: AppSpacing.space16),
               child: Text(
                 localizations.examPresetsEmpty,
                 key: const ValueKey('exam-presets-empty'),
-              ),
-            ),
-          for (final preset in list.presets) ...[
-            ListTile(
-              key: ValueKey('exam-preset-${preset.id}'),
-              leading: const Icon(Icons.tune),
-              title: Text(preset.name),
-              subtitle: Text(
-                describeExamSettings(
-                  localizations,
-                  questionCount: preset.questionCount,
-                  feedback: preset.feedback,
+                style: theme.typography.body.copyWith(
+                  color: theme.colors.onSurfaceMuted,
                 ),
               ),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => ExamPresetEditorPage.open(context, preset: preset),
             ),
-            const Divider(height: 1),
-          ],
         ],
       ),
     );

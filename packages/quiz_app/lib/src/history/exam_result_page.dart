@@ -64,7 +64,7 @@ class _ExamResultScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
+      appBar: AppTopBar(
         title: Text(AppLocalizations.of(context).practiceSummaryTitle),
       ),
       body: SafeArea(child: child),

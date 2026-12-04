@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart' as material;
 import 'package:flutter/widgets.dart';
 
 import '../theme/ui_kit_theme.dart';
 
-/// A tinted circle that shows a status through its [child], usually an icon.
+/// A small filled circle that shows a status through its [child], usually an
+/// icon.
 class AppStatusBadge extends StatelessWidget {
   const AppStatusBadge({
     super.key,
@@ -21,13 +21,23 @@ class AppStatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = AppStatusBadgeStyle.of(context).merge(this.style);
-    final color = style.color!;
+    final diameter = style.radius! * 2;
 
-    final badge = material.CircleAvatar(
-      radius: style.radius,
-      backgroundColor: style.backgroundColor ?? color.withValues(alpha: 0.12),
-      foregroundColor: color,
-      child: child,
+    final badge = Container(
+      width: diameter,
+      height: diameter,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: style.backgroundColor,
+        shape: BoxShape.circle,
+      ),
+      child: IconTheme.merge(
+        data: IconThemeData(color: style.color, size: style.iconSize),
+        child: DefaultTextStyle.merge(
+          style: TextStyle(color: style.color),
+          child: child,
+        ),
+      ),
     );
     if (semanticLabel == null) {
       return badge;
@@ -43,7 +53,12 @@ class AppStatusBadge extends StatelessWidget {
 
 @immutable
 class AppStatusBadgeStyle {
-  const AppStatusBadgeStyle({this.color, this.backgroundColor, this.radius});
+  const AppStatusBadgeStyle({
+    this.color,
+    this.backgroundColor,
+    this.radius,
+    this.iconSize,
+  });
 
   /// The style that the theme gives to every [AppStatusBadge].
   static AppStatusBadgeStyle of(BuildContext context) {
@@ -51,24 +66,27 @@ class AppStatusBadgeStyle {
   }
 
   static AppStatusBadgeStyle _defaultsOf(BuildContext context) {
+    final colors = UiKitTheme.of(context).colors;
     return AppStatusBadgeStyle(
-      color: UiKitTheme.of(context).colors.onSurfaceVariant,
-      radius: 20,
+      color: colors.onSurface,
+      backgroundColor: colors.surfaceMuted,
+      radius: 19,
+      iconSize: 20,
     );
   }
 
   /// The color of the child.
   final Color? color;
-
-  /// When null, a light tint of [color].
   final Color? backgroundColor;
   final double? radius;
+  final double? iconSize;
 
   AppStatusBadgeStyle merge(AppStatusBadgeStyle? other) {
     return AppStatusBadgeStyle(
       color: other?.color ?? color,
       backgroundColor: other?.backgroundColor ?? backgroundColor,
       radius: other?.radius ?? radius,
+      iconSize: other?.iconSize ?? iconSize,
     );
   }
 }

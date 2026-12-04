@@ -20,8 +20,7 @@ class PracticeQuestionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final colorScheme = Theme.of(context).colorScheme;
+    final theme = UiKitTheme.of(context);
     final localizations = AppLocalizations.of(context);
     final progressLabel = localizations.questionProgress(
       currentQuestionNumber,
@@ -36,9 +35,8 @@ class PracticeQuestionHeader extends StatelessWidget {
       children: [
         Text(
           question.code,
-          style: textTheme.labelLarge?.copyWith(
-            color: colorScheme.primary,
-            fontWeight: FontWeight.w700,
+          style: theme.typography.code.copyWith(
+            color: theme.colors.onSurfaceMuted,
           ),
         ),
         _QuestionProgressLabel(
@@ -61,12 +59,13 @@ class _QuestionProgressLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final colorScheme = Theme.of(context).colorScheme;
+    final theme = UiKitTheme.of(context);
     final localizations = AppLocalizations.of(context);
-    final labelStyle = textTheme.labelLarge?.copyWith(
-      color: colorScheme.onSurfaceVariant,
-      fontWeight: onOpenQuestionNavigator == null ? null : FontWeight.w700,
+    final labelStyle = theme.typography.label.copyWith(
+      color: theme.colors.onSurfaceMuted,
+      fontWeight: onOpenQuestionNavigator == null
+          ? FontWeight.w500
+          : FontWeight.w600,
     );
 
     if (onOpenQuestionNavigator == null) {
@@ -92,9 +91,9 @@ class _QuestionProgressLabel extends StatelessWidget {
               children: [
                 Text(label, style: labelStyle),
                 Icon(
-                  Icons.view_list,
-                  size: 18,
-                  color: colorScheme.onSurfaceVariant,
+                  Icons.grid_view,
+                  size: 16,
+                  color: theme.colors.onSurfaceMuted,
                 ),
               ],
             ),

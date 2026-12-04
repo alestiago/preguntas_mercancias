@@ -9,8 +9,8 @@ void main() {
     await tester.pumpUiKit(const Center(child: AppPill(child: Text('3/4'))));
 
     final style = tester.renderedStyleOf('3/4');
-    expect(style.color, testTheme.colors.onPrimaryContainer);
-    expect(style.fontWeight, AppTypography.strongWeight);
+    expect(style.color, testTheme.colors.onAccentContainer);
+    expect(style.fontWeight, FontWeight.w600);
   });
 
   testWidgets('styles its icon', (tester) async {
@@ -27,7 +27,7 @@ void main() {
     );
 
     final iconTheme = IconTheme.of(tester.element(find.byIcon(Icons.check)));
-    expect(iconTheme.color, testTheme.colors.onPrimaryContainer);
+    expect(iconTheme.color, testTheme.colors.onAccentContainer);
     expect(iconTheme.size, 20);
   });
 
@@ -43,6 +43,6 @@ void main() {
 
     final style = tester.renderedStyleOf('3/4');
     expect(style.color, Colors.purple);
-    expect(style.fontWeight, AppTypography.strongWeight);
+    expect(style.fontWeight, FontWeight.w600);
   });
 }

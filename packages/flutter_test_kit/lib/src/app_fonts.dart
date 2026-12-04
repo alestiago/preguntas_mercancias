@@ -1,12 +1,19 @@
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-/// Loads Roboto and Material Icons from the Flutter SDK, so text and icons look
-/// as they do in the app. Tests otherwise draw every glyph as a box.
+/// Loads Roboto and Material Icons from the Flutter SDK, and every font that a
+/// package of the app bundles, so text and icons look as they do in the app.
+/// Tests otherwise draw every glyph as a box.
+///
+/// Bundled fonts come from the `FontManifest.json` of [bundle], by default the
+/// app's assets. A package font keeps the family the app uses for it, such as
+/// `packages/ui_kit/Inter`.
 ///
 /// Call it in `setUpAll`.
-Future<void> loadAppFonts() async {
+Future<void> loadAppFonts({AssetBundle? bundle}) async {
   final fonts = Directory(
     '${_flutterRoot()}/bin/cache/artifacts/material_fonts',
   );
@@ -22,6 +29,25 @@ Future<void> loadAppFonts() async {
   await (FontLoader(
     'MaterialIcons',
   )..addFont(_read('${fonts.path}/MaterialIcons-Regular.otf'))).load();
+  await _loadBundledFonts(bundle ?? rootBundle);
+}
+
+Future<void> _loadBundledFonts(AssetBundle bundle) async {
+  final String manifest;
+  try {
+    manifest = await bundle.loadString('FontManifest.json');
+  } on FlutterError {
+    return; // The app bundles no assets.
+  }
+  for (final family in jsonDecode(manifest) as List<Object?>) {
+    final entry = family! as Map<String, Object?>;
+    final loader = FontLoader(entry['family']! as String);
+    for (final font in entry['fonts']! as List<Object?>) {
+      final asset = (font! as Map<String, Object?>)['asset']! as String;
+      loader.addFont(bundle.load(asset));
+    }
+    await loader.load();
+  }
 }
 
 Future<ByteData> _read(String path) async {

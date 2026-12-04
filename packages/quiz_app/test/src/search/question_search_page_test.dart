@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ui_kit/ui_kit.dart';
 import 'package:quiz_app/src/search/widgets/highlighted_text_view.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
@@ -117,7 +118,13 @@ void main() {
       find.byKey(const ValueKey('question-search-field')),
     );
     expect(field.focusNode!.hasFocus, isTrue);
-    expect(find.byIcon(Icons.search), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(AppMessagePanel),
+        matching: find.byIcon(Icons.search),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('shows a failed preparation and retries it', (tester) async {

@@ -41,8 +41,9 @@ class AppLoadingIndicatorStyle {
 
   static AppLoadingIndicatorStyle _defaultsOf(BuildContext context) {
     return AppLoadingIndicatorStyle(
-      dimension: 36,
-      color: UiKitTheme.of(context).colors.primary,
+      dimension: 32,
+      color: UiKitTheme.of(context).colors.accent,
+      strokeWidth: 3,
     );
   }
 

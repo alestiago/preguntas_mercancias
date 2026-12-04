@@ -29,14 +29,14 @@ class PracticePageAppBar extends StatelessWidget
   final VoidCallback onOpenQuestionNavigator;
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+  Size get preferredSize => const Size.fromHeight(56);
 
   @override
   Widget build(BuildContext context) {
     final state = this.state;
     final localizations = AppLocalizations.of(context);
 
-    return AppBar(
+    return AppTopBar(
       leading: state is PracticeLoaded && state.session.showsExitAction
           ? ExitPracticeIconButton(onPressed: onExitRequested)
           : null,
@@ -70,7 +70,7 @@ class PracticePageAppBar extends StatelessWidget
               key: const ValueKey('question-navigation-app-bar-button'),
               tooltip: localizations.questionNavigationOpen,
               onPressed: onOpenQuestionNavigator,
-              icon: const Icon(Icons.menu),
+              icon: const Icon(Icons.grid_view),
             ),
           ),
       ],
@@ -86,18 +86,13 @@ class _SimulacroModeTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisAlignment: .center,
-      crossAxisAlignment: .start,
+    return Row(
       children: [
-        Center(
-          child: Text(
-            title,
-            style: Theme.of(context).textTheme.titleMedium,
-            textAlign: .center,
-          ),
+        Flexible(
+          child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
         ),
-        Center(child: _SimulacroElapsedTimer(sessionClock: sessionClock)),
+        const SizedBox(width: AppSpacing.space8),
+        _SimulacroElapsedTimer(sessionClock: sessionClock),
       ],
     );
   }
@@ -131,23 +126,30 @@ class _SimulacroElapsedTimerState extends State<_SimulacroElapsedTimer> {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
+    final theme = UiKitTheme.of(context);
     final elapsedTime = formatElapsedTime(widget.sessionClock.elapsed);
 
     return Semantics(
       label: AppLocalizations.of(context).elapsedTimeSemantics(elapsedTime),
       excludeSemantics: true,
-      child: Text(
-        key: const ValueKey('simulacro-elapsed-time'),
-        elapsedTime,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-          color: colorScheme.onSurfaceVariant,
-          fontWeight: FontWeight.w600,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: theme.colors.surfaceMuted,
+          borderRadius: BorderRadius.circular(6),
         ),
-        textAlign: .center,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          child: Text(
+            key: const ValueKey('simulacro-elapsed-time'),
+            elapsedTime,
+            maxLines: 1,
+            style: theme.typography.label.copyWith(
+              fontWeight: FontWeight.w600,
+              color: theme.colors.onSurfaceMuted,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ),
       ),
     );
   }

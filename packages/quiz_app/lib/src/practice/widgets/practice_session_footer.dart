@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_kit/flutter_kit.dart';
+import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../bloc/practice_bloc.dart';
+
+const _compact = AppButtonStyle(
+  padding: EdgeInsets.symmetric(horizontal: AppSpacing.space12),
+);
 
 class PracticeSessionFooter extends StatelessWidget {
   const PracticeSessionFooter({
@@ -28,21 +33,23 @@ class PracticeSessionFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
-    final previousButton = OutlinedButton.icon(
+    final previousButton = AppButton(
       key: const ValueKey('previous-question-button'),
+      kind: AppButtonKind.secondary,
+      style: _compact,
       onPressed: isPreviousActionEnabled ? onPreviousQuestion : null,
-      icon: const Icon(Icons.arrow_back),
-      label: Text(localizations.previousQuestion),
+      child: Text(localizations.previousQuestion),
     );
-    final primaryButton = FilledButton.icon(
+    final primaryButton = AppButton(
       key: const ValueKey('next-question-button'),
+      style: _compact,
       onPressed: isPrimaryActionEnabled ? onPrimaryAction : null,
-      icon: Icon(switch (primaryAction) {
+      trailing: Icon(switch (primaryAction) {
         PracticePrimaryAction.finish => Icons.check,
         PracticePrimaryAction.restart => Icons.refresh,
         PracticePrimaryAction.next => Icons.arrow_forward,
       }),
-      label: Text(switch (primaryAction) {
+      child: Text(switch (primaryAction) {
         PracticePrimaryAction.finish => localizations.finishPractice,
         PracticePrimaryAction.restart => localizations.restartPractice,
         PracticePrimaryAction.next => localizations.nextQuestion,
@@ -109,14 +116,13 @@ class _PracticeSessionActions extends StatelessWidget {
           );
         }
 
-        // Without a Spacer, so each button can take half the width and its
-        // label stays on one line.
+        // "Anterior" takes what it needs and the main action the rest, so
+        // both labels stay on one line.
         return Row(
-          mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            Flexible(fit: FlexFit.loose, child: previousButton),
-            const SizedBox(width: 8),
-            Flexible(fit: FlexFit.loose, child: primaryButton),
+            previousButton,
+            const SizedBox(width: AppSpacing.space12),
+            Expanded(child: primaryButton),
           ],
         );
       },

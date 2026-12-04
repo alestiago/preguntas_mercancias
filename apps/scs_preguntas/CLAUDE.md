@@ -5,6 +5,9 @@ nursing bank. Rules:
 
 - **No features here.** If another product could want it, it goes in `quiz_app`
   or `ui_kit`. This package has configuration, brand and runners.
+- **Assets go through `Assets`** (`lib/gen/assets.gen.dart`, flutter_gen), never
+  a path string. After adding or renaming a file in `assets/`, run
+  `fvm exec ../../tool/regen.sh scs_preguntas` and commit the generated file with it.
 - **`storageName` is user data** after a release: changing it loses progress.
 - **Not official.** Don't use the logo or colors of the Servicio Canario de la
   Salud, and keep `questionCredits`: the SCS allows reuse only if the source is

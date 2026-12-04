@@ -3,6 +3,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../onboarding/onboarding_content.dart';
+import 'quiz_app_illustrations.dart';
 
 /// Everything that makes one app different from another.
 ///
@@ -16,6 +17,7 @@ final class QuizAppConfiguration {
     required this.storageName,
     required this.onboarding,
     this.questionCredits,
+    this.illustrations = const QuizAppIllustrations(),
   }) : assert(
          questionBank.exams.isNotEmpty,
          'Home offers the first exam of the bank.',
@@ -36,6 +38,9 @@ final class QuizAppConfiguration {
 
   /// Where the questions come from, when that must be cited.
   final String? questionCredits;
+
+  /// Pictures for calm moments. Optional, one by one.
+  final QuizAppIllustrations illustrations;
 
   /// The exam that home offers. Users can't change it (ADR 0008).
   ExamSpecification get mainExam => questionBank.exams.first;

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ui_kit/ui_kit.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
@@ -71,18 +72,48 @@ void main() {
         const ValueKey('shuffle-answers-switch'),
       );
       expect(shuffleSwitchFinder, findsOneWidget);
-      expect(tester.widget<SwitchListTile>(shuffleSwitchFinder).value, isTrue);
+      expect(
+        tester
+            .widget<AppSwitch>(
+              find.descendant(
+                of: shuffleSwitchFinder,
+                matching: find.byType(AppSwitch),
+              ),
+            )
+            .value,
+        isTrue,
+      );
 
       await tester.tap(shuffleSwitchFinder);
       await tester.pumpAndSettle();
 
-      expect(tester.widget<SwitchListTile>(shuffleSwitchFinder).value, isFalse);
+      expect(
+        tester
+            .widget<AppSwitch>(
+              find.descendant(
+                of: shuffleSwitchFinder,
+                matching: find.byType(AppSwitch),
+              ),
+            )
+            .value,
+        isFalse,
+      );
       expect(await settingsStore.loadAnswerShuffleEnabled(), isFalse);
 
       await tester.tap(find.text('Aleatorización inteligente de respuestas'));
       await tester.pumpAndSettle();
 
-      expect(tester.widget<SwitchListTile>(shuffleSwitchFinder).value, isTrue);
+      expect(
+        tester
+            .widget<AppSwitch>(
+              find.descendant(
+                of: shuffleSwitchFinder,
+                matching: find.byType(AppSwitch),
+              ),
+            )
+            .value,
+        isTrue,
+      );
       expect(await settingsStore.loadAnswerShuffleEnabled(), isTrue);
 
       await tester.tap(find.byKey(const ValueKey('reset-progress-tile')));

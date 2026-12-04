@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:quiz_questions/quiz_questions.dart';
+import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
 
@@ -19,13 +20,13 @@ class PracticeSectionSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final colors = UiKitTheme.of(context).colors;
     final localizations = AppLocalizations.of(context);
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: colorScheme.surface,
-        border: Border(bottom: BorderSide(color: colorScheme.outlineVariant)),
+        color: colors.background,
+        border: Border(bottom: BorderSide(color: colors.outline)),
       ),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,

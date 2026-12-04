@@ -84,14 +84,18 @@ class _QuestionNavigationDrawerState extends State<QuestionNavigationDrawer> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Padding(
-              padding: const EdgeInsets.all(8),
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                AppLayout.pageHorizontalInset,
+                AppSpacing.space8,
+                AppSpacing.space8,
+                AppSpacing.space8,
+              ),
               child: Row(
                 children: [
                   Expanded(
                     child: Text(
                       localizations.questionNavigationTitle,
-                      style: Theme.of(context).textTheme.titleLarge
-                          ?.copyWith(fontWeight: AppTypography.strongWeight),
+                      style: UiKitTheme.of(context).typography.heading,
                     ),
                   ),
                   const SizedBox(width: 4),
@@ -103,7 +107,6 @@ class _QuestionNavigationDrawerState extends State<QuestionNavigationDrawer> {
                 ],
               ),
             ),
-            const Divider(height: 1),
             Expanded(
               child: SingleChildScrollView(
                 controller: _scrollController,
@@ -128,7 +131,7 @@ class _QuestionNavigationDrawerState extends State<QuestionNavigationDrawer> {
                         ),
                       ),
                       if (index < widget.state.questions.length - 1)
-                        const Divider(height: 1),
+                        const Divider(height: 1, indent: 66),
                     ],
                   ],
                 ),
@@ -160,18 +163,20 @@ class _QuestionNavigationTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final theme = UiKitTheme.of(context);
+    final colors = theme.colors;
     final localizations = AppLocalizations.of(context);
 
     return Material(
-      color: isCurrent
-          ? colorScheme.primaryContainer.withValues(alpha: 0.45)
-          : Colors.transparent,
+      color: isCurrent ? colors.accentContainer : Colors.transparent,
       child: InkWell(
         key: ValueKey('question-navigation-tile-$number'),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppLayout.pageHorizontalInset,
+            vertical: AppSpacing.space12,
+          ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -179,7 +184,7 @@ class _QuestionNavigationTile extends StatelessWidget {
                 status: status,
                 showsResult: showsResult,
               ),
-              const SizedBox(width: 16),
+              const SizedBox(width: AppSpacing.space12),
               Expanded(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -189,14 +194,20 @@ class _QuestionNavigationTile extends StatelessWidget {
                       '${localizations.questionNavigationQuestion(number)} · ${question.code}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.bodySmall,
+                      style: theme.typography.code.copyWith(
+                        color: colors.onSurfaceMuted,
+                      ),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       question.prompt,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontWeight: FontWeight.w700),
+                      style: theme.typography.body.copyWith(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w500,
+                        color: colors.onSurface,
+                      ),
                     ),
                   ],
                 ),
@@ -204,7 +215,7 @@ class _QuestionNavigationTile extends StatelessWidget {
               const SizedBox(width: 8),
               Icon(
                 isCurrent ? Icons.location_on : Icons.chevron_right,
-                color: isCurrent ? colorScheme.primary : null,
+                color: isCurrent ? colors.accent : colors.onSurfaceMuted,
               ),
             ],
           ),

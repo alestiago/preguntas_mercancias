@@ -23,7 +23,8 @@ void screenshotTest(String description, WidgetTesterCallback callback) {
 /// Saves the screen as `<name>.png`, or compares it with the saved one when the
 /// run doesn't update screenshots.
 ///
-/// Waits for animations to finish first, but at most [settle].
+/// Waits for animations to finish first, but at most [settle], and decodes
+/// the images on screen, which tests otherwise leave blank.
 Future<void> takeScreenshot(
   WidgetTester tester,
   String name, {
@@ -34,8 +35,26 @@ Future<void> takeScreenshot(
     throw StateError('$screenshotDirectoryVariable is not set.');
   }
   await tester.pump(settle);
+  await decodeImages(tester);
   await expectLater(
     find.byWidgetPredicate((widget) => widget is WidgetsApp).first,
     matchesGoldenFile('$directory/$name.png'),
   );
+}
+
+/// Decodes every [Image] on screen, then redraws.
+///
+/// Image providers load with real I/O, which the fake async of widget tests
+/// never waits for, so screenshots would show them blank.
+Future<void> decodeImages(WidgetTester tester) async {
+  final images = find.byType(Image, skipOffstage: false).evaluate().toList();
+  if (images.isEmpty) {
+    return;
+  }
+  await tester.runAsync(() async {
+    for (final element in images) {
+      await precacheImage((element.widget as Image).image, element);
+    }
+  });
+  await tester.pump();
 }

@@ -83,7 +83,8 @@ class AnswerHistoryList extends StatelessWidget {
               child: Center(
                 child: isLoadingMore
                     ? const AppLoadingIndicator()
-                    : FilledButton.tonal(
+                    : AppButton(
+                        kind: AppButtonKind.secondary,
                         key: const ValueKey('answer-history-load-more'),
                         onPressed: onLoadMore,
                         child: Text(
@@ -111,7 +112,16 @@ class _AnswerHistoryItems extends StatelessWidget {
   Widget build(BuildContext context) {
     return SliverList.separated(
       itemCount: items.length,
-      separatorBuilder: (_, _) => const Divider(height: 1),
+      separatorBuilder: (context, _) => Padding(
+        padding: const EdgeInsetsDirectional.only(
+          start: AppLayout.pageHorizontalInset + 44,
+          end: AppLayout.pageHorizontalInset,
+        ),
+        child: SizedBox(
+          height: AppLayout.hairline,
+          child: ColoredBox(color: UiKitTheme.of(context).colors.outline),
+        ),
+      ),
       itemBuilder: (context, index) => switch (items[index]) {
         final AnswerHistoryEntry entry => _entryTile(entry),
         final AnswerHistoryExamGroup group => _ExamGroupTile(
@@ -157,7 +167,7 @@ class _ExamGroupTile extends StatelessWidget {
             (result.scoreRatio * 100).round(),
           ),
         ),
-        style: const TextStyle(fontWeight: AppTypography.emphasizedWeight),
+        style: const TextStyle(fontWeight: FontWeight.w600),
       ),
       subtitle: Text(
         '${HistoryDateTimeFormat.time(context, result.finishedAt)} · '
@@ -188,31 +198,38 @@ class _AnswerHistoryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final localizations = AppLocalizations.of(context);
-    final color = answer.isCorrect
-        ? UiKitTheme.of(context).colors.correct
-        : Theme.of(context).colorScheme.error;
+    final colors = UiKitTheme.of(context).colors;
     final selectedAnswerText =
         question?.answerForOrNull(answer.selectedOption)?.text ??
         answer.selectedOption.code;
 
-    return ListTile(
-      onTap: onTap,
-      leading: AppStatusBadge(
-        semanticLabel: answer.isCorrect
-            ? localizations.correctAnswerFeedbackTitle
-            : localizations.incorrectAnswerFeedbackTitle,
-        style: AppStatusBadgeStyle(color: color),
-        child: Icon(answer.isCorrect ? Icons.check : Icons.close),
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppLayout.pageHorizontalInset,
       ),
-      title: Text(
-        question?.prompt ?? localizations.answerHistoryUnknownQuestion,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-        style: const TextStyle(fontWeight: AppTypography.emphasizedWeight),
-      ),
-      subtitle: Padding(
-        padding: const EdgeInsetsDirectional.only(top: 4),
-        child: Column(
+      child: AppListRow(
+        onTap: onTap,
+        leading: AppStatusBadge(
+          semanticLabel: answer.isCorrect
+              ? localizations.correctAnswerFeedbackTitle
+              : localizations.incorrectAnswerFeedbackTitle,
+          style: AppStatusBadgeStyle(
+            color: answer.isCorrect ? colors.correct : colors.incorrect,
+            backgroundColor: answer.isCorrect
+                ? colors.correctContainer
+                : colors.incorrectContainer,
+            radius: 15,
+            iconSize: 17,
+          ),
+          child: Icon(answer.isCorrect ? Icons.check : Icons.close),
+        ),
+        title: Text(
+          question?.prompt ?? localizations.answerHistoryUnknownQuestion,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(fontSize: 14.5),
+        ),
+        subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
@@ -226,7 +243,6 @@ class _AnswerHistoryTile extends StatelessWidget {
           ],
         ),
       ),
-      trailing: onTap == null ? null : const Icon(Icons.chevron_right),
     );
   }
 }

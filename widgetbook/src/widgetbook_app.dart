@@ -23,7 +23,7 @@ class QuizWidgetbookApp extends StatelessWidget {
             WidgetbookTheme(
               name: 'Other brand',
               data: UiKitThemeData(
-                colors: UiKitColors.fromSeed(const Color(0xFF6A1B9A)),
+                colors: UiKitColors.fromAccent(const Color(0xFF6A1B9A)),
                 surfaceStyle: const AppSurfaceStyle(
                   borderRadius: BorderRadius.all(Radius.circular(20)),
                 ),

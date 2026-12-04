@@ -106,11 +106,35 @@ abstract class AppLocalizations {
   /// **'Tu progreso'**
   String get homeProgressTitle;
 
-  /// No description provided for @questionsInBank.
+  /// Under the big number of correct questions on home.
   ///
   /// In es, this message translates to:
-  /// **'{count, plural, =0{0 preguntas en el banco} =1{1 pregunta en el banco} other{{count} preguntas en el banco}}'**
-  String questionsInBank(int count);
+  /// **'{count, plural, =1{correcta} other{correctas}} de {total}'**
+  String homeCorrectOfTotal(int count, int total);
+
+  /// No description provided for @homePracticeSectionTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Practicar'**
+  String get homePracticeSectionTitle;
+
+  /// No description provided for @homeReviewSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Vuelven hasta que las aciertes'**
+  String get homeReviewSubtitle;
+
+  /// No description provided for @homePendingSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Las que aún no has respondido'**
+  String get homePendingSubtitle;
+
+  /// No description provided for @homeSimulacroSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Preguntas como en el examen'**
+  String get homeSimulacroSubtitle;
 
   /// No description provided for @answerHistoryTitle.
   ///

@@ -5,6 +5,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../app/quiz_app_illustrations.dart';
 import '../../app/widgets/load_failure_panel.dart';
 import '../../exam_attempts/widgets/pending_simulacro_card.dart';
 import '../../navigation/app_navigator.dart';
@@ -39,9 +40,10 @@ class ExamHistoryView extends StatelessWidget {
             _inProgress(context),
             Expanded(
               child: AppMessagePanel(
+                illustration: QuizAppIllustrations.of(context).emptyExamHistory,
                 icon: const Icon(Icons.fact_check_outlined),
                 message: Text(localizations.examHistoryEmpty),
-                action: FilledButton(
+                action: AppButton(
                   key: const ValueKey('exam-history-start-exam-button'),
                   onPressed: () => _startSimulacro(context),
                   child: Text(localizations.examHistoryStartExam),

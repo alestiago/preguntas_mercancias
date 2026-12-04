@@ -1,6 +1,8 @@
 import 'package:quiz_app/quiz_app.dart';
 import 'package:scs_enfermero_questions_bank/scs_enfermero_questions_bank.dart';
 
+import '../gen/assets.gen.dart';
+import 'illustrations/scs_illustrations.dart';
 import 'theme/scs_theme.dart';
 
 /// Preguntas SCS Enfermería.
@@ -14,7 +16,15 @@ final scsConfiguration = QuizAppConfiguration(
       'Repertorio definitivo de preguntas de Enfermería del Servicio Canario '
       'de la Salud (Gobierno de Canarias), certificado el 30/11/2023. Esta app '
       'no es oficial ni está vinculada al Servicio Canario de la Salud.',
+  illustrations: QuizAppIllustrations(
+    home: ScsIllustrations.image(Assets.illustrations.clipboard),
+    emptyExamHistory: ScsIllustrations.image(Assets.illustrations.fileBox),
+    search: ScsIllustrations.image(Assets.illustrations.magnifier),
+    loadFailure: ScsIllustrations.image(Assets.illustrations.plaster),
+  ),
   onboarding: OnboardingContent(
+    illustrationBuilder: (context, page, pageCount) =>
+        ScsOnboardingIllustration(page: page, pageCount: pageCount),
     steps: [
       const OnboardingStep(
         title: 'Prepara el examen de Enfermería del SCS',

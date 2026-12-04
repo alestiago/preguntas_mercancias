@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
 
@@ -36,31 +37,68 @@ Future<SimulacroExitChoice?> showExitSimulacroDialog(BuildContext context) {
 
   return showDialog<SimulacroExitChoice>(
     context: context,
-    builder: (dialogContext) => AlertDialog(
-      title: Text(localizations.exitSimulacroDialogTitle),
-      content: Text(localizations.exitSimulacroDialogMessage),
-      actions: [
-        TextButton(
-          key: const ValueKey('exit-simulacro-cancel-button'),
-          onPressed: () => Navigator.of(dialogContext).pop(),
-          child: Text(localizations.cancel),
-        ),
-        TextButton(
-          key: const ValueKey('exit-simulacro-discard-button'),
-          style: TextButton.styleFrom(
-            foregroundColor: Theme.of(dialogContext).colorScheme.error,
+    builder: (dialogContext) {
+      final theme = UiKitTheme.of(dialogContext);
+      return Dialog(
+        // Large text may not fit: the content scrolls.
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.space24,
+              AppSpacing.space24,
+              AppSpacing.space24,
+              AppSpacing.space16,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Semantics(
+                  header: true,
+                  child: Text(
+                    localizations.exitSimulacroDialogTitle,
+                    style: theme.typography.heading.copyWith(
+                      color: theme.colors.onSurface,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.space8),
+                Text(
+                  localizations.exitSimulacroDialogMessage,
+                  style: theme.typography.body.copyWith(
+                    fontSize: 14.5,
+                    height: 1.45,
+                    color: theme.colors.onSurfaceMuted,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.space24),
+                AppButton(
+                  key: const ValueKey('exit-simulacro-pause-button'),
+                  onPressed: () =>
+                      Navigator.of(dialogContext)
+                          .pop(SimulacroExitChoice.pause),
+                  child: Text(localizations.exitSimulacroPause),
+                ),
+                const SizedBox(height: AppSpacing.space4),
+                AppButton(
+                  key: const ValueKey('exit-simulacro-discard-button'),
+                  kind: AppButtonKind.danger,
+                  onPressed: () =>
+                      Navigator.of(dialogContext)
+                          .pop(SimulacroExitChoice.discard),
+                  child: Text(localizations.exitSimulacroDiscard),
+                ),
+                AppButton(
+                  key: const ValueKey('exit-simulacro-cancel-button'),
+                  kind: AppButtonKind.quiet,
+                  onPressed: () => Navigator.of(dialogContext).pop(),
+                  child: Text(localizations.cancel),
+                ),
+              ],
+            ),
           ),
-          onPressed: () =>
-              Navigator.of(dialogContext).pop(SimulacroExitChoice.discard),
-          child: Text(localizations.exitSimulacroDiscard),
         ),
-        FilledButton(
-          key: const ValueKey('exit-simulacro-pause-button'),
-          onPressed: () =>
-              Navigator.of(dialogContext).pop(SimulacroExitChoice.pause),
-          child: Text(localizations.exitSimulacroPause),
-        ),
-      ],
-    ),
+      );
+    },
   );
 }

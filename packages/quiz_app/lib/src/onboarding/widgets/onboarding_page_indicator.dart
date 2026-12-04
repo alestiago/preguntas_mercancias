@@ -16,31 +16,14 @@ class OnboardingPageIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
     final l10n = AppLocalizations.of(context);
 
-    return Semantics(
-      label: l10n.onboardingPageIndicatorSemantics(currentIndex + 1, pageCount),
-      child: ExcludeSemantics(
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (var index = 0; index < pageCount; index++)
-              AnimatedContainer(
-                key: ValueKey('onboarding-dot-$index'),
-                duration: const Duration(milliseconds: 200),
-                margin: const EdgeInsets.symmetric(horizontal: 4),
-                width: index == currentIndex ? 24 : 8,
-                height: 8,
-                decoration: BoxDecoration(
-                  color: index == currentIndex
-                      ? colorScheme.primary
-                      : colorScheme.outlineVariant,
-                  borderRadius: BorderRadius.circular(AppLayout.pillRadius),
-                ),
-              ),
-          ],
-        ),
+    return AppStepIndicator(
+      count: pageCount,
+      current: currentIndex,
+      semanticLabel: l10n.onboardingPageIndicatorSemantics(
+        currentIndex + 1,
+        pageCount,
       ),
     );
   }

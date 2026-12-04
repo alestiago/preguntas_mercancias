@@ -20,25 +20,28 @@ class QuestionSearchResultTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final reference = match.reference;
 
-    return ListTile(
-      key: ValueKey('question-search-result-${match.question.code}'),
-      onTap: onTap,
-      title: HighlightedTextView(
-        match.prompt,
-        maxLines: 4,
-        style: const TextStyle(fontWeight: AppTypography.emphasizedWeight),
+    final theme = UiKitTheme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppLayout.pageHorizontalInset,
       ),
-      subtitle: Padding(
-        padding: const EdgeInsetsDirectional.only(top: 4),
-        child: Column(
+      child: AppListRow(
+        key: ValueKey('question-search-result-${match.question.code}'),
+        onTap: onTap,
+        title: HighlightedTextView(
+          match.prompt,
+          maxLines: 4,
+          style: const TextStyle(fontSize: 14.5, fontWeight: FontWeight.w400),
+        ),
+        subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(match.question.code),
+            const SizedBox(height: AppSpacing.space2),
+            Text(match.question.code, style: theme.typography.code),
             if (reference != null) HighlightedTextView(reference, maxLines: 2),
           ],
         ),
       ),
-      trailing: const Icon(Icons.chevron_right),
     );
   }
 }
