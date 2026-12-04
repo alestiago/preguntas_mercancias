@@ -11,7 +11,6 @@ void main() {
           configuration: const PracticeSessionConfiguration.standard(),
           mode: PracticeMode.standard,
           reopensIncorrectAnswers: false,
-          allowsSections: true,
           allowsNavigation: false,
           showsElapsedTime: false,
           showsExitAction: false,
@@ -24,7 +23,6 @@ void main() {
           configuration: const PracticeSessionConfiguration.review(),
           mode: PracticeMode.review,
           reopensIncorrectAnswers: true,
-          allowsSections: true,
           allowsNavigation: false,
           showsElapsedTime: false,
           showsExitAction: false,
@@ -38,7 +36,6 @@ void main() {
           configuration: PracticeSessionConfiguration.pending(),
           mode: PracticeMode.pending,
           reopensIncorrectAnswers: false,
-          allowsSections: true,
           allowsNavigation: false,
           showsElapsedTime: false,
           showsExitAction: false,
@@ -54,7 +51,6 @@ void main() {
           ),
           mode: PracticeMode.exam,
           reopensIncorrectAnswers: false,
-          allowsSections: false,
           allowsNavigation: true,
           showsElapsedTime: true,
           showsExitAction: true,
@@ -68,7 +64,6 @@ void main() {
           configuration: const PracticeSessionConfiguration.singleQuestion(),
           mode: PracticeMode.singleQuestion,
           reopensIncorrectAnswers: false,
-          allowsSections: false,
           allowsNavigation: false,
           showsElapsedTime: false,
           showsExitAction: false,
@@ -82,7 +77,6 @@ void main() {
           configuration: const PracticeSessionConfiguration.mistakeReview(),
           mode: PracticeMode.mistakeReview,
           reopensIncorrectAnswers: true,
-          allowsSections: false,
           allowsNavigation: false,
           showsElapsedTime: false,
           showsExitAction: false,
@@ -99,7 +93,6 @@ void main() {
       for (final testCase in cases) {
         final configuration = testCase.configuration;
         expect(configuration.mode, testCase.mode);
-        expect(configuration.allowsSectionSelection, testCase.allowsSections);
         expect(
           configuration.allowsQuestionNavigation,
           testCase.allowsNavigation,
@@ -131,11 +124,11 @@ void main() {
       const simulacro = PracticeSessionConfiguration.exam(exam: testExam);
       const singleQuestion = PracticeSessionConfiguration.singleQuestion();
 
-      expect(standard.initialSection, isNull);
-      expect(review.initialSection, isNull);
-      expect(pending.initialSection, isNull);
-      expect(simulacro.initialSection, isNull);
-      expect(singleQuestion.initialSection, isNull);
+      expect(standard.section, isNull);
+      expect(review.section, isNull);
+      expect(pending.section, isNull);
+      expect(simulacro.section, isNull);
+      expect(singleQuestion.section, isNull);
       expect(
         [
           standard,

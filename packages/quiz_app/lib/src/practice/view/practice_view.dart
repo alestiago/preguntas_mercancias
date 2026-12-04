@@ -4,7 +4,6 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
-import '../../app/quiz_app_configuration.dart';
 import '../../navigation/app_navigator.dart';
 import '../../shared/widgets/load_failure_panel.dart';
 import '../bloc/practice_bloc.dart';
@@ -19,7 +18,6 @@ import '../widgets/practice_page_app_bar.dart';
 import '../widgets/practice_progress_divider.dart';
 import '../widgets/practice_question_header.dart';
 import '../widgets/practice_question_panel.dart';
-import '../widgets/practice_section_selector.dart';
 import '../widgets/practice_session_footer.dart';
 import '../widgets/question_navigation_drawer.dart';
 
@@ -263,15 +261,7 @@ class _PracticeBody extends StatelessWidget {
               context.read<PracticeBloc>().add(const PendingBatchRetried()),
         ),
       PracticeLoaded(questions: final questions) when questions.isEmpty =>
-        _EmptyState(
-          selectedSection: state.selectedSection,
-          showSectionSelector: _showsSectionSelector(
-            context,
-            state.configuration,
-          ),
-          onSectionSelected: (section) =>
-              context.read<PracticeBloc>().add(SectionSelected(section)),
-        ),
+        const _EmptyState(),
       PracticeLoaded loadedState => _PracticeContent(
         state: loadedState,
         onOpenQuestionNavigator: onOpenQuestionNavigator,
@@ -295,18 +285,6 @@ class _PracticeContent extends StatelessWidget {
 
     return CustomScrollView(
       slivers: [
-        if (_showsSectionSelector(context, state.configuration))
-          SliverToBoxAdapter(
-            child: PracticeSectionSelector(
-              sections: context
-                  .read<QuizAppConfiguration>()
-                  .questionBank
-                  .sections,
-              selectedSection: state.selectedSection,
-              onSectionSelected: (section) =>
-                  context.read<PracticeBloc>().add(SectionSelected(section)),
-            ),
-          ),
         SliverFillRemaining(
           hasScrollBody: false,
           child: _PracticeContentLayout(
@@ -450,48 +428,15 @@ class _PendingBatchFailurePanel extends StatelessWidget {
 }
 
 class _EmptyState extends StatelessWidget {
-  const _EmptyState({
-    required this.selectedSection,
-    required this.showSectionSelector,
-    required this.onSectionSelected,
-  });
-
-  final String? selectedSection;
-  final bool showSectionSelector;
-  final ValueChanged<String?> onSectionSelected;
+  const _EmptyState();
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
-
-    return Column(
-      children: [
-        if (showSectionSelector)
-          PracticeSectionSelector(
-            sections: context
-                .read<QuizAppConfiguration>()
-                .questionBank
-                .sections,
-            selectedSection: selectedSection,
-            onSectionSelected: onSectionSelected,
-          ),
-        Expanded(
-          child: AppMessagePanel(
-            icon: const Icon(Icons.quiz_outlined),
-            message: Text(localizations.noQuestionsAvailable),
-          ),
-        ),
-      ],
+    return AppMessagePanel(
+      icon: const Icon(Icons.quiz_outlined),
+      message: Text(AppLocalizations.of(context).noQuestionsAvailable),
     );
   }
-}
-
-bool _showsSectionSelector(
-  BuildContext context,
-  PracticeSessionConfiguration session,
-) {
-  final sections = context.read<QuizAppConfiguration>().questionBank.sections;
-  return session.allowsSectionSelection && sections.length > 1;
 }
 
 /// The verdict for the footer, once the current question is answered in a
@@ -522,9 +467,9 @@ extension _PracticeLoadedPresentation on PracticeLoaded {
       return questions.length;
     }
 
-    final selectedSection = this.selectedSection;
-    if (selectedSection != null) {
-      return pendingOptions.initialQuestionCountsBySection[selectedSection] ??
+    final section = this.section;
+    if (section != null) {
+      return pendingOptions.initialQuestionCountsBySection[section] ??
           questions.length;
     }
 

@@ -158,7 +158,6 @@ PracticeLoaded _state({
   bool isRecordingAnswer = false,
 }) {
   return PracticeLoaded(
-    selectedSection: configuration.initialSection,
     configuration: configuration,
     practiceSession: PracticeSession.fromQuestions(
       questions: questions ?? buildQuestions(),

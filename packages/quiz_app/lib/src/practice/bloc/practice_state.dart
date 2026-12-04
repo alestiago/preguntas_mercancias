@@ -36,12 +36,10 @@ final class PendingBatchExhausted extends PendingBatchState {
 @immutable
 sealed class PracticeState extends Equatable {
   const PracticeState({
-    required this.selectedSection,
     required this.configuration,
     this.progressSnapshot = const QuestionProgressSnapshot.empty(),
   });
 
-  final String? selectedSection;
   final PracticeSessionConfiguration configuration;
   final QuestionProgressSnapshot progressSnapshot;
 
@@ -54,6 +52,9 @@ sealed class PracticeState extends Equatable {
   int get totalAttemptCount => answers.totalAttemptCount;
 
   PracticeMode get mode => configuration.mode;
+
+  /// The only section the session practices, or null for every section.
+  String? get section => configuration.section;
 
   bool get isQuestionDrawerNavigationEnabled =>
       this is PracticeLoaded && configuration.allowsQuestionNavigation;
@@ -73,14 +74,11 @@ sealed class PracticeState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [selectedSection, configuration, progressSnapshot];
+  List<Object?> get props => [configuration, progressSnapshot];
 }
 
 final class PracticeLoading extends PracticeState {
-  const PracticeLoading({
-    required super.selectedSection,
-    required super.configuration,
-  });
+  const PracticeLoading({required super.configuration});
 
   @override
   List<Object?> get props => [...super.props];
@@ -88,7 +86,6 @@ final class PracticeLoading extends PracticeState {
 
 final class PracticeLoadFailure extends PracticeState {
   const PracticeLoadFailure({
-    required super.selectedSection,
     required super.configuration,
     required this.error,
   });
@@ -101,7 +98,6 @@ final class PracticeLoadFailure extends PracticeState {
 
 final class PracticeLoaded extends PracticeState {
   const PracticeLoaded({
-    required super.selectedSection,
     required super.configuration,
     required this.practiceSession,
     this.isRecordingAnswer = false,
@@ -234,7 +230,6 @@ final class PracticeLoaded extends PracticeState {
     bool? examResultSaveFailed,
   }) {
     return PracticeLoaded(
-      selectedSection: selectedSection,
       configuration: configuration,
       practiceSession: practiceSession ?? this.practiceSession,
       isRecordingAnswer: isRecordingAnswer ?? this.isRecordingAnswer,

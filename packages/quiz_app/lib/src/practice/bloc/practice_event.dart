@@ -13,12 +13,6 @@ final class PracticeStarted extends PracticeLoadRequested {
   const PracticeStarted();
 }
 
-final class SectionSelected extends PracticeLoadRequested {
-  const SectionSelected(this.section);
-
-  final String? section;
-}
-
 final class AnswerPressed extends PracticeEvent {
   const AnswerPressed(this.option);
 

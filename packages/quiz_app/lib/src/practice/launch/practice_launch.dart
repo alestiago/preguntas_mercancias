@@ -40,12 +40,12 @@ final class PracticeLaunchFactory {
   PracticeLaunch standard({
     required QuestionCatalog catalog,
     required bool shuffleAnswers,
-    String? initialSection,
+    String? section,
   }) {
     return _catalogLaunch(
       catalog: catalog,
       configuration: PracticeSessionConfiguration.standard(
-        initialSection: initialSection,
+        section: section,
         shuffleAnswers: shuffleAnswers,
       ),
     );
@@ -54,12 +54,12 @@ final class PracticeLaunchFactory {
   PracticeLaunch review({
     required QuestionCatalog catalog,
     required bool shuffleAnswers,
-    String? initialSection,
+    String? section,
   }) {
     return _catalogLaunch(
       catalog: catalog,
       configuration: PracticeSessionConfiguration.review(
-        initialSection: initialSection,
+        section: section,
         shuffleAnswers: shuffleAnswers,
       ),
     );
@@ -68,13 +68,13 @@ final class PracticeLaunchFactory {
   PracticeLaunch pending({
     required QuestionCatalog catalog,
     required bool shuffleAnswers,
-    String? initialSection,
+    String? section,
     PendingPracticeOptions? options,
   }) {
     return _catalogLaunch(
       catalog: catalog,
       configuration: PracticeSessionConfiguration.pending(
-        initialSection: initialSection,
+        section: section,
         shuffleAnswers: shuffleAnswers,
         options: options,
       ),

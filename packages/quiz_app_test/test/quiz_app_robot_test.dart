@@ -22,6 +22,8 @@ void main() {
     expect(progressStore.recordedAnswers, hasLength(1));
     expect(find.text('Correcta'), findsOneWidget);
 
+    // Back to the section choice, then home.
+    await robot.back();
     await robot.back();
     await robot.openExam();
     await robot.answer(QuestionOption.a);

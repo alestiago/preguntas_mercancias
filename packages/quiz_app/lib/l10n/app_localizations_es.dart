@@ -13,6 +13,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get allSections => 'Todas';
 
   @override
+  String get sectionSelectionHeading => '¿Qué quieres practicar?';
+
+  @override
+  String get sectionSelectionAllTitle => 'Todas las materias';
+
+  @override
+  String get sectionSelectionAllSubtitle => 'Preguntas de todo el temario';
+
+  @override
+  String get sectionSelectionListTitle => 'Por materia';
+
+  @override
+  String sectionSelectionCorrectOfTotal(int correct, int total) {
+    return '$correct de $total correctas';
+  }
+
+  @override
   String get homeProgressTitle => 'Tu progreso';
 
   @override
@@ -65,6 +82,28 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get answerHistoryNoIncorrect =>
       'No hay respuestas falladas entre las cargadas.';
+
+  @override
+  String get answerHistorySearchHint => 'Palabras, norma o código';
+
+  @override
+  String get answerHistorySearchLabel => 'Buscar en tus respuestas';
+
+  @override
+  String get answerHistorySearchClear => 'Borrar la búsqueda';
+
+  @override
+  String get answerHistorySearchFailure => 'No se pudo completar la búsqueda.';
+
+  @override
+  String answerHistorySearchNoResults(String query) {
+    return 'Ninguna de tus respuestas coincide con «$query».';
+  }
+
+  @override
+  String answerHistorySearchNoIncorrect(String query) {
+    return 'Ninguna respuesta fallada de las cargadas coincide con «$query».';
+  }
 
   @override
   String answerHistoryExamGroupTitle(String score) {

@@ -12,28 +12,32 @@ typedef ExamHistoryCubit = PagedListCubit<ExamResultRecord>;
 typedef AnswerHistoryCubit = PagedListCubit<AnswerHistoryEntry>;
 
 /// The first [limit] answers, newest first, each with its question and the
-/// finished simulacro it was given in.
+/// finished simulacro it was given in. With [questionCodes], only the answers
+/// to those questions.
 Stream<ListPage<AnswerHistoryEntry>> watchAnswerHistory(
   QuestionProgressStore store,
   QuestionCatalog catalog, {
   required int limit,
+  Set<String>? questionCodes,
 }) {
-  return store.watchAnswerHistory(limit: limit).asyncMap((page) async {
-    final examResults = await store.loadExamResultsByIds({
-      for (final answer in page.items) ?answer.examSessionId,
-    });
-    return ListPage(
-      items: [
-        for (final answer in page.items)
-          AnswerHistoryEntry(
-            answer: answer,
-            question: catalog.byCode[answer.questionCode],
-            examResult: examResults[answer.examSessionId],
-          ),
-      ],
-      hasMore: page.hasMore,
-    );
-  });
+  return store
+      .watchAnswerHistory(limit: limit, questionCodes: questionCodes)
+      .asyncMap((page) async {
+        final examResults = await store.loadExamResultsByIds({
+          for (final answer in page.items) ?answer.examSessionId,
+        });
+        return ListPage(
+          items: [
+            for (final answer in page.items)
+              AnswerHistoryEntry(
+                answer: answer,
+                question: catalog.byCode[answer.questionCode],
+                examResult: examResults[answer.examSessionId],
+              ),
+          ],
+          hasMore: page.hasMore,
+        );
+      });
 }
 
 /// [entries], newest first, grouped by the device's local day.

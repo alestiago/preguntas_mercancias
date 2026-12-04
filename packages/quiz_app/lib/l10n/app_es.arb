@@ -1,6 +1,18 @@
 {
   "@@locale": "es",
   "allSections": "Todas",
+  "sectionSelectionHeading": "¿Qué quieres practicar?",
+  "sectionSelectionAllTitle": "Todas las materias",
+  "sectionSelectionAllSubtitle": "Preguntas de todo el temario",
+  "sectionSelectionListTitle": "Por materia",
+  "sectionSelectionCorrectOfTotal": "{correct} de {total} correctas",
+  "@sectionSelectionCorrectOfTotal": {
+    "description": "Under a section's name when choosing what to practice.",
+    "placeholders": {
+      "correct": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
   "homeProgressTitle": "Tu progreso",
   "homeCorrectOfTotal": "{count, plural, =1{correcta} other{correctas}} de {total}",
   "@homeCorrectOfTotal": {
@@ -29,6 +41,26 @@
   "answerHistoryUnknownQuestion": "Pregunta no disponible",
   "answerHistoryOnlyIncorrect": "Solo falladas",
   "answerHistoryNoIncorrect": "No hay respuestas falladas entre las cargadas.",
+  "answerHistorySearchHint": "Palabras, norma o código",
+  "answerHistorySearchLabel": "Buscar en tus respuestas",
+  "answerHistorySearchClear": "Borrar la búsqueda",
+  "answerHistorySearchFailure": "No se pudo completar la búsqueda.",
+  "answerHistorySearchNoResults": "Ninguna de tus respuestas coincide con «{query}».",
+  "@answerHistorySearchNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "answerHistorySearchNoIncorrect": "Ninguna respuesta fallada de las cargadas coincide con «{query}».",
+  "@answerHistorySearchNoIncorrect": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
   "answerHistoryExamGroupTitle": "Simulacro · {score}",
   "@answerHistoryExamGroupTitle": {
     "placeholders": {

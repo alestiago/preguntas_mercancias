@@ -12,6 +12,7 @@ import '../../practice/launch/practice_launch.dart';
 import '../../practice/practice_page.dart';
 import '../../practice/session/practice_session_configuration.dart';
 import '../../search/question_search_page.dart';
+import '../../section_selection/section_selection_page.dart';
 import '../../settings/bloc/settings_bloc.dart';
 import '../../settings/settings_page.dart';
 import '../../shared/widgets/async_state_view.dart';
@@ -103,7 +104,29 @@ class HomeView extends StatelessWidget {
     AppNavigator.push<void>(context, ExamSetupPage(catalog: state.catalog));
   }
 
+  /// Whether the user chooses a section before practicing, as when the bank
+  /// has more than one.
+  bool _choosesSection(BuildContext context) {
+    return context.read<QuizAppConfiguration>().questionBank.sections.length >
+        1;
+  }
+
+  void _openSectionSelection(
+    BuildContext context,
+    HomeData state,
+    PracticeMode mode,
+  ) {
+    AppNavigator.push<void>(
+      context,
+      SectionSelectionPage(catalog: state.catalog, mode: mode),
+    );
+  }
+
   void _openReviewPractice(BuildContext context, HomeData state) {
+    if (_choosesSection(context)) {
+      _openSectionSelection(context, state, PracticeMode.review);
+      return;
+    }
     _openPractice(
       context,
       practiceLaunchFactory.review(
@@ -114,6 +137,10 @@ class HomeView extends StatelessWidget {
   }
 
   void _openPendingPractice(BuildContext context, HomeData state) {
+    if (_choosesSection(context)) {
+      _openSectionSelection(context, state, PracticeMode.pending);
+      return;
+    }
     _openPractice(
       context,
       practiceLaunchFactory.pending(

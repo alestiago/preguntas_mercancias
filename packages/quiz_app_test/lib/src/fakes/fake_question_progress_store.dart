@@ -52,14 +52,24 @@ class FakeQuestionProgressStore implements QuestionProgressStore {
   @override
   Stream<ListPage<QuestionAnswerRecord>> watchAnswerHistory({
     required int limit,
+    Set<String>? questionCodes,
   }) {
     _checkLimit(limit);
     return _watchRead(() {
-      final indexedAnswers = recordedAnswers.indexed.toList(growable: false)
-        ..sort((a, b) {
-          final timestampOrder = b.$2.answeredAt.compareTo(a.$2.answeredAt);
-          return timestampOrder != 0 ? timestampOrder : b.$1.compareTo(a.$1);
-        });
+      final indexedAnswers =
+          recordedAnswers.indexed
+              .where(
+                (entry) =>
+                    questionCodes == null ||
+                    questionCodes.contains(entry.$2.questionCode),
+              )
+              .toList(growable: false)
+            ..sort((a, b) {
+              final timestampOrder = b.$2.answeredAt.compareTo(a.$2.answeredAt);
+              return timestampOrder != 0
+                  ? timestampOrder
+                  : b.$1.compareTo(a.$1);
+            });
       return ListPage(
         items: indexedAnswers.take(limit).map((entry) => entry.$2),
         hasMore: indexedAnswers.length > limit,

@@ -45,11 +45,17 @@ class PracticePageAppBar extends StatelessWidget
               title: state.title(context),
               sessionClock: sessionClock,
             )
-          : Text(
-              state.title(context),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+          : switch (state.sectionLabel(context)) {
+              final sectionLabel? => _SectionTitle(
+                section: sectionLabel,
+                mode: state.title(context),
+              ),
+              null => Text(
+                state.title(context),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            },
       actions: [
         // The score would give away the results that the exam keeps for the
         // summary.
@@ -73,6 +79,49 @@ class PracticePageAppBar extends StatelessWidget
               icon: const Icon(Icons.grid_view),
             ),
           ),
+      ],
+    );
+  }
+}
+
+/// The section of a session that practices only one, over the kind of
+/// practice. With large text only the section fits in the bar.
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle({required this.section, required this.mode});
+
+  final String section;
+  final String mode;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = UiKitTheme.of(context);
+    final sectionText = Text(
+      section,
+      key: const ValueKey('practice-section-title'),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    );
+    if (context.prefersLargeText) {
+      return Semantics(
+        label: '$mode, $section',
+        child: ExcludeSemantics(child: sectionText),
+      );
+    }
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        sectionText,
+        Text(
+          mode,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: theme.typography.label.copyWith(
+            fontWeight: FontWeight.w400,
+            color: theme.colors.onSurfaceMuted,
+          ),
+        ),
       ],
     );
   }
@@ -204,6 +253,21 @@ class _ScorePill extends StatelessWidget {
 }
 
 extension _PracticeStateTitle on PracticeState {
+  /// What the user calls the session's only section, or null when it
+  /// practices every section.
+  String? sectionLabel(BuildContext context) {
+    final code = section;
+    if (code == null) {
+      return null;
+    }
+    final sections = context.read<QuizAppConfiguration>().questionBank.sections;
+    return sections
+            .where((section) => section.code == code)
+            .firstOrNull
+            ?.label ??
+        code;
+  }
+
   String title(BuildContext context) {
     final localizations = AppLocalizations.of(context);
     return switch (mode) {

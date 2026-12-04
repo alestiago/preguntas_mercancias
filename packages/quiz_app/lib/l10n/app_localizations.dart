@@ -100,6 +100,36 @@ abstract class AppLocalizations {
   /// **'Todas'**
   String get allSections;
 
+  /// No description provided for @sectionSelectionHeading.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Qué quieres practicar?'**
+  String get sectionSelectionHeading;
+
+  /// No description provided for @sectionSelectionAllTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas las materias'**
+  String get sectionSelectionAllTitle;
+
+  /// No description provided for @sectionSelectionAllSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Preguntas de todo el temario'**
+  String get sectionSelectionAllSubtitle;
+
+  /// No description provided for @sectionSelectionListTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Por materia'**
+  String get sectionSelectionListTitle;
+
+  /// Under a section's name when choosing what to practice.
+  ///
+  /// In es, this message translates to:
+  /// **'{correct} de {total} correctas'**
+  String sectionSelectionCorrectOfTotal(int correct, int total);
+
   /// No description provided for @homeProgressTitle.
   ///
   /// In es, this message translates to:
@@ -183,6 +213,42 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No hay respuestas falladas entre las cargadas.'**
   String get answerHistoryNoIncorrect;
+
+  /// No description provided for @answerHistorySearchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Palabras, norma o código'**
+  String get answerHistorySearchHint;
+
+  /// No description provided for @answerHistorySearchLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar en tus respuestas'**
+  String get answerHistorySearchLabel;
+
+  /// No description provided for @answerHistorySearchClear.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar la búsqueda'**
+  String get answerHistorySearchClear;
+
+  /// No description provided for @answerHistorySearchFailure.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo completar la búsqueda.'**
+  String get answerHistorySearchFailure;
+
+  /// No description provided for @answerHistorySearchNoResults.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguna de tus respuestas coincide con «{query}».'**
+  String answerHistorySearchNoResults(String query);
+
+  /// No description provided for @answerHistorySearchNoIncorrect.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguna respuesta fallada de las cargadas coincide con «{query}».'**
+  String answerHistorySearchNoIncorrect(String query);
 
   /// No description provided for @answerHistoryExamGroupTitle.
   ///

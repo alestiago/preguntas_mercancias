@@ -121,8 +121,7 @@ void main() {
       loadQuestions: (_) async => [buildQuestions().first],
       questionProgressStore: progressStore,
     );
-    await tester.tap(find.byKey(const ValueKey('home-unanswered-stat')));
-    await tester.pumpAndSettle();
+    await QuizAppRobot(tester).openPendingPractice();
 
     final canonicalAnswer = find.byKey(const ValueKey('answer-A'));
     expect(
@@ -134,6 +133,8 @@ void main() {
 
     Navigator.of(tester.element(find.text('Primera pregunta'))).pop();
     await tester.pumpAndSettle();
+    // Back from the section choice to home.
+    await QuizAppRobot(tester).back();
     await tester.tap(find.byKey(const ValueKey('answer-history-button')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('history-answers-tab')));
@@ -255,6 +256,116 @@ void main() {
 
     expect(find.text(first.prompt), findsNothing);
     expect(find.text(second.prompt), findsOneWidget);
+  });
+
+  group('answers search', () {
+    Future<QuizAppRobot> pumpHistoryWithAnswers(
+      WidgetTester tester, {
+      required List<(Question, bool)> answers,
+    }) async {
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
+      for (final (index, (question, isCorrect)) in answers.indexed) {
+        await progressStore.recordAnswer(
+          QuestionAnswerRecord(
+            questionCode: question.code,
+            section: question.section,
+            selectedOption: isCorrect
+                ? question.correctOption
+                : wrongOptionFor(question),
+            correctOption: question.correctOption,
+            answeredAt: DateTime(2026, 12, 2, 10 + index),
+          ),
+        );
+      }
+      await tester.pumpApp(
+        loadQuestions: (_) async => buildHomeQuestions(),
+        questionProgressStore: progressStore,
+      );
+      final robot = QuizAppRobot(tester);
+      await robot.openHistory();
+      await robot.showAnswerHistory();
+      return robot;
+    }
+
+    testWidgets('shows only the answers to the questions it matches', (
+      tester,
+    ) async {
+      final [first, second, third] = buildHomeQuestions();
+      final robot = await pumpHistoryWithAnswers(
+        tester,
+        answers: [
+          (first, false),
+          (second, false),
+          (first, true),
+          (third, true),
+        ],
+      );
+
+      await robot.searchAnswerHistory('primera');
+
+      expect(find.text(first.prompt), findsNWidgets(2));
+      expect(find.text(second.prompt), findsNothing);
+      expect(find.text(third.prompt), findsNothing);
+
+      // "Solo falladas" still applies to the answers found.
+      await tester.tap(
+        find.byKey(const ValueKey('answer-history-only-incorrect-filter')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text(first.prompt), findsOneWidget);
+
+      await robot.clearAnswerHistorySearch();
+      await tester.pumpAndSettle();
+
+      expect(find.text(first.prompt), findsOneWidget);
+      expect(find.text(second.prompt), findsOneWidget);
+      expect(find.text(third.prompt), findsNothing);
+    });
+
+    testWidgets('says when no answer matches', (tester) async {
+      final [first, second, _] = buildHomeQuestions();
+      final robot = await pumpHistoryWithAnswers(
+        tester,
+        answers: [(first, true), (second, false)],
+      );
+
+      await robot.searchAnswerHistory('tercera');
+
+      expect(
+        find.text('Ninguna de tus respuestas coincide con «tercera».'),
+        findsOneWidget,
+      );
+
+      await robot.searchAnswerHistory('primera');
+      await tester.tap(
+        find.byKey(const ValueKey('answer-history-only-incorrect-filter')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text(
+          'Ninguna respuesta fallada de las cargadas coincide con «primera».',
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('keeps the search when switching tabs', (tester) async {
+      final [first, second, _] = buildHomeQuestions();
+      final robot = await pumpHistoryWithAnswers(
+        tester,
+        answers: [(first, true), (second, false)],
+      );
+
+      await robot.searchAnswerHistory('segunda');
+      await robot.showExamHistory();
+      await robot.showAnswerHistory();
+
+      expect(find.text('segunda'), findsOneWidget);
+      expect(find.text(first.prompt), findsNothing);
+      expect(find.text(second.prompt), findsOneWidget);
+    });
   });
 
   group('simulacros tab', () {

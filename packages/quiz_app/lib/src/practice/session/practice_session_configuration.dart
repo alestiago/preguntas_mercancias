@@ -103,7 +103,7 @@ final class PendingPracticeOptions extends Equatable {
 @immutable
 final class PracticeSessionConfiguration extends Equatable {
   const PracticeSessionConfiguration.standard({
-    this.initialSection,
+    this.section,
     this.shuffleAnswers = true,
   }) : mode = PracticeMode.standard,
        exam = null,
@@ -111,7 +111,7 @@ final class PracticeSessionConfiguration extends Equatable {
        pendingOptions = null;
 
   const PracticeSessionConfiguration.review({
-    this.initialSection,
+    this.section,
     this.shuffleAnswers = true,
   }) : mode = PracticeMode.review,
        exam = null,
@@ -119,13 +119,13 @@ final class PracticeSessionConfiguration extends Equatable {
        pendingOptions = null;
 
   factory PracticeSessionConfiguration.pending({
-    String? initialSection,
+    String? section,
     bool shuffleAnswers = true,
     PendingPracticeOptions? options,
   }) {
     return PracticeSessionConfiguration._(
       mode: PracticeMode.pending,
-      initialSection: initialSection,
+      section: section,
       shuffleAnswers: shuffleAnswers,
       pendingOptions: options ?? PendingPracticeOptions(),
     );
@@ -136,14 +136,14 @@ final class PracticeSessionConfiguration extends Equatable {
     ExamOrigin this.origin = const ExamOrigin.officialExam(),
     this.shuffleAnswers = true,
   }) : mode = PracticeMode.exam,
-       initialSection = null,
+       section = null,
        pendingOptions = null;
 
   const PracticeSessionConfiguration.mistakeReview({this.shuffleAnswers = true})
     : mode = PracticeMode.mistakeReview,
       exam = null,
       origin = null,
-      initialSection = null,
+      section = null,
       pendingOptions = null;
 
   const PracticeSessionConfiguration.singleQuestion({
@@ -151,12 +151,12 @@ final class PracticeSessionConfiguration extends Equatable {
   }) : mode = PracticeMode.singleQuestion,
        exam = null,
        origin = null,
-       initialSection = null,
+       section = null,
        pendingOptions = null;
 
   const PracticeSessionConfiguration._({
     required this.mode,
-    required this.initialSection,
+    required this.section,
     required this.shuffleAnswers,
     required this.pendingOptions,
   }) : exam = null,
@@ -171,19 +171,11 @@ final class PracticeSessionConfiguration extends Equatable {
   /// none.
   final ExamOrigin? origin;
 
-  /// The initially selected section, or `null` to include every section.
-  final String? initialSection;
+  /// The only section the session practices, or `null` for every section.
+  /// It is chosen before the session starts and doesn't change during it.
+  final String? section;
   final bool shuffleAnswers;
   final PendingPracticeOptions? pendingOptions;
-
-  bool get allowsSectionSelection => switch (mode) {
-    PracticeMode.standard ||
-    PracticeMode.review ||
-    PracticeMode.pending => true,
-    PracticeMode.exam ||
-    PracticeMode.singleQuestion ||
-    PracticeMode.mistakeReview => false,
-  };
 
   bool get allowsQuestionNavigation => mode == PracticeMode.exam;
 
@@ -246,7 +238,7 @@ final class PracticeSessionConfiguration extends Equatable {
     mode,
     exam,
     origin,
-    initialSection,
+    section,
     shuffleAnswers,
     pendingOptions,
   ];

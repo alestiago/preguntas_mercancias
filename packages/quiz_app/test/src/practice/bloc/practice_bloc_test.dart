@@ -1340,147 +1340,45 @@ void main() {
       },
     );
 
-    test(
-      'ignores a pending batch from a previously selected section',
-      () async {
-        final progressStore = FakeQuestionProgressStore.closedAfterTest();
-        final pendingBatches = <String, Completer<PendingQuestionBatch>>{};
-        final bloc = _buildPracticeBloc(
-          loadQuestions: (section) async => [
+    test('asks only for the configured section, also when refilling', () async {
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
+      final loadedSections = <String?>[];
+      final refilledSections = <String?>[];
+      final bloc = _buildPracticeBloc(
+        loadQuestions: (section) async {
+          loadedSections.add(section);
+          return [
             buildReviewQuestions().firstWhere(
               (question) => question.section == section,
             ),
-          ],
-          loadMoreQuestions: (section, _, _) {
-            final completer = Completer<PendingQuestionBatch>();
-            pendingBatches[section!] = completer;
-            return completer.future;
-          },
-          questionProgressStore: progressStore,
-          configuration: PracticeSessionConfiguration.pending(
-            initialSection: '1A',
-            shuffleAnswers: false,
-          ),
-        );
-        addTearDown(bloc.close);
-
-        bloc.add(const PracticeStarted());
-        await waitUntil(() => pendingBatches.containsKey('1A'));
-        bloc.add(const SectionSelected('1B'));
-        await waitUntil(() => pendingBatches.containsKey('1B'));
-
-        final sectionBFuture = _waitForPracticeState(
-          bloc,
-          (state) =>
-              state is PracticeLoaded &&
-              state.selectedSection == '1B' &&
-              state.pendingBatchState is PendingBatchExhausted,
-        );
-        pendingBatches['1B']!.complete(
-          PendingQuestionBatch(questions: const [], hasMore: false),
-        );
-        await sectionBFuture;
-
-        pendingBatches['1A']!.complete(
-          PendingQuestionBatch(
-            questions: [buildManyQuestions(1).single],
-            hasMore: false,
-          ),
-        );
-        await Future<void>.delayed(Duration.zero);
-
-        final currentState = bloc.state as PracticeLoaded;
-        expect(currentState.selectedSection, '1B');
-        expect(currentState.questions.single.section, '1B');
-      },
-    );
-
-    test('keeps the latest section when loads finish out of order', () async {
-      final progressStore = FakeQuestionProgressStore.closedAfterTest();
-      final pendingLoads = <String, Completer<List<Question>>>{};
-      final bloc = _buildPracticeBloc(
-        loadQuestions: (section) {
-          final completer = Completer<List<Question>>();
-          pendingLoads[section!] = completer;
-          return completer.future;
+          ];
+        },
+        loadMoreQuestions: (section, _, _) async {
+          refilledSections.add(section);
+          return PendingQuestionBatch(questions: const [], hasMore: false);
         },
         questionProgressStore: progressStore,
-        configuration: const PracticeSessionConfiguration.standard(
-          initialSection: null,
+        configuration: PracticeSessionConfiguration.pending(
+          section: '1B',
+          shuffleAnswers: false,
         ),
       );
       addTearDown(bloc.close);
 
-      bloc.add(const SectionSelected('1A'));
-      await waitUntil(() => pendingLoads.containsKey('1A'));
-      bloc.add(const SectionSelected('1B'));
-      await waitUntil(() => pendingLoads.containsKey('1B'));
-
-      final latestLoadedFuture = _waitForPracticeState(
+      final exhaustedFuture = _waitForPracticeState(
         bloc,
-        (state) => state is PracticeLoaded && state.selectedSection == '1B',
+        (state) =>
+            state is PracticeLoaded &&
+            state.pendingBatchState is PendingBatchExhausted,
       );
-      pendingLoads['1B']!.complete([buildReviewQuestions().last]);
-      final latestLoaded = await latestLoadedFuture as PracticeLoaded;
+      bloc.add(const PracticeStarted());
+      final loaded = await exhaustedFuture as PracticeLoaded;
 
-      pendingLoads['1A']!.complete([buildReviewQuestions().first]);
-      await Future<void>.delayed(Duration.zero);
-
-      expect(latestLoaded.currentQuestion.section, '1B');
-      expect((bloc.state as PracticeLoaded).selectedSection, '1B');
-      expect((bloc.state as PracticeLoaded).currentQuestion.section, '1B');
+      expect(loaded.section, '1B');
+      expect(loaded.questions.single.section, '1B');
+      expect(loadedSections, ['1B']);
+      expect(refilledSections, ['1B']);
     });
-
-    test(
-      'does not restore an old section after its answer save finishes',
-      () async {
-        final progressStore = _SlowQuestionProgressStore();
-        addTearDown(progressStore.close);
-        final bloc = _buildPracticeBloc(
-          loadQuestions: loadReviewQuestions,
-          questionProgressStore: progressStore,
-          configuration: const PracticeSessionConfiguration.standard(
-            shuffleAnswers: false,
-          ),
-        );
-        addTearDown(bloc.close);
-
-        final initialLoadedFuture = _waitForPracticeState(
-          bloc,
-          (state) => state is PracticeLoaded,
-        );
-        bloc.add(const PracticeStarted());
-        await initialLoadedFuture;
-
-        final recordingFuture = _waitForPracticeState(
-          bloc,
-          (state) => state is PracticeLoaded && state.isRecordingAnswer,
-        );
-        bloc.add(const AnswerPressed(QuestionOption.b));
-        await recordingFuture;
-
-        // Duplicate input while the write is active is intentionally ignored.
-        bloc.add(const AnswerPressed(QuestionOption.a));
-
-        final nextSectionFuture = _waitForPracticeState(
-          bloc,
-          (state) => state is PracticeLoaded && state.selectedSection == '1B',
-        );
-        bloc.add(const SectionSelected('1B'));
-        await nextSectionFuture;
-
-        progressStore.completePendingRecords();
-        await waitUntil(() => progressStore.recordedAnswers.length == 1);
-        await Future<void>.delayed(Duration.zero);
-
-        final currentState = bloc.state as PracticeLoaded;
-        expect(currentState.selectedSection, '1B');
-        expect(currentState.currentQuestion.section, '1B');
-        expect(currentState.selectedOptionsByQuestionCode, isEmpty);
-        expect(progressStore.recordedAnswers, hasLength(1));
-        expect(progressStore.recordedAnswers.single.questionCode, '1A01001');
-      },
-    );
 
     test(
       'preserves navigation and answers when a pending refill finishes',
@@ -1664,7 +1562,6 @@ PracticeLoaded _unansweredPracticeState({
       const PracticeSessionConfiguration.standard(),
 }) {
   return PracticeLoaded(
-    selectedSection: '1A',
     configuration: configuration,
     practiceSession: PracticeSession.fromQuestions(
       questions: buildQuestions(),

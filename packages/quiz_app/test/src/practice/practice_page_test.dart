@@ -8,7 +8,6 @@ import 'package:quiz_app/src/practice/launch/practice_launch.dart';
 import 'package:quiz_app/src/practice/practice_page.dart';
 import 'package:quiz_app/src/practice/session/practice_session_configuration.dart';
 import 'package:quiz_app/src/practice/session/session_question_source.dart';
-import 'package:quiz_app/src/practice/widgets/practice_section_selector.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
@@ -16,9 +15,7 @@ import 'package:ui_kit/ui_kit.dart';
 import 'package:quiz_app_test/quiz_app_test.dart';
 
 void main() {
-  testWidgets('empty sessions use each mode section-selector capability', (
-    tester,
-  ) async {
+  testWidgets('no session offers to change its section', (tester) async {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
     final configurations = <PracticeSessionConfiguration>[
       const PracticeSessionConfiguration.standard(),
@@ -56,11 +53,119 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        find.byType(PracticeSectionSelector),
-        configuration.allowsSectionSelection ? findsOneWidget : findsNothing,
+        find.byType(ChoiceChip),
+        findsNothing,
         reason: configuration.mode.name,
       );
     }
+  });
+
+  group('title', () {
+    final configuration = buildTestConfiguration(
+      questionBank: const QuestionBankManifest(
+        id: 'test',
+        packageName: 'test',
+        edition: 'test',
+        sections: [
+          QuestionSection(code: '1A', title: 'Derecho civil'),
+          QuestionSection(code: '1B'),
+        ],
+        exams: [testExam],
+      ),
+    );
+
+    Future<void> pumpSession(
+      WidgetTester tester,
+      PracticeSessionConfiguration session,
+    ) async {
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
+      await tester.pumpWidget(
+        MultiRepositoryProvider(
+          providers: [
+            RepositoryProvider<QuizAppConfiguration>.value(
+              value: configuration,
+            ),
+            RepositoryProvider<QuestionProgressStore>.value(
+              value: progressStore,
+            ),
+          ],
+          child: UiKitApp(
+            theme: testTheme,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: PracticePage(
+              launch: PracticeLaunch(
+                configuration: session,
+                source: _EmptyQuestionSource(session.mode),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('names the section over the kind of practice', (tester) async {
+      await pumpSession(
+        tester,
+        PracticeSessionConfiguration.pending(section: '1A'),
+      );
+
+      expect(
+        find.descendant(
+          of: find.byType(AppTopBar),
+          matching: find.text('Derecho civil'),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: find.byType(AppTopBar),
+          matching: find.text('Pendientes'),
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('names a section without a title by its code', (tester) async {
+      await pumpSession(
+        tester,
+        const PracticeSessionConfiguration.review(section: '1B'),
+      );
+
+      expect(
+        find.byKey(const ValueKey('practice-section-title')),
+        findsOneWidget,
+      );
+      expect(find.text('1B'), findsOneWidget);
+      expect(find.text('Por repasar'), findsOneWidget);
+    });
+
+    testWidgets('names only the section with large text', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+      await pumpSession(
+        tester,
+        PracticeSessionConfiguration.pending(section: '1A'),
+      );
+
+      expect(find.text('Derecho civil'), findsOneWidget);
+      expect(find.text('Pendientes'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('names only the kind of practice for every section', (
+      tester,
+    ) async {
+      await pumpSession(tester, PracticeSessionConfiguration.pending());
+
+      expect(
+        find.byKey(const ValueKey('practice-section-title')),
+        findsNothing,
+      );
+      expect(find.text('Pendientes'), findsOneWidget);
+    });
   });
 
   testWidgets('keeps footer pinned above scrollable content', (tester) async {
@@ -72,8 +177,7 @@ void main() {
       questionProgressStore: progressStore,
     );
 
-    await tester.tap(find.byKey(const ValueKey('home-unanswered-stat')));
-    await tester.pumpAndSettle();
+    await QuizAppRobot(tester).openPendingPractice();
 
     final footer = find.byKey(const ValueKey('practice-session-footer'));
     final footerTopBeforeScroll = tester.getTopLeft(footer).dy;
@@ -108,8 +212,7 @@ void main() {
       loadQuestions: (_) async => [question],
       questionProgressStore: progressStore,
     );
-    await tester.tap(find.byKey(const ValueKey('home-unanswered-stat')));
-    await tester.pumpAndSettle();
+    await QuizAppRobot(tester).openPendingPractice();
 
     final correctButton = find.byKey(const ValueKey('answer-B'));
     expect(
@@ -143,8 +246,7 @@ void main() {
       loadQuestions: (_) async => [buildLongQuestion()],
       questionProgressStore: progressStore,
     );
-    await tester.tap(find.byKey(const ValueKey('home-unanswered-stat')));
-    await tester.pumpAndSettle();
+    await QuizAppRobot(tester).openPendingPractice();
 
     final wrongAnswer = find.byKey(const ValueKey('answer-B'));
     await tester.ensureVisible(wrongAnswer);

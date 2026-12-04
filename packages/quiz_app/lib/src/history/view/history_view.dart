@@ -61,7 +61,7 @@ class HistoryView extends StatelessWidget {
                 child: TabBarView(
                   children: [
                     ExamHistoryView(catalog: catalog),
-                    const AnswerHistoryView(),
+                    AnswerHistoryView(catalog: catalog),
                   ],
                 ),
               ),

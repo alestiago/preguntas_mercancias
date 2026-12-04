@@ -46,10 +46,13 @@ final class DriftQuestionProgressStore implements QuestionProgressStore {
   @override
   Stream<ListPage<QuestionAnswerRecord>> watchAnswerHistory({
     required int limit,
+    Set<String>? questionCodes,
   }) {
-    return _answerHistorySelect(limit)
-        .watch()
-        .map((rows) => _pageOf(rows, limit, _answerFromRow));
+    final select = _answerHistorySelect(limit);
+    if (questionCodes != null) {
+      select.where((record) => record.questionCode.isIn(questionCodes));
+    }
+    return select.watch().map((rows) => _pageOf(rows, limit, _answerFromRow));
   }
 
   @override

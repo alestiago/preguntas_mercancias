@@ -35,12 +35,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
        _now = now ?? DateTime.now,
        _startedAt = launch.resumedAttempt?.startedAt ?? (now ?? DateTime.now)(),
        _answerShuffleRandom = answerShuffleRandom ?? Random(),
-       super(
-         PracticeLoading(
-           selectedSection: launch.configuration.initialSection,
-           configuration: launch.configuration,
-         ),
-       ) {
+       super(PracticeLoading(configuration: launch.configuration)) {
     on<PracticeLoadRequested>(_onLoadRequested, transformer: restartable());
     on<AnswerPressed>(_onAnswerPressed, transformer: droppable());
     on<PendingBatchLoadRequested>(
@@ -83,18 +78,8 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
     PracticeLoadRequested event,
     Emitter<PracticeState> emit,
   ) {
-    final selectedSection = switch (event) {
-      SectionSelected(:final section) => section,
-      PracticeStarted() || RetryPressed() => state.selectedSection,
-    };
-    // Re-selecting the active section is intentionally a no-op: reloading it
-    // would discard the current session's navigation and answer presentation.
-    if (event is SectionSelected && state.selectedSection == selectedSection) {
-      return Future.value();
-    }
-
     final generation = _sessions.start();
-    return _load(emit, selectedSection, generation);
+    return _load(emit, generation);
   }
 
   Future<void> _onAnswerPressed(
@@ -208,7 +193,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
     try {
       batch = await questionSource.load(
         SessionQuestionRequest(
-          section: currentState.selectedSection,
+          section: configuration.section,
           excludedQuestionCodes: loadedQuestionCodes,
           progressSnapshot: currentState.progressSnapshot,
           requestedSize: pendingOptions.batchSize,
@@ -507,17 +492,8 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
     );
   }
 
-  Future<void> _load(
-    Emitter<PracticeState> emit,
-    String? selectedSection,
-    int generation,
-  ) async {
-    emit(
-      PracticeLoading(
-        selectedSection: selectedSection,
-        configuration: configuration,
-      ),
-    );
+  Future<void> _load(Emitter<PracticeState> emit, int generation) async {
+    emit(PracticeLoading(configuration: configuration));
 
     try {
       final sourceProgressSnapshot = await questionProgressStore.loadSnapshot();
@@ -527,7 +503,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
       final pendingOptions = configuration.pendingOptions;
       final batch = await questionSource.load(
         SessionQuestionRequest(
-          section: selectedSection,
+          section: configuration.section,
           excludedQuestionCodes: const {},
           progressSnapshot: sourceProgressSnapshot,
           requestedSize: pendingOptions?.batchSize,
@@ -549,7 +525,6 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
       );
       final resumedAttempt = launch.resumedAttempt;
       final loadedState = PracticeLoaded(
-        selectedSection: selectedSection,
         practiceSession: resumedAttempt != null && loadedQuestions.isNotEmpty
             ? _resumedSession(resumedAttempt, loadedQuestions)
             : PracticeSession.fromQuestions(
@@ -575,13 +550,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
       if (!_isCurrentSession(generation, emit)) {
         return;
       }
-      emit(
-        PracticeLoadFailure(
-          selectedSection: selectedSection,
-          configuration: configuration,
-          error: error,
-        ),
-      );
+      emit(PracticeLoadFailure(configuration: configuration, error: error));
     }
   }
 

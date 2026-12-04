@@ -21,6 +21,7 @@ class AnswerHistoryList extends StatelessWidget {
     required this.onQuestionSelected,
     this.onlyIncorrect = false,
     this.onOnlyIncorrectChanged,
+    this.emptyMessage,
   });
 
   final List<AnswerHistorySection> sections;
@@ -34,6 +35,10 @@ class AnswerHistoryList extends StatelessWidget {
 
   /// Turns the "Solo falladas" filter on or off. No filter without it.
   final ValueChanged<bool>? onOnlyIncorrectChanged;
+
+  /// Shown when [sections] is empty, usually a [Text]. Says that no loaded
+  /// answer is incorrect without it.
+  final Widget? emptyMessage;
 
   @override
   Widget build(BuildContext context) {
@@ -66,7 +71,8 @@ class AnswerHistoryList extends StatelessWidget {
           SliverToBoxAdapter(
             child: AppMessagePanel(
               icon: const Icon(Icons.check_circle_outline),
-              message: Text(localizations.answerHistoryNoIncorrect),
+              message:
+                  emptyMessage ?? Text(localizations.answerHistoryNoIncorrect),
             ),
           ),
         for (final section in sections)

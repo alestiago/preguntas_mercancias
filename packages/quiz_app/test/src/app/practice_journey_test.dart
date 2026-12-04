@@ -18,8 +18,7 @@ void main() {
     expect(find.byKey(const ValueKey('home-unanswered-count')), findsOneWidget);
     expect(find.byKey(const ValueKey('start-practice-button')), findsNothing);
 
-    await tester.tap(find.byKey(const ValueKey('home-unanswered-stat')));
-    await tester.pumpAndSettle();
+    await QuizAppRobot(tester).openPendingPractice();
 
     expect(find.text('Primera pregunta'), findsOneWidget);
     final answerButtons = _answerButtonsFinder();
@@ -47,6 +46,15 @@ void main() {
 
     Navigator.of(tester.element(find.text('Segunda pregunta'))).pop();
     await tester.pumpAndSettle();
+    // The section choice counts the answer at once.
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('section-selection-all')),
+        matching: find.text('1'),
+      ),
+      findsOneWidget,
+    );
+    await QuizAppRobot(tester).back();
 
     expect(find.text('Tu progreso'), findsOneWidget);
     expect(
@@ -64,8 +72,7 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.tap(find.byKey(const ValueKey('home-unanswered-stat')));
-    await tester.pumpAndSettle();
+    await QuizAppRobot(tester).openPendingPractice();
     await tester.tap(find.byKey(const ValueKey('answer-A')));
     await tester.pumpAndSettle();
 
@@ -84,6 +91,16 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(nextButton);
     await tester.pumpAndSettle();
+
+    // A finished session goes back to the section choice, with nothing left.
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('section-selection-all')),
+        matching: find.text('0'),
+      ),
+      findsOneWidget,
+    );
+    await QuizAppRobot(tester).back();
 
     expect(find.text('Tu progreso'), findsOneWidget);
     expect(

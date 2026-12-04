@@ -59,8 +59,7 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.tap(find.byKey(const ValueKey('home-incorrect-stat')));
-    await tester.pumpAndSettle();
+    await QuizAppRobot(tester).openReviewPractice();
 
     expect(find.text('Por repasar'), findsOneWidget);
     expect(find.text('Pregunta 1B'), findsOneWidget);
@@ -78,6 +77,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(nextButton);
     await tester.pumpAndSettle();
+    // A finished session goes back to the section choice.
+    await QuizAppRobot(tester).back();
 
     expect(find.text('Tu progreso'), findsOneWidget);
     expect(
@@ -119,8 +120,7 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.tap(find.byKey(const ValueKey('home-unanswered-stat')));
-    await tester.pumpAndSettle();
+    await QuizAppRobot(tester).openPendingPractice();
 
     expect(find.text('Pendientes'), findsOneWidget);
     expect(find.text('Pregunta 1B'), findsOneWidget);
@@ -138,6 +138,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(nextButton);
     await tester.pumpAndSettle();
+    // A finished session goes back to the section choice.
+    await QuizAppRobot(tester).back();
 
     expect(find.text('Tu progreso'), findsOneWidget);
     expect(
@@ -178,8 +180,7 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.tap(find.byKey(const ValueKey('home-unanswered-stat')));
-    await tester.pumpAndSettle();
+    await QuizAppRobot(tester).openPendingPractice();
 
     expect(find.text('Pregunta 1'), findsOneWidget);
     expect(find.text('Pregunta 1 de 15'), findsOneWidget);

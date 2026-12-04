@@ -39,7 +39,9 @@ The public interfaces in `lib/src/stores` are the source of truth. In summary:
   limit and report whether an older prefix exists. They are newest first;
   Drift breaks equal timestamps by newest insertion first. Increasing the
   limit grows the prefix without offset drift when new attempts arrive, but
-  callers must not use tie order as record identity.
+  callers must not use tie order as record identity. An optional set of
+  question codes limits the history to those questions (such as a search's
+  matches) before it is bounded; an empty set matches nothing.
 - Exam results follow the same rules: bounded, newest finished first, with
   equal finish times ordered by the larger id first. Their questions load
   apart, in the order they were asked. `loadExamResultsByIds` finds the

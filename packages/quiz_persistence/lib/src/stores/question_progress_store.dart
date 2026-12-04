@@ -27,8 +27,12 @@ abstract interface class QuestionProgressStore {
   /// use the relative order of equal timestamps as record identity. Errors
   /// and cross-store visibility follow [watchSnapshot]. A [limit] below one
   /// throws a [RangeError].
+  ///
+  /// With [questionCodes], only the attempts at those questions, such as the
+  /// ones a search matched. An empty set matches nothing.
   Stream<ListPage<QuestionAnswerRecord>> watchAnswerHistory({
     required int limit,
+    Set<String>? questionCodes,
   });
 
   /// Atomically appends [answer] and updates its aggregate question progress.

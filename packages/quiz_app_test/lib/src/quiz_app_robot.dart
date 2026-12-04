@@ -21,9 +21,41 @@ final class QuizAppRobot {
 
   Future<void> skipOnboarding() => _tapKey('onboarding-skip-button');
 
-  Future<void> openPendingPractice() => _tapKey('home-unanswered-stat');
+  /// Starts pending practice from home. When the bank has several sections,
+  /// it chooses [section], or every section when null.
+  Future<void> openPendingPractice({String? section}) async {
+    await openPendingSectionSelection();
+    await _chooseSectionWhenAsked(section);
+  }
 
-  Future<void> openReviewPractice() => _tapKey('home-incorrect-stat');
+  /// Starts review practice from home. When the bank has several sections, it
+  /// chooses [section], or every section when null.
+  Future<void> openReviewPractice({String? section}) async {
+    await openReviewSectionSelection();
+    await _chooseSectionWhenAsked(section);
+  }
+
+  /// Taps pending practice on home, which asks for a section when the bank
+  /// has several.
+  Future<void> openPendingSectionSelection() => _tapKey('home-unanswered-stat');
+
+  /// Taps review practice on home, which asks for a section when the bank
+  /// has several.
+  Future<void> openReviewSectionSelection() => _tapKey('home-incorrect-stat');
+
+  /// Whether the page on top asks which section to practice.
+  bool get isChoosingSection => _exists('section-selection-all');
+
+  /// Chooses [section] to practice, or every section when null.
+  Future<void> chooseSection(String? section) => _tapKey(
+    section == null ? 'section-selection-all' : 'section-selection-$section',
+  );
+
+  Future<void> _chooseSectionWhenAsked(String? section) async {
+    if (isChoosingSection) {
+      await chooseSection(section);
+    }
+  }
 
   /// Starts a simulacro from home, with the option the setup selects (the
   /// official exam unless another was started last).
@@ -133,6 +165,21 @@ final class QuizAppRobot {
 
   /// Shows the answers tab of the open history.
   Future<void> showAnswerHistory() => _tapKey('history-answers-tab');
+
+  /// Types [text] in the search of the answers tab and waits for its answers,
+  /// past the pause the search waits for while typing.
+  Future<void> searchAnswerHistory(String text) async {
+    await tester.enterText(
+      find.byKey(const ValueKey('answer-history-search-field')),
+      text,
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+  }
+
+  /// Empties the search of the answers tab with its clear button.
+  Future<void> clearAnswerHistorySearch() =>
+      _tapKey('answer-history-search-clear');
 
   /// Shows the simulacros tab of the open history, where it opens.
   Future<void> showExamHistory() => _tapKey('history-exams-tab');

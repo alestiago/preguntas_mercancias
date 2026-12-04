@@ -24,6 +24,7 @@ question-asset ownership, generation, and the full quality gate.
 | `lib/src/shared/` | Helpers several features use: state helpers (`state/`), widgets (`widgets/`), exam settings text and time formatting |
 | `lib/src/onboarding/` | First-launch onboarding pages and the gate that picks onboarding or home |
 | `lib/src/home/` | Catalog summary and practice entry points |
+| `lib/src/section_selection/` | Before pending or review practice in a bank with several sections: every section or one, with each one's progress, followed live |
 | `lib/src/practice/` | Practice and simulacro sessions: the model (`session/`), how a session starts (`launch/`), its result and summary page (`summary/`), the BLoC and the UI |
 | `lib/src/exam_setup/` | Chooses the next simulacro: the official exam (locked), a preset or, from a search, all its matches (ADR 0008) |
 | `lib/src/exam_attempts/` | The simulacro in progress: its card (home, setup, history), continuing and discarding it, and asking before another replaces it (ADR 0009) |

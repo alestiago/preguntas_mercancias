@@ -160,6 +160,9 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
       await robot.openHistory();
       await robot.showAnswerHistory();
       await takeScreenshot(tester, name('history_answers'));
+      // The question answered wrongly, by its code.
+      await robot.searchAnswerHistory(catalog.questions[1].code);
+      await takeScreenshot(tester, name('history_answers_search'));
     });
 
     screenshotTest('history without simulacros (${viewport.name})', (
@@ -239,7 +242,11 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
 
     screenshotTest('practice (${viewport.name})', (tester) async {
       final robot = await start(tester, viewport);
-      await robot.openPendingPractice();
+      await robot.openPendingSectionSelection();
+      if (robot.isChoosingSection) {
+        await takeScreenshot(tester, name('section_selection'));
+        await robot.chooseSection(firstPendingQuestion().section);
+      }
       await takeScreenshot(tester, name('practice'));
       await robot.answer(wrongOptionFor(firstPendingQuestion()));
       await takeScreenshot(tester, name('practice_wrong'));
@@ -249,7 +256,7 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
 
     screenshotTest('practice, right answer (${viewport.name})', (tester) async {
       final robot = await start(tester, viewport);
-      await robot.openPendingPractice();
+      await robot.openPendingPractice(section: firstPendingQuestion().section);
       await robot.answer(firstPendingQuestion().correctOption);
       await takeScreenshot(tester, name('practice_right'));
     });

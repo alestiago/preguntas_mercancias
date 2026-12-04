@@ -172,6 +172,49 @@ void main() {
       },
     );
 
+    test('filters history by question codes before bounding it', () async {
+      for (final (code, hour) in [
+        ('1A01001', 10),
+        ('1A01002', 11),
+        ('1A01003', 12),
+        ('1A01001', 13),
+      ]) {
+        await store.recordAnswer(
+          QuestionAnswerRecord(
+            questionCode: code,
+            section: '1A',
+            selectedOption: QuestionOption.a,
+            correctOption: QuestionOption.b,
+            answeredAt: DateTime(2026, 8, 1, hour),
+          ),
+        );
+      }
+
+      final firstPrefix = await store
+          .watchAnswerHistory(limit: 2, questionCodes: {'1A01001', '1A01002'})
+          .first;
+      final everything = await store
+          .watchAnswerHistory(limit: 10, questionCodes: {'1A01001', '1A01002'})
+          .first;
+      final nothing = await store
+          .watchAnswerHistory(limit: 10, questionCodes: {})
+          .first;
+
+      expect(firstPrefix.items.map((answer) => answer.answeredAt.hour), [
+        13,
+        11,
+      ]);
+      expect(firstPrefix.hasMore, isTrue);
+      expect(everything.items.map((answer) => answer.questionCode), [
+        '1A01001',
+        '1A01002',
+        '1A01001',
+      ]);
+      expect(everything.hasMore, isFalse);
+      expect(nothing.items, isEmpty);
+      expect(nothing.hasMore, isFalse);
+    });
+
     test('rejects a non-positive history limit', () async {
       expect(() => store.watchAnswerHistory(limit: 0), throwsArgumentError);
     });
