@@ -11,7 +11,7 @@ makes skipped simulacro questions ambiguous.
 
 ## Decision
 
-Completion is selected by `PracticeSessionConfig`:
+Completion is selected by `PracticeSessionConfiguration`:
 
 - Standard practice restarts the current set after the terminal question is
   answered. Earlier questions may be navigated without answering.
@@ -43,7 +43,7 @@ requires confirmation; leaving an unanswered one does not.
 
 ## Related code
 
-- [`packages/quiz_app/lib/src/practice/session/practice_session_config.dart`](../../packages/quiz_app/lib/src/practice/session/practice_session_config.dart)
+- [`packages/quiz_app/lib/src/practice/session/practice_session_configuration.dart`](../../packages/quiz_app/lib/src/practice/session/practice_session_configuration.dart)
 - [`packages/quiz_app/lib/src/practice/session/practice_session.dart`](../../packages/quiz_app/lib/src/practice/session/practice_session.dart)
 - [`packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart`](../../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart)
 - [`packages/quiz_app/lib/src/practice/session/session_question_source.dart`](../../packages/quiz_app/lib/src/practice/session/session_question_source.dart)

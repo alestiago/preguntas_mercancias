@@ -2,13 +2,13 @@ import 'package:meta/meta.dart';
 import 'package:equatable/equatable.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
-import '../launch/simulacro_origin.dart';
+import '../launch/exam_origin.dart';
 
 enum PracticeMode {
   standard,
   review,
   pending,
-  simulacro,
+  exam,
   singleQuestion,
 
   /// The questions of a finished simulacro that were missed, until each is
@@ -101,8 +101,8 @@ final class PendingPracticeOptions extends Equatable {
 }
 
 @immutable
-final class PracticeSessionConfig extends Equatable {
-  const PracticeSessionConfig.standard({
+final class PracticeSessionConfiguration extends Equatable {
+  const PracticeSessionConfiguration.standard({
     this.initialSection,
     this.shuffleAnswers = true,
   }) : mode = PracticeMode.standard,
@@ -110,7 +110,7 @@ final class PracticeSessionConfig extends Equatable {
        origin = null,
        pendingOptions = null;
 
-  const PracticeSessionConfig.review({
+  const PracticeSessionConfiguration.review({
     this.initialSection,
     this.shuffleAnswers = true,
   }) : mode = PracticeMode.review,
@@ -118,12 +118,12 @@ final class PracticeSessionConfig extends Equatable {
        origin = null,
        pendingOptions = null;
 
-  factory PracticeSessionConfig.pending({
+  factory PracticeSessionConfiguration.pending({
     String? initialSection,
     bool shuffleAnswers = true,
     PendingPracticeOptions? options,
   }) {
-    return PracticeSessionConfig._(
+    return PracticeSessionConfiguration._(
       mode: PracticeMode.pending,
       initialSection: initialSection,
       shuffleAnswers: shuffleAnswers,
@@ -131,29 +131,30 @@ final class PracticeSessionConfig extends Equatable {
     );
   }
 
-  const PracticeSessionConfig.simulacro({
+  const PracticeSessionConfiguration.exam({
     required ExamSpecification this.exam,
-    SimulacroOrigin this.origin = const SimulacroOrigin.officialExam(),
+    ExamOrigin this.origin = const ExamOrigin.officialExam(),
     this.shuffleAnswers = true,
-  }) : mode = PracticeMode.simulacro,
+  }) : mode = PracticeMode.exam,
        initialSection = null,
        pendingOptions = null;
 
-  const PracticeSessionConfig.mistakeReview({this.shuffleAnswers = true})
+  const PracticeSessionConfiguration.mistakeReview({this.shuffleAnswers = true})
     : mode = PracticeMode.mistakeReview,
       exam = null,
       origin = null,
       initialSection = null,
       pendingOptions = null;
 
-  const PracticeSessionConfig.singleQuestion({this.shuffleAnswers = true})
-    : mode = PracticeMode.singleQuestion,
-      exam = null,
-      origin = null,
-      initialSection = null,
-      pendingOptions = null;
+  const PracticeSessionConfiguration.singleQuestion({
+    this.shuffleAnswers = true,
+  }) : mode = PracticeMode.singleQuestion,
+       exam = null,
+       origin = null,
+       initialSection = null,
+       pendingOptions = null;
 
-  const PracticeSessionConfig._({
+  const PracticeSessionConfiguration._({
     required this.mode,
     required this.initialSection,
     required this.shuffleAnswers,
@@ -168,7 +169,7 @@ final class PracticeSessionConfig extends Equatable {
 
   /// Where a simulacro's rules and questions came from. Other modes have
   /// none.
-  final SimulacroOrigin? origin;
+  final ExamOrigin? origin;
 
   /// The initially selected section, or `null` to include every section.
   final String? initialSection;
@@ -179,12 +180,12 @@ final class PracticeSessionConfig extends Equatable {
     PracticeMode.standard ||
     PracticeMode.review ||
     PracticeMode.pending => true,
-    PracticeMode.simulacro ||
+    PracticeMode.exam ||
     PracticeMode.singleQuestion ||
     PracticeMode.mistakeReview => false,
   };
 
-  bool get allowsQuestionNavigation => mode == PracticeMode.simulacro;
+  bool get allowsQuestionNavigation => mode == PracticeMode.exam;
 
   bool get showsElapsedTime => switch (exam?.timeLimit) {
     null => false,
@@ -200,16 +201,16 @@ final class PracticeSessionConfig extends Equatable {
 
   ExamScoring get scoring => exam?.scoring ?? const CountCorrectExamScoring();
 
-  bool get showsExitAction => mode == PracticeMode.simulacro;
+  bool get showsExitAction => mode == PracticeMode.exam;
 
-  bool get confirmsExitAfterAnswer => mode == PracticeMode.simulacro;
+  bool get confirmsExitAfterAnswer => mode == PracticeMode.exam;
 
   bool get usesFilteredQuestionEligibility => switch (mode) {
     PracticeMode.review ||
     PracticeMode.pending ||
     PracticeMode.mistakeReview => true,
     PracticeMode.standard ||
-    PracticeMode.simulacro ||
+    PracticeMode.exam ||
     PracticeMode.singleQuestion => false,
   };
 
@@ -219,13 +220,13 @@ final class PracticeSessionConfig extends Equatable {
     PracticeMode.review || PracticeMode.mistakeReview => true,
     PracticeMode.standard ||
     PracticeMode.pending ||
-    PracticeMode.simulacro ||
+    PracticeMode.exam ||
     PracticeMode.singleQuestion => false,
   };
 
   PracticeCompletionPolicy get completionPolicy => switch (mode) {
     PracticeMode.standard => PracticeCompletionPolicy.restartAtTerminalQuestion,
-    PracticeMode.simulacro || PracticeMode.singleQuestion =>
+    PracticeMode.exam || PracticeMode.singleQuestion =>
       PracticeCompletionPolicy.finishAtTerminalQuestionAllowingSkipped,
     PracticeMode.review || PracticeMode.pending || PracticeMode.mistakeReview =>
       PracticeCompletionPolicy.finishWhenEligibleQuestionsExhausted,
@@ -233,7 +234,7 @@ final class PracticeSessionConfig extends Equatable {
 
   PracticeCompletionDestination? get completionDestination => switch (mode) {
     PracticeMode.standard => null,
-    PracticeMode.simulacro => PracticeCompletionDestination.summary,
+    PracticeMode.exam => PracticeCompletionDestination.summary,
     PracticeMode.review ||
     PracticeMode.pending ||
     PracticeMode.singleQuestion ||

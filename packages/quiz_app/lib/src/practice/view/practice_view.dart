@@ -8,13 +8,13 @@ import '../../app/quiz_app_configuration.dart';
 import '../../navigation/app_navigator.dart';
 import '../../shared/widgets/load_failure_panel.dart';
 import '../bloc/practice_bloc.dart';
-import '../launch/simulacro_origin.dart';
+import '../launch/exam_origin.dart';
 import '../session/practice_question_policy.dart';
-import '../session/practice_session_config.dart';
+import '../session/practice_session_configuration.dart';
 import '../summary/practice_summary.dart';
 import '../summary/practice_summary_page.dart';
 import '../widgets/answer_feedback.dart';
-import '../widgets/exit_practice_button.dart';
+import '../widgets/exit_practice_icon_button.dart';
 import '../widgets/practice_page_app_bar.dart';
 import '../widgets/practice_progress_divider.dart';
 import '../widgets/practice_question_header.dart';
@@ -23,8 +23,8 @@ import '../widgets/practice_section_selector.dart';
 import '../widgets/practice_session_footer.dart';
 import '../widgets/question_navigation_drawer.dart';
 
-class QuestionPracticeView extends StatefulWidget {
-  const QuestionPracticeView({
+class PracticeView extends StatefulWidget {
+  const PracticeView({
     super.key,
     this.summaryReturnDestination = PracticeSummaryReturnDestination.home,
   });
@@ -32,10 +32,10 @@ class QuestionPracticeView extends StatefulWidget {
   final PracticeSummaryReturnDestination summaryReturnDestination;
 
   @override
-  State<QuestionPracticeView> createState() => _QuestionPracticeViewState();
+  State<PracticeView> createState() => _PracticeViewState();
 }
 
-class _QuestionPracticeViewState extends State<QuestionPracticeView> {
+class _PracticeViewState extends State<PracticeView> {
   final _scaffoldKey = GlobalKey<ScaffoldState>();
   var _exitApproved = false;
   late final AppLifecycleListener _lifecycleListener;
@@ -127,7 +127,7 @@ class _QuestionPracticeViewState extends State<QuestionPracticeView> {
                     PracticeProgressDivider(
                       segments: state.progressSegments,
                       currentIndex: state.currentIndex,
-                      showsResults: state.session.showsAnswerResults,
+                      showsResults: state.configuration.showsAnswerResults,
                     ),
                   Expanded(
                     child: _PracticeBody(
@@ -152,15 +152,15 @@ class _QuestionPracticeViewState extends State<QuestionPracticeView> {
       case PracticeExitPolicy.blocked:
         return;
       case PracticeExitPolicy.confirm:
-        final choice = await showExitSimulacroDialog(context);
+        final choice = await showExitExamDialog(context);
         if (choice == null || !context.mounted) {
           return;
         }
         final bloc = context.read<PracticeBloc>();
         switch (choice) {
-          case SimulacroExitChoice.pause:
+          case ExamExitChoice.pause:
             await bloc.saveExamAttempt();
-          case SimulacroExitChoice.discard:
+          case ExamExitChoice.discard:
             await bloc.discardExamAttempt();
         }
         if (!context.mounted) {
@@ -181,7 +181,7 @@ class _QuestionPracticeViewState extends State<QuestionPracticeView> {
   void _performPrimaryAction(BuildContext context, PracticeLoaded state) {
     switch (state.primaryAction) {
       case PracticePrimaryAction.finish:
-        switch (state.session.completionDestination) {
+        switch (state.configuration.completionDestination) {
           case PracticeCompletionDestination.summary:
             context.read<PracticeBloc>().add(const PracticeFinishRequested());
           case PracticeCompletionDestination.previousRoute:
@@ -209,14 +209,14 @@ class _QuestionPracticeViewState extends State<QuestionPracticeView> {
     final messenger = ScaffoldMessenger.of(context);
     final saveFailureMessage = AppLocalizations.of(context)
         .examResultSaveFailure;
-    final session = context.read<PracticeBloc>().session;
+    final session = context.read<PracticeBloc>().configuration;
     AppNavigator.replace<void, void>(
       context,
       PracticeSummaryPage(
         summary: summary,
         returnDestination: widget.summaryReturnDestination,
         exam: session.exam,
-        origin: session.origin ?? const SimulacroOrigin.officialExam(),
+        origin: session.origin ?? const ExamOrigin.officialExam(),
       ),
     );
     if (examResultSaveFailed) {
@@ -265,7 +265,10 @@ class _PracticeBody extends StatelessWidget {
       PracticeLoaded(questions: final questions) when questions.isEmpty =>
         _EmptyState(
           selectedSection: state.selectedSection,
-          showSectionSelector: _showsSectionSelector(context, state.session),
+          showSectionSelector: _showsSectionSelector(
+            context,
+            state.configuration,
+          ),
           onSectionSelected: (section) =>
               context.read<PracticeBloc>().add(SectionSelected(section)),
         ),
@@ -292,7 +295,7 @@ class _PracticeContent extends StatelessWidget {
 
     return CustomScrollView(
       slivers: [
-        if (_showsSectionSelector(context, state.session))
+        if (_showsSectionSelector(context, state.configuration))
           SliverToBoxAdapter(
             child: PracticeSectionSelector(
               sections: context
@@ -358,7 +361,7 @@ class _PracticeContentLayout extends StatelessWidget {
             answerPresentation: state.currentAnswerPresentation,
             selectedOption: state.selectedOption,
             onAnswer: onAnswer,
-            showsResult: state.session.showsAnswerResults,
+            showsResult: state.configuration.showsAnswerResults,
           ),
           if (question.reference case final reference?
               when state.showsCurrentAnswerResult) ...[
@@ -485,7 +488,7 @@ class _EmptyState extends StatelessWidget {
 
 bool _showsSectionSelector(
   BuildContext context,
-  PracticeSessionConfig session,
+  PracticeSessionConfiguration session,
 ) {
   final sections = context.read<QuizAppConfiguration>().questionBank.sections;
   return session.allowsSectionSelection && sections.length > 1;
@@ -510,10 +513,11 @@ Widget? _answerVerdictBannerFor(PracticeLoaded state) {
 extension _PracticeLoadedPresentation on PracticeLoaded {
   int get displayQuestionNumber => currentIndex + 1;
 
-  bool get showsCurrentAnswerResult => answered && session.showsAnswerResults;
+  bool get showsCurrentAnswerResult =>
+      answered && configuration.showsAnswerResults;
 
   int get displayQuestionCount {
-    final pendingOptions = session.pendingOptions;
+    final pendingOptions = configuration.pendingOptions;
     if (pendingOptions == null) {
       return questions.length;
     }

@@ -10,25 +10,25 @@ import 'package:ui_kit/ui_kit.dart';
 import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
 import '../exam_attempts/exam_attempt_actions.dart';
-import '../exam_attempts/widgets/pending_simulacro_card.dart';
+import '../exam_attempts/widgets/pending_exam_attempt_card.dart';
 import '../exam_presets/exam_preset_editor_page.dart';
 import '../navigation/app_navigator.dart';
 import '../practice/launch/practice_launch.dart';
-import '../practice/launch/simulacro_origin.dart';
+import '../practice/launch/exam_origin.dart';
 import '../practice/practice_page.dart';
 import '../practice/summary/practice_summary_page.dart';
 import '../settings/bloc/settings_bloc.dart';
 import '../shared/exam_settings.dart';
 import '../shared/widgets/async_state_view.dart';
-import 'cubit/simulacro_setup_cubit.dart';
+import 'cubit/exam_setup_cubit.dart';
 import 'searched_questions.dart';
-import 'simulacro_option.dart';
+import 'exam_option.dart';
 
 /// Chooses how the next simulacro is: the official exam or one of the user's
 /// presets (ADR 0008). It draws from [catalog], or from [searchedQuestions]
 /// when a search started it.
-class SimulacroSetupPage extends StatelessWidget {
-  const SimulacroSetupPage({
+class ExamSetupPage extends StatelessWidget {
+  const ExamSetupPage({
     super.key,
     required this.catalog,
     this.searchedQuestions,
@@ -46,20 +46,20 @@ class SimulacroSetupPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => SimulacroSetupCubit(
+      create: (context) => ExamSetupCubit(
         examPresetStore: context.read<ExamPresetStore>(),
         officialExam: context.read<QuizAppConfiguration>().mainExam,
         matchCount: searchedQuestions?.questions.length,
       )..watch(),
-      child: _SimulacroSetupView(page: this),
+      child: _ExamSetupView(page: this),
     );
   }
 }
 
-class _SimulacroSetupView extends StatelessWidget {
-  const _SimulacroSetupView({required this.page});
+class _ExamSetupView extends StatelessWidget {
+  const _ExamSetupView({required this.page});
 
-  final SimulacroSetupPage page;
+  final ExamSetupPage page;
 
   @override
   Widget build(BuildContext context) {
@@ -68,12 +68,12 @@ class _SimulacroSetupView extends StatelessWidget {
     return Scaffold(
       appBar: AppTopBar(title: Text(localizations.simulacroSetupTitle)),
       body: SafeArea(
-        child: BlocBuilder<SimulacroSetupCubit, AsyncState<SimulacroChoices>>(
+        child: BlocBuilder<ExamSetupCubit, AsyncState<ExamChoices>>(
           builder: (context, state) => AsyncStateView(
             state: state,
             failureMessage: Text(localizations.examPresetsLoadFailure),
-            onRetry: context.read<SimulacroSetupCubit>().watch,
-            builder: (context, choices) => _SimulacroSetupContent(
+            onRetry: context.read<ExamSetupCubit>().watch,
+            builder: (context, choices) => _ExamSetupContent(
               state: choices,
               page: page,
               onStart: (option) => _start(context, option),
@@ -87,7 +87,7 @@ class _SimulacroSetupView extends StatelessWidget {
   /// Replaces this page with the simulacro, so its summary goes back to
   /// where the setup was opened from. A simulacro in progress must be
   /// discarded first (ADR 0009).
-  Future<void> _start(BuildContext context, SimulacroOption option) async {
+  Future<void> _start(BuildContext context, ExamOption option) async {
     if (!await confirmReplacingExamAttempt(context) || !context.mounted) {
       return;
     }
@@ -98,14 +98,14 @@ class _SimulacroSetupView extends StatelessWidget {
       searched == null ? page.catalog : QuestionCatalog(searched.questions),
       random: context.read<Random>(),
     );
-    context.read<SimulacroSetupCubit>().recordStarted(option);
+    context.read<ExamSetupCubit>().recordStarted(option);
     AppNavigator.replace<void, void>(
       context,
-      QuestionPracticePage(
-        launch: practiceLaunchFactory.simulacro(
+      PracticePage(
+        launch: practiceLaunchFactory.exam(
           exam: exam,
           questions: questions,
-          origin: SimulacroOrigin(
+          origin: ExamOrigin(
             presetName: option.presetName,
             searchText: searched?.text,
           ),
@@ -120,16 +120,16 @@ class _SimulacroSetupView extends StatelessWidget {
   }
 }
 
-class _SimulacroSetupContent extends StatelessWidget {
-  const _SimulacroSetupContent({
+class _ExamSetupContent extends StatelessWidget {
+  const _ExamSetupContent({
     required this.state,
     required this.page,
     required this.onStart,
   });
 
-  final SimulacroChoices state;
-  final SimulacroSetupPage page;
-  final ValueChanged<SimulacroOption> onStart;
+  final ExamChoices state;
+  final ExamSetupPage page;
+  final ValueChanged<ExamOption> onStart;
 
   @override
   Widget build(BuildContext context) {
@@ -148,7 +148,7 @@ class _SimulacroSetupContent extends StatelessWidget {
                 vertical: AppSpacing.space12,
               ),
               children: [
-                PendingSimulacroSection(
+                PendingExamAttemptSection(
                   catalog: page.catalog,
                   replacesRoute: true,
                   summaryReturnDestination: page.summaryReturnDestination,
@@ -166,11 +166,11 @@ class _SimulacroSetupContent extends StatelessWidget {
                     ),
                   ),
                 for (final option in state.options) ...[
-                  _SimulacroOptionTile(
+                  _ExamOptionTile(
                     option: option,
                     isSelected: option.id == state.selectedId,
                     onSelected: () =>
-                        context.read<SimulacroSetupCubit>().select(option.id),
+                        context.read<ExamSetupCubit>().select(option.id),
                   ),
                   const SizedBox(height: AppSpacing.space8 + 2),
                 ],
@@ -207,7 +207,7 @@ class _SimulacroSetupContent extends StatelessWidget {
 
   /// Opens the editor, and selects the preset it creates.
   Future<void> _createPreset(BuildContext context) async {
-    final cubit = context.read<SimulacroSetupCubit>();
+    final cubit = context.read<ExamSetupCubit>();
     final preset = await ExamPresetEditorPage.open(context);
     if (preset != null) {
       cubit.select(preset.id);
@@ -215,14 +215,14 @@ class _SimulacroSetupContent extends StatelessWidget {
   }
 }
 
-class _SimulacroOptionTile extends StatelessWidget {
-  const _SimulacroOptionTile({
+class _ExamOptionTile extends StatelessWidget {
+  const _ExamOptionTile({
     required this.option,
     required this.isSelected,
     required this.onSelected,
   });
 
-  final SimulacroOption option;
+  final ExamOption option;
   final bool isSelected;
   final VoidCallback onSelected;
 

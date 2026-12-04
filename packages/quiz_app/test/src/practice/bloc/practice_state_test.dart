@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/practice/bloc/practice_bloc.dart';
 import 'package:quiz_app/src/practice/session/practice_session.dart';
-import 'package:quiz_app/src/practice/session/practice_session_config.dart';
+import 'package:quiz_app/src/practice/session/practice_session_configuration.dart';
 import 'package:quiz_app/src/practice/session/session_answers.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
@@ -56,7 +56,7 @@ void main() {
 
     test('keeps attempt totals when a review selection is reopened', () {
       final state = _state(
-        config: const PracticeSessionConfig.review(),
+        configuration: const PracticeSessionConfiguration.review(),
         questions: [buildQuestions().first],
         selections: const {'1A01001': QuestionOption.a},
         correctAttempts: 1,
@@ -78,7 +78,7 @@ void main() {
     test('exposes a finish action that permits earlier skipped questions', () {
       final questions = buildQuestions();
       final state = _state(
-        config: const PracticeSessionConfig.simulacro(exam: testExam),
+        configuration: const PracticeSessionConfiguration.exam(exam: testExam),
         questions: questions,
         currentIndex: 1,
         selections: {questions.last.code: QuestionOption.a},
@@ -96,12 +96,12 @@ void main() {
     test('disables a terminal action until the current answer is saved', () {
       final questions = buildQuestions();
       final unanswered = _state(
-        config: const PracticeSessionConfig.simulacro(exam: testExam),
+        configuration: const PracticeSessionConfiguration.exam(exam: testExam),
         questions: questions,
         currentIndex: 1,
       );
       final saving = _state(
-        config: const PracticeSessionConfig.simulacro(exam: testExam),
+        configuration: const PracticeSessionConfiguration.exam(exam: testExam),
         questions: questions,
         currentIndex: 1,
         selections: {questions.last.code: QuestionOption.a},
@@ -136,7 +136,7 @@ void main() {
     test('uses the same confirmation policy for every simulacro exit', () {
       final question = buildQuestions().first;
       final state = _state(
-        config: const PracticeSessionConfig.simulacro(exam: testExam),
+        configuration: const PracticeSessionConfiguration.exam(exam: testExam),
         questions: [question],
         selections: {question.code: QuestionOption.b},
         correctAttempts: 1,
@@ -148,7 +148,8 @@ void main() {
 }
 
 PracticeLoaded _state({
-  PracticeSessionConfig config = const PracticeSessionConfig.standard(),
+  PracticeSessionConfiguration configuration =
+      const PracticeSessionConfiguration.standard(),
   List<Question>? questions,
   int currentIndex = 0,
   Map<String, QuestionOption> selections = const {},
@@ -157,8 +158,8 @@ PracticeLoaded _state({
   bool isRecordingAnswer = false,
 }) {
   return PracticeLoaded(
-    selectedSection: config.initialSection,
-    session: config,
+    selectedSection: configuration.initialSection,
+    configuration: configuration,
     practiceSession: PracticeSession.fromQuestions(
       questions: questions ?? buildQuestions(),
       currentIndex: currentIndex,

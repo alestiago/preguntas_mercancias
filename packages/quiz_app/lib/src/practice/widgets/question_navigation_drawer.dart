@@ -126,7 +126,8 @@ class _QuestionNavigationDrawerState extends State<QuestionNavigationDrawer> {
                             widget.state.questions[index],
                           ),
                           isCurrent: index == widget.state.currentIndex,
-                          showsResult: widget.state.session.showsAnswerResults,
+                          showsResult:
+                              widget.state.configuration.showsAnswerResults,
                           onTap: () => widget.onQuestionSelected(index),
                         ),
                       ),

@@ -14,8 +14,8 @@ import '../../practice/summary/practice_summary_page.dart';
 import '../../practice/widgets/practice_section_selector.dart';
 import '../../shared/widgets/load_failure_panel.dart';
 import '../../shared/widgets/load_more_button.dart';
-import '../../simulacro_setup/searched_questions.dart';
-import '../../simulacro_setup/simulacro_setup_page.dart';
+import '../../exam_setup/searched_questions.dart';
+import '../../exam_setup/exam_setup_page.dart';
 import '../bloc/question_search_bloc.dart';
 import '../widgets/question_search_result_tile.dart';
 
@@ -279,7 +279,7 @@ class _QuestionSearchResults extends StatelessWidget {
   void _openQuestion(BuildContext context, Question question) {
     AppNavigator.push<void>(
       context,
-      QuestionPracticePage(launch: newSingleQuestionLaunch(context, question)),
+      PracticePage(launch: newSingleQuestionLaunch(context, question)),
     );
   }
 
@@ -304,7 +304,7 @@ class _QuestionSearchResults extends StatelessWidget {
     }
     await AppNavigator.push<void>(
       context,
-      SimulacroSetupPage(
+      ExamSetupPage(
         catalog: catalog,
         searchedQuestions: SearchedQuestions(
           text: state.text.trim(),

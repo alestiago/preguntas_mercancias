@@ -22,7 +22,7 @@ class ExitPracticeIconButton extends StatelessWidget {
 }
 
 /// What to do with a simulacro that the user leaves (ADR 0009).
-enum SimulacroExitChoice {
+enum ExamExitChoice {
   /// Save it, to continue it later.
   pause,
 
@@ -32,10 +32,10 @@ enum SimulacroExitChoice {
 
 /// Asks whether to pause or discard the simulacro being left. Completes with
 /// null when the user cancels.
-Future<SimulacroExitChoice?> showExitSimulacroDialog(BuildContext context) {
+Future<ExamExitChoice?> showExitExamDialog(BuildContext context) {
   final localizations = AppLocalizations.of(context);
 
-  return showDialog<SimulacroExitChoice>(
+  return showDialog<ExamExitChoice>(
     context: context,
     builder: (dialogContext) {
       final theme = UiKitTheme.of(dialogContext);
@@ -75,8 +75,7 @@ Future<SimulacroExitChoice?> showExitSimulacroDialog(BuildContext context) {
                 AppButton(
                   key: const ValueKey('exit-simulacro-pause-button'),
                   onPressed: () =>
-                      Navigator.of(dialogContext)
-                          .pop(SimulacroExitChoice.pause),
+                      Navigator.of(dialogContext).pop(ExamExitChoice.pause),
                   child: Text(localizations.exitSimulacroPause),
                 ),
                 const SizedBox(height: AppSpacing.space4),
@@ -84,8 +83,7 @@ Future<SimulacroExitChoice?> showExitSimulacroDialog(BuildContext context) {
                   key: const ValueKey('exit-simulacro-discard-button'),
                   kind: AppButtonKind.danger,
                   onPressed: () =>
-                      Navigator.of(dialogContext)
-                          .pop(SimulacroExitChoice.discard),
+                      Navigator.of(dialogContext).pop(ExamExitChoice.discard),
                   child: Text(localizations.exitSimulacroDiscard),
                 ),
                 AppButton(

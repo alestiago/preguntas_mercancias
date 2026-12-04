@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/practice/session/practice_session.dart';
-import 'package:quiz_app/src/practice/session/practice_session_config.dart';
+import 'package:quiz_app/src/practice/session/practice_session_configuration.dart';
 import 'package:quiz_app/src/practice/session/question_answer_presentation.dart';
 import 'package:quiz_app/src/practice/session/session_answers.dart';
 import 'package:quiz_app/src/practice/session/session_questions.dart';
@@ -106,7 +106,7 @@ void main() {
       );
 
       final moved = session.moveToNextEligible(
-        config: const PracticeSessionConfig.review(),
+        configuration: const PracticeSessionConfiguration.review(),
         progressSnapshot: QuestionProgressSnapshot(
           byQuestionCode: {question.code: _incorrectProgress(question)},
         ),

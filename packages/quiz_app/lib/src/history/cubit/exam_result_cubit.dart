@@ -3,7 +3,7 @@ import 'package:dart_kit/dart_kit.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
-import '../../practice/summary/exam_result_records.dart';
+import '../../practice/summary/practice_summary_exam_result.dart';
 import '../../practice/summary/practice_summary.dart';
 
 /// Loads the questions of one saved simulacro and rebuilds its summary.

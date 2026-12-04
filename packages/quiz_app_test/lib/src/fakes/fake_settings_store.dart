@@ -1,13 +1,12 @@
-import 'dart:async';
-
+import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 
 class FakeSettingsStore implements SettingsStore {
   FakeSettingsStore({
-    this._answerShuffleEnabled = true,
+    bool answerShuffleEnabled = true,
     this.onboardingCompleted = false,
-  });
+  }) : _answerShuffleEnabled = WatchedValue(answerShuffleEnabled);
 
   /// A store that is closed when the current test ends.
   factory FakeSettingsStore.closedAfterTest({
@@ -22,7 +21,11 @@ class FakeSettingsStore implements SettingsStore {
     return store;
   }
 
-  bool _answerShuffleEnabled;
+  final WatchedValue<bool> _answerShuffleEnabled;
+
+  /// The stored answer-shuffle preference. Tests read it to assert what was
+  /// persisted: awaiting a watch in a widget test's fake time never ends.
+  bool get answerShuffleEnabled => _answerShuffleEnabled.value;
 
   /// The stored onboarding flag. Tests read it to assert what was persisted.
   bool onboardingCompleted;
@@ -35,19 +38,14 @@ class FakeSettingsStore implements SettingsStore {
 
   /// How many times [setOnboardingCompleted] was called.
   int onboardingWriteCount = 0;
-  final StreamController<bool> _controller = StreamController<bool>.broadcast();
   int closeCallCount = 0;
 
   @override
-  Stream<bool> watchAnswerShuffleEnabled() async* {
-    yield _answerShuffleEnabled;
-    yield* _controller.stream;
-  }
+  Stream<bool> watchAnswerShuffleEnabled() => _answerShuffleEnabled.watch();
 
   @override
   Future<void> setAnswerShuffleEnabled(bool enabled) async {
-    _answerShuffleEnabled = enabled;
-    _controller.add(enabled);
+    _answerShuffleEnabled.value = enabled;
   }
 
   @override
@@ -68,12 +66,12 @@ class FakeSettingsStore implements SettingsStore {
   }
 
   void emitError(Object error, [StackTrace? stackTrace]) {
-    _controller.addError(error, stackTrace);
+    _answerShuffleEnabled.addError(error, stackTrace);
   }
 
   @override
   Future<void> close() {
     closeCallCount += 1;
-    return _controller.close();
+    return _answerShuffleEnabled.close();
   }
 }

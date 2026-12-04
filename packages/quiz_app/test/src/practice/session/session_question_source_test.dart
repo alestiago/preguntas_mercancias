@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/practice/launch/practice_launch.dart';
-import 'package:quiz_app/src/practice/session/practice_session_config.dart';
+import 'package:quiz_app/src/practice/session/practice_session_configuration.dart';
 import 'package:quiz_app/src/practice/session/session_question_source.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
@@ -145,7 +145,7 @@ void main() {
       final questions = buildQuestions();
       final source = FixedSessionQuestionSource(
         questions: questions,
-        mode: PracticeMode.simulacro,
+        mode: PracticeMode.exam,
       );
       questions.clear();
 
@@ -179,7 +179,7 @@ void main() {
             initialQuestionCountsBySection: const {'1A': 2},
           ),
         ),
-        practiceLaunchFactory.simulacro(
+        practiceLaunchFactory.exam(
           exam: testExam,
           questions: catalog.questions,
           shuffleAnswers: false,
@@ -194,21 +194,24 @@ void main() {
         ),
       ];
 
-      expect(launches.map((launch) => launch.config.mode), PracticeMode.values);
+      expect(
+        launches.map((launch) => launch.configuration.mode),
+        PracticeMode.values,
+      );
       for (final launch in launches) {
-        expect(launch.source.mode, launch.config.mode);
+        expect(launch.source.mode, launch.configuration.mode);
       }
     });
 
     test('rejects a mismatched configuration and source', () {
       final fixedSource = FixedSessionQuestionSource(
         questions: buildQuestions(),
-        mode: PracticeMode.simulacro,
+        mode: PracticeMode.exam,
       );
 
       expect(
         () => PracticeLaunch(
-          config: const PracticeSessionConfig.singleQuestion(),
+          configuration: const PracticeSessionConfiguration.singleQuestion(),
           source: fixedSource,
         ),
         throwsArgumentError,

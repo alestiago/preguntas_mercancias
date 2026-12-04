@@ -9,7 +9,7 @@ import 'package:quiz_app/src/app/quiz_app_configuration.dart';
 import 'package:quiz_app/src/practice/launch/practice_launch.dart';
 import 'package:quiz_app/src/practice/practice_page.dart';
 import 'package:quiz_app/src/practice/session/practice_session_clock.dart';
-import 'package:quiz_app/src/practice/session/practice_session_config.dart';
+import 'package:quiz_app/src/practice/session/practice_session_configuration.dart';
 import 'package:quiz_app/src/practice/session/session_question_source.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
@@ -502,9 +502,9 @@ Future<void> _pumpSimulacroPage(
         theme: testTheme,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        home: QuestionPracticePage(
+        home: PracticePage(
           launch: PracticeLaunch(
-            config: PracticeSessionConfig.simulacro(
+            configuration: PracticeSessionConfiguration.exam(
               exam: exam,
               shuffleAnswers: false,
             ),
@@ -524,7 +524,7 @@ final class _TestSessionQuestionSource implements SessionQuestionSource {
   final Future<List<Question>> Function(String? section) loadQuestions;
 
   @override
-  PracticeMode get mode => PracticeMode.simulacro;
+  PracticeMode get mode => PracticeMode.exam;
 
   @override
   Future<SessionQuestionBatch> load(SessionQuestionRequest request) async {

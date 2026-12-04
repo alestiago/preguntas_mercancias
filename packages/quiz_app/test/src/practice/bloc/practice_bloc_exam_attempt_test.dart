@@ -35,7 +35,7 @@ void main() {
     return bloc;
   }
 
-  PracticeLaunch newSimulacro() => practiceLaunchFactory.simulacro(
+  PracticeLaunch newSimulacro() => practiceLaunchFactory.exam(
     exam: testExam,
     questions: questions,
     shuffleAnswers: false,
@@ -125,7 +125,7 @@ void main() {
       currentPosition: 2,
     );
     final bloc = await started(
-      practiceLaunchFactory.resumedSimulacro(
+      practiceLaunchFactory.resumedExam(
         attempt: attempt,
         exam: testExam,
         catalog: QuestionCatalog(questions),
@@ -151,7 +151,7 @@ void main() {
     final attempt = buildExamAttempt(questions);
 
     expect(
-      practiceLaunchFactory.resumedSimulacro(
+      practiceLaunchFactory.resumedExam(
         attempt: attempt,
         exam: testExam,
         catalog: QuestionCatalog(questions.skip(1)),
@@ -160,7 +160,7 @@ void main() {
       isNotNull,
     );
     expect(
-      practiceLaunchFactory.resumedSimulacro(
+      practiceLaunchFactory.resumedExam(
         attempt: attempt,
         exam: testExam,
         catalog: QuestionCatalog(const []),

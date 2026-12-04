@@ -1,5 +1,4 @@
-import 'dart:async';
-
+import 'package:dart_kit/dart_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'settings_store.dart';
@@ -26,40 +25,16 @@ final class SharedPreferencesSettingsStore implements SettingsStore {
   final String _onboardingCompletedKey;
   final LoadSharedPreferences _loadPreferences;
   final WriteSharedPreferencesBool _writeBool;
-  final _answerShuffleController = StreamController<bool>.broadcast();
   Future<SharedPreferences>? _preferencesFuture;
-  Future<bool>? _initialValueFuture;
-  bool? _currentValue;
-  int _revision = 0;
+
+  /// Read from the preferences on first use, then kept up to date by
+  /// [setAnswerShuffleEnabled].
+  Future<WatchedValue<bool>>? _answerShuffleEnabledFuture;
 
   @override
   Stream<bool> watchAnswerShuffleEnabled() {
-    return Stream.multi((listener) {
-      var cancelled = false;
-      final revisionAtSubscription = _revision;
-      final updates = _answerShuffleController.stream.listen(
-        listener.add,
-        onError: listener.addError,
-        onDone: listener.close,
-      );
-      listener.onCancel = () {
-        cancelled = true;
-        return updates.cancel();
-      };
-
-      _initialize().then(
-        (_) {
-          if (!cancelled && _revision == revisionAtSubscription) {
-            listener.add(_currentValue!);
-          }
-        },
-        onError: (Object error, StackTrace stackTrace) {
-          if (!cancelled) {
-            listener.addError(error, stackTrace);
-          }
-        },
-      );
-    });
+    return Stream.fromFuture(_answerShuffleEnabled)
+        .asyncExpand((answerShuffleEnabled) => answerShuffleEnabled.watch());
   }
 
   @override
@@ -74,9 +49,7 @@ final class SharedPreferencesSettingsStore implements SettingsStore {
       throw StateError('Could not persist the answer shuffle preference.');
     }
 
-    _currentValue = enabled;
-    _revision += 1;
-    _answerShuffleController.add(enabled);
+    (await _answerShuffleEnabled).value = enabled;
   }
 
   @override
@@ -99,22 +72,30 @@ final class SharedPreferencesSettingsStore implements SettingsStore {
   }
 
   @override
-  Future<void> close() {
-    return _answerShuffleController.close();
+  Future<void> close() async {
+    final loading = _answerShuffleEnabledFuture;
+    if (loading == null) {
+      return;
+    }
+    final WatchedValue<bool> answerShuffleEnabled;
+    try {
+      answerShuffleEnabled = await loading;
+    } on Object {
+      // It never loaded, so nobody watches it.
+      return;
+    }
+    await answerShuffleEnabled.close();
   }
 
   Future<SharedPreferences> get _preferences {
     return _preferencesFuture ??= _loadPreferences();
   }
 
-  Future<bool> _initialize() {
-    return _initialValueFuture ??= _loadInitialValue();
-  }
-
-  Future<bool> _loadInitialValue() async {
-    final preferences = await _preferences;
-    return _currentValue =
-        preferences.getBool(_answerShuffleEnabledKey) ?? true;
+  Future<WatchedValue<bool>> get _answerShuffleEnabled {
+    return _answerShuffleEnabledFuture ??= _preferences.then(
+      (preferences) =>
+          WatchedValue(preferences.getBool(_answerShuffleEnabledKey) ?? true),
+    );
   }
 
   static Future<bool> _setBool(

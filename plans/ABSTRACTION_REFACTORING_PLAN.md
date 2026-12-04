@@ -40,9 +40,9 @@ Handwritten Dart library sizes, excluding generated files and localization:
 | `packages/pm_questions_bank/lib` | 2 | 64 |
 | `packages/pm_persistence/lib` | 12 | 572 |
 
-The largest remaining concentration is practice: `practice_bloc.dart` is 420 lines, `practice_state.dart` 320, and `question_practice_view.dart` 481. File size alone is not a reason to introduce an abstraction: moving methods to another file does not reduce total complexity.
+The largest remaining concentration is practice: `practice_bloc.dart` is 420 lines, `practice_state.dart` 320, and `practice_view.dart` 481. File size alone is not a reason to introduce an abstraction: moving methods to another file does not reduce total complexity.
 
-Already present and worth retaining: `QuestionProgressStore`, `SettingsStore`, `PracticeSessionClock`, `PracticeSessionConfig`, `PracticeQuestionPolicy`, `QuestionAnswerPresentation`, dependency ownership, shared loading/message widgets, and the pure question-domain package. The plan extends these boundaries instead of recreating them.
+Already present and worth retaining: `QuestionProgressStore`, `SettingsStore`, `PracticeSessionClock`, `PracticeSessionConfiguration`, `PracticeQuestionPolicy`, `QuestionAnswerPresentation`, dependency ownership, shared loading/message widgets, and the pure question-domain package. The plan extends these boundaries instead of recreating them.
 
 Priorities: **P1** = strongest next candidates; **P2** = useful focused follow-ups; **P3** = conditional. Effort: **S** = local change; **M** = feature and tests; **L** = several contracts. Payoffs are source-based judgments, not measured savings. Each implementation should report net handwritten lines, generated lines separately, and which duplicated responsibilities disappeared. Do not add the potential savings of overlapping entries together.
 
@@ -63,7 +63,7 @@ Priorities: **P1** = strongest next candidates; **P2** = useful focused follow-u
 
 ### A01 — Share an immutable question catalog
 
-**Evidence:** [question loading](../packages/quiz_app/lib/src/app/load_questions.dart), [home state](../packages/quiz_app/lib/src/home/bloc/home_state.dart), [history BLoC](../packages/quiz_app/lib/src/history/answer_history.dart), and [simulacro selection](../packages/quiz_questions/lib/src/exams/draw_exam_questions.dart).
+**Evidence:** [question loading](../packages/quiz_app/lib/src/app/load_question_catalog.dart), [home state](../packages/quiz_app/lib/src/home/bloc/home_state.dart), [history BLoC](../packages/quiz_app/lib/src/history/answer_history.dart), and [simulacro selection](../packages/quiz_questions/lib/src/exams/draw_exam_questions.dart).
 
 `loadQuestionsFromBank` constructs a loader on every call; the loader decodes and validates section JSON each time. Home owns a full question list, history builds `_questionsByCode`, and simulacro selection repeatedly filters that list by section. These are different views of the same catalog.
 
@@ -92,7 +92,7 @@ Priorities: **P1** = strongest next candidates; **P2** = useful focused follow-u
 
 ### A03 — Make session launch a coherent value and source contract
 
-**Evidence:** [HomeLoaded](../packages/quiz_app/lib/src/home/bloc/home_state.dart) exposes five session/loader factory methods. [QuestionHomeView](../packages/quiz_app/lib/src/home/view/question_home_view.dart) assembles configuration and callbacks for three practice modes; [AnswerHistoryView](../packages/quiz_app/lib/src/history/view/answer_history_view.dart) creates another inline loader. [QuestionPracticePage](../packages/quiz_app/lib/src/practice/practice_page.dart) accepts configuration and two independently supplied loader callbacks.
+**Evidence:** [HomeLoaded](../packages/quiz_app/lib/src/home/bloc/home_state.dart) exposes five session/loader factory methods. [HomeView](../packages/quiz_app/lib/src/home/view/home_view.dart) assembles configuration and callbacks for three practice modes; [AnswerHistoryView](../packages/quiz_app/lib/src/history/view/answer_history_view.dart) creates another inline loader. [PracticePage](../packages/quiz_app/lib/src/practice/practice_page.dart) accepts configuration and two independently supplied loader callbacks.
 
 **Proposed concept:** `PracticeLaunch(config, source)`, built by a small `PracticeLaunchFactory`. Use one `SessionQuestionSource` interface with a batch request carrying section, excluded codes, latest progress, and requested size. Supply a fixed source for simulacro/single-question sessions and a catalog-backed source for standard/review/pending practice. Reuse or rename `PendingQuestionBatch` as the shared result with `questions` and `hasMore`.
 
@@ -122,7 +122,7 @@ Begin with `SessionAnswers`; extract the other concepts only where they remove r
 
 ### A05 — Finish centralizing mode capabilities
 
-**Evidence:** [PracticeSessionConfig](../packages/quiz_app/lib/src/practice/session/practice_session_config.dart) repeats pending defaults in four non-pending constructors. The [practice view](../packages/quiz_app/lib/src/practice/view/question_practice_view.dart) repeats the same section-selector condition in empty and populated states and switches modes for completion routing. The [app bar](../packages/quiz_app/lib/src/practice/widgets/practice_page_app_bar.dart) makes additional mode decisions.
+**Evidence:** [PracticeSessionConfiguration](../packages/quiz_app/lib/src/practice/session/practice_session_configuration.dart) repeats pending defaults in four non-pending constructors. The [practice view](../packages/quiz_app/lib/src/practice/view/practice_view.dart) repeats the same section-selector condition in empty and populated states and switches modes for completion routing. The [app bar](../packages/quiz_app/lib/src/practice/widgets/practice_page_app_bar.dart) makes additional mode decisions.
 
 **Proposed concept:** extend the existing config with derived capabilities such as `allowsSectionSelection`, `showsElapsedTime`, and `completionDestination`. Bundle batch size, threshold, and optional initial totals into validated `PendingPracticeOptions`, present only for pending mode. Alternatively use sealed config variants if a trial is simpler; do not introduce both a strategy hierarchy and a parallel capability object.
 

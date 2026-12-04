@@ -72,7 +72,7 @@ class _AnswerHistoryViewState extends State<AnswerHistoryView>
   void _openQuestionPractice(BuildContext context, Question question) {
     AppNavigator.push<void>(
       context,
-      QuestionPracticePage(launch: newSingleQuestionLaunch(context, question)),
+      PracticePage(launch: newSingleQuestionLaunch(context, question)),
     );
   }
 }

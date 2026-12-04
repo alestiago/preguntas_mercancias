@@ -44,7 +44,7 @@ Relevant existing components:
 - [`Question`](../packages/quiz_questions/lib/src/models/question.dart) already exposes `code`, `prompt`, `answers`, `correctOption`, `norma`, and optional `doctrinalReference`. Its JSON schema rejects additional properties.
 - [`QuestionTxtParser`](../packages/quiz_questions/lib/src/parsers/question_text_parser.dart) preserves the source fields, including doctrinal references.
 - [`compile_question_assets.dart`](../packages/pm_questions_bank/tools/compile_question_assets.dart) regenerates the JSON from the package's TXT assets.
-- [`QuestionBankLoader`](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart) loads the packaged question assets; [`load_questions.dart`](../packages/quiz_app/lib/src/app/load_questions.dart) delegates to it.
+- [`QuestionBankLoader`](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart) loads the packaged question assets; [`load_questions.dart`](../packages/quiz_app/lib/src/app/load_question_catalog.dart) delegates to it.
 - Questions also exist under `packages/pm_questions_bank/upstream/pm_260326/`. The new pipeline should consume the package's compiled JSON and hash its inputs, avoiding a second independently maintained question import.
 
 Consequently, do not put authored explanations directly into the generated question JSON or overwrite `norma`. A separate map avoids compiler overwrites and does not require changing the question schema to deliver the requested document.

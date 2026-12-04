@@ -96,7 +96,7 @@ pm_app/lib/src/onboarding/
 - **Widgetbook.** `component_library.dart` exports `OnboardingView`,
   `OnboardingStep` and `onboardingSteps`. One use case shows the real flow.
 - **Gate.** In `app.dart`, `home:` becomes `OnboardingGate`. It builds
-  `QuestionHomePage` or `OnboardingPage` from `SettingsBloc` state. Because the
+  `HomePage` or `OnboardingPage` from `SettingsBloc` state. Because the
   gate rebuilds when the state changes, completing onboarding needs no
   navigation call.
 - **Settings entry point.** In debug builds only (`kDebugMode`), a

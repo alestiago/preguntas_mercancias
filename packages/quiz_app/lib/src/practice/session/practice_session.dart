@@ -4,7 +4,7 @@ import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'practice_question_policy.dart';
-import 'practice_session_config.dart';
+import 'practice_session_configuration.dart';
 import 'question_answer_presentation.dart';
 import 'session_answers.dart';
 import 'session_questions.dart';
@@ -89,13 +89,13 @@ final class PracticeSession extends Equatable {
   PracticeSession moveToNext() => moveTo(currentIndex + 1);
 
   PracticeSession? moveToNextEligible({
-    required PracticeSessionConfig config,
+    required PracticeSessionConfiguration configuration,
     required QuestionProgressSnapshot progressSnapshot,
   }) {
     final nextIndex = practiceQuestionPolicy.nextEligibleIndex(
       questions: questions.questions,
       currentIndex: currentIndex,
-      mode: config.mode,
+      mode: configuration.mode,
       progressSnapshot: progressSnapshot,
       sessionAnswers: answers,
     );
@@ -106,7 +106,7 @@ final class PracticeSession extends Equatable {
     final nextQuestion = questions.questions[nextIndex];
     return _copyWith(
       currentIndex: nextIndex,
-      answers: config.reopensIncorrectAnswers
+      answers: configuration.reopensIncorrectAnswers
           ? answers.reopenQuestion(nextQuestion.code)
           : answers,
     );

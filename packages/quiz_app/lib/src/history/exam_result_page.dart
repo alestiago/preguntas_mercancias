@@ -7,7 +7,7 @@ import 'package:ui_kit/ui_kit.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
-import '../practice/launch/simulacro_origin.dart';
+import '../practice/launch/exam_origin.dart';
 import '../practice/summary/practice_summary.dart';
 import '../practice/summary/practice_summary_page.dart';
 import '../shared/exam_settings.dart';
@@ -39,7 +39,7 @@ class ExamResultPage extends StatelessWidget {
             summary: summary,
             returnDestination: PracticeSummaryReturnDestination.answerHistory,
             exam: examOfResult(context.read<QuizAppConfiguration>(), result),
-            origin: SimulacroOrigin.ofResult(result.settings),
+            origin: ExamOrigin.ofResult(result.settings),
           ),
           AsyncLoading() => const _ExamResultScaffold(
             child: AppLoadingIndicator(),

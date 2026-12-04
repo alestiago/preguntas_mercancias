@@ -25,7 +25,7 @@ question-asset ownership, generation, and the full quality gate.
 | `lib/src/onboarding/` | First-launch onboarding pages and the gate that picks onboarding or home |
 | `lib/src/home/` | Catalog summary and practice entry points |
 | `lib/src/practice/` | Practice and simulacro sessions: the model (`session/`), how a session starts (`launch/`), its result and summary page (`summary/`), the BLoC and the UI |
-| `lib/src/simulacro_setup/` | Chooses the next simulacro: the official exam (locked), a preset or, from a search, all its matches (ADR 0008) |
+| `lib/src/exam_setup/` | Chooses the next simulacro: the official exam (locked), a preset or, from a search, all its matches (ADR 0008) |
 | `lib/src/exam_attempts/` | The simulacro in progress: its card (home, setup, history), continuing and discarding it, and asking before another replaces it (ADR 0009) |
 | `lib/src/exam_presets/` | Simulacro presets: the list in settings and the editor shared with the setup screen |
 | `lib/src/history/` | History in two tabs: saved simulacros (reopen a result, with the settings it had) and the bounded, incrementally expanded attempt history (one-question launch) |
@@ -41,6 +41,8 @@ and the fakes of `quiz_app_test`.
 
 ## State and event conventions
 
+- Code says "exam" (`ExamSetupPage`, `PracticeMode.exam`); "simulacro" is
+  only for what the user sees: strings, localization keys and widget keys.
 - A feature keeps its Blocs in `bloc/` and its Cubits in `cubit/`. Helpers
   that more than one feature uses go in `lib/src/shared/`, not `app/`, which
   holds only composition.
@@ -50,7 +52,7 @@ and the fakes of `quiz_app_test`.
   list watched a page at a time, `StreamWatching` for a Cubit that follows one
   stream, and `ActionCubit` for one-shot actions such as a save or a reset.
 
-- Session kind and completion behavior come from `PracticeSessionConfig`; do
+- Session kind and completion behavior come from `PracticeSessionConfiguration`; do
   not add another boolean mode flag.
 - Lifetime question eligibility comes from `PracticeQuestionPolicy`; session
   answer status is a separate concept.

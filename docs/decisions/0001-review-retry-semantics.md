@@ -22,7 +22,7 @@ review because lifetime progress now records at least one correct attempt.
 Review completes only when no eligible question remains.
 
 Mistake review, which practises the questions missed in a finished simulacro,
-reopens wrong answers the same way (`PracticeSessionConfig.reopensIncorrectAnswers`).
+reopens wrong answers the same way (`PracticeSessionConfiguration.reopensIncorrectAnswers`).
 Its questions stop being eligible when answered correctly in the session
 rather than in lifetime progress (see ADR 0003).
 

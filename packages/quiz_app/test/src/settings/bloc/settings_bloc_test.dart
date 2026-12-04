@@ -64,7 +64,7 @@ void main() {
         ),
       ],
       verify: (_) async {
-        expect(await settingsStore!.watchAnswerShuffleEnabled().first, isFalse);
+        expect(settingsStore!.answerShuffleEnabled, isFalse);
       },
     );
 

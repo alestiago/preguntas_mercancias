@@ -7,11 +7,11 @@ import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../app/quiz_app_illustrations.dart';
-import '../../exam_attempts/widgets/pending_simulacro_card.dart';
+import '../../exam_attempts/widgets/pending_exam_attempt_card.dart';
 import '../../navigation/app_navigator.dart';
 import '../../shared/state/paged_list_cubit.dart';
 import '../../shared/widgets/async_state_view.dart';
-import '../../simulacro_setup/simulacro_setup_page.dart';
+import '../../exam_setup/exam_setup_page.dart';
 import '../answer_history.dart';
 import '../exam_result_page.dart';
 import '../widgets/exam_history_list.dart';
@@ -79,7 +79,7 @@ class ExamHistoryView extends StatelessWidget {
   Widget _inProgress(BuildContext context) {
     return AppContentFrame(
       heightFactor: 1,
-      child: PendingSimulacroSection(
+      child: PendingExamAttemptSection(
         catalog: catalog,
         title: Text(AppLocalizations.of(context).examHistoryInProgressTitle),
         replacesRoute: true,
@@ -102,9 +102,6 @@ class ExamHistoryView extends StatelessWidget {
 
   /// Replaces the history, so the summary's "Volver al inicio" goes home.
   void _startSimulacro(BuildContext context) {
-    AppNavigator.replace<void, void>(
-      context,
-      SimulacroSetupPage(catalog: catalog),
-    );
+    AppNavigator.replace<void, void>(context, ExamSetupPage(catalog: catalog));
   }
 }

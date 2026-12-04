@@ -6,7 +6,7 @@ import 'package:quiz_app/l10n/app_localizations.dart';
 import 'package:quiz_app/src/app/quiz_app_configuration.dart';
 import 'package:quiz_app/src/practice/launch/practice_launch.dart';
 import 'package:quiz_app/src/practice/practice_page.dart';
-import 'package:quiz_app/src/practice/session/practice_session_config.dart';
+import 'package:quiz_app/src/practice/session/practice_session_configuration.dart';
 import 'package:quiz_app/src/practice/session/session_question_source.dart';
 import 'package:quiz_app/src/practice/widgets/practice_section_selector.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
@@ -20,15 +20,15 @@ void main() {
     tester,
   ) async {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
-    final configs = <PracticeSessionConfig>[
-      const PracticeSessionConfig.standard(),
-      const PracticeSessionConfig.review(),
-      PracticeSessionConfig.pending(),
-      const PracticeSessionConfig.simulacro(exam: testExam),
-      const PracticeSessionConfig.singleQuestion(),
+    final configurations = <PracticeSessionConfiguration>[
+      const PracticeSessionConfiguration.standard(),
+      const PracticeSessionConfiguration.review(),
+      PracticeSessionConfiguration.pending(),
+      const PracticeSessionConfiguration.exam(exam: testExam),
+      const PracticeSessionConfiguration.singleQuestion(),
     ];
 
-    for (final config in configs) {
+    for (final configuration in configurations) {
       await tester.pumpWidget(
         MultiRepositoryProvider(
           providers: [
@@ -43,11 +43,11 @@ void main() {
             theme: testTheme,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
-            home: QuestionPracticePage(
-              key: ValueKey(config.mode),
+            home: PracticePage(
+              key: ValueKey(configuration.mode),
               launch: PracticeLaunch(
-                config: config,
-                source: _EmptyQuestionSource(config.mode),
+                configuration: configuration,
+                source: _EmptyQuestionSource(configuration.mode),
               ),
             ),
           ),
@@ -57,8 +57,8 @@ void main() {
 
       expect(
         find.byType(PracticeSectionSelector),
-        config.allowsSectionSelection ? findsOneWidget : findsNothing,
-        reason: config.mode.name,
+        configuration.allowsSectionSelection ? findsOneWidget : findsNothing,
+        reason: configuration.mode.name,
       );
     }
   });

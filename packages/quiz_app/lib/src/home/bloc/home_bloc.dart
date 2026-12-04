@@ -6,7 +6,7 @@ import 'package:meta/meta.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
-import '../../app/load_questions.dart';
+import '../../app/load_question_catalog.dart';
 import '../../practice/session/practice_question_policy.dart';
 
 part 'home_event.dart';

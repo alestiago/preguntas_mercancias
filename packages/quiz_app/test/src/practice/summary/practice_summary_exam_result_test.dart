@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quiz_app/src/practice/summary/exam_result_records.dart';
+import 'package:quiz_app/src/practice/summary/practice_summary_exam_result.dart';
 import 'package:quiz_app/src/practice/summary/practice_summary.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';

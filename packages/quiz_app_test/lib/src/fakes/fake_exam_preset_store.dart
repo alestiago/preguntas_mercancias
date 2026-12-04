@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
@@ -10,7 +11,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 class FakeExamPresetStore implements ExamPresetStore {
   FakeExamPresetStore({
     Iterable<ExamPreset> defaultPresets = const [],
-    this.lastUsedId,
+    this._lastUsedId,
   }) : defaultPresets = List.unmodifiable(defaultPresets);
 
   /// A store that is closed when the current test ends.
@@ -31,8 +32,15 @@ class FakeExamPresetStore implements ExamPresetStore {
   /// The saved presets, in order, once the defaults were copied.
   List<ExamPreset>? _presets;
 
-  /// The saved id of the last exam or preset started.
-  String? lastUsedId;
+  /// The saved id of the last exam or preset started. Tests may set it,
+  /// which also tells the watchers.
+  String? get lastUsedId => _lastUsedId;
+  set lastUsedId(String? id) {
+    _lastUsedId = id;
+    _emit();
+  }
+
+  String? _lastUsedId;
 
   /// When set, [loadPresets] and [watchPresets] fail with it.
   Object? loadError;
@@ -41,12 +49,14 @@ class FakeExamPresetStore implements ExamPresetStore {
   Object? writeError;
 
   int closeCallCount = 0;
-  final _controller = StreamController<ExamPresetList>.broadcast();
+
+  /// The list after each change, made on first use like [presets].
+  late final WatchedValue<ExamPresetList> _list = WatchedValue(_currentList);
 
   /// The presets, in order, copying the defaults on first use.
   List<ExamPreset> get presets => _presets ??= [...defaultPresets];
 
-  ExamPresetList get _list =>
+  ExamPresetList get _currentList =>
       ExamPresetList(presets: presets, lastUsedId: lastUsedId);
 
   @override
@@ -54,16 +64,15 @@ class FakeExamPresetStore implements ExamPresetStore {
     if (loadError case final error?) {
       throw error;
     }
-    return _list;
+    return _currentList;
   }
 
   @override
-  Stream<ExamPresetList> watchPresets() async* {
+  Stream<ExamPresetList> watchPresets() {
     if (loadError case final error?) {
-      throw error;
+      return Stream.error(error);
     }
-    yield _list;
-    yield* _controller.stream;
+    return _list.watch();
   }
 
   @override
@@ -103,7 +112,6 @@ class FakeExamPresetStore implements ExamPresetStore {
   Future<void> setLastUsedId(String id) async {
     _checkWrite();
     lastUsedId = id;
-    _emit();
   }
 
   void _checkWrite() {
@@ -112,15 +120,13 @@ class FakeExamPresetStore implements ExamPresetStore {
     }
   }
 
-  void _emit() => _controller.add(_list);
+  void _emit() => _list.value = _currentList;
 
   /// Doesn't wait for the stream to be done: the app may close the store in
   /// a widget test's fake time, and the test closes it again afterwards.
   @override
   Future<void> close() async {
     closeCallCount += 1;
-    if (!_controller.isClosed) {
-      unawaited(_controller.close());
-    }
+    unawaited(_list.close());
   }
 }

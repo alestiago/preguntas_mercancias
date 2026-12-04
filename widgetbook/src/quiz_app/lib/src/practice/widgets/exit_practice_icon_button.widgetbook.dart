@@ -14,7 +14,7 @@ final exitPracticeIconButtonComponent = WidgetbookComponent(
         builder: (context) => Center(
           child: ExitPracticeIconButton(
             onPressed: () async {
-              final choice = await showExitSimulacroDialog(context);
+              final choice = await showExitExamDialog(context);
               if (context.mounted && choice != null) {
                 showCallbackNotification(context, choice.name);
               }

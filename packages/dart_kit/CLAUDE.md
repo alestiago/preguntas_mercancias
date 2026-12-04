@@ -11,5 +11,7 @@
   `PracticeState`, `SettingsState`).
 - **`ListPage`** is the first items of a list and whether more follow. Stores
   return it for bounded, newest-first lists.
+- **`WatchedValue`** is a value whose watchers get it at once, then every
+  change. Use it instead of a broadcast controller plus a replayed value.
 
 Check: `fvm exec ../../tool/verify.sh --only dart_kit` (dart analyze, dart test).

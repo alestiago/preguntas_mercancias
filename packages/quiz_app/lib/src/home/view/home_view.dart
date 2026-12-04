@@ -5,22 +5,22 @@ import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../app/quiz_app_configuration.dart';
-import '../../exam_attempts/widgets/pending_simulacro_card.dart';
+import '../../exam_attempts/widgets/pending_exam_attempt_card.dart';
 import '../../history/history_page.dart';
 import '../../navigation/app_navigator.dart';
 import '../../practice/launch/practice_launch.dart';
 import '../../practice/practice_page.dart';
-import '../../practice/session/practice_session_config.dart';
+import '../../practice/session/practice_session_configuration.dart';
 import '../../search/question_search_page.dart';
 import '../../settings/bloc/settings_bloc.dart';
 import '../../settings/settings_page.dart';
 import '../../shared/widgets/async_state_view.dart';
-import '../../simulacro_setup/simulacro_setup_page.dart';
+import '../../exam_setup/exam_setup_page.dart';
 import '../bloc/home_bloc.dart';
 import '../widgets/home_progress_summary.dart';
 
-class QuestionHomeView extends StatelessWidget {
-  const QuestionHomeView({super.key});
+class HomeView extends StatelessWidget {
+  const HomeView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -85,7 +85,7 @@ class QuestionHomeView extends StatelessWidget {
   }
 
   void _openPractice(BuildContext context, PracticeLaunch launch) {
-    AppNavigator.push<void>(context, QuestionPracticePage(launch: launch));
+    AppNavigator.push<void>(context, PracticePage(launch: launch));
   }
 
   void _openSearch(BuildContext context, HomeData state) {
@@ -100,10 +100,7 @@ class QuestionHomeView extends StatelessWidget {
   }
 
   void _openSimulacroPractice(BuildContext context, HomeData state) {
-    AppNavigator.push<void>(
-      context,
-      SimulacroSetupPage(catalog: state.catalog),
-    );
+    AppNavigator.push<void>(context, ExamSetupPage(catalog: state.catalog));
   }
 
   void _openReviewPractice(BuildContext context, HomeData state) {
@@ -155,7 +152,7 @@ class _HomeContent extends StatelessWidget {
           AppSpacing.space28,
         ),
         children: [
-          PendingSimulacroSection(
+          PendingExamAttemptSection(
             catalog: state.catalog,
             padding: const EdgeInsets.only(bottom: AppSpacing.space28),
           ),

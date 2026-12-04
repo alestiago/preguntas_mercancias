@@ -6,14 +6,14 @@ import 'package:quiz_questions/quiz_questions.dart';
 /// Where a simulacro's rules and questions came from, saved with its result
 /// (ADR 0008).
 @immutable
-final class SimulacroOrigin extends Equatable {
-  const SimulacroOrigin({this.presetName, this.searchText});
+final class ExamOrigin extends Equatable {
+  const ExamOrigin({this.presetName, this.searchText});
 
   /// The bank's own exam, drawn from the whole bank.
-  const SimulacroOrigin.officialExam() : presetName = null, searchText = null;
+  const ExamOrigin.officialExam() : presetName = null, searchText = null;
 
   /// The origin of a saved result.
-  SimulacroOrigin.ofResult(ExamResultSettings settings)
+  ExamOrigin.ofResult(ExamResultSettings settings)
     : presetName = settings.presetName,
       searchText = settings.searchText;
 

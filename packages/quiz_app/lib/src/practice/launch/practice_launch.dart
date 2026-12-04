@@ -2,31 +2,31 @@ import 'package:meta/meta.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
-import '../session/practice_session_config.dart';
+import '../session/practice_session_configuration.dart';
 import '../session/session_question_source.dart';
-import 'simulacro_origin.dart';
+import 'exam_origin.dart';
 
 const practiceLaunchFactory = PracticeLaunchFactory();
 
 @immutable
 final class PracticeLaunch {
   PracticeLaunch({
-    required this.config,
+    required this.configuration,
     required this.source,
     this.resumedAttempt,
   }) {
-    if (config.mode != source.mode) {
+    if (configuration.mode != source.mode) {
       throw ArgumentError(
-        'The ${config.mode.name} configuration requires a matching question '
+        'The ${configuration.mode.name} configuration requires a matching question '
         'source, but received ${source.mode.name}.',
       );
     }
-    if (resumedAttempt != null && config.mode != PracticeMode.simulacro) {
+    if (resumedAttempt != null && configuration.mode != PracticeMode.exam) {
       throw ArgumentError('Only a simulacro can continue a saved attempt.');
     }
   }
 
-  final PracticeSessionConfig config;
+  final PracticeSessionConfiguration configuration;
   final SessionQuestionSource source;
 
   /// The paused simulacro this launch continues, or null for a new session
@@ -44,7 +44,7 @@ final class PracticeLaunchFactory {
   }) {
     return _catalogLaunch(
       catalog: catalog,
-      config: PracticeSessionConfig.standard(
+      configuration: PracticeSessionConfiguration.standard(
         initialSection: initialSection,
         shuffleAnswers: shuffleAnswers,
       ),
@@ -58,7 +58,7 @@ final class PracticeLaunchFactory {
   }) {
     return _catalogLaunch(
       catalog: catalog,
-      config: PracticeSessionConfig.review(
+      configuration: PracticeSessionConfiguration.review(
         initialSection: initialSection,
         shuffleAnswers: shuffleAnswers,
       ),
@@ -73,7 +73,7 @@ final class PracticeLaunchFactory {
   }) {
     return _catalogLaunch(
       catalog: catalog,
-      config: PracticeSessionConfig.pending(
+      configuration: PracticeSessionConfiguration.pending(
         initialSection: initialSection,
         shuffleAnswers: shuffleAnswers,
         options: options,
@@ -81,15 +81,15 @@ final class PracticeLaunchFactory {
     );
   }
 
-  PracticeLaunch simulacro({
+  PracticeLaunch exam({
     required ExamSpecification exam,
     required Iterable<Question> questions,
     required bool shuffleAnswers,
-    SimulacroOrigin origin = const SimulacroOrigin.officialExam(),
+    ExamOrigin origin = const ExamOrigin.officialExam(),
   }) {
-    const mode = PracticeMode.simulacro;
+    const mode = PracticeMode.exam;
     return PracticeLaunch(
-      config: PracticeSessionConfig.simulacro(
+      configuration: PracticeSessionConfiguration.exam(
         exam: exam,
         origin: origin,
         shuffleAnswers: shuffleAnswers,
@@ -100,7 +100,7 @@ final class PracticeLaunchFactory {
 
   /// Continues the paused simulacro [attempt] of [exam] (ADR 0009), with the
   /// questions still in [catalog]. Null when none of them is.
-  PracticeLaunch? resumedSimulacro({
+  PracticeLaunch? resumedExam({
     required ExamAttemptRecord attempt,
     required ExamSpecification exam,
     required QuestionCatalog catalog,
@@ -113,11 +113,11 @@ final class PracticeLaunchFactory {
     if (questions.isEmpty) {
       return null;
     }
-    const mode = PracticeMode.simulacro;
+    const mode = PracticeMode.exam;
     return PracticeLaunch(
-      config: PracticeSessionConfig.simulacro(
+      configuration: PracticeSessionConfiguration.exam(
         exam: exam,
-        origin: SimulacroOrigin.ofResult(attempt.settings),
+        origin: ExamOrigin.ofResult(attempt.settings),
         shuffleAnswers: shuffleAnswers,
       ),
       source: FixedSessionQuestionSource(questions: questions, mode: mode),
@@ -133,7 +133,7 @@ final class PracticeLaunchFactory {
   }) {
     const mode = PracticeMode.mistakeReview;
     return PracticeLaunch(
-      config: PracticeSessionConfig.mistakeReview(
+      configuration: PracticeSessionConfiguration.mistakeReview(
         shuffleAnswers: shuffleAnswers,
       ),
       source: FixedSessionQuestionSource(questions: questions, mode: mode),
@@ -146,7 +146,7 @@ final class PracticeLaunchFactory {
   }) {
     const mode = PracticeMode.singleQuestion;
     return PracticeLaunch(
-      config: PracticeSessionConfig.singleQuestion(
+      configuration: PracticeSessionConfiguration.singleQuestion(
         shuffleAnswers: shuffleAnswers,
       ),
       source: FixedSessionQuestionSource(questions: [question], mode: mode),
@@ -155,11 +155,14 @@ final class PracticeLaunchFactory {
 
   PracticeLaunch _catalogLaunch({
     required QuestionCatalog catalog,
-    required PracticeSessionConfig config,
+    required PracticeSessionConfiguration configuration,
   }) {
     return PracticeLaunch(
-      config: config,
-      source: CatalogSessionQuestionSource(catalog: catalog, mode: config.mode),
+      configuration: configuration,
+      source: CatalogSessionQuestionSource(
+        catalog: catalog,
+        mode: configuration.mode,
+      ),
     );
   }
 }

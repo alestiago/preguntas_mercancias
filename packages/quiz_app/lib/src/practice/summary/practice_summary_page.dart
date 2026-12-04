@@ -9,7 +9,7 @@ import '../../navigation/app_navigator.dart';
 import '../../settings/bloc/settings_bloc.dart';
 import '../../shared/format_elapsed_time.dart';
 import '../launch/practice_launch.dart';
-import '../launch/simulacro_origin.dart';
+import '../launch/exam_origin.dart';
 import '../practice_page.dart';
 import '../session/practice_question_policy.dart' show SessionQuestionStatus;
 import '../widgets/session_question_status_badge.dart';
@@ -23,7 +23,7 @@ class PracticeSummaryPage extends StatelessWidget {
     required this.summary,
     required this.returnDestination,
     this.exam,
-    this.origin = const SimulacroOrigin.officialExam(),
+    this.origin = const ExamOrigin.officialExam(),
   });
 
   final PracticeSummary summary;
@@ -35,7 +35,7 @@ class PracticeSummaryPage extends StatelessWidget {
   final ExamSpecification? exam;
 
   /// Where [exam]'s rules and questions came from. A retake keeps it.
-  final SimulacroOrigin origin;
+  final ExamOrigin origin;
 
   /// The questions still in the bank, in the order they were asked.
   List<Question> get _questionsInBank => [
@@ -130,7 +130,7 @@ class PracticeSummaryPage extends StatelessWidget {
   void _reviewMistakes(BuildContext context) {
     AppNavigator.push<void>(
       context,
-      QuestionPracticePage(
+      PracticePage(
         launch: practiceLaunchFactory.mistakeReview(
           questions: _mistakesInBank,
           shuffleAnswers: _shuffleAnswers(context),
@@ -148,8 +148,8 @@ class PracticeSummaryPage extends StatelessWidget {
     }
     await AppNavigator.replace<void, void>(
       context,
-      QuestionPracticePage(
-        launch: practiceLaunchFactory.simulacro(
+      PracticePage(
+        launch: practiceLaunchFactory.exam(
           exam: exam,
           origin: origin,
           questions: _questionsInBank,

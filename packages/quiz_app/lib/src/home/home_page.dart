@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 
-import '../app/load_questions.dart';
+import '../app/load_question_catalog.dart';
 import 'bloc/home_bloc.dart';
-import 'view/question_home_view.dart';
+import 'view/home_view.dart';
 
-class QuestionHomePage extends StatelessWidget {
-  const QuestionHomePage({super.key, required this.loadQuestionCatalog});
+class HomePage extends StatelessWidget {
+  const HomePage({super.key, required this.loadQuestionCatalog});
 
   final LoadQuestionCatalog loadQuestionCatalog;
 
@@ -18,7 +18,7 @@ class QuestionHomePage extends StatelessWidget {
         loadQuestionCatalog: loadQuestionCatalog,
         questionProgressStore: context.read<QuestionProgressStore>(),
       )..add(const HomeStarted()),
-      child: const QuestionHomeView(),
+      child: const HomeView(),
     );
   }
 }

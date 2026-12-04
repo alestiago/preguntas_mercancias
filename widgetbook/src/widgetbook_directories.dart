@@ -8,7 +8,7 @@ import 'quiz_app/lib/src/history/widgets/answer_history_list.widgetbook.dart';
 import 'quiz_app/lib/src/home/widgets/home_progress_summary.widgetbook.dart';
 import 'quiz_app/lib/src/onboarding/view/onboarding_view.widgetbook.dart';
 import 'quiz_app/lib/src/practice/widgets/answer_feedback.widgetbook.dart';
-import 'quiz_app/lib/src/practice/widgets/exit_practice_button.widgetbook.dart';
+import 'quiz_app/lib/src/practice/widgets/exit_practice_icon_button.widgetbook.dart';
 import 'quiz_app/lib/src/practice/widgets/practice_progress_divider.widgetbook.dart';
 import 'quiz_app/lib/src/practice/widgets/practice_question_header.widgetbook.dart';
 import 'quiz_app/lib/src/practice/widgets/practice_question_panel.widgetbook.dart';

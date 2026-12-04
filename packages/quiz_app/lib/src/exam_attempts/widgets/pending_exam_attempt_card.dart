@@ -13,8 +13,8 @@ import '../exam_attempt_actions.dart';
 
 /// The simulacro in progress, if any, with "Continuar" and "Descartar"
 /// (ADR 0009). Shows nothing when there is none.
-class PendingSimulacroSection extends StatelessWidget {
-  const PendingSimulacroSection({
+class PendingExamAttemptSection extends StatelessWidget {
+  const PendingExamAttemptSection({
     super.key,
     required this.catalog,
     this.title,
@@ -70,7 +70,7 @@ class PendingSimulacroSection extends StatelessWidget {
                       ),
                     ),
                   ),
-                PendingSimulacroCard(
+                PendingExamAttemptCard(
                   attempt: attempt,
                   onResume: () => resumeExamAttempt(
                     context,
@@ -91,8 +91,8 @@ class PendingSimulacroSection extends StatelessWidget {
 }
 
 /// A simulacro in progress: what it is, how far it got and its time.
-class PendingSimulacroCard extends StatelessWidget {
-  const PendingSimulacroCard({
+class PendingExamAttemptCard extends StatelessWidget {
+  const PendingExamAttemptCard({
     super.key,
     required this.attempt,
     required this.onResume,

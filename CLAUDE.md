@@ -57,7 +57,7 @@ the ADR (or add a new one) and its tests in the same change.
 
 - Review retries stay open until answered correctly. See [ADR 0001](docs/decisions/0001-review-retry-semantics.md).
 - Mastery is "ever correct" and sticky. See [ADR 0002](docs/decisions/0002-ever-correct-progress.md).
-- Completion comes from `PracticeSessionConfig`. Never add boolean mode flags. See [ADR 0003](docs/decisions/0003-session-completion.md).
+- Completion comes from `PracticeSessionConfiguration`. Never add boolean mode flags. See [ADR 0003](docs/decisions/0003-session-completion.md).
 - Every schema change needs a forward migration and a migration test. See [ADR 0004](docs/decisions/0004-persistence-versioning.md).
 - `quiz_*` packages are shared and never depend on `pm_*` or `scs_*` ones, which belong to one product. See [ADR 0005](docs/decisions/0005-question-domain-boundaries.md).
 - Features never ask which app they are in. What differs goes in `QuizAppConfiguration`, and exam rules in `ExamSpecification`. See [ADR 0007](docs/decisions/0007-one-app-many-products.md).

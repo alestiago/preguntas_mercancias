@@ -37,12 +37,12 @@ final class PendingBatchExhausted extends PendingBatchState {
 sealed class PracticeState extends Equatable {
   const PracticeState({
     required this.selectedSection,
-    required this.session,
+    required this.configuration,
     this.progressSnapshot = const QuestionProgressSnapshot.empty(),
   });
 
   final String? selectedSection;
-  final PracticeSessionConfig session;
+  final PracticeSessionConfiguration configuration;
   final QuestionProgressSnapshot progressSnapshot;
 
   SessionAnswers get answers => const SessionAnswers.empty();
@@ -53,10 +53,10 @@ sealed class PracticeState extends Equatable {
 
   int get totalAttemptCount => answers.totalAttemptCount;
 
-  PracticeMode get mode => session.mode;
+  PracticeMode get mode => configuration.mode;
 
   bool get isQuestionDrawerNavigationEnabled =>
-      this is PracticeLoaded && session.allowsQuestionNavigation;
+      this is PracticeLoaded && configuration.allowsQuestionNavigation;
 
   PracticeExitPolicy get exitPolicy {
     final state = this;
@@ -66,20 +66,20 @@ sealed class PracticeState extends Equatable {
     if (state.isRecordingAnswer) {
       return PracticeExitPolicy.blocked;
     }
-    if (session.confirmsExitAfterAnswer && state.answers.hasSelections) {
+    if (configuration.confirmsExitAfterAnswer && state.answers.hasSelections) {
       return PracticeExitPolicy.confirm;
     }
     return PracticeExitPolicy.allow;
   }
 
   @override
-  List<Object?> get props => [selectedSection, session, progressSnapshot];
+  List<Object?> get props => [selectedSection, configuration, progressSnapshot];
 }
 
 final class PracticeLoading extends PracticeState {
   const PracticeLoading({
     required super.selectedSection,
-    required super.session,
+    required super.configuration,
   });
 
   @override
@@ -89,7 +89,7 @@ final class PracticeLoading extends PracticeState {
 final class PracticeLoadFailure extends PracticeState {
   const PracticeLoadFailure({
     required super.selectedSection,
-    required super.session,
+    required super.configuration,
     required this.error,
   });
 
@@ -102,7 +102,7 @@ final class PracticeLoadFailure extends PracticeState {
 final class PracticeLoaded extends PracticeState {
   const PracticeLoaded({
     required super.selectedSection,
-    required super.session,
+    required super.configuration,
     required this.practiceSession,
     this.isRecordingAnswer = false,
     this.pendingBatchState = const PendingBatchExhausted(),
@@ -154,9 +154,11 @@ final class PracticeLoaded extends PracticeState {
 
   bool get isLastQuestion => currentIndex == questions.length - 1;
 
-  PracticeCompletionPolicy get completionPolicy => session.completionPolicy;
+  PracticeCompletionPolicy get completionPolicy =>
+      configuration.completionPolicy;
 
-  bool get isFilteredPracticeMode => session.usesFilteredQuestionEligibility;
+  bool get isFilteredPracticeMode =>
+      configuration.usesFilteredQuestionEligibility;
 
   List<Question> get remainingFilteredQuestions {
     if (!isFilteredPracticeMode) {
@@ -175,12 +177,12 @@ final class PracticeLoaded extends PracticeState {
     if (!isFilteredPracticeMode || remainingFilteredQuestions.isNotEmpty) {
       return false;
     }
-    return session.pendingOptions == null ||
+    return configuration.pendingOptions == null ||
         pendingBatchState is PendingBatchExhausted;
   }
 
   bool get isAwaitingPendingBatch =>
-      session.pendingOptions != null &&
+      configuration.pendingOptions != null &&
       remainingFilteredQuestions.isEmpty &&
       pendingBatchState is! PendingBatchExhausted;
 
@@ -233,7 +235,7 @@ final class PracticeLoaded extends PracticeState {
   }) {
     return PracticeLoaded(
       selectedSection: selectedSection,
-      session: session,
+      configuration: configuration,
       practiceSession: practiceSession ?? this.practiceSession,
       isRecordingAnswer: isRecordingAnswer ?? this.isRecordingAnswer,
       pendingBatchState: pendingBatchState ?? this.pendingBatchState,

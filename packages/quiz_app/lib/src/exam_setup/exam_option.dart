@@ -4,8 +4,8 @@ import 'package:quiz_questions/quiz_questions.dart';
 
 /// One choice of the simulacro setup screen.
 @immutable
-sealed class SimulacroOption extends Equatable {
-  const SimulacroOption({required this.isAvailable});
+sealed class ExamOption extends Equatable {
+  const ExamOption({required this.isAvailable});
 
   /// Identifies the choice, and is saved as the last one used.
   String get id;
@@ -24,7 +24,7 @@ sealed class SimulacroOption extends Equatable {
 }
 
 /// The bank's own exam, which users can't change.
-final class OfficialExamOption extends SimulacroOption {
+final class OfficialExamOption extends ExamOption {
   const OfficialExamOption(this.exam, {required super.isAvailable});
 
   @override
@@ -44,7 +44,7 @@ final class OfficialExamOption extends SimulacroOption {
 }
 
 /// A preset the user saved.
-final class PresetOption extends SimulacroOption {
+final class PresetOption extends ExamOption {
   const PresetOption(this.preset, {required super.isAvailable});
 
   final ExamPreset preset;
@@ -67,7 +67,7 @@ final class PresetOption extends SimulacroOption {
 
 /// Every question a search matched, in random order, with the other rules of
 /// the bank's exam.
-final class AllMatchesOption extends SimulacroOption {
+final class AllMatchesOption extends ExamOption {
   const AllMatchesOption({required this.officialExam, required this.matchCount})
     : super(isAvailable: matchCount > 0);
 

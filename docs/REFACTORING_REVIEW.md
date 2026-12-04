@@ -133,7 +133,7 @@ Represent save status and recoverable failures in state. Distinguish “answer n
 
 ### R04 — Replace mode booleans with typed session configuration
 
-**Evidence:** [QuestionPracticePage](../packages/quiz_app/lib/src/practice/practice_page.dart), constructor at line 16; [PracticeBloc](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart), constructor; [PracticeState](../packages/quiz_app/lib/src/practice/bloc/practice_state.dart); [history launch](../packages/quiz_app/lib/src/history/history_page.dart), line 39.
+**Evidence:** [PracticePage](../packages/quiz_app/lib/src/practice/practice_page.dart), constructor at line 16; [PracticeBloc](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart), constructor; [PracticeState](../packages/quiz_app/lib/src/practice/bloc/practice_state.dart); [history launch](../packages/quiz_app/lib/src/history/history_page.dart), line 39.
 
 `isReviewMode`, `isPendingMode`, and `isSimulacroMode` are propagated through pages, BLoCs, and states. Exclusivity is only asserted in the BLoC constructor. History reuses `isSimulacroMode: true` for one-question practice and leaves `shuffleAnswers` at its default, while home explicitly reads settings.
 
@@ -172,7 +172,7 @@ Return a named batch result containing questions and `hasMore` or an equivalent 
 
 ### R07 — Centralize navigation, completion, and exit policies
 
-**Evidence:** [home navigation](../packages/quiz_app/lib/src/home/home_page.dart), `_openPractice`; [practice navigation](../packages/quiz_app/lib/src/practice/practice_page.dart), `PopScope` at line 90 and `_finishSimulacro` at line 167; [footer decisions](../packages/quiz_app/lib/src/practice/widgets/practice_session_footer.dart); [exit button](../packages/quiz_app/lib/src/practice/widgets/exit_practice_button.dart); [summary navigation](../packages/quiz_app/lib/src/practice/summary/practice_summary_page.dart).
+**Evidence:** [home navigation](../packages/quiz_app/lib/src/home/home_page.dart), `_openPractice`; [practice navigation](../packages/quiz_app/lib/src/practice/practice_page.dart), `PopScope` at line 90 and `_finishSimulacro` at line 167; [footer decisions](../packages/quiz_app/lib/src/practice/widgets/practice_session_footer.dart); [exit button](../packages/quiz_app/lib/src/practice/widgets/exit_practice_icon_button.dart); [summary navigation](../packages/quiz_app/lib/src/practice/summary/practice_summary_page.dart).
 
 The footer and BLoC independently calculate terminal actions. The footer permits finishing when the last question is answered even if earlier questions were skipped, while `PracticeSummary` documentation says every question is answered. The custom exit button confirms leaving an answered exam, but `PopScope` only blocks while saving; it does not apply the same confirmation to system back. A history-launched summary's “back to home” action simply pops to history.
 
@@ -182,7 +182,7 @@ Have session state expose the available primary action and a completion policy. 
 
 ### R08 — Use one session clock and elapsed-time formatter
 
-**Evidence:** [app-bar timer](../packages/quiz_app/lib/src/practice/widgets/practice_page_app_bar.dart), `_SimulacroElapsedTimerState` at line 96; [practice page](../packages/quiz_app/lib/src/practice/practice_page.dart), `_startedAt` at line 77; [summary formatter](../packages/quiz_app/lib/src/practice/summary/practice_summary_page.dart), line 141.
+**Evidence:** [app-bar timer](../packages/quiz_app/lib/src/practice/widgets/practice_page_app_bar.dart), `_ExamElapsedTimerState` at line 96; [practice page](../packages/quiz_app/lib/src/practice/practice_page.dart), `_startedAt` at line 77; [summary formatter](../packages/quiz_app/lib/src/practice/summary/practice_summary_page.dart), line 141.
 
 The visible timer counts periodic callbacks. The summary independently subtracts two wall-clock timestamps. These can disagree after delayed callbacks, backgrounding, or system-clock changes. The same duration formatting logic exists in two files.
 
@@ -214,7 +214,7 @@ Specify whether each watch API emits the current value, how errors are surfaced,
 
 ### R11 — Consolidate dependency creation and resource ownership
 
-**Evidence:** [PreguntasMercanciasApp](../apps/pm_app/lib/main.dart), providers; [PracticeBloc](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart), optional store and `_ownsQuestionProgressStore`; [QuestionHomePage](../packages/quiz_app/lib/src/home/home_page.dart), provider fallback.
+**Evidence:** [PreguntasMercanciasApp](../apps/pm_app/lib/main.dart), providers; [PracticeBloc](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart), optional store and `_ownsQuestionProgressStore`; [HomePage](../packages/quiz_app/lib/src/home/home_page.dart), provider fallback.
 
 App startup already owns default stores, but `PracticeBloc` can also create its own production database. Depending on the entry path, dependencies come from parameters, providers, or internal defaults. Ownership flags spread lifecycle knowledge into business logic.
 
@@ -274,7 +274,7 @@ Extract a small immutable answer presentation/order model or a named question tr
 
 ### R17 — Add a reusable catalog and validated section metadata
 
-**Evidence:** [loadQuestionsFromBank](../packages/quiz_app/lib/src/app/load_questions.dart); [QuestionBankLoader](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart), sections/path map and `loadSection`; [home state getters](../packages/quiz_app/lib/src/home/bloc/home_state.dart); [simulacro sampling](../packages/quiz_questions/lib/src/exams/draw_exam_questions.dart); [compiler section list](../packages/pm_questions_bank/tools/compile_question_assets.dart), line 8.
+**Evidence:** [loadQuestionsFromBank](../packages/quiz_app/lib/src/app/load_question_catalog.dart); [QuestionBankLoader](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart), sections/path map and `loadSection`; [home state getters](../packages/quiz_app/lib/src/home/bloc/home_state.dart); [simulacro sampling](../packages/quiz_questions/lib/src/exams/draw_exam_questions.dart); [compiler section list](../packages/pm_questions_bank/tools/compile_question_assets.dart), line 8.
 
 The loader recreates decoded/validated models on each load; a new loader is constructed by the default callback. Flutter's string caching does not cache these domain objects. Home/history also recreate indices. Sections are independently listed in the loader, asset-path map, and compiler, and sampling derives supported sections from the Flutter loader.
 

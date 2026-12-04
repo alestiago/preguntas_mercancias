@@ -28,7 +28,7 @@ Future<void> resumeExamAttempt(
   PracticeSummaryReturnDestination summaryReturnDestination =
       PracticeSummaryReturnDestination.home,
 }) async {
-  final launch = practiceLaunchFactory.resumedSimulacro(
+  final launch = practiceLaunchFactory.resumedExam(
     attempt: attempt,
     exam: examFollowing(
       context.read<QuizAppConfiguration>(),
@@ -45,7 +45,7 @@ Future<void> resumeExamAttempt(
     messenger.showSnackBar(SnackBar(content: Text(message)));
     return;
   }
-  final page = QuestionPracticePage(
+  final page = PracticePage(
     launch: launch,
     summaryReturnDestination: summaryReturnDestination,
   );

@@ -8,10 +8,10 @@ import 'package:quiz_app/src/practice/bloc/practice_bloc.dart';
 import 'package:quiz_app/src/practice/launch/practice_launch.dart';
 import 'package:quiz_app/src/practice/session/practice_session.dart';
 import 'package:quiz_app/src/practice/session/practice_session_clock.dart';
-import 'package:quiz_app/src/practice/session/practice_session_config.dart';
+import 'package:quiz_app/src/practice/session/practice_session_configuration.dart';
 import 'package:quiz_app/src/practice/summary/practice_summary.dart';
 import 'package:quiz_app/src/practice/session/session_question_source.dart';
-import 'package:quiz_app/src/practice/launch/simulacro_origin.dart';
+import 'package:quiz_app/src/practice/launch/exam_origin.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
@@ -106,7 +106,9 @@ void main() {
         loadQuestions: (_) async => [buildQuestions().first],
         questionProgressStore: progressStore,
         answerShuffleRandom: Random(1),
-        session: const PracticeSessionConfig.standard(shuffleAnswers: false),
+        configuration: const PracticeSessionConfiguration.standard(
+          shuffleAnswers: false,
+        ),
       );
       addTearDown(bloc.close);
 
@@ -430,7 +432,7 @@ void main() {
         final bloc = _buildPracticeBloc(
           loadQuestions: (_) async => [buildQuestions().first],
           questionProgressStore: progressStore,
-          session: const PracticeSessionConfig.mistakeReview(),
+          configuration: const PracticeSessionConfiguration.mistakeReview(),
         );
         addTearDown(bloc.close);
         Future<PracticeLoaded> next(bool Function(PracticeLoaded) test) async {
@@ -479,13 +481,13 @@ void main() {
       tearDown(() => noOpProgressStore.close());
 
       PracticeBloc build({
-        PracticeSessionConfig session = _simulacro,
+        PracticeSessionConfiguration configuration = _simulacro,
         FakeQuestionProgressStore? store,
       }) {
         return _buildPracticeBloc(
           loadQuestions: (_) async => buildQuestions(),
           questionProgressStore: store ?? noOpProgressStore,
-          session: session,
+          configuration: configuration,
           sessionClock: sessionClock,
           now: () => _simulacroStartedAt,
         );
@@ -494,13 +496,13 @@ void main() {
       blocTest<PracticeBloc, PracticeState>(
         'saves a copy of the settings of a preset drawn from a search',
         build: () => build(
-          session: const PracticeSessionConfig.simulacro(
+          configuration: const PracticeSessionConfiguration.exam(
             exam: ExamSpecification(
               id: 'quick',
               questionCount: 10,
               feedback: ImmediateExamFeedback(),
             ),
-            origin: SimulacroOrigin(
+            origin: ExamOrigin(
               presetName: 'Repaso rápido',
               searchText: 'frenos',
             ),
@@ -584,13 +586,15 @@ void main() {
 
       test('tags simulacro answers with the session id, only there', () async {
         final simulacro = build();
-        final practice = build(session: const PracticeSessionConfig.standard());
+        final practice = build(
+          configuration: const PracticeSessionConfiguration.standard(),
+        );
         addTearDown(simulacro.close);
         addTearDown(practice.close);
 
         for (final bloc in [simulacro, practice]) {
           bloc
-            ..emit(_unansweredPracticeState(session: bloc.session))
+            ..emit(_unansweredPracticeState(configuration: bloc.configuration))
             ..add(const AnswerPressed(QuestionOption.b));
           await bloc.stream.firstWhere(
             (state) => state is PracticeLoaded && !state.isRecordingAnswer,
@@ -656,18 +660,21 @@ void main() {
       blocTest<PracticeBloc, PracticeState>(
         'ignores a finish request before the last question is answered',
         build: build,
-        seed: () =>
-            _unansweredPracticeState(currentIndex: 1, session: _simulacro),
+        seed: () => _unansweredPracticeState(
+          currentIndex: 1,
+          configuration: _simulacro,
+        ),
         act: (bloc) => bloc.add(const PracticeFinishRequested()),
         expect: () => <PracticeState>[],
       );
 
       blocTest<PracticeBloc, PracticeState>(
         'ignores a finish request from a session without a summary',
-        build: () =>
-            build(session: const PracticeSessionConfig.singleQuestion()),
+        build: () => build(
+          configuration: const PracticeSessionConfiguration.singleQuestion(),
+        ),
         seed: () => _answeredLastQuestionState(
-          session: const PracticeSessionConfig.singleQuestion(),
+          configuration: const PracticeSessionConfiguration.singleQuestion(),
         ),
         act: (bloc) => bloc.add(const PracticeFinishRequested()),
         expect: () => <PracticeState>[],
@@ -694,7 +701,7 @@ void main() {
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) async => buildQuestions(),
         questionProgressStore: progressStore,
-        session: const PracticeSessionConfig.simulacro(exam: testExam),
+        configuration: const PracticeSessionConfiguration.exam(exam: testExam),
       );
       addTearDown(bloc.close);
 
@@ -782,11 +789,11 @@ void main() {
       build: () => _buildPracticeBloc(
         loadQuestions: (_) async => buildQuestions(),
         questionProgressStore: noOpProgressStore,
-        session: const PracticeSessionConfig.simulacro(exam: testExam),
+        configuration: const PracticeSessionConfiguration.exam(exam: testExam),
       ),
       seed: () => _unansweredPracticeState(
         currentIndex: 1,
-        session: const PracticeSessionConfig.simulacro(exam: testExam),
+        configuration: const PracticeSessionConfiguration.exam(exam: testExam),
       ),
       act: (bloc) => bloc.add(const NextQuestionPressed()),
       expect: () => <PracticeState>[],
@@ -816,7 +823,7 @@ void main() {
         final bloc = _buildPracticeBloc(
           loadQuestions: (_) async => buildQuestions(),
           questionProgressStore: progressStore,
-          session: const PracticeSessionConfig.review(),
+          configuration: const PracticeSessionConfiguration.review(),
         );
         addTearDown(bloc.close);
 
@@ -906,7 +913,7 @@ void main() {
         final bloc = _buildPracticeBloc(
           loadQuestions: (_) async => [buildQuestions().first],
           questionProgressStore: progressStore,
-          session: const PracticeSessionConfig.review(),
+          configuration: const PracticeSessionConfiguration.review(),
         );
         addTearDown(bloc.close);
 
@@ -971,7 +978,7 @@ void main() {
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) async => buildQuestions(),
         questionProgressStore: progressStore,
-        session: PracticeSessionConfig.pending(),
+        configuration: PracticeSessionConfiguration.pending(),
       );
       addTearDown(bloc.close);
 
@@ -1041,7 +1048,7 @@ void main() {
           return PendingQuestionBatch(questions: batch, hasMore: false);
         },
         questionProgressStore: progressStore,
-        session: PracticeSessionConfig.pending(),
+        configuration: PracticeSessionConfiguration.pending(),
       );
       addTearDown(bloc.close);
 
@@ -1110,7 +1117,7 @@ void main() {
         loadMoreQuestions: (_, _, _) async =>
             PendingQuestionBatch(questions: questions.skip(1), hasMore: false),
         questionProgressStore: progressStore,
-        session: PracticeSessionConfig.pending(
+        configuration: PracticeSessionConfiguration.pending(
           options: PendingPracticeOptions(batchSize: 10),
           shuffleAnswers: false,
         ),
@@ -1138,7 +1145,9 @@ void main() {
         loadMoreQuestions: (_, _, _) async =>
             PendingQuestionBatch(questions: const [], hasMore: false),
         questionProgressStore: progressStore,
-        session: PracticeSessionConfig.pending(shuffleAnswers: false),
+        configuration: PracticeSessionConfiguration.pending(
+          shuffleAnswers: false,
+        ),
       );
       addTearDown(bloc.close);
 
@@ -1192,7 +1201,9 @@ void main() {
           return initialBatch.future;
         },
         questionProgressStore: progressStore,
-        session: PracticeSessionConfig.pending(shuffleAnswers: false),
+        configuration: PracticeSessionConfiguration.pending(
+          shuffleAnswers: false,
+        ),
       );
       addTearDown(bloc.close);
 
@@ -1226,7 +1237,9 @@ void main() {
         loadMoreQuestions: (_, _, _) async =>
             PendingQuestionBatch(questions: questions, hasMore: false),
         questionProgressStore: progressStore,
-        session: PracticeSessionConfig.pending(shuffleAnswers: false),
+        configuration: PracticeSessionConfiguration.pending(
+          shuffleAnswers: false,
+        ),
       );
       addTearDown(bloc.close);
 
@@ -1254,7 +1267,9 @@ void main() {
         loadMoreQuestions: (_, _, _) async =>
             SessionQuestionBatch(questions: [question], hasMore: true),
         questionProgressStore: progressStore,
-        session: PracticeSessionConfig.pending(shuffleAnswers: false),
+        configuration: PracticeSessionConfiguration.pending(
+          shuffleAnswers: false,
+        ),
       );
       addTearDown(bloc.close);
 
@@ -1292,7 +1307,9 @@ void main() {
             );
           },
           questionProgressStore: progressStore,
-          session: PracticeSessionConfig.pending(shuffleAnswers: false),
+          configuration: PracticeSessionConfiguration.pending(
+            shuffleAnswers: false,
+          ),
         );
         addTearDown(bloc.close);
 
@@ -1340,7 +1357,7 @@ void main() {
             return completer.future;
           },
           questionProgressStore: progressStore,
-          session: PracticeSessionConfig.pending(
+          configuration: PracticeSessionConfiguration.pending(
             initialSection: '1A',
             shuffleAnswers: false,
           ),
@@ -1388,7 +1405,9 @@ void main() {
           return completer.future;
         },
         questionProgressStore: progressStore,
-        session: const PracticeSessionConfig.standard(initialSection: null),
+        configuration: const PracticeSessionConfiguration.standard(
+          initialSection: null,
+        ),
       );
       addTearDown(bloc.close);
 
@@ -1420,7 +1439,9 @@ void main() {
         final bloc = _buildPracticeBloc(
           loadQuestions: loadReviewQuestions,
           questionProgressStore: progressStore,
-          session: const PracticeSessionConfig.standard(shuffleAnswers: false),
+          configuration: const PracticeSessionConfiguration.standard(
+            shuffleAnswers: false,
+          ),
         );
         addTearDown(bloc.close);
 
@@ -1474,7 +1495,9 @@ void main() {
             return refill.future;
           },
           questionProgressStore: progressStore,
-          session: PracticeSessionConfig.pending(shuffleAnswers: false),
+          configuration: PracticeSessionConfiguration.pending(
+            shuffleAnswers: false,
+          ),
         );
         addTearDown(bloc.close);
 
@@ -1572,16 +1595,17 @@ PracticeBloc _buildPracticeBloc({
   required _LoadQuestions loadQuestions,
   _LoadMoreQuestions? loadMoreQuestions,
   required QuestionProgressStore questionProgressStore,
-  PracticeSessionConfig session = const PracticeSessionConfig.standard(),
+  PracticeSessionConfiguration configuration =
+      const PracticeSessionConfiguration.standard(),
   PracticeSessionClock? sessionClock,
   DateTime Function()? now,
   Random? answerShuffleRandom,
 }) {
   return PracticeBloc(
     launch: PracticeLaunch(
-      config: session,
+      configuration: configuration,
       source: _CallbackSessionQuestionSource(
-        mode: session.mode,
+        mode: configuration.mode,
         loadQuestions: loadQuestions,
         loadMoreQuestions: loadMoreQuestions,
       ),
@@ -1636,11 +1660,12 @@ Future<PracticeState> _waitForPracticeState(
 
 PracticeLoaded _unansweredPracticeState({
   int currentIndex = 0,
-  PracticeSessionConfig session = const PracticeSessionConfig.standard(),
+  PracticeSessionConfiguration configuration =
+      const PracticeSessionConfiguration.standard(),
 }) {
   return PracticeLoaded(
     selectedSection: '1A',
-    session: session,
+    configuration: configuration,
     practiceSession: PracticeSession.fromQuestions(
       questions: buildQuestions(),
       currentIndex: currentIndex,
@@ -1648,7 +1673,7 @@ PracticeLoaded _unansweredPracticeState({
   );
 }
 
-const _simulacro = PracticeSessionConfig.simulacro(exam: testExam);
+const _simulacro = PracticeSessionConfiguration.exam(exam: testExam);
 
 final _simulacroStartedAt = DateTime(2026, 12, 2, 18);
 
@@ -1664,9 +1689,12 @@ final class _FailingExamResultStore extends FakeQuestionProgressStore {
 
 /// The second and last question answered correctly, the first one skipped.
 PracticeLoaded _answeredLastQuestionState({
-  PracticeSessionConfig session = _simulacro,
+  PracticeSessionConfiguration configuration = _simulacro,
 }) {
-  final state = _unansweredPracticeState(currentIndex: 1, session: session);
+  final state = _unansweredPracticeState(
+    currentIndex: 1,
+    configuration: configuration,
+  );
   return state.copyWith(
     practiceSession: state.practiceSession.recordSelection(QuestionOption.a),
   );

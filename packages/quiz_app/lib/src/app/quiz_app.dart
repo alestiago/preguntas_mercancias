@@ -53,7 +53,7 @@ final class QuizApp extends StatelessWidget {
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: OnboardingGate(
-            home: QuestionHomePage(
+            home: HomePage(
               loadQuestionCatalog: dependencies.loadQuestionCatalog,
             ),
           ),

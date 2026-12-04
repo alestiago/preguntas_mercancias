@@ -43,8 +43,8 @@ edited or deleted after a result is saved.
   the search found are disabled, and "Todas las coincidencias" is offered.
 - **One editor.** The preset editor is the same page from settings and from
   the setup screen.
-- The practice session needs no new mode: `PracticeSessionConfig.simulacro`
-  takes the exam built from the preset, and a `SimulacroOrigin` (preset name
+- The practice session needs no new mode: `PracticeSessionConfiguration.simulacro`
+  takes the exam built from the preset, and a `ExamOrigin` (preset name
   and search text) that the result saves (ADR 0003 still holds).
 
 ## Alternatives considered
@@ -69,7 +69,7 @@ edited or deleted after a result is saved.
   exams with feedback at the end, which is what they were.
 - Clearing progress keeps presets: they are settings, not study data.
 - Tests: `exam_preset_test.dart` (quiz_questions), the store and migration
-  tests in `quiz_persistence`, `simulacro_setup_page_test.dart`,
+  tests in `quiz_persistence`, `exam_setup_page_test.dart`,
   `exam_presets_page_test.dart` and `exam_history_list_test.dart` in
   `quiz_app`.
 
@@ -80,6 +80,6 @@ edited or deleted after a result is saved.
 - [`quiz_database.dart`](../../packages/quiz_persistence/lib/src/database/quiz_database.dart)
 - [`exam_preset_store.dart`](../../packages/quiz_persistence/lib/src/stores/exam_preset_store.dart)
 - [`exam_result_record.dart`](../../packages/quiz_persistence/lib/src/models/exam_result_record.dart)
-- [`simulacro_setup/`](../../packages/quiz_app/lib/src/simulacro_setup/)
+- [`exam_setup/`](../../packages/quiz_app/lib/src/exam_setup/)
 - [`exam_presets/`](../../packages/quiz_app/lib/src/exam_presets/)
 - [`question_search.dart`](../../packages/quiz_search/lib/src/question_search.dart)

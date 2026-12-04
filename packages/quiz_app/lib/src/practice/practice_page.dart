@@ -6,10 +6,10 @@ import 'bloc/practice_bloc.dart';
 import 'launch/practice_launch.dart';
 import 'session/practice_session_clock.dart';
 import 'summary/practice_summary_page.dart';
-import 'view/question_practice_view.dart';
+import 'view/practice_view.dart';
 
-class QuestionPracticePage extends StatefulWidget {
-  const QuestionPracticePage({
+class PracticePage extends StatefulWidget {
+  const PracticePage({
     super.key,
     required this.launch,
     this.sessionClock,
@@ -23,10 +23,10 @@ class QuestionPracticePage extends StatefulWidget {
   final PracticeSummaryReturnDestination summaryReturnDestination;
 
   @override
-  State<QuestionPracticePage> createState() => _QuestionPracticePageState();
+  State<PracticePage> createState() => _PracticePageState();
 }
 
-class _QuestionPracticePageState extends State<QuestionPracticePage> {
+class _PracticePageState extends State<PracticePage> {
   late final PracticeSessionClock _sessionClock;
 
   @override
@@ -48,7 +48,7 @@ class _QuestionPracticePageState extends State<QuestionPracticePage> {
         questionProgressStore: context.read<QuestionProgressStore>(),
         sessionClock: _sessionClock,
       )..add(const PracticeStarted()),
-      child: QuestionPracticeView(
+      child: PracticeView(
         summaryReturnDestination: widget.summaryReturnDestination,
       ),
     );

@@ -6,13 +6,13 @@ import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import '../../shared/state/stream_watching.dart';
-import '../simulacro_option.dart';
+import '../exam_option.dart';
 
 /// The choices of the simulacro setup screen: the official exam, the user's
 /// presets and, for a search, all its matches (ADR 0008).
-final class SimulacroSetupCubit extends Cubit<AsyncState<SimulacroChoices>>
+final class ExamSetupCubit extends Cubit<AsyncState<ExamChoices>>
     with StreamWatching {
-  SimulacroSetupCubit({
+  ExamSetupCubit({
     required this.examPresetStore,
     required this.officialExam,
     this.matchCount,
@@ -31,7 +31,7 @@ final class SimulacroSetupCubit extends Cubit<AsyncState<SimulacroChoices>>
 
   /// Starts watching the presets, again after a failure.
   void watch() {
-    if (state is! AsyncLoading<SimulacroChoices>) {
+    if (state is! AsyncLoading<ExamChoices>) {
       emit(const AsyncState.loading());
     }
     listenTo(
@@ -57,7 +57,7 @@ final class SimulacroSetupCubit extends Cubit<AsyncState<SimulacroChoices>>
 
   /// Remembers [option] as the last one started, for the next setup. A
   /// failure is reported but doesn't stop the simulacro.
-  Future<void> recordStarted(SimulacroOption option) async {
+  Future<void> recordStarted(ExamOption option) async {
     if (!option.isRemembered) {
       return;
     }
@@ -68,7 +68,7 @@ final class SimulacroSetupCubit extends Cubit<AsyncState<SimulacroChoices>>
     }
   }
 
-  SimulacroChoices _choices(
+  ExamChoices _choices(
     List<ExamPreset> presets, {
     required String? lastUsedId,
   }) {
@@ -77,7 +77,7 @@ final class SimulacroSetupCubit extends Cubit<AsyncState<SimulacroChoices>>
       return count == null || questionCount <= count;
     }
 
-    final options = <SimulacroOption>[
+    final options = <ExamOption>[
       OfficialExamOption(
         officialExam,
         isAvailable: fits(officialExam.questionCount),
@@ -100,7 +100,7 @@ final class SimulacroSetupCubit extends Cubit<AsyncState<SimulacroChoices>>
       ...available,
     ].firstWhere((id) => available.contains(id), orElse: () => null);
 
-    return SimulacroChoices(
+    return ExamChoices(
       options: options,
       selectedId: selectedId,
       presets: presets,
@@ -111,9 +111,9 @@ final class SimulacroSetupCubit extends Cubit<AsyncState<SimulacroChoices>>
 
 /// The options of the setup, and the one chosen.
 @immutable
-final class SimulacroChoices extends Equatable {
-  SimulacroChoices({
-    required Iterable<SimulacroOption> options,
+final class ExamChoices extends Equatable {
+  ExamChoices({
+    required Iterable<ExamOption> options,
     required this.selectedId,
     required Iterable<ExamPreset> presets,
     required this.lastUsedId,
@@ -121,7 +121,7 @@ final class SimulacroChoices extends Equatable {
        presets = List.unmodifiable(presets);
 
   /// In the order they are shown: the official exam first.
-  final List<SimulacroOption> options;
+  final List<ExamOption> options;
 
   /// The chosen option, or null when none is available.
   final String? selectedId;
@@ -132,7 +132,7 @@ final class SimulacroChoices extends Equatable {
   /// The saved id of the last exam or preset started.
   final String? lastUsedId;
 
-  SimulacroOption? get selectedOption =>
+  ExamOption? get selectedOption =>
       options.where((option) => option.id == selectedId).firstOrNull;
 
   @override

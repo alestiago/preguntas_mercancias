@@ -4,7 +4,7 @@ import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'practice_question_policy.dart';
-import 'practice_session_config.dart';
+import 'practice_session_configuration.dart';
 
 @immutable
 final class SessionQuestionRequest extends Equatable {
@@ -111,7 +111,7 @@ final class FixedSessionQuestionSource implements SessionQuestionSource {
     required Iterable<Question> questions,
     required this.mode,
   }) : questions = List.unmodifiable(questions) {
-    if (mode != PracticeMode.simulacro &&
+    if (mode != PracticeMode.exam &&
         mode != PracticeMode.singleQuestion &&
         mode != PracticeMode.mistakeReview) {
       throw ArgumentError.value(

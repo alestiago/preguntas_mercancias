@@ -292,7 +292,7 @@ Future<ExamResultRecord?> loadExamResult(int id);
     `scoreRatio >= 0.5`. Until then that check stays as it is.
   - Phase 1 does not touch `ExamSpecification`.
 - **Phase 2 sessions.**
-  - "Repetir simulacro" is `PracticeSessionConfig.simulacro` with a source that
+  - "Repetir simulacro" is `PracticeSessionConfiguration.simulacro` with a source that
     returns a fixed list of questions.
   - "Repasar falladas" needs a session over a fixed list that ends when every
     question has been answered correctly. The existing review mode does not fit:

@@ -15,8 +15,11 @@ class FakeQuestionProgressStore implements QuestionProgressStore {
   }
 
   final Map<String, QuestionProgress> _progressByQuestionCode = {};
-  final StreamController<QuestionProgressSnapshot> _controller =
-      StreamController<QuestionProgressSnapshot>.broadcast();
+
+  /// The snapshot after each change. The history watches read again on each.
+  final WatchedValue<QuestionProgressSnapshot> _progress = WatchedValue(
+    const QuestionProgressSnapshot.empty(),
+  );
 
   final List<QuestionAnswerRecord> recordedAnswers = [];
 
@@ -25,9 +28,11 @@ class FakeQuestionProgressStore implements QuestionProgressStore {
   recordedExamResults = [];
   int closeCallCount = 0;
 
-  /// The bank's simulacro in progress. Tests may set it before the app reads
-  /// it.
-  ExamAttemptRecord? examAttempt;
+  /// The bank's simulacro in progress. Tests may set it, which also tells
+  /// its watchers.
+  ExamAttemptRecord? get examAttempt => _examAttempt.value;
+  set examAttempt(ExamAttemptRecord? attempt) => _examAttempt.value = attempt;
+  final WatchedValue<ExamAttemptRecord?> _examAttempt = WatchedValue(null);
 
   /// Every attempt saved, oldest first, with answers or on their own.
   final List<ExamAttemptRecord> savedExamAttempts = [];
@@ -36,17 +41,13 @@ class FakeQuestionProgressStore implements QuestionProgressStore {
   /// answer still works, as the answer's transaction does.
   Object? examAttemptSaveError;
 
-  final StreamController<ExamAttemptRecord?> _attemptController =
-      StreamController<ExamAttemptRecord?>.broadcast();
-
   @override
   Future<QuestionProgressSnapshot> loadSnapshot() async {
     return _snapshot;
   }
 
   @override
-  Stream<QuestionProgressSnapshot> watchSnapshot() =>
-      _watch(() => _snapshot, _controller.stream);
+  Stream<QuestionProgressSnapshot> watchSnapshot() => _progress.watch();
 
   @override
   Stream<ListPage<QuestionAnswerRecord>> watchAnswerHistory({
@@ -81,7 +82,7 @@ class FakeQuestionProgressStore implements QuestionProgressStore {
       previous: _progressByQuestionCode[answer.questionCode],
     );
 
-    _controller.add(_snapshot);
+    _progress.value = _snapshot;
   }
 
   @override
@@ -96,9 +97,8 @@ class FakeQuestionProgressStore implements QuestionProgressStore {
     recordedExamResults.add((result, List.unmodifiable(questions)));
     if (examAttempt?.id == result.id) {
       examAttempt = null;
-      _attemptController.add(null);
     }
-    _controller.add(_snapshot);
+    _progress.value = _snapshot;
   }
 
   @override
@@ -112,21 +112,18 @@ class FakeQuestionProgressStore implements QuestionProgressStore {
   void _replaceExamAttempt(ExamAttemptRecord attempt) {
     examAttempt = attempt;
     savedExamAttempts.add(attempt);
-    _attemptController.add(attempt);
   }
 
   @override
   Future<ExamAttemptRecord?> loadExamAttempt() async => examAttempt;
 
   @override
-  Stream<ExamAttemptRecord?> watchExamAttempt() =>
-      _watch(() => examAttempt, _attemptController.stream);
+  Stream<ExamAttemptRecord?> watchExamAttempt() => _examAttempt.watch();
 
   @override
   Future<void> discardExamAttempt(int id) async {
     if (examAttempt?.id == id) {
       examAttempt = null;
-      _attemptController.add(null);
     }
   }
 
@@ -173,43 +170,28 @@ class FakeQuestionProgressStore implements QuestionProgressStore {
   Future<void> clear() async {
     if (examAttempt != null) {
       examAttempt = null;
-      _attemptController.add(null);
     }
     recordedExamResults.clear();
     recordedAnswers.clear();
     _progressByQuestionCode.clear();
-    _controller.add(_snapshot);
+    _progress.value = _snapshot;
   }
 
   void emitSnapshotError(Object error, [StackTrace? stackTrace]) {
-    _controller.addError(error, stackTrace);
+    _progress.addError(error, stackTrace);
   }
 
   @override
   Future<void> close() {
     closeCallCount += 1;
-    unawaited(_attemptController.close());
-    return _controller.close();
-  }
-
-  /// Emits [current] on listen, then [changes]. It listens to [changes] at
-  /// once, as the store's own streams do, so no change is missed.
-  static Stream<T> _watch<T>(T Function() current, Stream<T> changes) {
-    return Stream.multi((listener) {
-      listener.add(current());
-      final subscription = changes.listen(
-        listener.add,
-        onError: listener.addError,
-        onDone: listener.close,
-      );
-      listener.onCancel = subscription.cancel;
-    });
+    unawaited(_examAttempt.close());
+    return _progress.close();
   }
 
   /// Emits [read] on listen, then again after every change, with the errors
   /// of [emitSnapshotError].
   Stream<T> _watchRead<T>(T Function() read) =>
-      _watch(read, _controller.stream.map((_) => read()));
+      _progress.watch().map((_) => read());
 
   static void _checkLimit(int limit) {
     if (limit < 1) {

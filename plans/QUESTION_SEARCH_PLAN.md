@@ -228,7 +228,7 @@ Everything is done except checking the search on an Android device. After that, 
 
 - Filter by progress (never answered, failed, mastered) by intersecting hit
   codes with `QuestionProgressStore` data in Dart.
-- "Practicar estos resultados": a new `PracticeSessionConfig` with a fixed
+- "Practicar estos resultados": a new `PracticeSessionConfiguration` with a fixed
   question source. Never a boolean flag (ADR 0003).
 - Browse by law: a list of the distinct references, with the article removed,
   as a facet.

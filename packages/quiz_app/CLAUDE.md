@@ -7,8 +7,8 @@ agents most often get wrong:
   app is running. Add a property to `QuizAppConfiguration` instead (ADR 0007).
 - **Exam rules**: they come from `ExamSpecification`. A new kind of draw, time
   limit or scoring is a new variant of its sealed type.
-- **Session modes**: behavior comes from `PracticeSessionConfig`
-  (`lib/src/practice/session/practice_session_config.dart`). Never add boolean mode
+- **Session modes**: behavior comes from `PracticeSessionConfiguration`
+  (`lib/src/practice/session/practice_session_configuration.dart`). Never add boolean mode
   flags. A new mode must pick an explicit completion policy (ADR 0003).
 - **Eligibility vs. session status**: lifetime eligibility is
   `PracticeQuestionPolicy`. Session answer status is a separate concept (ADR 0002).

@@ -9,16 +9,16 @@ import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import '../launch/practice_launch.dart';
-import '../launch/simulacro_origin.dart';
+import '../launch/exam_origin.dart';
 import '../session/practice_question_policy.dart';
 import '../session/practice_session.dart';
 import '../session/practice_session_clock.dart';
-import '../session/practice_session_config.dart';
+import '../session/practice_session_configuration.dart';
 import '../session/question_answer_presentation.dart';
 import '../session/session_answers.dart';
 import '../session/session_question_source.dart';
 import '../session/session_questions.dart';
-import '../summary/exam_result_records.dart';
+import '../summary/practice_summary_exam_result.dart';
 import '../summary/practice_summary.dart';
 
 part 'practice_event.dart';
@@ -37,8 +37,8 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
        _answerShuffleRandom = answerShuffleRandom ?? Random(),
        super(
          PracticeLoading(
-           selectedSection: launch.config.initialSection,
-           session: launch.config,
+           selectedSection: launch.configuration.initialSection,
+           configuration: launch.configuration,
          ),
        ) {
     on<PracticeLoadRequested>(_onLoadRequested, transformer: restartable());
@@ -64,7 +64,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
   final Random _answerShuffleRandom;
   final _sessions = LoadGeneration();
 
-  PracticeSessionConfig get session => launch.config;
+  PracticeSessionConfiguration get configuration => launch.configuration;
 
   SessionQuestionSource get questionSource => launch.source;
 
@@ -72,7 +72,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
   /// start time in microseconds since epoch, kept when it continues after a
   /// pause. Only one simulacro runs at a time on a device, so it is unique.
   /// Null outside a simulacro.
-  int? get examSessionId => session.exam == null
+  int? get examSessionId => configuration.exam == null
       ? null
       : launch.resumedAttempt?.id ?? _startedAt.microsecondsSinceEpoch;
 
@@ -188,7 +188,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
     int generation,
     Emitter<PracticeState> emit,
   ) async {
-    final pendingOptions = session.pendingOptions;
+    final pendingOptions = configuration.pendingOptions;
     // Refill requests are advisory. Ignore them until pending mode reaches its
     // threshold, and while a load or terminal exhaustion is already known.
     if (pendingOptions == null ||
@@ -273,7 +273,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
 
     if (currentState.isFilteredPracticeMode) {
       final nextSession = currentState.practiceSession.moveToNextEligible(
-        config: currentState.session,
+        configuration: currentState.configuration,
         progressSnapshot: currentState.progressSnapshot,
       );
       if (nextSession != null) {
@@ -337,7 +337,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
     // ignored on purpose: the summary is frozen once.
     if (currentState is! PracticeLoaded ||
         currentState.summary != null ||
-        currentState.session.completionDestination !=
+        currentState.configuration.completionDestination !=
             PracticeCompletionDestination.summary ||
         currentState.primaryAction != PracticePrimaryAction.finish ||
         !currentState.isPrimaryActionEnabled) {
@@ -347,10 +347,10 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
     final summary = PracticeSummary.fromSession(
       session: currentState.practiceSession,
       elapsedTime: sessionClock.elapsed,
-      scoring: session.scoring,
+      scoring: configuration.scoring,
     );
     var examResultSaveFailed = false;
-    final exam = session.exam;
+    final exam = configuration.exam;
     final examSessionId = this.examSessionId;
     if (exam != null && examSessionId != null) {
       // A failed save still shows the result: the person earned it.
@@ -359,7 +359,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
           summary.toExamResultRecord(
             examSessionId: examSessionId,
             examId: exam.id,
-            settings: (session.origin ?? const SimulacroOrigin.officialExam())
+            settings: (configuration.origin ?? const ExamOrigin.officialExam())
                 .settingsFor(exam),
             startedAt: _startedAt,
             finishedAt: _now(),
@@ -423,7 +423,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
   /// nothing to save: outside a simulacro, without answers, or once
   /// discarded.
   ExamAttemptRecord? _examAttemptOf(PracticeLoaded state) {
-    final exam = session.exam;
+    final exam = configuration.exam;
     final id = examSessionId;
     if (exam == null ||
         id == null ||
@@ -437,7 +437,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
     return ExamAttemptRecord(
       id: id,
       examId: exam.id,
-      settings: (session.origin ?? const SimulacroOrigin.officialExam())
+      settings: (configuration.origin ?? const ExamOrigin.officialExam())
           .settingsFor(exam),
       startedAt: _startedAt,
       updatedAt: _now(),
@@ -512,14 +512,19 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
     String? selectedSection,
     int generation,
   ) async {
-    emit(PracticeLoading(selectedSection: selectedSection, session: session));
+    emit(
+      PracticeLoading(
+        selectedSection: selectedSection,
+        configuration: configuration,
+      ),
+    );
 
     try {
       final sourceProgressSnapshot = await questionProgressStore.loadSnapshot();
       if (!_isCurrentSession(generation, emit)) {
         return;
       }
-      final pendingOptions = session.pendingOptions;
+      final pendingOptions = configuration.pendingOptions;
       final batch = await questionSource.load(
         SessionQuestionRequest(
           section: selectedSection,
@@ -539,7 +544,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
       }
       final loadedQuestions = practiceQuestionPolicy.selectEligible(
         questions: batch.questions,
-        mode: session.mode,
+        mode: configuration.mode,
         progressSnapshot: progressSnapshot,
       );
       final resumedAttempt = launch.resumedAttempt;
@@ -557,7 +562,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
         pendingBatchState: pendingOptions != null && batch.hasMore
             ? const PendingBatchReady()
             : const PendingBatchExhausted(),
-        session: session,
+        configuration: configuration,
       );
       emit(loadedState);
       if (pendingOptions != null &&
@@ -573,7 +578,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
       emit(
         PracticeLoadFailure(
           selectedSection: selectedSection,
-          session: session,
+          configuration: configuration,
           error: error,
         ),
       );
@@ -619,7 +624,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
       for (final question in questions)
         question.code: QuestionAnswerPresentation.forSession(
           question,
-          shuffleAnswers: session.shuffleAnswers,
+          shuffleAnswers: configuration.shuffleAnswers,
           random: _answerShuffleRandom,
         ),
     };

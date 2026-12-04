@@ -155,7 +155,7 @@ approved, the screen keeps today's behavior in the new style.
 | --- | --- | --- |
 | P01 | Home's primary button "Continuar practicando" starts pending practice; with no pending questions, review; with neither, a simulacro. | Home; decision log. |
 | P02 | Home's "Historial" row shows the latest simulacro score ("Último simulacro: 22 de 30"). | `HomeData` needs the latest exam result. |
-| P03 | An end-of-session screen for practice and review (04): questions answered, time, correct, new for review, and an illustration. Today only simulacros reach a summary. | ADR 0003 (completion destination), `PracticeSessionConfig`. When it shows (on completion, or on leaving after at least one answer) is the open question Q3. |
+| P03 | An end-of-session screen for practice and review (04): questions answered, time, correct, new for review, and an illustration. Today only simulacros reach a summary. | ADR 0003 (completion destination), `PracticeSessionConfiguration`. When it shows (on completion, or on leaving after at least one answer) is the open question Q3. |
 | P04 | The question navigator becomes a bottom sheet with a number grid (09) instead of a drawer. | Practice view, `QuizAppRobot`. |
 | P05 | Shorter copy: "Simulacro con estas" in search, "Empezar simulacro" in setup. | `app_es.arb`. |
 

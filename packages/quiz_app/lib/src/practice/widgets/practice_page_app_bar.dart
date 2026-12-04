@@ -10,8 +10,8 @@ import '../../app/quiz_app_configuration.dart';
 import '../../shared/format_elapsed_time.dart';
 import '../bloc/practice_bloc.dart';
 import '../session/practice_session_clock.dart';
-import '../session/practice_session_config.dart';
-import 'exit_practice_button.dart';
+import '../session/practice_session_configuration.dart';
+import 'exit_practice_icon_button.dart';
 
 class PracticePageAppBar extends StatelessWidget
     implements PreferredSizeWidget {
@@ -37,11 +37,11 @@ class PracticePageAppBar extends StatelessWidget
     final localizations = AppLocalizations.of(context);
 
     return AppTopBar(
-      leading: state is PracticeLoaded && state.session.showsExitAction
+      leading: state is PracticeLoaded && state.configuration.showsExitAction
           ? ExitPracticeIconButton(onPressed: onExitRequested)
           : null,
-      title: state.session.showsElapsedTime
-          ? _SimulacroModeTitle(
+      title: state.configuration.showsElapsedTime
+          ? _ExamModeTitle(
               title: state.title(context),
               sessionClock: sessionClock,
             )
@@ -53,7 +53,7 @@ class PracticePageAppBar extends StatelessWidget
       actions: [
         // The score would give away the results that the exam keeps for the
         // summary.
-        if (state.session.showsAnswerResults)
+        if (state.configuration.showsAnswerResults)
           Padding(
             padding: EdgeInsetsDirectional.only(
               end: state.isQuestionDrawerNavigationEnabled ? 4 : 16,
@@ -78,8 +78,8 @@ class PracticePageAppBar extends StatelessWidget
   }
 }
 
-class _SimulacroModeTitle extends StatelessWidget {
-  const _SimulacroModeTitle({required this.title, required this.sessionClock});
+class _ExamModeTitle extends StatelessWidget {
+  const _ExamModeTitle({required this.title, required this.sessionClock});
 
   final String title;
   final PracticeSessionClock sessionClock;
@@ -92,22 +92,22 @@ class _SimulacroModeTitle extends StatelessWidget {
           child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
         ),
         const SizedBox(width: AppSpacing.space8),
-        _SimulacroElapsedTimer(sessionClock: sessionClock),
+        _ExamElapsedTimer(sessionClock: sessionClock),
       ],
     );
   }
 }
 
-class _SimulacroElapsedTimer extends StatefulWidget {
-  const _SimulacroElapsedTimer({required this.sessionClock});
+class _ExamElapsedTimer extends StatefulWidget {
+  const _ExamElapsedTimer({required this.sessionClock});
 
   final PracticeSessionClock sessionClock;
 
   @override
-  State<_SimulacroElapsedTimer> createState() => _SimulacroElapsedTimerState();
+  State<_ExamElapsedTimer> createState() => _ExamElapsedTimerState();
 }
 
-class _SimulacroElapsedTimerState extends State<_SimulacroElapsedTimer> {
+class _ExamElapsedTimerState extends State<_ExamElapsedTimer> {
   Timer? _timer;
 
   @override
@@ -210,7 +210,7 @@ extension _PracticeStateTitle on PracticeState {
       PracticeMode.pending => localizations.pendingQuestions,
       PracticeMode.review => localizations.reviewPracticeTitle,
       PracticeMode.mistakeReview => localizations.mistakeReviewTitle,
-      PracticeMode.simulacro => localizations.startSimulacro,
+      PracticeMode.exam => localizations.startSimulacro,
       PracticeMode.standard ||
       PracticeMode.singleQuestion => context.read<QuizAppConfiguration>().title,
     };

@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_test_kit/flutter_test_kit.dart';
 import 'package:quiz_app/src/home/bloc/home_bloc.dart';
 import 'package:quiz_app/src/practice/launch/practice_launch.dart';
-import 'package:quiz_app/src/practice/session/practice_session_config.dart';
+import 'package:quiz_app/src/practice/session/practice_session_configuration.dart';
 import 'package:quiz_app/src/practice/session/session_question_source.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
@@ -197,7 +197,7 @@ void main() {
           section: null,
           excludedQuestionCodes: const {},
           progressSnapshot: loaded.progressSnapshot,
-          requestedSize: pendingLaunch.config.pendingOptions!.batchSize,
+          requestedSize: pendingLaunch.configuration.pendingOptions!.batchSize,
         ),
       );
 
@@ -206,14 +206,17 @@ void main() {
       expect(loaded.unansweredQuestionCount, pendingBatch.questions.length);
       expect(loaded.pendingQuestionCountsBySection, {'1A': 1});
       expect(
-        pendingLaunch.config.pendingOptions!.initialQuestionCount,
+        pendingLaunch.configuration.pendingOptions!.initialQuestionCount,
         pendingBatch.questions.length,
       );
       expect(
-        pendingLaunch.config.pendingOptions!.initialQuestionCountsBySection,
+        pendingLaunch
+            .configuration
+            .pendingOptions!
+            .initialQuestionCountsBySection,
         {'1A': 1},
       );
-      expect(pendingLaunch.config.shuffleAnswers, isFalse);
+      expect(pendingLaunch.configuration.shuffleAnswers, isFalse);
       expect(reviewBatch.questions.map((question) => question.code), [
         '1A01002',
       ]);

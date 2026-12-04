@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
-import 'practice_session_config.dart';
+import 'practice_session_configuration.dart';
 import 'session_answers.dart';
 
 const practiceQuestionPolicy = PracticeQuestionPolicy();
@@ -115,7 +115,7 @@ final class PracticeQuestionPolicy {
       PracticeMode.mistakeReview =>
         sessionAnswers.selectedOptionFor(question) != question.correctOption,
       PracticeMode.standard ||
-      PracticeMode.simulacro ||
+      PracticeMode.exam ||
       PracticeMode.singleQuestion => true,
     };
   }
