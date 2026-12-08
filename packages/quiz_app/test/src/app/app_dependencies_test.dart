@@ -11,10 +11,12 @@ void main() {
     final progressStore = FakeQuestionProgressStore();
     final settingsStore = FakeSettingsStore();
     final search = FakeQuestionSearch();
+    final glossarySearch = FakeGlossarySearch();
     final dependencies = testAppDependencies(
       questionProgressStore: progressStore,
       settingsStore: settingsStore,
       questionSearch: search,
+      glossarySearch: glossarySearch,
     );
 
     await dependencies.close();
@@ -23,6 +25,7 @@ void main() {
     expect(progressStore.closeCallCount, 1);
     expect(settingsStore.closeCallCount, 1);
     expect(search.closeCallCount, 1);
+    expect(glossarySearch.closeCallCount, 1);
   });
 
   group('glossary', () {
@@ -35,6 +38,35 @@ void main() {
 
       await dependencies.loadQuestionCatalog();
 
+      expect(dependencies.glossary.value, buildGlossary());
+    });
+
+    test('starts indexing the glossary for search once it loads', () async {
+      final search = FakeGlossarySearch.closedAfterTest();
+      final dependencies = testAppDependencies(
+        glossarySearch: search,
+        loadQuestionCatalog: () async => QuestionCatalog(buildQuestions()),
+        loadGlossary: () async => buildGlossary(),
+      );
+
+      await dependencies.loadQuestionCatalog();
+      await pumpEventQueue();
+
+      expect(search.ensureIndexedCallCount, 1);
+    });
+
+    test('a failed glossary indexing does not fail the load', () async {
+      final search = FakeGlossarySearch.closedAfterTest()
+        ..indexError = StateError('Index failed.');
+      final catalog = QuestionCatalog(buildQuestions());
+      final dependencies = testAppDependencies(
+        glossarySearch: search,
+        loadQuestionCatalog: () async => catalog,
+        loadGlossary: () async => buildGlossary(),
+      );
+
+      expect(await dependencies.loadQuestionCatalog(), same(catalog));
+      await pumpEventQueue();
       expect(dependencies.glossary.value, buildGlossary());
     });
 
@@ -82,6 +114,31 @@ void main() {
 
       expect(dependencies.glossary.value, buildGlossary());
     });
+  });
+
+  test('closes the search database once, after the searches', () async {
+    final closed = <String>[];
+    final questionSearch = FakeQuestionSearch();
+    final glossarySearch = FakeGlossarySearch();
+    final dependencies = AppDependencies(
+      questionProgressStore: FakeQuestionProgressStore.closedAfterTest(),
+      examPresetStore: FakeExamPresetStore.closedAfterTest(),
+      settingsStore: FakeSettingsStore.closedAfterTest(),
+      questionSearch: questionSearch,
+      glossarySearch: glossarySearch,
+      loadQuestionCatalog: () async => QuestionCatalog(const []),
+      loadGlossary: () async => Glossary.empty,
+      closeSearchIndexes: () async {
+        closed.add('database');
+        expect(questionSearch.closeCallCount, 1);
+        expect(glossarySearch.closeCallCount, 1);
+      },
+    );
+
+    await dependencies.close();
+    await dependencies.close();
+
+    expect(closed, ['database']);
   });
 
   test('starts indexing the catalog for search once it loads', () async {

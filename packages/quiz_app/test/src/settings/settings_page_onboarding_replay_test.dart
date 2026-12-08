@@ -1,3 +1,4 @@
+import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -5,6 +6,7 @@ import 'package:quiz_app/src/onboarding/view/onboarding_view.dart';
 import 'package:quiz_app/src/settings/bloc/settings_bloc.dart';
 import 'package:quiz_app/src/settings/settings_page.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
 
@@ -30,6 +32,9 @@ void main() {
         providers: [
           RepositoryProvider<QuestionProgressStore>.value(value: progressStore),
           RepositoryProvider<SettingsStore>.value(value: settingsStore),
+          RepositoryProvider<WatchedValue<Glossary>>.value(
+            value: WatchedValue(Glossary.empty),
+          ),
         ],
         child: BlocProvider(
           create: (_) => SettingsBloc(settingsStore: settingsStore),

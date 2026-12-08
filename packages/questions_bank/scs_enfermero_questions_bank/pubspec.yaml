@@ -1,0 +1,25 @@
+name: scs_enfermero_questions_bank
+description: Official nursing question bank of the Servicio Canario de la Salud.
+version: 0.1.0
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  quiz_questions:
+    path: ../../quiz_questions
+
+dev_dependencies:
+  # The compile command and the tests; the apps only need quiz_questions.
+  quiz_question_compiler:
+    path: ../../quiz_question_compiler
+  flutter_lints: ^6.0.0
+  test: ^1.31.1
+
+# Assets need no Flutter dependency, so this stays a Dart package.
+flutter:
+  assets:
+    - assets/enfermero_231130_json/

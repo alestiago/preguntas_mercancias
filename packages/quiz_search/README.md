@@ -1,18 +1,36 @@
 # quiz_search
 
-Question search for every quiz app: find a question by its code, prompt,
-answers or legal reference. The design is in
-[plans/QUESTION_SEARCH_PLAN.md](../../plans/QUESTION_SEARCH_PLAN.md).
+Search for every quiz app over the content it ships with: find a question by
+its code, prompt, answers or legal reference, and (soon) a glossary term by its
+name, aliases or definition. The design is in
+[plans/QUESTION_SEARCH_PLAN.md](../../plans/QUESTION_SEARCH_PLAN.md) and, for
+the glossary, [plans/GLOSSARY_PLAN.md](../../plans/GLOSSARY_PLAN.md).
+
+## Where things are
+
+| Folder | Holds |
+| --- | --- |
+| `lib/src/core/` | What every search shares: `SearchIndex`, `SearchQuery`, `SearchResults`, and the safe FTS5 query builder |
+| `lib/src/database/` | The one Drift database every index lives in, and its generated code |
+| `lib/src/question/` | Question search: contract, query, hits, the index that rebuilds by fingerprint, and the Drift implementation |
+| `lib/src/glossary/` | Glossary search: contract, query, hits, its index and the Drift implementation |
+| `lib/src/drift_search_indexes.dart` | Opens the database once for every search |
+
+Tests mirror these folders under `test/src/`.
 
 ## What it holds
 
 | Piece | Status |
 | --- | --- |
-| `QuestionSearch`: the contract `quiz_app` depends on | Done (S01) |
-| `QuestionSearchQuery`, `QuestionSearchResults`, `QuestionSearchHit`, `HighlightedText` | Done (S01) |
-| `QuestionSearchDatabase`: an SQLite FTS5 index in its own Drift database, dropped and recreated on any schema change | Done (S02) |
+| `SearchIndex` (`core/`): the rules every search follows (one bank, rebuilt from bundled content, best first, empty query matches nothing); `SearchQuery`, the text and page every query shares; and `SearchResults`, a page of hits | Done |
+| `QuestionSearch`: the contract `quiz_app` depends on, a `SearchIndex` | Done (S01) |
+| `QuestionSearchQuery`, `QuestionSearchResults` (`SearchResults` of `QuestionSearchHit`), `QuestionSearchHit` (snippets are `dart_kit`'s `SegmentedText`) | Done (S01) |
+| `GlossarySearch`, `GlossarySearchQuery`, `GlossarySearchHit` (`glossary/`): the contract for searching glossary terms | Done (G09) |
+| `GlossarySearchIndex`, `DriftGlossarySearch`: rebuild by fingerprint; rank term, then alias, then definition; mark the matches and the alias that matched | Done (G09); `FakeGlossarySearch` in `quiz_app_test` |
+| `DriftSearchIndexes`: opens the database once and gives it to both searches | Done (G09) |
+| `SearchDatabase` (formerly `QuestionSearchDatabase`): the FTS5 indexes of questions and glossary terms in one Drift database, dropped and recreated on any schema change | Done (S02; glossary tables in schema 2, G09) |
 | `QuestionSearchIndex`: rebuilds one bank's rows when the catalog's fingerprint changes | Done (S02) |
-| `DriftQuestionSearch`: turns typed text into a safe FTS5 query (`fts5QueryFor`), ranks by BM25 and marks the matches | Done (S03) |
+| `DriftQuestionSearch`: turns typed text into a safe FTS5 query (`Fts5Match`), ranks by BM25 and marks the matches | Done (S03) |
 
 The fake for tests, `FakeQuestionSearch`, lives in `quiz_app_test` with the
 other fakes.
@@ -39,14 +57,14 @@ it replace the bank's rows, in one transaction. Questions corrected without a
 new edition label are picked up too.
 
 When you change what a row holds, bump `_rowFormatVersion` in
-`question_search_index.dart`. When you change the tables, bump
-`schemaVersion` in `question_search_database.dart`. There is no migration to
+`question/question_search_index.dart` (or `glossary/glossary_search_index.dart`). When you change the tables, bump
+`schemaVersion` in `search_database.dart`. There is no migration to
 write: the database drops every table and the index is rebuilt.
 
 ## Generated code
 
-`lib/src/database/question_search_database.g.dart` comes from
-`question_search_tables.drift` and `question_search_database.dart`. Run
+`lib/src/database/search_database.g.dart` comes from
+`search_tables.drift` and `search_database.dart`. Run
 `fvm exec ../../tool/regen.sh packages/quiz_search` after changing either.
 
 ## Test and analyze

@@ -40,13 +40,13 @@ A hook in `.claude/settings.json` blocks these; regenerate instead.
 
 | Path | Source of truth | Regenerate with |
 | --- | --- | --- |
-| `packages/*_questions_bank/assets/*_json/` | The `.txt` files of the same edition | `tool/regen.sh` |
+| `packages/questions_bank/*/assets/*_json/` | The `.txt` files of the same edition | `tool/regen.sh` |
 | `packages/quiz_persistence/lib/src/database/*.g.dart` | `quiz_database.dart` | `tool/regen.sh` |
-| `packages/quiz_search/lib/src/database/*.g.dart` | `question_search_tables.drift` and `question_search_database.dart` | `tool/regen.sh` |
+| `packages/quiz_search/lib/src/database/*.g.dart` | `search_tables.drift` and `search_database.dart` | `tool/regen.sh` |
 | `packages/quiz_persistence/drift_schemas/`, `*.steps.dart`, `test/drift/*/generated/` | `quiz_database.dart` and its `schemaVersion` | `tool/regen.sh` |
 | `packages/quiz_app/lib/l10n/app_localizations*.dart` | `packages/quiz_app/lib/l10n/app_es.arb` | `tool/regen.sh` |
 | `apps/*/lib/gen/assets.gen.dart` (flutter_gen) | The app's `assets/` and the `flutter:` and `flutter_gen:` sections of its `pubspec.yaml` | `tool/regen.sh` |
-| `packages/*_questions_bank/upstream/` | Archival upstream copy. Not read by anything. Fix questions in the package assets instead. | — |
+| `packages/questions_bank/*/upstream/` | Archival upstream copy. Not read by anything. Fix questions in the package assets instead. | — |
 
 Commit generated output in the same change as its source.
 
@@ -59,7 +59,7 @@ the ADR (or add a new one) and its tests in the same change.
 - Mastery is "ever correct" and sticky. See [ADR 0002](docs/decisions/0002-ever-correct-progress.md).
 - Completion comes from `PracticeSessionConfiguration`. Never add boolean mode flags. See [ADR 0003](docs/decisions/0003-session-completion.md).
 - Every schema change needs a forward migration and a migration test. See [ADR 0004](docs/decisions/0004-persistence-versioning.md).
-- `quiz_*` packages are shared and never depend on `pm_*` or `scs_*` ones, which belong to one product. See [ADR 0005](docs/decisions/0005-question-domain-boundaries.md).
+- `quiz_*` packages are shared and never depend on `pm_*` or `scs_*` ones, or on a question bank (`packages/questions_bank/`), which belong to one product. See [ADR 0005](docs/decisions/0005-question-domain-boundaries.md).
 - Features never ask which app they are in. What differs goes in `QuizAppConfiguration`, and exam rules in `ExamSpecification`. See [ADR 0007](docs/decisions/0007-one-app-many-products.md).
 - The official exam is fixed; users configure simulacros through presets, and a result keeps a copy of its settings. See [ADR 0008](docs/decisions/0008-user-configured-simulacros.md).
 - A simulacro in progress is saved with each answer and continues exactly where it was; a bank has one at most. See [ADR 0009](docs/decisions/0009-paused-simulacros.md).

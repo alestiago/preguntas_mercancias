@@ -2,7 +2,7 @@
 # them out of language stats. On a merge conflict, don't merge them by hand:
 # resolve the source conflict, then run `fvm exec ./tool/regen.sh`
 # (see docs/workflow.md).
-packages/*/assets/*_json/** linguist-generated=true
+packages/questions_bank/*/assets/*_json/** linguist-generated=true
 **/*.g.dart linguist-generated=true
 **/*.steps.dart linguist-generated=true
 packages/*/drift_schemas/** linguist-generated=true
@@ -10,7 +10,7 @@ packages/*/test/drift/*/generated/** linguist-generated=true
 **/lib/l10n/app_localizations*.dart linguist-generated=true
 
 # Archival upstream copy of the question bank. Nothing reads it.
-packages/*_questions_bank/upstream/** linguist-vendored=true
+packages/questions_bank/*/upstream/** linguist-vendored=true
 
 # Keep shell scripts executable-friendly on every platform.
 *.sh text eol=lf

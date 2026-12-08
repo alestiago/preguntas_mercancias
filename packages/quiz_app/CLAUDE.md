@@ -3,8 +3,8 @@
 See [README.md](README.md) for the feature map and the state conventions. Rules
 agents most often get wrong:
 
-- **No products here**: never import a `pm_*` or `scs_*` package, or check which
-  app is running. Add a property to `QuizAppConfiguration` instead (ADR 0007).
+- **No products here**: never import a `pm_*` or `scs_*` package or a question
+  bank, or check which app is running. Add a property to `QuizAppConfiguration` instead (ADR 0007).
 - **Exam rules**: they come from `ExamSpecification`. A new kind of draw, time
   limit or scoring is a new variant of its sealed type.
 - **Session modes**: behavior comes from `PracticeSessionConfiguration`

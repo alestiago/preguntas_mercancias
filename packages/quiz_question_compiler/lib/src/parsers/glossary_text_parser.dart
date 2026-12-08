@@ -2,20 +2,6 @@ import 'package:quiz_questions/question_ingestion.dart';
 
 import 'labeled_records.dart';
 
-/// A term as written in a bank's `glossary.txt`: the term, and the other ways
-/// a question may write it.
-final class GlossaryEntry {
-  const GlossaryEntry({required this.term, this.aliases = const []});
-
-  final GlossaryTerm term;
-
-  /// Besides [GlossaryTerm.term], which also matches.
-  final List<String> aliases;
-
-  /// Every way a question may write the term, starting with the term itself.
-  List<String> get forms => [term.term, ...aliases];
-}
-
 /// Reads a bank's `glossary.txt`, written in the same one-field-per-line
 /// records as its questions:
 ///
@@ -35,8 +21,8 @@ final class GlossaryTextParser {
 
   /// Throws a [FormatException], naming the term, if a record is malformed or
   /// two records share an id.
-  List<GlossaryEntry> parse(String source) {
-    final entries = <GlossaryEntry>[];
+  List<GlossaryTerm> parse(String source) {
+    final terms = <GlossaryTerm>[];
     final ids = <String>{};
     final records = readLabeledRecords(
       source,
@@ -44,16 +30,16 @@ final class GlossaryTextParser {
       startLabel: _Field.id.label,
     );
     for (final record in records) {
-      final entry = _entryFrom(record);
-      if (!ids.add(entry.term.id)) {
-        throw FormatException('Duplicate glossary id: ${entry.term.id}');
+      final term = _termFrom(record);
+      if (!ids.add(term.id)) {
+        throw FormatException('Duplicate glossary id: ${term.id}');
       }
-      entries.add(entry);
+      terms.add(term);
     }
-    return List.unmodifiable(entries);
+    return List.unmodifiable(terms);
   }
 
-  GlossaryEntry _entryFrom(Map<String, String> record) {
+  GlossaryTerm _termFrom(Map<String, String> record) {
     final id = record[_Field.id.label];
     FormatException invalid(String reason) =>
         FormatException('Invalid glossary term "$id": $reason');
@@ -81,24 +67,25 @@ final class GlossaryTextParser {
       }
     }
 
-    final term = GlossaryTerm(
-      id: id,
-      term: record[_Field.term.label]!,
-      definition: record[_Field.definition.label]!,
-      source: source,
-      sourceUrl: sourceUrl,
-    );
+    final term = record[_Field.term.label]!;
     final aliases = [
       for (final alias in (record[_Field.alias.label] ?? '').split('|'))
         if (alias.trim() case final trimmed when trimmed.isNotEmpty) trimmed,
     ];
-    final forms = <String>{term.term};
+    final forms = <String>{term};
     for (final alias in aliases) {
       if (!forms.add(alias)) {
         throw invalid('Repeated alias "$alias".');
       }
     }
-    return GlossaryEntry(term: term, aliases: List.unmodifiable(aliases));
+    return GlossaryTerm(
+      id: id,
+      term: term,
+      definition: record[_Field.definition.label]!,
+      aliases: aliases,
+      source: source,
+      sourceUrl: sourceUrl,
+    );
   }
 }
 

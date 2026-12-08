@@ -46,7 +46,7 @@ Non-goals (first version):
 
 | Piece | Where | Relevance |
 | --- | --- | --- |
-| Question sources and compiled JSON | [`pm_questions_bank/assets/`](../packages/pm_questions_bank/assets/) | Source of the index. 4,475 questions (3.3 MB JSON) in mercancías, 540 in enfermero |
+| Question sources and compiled JSON | [`transporte_mercancias_questions_bank/assets/`](../packages/questions_bank/transporte_mercancias_questions_bank/assets/) | Source of the index. 4,475 questions (3.3 MB JSON) in mercancías, 540 in enfermero |
 | Loader and in-memory catalog | [`QuestionBankLoader`](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart), [`QuestionCatalog`](../packages/quiz_questions/lib/src/models/question_catalog.dart) | Feeds the index. `byCode` turns search hits back into `Question`s |
 | Catalog loading and caching | [`AppDependencies`](../packages/quiz_app/lib/src/app/app_dependencies.dart) | Where the search dependency is created, built and closed |
 | User-data database | [`QuizDatabase`](../packages/quiz_persistence/lib/src/database/quiz_database.dart) | Progress, attempts, exam results. Governed by ADR 0004. **The index does not go here** (§4.1) |
@@ -173,7 +173,7 @@ so they never clash with question text. The S03 tests settle the final weights.
 
 | Piece | Package | Notes |
 | --- | --- | --- |
-| `QuestionSearch` interface, `QuestionSearchQuery`, `QuestionSearchResults`, `QuestionSearchHit`, `HighlightedText` | `quiz_search` | Done (S01). A hit carries the code and highlighted snippets, not a `Question` |
+| `QuestionSearch` interface, `QuestionSearchQuery`, `QuestionSearchResults`, `QuestionSearchHit`, `HighlightedText` (now `SegmentedText` in `dart_kit`) | `quiz_search` | Done (S01). A hit carries the code and highlighted snippets, not a `Question` |
 | FTS5 query builder | `quiz_search` | Pure function, next to its only user |
 | `QuestionSearchDatabase`, `DriftQuestionSearch` | `quiz_search` | The public API exports the implementation, never the database. Opens its file with `openDatabaseFile()` from `package:quiz_persistence/database_file.dart` |
 | `FakeQuestionSearch` | `quiz_app_test` | Simple in-memory matching. Keeps the store contract (hits ordered, bank-scoped) |

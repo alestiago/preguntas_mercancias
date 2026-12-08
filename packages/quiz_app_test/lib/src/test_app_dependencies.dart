@@ -6,6 +6,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'package:quiz_search/quiz_search.dart';
 
 import 'fakes/fake_exam_preset_store.dart';
+import 'fakes/fake_glossary_search.dart';
 import 'fakes/fake_question_progress_store.dart';
 import 'fakes/fake_question_search.dart';
 import 'fakes/fake_settings_store.dart';
@@ -22,6 +23,7 @@ AppDependencies testAppDependencies({
   ExamPresetStore? examPresetStore,
   SettingsStore? settingsStore,
   QuestionSearch? questionSearch,
+  GlossarySearch? glossarySearch,
   LoadQuestionCatalog? loadQuestionCatalog,
   LoadGlossary? loadGlossary,
   Random? random,
@@ -34,6 +36,7 @@ AppDependencies testAppDependencies({
         settingsStore ??
         FakeSettingsStore.closedAfterTest(onboardingCompleted: true),
     questionSearch: questionSearch ?? FakeQuestionSearch.closedAfterTest(),
+    glossarySearch: glossarySearch ?? FakeGlossarySearch.closedAfterTest(),
     loadQuestionCatalog:
         loadQuestionCatalog ?? () async => QuestionCatalog(const []),
     loadGlossary: loadGlossary ?? () async => Glossary.empty,

@@ -36,8 +36,9 @@ as a search index, holds nothing that cannot be rebuilt. It may drop and
 rebuild its tables on any schema change instead of migrating, on three
 conditions: it lives in its own database file, it never stores user data, and
 a decision record names it. A user-data table never goes in such a database.
-Today there is one: `QuestionSearchDatabase` in `quiz_search` (2026-12-03,
-see the decision log).
+Today there is one: `SearchDatabase` in `quiz_search` (2026-12-03 as
+`QuestionSearchDatabase`; renamed 2026-12-08, when it gained the glossary
+index; see the decision log).
 
 ## Consequences
 
@@ -56,5 +57,5 @@ see the decision log).
   one schema dump per version, kept by `tool/regen.sh`
 - [`packages/quiz_persistence/test/drift/quiz_database/migration_test.dart`](../../packages/quiz_persistence/test/drift/quiz_database/migration_test.dart):
   point 5 above
-- [`packages/quiz_search/lib/src/database/question_search_database.dart`](../../packages/quiz_search/lib/src/database/question_search_database.dart):
+- [`packages/quiz_search/lib/src/database/search_database.dart`](../../packages/quiz_search/lib/src/database/search_database.dart):
   the derived database, which drops and recreates its tables instead

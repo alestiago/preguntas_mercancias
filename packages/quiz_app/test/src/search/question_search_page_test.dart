@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ui_kit/ui_kit.dart';
-import 'package:quiz_app/src/search/widgets/highlighted_text_view.dart';
+import 'package:quiz_app/src/shared/widgets/highlighted_text_view.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
 
@@ -70,8 +70,8 @@ void main() {
       for (final view in tester.widgetList<HighlightedTextView>(
         find.byType(HighlightedTextView),
       ))
-        for (final part in view.text.parts)
-          if (part.isHighlighted) part.text,
+        for (final segment in view.text.segments)
+          if (segment.inRange) segment.text,
     ];
     expect(find.text('Norma tercera'), findsOneWidget);
     expect(highlighted, ['Tercera', 'Norma', 'tercera']);

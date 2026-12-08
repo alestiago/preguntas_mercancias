@@ -47,6 +47,9 @@ final class QuizApp extends StatelessWidget {
         RepositoryProvider<WatchedValue<Glossary>>.value(
           value: dependencies.glossary,
         ),
+        RepositoryProvider<GlossarySearch>.value(
+          value: dependencies.glossarySearch,
+        ),
       ],
       child: BlocProvider<SettingsBloc>(
         lazy: false,

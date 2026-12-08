@@ -13,7 +13,7 @@ and reuse its reviewer (X01) and its authored-file pattern.
 Prepared on 2026-12-03. This plan covers the 540 questions of
 `scs_enfermero_questions_bank` (edition `enfermero_231130`). It reuses the
 principles of [QUESTION_EXPLANATIONS_PLAN.md](QUESTION_EXPLANATIONS_PLAN.md)
-(written for `pm_questions_bank`) and says where SCS differs. Item IDs are `X01`…
+(written for `transporte_mercancias_questions_bank`) and says where SCS differs. Item IDs are `X01`…
 
 ## 1. Where we are
 
@@ -112,7 +112,7 @@ regenerating questions never touches them and the official corpus stays
 verbatim (bank CLAUDE.md: "the official PDF wins").
 
 ```text
-packages/scs_enfermero_questions_bank/assets/
+packages/questions_bank/scs_enfermero_questions_bank/assets/
   enfermero_231130/
     ENF.txt                 # official, unchanged
     explanations.txt        # authored by us: the source of truth

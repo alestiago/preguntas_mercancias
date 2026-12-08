@@ -23,11 +23,13 @@ import 'test_app_dependencies.dart';
 /// exam draw), so a difference between two runs is a difference in the app.
 void runQuizAppScreenshots(QuizAppConfiguration configuration) {
   late QuestionCatalog catalog;
+  late Glossary glossary;
   final savedExamStartedAt = DateTime(2026, 5, 1, 9);
 
   setUpAll(() async {
     await loadAppFonts();
     catalog = await loadQuestionCatalogFrom(configuration.questionBank)();
+    glossary = await loadGlossaryFrom(configuration.questionBank)();
   });
 
   Future<QuizAppRobot> start(
@@ -107,6 +109,7 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
           settingsStore: settingsStore,
           loadQuestionCatalog: () async =>
               loadFails ? throw StateError('Load failed.') : catalog,
+          loadGlossary: () async => glossary,
           random: Random(0),
         ),
       ),
@@ -230,6 +233,17 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
       await robot.requestProgressReset();
       await takeScreenshot(tester, name('settings_reset_dialog'));
     });
+
+    if (configuration.questionBank.hasGlossary) {
+      screenshotTest('glossary (${viewport.name})', (tester) async {
+        final robot = await start(tester, viewport);
+        await robot.openSettings();
+        await robot.openGlossary();
+        await takeScreenshot(tester, name('glossary'));
+        await robot.searchGlossary(glossary.terms.first.term);
+        await takeScreenshot(tester, name('glossary_search'));
+      });
+    }
 
     if (configuration.questionCredits != null) {
       screenshotTest('question credits (${viewport.name})', (tester) async {

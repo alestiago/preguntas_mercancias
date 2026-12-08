@@ -3,17 +3,20 @@
 Preguntas SCS Enfermería: the 540 questions of the nursing list of the Servicio
 Canario de la Salud. Unofficial. The features are in
 [`quiz_app`](../../packages/quiz_app/) and the questions in
-[`scs_enfermero_questions_bank`](../../packages/scs_enfermero_questions_bank/).
+[`scs_enfermero_questions_bank`](../../packages/questions_bank/scs_enfermero_questions_bank/).
 This package adds what is specific to it:
 
 | Path | Responsibility |
 | --- | --- |
 | `lib/src/scs_configuration.dart` | Title, bank, storage name, credits and onboarding copy |
 | `lib/src/theme/` | Brand colors |
-| `android/`, `web/` | Platform runners |
+| `android/`, `ios/`, `web/` | Platform runners |
 
-Android application ID: `com.alestiago.scs_preguntas`. The launcher and web
-icons are Flutter's defaults until the app has its own.
+Android application ID: `com.alestiago.scs_preguntas`. iOS bundle ID:
+`com.alestiago.scsPreguntas` (iOS bundle IDs can't contain `_`). Both are fixed
+once the app is published. The Android launcher and web icons are Flutter's
+defaults. The iOS icon is a temporary black "SCS" on white. Both stay until the
+app has its own.
 
 ## Run
 
@@ -23,3 +26,22 @@ fvm flutter run -d chrome
 ```
 
 Use `fvm flutter run` with an available Android device to run the Android app.
+
+## iOS and TestFlight
+
+Builds use Swift Package Manager (no CocoaPods) and need Xcode. Run on a
+simulator with `fvm flutter run -d <simulator>`.
+
+To upload a build:
+
+1. Raise the build number (`+N` in `version:` in `pubspec.yaml`). Every upload
+   needs a higher one.
+2. The first time, open `ios/Runner.xcworkspace` in Xcode and choose your team
+   under Runner → Signing & Capabilities. Leave automatic signing on.
+3. Run `fvm flutter build ipa --release`.
+4. Upload `build/ios/ipa/*.ipa` with Apple's Transporter app, or open the
+   archive in Xcode → Organizer → Distribute App.
+
+`Info.plist` sets `ITSAppUsesNonExemptEncryption` to `false` (the app uses no
+encryption of its own), so App Store Connect doesn't ask about export
+compliance on each build.

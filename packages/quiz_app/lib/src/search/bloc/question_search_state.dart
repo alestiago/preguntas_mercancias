@@ -94,10 +94,10 @@ final class QuestionSearchMatch extends Equatable {
   final Question question;
 
   /// The prompt, or the part of it around the matches when it is long.
-  final HighlightedText prompt;
+  final SegmentedText prompt;
 
   /// The legal reference, when the search matched it.
-  final HighlightedText? reference;
+  final SegmentedText? reference;
 
   @override
   List<Object?> get props => [question, prompt, reference];

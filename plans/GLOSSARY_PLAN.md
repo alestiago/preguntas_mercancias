@@ -60,7 +60,7 @@ Discussed with the product owner on 2026-12-06.
 | --- | --- | --- |
 | D1 | Terms are found automatically by the compiler, from each term's text and aliases. Per-question exceptions go in a side file. | Linking 540 questions by hand doesn't scale. |
 | D2 | Each question stores its terms (`promptTerms`, with ranges) in the generated JSON. The glossary knows nothing about questions. | The diff of `ENF.json` shows which questions gain or lose a link. The ranges sit next to the text they index and are generated with it, so they can't drift. The app does no matching. |
-| D3 | Aliases are authored in `glossary.txt` but not generated into `glossary.json`. | They are the input of matching; the id is its output. The app only resolves ids. The bank writes one concept in several ways ("úlcera por presión", "úlceras por presión", "UPP"). |
+| D3 | Aliases are authored in `glossary.txt`. Revised 2026-12-08: they are generated into `glossary.json` too, because glossary search (G09) finds terms by them. | They are the input of matching; the id is its output. The app only resolves ids. The bank writes one concept in several ways ("úlcera por presión", "úlceras por presión", "UPP"). |
 | D4 | An alias may belong to several terms; each question where it appears must then say which one applies. | "ERC" is the European Resuscitation Council in ENF23-142, 144 and 150, and chronic kidney disease ("enfermedad renal crónica") in ENF23-177. Guessing would be wrong in one of them. |
 | D5 | Terms may cite a source, by name (`FUENTE`) and link (`FUENTE_URL`). | Readers who want to go deeper can, and reviewers can check the definition. The app stays offline: the definition must be enough by itself. |
 | D6 | Only the first appearance of each term in a text is linked. | Underlining every repetition is noise. |
@@ -72,7 +72,7 @@ Rejected alternatives are in §9.
 ### 4.1 Authored files
 
 ```text
-packages/scs_enfermero_questions_bank/assets/
+packages/questions_bank/scs_enfermero_questions_bank/assets/
   enfermero_231130/
     ENF.txt                  # official, unchanged
     non_shuffleable.txt
@@ -131,7 +131,7 @@ ENF23-310 | Glasgow | -
 
 ### 4.2 Generated files
 
-`glossary.json` holds only the terms, without aliases:
+`glossary.json` holds the terms, with their aliases since G09:
 
 ```json
 {
@@ -311,6 +311,7 @@ help, never the only way to answer.
 | G06 | ADR 0010: glossary terms are authored separately from the official text, matched by the compiler, and stored per question in generated JSON; term ids are stable | ADR merged with G04 |
 | G07 | Pilot content: the 30–50 most frequent terms, drafted by an agent and reviewed by the nurse of SCS plan X01 | Definitions in `glossary.txt` and every link in the report approved, with `glossary_overrides.txt` fixed where needed; minutes per term measured |
 | G08 | The rest of the terms, in batches | Agreed with the reviewer after G07 |
+| G09 | **Done 2026-12-08.** A "Glosario" section in settings (only when the bank has terms) opens a page with every term A–Z under letter headers, and search through `GlossarySearch`: aliases in `glossary.json`; one `SearchDatabase` (schema 2) opened by `DriftSearchIndexes`; `GlossarySearchIndex`, `DriftGlossarySearch`, `FakeGlossarySearch`; `GlossaryBloc`, `GlossaryPage`; a screenshot journey for banks with a glossary | Searching "ulcera" or an alias finds the term; the page opens `GlossaryTermSheet` |
 
 Progress (2026-12-07): the compiler side is in, with one term (EPOC) in the
 SCS bank: model, parser, codec, matcher, `promptTerms`, manifest, compiler,

@@ -82,4 +82,4 @@ edited or deleted after a result is saved.
 - [`exam_result_record.dart`](../../packages/quiz_persistence/lib/src/models/exam_result_record.dart)
 - [`exam_setup/`](../../packages/quiz_app/lib/src/exam_setup/)
 - [`exam_presets/`](../../packages/quiz_app/lib/src/exam_presets/)
-- [`question_search.dart`](../../packages/quiz_search/lib/src/question_search.dart)
+- [`question_search.dart`](../../packages/quiz_search/lib/src/question/question_search.dart)

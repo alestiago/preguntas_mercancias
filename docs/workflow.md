@@ -59,7 +59,7 @@ The package boundaries are also the safest lines for splitting parallel work.
 | Area | Runs safely in parallel? |
 | --- | --- |
 | `packages/quiz_questions` (pure domain) | Yes, but every other package depends on it. Keep public API changes in their own PR. |
-| `packages/pm_questions_bank` corpus edits | Yes, if each task edits different sections (`pm1A`…`pm1H`) |
+| `packages/questions_bank/transporte_mercancias_questions_bank` corpus edits | Yes, if each task edits different sections (`pm1A`…`pm1H`) |
 | `packages/quiz_persistence` | One schema change at a time (`hotspot:schema`) |
 | `packages/quiz_app/lib/src/<feature>/` | Yes, one feature per task |
 | `packages/quiz_app/lib/src/app/`, `src/navigation/` | Shared. Keep edits small (`hotspot:app-shell`) |
@@ -74,7 +74,7 @@ The package boundaries are also the safest lines for splitting parallel work.
 Generated output is committed (see the README). On a rebase or merge conflict
 in any of these files:
 
-- `packages/pm_questions_bank/assets/pm_260326_json/*`
+- `packages/questions_bank/transporte_mercancias_questions_bank/assets/pm_260326_json/*`
 - `packages/quiz_persistence/lib/src/database/*.g.dart`
 - `packages/quiz_app/lib/l10n/app_localizations*.dart`
 - `packages/quiz_persistence/lib/src/database/*.steps.dart` and

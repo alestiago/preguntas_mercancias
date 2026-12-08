@@ -21,21 +21,21 @@ void main() {
   const parser = GlossaryTextParser();
 
   test('reads every term with its aliases', () {
-    final entries = parser.parse(_source);
+    final terms = parser.parse(_source);
 
-    expect(entries.map((entry) => entry.term.id), ['epoc', 'vih']);
-    final epoc = entries.first;
-    expect(epoc.term.term, 'EPOC');
+    expect(terms.map((term) => term.id), ['epoc', 'vih']);
+    final epoc = terms.first;
+    expect(epoc.term, 'EPOC');
     expect(epoc.aliases, [
       'enfermedad pulmonar obstructiva crónica',
       'Enfermedad Pulmonar Obstructiva Crónica',
     ]);
     expect(epoc.forms.first, 'EPOC');
-    expect(epoc.term.definition, 'Primer párrafo.\nSegundo párrafo.');
-    expect(epoc.term.source, 'GOLD 2023');
-    expect(epoc.term.sourceUrl, Uri.parse('https://goldcopd.org'));
-    expect(entries.last.aliases, isEmpty);
-    expect(entries.last.term.source, isNull);
+    expect(epoc.definition, 'Primer párrafo.\nSegundo párrafo.');
+    expect(epoc.source, 'GOLD 2023');
+    expect(epoc.sourceUrl, Uri.parse('https://goldcopd.org'));
+    expect(terms.last.aliases, isEmpty);
+    expect(terms.last.source, isNull);
   });
 
   test('reads an empty glossary', () {

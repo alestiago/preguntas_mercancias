@@ -1,7 +1,5 @@
 import 'package:quiz_questions/question_ingestion.dart';
 
-import '../parsers/glossary_text_parser.dart';
-
 /// Finds the glossary terms in a text of a question.
 ///
 /// Only the compiler uses it, so what is reviewed in the diff of the compiled
@@ -15,33 +13,33 @@ import '../parsers/glossary_text_parser.dart';
 final class GlossaryMatcher {
   /// Throws a [FormatException] if a form doesn't start and end with a letter
   /// or digit, or if one form belongs to several terms.
-  factory GlossaryMatcher(Iterable<GlossaryEntry> entries) {
+  factory GlossaryMatcher(Iterable<GlossaryTerm> terms) {
     final formsByKey = <String, List<_Form>>{};
     var maxWords = 0;
-    for (final entry in entries) {
-      for (final form in entry.forms) {
+    for (final term in terms) {
+      for (final form in term.forms) {
         final normalized = _normalize(form);
         final words = _wordPattern.allMatches(normalized).toList();
         if (words.isEmpty ||
             words.first.start != 0 ||
             words.last.end != normalized.length) {
           throw FormatException(
-            'Glossary form "$form" of ${entry.term.id} must start and end '
+            'Glossary form "$form" of ${term.id} must start and end '
             'with a letter or digit.',
           );
         }
         final key = normalized.toLowerCase();
         final forms = formsByKey.putIfAbsent(key, () => []);
-        final other = forms.where((item) => item.termId != entry.term.id);
+        final other = forms.where((item) => item.termId != term.id);
         if (other.isNotEmpty) {
           throw FormatException(
             'Glossary form "$form" belongs to ${other.first.termId} and to '
-            '${entry.term.id}.',
+            '${term.id}.',
           );
         }
         forms.add(
           _Form(
-            termId: entry.term.id,
+            termId: term.id,
             normalized: normalized,
             isAcronym: form == form.toUpperCase() && form != form.toLowerCase(),
           ),

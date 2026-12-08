@@ -1,13 +1,11 @@
 import 'package:quiz_question_compiler/quiz_question_compiler.dart';
 import 'package:test/test.dart';
 
-GlossaryEntry _entry(
-  String id,
-  String term, [
-  List<String> aliases = const [],
-]) {
-  return GlossaryEntry(
-    term: GlossaryTerm(id: id, term: term, definition: 'Definición.'),
+GlossaryTerm _entry(String id, String term, [List<String> aliases = const []]) {
+  return GlossaryTerm(
+    id: id,
+    term: term,
+    definition: 'Definición.',
     aliases: aliases,
   );
 }

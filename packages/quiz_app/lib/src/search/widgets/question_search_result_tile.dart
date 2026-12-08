@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../bloc/question_search_bloc.dart';
-import 'highlighted_text_view.dart';
+import '../../shared/widgets/highlighted_text_view.dart';
 
 /// One question the search found: its prompt with the matches marked, its
 /// code and, when the search matched it, its legal reference.

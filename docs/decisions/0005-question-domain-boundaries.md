@@ -15,7 +15,7 @@ exposed models, parsing, and asset loading as one undifferentiated API.
 
 The pure Dart `quiz_questions` package owns canonical question models and the
 two ingestion adapters: `QuestionJsonCodec` and `QuestionTextParser`.
-`pm_questions_bank` owns the versioned source corpus, compilation tool,
+`transporte_mercancias_questions_bank` owns the versioned source corpus, compilation tool,
 compiled Flutter assets, and `QuestionBankLoader`.
 
 Consumers import the narrowest entry point:
@@ -25,7 +25,7 @@ Consumers import the narrowest entry point:
 - trusted ingestion and compiler code uses
   `package:quiz_questions/question_ingestion.dart`;
 - Flutter composition that loads bundled assets uses
-  `package:pm_questions_bank/pm_questions_bank.dart`.
+  `package:transporte_mercancias_questions_bank/transporte_mercancias_questions_bank.dart`.
 
 JSON schema validation stays in the ingestion codec. Direct `Question`
 construction enforces only the invariants every in-memory consumer requires.
@@ -40,6 +40,12 @@ Package names state ownership (renamed 2026-12-01; formerly `pm_questions` and
 `scs_*` packages belong to one product. Shared packages never depend on a
 product's package, and one product never depends on another's.
 `tool/verify.sh` enforces this for `packages/` and `apps/`.
+
+Updated 2026-12-08: question banks live in `packages/questions_bank/` and are
+named after their exam, not their app (`transporte_mercancias_questions_bank`,
+formerly `pm_questions_bank`; `scs_enfermero_questions_bank`). They still
+belong to one product: `pm_product_of` in `tool/packages.sh` maps each bank
+that lacks a product prefix to its product, so the check above still applies.
 
 Updated 2026-12-01 (ADR 0007): `quiz_questions` also owns exam rules, the bank
 manifest, and a loader that takes a `loadString` function, so it stays pure Dart.
@@ -71,5 +77,5 @@ the loader; `question_compiler.dart` is gone.
 - [`packages/quiz_questions/lib/quiz_questions.dart`](../../packages/quiz_questions/lib/quiz_questions.dart)
 - [`packages/quiz_questions/lib/question_ingestion.dart`](../../packages/quiz_questions/lib/question_ingestion.dart)
 - [`packages/quiz_question_compiler/lib/quiz_question_compiler.dart`](../../packages/quiz_question_compiler/lib/quiz_question_compiler.dart)
-- [`packages/pm_questions_bank/lib/pm_questions_bank.dart`](../../packages/pm_questions_bank/lib/pm_questions_bank.dart)
+- [`packages/questions_bank/transporte_mercancias_questions_bank/lib/transporte_mercancias_questions_bank.dart`](../../packages/questions_bank/transporte_mercancias_questions_bank/lib/transporte_mercancias_questions_bank.dart)
 - [`packages/quiz_persistence/lib/quiz_persistence.dart`](../../packages/quiz_persistence/lib/quiz_persistence.dart)

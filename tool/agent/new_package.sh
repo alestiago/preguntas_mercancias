@@ -8,7 +8,9 @@
 #   ./tool/agent/new_package.sh <name> --flutter   # Flutter package in packages/
 #
 # Names: quiz_* for shared packages, pm_* or scs_* for one product's, and
-# *_test_kit for generic test helpers (see ADR 0005). Fill in the README and
+# *_test_kit for generic test helpers (see ADR 0005). Question banks go in
+# packages/questions_bank/ by hand; add one without a product prefix to
+# pm_product_of in tool/packages.sh. Fill in the README and
 # CLAUDE.md before you commit.
 
 set -euo pipefail

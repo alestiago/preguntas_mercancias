@@ -39,6 +39,38 @@ void main() {
     );
   });
 
+  test('lists its forms, the term first', () {
+    final term = GlossaryTerm(
+      id: 'upp',
+      term: 'Úlcera por presión',
+      definition: 'Definición.',
+      aliases: ['úlceras por presión', 'UPP'],
+    );
+
+    expect(term.aliases, ['úlceras por presión', 'UPP']);
+    expect(term.forms, ['Úlcera por presión', 'úlceras por presión', 'UPP']);
+    expect(() => term.aliases.add('UPPs'), throwsUnsupportedError);
+  });
+
+  test('rejects a blank or repeated alias', () {
+    for (final aliases in [
+      [' '],
+      ['EPOC'],
+      ['enfermedad', 'enfermedad'],
+    ]) {
+      expect(
+        () => GlossaryTerm(
+          id: 'epoc',
+          term: 'EPOC',
+          definition: 'Definición.',
+          aliases: aliases,
+        ),
+        throwsArgumentError,
+        reason: '$aliases',
+      );
+    }
+  });
+
   test('rejects a source link without a source to name it', () {
     expect(
       () => GlossaryTerm(

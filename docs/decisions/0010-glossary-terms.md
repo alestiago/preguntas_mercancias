@@ -21,7 +21,8 @@ reviewable before it ships.
 - The compiler finds terms in the prompts, by their text and aliases, and
   writes each question's terms with their ranges into its compiled JSON
   (`promptTerms`). The apps never match text: they read `promptTerms` and
-  resolve ids in `glossary.json`, which holds only the terms, without aliases.
+  resolve ids in `glossary.json`, which holds the terms. Since 2026-12-08 it
+  also holds their aliases, for searching the glossary.
 - Matching rules: whole words; acronyms exactly, other forms ignoring case but
   keeping accents; the longest form wins; only the first appearance of each
   term in a text. A form shared by two terms fails the compilation.
@@ -51,6 +52,10 @@ reviewable before it ships.
 - The app loads the glossary with the catalog (`AppDependencies.glossary`);
   if it fails to load, prompts show as plain text. Practice prompts underline
   their terms and open a sheet with the definition and source.
+- Settings has a "Glosario" section, only when the bank has terms. Its page
+  lists every term A–Z from the loaded glossary, and searches through
+  `GlossarySearch` (`quiz_search`), indexed in the background once the
+  glossary loads.
 - Still to come (plans/GLOSSARY_PLAN.md): overrides for ambiguous aliases and
   wrong matches, the link report for reviewers, and terms outside practice.
 

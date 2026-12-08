@@ -37,7 +37,7 @@ Handwritten Dart library sizes, excluding generated files and localization:
 | --- | ---: | ---: |
 | `pm_app/lib` | 53 | 5,655 |
 | `packages/pm_questions/lib` | 5 | 399 |
-| `packages/pm_questions_bank/lib` | 2 | 64 |
+| `packages/questions_bank/transporte_mercancias_questions_bank/lib` | 2 | 64 |
 | `packages/pm_persistence/lib` | 12 | 572 |
 
 The largest remaining concentration is practice: `practice_bloc.dart` is 420 lines, `practice_state.dart` 320, and `practice_view.dart` 481. File size alone is not a reason to introduce an abstraction: moving methods to another file does not reduce total complexity.
@@ -67,7 +67,7 @@ Priorities: **P1** = strongest next candidates; **P2** = useful focused follow-u
 
 `loadQuestionsFromBank` constructs a loader on every call; the loader decodes and validates section JSON each time. Home owns a full question list, history builds `_questionsByCode`, and simulacro selection repeatedly filters that list by section. These are different views of the same catalog.
 
-**Proposed concept:** a pure, immutable `QuestionCatalog` containing ordered questions, `byCode`, and `bySection`. Keep lifetime progress outside it. Place reusable catalog data in `pm_questions`; asset loading remains in `pm_questions_bank`, and app composition owns caching. Begin with an injected `Future<QuestionCatalog> Function()`; add a `QuestionCatalogSource` interface only if multiple operations or adapters justify it.
+**Proposed concept:** a pure, immutable `QuestionCatalog` containing ordered questions, `byCode`, and `bySection`. Keep lifetime progress outside it. Place reusable catalog data in `pm_questions`; asset loading remains in `transporte_mercancias_questions_bank`, and app composition owns caching. Begin with an injected `Future<QuestionCatalog> Function()`; add a `QuestionCatalogSource` interface only if multiple operations or adapters justify it.
 
 **Steps:**
 
@@ -82,9 +82,9 @@ Priorities: **P1** = strongest next candidates; **P2** = useful focused follow-u
 
 ### A02 — Define section and edition metadata once
 
-**Evidence:** [QuestionBankLoader](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart) declares both `sections` and `_assetPathBySection`; [the compiler](../packages/pm_questions_bank/tools/compile_question_assets.dart) repeats `_sections` and edition directories. [PracticeSectionSelector](../packages/quiz_app/lib/src/practice/widgets/practice_section_selector.dart) and simulacro selection import loader metadata.
+**Evidence:** [QuestionBankLoader](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart) declares both `sections` and `_assetPathBySection`; [the compiler](../packages/questions_bank/transporte_mercancias_questions_bank/tools/compile_question_assets.dart) repeats `_sections` and edition directories. [PracticeSectionSelector](../packages/quiz_app/lib/src/practice/widgets/practice_section_selector.dart) and simulacro selection import loader metadata.
 
-**Proposed concept:** a small `QuestionBankManifest` with edition, ordered section codes, and deterministic source/runtime asset paths. Keep this bank-specific metadata in a Dart-only library inside `pm_questions_bank`, available to its Dart compiler without importing Flutter services. Pass section data to consumers instead of making them depend on the loader class.
+**Proposed concept:** a small `QuestionBankManifest` with edition, ordered section codes, and deterministic source/runtime asset paths. Keep this bank-specific metadata in a Dart-only library inside `transporte_mercancias_questions_bank`, available to its Dart compiler without importing Flutter services. Pass section data to consumers instead of making them depend on the loader class.
 
 **Reduction:** delete the duplicate section list and eight manually repeated runtime paths. Avoid a separate class per section or a schema-generation framework for eight codes.
 

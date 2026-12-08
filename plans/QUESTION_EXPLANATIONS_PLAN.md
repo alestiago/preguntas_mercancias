@@ -15,7 +15,7 @@ Build a **versioned, offline explanation corpus** alongside the existing questio
 Use **BOE structured XML first**, structured HTML second, and PDF extraction only where necessary. Extend the same pipeline with source adapters for EU legislation, international agreements, technical guides, and doctrinal material. Generate both:
 
 - `docs/question_explanations.md`: our readable document, grouped by section and indexed by question code, containing the explanation itself.
-- `packages/pm_questions_bank/assets/explanations/pm_260326.json`: a machine-readable map keyed by question code, ready for optional app integration.
+- `packages/questions_bank/transporte_mercancias_questions_bank/assets/explanations/pm_260326.json`: a machine-readable map keyed by question code, ready for optional app integration.
 
 Both outputs come from the same reviewed records. Neither requires the reader or application to retrieve another document to understand the explanation.
 
@@ -23,7 +23,7 @@ This offers the best balance for this repository: reliable source retrieval, reu
 
 ## 2. What the repository actually contains
 
-Inspection of `packages/pm_questions_bank/assets/pm_260326_json/*.json` produced:
+Inspection of `packages/questions_bank/transporte_mercancias_questions_bank/assets/pm_260326_json/*.json` produced:
 
 | Section | Questions |
 | --- | ---: |
@@ -43,9 +43,9 @@ Relevant existing components:
 
 - [`Question`](../packages/quiz_questions/lib/src/models/question.dart) already exposes `code`, `prompt`, `answers`, `correctOption`, `norma`, and optional `doctrinalReference`. Its JSON schema rejects additional properties.
 - [`QuestionTxtParser`](../packages/quiz_question_compiler/lib/src/parsers/question_text_parser.dart) preserves the source fields, including doctrinal references.
-- [`compile_question_assets.dart`](../packages/pm_questions_bank/tools/compile_question_assets.dart) regenerates the JSON from the package's TXT assets.
+- [`compile_question_assets.dart`](../packages/questions_bank/transporte_mercancias_questions_bank/tools/compile_question_assets.dart) regenerates the JSON from the package's TXT assets.
 - [`QuestionBankLoader`](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart) loads the packaged question assets; [`load_questions.dart`](../packages/quiz_app/lib/src/app/load_question_catalog.dart) delegates to it.
-- Questions also exist under `packages/pm_questions_bank/upstream/pm_260326/`. The new pipeline should consume the package's compiled JSON and hash its inputs, avoiding a second independently maintained question import.
+- Questions also exist under `packages/questions_bank/transporte_mercancias_questions_bank/upstream/pm_260326/`. The new pipeline should consume the package's compiled JSON and hash its inputs, avoiding a second independently maintained question import.
 
 Consequently, do not put authored explanations directly into the generated question JSON or overwrite `norma`. A separate map avoids compiler overwrites and does not require changing the question schema to deliver the requested document.
 
@@ -219,7 +219,7 @@ data/explanations/
 docs/
   question_explanations.md      # generated readable document
   question_explanations_coverage.md
-packages/pm_questions_bank/assets/explanations/
+packages/questions_bank/transporte_mercancias_questions_bank/assets/explanations/
   pm_260326.json                # generated application map
 ```
 

@@ -633,4 +633,44 @@ class AppLocalizationsEs extends AppLocalizations {
   String glossaryTermSource(String source) {
     return 'Fuente: $source';
   }
+
+  @override
+  String get glossarySectionTitle => 'Glosario';
+
+  @override
+  String get glossaryTermsTitle => 'Términos';
+
+  @override
+  String glossaryTermsSubtitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count términos con su definición',
+      one: '1 término con su definición',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get glossaryTitle => 'Glosario';
+
+  @override
+  String get glossarySearchFieldHint => 'Buscar un término';
+
+  @override
+  String get glossarySearchClear => 'Borrar la búsqueda';
+
+  @override
+  String glossarySearchNoResults(String query) {
+    return 'Ningún término contiene «$query».';
+  }
+
+  @override
+  String get glossarySearchFailure => 'No se pudo completar la búsqueda.';
+
+  @override
+  String get glossarySearchLoadMore => 'Cargar más';
+
+  @override
+  String get glossaryMatchedAlias => 'También: ';
 }

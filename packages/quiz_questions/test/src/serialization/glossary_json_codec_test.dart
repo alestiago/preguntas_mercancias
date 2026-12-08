@@ -6,6 +6,7 @@ Map<String, Object?> _validJson() => {
     {
       'id': 'epoc',
       'term': 'EPOC',
+      'aliases': ['enfermedad pulmonar obstructiva crónica'],
       'definition': 'Enfermedad pulmonar obstructiva crónica.',
       'source': 'GOLD 2023',
       'sourceUrl': 'https://goldcopd.org',
@@ -23,6 +24,10 @@ void main() {
       Uri.parse('https://goldcopd.org'),
     );
     expect(glossary.termOf('vih')?.source, isNull);
+    expect(glossary.termOf('epoc')?.aliases, [
+      'enfermedad pulmonar obstructiva crónica',
+    ]);
+    expect(glossary.termOf('vih')?.aliases, isEmpty);
     expect(GlossaryJsonCodec.encode(glossary), _validJson());
   });
 
@@ -40,7 +45,13 @@ void main() {
         'id': 'epoc',
         'term': 'EPOC',
         'definition': 'Definición.',
-        'aliases': ['enfermedad pulmonar obstructiva crónica'],
+        'aliases': [' '],
+      }),
+      withTerm({
+        'id': 'epoc',
+        'term': 'EPOC',
+        'definition': 'Definición.',
+        'aliases': ['EPOC'],
       }),
       withTerm({
         'id': 'epoc',

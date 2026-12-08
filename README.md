@@ -8,8 +8,9 @@ the only application locale.
 ## Supported development targets
 
 The supported app targets are Android and web, and the repository contains
-runners for both. iOS and desktop runners are not checked in and are not
-currently supported. The quality gate tests shared Flutter code; it does not
+runners for both. `scs_preguntas` also has an iOS runner, for TestFlight (see
+[its README](apps/scs_preguntas/README.md#ios-and-testflight)). Desktop runners
+are not checked in and are not supported. The quality gate tests shared Flutter code; it does not
 produce signed release artifacts.
 
 The required toolchain is:
@@ -67,13 +68,13 @@ ship the same copies; the gate checks it.
 | Path | Responsibility |
 | --- | --- |
 | [`apps/pm_app/`](apps/pm_app/) | The mercancías app: configuration, brand, art, and Android and web runners |
-| [`apps/scs_preguntas/`](apps/scs_preguntas/) | The SCS nursing app: configuration, brand, and Android and web runners |
+| [`apps/scs_preguntas/`](apps/scs_preguntas/) | The SCS nursing app: configuration, brand, and Android, iOS and web runners |
 | [`packages/quiz_app/`](packages/quiz_app/) | What every app shares: UI, feature state, navigation, localization, and composition |
 | [`widgetbook/`](widgetbook/) | Web component catalog of `ui_kit` components and app widgets |
 | [`packages/quiz_questions/`](packages/quiz_questions/) | Pure Dart question domain, glossary, exam rules, JSON codecs and the bank loader |
 | [`packages/quiz_question_compiler/`](packages/quiz_question_compiler/) | Compiles banks from their text sources into JSON; for bank tools and tests only |
-| [`packages/pm_questions_bank/`](packages/pm_questions_bank/) | Mercancías questions: sources, compiled assets, and manifest |
-| [`packages/scs_enfermero_questions_bank/`](packages/scs_enfermero_questions_bank/) | SCS nursing questions: sources, compiled assets, and manifest |
+| [`packages/questions_bank/transporte_mercancias_questions_bank/`](packages/questions_bank/transporte_mercancias_questions_bank/) | Mercancías questions: sources, compiled assets, and manifest |
+| [`packages/questions_bank/scs_enfermero_questions_bank/`](packages/questions_bank/scs_enfermero_questions_bank/) | SCS nursing questions: sources, compiled assets, and manifest |
 | [`packages/ui_kit/`](packages/ui_kit/) | Design system: theme and generic components |
 | [`packages/dart_kit/`](packages/dart_kit/), [`packages/flutter_kit/`](packages/flutter_kit/) | Generic utilities that know nothing about quizzes: pure Dart (`AsyncState`, future cache, load generations) and Flutter (`BuildContext` helpers) |
 | [`packages/quiz_analytics/`](packages/quiz_analytics/) | Pure Dart analytics contract: every event the apps may send and the `Analytics` interface each provider implements |
@@ -101,11 +102,11 @@ detailed feature map.
 
 `pm_260326` is the current bank-edition identifier. The canonical editable
 inputs are under
-[`packages/pm_questions_bank/assets/pm_260326/`](packages/pm_questions_bank/assets/pm_260326/).
+[`packages/questions_bank/transporte_mercancias_questions_bank/assets/pm_260326/`](packages/questions_bank/transporte_mercancias_questions_bank/assets/pm_260326/).
 The JSON files in `assets/pm_260326_json/` are generated, checked-in runtime
 assets.
 
-[`packages/pm_questions_bank/upstream/pm_260326/`](packages/pm_questions_bank/upstream/pm_260326/)
+[`packages/questions_bank/transporte_mercancias_questions_bank/upstream/pm_260326/`](packages/questions_bank/transporte_mercancias_questions_bank/upstream/pm_260326/)
 is an archival copy of the upstream source files. It is not read by the compiler or the app. Make source
 corrections in the package asset directory and regenerate JSON; update the
 archive separately only when deliberately replacing the archived upstream
@@ -113,7 +114,7 @@ edition.
 
 Answers that depend on their original positions are listed in
 `assets/pm_260326/non_shuffleable.txt`. See the
-[question-bank guide](packages/pm_questions_bank/README.md) before changing
+[question-bank guide](packages/questions_bank/transporte_mercancias_questions_bank/README.md) before changing
 source or overrides.
 
 ## Generate checked-in files
@@ -126,7 +127,7 @@ must not be edited by hand.
 | Flutter localization classes | `packages/quiz_app` | `fvm flutter gen-l10n` |
 | Drift database code | `packages/quiz_persistence` | `fvm dart run build_runner build` |
 | Drift schema dumps, migration steps and schema test helpers | `packages/quiz_persistence` | `fvm dart run drift_dev make-migrations`, then `schema generate` (see its [README](packages/quiz_persistence/README.md#schema-dumps-and-migrations)) |
-| Compiled question JSON | `packages/pm_questions_bank` | `fvm dart run tools/compile_question_assets.dart` |
+| Compiled question JSON | `packages/questions_bank/transporte_mercancias_questions_bank` | `fvm dart run tools/compile_question_assets.dart` |
 
 `fvm exec ./tool/regen.sh` runs all of these generators (or pass package names
 to run a subset). The repository verification script runs them too and fails if

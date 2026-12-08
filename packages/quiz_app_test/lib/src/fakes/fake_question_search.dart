@@ -1,3 +1,4 @@
+import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:quiz_search/quiz_search.dart';
@@ -62,7 +63,7 @@ class FakeQuestionSearch implements QuestionSearch {
             prompt: _highlight(question.prompt, words),
             reference: switch (question.reference) {
               final reference?
-                  when _highlight(reference, words).highlights.isNotEmpty =>
+                  when _highlight(reference, words).ranges.isNotEmpty =>
                 _highlight(reference, words),
               _ => null,
             },
@@ -154,11 +155,11 @@ const _unaccented = {
   'ç': 'c',
 };
 
-HighlightedText _highlight(String text, List<String> words) {
+SegmentedText _highlight(String text, List<String> words) {
   final folded = _fold(text);
-  return HighlightedText(text, [
+  return SegmentedText(text, [
     for (final match in _word.allMatches(folded))
       if (words.any((word) => match.group(0)!.startsWith(word)))
-        TextHighlight(match.start, match.end),
+        StringRange(match.start, match.end),
   ]);
 }

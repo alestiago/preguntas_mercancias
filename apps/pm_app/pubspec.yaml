@@ -12,10 +12,10 @@ dependencies:
   cupertino_icons: ^1.0.8
   flutter:
     sdk: flutter
-  pm_questions_bank:
-    path: ../../packages/pm_questions_bank
   quiz_app:
     path: ../../packages/quiz_app
+  transporte_mercancias_questions_bank:
+    path: ../../packages/questions_bank/transporte_mercancias_questions_bank
   ui_kit:
     path: ../../packages/ui_kit
 

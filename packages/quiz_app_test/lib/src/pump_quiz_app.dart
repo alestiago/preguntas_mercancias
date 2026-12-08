@@ -20,6 +20,7 @@ extension PumpApp on WidgetTester {
     ExamPresetStore? examPresetStore,
     SettingsStore? settingsStore,
     QuestionSearch? questionSearch,
+    GlossarySearch? glossarySearch,
     QuizAppConfiguration? configuration,
     LoadGlossary? loadGlossary,
   }) async {
@@ -33,6 +34,7 @@ extension PumpApp on WidgetTester {
           examPresetStore: examPresetStore,
           settingsStore: settingsStore,
           questionSearch: questionSearch,
+          glossarySearch: glossarySearch,
           loadQuestionCatalog: () async =>
               QuestionCatalog(await loadQuestions(null)),
           loadGlossary: loadGlossary,

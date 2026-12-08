@@ -147,6 +147,20 @@ final class QuizAppRobot {
     await tester.pumpAndSettle();
   }
 
+  /// From settings, opens the glossary, shown when the bank has terms.
+  Future<void> openGlossary() => _tapKey('glossary-tile');
+
+  /// Types [text] in the glossary's search field and waits for its results,
+  /// past the pause the search waits for while typing.
+  Future<void> searchGlossary(String text) async {
+    await tester.enterText(
+      find.byKey(const ValueKey('glossary-search-field')),
+      text,
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+  }
+
   /// Opens the search result for the question with [questionCode].
   Future<void> openSearchResult(String questionCode) async {
     final result = find.byKey(ValueKey('question-search-result-$questionCode'));

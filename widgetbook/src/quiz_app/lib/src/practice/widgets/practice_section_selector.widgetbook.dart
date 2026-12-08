@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:quiz_app/component_library.dart';
-import 'package:pm_questions_bank/pm_questions_bank.dart';
+import 'package:transporte_mercancias_questions_bank/transporte_mercancias_questions_bank.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 import '../../../../../support/callback_notification.dart';
@@ -15,7 +15,8 @@ final practiceSectionSelectorComponent = WidgetbookComponent(
         final selectedSection = context.knobs.objectOrNull.dropdown(
           label: 'Selected section',
           options: [
-            for (final section in pmQuestionBank.sections) section.code,
+            for (final section in transporteMercanciasQuestionBank.sections)
+              section.code,
           ],
           labelBuilder: (section) => section,
         );
@@ -47,7 +48,7 @@ class _InteractiveSectionSelectorState
     return UseCaseFrame(
       padding: EdgeInsets.zero,
       builder: (context) => PracticeSectionSelector(
-        sections: pmQuestionBank.sections,
+        sections: transporteMercanciasQuestionBank.sections,
         selectedSection: _selectedSection,
         onSectionSelected: (section) {
           setState(() => _selectedSection = section);

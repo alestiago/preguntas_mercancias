@@ -15,8 +15,8 @@ workspace:
   - packages/quiz_entitlements
   - packages/quiz_persistence
   - packages/quiz_search
-  - packages/pm_questions_bank
-  - packages/scs_enfermero_questions_bank
+  - packages/questions_bank/transporte_mercancias_questions_bank
+  - packages/questions_bank/scs_enfermero_questions_bank
   - packages/ui_kit
   - packages/quiz_app
   - packages/flutter_test_kit

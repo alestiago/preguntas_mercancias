@@ -15,7 +15,7 @@ The review covers application code, both local packages, test suites and helpers
 | Area | Current shape |
 | --- | --- |
 | `pm_app` | Flutter app with home, practice, history, settings, and summary features; 23 handwritten Dart library files, 3,975 lines excluding localization |
-| `pm_questions_bank` | 8 Dart library files, 501 lines; models, JSON validation, TXT parser, Flutter asset loader |
+| `transporte_mercancias_questions_bank` | 8 Dart library files, 501 lines; models, JSON validation, TXT parser, Flutter asset loader |
 | `pm_persistence` | 11 handwritten Dart library files, 451 lines; storage interfaces, Drift implementation, SharedPreferences implementation |
 | Question corpus | 4,475 JSON questions across 8 sections; no duplicate question codes found |
 | Largest implementation files | `practice_page.dart`: 940 lines; `home_page.dart`: 601; `practice_bloc.dart`: 388; `answer_history_page.dart`: 356 |
@@ -32,8 +32,8 @@ Environment: **Flutter 3.47.4 / Dart 3.13.3**. Commands used the existing depend
 | `pm_app` | `flutter test --no-pub --reporter expanded` | **40 passed, 1 failed**: review-mode looping test times out after 30 seconds |
 | `packages/pm_persistence` | `flutter analyze --no-pub` | Passed |
 | `packages/pm_persistence` | `flutter test --no-pub --reporter expanded` | **6 passed** |
-| `packages/pm_questions_bank` | `flutter analyze --no-pub` | Passed |
-| `packages/pm_questions_bank` | `flutter test --no-pub --reporter expanded` | **17 passed**, including loading all 4,475 bundled questions |
+| `packages/questions_bank/transporte_mercancias_questions_bank` | `flutter analyze --no-pub` | Passed |
+| `packages/questions_bank/transporte_mercancias_questions_bank` | `flutter test --no-pub --reporter expanded` | **17 passed**, including loading all 4,475 bundled questions |
 
 No coverage percentage, release build, browser persistence check, device interaction test, or performance benchmark was produced. Passing package analysis does not imply a shared lint policy: only the app has an `analysis_options.yaml`.
 
@@ -274,7 +274,7 @@ Extract a small immutable answer presentation/order model or a named question tr
 
 ### R17 — Add a reusable catalog and validated section metadata
 
-**Evidence:** [loadQuestionsFromBank](../packages/quiz_app/lib/src/app/load_question_catalog.dart); [QuestionBankLoader](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart), sections/path map and `loadSection`; [home state getters](../packages/quiz_app/lib/src/home/bloc/home_state.dart); [simulacro sampling](../packages/quiz_questions/lib/src/exams/draw_exam_questions.dart); [compiler section list](../packages/pm_questions_bank/tools/compile_question_assets.dart), line 8.
+**Evidence:** [loadQuestionsFromBank](../packages/quiz_app/lib/src/app/load_question_catalog.dart); [QuestionBankLoader](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart), sections/path map and `loadSection`; [home state getters](../packages/quiz_app/lib/src/home/bloc/home_state.dart); [simulacro sampling](../packages/quiz_questions/lib/src/exams/draw_exam_questions.dart); [compiler section list](../packages/questions_bank/transporte_mercancias_questions_bank/tools/compile_question_assets.dart), line 8.
 
 The loader recreates decoded/validated models on each load; a new loader is constructed by the default callback. Flutter's string caching does not cache these domain objects. Home/history also recreate indices. Sections are independently listed in the loader, asset-path map, and compiler, and sampling derives supported sections from the Flutter loader.
 
@@ -284,7 +284,7 @@ Introduce a small immutable question catalog with ordered questions, code lookup
 
 ### R18 — Separate pure domain APIs from Flutter and serialization
 
-**Evidence:** [question-bank README](../packages/pm_questions_bank/README.md) calls it Dart-only; [pubspec](../packages/pm_questions_bank/pubspec.yaml) and [loader](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart) depend on Flutter; [primary barrel](../packages/pm_questions_bank/lib/pm_questions_bank.dart) exports models, loader, and parser together; [persistence barrel](../packages/quiz_persistence/lib/quiz_persistence.dart) exposes the database; [summary model](../packages/quiz_app/lib/src/practice/summary/practice_summary.dart) belongs to practice results.
+**Evidence:** [question-bank README](../packages/questions_bank/transporte_mercancias_questions_bank/README.md) calls it Dart-only; [pubspec](../packages/questions_bank/transporte_mercancias_questions_bank/pubspec.yaml) and [loader](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart) depend on Flutter; [primary barrel](../packages/questions_bank/transporte_mercancias_questions_bank/lib/transporte_mercancias_questions_bank.dart) exports models, loader, and parser together; [persistence barrel](../packages/quiz_persistence/lib/quiz_persistence.dart) exposes the database; [summary model](../packages/quiz_app/lib/src/practice/summary/practice_summary.dart) belongs to practice results.
 
 Start with accurate documentation and narrow entry points for pure models/parser versus Flutter asset loading. Move `PracticeSummary` to the practice/domain owner. If non-Flutter reuse is needed, split the pure domain from asset and persistence adapters at package level, not just by selective imports. BLoCs can use `package:meta` for annotations instead of importing Flutter foundation once their dependency graph is pure.
 
@@ -294,7 +294,7 @@ Keep JSON parsing/validation at the ingestion boundary and make direct model-con
 
 ### R19 — Make question-asset compilation reproducible
 
-**Evidence:** [compiler](../packages/pm_questions_bank/tools/compile_question_assets.dart); [TXT parser](../packages/quiz_question_compiler/lib/src/parsers/question_text_parser.dart); source directories [archived upstream corpus](../packages/pm_questions_bank/upstream/pm_260326/) and [packaged corpus](../packages/pm_questions_bank/assets/pm_260326/); [generated JSON](../packages/pm_questions_bank/assets/pm_260326_json/).
+**Evidence:** [compiler](../packages/questions_bank/transporte_mercancias_questions_bank/tools/compile_question_assets.dart); [TXT parser](../packages/quiz_question_compiler/lib/src/parsers/question_text_parser.dart); source directories [archived upstream corpus](../packages/questions_bank/transporte_mercancias_questions_bank/upstream/pm_260326/) and [packaged corpus](../packages/questions_bank/transporte_mercancias_questions_bank/assets/pm_260326/); [generated JSON](../packages/questions_bank/transporte_mercancias_questions_bank/assets/pm_260326_json/).
 
 The eight root TXT files and their packaged copies are currently byte-identical. There is no documented canonical owner. Compilation relies on the working directory, writes each output before validating later sections, treats a missing non-shuffleable list as empty, and only warns about unmatched override codes. The parser overwrites repeated field labels and errors lack source line numbers.
 
@@ -334,7 +334,7 @@ Reuse Very Good Workflows for applicable CI steps, add generated-asset/code chec
 
 ### R23 — Replace template documentation with project guidance
 
-**Evidence:** [root README](../README.md), one heading; [app README](../apps/pm_app/README.md), template content; [question-bank README](../packages/pm_questions_bank/README.md), inaccurate Dart-only claim; persistence has no README.
+**Evidence:** [root README](../README.md), one heading; [app README](../apps/pm_app/README.md), template content; [question-bank README](../packages/questions_bank/transporte_mercancias_questions_bank/README.md), inaccurate Dart-only claim; persistence has no README.
 
 Document how to run the app, supported platforms, SDK requirements, package responsibilities, verification commands, and the three generation paths: localization, Drift, and question assets. Explain the bank edition, non-shuffleable overrides, and whether root source copies are archival. Add small architectural decision records for review retry semantics, “ever correct” progress, session completion, and persistence versioning.
 
@@ -374,7 +374,7 @@ First measure representative large datasets. Reuse catalog indices and prepared 
 
 ### R27 — Remove tracked build caches and standardize ignore rules
 
-**Evidence:** `git ls-files '*/build/*' '*/.dart_tool/*'` lists 25 generated cache/build files inside `packages/pm_questions_bank`, including package resolution files, compiled test snapshots, and copied unit-test assets. The [root ignore file](../.gitignore) only excludes `.DS_Store`, while [persistence's ignore file](../packages/quiz_persistence/.gitignore) excludes Dart tooling and build directories. The question-bank package has no equivalent ignore file.
+**Evidence:** `git ls-files '*/build/*' '*/.dart_tool/*'` lists 25 generated cache/build files inside `packages/questions_bank/transporte_mercancias_questions_bank`, including package resolution files, compiled test snapshots, and copied unit-test assets. The [root ignore file](../.gitignore) only excludes `.DS_Store`, while [persistence's ignore file](../packages/quiz_persistence/.gitignore) excludes Dart tooling and build directories. The question-bank package has no equivalent ignore file.
 
 The baseline test run modified a tracked `.dill` cache; that incidental modification was restored after verification. This is direct evidence that normal development produces unrelated source-control changes.
 

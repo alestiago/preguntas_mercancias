@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_test_kit/flutter_test_kit.dart';
 import 'package:quiz_app/src/search/bloc/question_search_bloc.dart';
@@ -248,7 +249,7 @@ final class _ControlledSearch extends FakeQuestionSearch {
           for (final code in codes)
             QuestionSearchHit(
               questionCode: code,
-              prompt: HighlightedText.plain(catalog.byCode[code]!.prompt),
+              prompt: SegmentedText.plain(catalog.byCode[code]!.prompt),
             ),
         ],
         hasMore: false,

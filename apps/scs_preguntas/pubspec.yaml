@@ -14,7 +14,7 @@ dependencies:
   quiz_app:
     path: ../../packages/quiz_app
   scs_enfermero_questions_bank:
-    path: ../../packages/scs_enfermero_questions_bank
+    path: ../../packages/questions_bank/scs_enfermero_questions_bank
   ui_kit:
     path: ../../packages/ui_kit
 

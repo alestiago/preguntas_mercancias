@@ -17,6 +17,7 @@ abstract final class _TermKeys {
   static const id = 'id';
   static const term = 'term';
   static const definition = 'definition';
+  static const aliases = 'aliases';
   static const source = 'source';
   static const sourceUrl = 'sourceUrl';
 }
@@ -46,6 +47,8 @@ abstract final class GlossaryJsonCodec {
       id: json[_TermKeys.id]! as String,
       term: json[_TermKeys.term]! as String,
       definition: json[_TermKeys.definition]! as String,
+      aliases: (json[_TermKeys.aliases] as List<Object?>? ?? const [])
+          .cast<String>(),
       source: json[_TermKeys.source] as String?,
       sourceUrl: sourceUrl == null ? null : Uri.parse(sourceUrl),
     );
@@ -55,6 +58,7 @@ abstract final class GlossaryJsonCodec {
     return {
       _TermKeys.id: term.id,
       _TermKeys.term: term.term,
+      if (term.aliases.isNotEmpty) _TermKeys.aliases: term.aliases,
       _TermKeys.definition: term.definition,
       _TermKeys.source: ?term.source,
       _TermKeys.sourceUrl: ?term.sourceUrl?.toString(),
@@ -68,6 +72,7 @@ final Schema _termSchema = S.object(
   properties: {
     _TermKeys.id: S.string(pattern: _nonBlankPattern),
     _TermKeys.term: S.string(pattern: _nonBlankPattern),
+    _TermKeys.aliases: S.list(items: S.string(pattern: _nonBlankPattern)),
     _TermKeys.definition: S.string(pattern: _nonBlankPattern),
     _TermKeys.source: S.string(pattern: _nonBlankPattern),
     _TermKeys.sourceUrl: S.string(pattern: r'^https://\S+$'),

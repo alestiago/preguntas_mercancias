@@ -455,5 +455,32 @@
     "placeholders": {
       "source": {"type": "String"}
     }
+  },
+  "glossarySectionTitle": "Glosario",
+  "@glossarySectionTitle": {
+    "description": "A section of the settings, about the glossary of the question bank."
+  },
+  "glossaryTermsTitle": "Términos",
+  "glossaryTermsSubtitle": "{count, plural, =1{1 término con su definición} other{{count} términos con su definición}}",
+  "@glossaryTermsSubtitle": {
+    "description": "Under the row that opens the glossary, in the settings.",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "glossaryTitle": "Glosario",
+  "glossarySearchFieldHint": "Buscar un término",
+  "glossarySearchClear": "Borrar la búsqueda",
+  "glossarySearchNoResults": "Ningún término contiene «{query}».",
+  "@glossarySearchNoResults": {
+    "placeholders": {
+      "query": {"type": "String"}
+    }
+  },
+  "glossarySearchFailure": "No se pudo completar la búsqueda.",
+  "glossarySearchLoadMore": "Cargar más",
+  "glossaryMatchedAlias": "También: ",
+  "@glossaryMatchedAlias": {
+    "description": "Before the alias of a term that the search matched, such as «También: enfermedad pulmonar obstructiva crónica»."
   }
 }

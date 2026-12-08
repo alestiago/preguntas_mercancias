@@ -30,15 +30,15 @@ Future<QuestionBankCompilation> compileQuestionBank(
   final questionCounts = <String, int>{};
   const encoder = JsonEncoder.withIndent('  ');
 
-  final entries = manifest.hasGlossary
+  final terms = manifest.hasGlossary
       ? const GlossaryTextParser().parse(
           await file(manifest.glossarySourcePath).readAsString(),
         )
-      : const <GlossaryEntry>[];
-  final matcher = GlossaryMatcher(entries);
-  final unusedTermIds = {for (final entry in entries) entry.term.id};
+      : const <GlossaryTerm>[];
+  final matcher = GlossaryMatcher(terms);
+  final unusedTermIds = {for (final term in terms) term.id};
   if (manifest.hasGlossary) {
-    final glossary = Glossary(entries.map((entry) => entry.term));
+    final glossary = Glossary(terms);
     final output = file(manifest.glossaryOutputPath);
     await output.parent.create(recursive: true);
     await output.writeAsString(
@@ -68,7 +68,7 @@ Future<QuestionBankCompilation> compileQuestionBank(
   return QuestionBankCompilation(
     questionCounts: questionCounts,
     unmatchedCodes: unmatchedCodes.toList()..sort(),
-    glossaryTermCount: entries.length,
+    glossaryTermCount: terms.length,
     unusedTermIds: unusedTermIds.toList()..sort(),
   );
 }

@@ -104,37 +104,42 @@ pm_check_package_list() {
 }
 
 # Fails if a package under packages/ depends on one it must not:
-#   - shared packages (quiz_*, ui_kit) may not use a product's (pm_*, scs_*);
+#   - shared packages (quiz_*, ui_kit) may not use a product's (see pm_product_of);
 #   - one product's packages may not use another product's;
 #   - generic packages (ui_kit, dart_kit, flutter_kit, *_test_kit) may not use
 #     any package of this repository.
 # Imports need no check of their own: the depend_on_referenced_packages lint
 # rejects an import that pubspec.yaml does not declare.
 pm_check_boundaries() {
-  local package dependency name product failed=0
+  local package dependency name product dependency_product failed=0
   for package in "${PM_ALL_PACKAGES[@]}"; do
     [[ "$package" == packages/* || "$package" == apps/* ]] || continue
     name="${package##*/}"
-    case "$name" in
-      pm_* | scs_*) product="${name%%_*}" ;;
-      *) product="" ;;
-    esac
+    product="$(pm_product_of "$name")"
     for dependency in $(pm_direct_dependencies "$package"); do
       if pm_is_generic_package "$name"; then
         echo "$name must not depend on $dependency (see ADR 0006)." >&2
         failed=1
         continue
       fi
-      case "${dependency##*/}" in
-        pm_* | scs_*)
-          if [[ "$(basename "$dependency" | cut -d_ -f1)" != "$product" ]]; then
-            echo "$package must not depend on $dependency (see ADR 0005)." >&2
-            failed=1
-          fi ;;
-      esac
+      dependency_product="$(pm_product_of "${dependency##*/}")"
+      if [[ -n "$dependency_product" && "$dependency_product" != "$product" ]]; then
+        echo "$package must not depend on $dependency (see ADR 0005)." >&2
+        failed=1
+      fi
     done
   done
   return "$failed"
+}
+
+# The product a package belongs to (pm or scs), or nothing for a shared one.
+# Product packages carry the product's prefix, except question banks, which are
+# named after their exam.
+pm_product_of() {
+  case "$1" in
+    pm_* | transporte_mercancias_questions_bank) echo pm ;;
+    scs_*) echo scs ;;
+  esac
 }
 
 # Every web runner must ship the same Drift runtime files, so a Drift upgrade

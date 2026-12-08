@@ -1094,6 +1094,66 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Fuente: {source}'**
   String glossaryTermSource(String source);
+
+  /// A section of the settings, about the glossary of the question bank.
+  ///
+  /// In es, this message translates to:
+  /// **'Glosario'**
+  String get glossarySectionTitle;
+
+  /// No description provided for @glossaryTermsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Términos'**
+  String get glossaryTermsTitle;
+
+  /// Under the row that opens the glossary, in the settings.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 término con su definición} other{{count} términos con su definición}}'**
+  String glossaryTermsSubtitle(int count);
+
+  /// No description provided for @glossaryTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Glosario'**
+  String get glossaryTitle;
+
+  /// No description provided for @glossarySearchFieldHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscar un término'**
+  String get glossarySearchFieldHint;
+
+  /// No description provided for @glossarySearchClear.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar la búsqueda'**
+  String get glossarySearchClear;
+
+  /// No description provided for @glossarySearchNoResults.
+  ///
+  /// In es, this message translates to:
+  /// **'Ningún término contiene «{query}».'**
+  String glossarySearchNoResults(String query);
+
+  /// No description provided for @glossarySearchFailure.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo completar la búsqueda.'**
+  String get glossarySearchFailure;
+
+  /// No description provided for @glossarySearchLoadMore.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargar más'**
+  String get glossarySearchLoadMore;
+
+  /// Before the alias of a term that the search matched, such as «También: enfermedad pulmonar obstructiva crónica».
+  ///
+  /// In es, this message translates to:
+  /// **'También: '**
+  String get glossaryMatchedAlias;
 }
 
 class _AppLocalizationsDelegate

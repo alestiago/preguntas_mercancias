@@ -1,12 +1,15 @@
+import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
 import '../exam_presets/exam_presets_page.dart';
+import '../glossary/glossary_page.dart';
 import '../navigation/app_navigator.dart';
 import '../onboarding/onboarding_page.dart';
 import '../shared/state/action_cubit.dart';
@@ -46,6 +49,7 @@ class _SettingsView extends StatelessWidget {
     final questionCredits = context
         .read<QuizAppConfiguration>()
         .questionCredits;
+    final glossary = context.read<WatchedValue<Glossary>>().value;
 
     return BlocConsumer<ProgressResetCubit, ActionStatus>(
       listener: (context, status) {
@@ -119,6 +123,26 @@ class _SettingsView extends StatelessWidget {
                     ),
                   ],
                 ),
+                // Only banks with a glossary (ADR 0010), loaded with the
+                // catalog before settings can open.
+                if (glossary.terms case final terms when terms.isNotEmpty)
+                  _SettingsSection(
+                    key: const ValueKey('glossary-section'),
+                    title: Text(localizations.glossarySectionTitle),
+                    children: [
+                      AppListRow(
+                        key: const ValueKey('glossary-tile'),
+                        title: Text(localizations.glossaryTermsTitle),
+                        subtitle: Text(
+                          localizations.glossaryTermsSubtitle(terms.length),
+                        ),
+                        onTap: () => AppNavigator.push<void>(
+                          context,
+                          const GlossaryPage(),
+                        ),
+                      ),
+                    ],
+                  ),
                 _SettingsSection(
                   key: const ValueKey('simulacro-section'),
                   title: Text(localizations.simulacroSectionTitle),

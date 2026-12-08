@@ -15,8 +15,10 @@ final class AppDependencies {
     required this.examPresetStore,
     required this.settingsStore,
     required this.questionSearch,
+    required this.glossarySearch,
     required this._loadQuestionCatalog,
     required LoadGlossary loadGlossary,
+    this._closeSearchIndexes,
     Random? random,
   }) : _loadGlossary = cacheSuccessfulFuture(loadGlossary),
        random = random ?? Random();
@@ -28,16 +30,20 @@ final class AppDependencies {
       bankId: configuration.questionBank.id,
       defaultExamPresets: configuration.questionBank.defaultExamPresets,
     );
+    // One index database for every search (ADR 0004).
+    final searchIndexes = DriftSearchIndexes.open(
+      databaseName: '${configuration.storageName}_search',
+      bankId: configuration.questionBank.id,
+    );
     return AppDependencies(
       questionProgressStore: stores.questionProgressStore,
       examPresetStore: stores.examPresetStore,
       settingsStore: SharedPreferencesSettingsStore(
         keyPrefix: configuration.storageName,
       ),
-      questionSearch: DriftQuestionSearch.open(
-        databaseName: '${configuration.storageName}_search',
-        bankId: configuration.questionBank.id,
-      ),
+      questionSearch: searchIndexes.questions,
+      glossarySearch: searchIndexes.glossary,
+      closeSearchIndexes: searchIndexes.close,
       loadQuestionCatalog: loadQuestionCatalogFrom(configuration.questionBank),
       loadGlossary: loadGlossaryFrom(configuration.questionBank),
     );
@@ -47,6 +53,13 @@ final class AppDependencies {
   final ExamPresetStore examPresetStore;
   final SettingsStore settingsStore;
   final QuestionSearch questionSearch;
+
+  /// Finds glossary terms. Indexed in the background once the glossary loads.
+  final GlossarySearch glossarySearch;
+
+  /// Closes the database the searches share, after them. Null when the
+  /// searches own their storage, as fakes do.
+  final Future<void> Function()? _closeSearchIndexes;
   final LoadQuestionCatalog _loadQuestionCatalog;
   final LoadGlossary _loadGlossary;
 
@@ -85,19 +98,39 @@ final class AppDependencies {
       Future<void>.sync(questionProgressStore.close),
       Future<void>.sync(examPresetStore.close),
       Future<void>.sync(settingsStore.close),
-      Future<void>.sync(questionSearch.close),
+      _closeSearches(),
       glossary.close(),
     ]);
+  }
+
+  Future<void> _closeSearches() async {
+    await Future.wait<void>([
+      Future<void>.sync(questionSearch.close),
+      Future<void>.sync(glossarySearch.close),
+    ]);
+    await _closeSearchIndexes?.call();
   }
 
   /// Never fails: without its glossary, the app still works, with prompts in
   /// plain text, and the next catalog load tries again. The bank tests check
   /// that the bundled glossary loads.
+  ///
+  /// Once loaded, it starts indexing the glossary for search in the
+  /// background. An indexing failure is ignored here: the glossary page
+  /// indexes again when it searches, and shows the failure with a retry.
   Future<void> _loadGlossaryOnce() async {
+    final Glossary loaded;
     try {
-      glossary.value = await _loadGlossary();
+      loaded = await _loadGlossary();
     } on Object {
       // Plain prompts until the next load.
+      return;
     }
+    glossary.value = loaded;
+    unawaited(
+      glossarySearch
+          .ensureIndexed(loaded)
+          .then<void>((_) {}, onError: (Object _) {}),
+    );
   }
 }

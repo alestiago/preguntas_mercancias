@@ -11,6 +11,9 @@
   `PracticeState`, `SettingsState`).
 - **`ListPage`** is the first items of a list and whether more follow. Stores
   return it for bounded, newest-first lists.
+- **`SegmentedText`** is a string with ordered, non-overlapping `StringRange`s
+  (such as the words a search matched), cut into `segments` to draw it. A
+  range counts UTF-16 code units, as `String.substring` does.
 - **`WatchedValue`** is a value whose watchers get it at once, then every
   change. Use it instead of a broadcast controller plus a replayed value.
 

@@ -21,11 +21,12 @@ packages/ui_kit                         theme and generic widgets (started; rest
 packages/quiz_persistence               progress and settings
 packages/quiz_questions                 domain, ingestion, generic bank loader and manifest
 
-packages/pm_questions_bank              mercancías content only
-packages/scs_enfermero_questions_bank   nursing content only (source text is in)
+packages/questions_bank/
+  transporte_mercancias_questions_bank  mercancías content only
+  scs_enfermero_questions_bank          nursing content only (source text is in)
 ```
 
-`quiz_*` and `ui_kit` are shared. `pm_*` and `scs_*` belong to one product. A
+`quiz_*` and `ui_kit` are shared. `pm_*`, `scs_*` and the question banks belong to one product. A
 shared package never depends on a product's; `verify.sh` enforces it. `widgetbook`
 is exempt: it shows `pm_app` widgets until W06 moves them.
 
@@ -41,7 +42,7 @@ is exempt: it shows `pm_app` widgets until W06 moves them.
 
 | ID | Item | Done when | Size |
 | --- | --- | --- | --- |
-| W01 | Profile the nursing bank. **Done except the exam rules**; see below | The whole list is stored and checked in `packages/scs_enfermero_questions_bank` | S |
+| W01 | Profile the nursing bank. **Done except the exam rules**; see below | The whole list is stored and checked in `packages/questions_bank/scs_enfermero_questions_bank` | S |
 | W02 | **Done.** Optional `reference`; a bank may have one section | Both banks load | S |
 | W03 | **Done.** `QuestionBankManifest`; loader, parser and compiler shared | Bank packages hold only content and a manifest | M |
 | W04 | **Done.** `QuizAppConfiguration`, `ExamSpecification`, bank-scoped storage | A test runs the app on a bank unlike mercancías | M |
@@ -53,7 +54,7 @@ is exempt: it shows `pm_app` widgets until W06 moves them.
 
 ### What W01 found
 
-[`scs_enfermero_questions_bank`](../packages/scs_enfermero_questions_bank/README.md): the
+[`scs_enfermero_questions_bank`](../packages/questions_bank/scs_enfermero_questions_bank/README.md): the
 SCS "Enfermera/o" list, 540 questions in Spanish. Four options and one answer
 each, so **the A–D model and the stored answers need no change**. No images.
 
