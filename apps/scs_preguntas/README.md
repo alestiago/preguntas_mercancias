@@ -12,9 +12,9 @@ This package adds what is specific to it:
 | `lib/src/theme/` | Brand colors |
 | `android/`, `ios/`, `web/` | Platform runners |
 
-Android application ID: `com.alestiago.scs_preguntas`. iOS bundle ID:
-`com.alestiago.scsPreguntas` (iOS bundle IDs can't contain `_`). Both are fixed
-once the app is published. The Android launcher and web icons are Flutter's
+Android application ID and iOS bundle ID: `com.alestiago.preguntas.scs.enfermeria`.
+Each product uses `com.alestiago.preguntas.<product>`. The ID is fixed once the
+app is published on either store. The Android launcher and web icons are Flutter's
 defaults. The iOS icon is a temporary black "SCS" on white. Both stay until the
 app has its own.
 

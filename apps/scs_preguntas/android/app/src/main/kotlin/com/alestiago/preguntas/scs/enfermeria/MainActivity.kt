@@ -1,4 +1,4 @@
-package com.alestiago.scs_preguntas
+package com.alestiago.preguntas.scs.enfermeria
 
 import io.flutter.embedding.android.FlutterActivity
 
