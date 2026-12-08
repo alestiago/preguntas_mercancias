@@ -1,8 +1,9 @@
 # pm_questions_bank
 
 The versioned mercancías questions, their compiled assets, and `pmQuestionBank`,
-the manifest that describes them. Pure Dart: the loader, parser and compiler are
-shared in [`quiz_questions`](../quiz_questions/).
+the manifest that describes them. Pure Dart: the loader is shared in
+[`quiz_questions`](../quiz_questions/), and the parser and compiler in
+[`quiz_question_compiler`](../quiz_question_compiler/).
 
 ## Current edition and source ownership
 

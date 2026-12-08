@@ -36,8 +36,29 @@ final practiceQuestionPanelComponent = WidgetbookComponent(
       name: 'Long content',
       builder: (_) => const _InteractiveQuestionPanel(longContent: true),
     ),
+    WidgetbookUseCase(
+      name: 'Glossary term',
+      builder: (_) => const _InteractiveQuestionPanel(glossaryTerm: true),
+    ),
   ],
 );
+
+const _glossaryPrompt =
+    'En los pacientes diagnosticados de EPOC con bajo riesgo de agudizaciones '
+    'se recomienda vacunación: señale la opción INCORRECTA';
+
+final _glossary = Glossary([
+  GlossaryTerm(
+    id: 'epoc',
+    term: 'EPOC',
+    definition:
+        'Enfermedad pulmonar obstructiva crónica. Enfermedad del pulmón con '
+        'síntomas respiratorios crónicos que obstruyen el flujo de aire de '
+        'forma persistente. Su principal factor de riesgo es el tabaco.',
+    source: 'GOLD, informe 2023',
+    sourceUrl: Uri.parse('https://goldcopd.org'),
+  ),
+]);
 
 class _InteractiveQuestionPanel extends StatefulWidget {
   const _InteractiveQuestionPanel({
@@ -45,11 +66,15 @@ class _InteractiveQuestionPanel extends StatefulWidget {
     this.shuffled = false,
     this.initialSelectedOption,
     this.longContent = false,
+    this.glossaryTerm = false,
   });
 
   final bool shuffled;
   final QuestionOption? initialSelectedOption;
   final bool longContent;
+
+  /// Whether the prompt has a glossary term that opens its definition.
+  final bool glossaryTerm;
 
   @override
   State<_InteractiveQuestionPanel> createState() =>
@@ -61,11 +86,16 @@ class _InteractiveQuestionPanelState extends State<_InteractiveQuestionPanel> {
 
   @override
   Widget build(BuildContext context) {
-    final question = WidgetbookFixtures.question(
-      prompt: widget.longContent
+    final fixture = WidgetbookFixtures.question(
+      prompt: widget.glossaryTerm
+          ? _glossaryPrompt
+          : widget.longContent
           ? 'En un supuesto de transporte nacional con varias operaciones de carga, descarga y tránsito, ¿qué documentación debe conservar el conductor para acreditar el cumplimiento de todas las obligaciones aplicables durante el trayecto completo?'
           : null,
     );
+    final question = widget.glossaryTerm
+        ? _withTerm(fixture, 'epoc', 'EPOC')
+        : fixture;
     final presentation = QuestionAnswerPresentation.forSession(
       question,
       shuffleAnswers: widget.shuffled,
@@ -77,6 +107,7 @@ class _InteractiveQuestionPanelState extends State<_InteractiveQuestionPanel> {
         question: question,
         answerPresentation: presentation,
         selectedOption: _selectedOption,
+        glossary: widget.glossaryTerm ? _glossary : Glossary.empty,
         onAnswer: (option) {
           setState(() => _selectedOption = option);
           showCallbackNotification(
@@ -88,4 +119,19 @@ class _InteractiveQuestionPanelState extends State<_InteractiveQuestionPanel> {
       ),
     );
   }
+}
+
+/// [question] with [words] of its prompt linked to the term [termId].
+Question _withTerm(Question question, String termId, String words) {
+  final start = question.prompt.indexOf(words);
+  return Question(
+    code: question.code,
+    section: question.section,
+    prompt: question.prompt,
+    answers: question.answers,
+    correctOption: question.correctOption,
+    promptTerms: [
+      QuestionTerm(termId: termId, start: start, end: start + words.length),
+    ],
+  );
 }

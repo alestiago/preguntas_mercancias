@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -497,6 +498,9 @@ Future<void> _pumpSimulacroPage(
           value: testConfiguration,
         ),
         RepositoryProvider<QuestionProgressStore>.value(value: progressStore),
+        RepositoryProvider<WatchedValue<Glossary>>.value(
+          value: WatchedValue(Glossary.empty),
+        ),
       ],
       child: UiKitApp(
         theme: testTheme,

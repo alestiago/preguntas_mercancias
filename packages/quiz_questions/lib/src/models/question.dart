@@ -1,3 +1,4 @@
+import 'package:dart_kit/dart_kit.dart';
 import 'package:equatable/equatable.dart';
 
 enum QuestionOption {
@@ -29,11 +30,30 @@ final class QuestionAnswer extends Equatable {
   List<Object?> get props => [option, text];
 }
 
+/// A glossary term in a text of a question, as UTF-16 indices into that text,
+/// like [String.substring].
+final class QuestionTerm extends Equatable {
+  const QuestionTerm({
+    required this.termId,
+    required this.start,
+    required this.end,
+  });
+
+  /// The id of a term in the bank's glossary.
+  final String termId;
+  final int start;
+  final int end;
+
+  @override
+  List<Object?> get props => [termId, start, end];
+}
+
 /// A valid canonical question.
 ///
 /// Direct construction enforces the domain invariants relied on by answer
 /// lookup and presentation: non-blank fields, exactly one answer for every
-/// option, non-blank answer text, and a present correct option.
+/// option, non-blank answer text, a present correct option, and prompt terms
+/// inside the prompt, in order and without overlapping.
 final class Question extends Equatable {
   factory Question({
     required String code,
@@ -44,15 +64,16 @@ final class Question extends Equatable {
     String? reference,
     String? doctrinalReference,
     bool shuffleable = true,
+    Iterable<QuestionTerm> promptTerms = const [],
   }) {
-    _requireNonBlank(code, 'code');
-    _requireNonBlank(section, 'section');
-    _requireNonBlank(prompt, 'prompt');
+    checkNotBlank(code, 'code');
+    checkNotBlank(section, 'section');
+    checkNotBlank(prompt, 'prompt');
     if (reference != null) {
-      _requireNonBlank(reference, 'reference');
+      checkNotBlank(reference, 'reference');
     }
     if (doctrinalReference != null) {
-      _requireNonBlank(doctrinalReference, 'doctrinalReference');
+      checkNotBlank(doctrinalReference, 'doctrinalReference');
     }
 
     final normalizedAnswers = List<QuestionAnswer>.unmodifiable(answers);
@@ -66,7 +87,7 @@ final class Question extends Equatable {
 
     final answerOptions = <QuestionOption>{};
     for (final answer in normalizedAnswers) {
-      _requireNonBlank(answer.text, 'answers.${answer.option.code}.text');
+      checkNotBlank(answer.text, 'answers.${answer.option.code}.text');
       if (!answerOptions.add(answer.option)) {
         throw ArgumentError.value(
           normalizedAnswers,
@@ -83,6 +104,9 @@ final class Question extends Equatable {
       );
     }
 
+    final normalizedPromptTerms = List<QuestionTerm>.unmodifiable(promptTerms);
+    _requireTermsInside(normalizedPromptTerms, prompt, 'promptTerms');
+
     return Question._(
       code: code,
       section: section,
@@ -92,6 +116,7 @@ final class Question extends Equatable {
       reference: reference,
       doctrinalReference: doctrinalReference,
       shuffleable: shuffleable,
+      promptTerms: normalizedPromptTerms,
     );
   }
 
@@ -104,6 +129,7 @@ final class Question extends Equatable {
     required this.reference,
     required this.doctrinalReference,
     required this.shuffleable,
+    required this.promptTerms,
   });
 
   final String code;
@@ -122,6 +148,9 @@ final class Question extends Equatable {
   /// anteriores" or "Las respuestas A y B son correctas"), so shuffling
   /// them would make the question incoherent.
   final bool shuffleable;
+
+  /// The glossary terms in [prompt], in order.
+  final List<QuestionTerm> promptTerms;
 
   QuestionAnswer get correctAnswer => answerFor(correctOption);
 
@@ -159,11 +188,30 @@ final class Question extends Equatable {
     reference,
     doctrinalReference,
     shuffleable,
+    promptTerms,
   ];
 }
 
-void _requireNonBlank(String value, String name) {
-  if (value.trim().isEmpty) {
-    throw ArgumentError.value(value, name, 'Must not be blank.');
+/// Throws an [ArgumentError] unless [terms] are non-empty ranges of [text], in
+/// order and without overlapping.
+void _requireTermsInside(List<QuestionTerm> terms, String text, String name) {
+  var previousEnd = 0;
+  for (final term in terms) {
+    checkNotBlank(term.termId, '$name.termId');
+    RangeError.checkValidRange(
+      term.start,
+      term.end,
+      text.length,
+      '$name.start',
+      '$name.end',
+    );
+    if (term.start == term.end || term.start < previousEnd) {
+      throw ArgumentError.value(
+        term,
+        name,
+        'Must not be empty, and must start after the previous term ends.',
+      );
+    }
+    previousEnd = term.end;
   }
 }

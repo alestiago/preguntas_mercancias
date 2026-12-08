@@ -12,7 +12,6 @@ dependencies:
   cupertino_icons: ^1.0.8
   flutter:
     sdk: flutter
-  flutter_svg: ^2.3.2
   pm_questions_bank:
     path: ../../packages/pm_questions_bank
   quiz_app:
@@ -32,9 +31,6 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    # Split from assets/onboarding/source/truck.svg, which isn't bundled.
-    - assets/onboarding/truck_body.svg
-    - assets/onboarding/truck_wheel.svg
     # Hand-drawn, with the paper removed. Sources: plans/DESIGN_REFRESH_PLAN.md §11.
     - assets/illustrations/
 
@@ -42,5 +38,3 @@ flutter:
 flutter_gen:
   output: lib/gen/
   line_length: 80
-  integrations:
-    flutter_svg: true

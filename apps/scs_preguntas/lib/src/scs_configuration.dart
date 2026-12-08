@@ -23,34 +23,33 @@ final scsConfiguration = QuizAppConfiguration(
     loadFailure: ScsIllustrations.image(Assets.illustrations.plaster),
   ),
   onboarding: OnboardingContent(
-    illustrationBuilder: (context, page, pageCount) =>
-        ScsOnboardingIllustration(page: page, pageCount: pageCount),
     steps: [
-      const OnboardingStep(
-        title: 'Prepara el examen de Enfermería del SCS',
+      OnboardingStep(
+        title: 'Aumenta tus opciones de aprobar',
         body:
-            'Las 540 preguntas del repertorio oficial del Servicio Canario de '
-            'la Salud, en tu bolsillo. Sin papeles ni apuntes sueltos.',
-      ),
-      const OnboardingStep(
-        title: 'Practica a tu ritmo',
-        body:
-            'Responde las preguntas pendientes y continúa donde lo dejaste '
-            'cuando quieras.',
-      ),
-      const OnboardingStep(
-        title: 'Los fallos vuelven hasta que los aciertas',
-        body:
-            'Las preguntas que fallas se repiten hasta que las respondes bien. '
-            'Tu progreso muestra lo que ya dominas y lo que te queda.',
+            'Prepara el examen de Enfermería con las 500+ preguntas oficiales '
+            'del Servicio Canario de la Salud.',
+        emphasized: ['Servicio Canario de la Salud'],
+        illustration: ScsIllustrations.image(Assets.illustrations.examPaper),
       ),
       OnboardingStep(
-        title: 'Ponte a prueba',
+        title: 'Sin anuncios',
+        body:
+            'Nada interrumpe tu estudio. Sin registro y sin conexión: tus '
+            'datos se quedan en tu móvil.',
+        illustration: ScsIllustrations.image(
+          Assets.illustrations.televisionNoAds,
+        ),
+      ),
+      OnboardingStep(
+        title: 'Llega al examen con confianza',
         body:
             'Haz simulacros de '
             '${scsEnfermeroQuestionBank.exams.first.questionCount} preguntas '
-            'al azar. Todo funciona sin conexión y tus datos se quedan en tu '
-            'dispositivo.',
+            'al azar y mira cómo sube tu nota.',
+        illustration: ScsIllustrations.image(
+          Assets.illustrations.clipboardTilted,
+        ),
       ),
     ],
   ),

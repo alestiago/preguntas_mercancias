@@ -18,7 +18,9 @@ parameter, and styling was repeated at call sites.
 - A component enters when it has two real uses or both apps need it.
 - Content slots are `Widget`s, including text and icons. A component styles its
   slots with `DefaultTextStyle` and `IconTheme`. The only text parameter is
-  `semanticLabel`.
+  `semanticLabel`. Exception (2026-12-05): a component that annotates ranges of
+  a text, such as `AppAnnotatedText`, takes that text as a string, because inline
+  spans cannot be widget slots. It still inherits the surrounding text style.
 - Each component `AppFoo` has an `AppFooStyle` with the properties a caller may
   change. Null properties fall back to defaults derived from the theme.
 - `UiKitTheme` provides the brand to everything below it: `UiKitColors` and,
@@ -64,6 +66,9 @@ parameter, and styling was repeated at call sites.
 - The design refresh added its components (`AppButton` to `AppSheet`) before
   screens used them, as an exception to "two real uses": each had them in the
   approved mocks (plans/DESIGN_REFRESH_PLAN.md).
+- `AppAnnotatedText` entered with one use planned (question prompts with
+  definitions, plans/SCS_EXPLANATIONS_PLAN.md) and an approved mock, before a
+  screen uses it, like the design-refresh components.
 - Enforced by `packages/ui_kit/test/conventions_test.dart`,
   `packages/ui_kit/test/src/theme/ui_kit_colors_test.dart` (contrast),
   `widgetbook/test/stories_mirror_sources_test.dart`,

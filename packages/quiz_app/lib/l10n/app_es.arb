@@ -292,7 +292,7 @@
   "onboardingSkip": "Saltar",
   "onboardingNext": "Siguiente",
   "onboardingBack": "Atrás",
-  "onboardingStart": "Empezar",
+  "onboardingStart": "Empezar a practicar",
   "onboardingPageIndicatorSemantics": "Página {current} de {total}",
   "@onboardingPageIndicatorSemantics": {
     "placeholders": {
@@ -441,5 +441,19 @@
   },
   "pendingSimulacroReplaceConfirm": "Descartar y empezar",
   "pendingSimulacroUnavailable": "Las preguntas de ese simulacro ya no están en el banco, así que se ha descartado.",
-  "examHistoryInProgressTitle": "En curso"
+  "examHistoryInProgressTitle": "En curso",
+  "glossaryTermSemanticLabel": "{words}, ver definición",
+  "@glossaryTermSemanticLabel": {
+    "description": "What screen readers say for a term of a question's prompt that opens its definition.",
+    "placeholders": {
+      "words": {"type": "String"}
+    }
+  },
+  "glossaryTermSource": "Fuente: {source}",
+  "@glossaryTermSource": {
+    "description": "Under a term's definition: what supports it, such as a clinical guideline.",
+    "placeholders": {
+      "source": {"type": "String"}
+    }
+  }
 }

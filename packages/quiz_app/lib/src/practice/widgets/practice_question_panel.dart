@@ -3,6 +3,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../glossary/widgets/question_prompt.dart';
 import '../session/question_answer_presentation.dart';
 
 class PracticeQuestionPanel extends StatelessWidget {
@@ -13,6 +14,7 @@ class PracticeQuestionPanel extends StatelessWidget {
     required this.selectedOption,
     required this.onAnswer,
     this.showsResult = true,
+    this.glossary = Glossary.empty,
   });
 
   final Question question;
@@ -24,6 +26,9 @@ class PracticeQuestionPanel extends StatelessWidget {
   /// doesn't, only the chosen option is marked.
   final bool showsResult;
 
+  /// The terms that the prompt links to.
+  final Glossary glossary;
+
   @override
   Widget build(BuildContext context) {
     final theme = UiKitTheme.of(context);
@@ -31,8 +36,9 @@ class PracticeQuestionPanel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          question.prompt,
+        QuestionPrompt(
+          question: question,
+          glossary: glossary,
           style: theme.typography.heading.copyWith(
             color: theme.colors.onSurface,
           ),

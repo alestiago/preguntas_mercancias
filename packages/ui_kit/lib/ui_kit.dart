@@ -7,6 +7,8 @@ export 'src/content_frame/app_content_frame.dart';
 export 'src/list_row/app_list_row.dart';
 export 'src/list_section/app_list_section.dart';
 export 'src/loading_indicator/app_loading_indicator.dart';
+export 'src/annotated_text/app_annotated_text.dart';
+export 'src/annotated_text/app_text_decoration.dart';
 export 'src/message_panel/app_message_panel.dart';
 export 'src/number_stepper/app_number_stepper.dart';
 export 'src/pill/app_pill.dart';

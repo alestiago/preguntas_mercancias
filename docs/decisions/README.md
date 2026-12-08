@@ -16,6 +16,7 @@ in the same change.
 | [0007](0007-one-app-many-products.md) | Accepted | Products are thin shells that configure one shared app |
 | [0008](0008-user-configured-simulacros.md) | Accepted | Users configure simulacros through presets; results keep a copy of their settings |
 | [0009](0009-paused-simulacros.md) | Accepted | A simulacro in progress is saved as it goes and can be continued; one per bank |
+| [0010](0010-glossary-terms.md) | Accepted | Glossary terms are authored apart from the questions and linked to them by the compiler |
 
 ## Writing a new ADR
 

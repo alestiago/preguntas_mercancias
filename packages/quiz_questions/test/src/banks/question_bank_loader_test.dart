@@ -62,6 +62,59 @@ void main() {
     );
   });
 
+  group('loadGlossary', () {
+    const glossaryKey =
+        'packages/some_bank/assets/edition_1_json/glossary.json';
+    QuestionBankLoader glossaryLoaderFor(Object? glossary) {
+      return QuestionBankLoader(
+        manifest: const QuestionBankManifest(
+          id: 'bank',
+          packageName: 'some_bank',
+          edition: 'edition_1',
+          sections: [QuestionSection(code: '1A')],
+          exams: [],
+          hasGlossary: true,
+        ),
+        loadString: (key) async {
+          expect(key, glossaryKey);
+          return jsonEncode(glossary);
+        },
+      );
+    }
+
+    test('loads the terms', () async {
+      final glossary = await glossaryLoaderFor({
+        'terms': [
+          {'id': 'epoc', 'term': 'EPOC', 'definition': 'Definición.'},
+        ],
+      }).loadGlossary();
+
+      expect(glossary.termOf('epoc')?.term, 'EPOC');
+    });
+
+    test('is empty for a bank without a glossary, without reading', () async {
+      final glossary = await QuestionBankLoader(
+        manifest: _manifest,
+        loadString: (key) => fail('Read $key'),
+      ).loadGlossary();
+
+      expect(glossary, Glossary.empty);
+    });
+
+    test('rejects a malformed glossary, naming its file', () async {
+      await expectLater(
+        glossaryLoaderFor({'terms': 'none'}).loadGlossary(),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            contains(glossaryKey),
+          ),
+        ),
+      );
+    });
+  });
+
   test('rejects a question filed under another section', () async {
     await expectLater(
       loaderFor({

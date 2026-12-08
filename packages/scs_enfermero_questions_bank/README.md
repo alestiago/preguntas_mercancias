@@ -4,8 +4,9 @@ The official question list for the **Enfermera/o** (nursing) exam of the
 Servicio Canario de la Salud (SCS): 540 questions, in Spanish. The
 [`scs_preguntas`](../../apps/scs_preguntas/) app shows them and cites the source.
 
-`scsEnfermeroQuestionBank` describes the bank for the shared
-loader and compiler in [`quiz_questions`](../quiz_questions/).
+`scsEnfermeroQuestionBank` describes the bank for the shared loader in
+[`quiz_questions`](../quiz_questions/) and the compiler in
+[`quiz_question_compiler`](../quiz_question_compiler/).
 
 ## Source
 
@@ -36,6 +37,7 @@ Canarias. This is our reading of the notice, not legal advice.
 | --- | --- |
 | `assets/enfermero_231130/ENF.txt` | Canonical questions |
 | `assets/enfermero_231130/non_shuffleable.txt` | Questions whose options must keep their order |
+| `assets/enfermero_231130/glossary.txt` | Terms of the prompts with their definitions, written by us (ADR 0010). Drafts until a nurse reviews them |
 | `assets/enfermero_231130_json/` | Generated; apps load it. Don't edit |
 
 After editing a source, run `fvm dart run tools/compile_question_assets.dart` from

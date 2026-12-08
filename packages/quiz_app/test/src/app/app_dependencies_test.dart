@@ -25,6 +25,65 @@ void main() {
     expect(search.closeCallCount, 1);
   });
 
+  group('glossary', () {
+    test('is empty until the catalog loads, then holds the terms', () async {
+      final dependencies = testAppDependencies(
+        loadQuestionCatalog: () async => QuestionCatalog(buildQuestions()),
+        loadGlossary: () async => buildGlossary(),
+      );
+      expect(dependencies.glossary.value, Glossary.empty);
+
+      await dependencies.loadQuestionCatalog();
+
+      expect(dependencies.glossary.value, buildGlossary());
+    });
+
+    test('a glossary that fails to load leaves prompts plain', () async {
+      final catalog = QuestionCatalog(buildQuestions());
+      var glossaryLoads = 0;
+      final dependencies = testAppDependencies(
+        loadQuestionCatalog: () async => catalog,
+        loadGlossary: () async {
+          glossaryLoads++;
+          if (glossaryLoads == 1) {
+            throw StateError('Missing asset.');
+          }
+          return buildGlossary();
+        },
+      );
+
+      expect(await dependencies.loadQuestionCatalog(), same(catalog));
+      expect(dependencies.glossary.value, Glossary.empty);
+      expect(glossaryLoads, 1);
+    });
+
+    test('loads again when the catalog loads again after a failure', () async {
+      var catalogLoads = 0;
+      var glossaryLoads = 0;
+      final dependencies = testAppDependencies(
+        loadQuestionCatalog: () async {
+          catalogLoads++;
+          if (catalogLoads == 1) {
+            throw StateError('Catalog failed.');
+          }
+          return QuestionCatalog(buildQuestions());
+        },
+        loadGlossary: () async {
+          glossaryLoads++;
+          if (glossaryLoads == 1) {
+            throw StateError('Glossary failed.');
+          }
+          return buildGlossary();
+        },
+      );
+
+      await expectLater(dependencies.loadQuestionCatalog(), throwsStateError);
+      await dependencies.loadQuestionCatalog();
+
+      expect(dependencies.glossary.value, buildGlossary());
+    });
+  });
+
   test('starts indexing the catalog for search once it loads', () async {
     final search = FakeQuestionSearch.closedAfterTest();
     final dependencies = testAppDependencies(

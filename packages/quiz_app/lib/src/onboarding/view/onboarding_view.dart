@@ -7,14 +7,16 @@ import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../onboarding_content.dart';
+import '../widgets/onboarding_illustration.dart';
 import '../widgets/onboarding_page_indicator.dart';
 import '../widgets/onboarding_step_view.dart';
 
 /// Swipeable onboarding pages with back, skip, next and start controls.
 ///
-/// If the content has an illustration, a full-width band fills the top of the
+/// If any page has an illustration, a full-width band fills the top of the
 /// screen, behind the status bar and the back and skip buttons. All pages share
-/// it, and it follows the swipe. Each page's text sits below the band.
+/// it, and the illustrations cross-fade with the swipe. Each page's text sits
+/// below the band.
 ///
 /// Pages can be changed with the buttons, by swiping (touch, mouse or
 /// trackpad, including over the band), or with the system back button, which
@@ -105,7 +107,7 @@ class _OnboardingViewState extends State<OnboardingView> {
     final l10n = AppLocalizations.of(context);
     final mediaQuery = MediaQuery.of(context);
     final sceneTop = mediaQuery.padding.top + _topBarHeight;
-    final illustrationBuilder = widget.content.illustrationBuilder;
+    final hasIllustrations = widget.content.hasIllustrations;
 
     return PopScope(
       canPop: _isFirstPage,
@@ -123,7 +125,7 @@ class _OnboardingViewState extends State<OnboardingView> {
               Expanded(
                 child: LayoutBuilder(
                   builder: (context, constraints) {
-                    final bandHeight = illustrationBuilder == null
+                    final bandHeight = !hasIllustrations
                         ? sceneTop
                         : _bandHeight(
                             screenHeight: mediaQuery.size.height,
@@ -133,7 +135,7 @@ class _OnboardingViewState extends State<OnboardingView> {
 
                     return Stack(
                       children: [
-                        if (illustrationBuilder != null)
+                        if (hasIllustrations)
                           Positioned(
                             top: 0,
                             left: 0,
@@ -169,10 +171,10 @@ class _OnboardingViewState extends State<OnboardingView> {
                               ),
                           ],
                         ),
-                        // One shared scene over the pages, so it stays put
+                        // One shared band over the pages, so it stays put
                         // while they slide. It ignores pointers: drags fall
                         // through to the PageView.
-                        if (illustrationBuilder != null)
+                        if (hasIllustrations)
                           Positioned(
                             top: sceneTop,
                             left: 0,
@@ -181,10 +183,12 @@ class _OnboardingViewState extends State<OnboardingView> {
                             child: IgnorePointer(
                               child: AnimatedBuilder(
                                 animation: _pageController,
-                                builder: (context, _) => illustrationBuilder(
-                                  context,
-                                  _page,
-                                  _steps.length,
+                                builder: (context, _) => OnboardingIllustration(
+                                  illustrations: [
+                                    for (final step in _steps)
+                                      step.illustration,
+                                  ],
+                                  page: _page,
                                 ),
                               ),
                             ),

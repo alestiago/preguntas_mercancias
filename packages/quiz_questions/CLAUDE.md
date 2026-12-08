@@ -5,10 +5,11 @@ See [README.md](README.md). Rules agents most often get wrong:
 - **Pure Dart only** ([ADR 0005](../../docs/decisions/0005-question-domain-boundaries.md)).
   Never import `package:flutter`. Use `dart`, not `flutter`, to resolve, analyze
   and test this package.
-- **`question_compiler.dart`** needs `dart:io`. Never import it from an app.
+- **No `dart:io`.** Parsing text sources and compiling banks live in
+  [`quiz_question_compiler`](../quiz_question_compiler/), which apps never use.
 - **Two entry points**: `quiz_questions.dart` (domain) for app and persistence
-  code, and `question_ingestion.dart` (codec and parser) only at trusted input
-  boundaries and in the compiler.
+  code, and `question_ingestion.dart` (JSON codecs and their keys) only at
+  trusted input boundaries and in the compiler.
 - **Validation split**: JSON shape validation lives in `QuestionJsonCodec` and
   throws `FormatException`. The `Question` constructor enforces only core
   invariants and throws `ArgumentError`. Don't move one into the other.

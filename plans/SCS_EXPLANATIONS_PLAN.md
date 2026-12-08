@@ -1,10 +1,14 @@
 ---
 status: draft
-updated: 2026-12-03
+updated: 2026-12-06
 issue: none yet
 ---
 
 # Plan: real explanations for the SCS nursing questions
+
+First step: definitions of the terms in the prompts, in
+[GLOSSARY_PLAN.md](GLOSSARY_PLAN.md). Explanations of answers come after it
+and reuse its reviewer (X01) and its authored-file pattern.
 
 Prepared on 2026-12-03. This plan covers the 540 questions of
 `scs_enfermero_questions_bank` (edition `enfermero_231130`). It reuses the
@@ -150,7 +154,7 @@ compile to the same JSON schema; PM's heavier evidence fields can be optional.
 - Only `approved` and `disputed_key` records reach the app. `stale` (question
   hash changed) and `draft` are dropped by the compiler.
 - A short line in `app_es.arb`: "Explicación elaborada por la app, no oficial."
-- New ADR 0009: explanations are authored, reviewed, versioned by question
+- A new ADR: explanations are authored, reviewed, versioned by question
   hash, separate from the official bank, and never change a key.
 
 ## 5. How the content is produced
@@ -202,7 +206,7 @@ edition in force at 30/11/2023; Spanish clear for a nursing student.
 | Phase | Work | Exit condition |
 | --- | --- | --- |
 | P0 | Decide X01–X04 and X05 | Reviewer named; frame agreed |
-| P1 | Shared code: model, parser, codec, compiler checks, loader, UI component, ADR 0009 | An explanation for one question shows in the SCS app on web and Android; `verify.sh` passes |
+| P1 | Shared code: model, parser, codec, compiler checks, loader, UI component, a new ADR | An explanation for one question shows in the SCS app on web and Android; `verify.sh` passes |
 | P2 | Pilot: tag all 540 (X06), draft and review 40 questions across every topic, including 006, 150, 405, 495 and five "INCORRECTA" ones | Reviewer minutes per question measured; template adjusted |
 | P3 | Remaining ~500 in ~10 topic batches | All 540 records exist; each approved or disputed |
 | P4 | Release | Coverage report at 100 % accounted for; disclaimer and credits in place |

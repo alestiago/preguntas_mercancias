@@ -1,0 +1,16 @@
+name: quiz_analytics
+description: What the apps count about how they are used, independent of the analytics provider.
+version: 0.1.0
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  equatable: ^3.0.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  test: ^1.31.1

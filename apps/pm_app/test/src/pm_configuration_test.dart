@@ -17,6 +17,17 @@ void main() {
     )();
 
     expect(catalog.questions, hasLength(4475));
+    // The first onboarding page states a lower bound.
+    expect(catalog.questions.length, greaterThanOrEqualTo(4000));
+    expect(pmConfiguration.onboarding.steps.first.body, contains('4000+'));
+  });
+
+  test('onboarding emphasizes only text it shows', () {
+    for (final step in pmConfiguration.onboarding.steps) {
+      for (final part in step.emphasized) {
+        expect(step.body, contains(part));
+      }
+    }
   });
 
   test('onboarding states the length of the exam', () {

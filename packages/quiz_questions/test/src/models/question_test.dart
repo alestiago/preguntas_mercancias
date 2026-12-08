@@ -35,6 +35,51 @@ void main() {
     expect(() => _question(answers: answers), throwsArgumentError);
   });
 
+  group('promptTerms', () {
+    const prompt = 'Paciente con EPOC y VIH';
+    const epoc = QuestionTerm(termId: 'epoc', start: 13, end: 17);
+    const vih = QuestionTerm(termId: 'vih', start: 20, end: 23);
+
+    test('keeps terms inside the prompt, in order', () {
+      final question = _question(prompt: prompt, promptTerms: [epoc, vih]);
+
+      expect(question.promptTerms, [epoc, vih]);
+      expect(
+        prompt.substring(epoc.start, epoc.end),
+        'EPOC',
+        reason: 'ranges are UTF-16 indices, like substring',
+      );
+      expect(() => question.promptTerms.clear(), throwsUnsupportedError);
+    });
+
+    test('is empty by default', () {
+      expect(_question().promptTerms, isEmpty);
+    });
+
+    test('takes part in equality', () {
+      expect(
+        _question(prompt: prompt, promptTerms: [epoc]),
+        isNot(_question(prompt: prompt)),
+      );
+    });
+
+    test('rejects terms outside the prompt, out of order or overlapping', () {
+      for (final terms in [
+        [const QuestionTerm(termId: 'epoc', start: 20, end: 24)],
+        [const QuestionTerm(termId: 'epoc', start: 15, end: 15)],
+        [vih, epoc],
+        [epoc, const QuestionTerm(termId: 'vih', start: 16, end: 23)],
+        [const QuestionTerm(termId: ' ', start: 13, end: 17)],
+      ]) {
+        expect(
+          () => _question(prompt: prompt, promptTerms: terms),
+          throwsArgumentError,
+          reason: '$terms',
+        );
+      }
+    });
+  });
+
   test('rejects blank domain fields and answer text', () {
     expect(() => _question(prompt: '   '), throwsArgumentError);
     expect(
@@ -52,6 +97,7 @@ void main() {
 Question _question({
   String prompt = 'Pregunta',
   Iterable<QuestionAnswer>? answers,
+  Iterable<QuestionTerm> promptTerms = const [],
 }) {
   return Question(
     code: '1A01001',
@@ -60,6 +106,7 @@ Question _question({
     answers: answers ?? _answers(),
     correctOption: QuestionOption.b,
     reference: 'Norma',
+    promptTerms: promptTerms,
   );
 }
 

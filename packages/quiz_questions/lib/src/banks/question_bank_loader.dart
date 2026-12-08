@@ -1,7 +1,9 @@
 import 'dart:convert';
 
+import '../glossary/glossary.dart';
 import '../models/question.dart';
 import '../models/question_catalog.dart';
+import '../serialization/glossary_json_codec.dart';
 import '../serialization/question_json_codec.dart';
 import 'question_bank_manifest.dart';
 import 'question_section.dart';
@@ -23,6 +25,20 @@ final class QuestionBankLoader {
       manifest.sections.map(_loadSection),
     );
     return QuestionCatalog(questionsBySection.expand((questions) => questions));
+  }
+
+  /// The terms that the questions refer to, or [Glossary.empty] if the bank
+  /// has none.
+  Future<Glossary> loadGlossary() async {
+    if (!manifest.hasGlossary) {
+      return Glossary.empty;
+    }
+    final key = manifest.glossaryAssetKey;
+    try {
+      return await GlossaryJsonCodec.decode(jsonDecode(await loadString(key)));
+    } on FormatException catch (error) {
+      throw FormatException('Invalid glossary in $key: ${error.message}');
+    }
   }
 
   Future<List<Question>> _loadSection(QuestionSection section) async {

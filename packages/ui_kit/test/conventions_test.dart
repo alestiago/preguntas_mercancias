@@ -5,6 +5,10 @@ import 'package:flutter_test/flutter_test.dart';
 /// Widgets that set up the design system instead of drawing something.
 const _providers = {'UiKitApp', 'UiKitTheme'};
 
+/// Widgets whose content is a string because they annotate ranges of it, which
+/// widget slots cannot express (ADR 0006). They may take `text`.
+const _rangeOfTextComponents = {'AppAnnotatedText'};
+
 /// Checks the rules of ADR 0006 that a reader can verify from the source.
 void main() {
   final sources = Directory('lib/src')
@@ -80,9 +84,13 @@ void main() {
         final fields = RegExp(r'final (?:String|IconData|TextSpan)\?? (\w+);')
             .allMatches(body);
 
+        final allowed = {
+          'semanticLabel',
+          if (_rangeOfTextComponents.contains(widget)) 'text',
+        };
         expect([
           for (final field in fields)
-            if (field.group(1) != 'semanticLabel') field.group(1),
+            if (!allowed.contains(field.group(1))) field.group(1),
         ], isEmpty);
       });
     }

@@ -14,7 +14,8 @@ import 'fakes/fake_settings_store.dart';
 ///
 /// Default fakes are closed after the test, and the default settings belong to
 /// an onboarded user, so the app opens on home. Without
-/// [loadQuestionCatalog], the catalog is empty. Pass the dependencies a test
+/// [loadQuestionCatalog], the catalog is empty, and without [loadGlossary],
+/// so is the glossary. Pass the dependencies a test
 /// checks; let the rest default, so adding a dependency changes one place.
 AppDependencies testAppDependencies({
   QuestionProgressStore? questionProgressStore,
@@ -22,6 +23,7 @@ AppDependencies testAppDependencies({
   SettingsStore? settingsStore,
   QuestionSearch? questionSearch,
   LoadQuestionCatalog? loadQuestionCatalog,
+  LoadGlossary? loadGlossary,
   Random? random,
 }) {
   return AppDependencies(
@@ -34,6 +36,7 @@ AppDependencies testAppDependencies({
     questionSearch: questionSearch ?? FakeQuestionSearch.closedAfterTest(),
     loadQuestionCatalog:
         loadQuestionCatalog ?? () async => QuestionCatalog(const []),
+    loadGlossary: loadGlossary ?? () async => Glossary.empty,
     random: random,
   );
 }

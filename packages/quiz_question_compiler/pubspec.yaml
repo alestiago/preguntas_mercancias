@@ -1,0 +1,17 @@
+name: quiz_question_compiler
+description: Compiles question banks from their text sources into the JSON that apps load. For bank tools and tests, never for apps.
+version: 0.1.0
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  quiz_questions:
+    path: ../quiz_questions
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  test: ^1.31.1

@@ -47,6 +47,14 @@ Compilation needs `dart:io` and has its own entry point,
 `package:quiz_questions/question_compiler.dart`. Bank packages hold only content
 and a manifest, and need no Flutter dependency.
 
+Updated 2026-12-07: parsing text sources and compiling banks moved from
+`quiz_questions` to `quiz_question_compiler` (`QuestionTextParser`,
+`GlossaryTextParser`, `GlossaryMatcher`, `compileQuestionBank`,
+`loadCompiledQuestionBank`). Only the bank packages use it, as a dev
+dependency, so `dart:io` code is out of every app's dependency graph instead of
+behind an entry point. `quiz_questions` keeps the domain, the JSON codecs and
+the loader; `question_compiler.dart` is gone.
+
 ## Consequences
 
 - The question domain and its tests run with Dart alone.
@@ -62,5 +70,6 @@ and a manifest, and need no Flutter dependency.
 
 - [`packages/quiz_questions/lib/quiz_questions.dart`](../../packages/quiz_questions/lib/quiz_questions.dart)
 - [`packages/quiz_questions/lib/question_ingestion.dart`](../../packages/quiz_questions/lib/question_ingestion.dart)
+- [`packages/quiz_question_compiler/lib/quiz_question_compiler.dart`](../../packages/quiz_question_compiler/lib/quiz_question_compiler.dart)
 - [`packages/pm_questions_bank/lib/pm_questions_bank.dart`](../../packages/pm_questions_bank/lib/pm_questions_bank.dart)
 - [`packages/quiz_persistence/lib/quiz_persistence.dart`](../../packages/quiz_persistence/lib/quiz_persistence.dart)

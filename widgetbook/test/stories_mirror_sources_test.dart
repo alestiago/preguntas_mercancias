@@ -5,11 +5,11 @@ import 'package:widgetbook/widgetbook.dart';
 
 import '../src/widgetbook_directories.dart';
 
-/// Where the package mirrored by each folder of `src/` lives.
+/// Where the package mirrored by each folder of `src/` lives. Add a package
+/// here when it gets its first story.
 const _packageRoots = {
   'ui_kit': '../packages/ui_kit',
   'quiz_app': '../packages/quiz_app',
-  'pm_app': '../apps/pm_app',
 };
 
 /// Widgets that set up the design system instead of drawing something.

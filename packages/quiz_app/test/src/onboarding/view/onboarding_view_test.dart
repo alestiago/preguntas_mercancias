@@ -3,14 +3,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/onboarding/onboarding_content.dart';
 import 'package:quiz_app/src/onboarding/view/onboarding_view.dart';
+import 'package:quiz_app/src/onboarding/widgets/onboarding_illustration.dart';
 import 'package:quiz_app/src/onboarding/widgets/onboarding_step_view.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
 
 const _steps = [
-  OnboardingStep(title: 'Uno', body: 'Primero'),
-  OnboardingStep(title: 'Dos', body: 'Segundo'),
-  OnboardingStep(title: 'Tres', body: 'Tercero'),
+  OnboardingStep(title: 'Uno', body: 'Primero', illustration: _Illustration()),
+  OnboardingStep(title: 'Dos', body: 'Segundo', illustration: _Illustration()),
+  OnboardingStep(title: 'Tres', body: 'Tercero', illustration: _Illustration()),
+];
+
+final _textOnlySteps = [
+  for (final step in _steps) OnboardingStep(title: step.title, body: step.body),
 ];
 
 const _skip = ValueKey('onboarding-skip-button');
@@ -31,10 +36,7 @@ void main() {
       await tester.pumpLocalizedPage(
         OnboardingView(
           content: OnboardingContent(
-            steps: _steps,
-            illustrationBuilder: withIllustration
-                ? (_, page, pageCount) => _Illustration(page: page)
-                : null,
+            steps: withIllustration ? _steps : _textOnlySteps,
           ),
           onFinished: () => finishedCount += 1,
         ),
@@ -174,8 +176,9 @@ void main() {
       'the illustration follows a half swipe and settles on the page',
       (tester) async {
         await pumpView(tester);
-        double illustrationPage() =>
-            tester.widget<_Illustration>(find.byType(_Illustration)).page;
+        double illustrationPage() => tester
+            .widget<OnboardingIllustration>(find.byType(OnboardingIllustration))
+            .page;
 
         expect(illustrationPage(), 0);
 
@@ -187,8 +190,8 @@ void main() {
         await tester.pump();
 
         expect(illustrationPage(), closeTo(0.3, 0.05));
-        // The scene is shared: one, not one per page.
-        expect(find.byType(_Illustration), findsOneWidget);
+        // The band is shared: one, not one per page.
+        expect(find.byType(OnboardingIllustration), findsOneWidget);
 
         await gesture.moveBy(Offset(-pageWidth * 0.4, 0));
         await gesture.up();
@@ -273,9 +276,7 @@ void main() {
 }
 
 class _Illustration extends StatelessWidget {
-  const _Illustration({required this.page});
-
-  final double page;
+  const _Illustration();
 
   @override
   Widget build(BuildContext context) => const SizedBox.expand();

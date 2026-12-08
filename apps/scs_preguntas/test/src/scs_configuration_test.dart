@@ -16,9 +16,18 @@ void main() {
       scsConfiguration.questionBank,
     )();
 
-    // The first onboarding page states this number.
     expect(catalog.questions, hasLength(540));
-    expect(scsConfiguration.onboarding.steps.first.body, contains('540'));
+    // The first onboarding page states a lower bound.
+    expect(catalog.questions.length, greaterThanOrEqualTo(500));
+    expect(scsConfiguration.onboarding.steps.first.body, contains('500+'));
+  });
+
+  test('onboarding emphasizes only text it shows', () {
+    for (final step in scsConfiguration.onboarding.steps) {
+      for (final part in step.emphasized) {
+        expect(step.body, contains(part));
+      }
+    }
   });
 
   test('onboarding states the length of the exam', () {

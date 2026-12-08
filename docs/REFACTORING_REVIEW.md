@@ -294,7 +294,7 @@ Keep JSON parsing/validation at the ingestion boundary and make direct model-con
 
 ### R19 — Make question-asset compilation reproducible
 
-**Evidence:** [compiler](../packages/pm_questions_bank/tools/compile_question_assets.dart); [TXT parser](../packages/quiz_questions/lib/src/parsers/question_text_parser.dart); source directories [archived upstream corpus](../packages/pm_questions_bank/upstream/pm_260326/) and [packaged corpus](../packages/pm_questions_bank/assets/pm_260326/); [generated JSON](../packages/pm_questions_bank/assets/pm_260326_json/).
+**Evidence:** [compiler](../packages/pm_questions_bank/tools/compile_question_assets.dart); [TXT parser](../packages/quiz_question_compiler/lib/src/parsers/question_text_parser.dart); source directories [archived upstream corpus](../packages/pm_questions_bank/upstream/pm_260326/) and [packaged corpus](../packages/pm_questions_bank/assets/pm_260326/); [generated JSON](../packages/pm_questions_bank/assets/pm_260326_json/).
 
 The eight root TXT files and their packaged copies are currently byte-identical. There is no documented canonical owner. Compilation relies on the working directory, writes each output before validating later sections, treats a missing non-shuffleable list as empty, and only warns about unmatched override codes. The parser overwrites repeated field labels and errors lack source line numbers.
 

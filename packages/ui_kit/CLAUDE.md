@@ -11,7 +11,9 @@ The design system shared by the quiz apps. The reasons are in
 - **Slots are widgets, even for text.** Take `Widget title`, not `String title`;
   `Widget icon`, not `IconData icon`; `Widget? action`, not a label and a
   callback. The only text a component takes is `semanticLabel`, which is
-  read by screen readers and never shown.
+  read by screen readers and never shown. The exception is a component that
+  annotates ranges of its text (`AppAnnotatedText`): it takes `text`, and is listed in
+  `_rangeOfTextComponents` of the conventions test.
 - **The component styles its slots** with `DefaultTextStyle.merge` and
   `IconTheme.merge`, so callers pass a plain `Text('…')` or `Icon(…)`.
 - **No Material types in the public API.** Use `Color`, `TextStyle`, `BorderSide`

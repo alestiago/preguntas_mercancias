@@ -32,6 +32,7 @@ dependencies:
     path: ../quiz_search
   ui_kit:
     path: ../ui_kit
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   bloc_test: ^10.0.0
@@ -42,6 +43,7 @@ dev_dependencies:
     path: ../flutter_test_kit
   quiz_app_test:
     path: ../quiz_app_test
+  url_launcher_platform_interface: ^2.3.2
 
 flutter:
   generate: true

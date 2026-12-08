@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pm_app/component_library.dart';
+import 'package:pm_app/gen/assets.gen.dart';
 
 import '../src/support/pm_app_assets.dart';
 
@@ -18,9 +18,9 @@ void main() {
       ),
     );
 
-    for (final asset in [OnboardingRoad.bodyAsset, OnboardingRoad.wheelAsset]) {
-      final data = await tester.runAsync(() => bundle.load(asset));
-      expect(data!.lengthInBytes, greaterThan(0), reason: asset);
+    for (final asset in Assets.illustrations.values) {
+      final data = await tester.runAsync(() => bundle.load(asset.path));
+      expect(data!.lengthInBytes, greaterThan(0), reason: asset.path);
     }
   });
 }

@@ -21,6 +21,7 @@ extension PumpApp on WidgetTester {
     SettingsStore? settingsStore,
     QuestionSearch? questionSearch,
     QuizAppConfiguration? configuration,
+    LoadGlossary? loadGlossary,
   }) async {
     // Settings default to an onboarded user so feature journeys start on
     // home. Tests for onboarding pass their own store.
@@ -34,6 +35,7 @@ extension PumpApp on WidgetTester {
           questionSearch: questionSearch,
           loadQuestionCatalog: () async =>
               QuestionCatalog(await loadQuestions(null)),
+          loadGlossary: loadGlossary,
         ),
       ),
     );

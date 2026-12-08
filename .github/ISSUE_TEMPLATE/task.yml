@@ -30,8 +30,11 @@ body:
         - label: packages/dart_kit
         - label: packages/flutter_kit
         - label: packages/quiz_questions
+        - label: packages/quiz_question_compiler
         - label: packages/pm_questions_bank
         - label: packages/scs_enfermero_questions_bank
+        - label: packages/quiz_analytics
+        - label: packages/quiz_entitlements
         - label: packages/quiz_persistence
         - label: packages/quiz_search
         - label: tool / CI

@@ -387,7 +387,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get onboardingBack => 'Atrás';
 
   @override
-  String get onboardingStart => 'Empezar';
+  String get onboardingStart => 'Empezar a practicar';
 
   @override
   String onboardingPageIndicatorSemantics(int current, int total) {
@@ -623,4 +623,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get examHistoryInProgressTitle => 'En curso';
+
+  @override
+  String glossaryTermSemanticLabel(String words) {
+    return '$words, ver definición';
+  }
+
+  @override
+  String glossaryTermSource(String source) {
+    return 'Fuente: $source';
+  }
 }

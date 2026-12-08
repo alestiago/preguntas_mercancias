@@ -26,6 +26,16 @@ void main() {
       manifest.nonShuffleableCodesPath,
       'assets/edition_1/non_shuffleable.txt',
     );
+    expect(manifest.glossarySourcePath, 'assets/edition_1/glossary.txt');
+    expect(manifest.glossaryOutputPath, 'assets/edition_1_json/glossary.json');
+    expect(
+      manifest.glossaryAssetKey,
+      'packages/some_bank/assets/edition_1_json/glossary.json',
+    );
+  });
+
+  test('has no glossary unless it says so', () {
+    expect(manifest.hasGlossary, isFalse);
   });
 
   test('rejects sections of other banks', () {

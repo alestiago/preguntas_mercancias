@@ -1,3 +1,4 @@
+import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_questions/quiz_questions.dart';
@@ -340,6 +341,8 @@ class _PracticeContentLayout extends StatelessWidget {
             selectedOption: state.selectedOption,
             onAnswer: onAnswer,
             showsResult: state.configuration.showsAnswerResults,
+            // Loaded with the catalog, before any practice opens.
+            glossary: context.read<WatchedValue<Glossary>>().value,
           ),
           if (question.reference case final reference?
               when state.showsCurrentAnswerResult) ...[

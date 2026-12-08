@@ -7,7 +7,6 @@ Preguntas Mercancías: the mercancías product. The features are in
 | --- | --- |
 | `lib/src/pm_configuration.dart` | Title, bank, storage name and onboarding copy |
 | `lib/src/theme/` | Brand colors |
-| `lib/src/onboarding/` | The truck illustration |
 | `assets/`, `android/`, `web/` | Art and platform runners |
 
 ## Icon

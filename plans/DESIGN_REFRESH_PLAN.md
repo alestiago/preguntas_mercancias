@@ -211,13 +211,16 @@ one: `python3 tool/agent/prepare_illustration.py drawing.jpeg --name pallet`,
 check the PNG in `build/illustrations/`, copy it to the app's
 `assets/illustrations/` and run `fvm exec ./tool/regen.sh <app>`.
 `scs_exam_paper` was left out because its header looks like the Servicio
-Canario de la Salud's logo, which the app must not use.
+Canario de la Salud's logo, which the app must not use. The onboarding's
+`exam_paper.png` (both apps) is that drawing with the emblem painted over in
+the paper's color before removing the paper (2026-12-04).
 
 ### Preguntas SCS Enfermería (all done)
 
 | File | Object | Where |
 | --- | --- | --- |
-| `stethoscope.png`, `mug.png`, `pen.png`, `clipboard_tilted.png` | Stethoscope, mug, pen, tilted clipboard | Onboarding steps 1–4, cross-fading |
+| `exam_paper.png`, `television_no_ads.png`, `clipboard_tilted.png` | Exam sheet without emblem, turquoise television showing a crossed-out "Ad", tilted clipboard | Onboarding steps 1–3, cross-fading |
+| `stethoscope.png`, `pen.png`, `mug.png` | Stethoscope, pen, mug | Not used since the onboarding went to three pages (2026-12-04) |
 | `clipboard.png` | Clipboard | Home, next to the progress |
 | `file_box.png` | Box of index cards | Empty simulacro history |
 | `magnifier.png` | Magnifying glass | Search, before searching and with no results |
@@ -226,7 +229,7 @@ Canario de la Salud's logo, which the app must not use.
 
 ### Preguntas Mercancías
 
-The onboarding keeps its animated truck.
+The onboarding uses still illustrations, cross-fading, like SCS (2026-12-04).
 
 | File | Object | Where | Status |
 | --- | --- | --- | --- |
@@ -234,4 +237,7 @@ The onboarding keeps its animated truck.
 | `traffic_cone.png` | Traffic cone | Load failure | Done |
 | `pallet.png` | A wooden pallet | Home | Done |
 | `road_map.png` | A folded road map | Search | Done |
+| `television_no_ads.png` | A green television showing a crossed-out "Ad" (SCS has a turquoise one) | Onboarding step 2 | Done (the "Ad" pictogram is an approved exception to the no-text rule) |
+| `exam_paper.png` | An exam sheet, the coat of arms blanked out of `exam_paper_spain.jpeg` | Onboarding step 1 | Done (a redraw with ticked boxes and a red "APTO" stamp would replace it) |
+| (placeholder) | An exam sheet with ticked boxes and a pencil | Onboarding step 3 | To draw |
 | `thermos.png` | A thermos and a cup | End of session (P03), if approved | To draw |

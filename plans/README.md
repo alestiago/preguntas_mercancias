@@ -39,6 +39,7 @@ Rules:
 | [EXAM_HISTORY_PLAN.md](EXAM_HISTORY_PLAN.md) | active (all but H03 done) |
 | [QUESTION_EXPLANATIONS_PLAN.md](QUESTION_EXPLANATIONS_PLAN.md) | draft |
 | [SCS_EXPLANATIONS_PLAN.md](SCS_EXPLANATIONS_PLAN.md) | draft |
+| [GLOSSARY_PLAN.md](GLOSSARY_PLAN.md) | active (compiler and practice UI in; overrides, report, content open) |
 | [QUESTION_SEARCH_PLAN.md](QUESTION_SEARCH_PLAN.md) | active (all done but the Android check) |
 | [ONBOARDING_PLAN.md](ONBOARDING_PLAN.md) | active |
 | [WHITE_LABEL_PLAN.md](WHITE_LABEL_PLAN.md) | active |

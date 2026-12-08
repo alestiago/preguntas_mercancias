@@ -2,7 +2,6 @@
 // this application's `src` directory. Those files are not package libraries.
 // ignore_for_file: avoid_relative_lib_imports
 
-import 'pm_app/lib/src/onboarding/onboarding_road.widgetbook.dart';
 import 'quiz_app/lib/src/history/widgets/answer_history_date_header.widgetbook.dart';
 import 'quiz_app/lib/src/history/widgets/answer_history_list.widgetbook.dart';
 import 'quiz_app/lib/src/home/widgets/home_progress_summary.widgetbook.dart';
@@ -24,6 +23,7 @@ import 'ui_kit/lib/src/content_frame/app_content_frame.widgetbook.dart';
 import 'ui_kit/lib/src/list_row/app_list_row.widgetbook.dart';
 import 'ui_kit/lib/src/list_section/app_list_section.widgetbook.dart';
 import 'ui_kit/lib/src/loading_indicator/app_loading_indicator.widgetbook.dart';
+import 'ui_kit/lib/src/annotated_text/app_annotated_text.widgetbook.dart';
 import 'ui_kit/lib/src/message_panel/app_message_panel.widgetbook.dart';
 import 'ui_kit/lib/src/number_stepper/app_number_stepper.widgetbook.dart';
 import 'ui_kit/lib/src/pill/app_pill.widgetbook.dart';
@@ -48,6 +48,7 @@ final widgetbookDirectories = directoryTree({
   'ui_kit/lib/src/list_row': [appListRowComponent],
   'ui_kit/lib/src/list_section': [appListSectionComponent],
   'ui_kit/lib/src/loading_indicator': [appLoadingIndicatorComponent],
+  'ui_kit/lib/src/annotated_text': [appAnnotatedTextComponent],
   'ui_kit/lib/src/message_panel': [appMessagePanelComponent],
   'ui_kit/lib/src/number_stepper': [appNumberStepperComponent],
   'ui_kit/lib/src/pill': [appPillComponent],
@@ -78,5 +79,4 @@ final widgetbookDirectories = directoryTree({
     practiceSessionFooterComponent,
     sessionQuestionStatusBadgeComponent,
   ],
-  'pm_app/lib/src/onboarding': [onboardingRoadComponent],
 });

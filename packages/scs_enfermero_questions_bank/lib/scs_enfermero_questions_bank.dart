@@ -10,4 +10,5 @@ const scsEnfermeroQuestionBank = QuestionBankManifest(
   // A placeholder: the question list doesn't say how long the exam is.
   exams: [ExamSpecification(id: 'simulacro', questionCount: 30)],
   defaultExamPresets: ExamPreset.standardPresets,
+  hasGlossary: true,
 );

@@ -1,7 +1,8 @@
 # quiz_questions
 
-Pure Dart question domain and ingestion APIs shared by the Flutter app,
-persistence adapters, Flutter asset loader, and question compiler.
+Pure Dart question domain and JSON codecs shared by the Flutter app,
+persistence adapters, the asset loader, and the compiler in
+[`quiz_question_compiler`](../quiz_question_compiler/).
 
 This package intentionally has no Flutter dependency.
 
@@ -9,18 +10,19 @@ This package intentionally has no Flutter dependency.
 
 | Import | API |
 | --- | --- |
-| `package:quiz_questions/quiz_questions.dart` | Questions, catalog, exam rules, bank manifest and loader |
-| `package:quiz_questions/question_ingestion.dart` | JSON codec and source-text parser, plus the domain API |
-| `package:quiz_questions/question_compiler.dart` | Bank compilation, for command-line tools, and `loadCompiledQuestionBank` for tests (`dart:io`) |
+| `package:quiz_questions/quiz_questions.dart` | Questions, glossary, catalog, exam rules, bank manifest and loader |
+| `package:quiz_questions/question_ingestion.dart` | JSON codecs and their keys, plus the domain API |
 
 Use the domain entry point in application and persistence code. Import the
 ingestion entry point only at a trusted input boundary or in the compiler.
+Parsing text sources and compiling banks (`dart:io`) live in
+`quiz_question_compiler`.
 
 ## Validation boundary
 
 `QuestionJsonCodec.decode` performs schema validation and reports malformed
-external data as `FormatException`. `QuestionTextParser` maps source records
-through that same codec.
+external data as `FormatException`. `QuestionTextParser`, in
+`quiz_question_compiler`, maps source records through that same codec.
 
 Direct `Question` construction enforces the smaller set of invariants required
 by every in-memory question: non-blank fields, four unique A–D answers,

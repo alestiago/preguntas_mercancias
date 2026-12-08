@@ -1,4 +1,4 @@
-import 'package:quiz_questions/question_compiler.dart';
+import 'package:quiz_question_compiler/quiz_question_compiler.dart';
 import 'package:scs_enfermero_questions_bank/scs_enfermero_questions_bank.dart';
 import 'package:test/test.dart';
 
@@ -38,5 +38,28 @@ void main() {
       catalog.questions.every((question) => question.reference == null),
       isTrue,
     );
+  });
+
+  test('every term of a question is in the glossary', () async {
+    final catalog = await loadCompiledQuestionBank(scsEnfermeroQuestionBank);
+    final glossary = await loadCompiledGlossary(scsEnfermeroQuestionBank);
+
+    for (final question in catalog.questions) {
+      for (final term in question.promptTerms) {
+        expect(glossary.termOf(term.termId), isNotNull, reason: question.code);
+      }
+    }
+  });
+
+  test('links EPOC where its questions first mention it', () async {
+    final catalog = await loadCompiledQuestionBank(scsEnfermeroQuestionBank);
+
+    final linked = {
+      for (final question in catalog.questions)
+        for (final term in question.promptTerms)
+          if (term.termId == 'epoc')
+            question.code: question.prompt.substring(term.start, term.end),
+    };
+    expect(linked, {'ENF23-343': 'EPOC', 'ENF23-347': 'EPOC'});
   });
 }

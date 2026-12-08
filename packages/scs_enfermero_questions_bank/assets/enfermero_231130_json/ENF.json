@@ -8271,6 +8271,13 @@
     "code": "ENF23-343",
     "section": "ENF",
     "prompt": "En los pacientes diagnosticados de EPOC con bajo riesgo de agudizaciones se recomienda vacunación : señale la opción INCORRECTA",
+    "promptTerms": [
+      {
+        "term": "epoc",
+        "start": 35,
+        "end": 39
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8367,6 +8374,13 @@
     "code": "ENF23-347",
     "section": "ENF",
     "prompt": "Las series de casos iniciales sugerían que los pacientes con EPOC estaban poco representados entre los pacientes con COVID-19 grave, y llevaron a pensar que había algún factor protector en ellos, sin embargo, series más recientes han demostrado una mayor frecuencia de casos de EPOC entre los afectados de COVID-19, aunque no parece que exista una mayor susceptibilidad que en la población general de la misma edad, pero sí que la EPOC puede asociarse a : señale la opción CORRECTA",
+    "promptTerms": [
+      {
+        "term": "epoc",
+        "start": 61,
+        "end": 65
+      }
+    ],
     "answers": [
       {
         "option": "A",

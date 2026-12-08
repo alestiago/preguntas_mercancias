@@ -70,11 +70,14 @@ ship the same copies; the gate checks it.
 | [`apps/scs_preguntas/`](apps/scs_preguntas/) | The SCS nursing app: configuration, brand, and Android and web runners |
 | [`packages/quiz_app/`](packages/quiz_app/) | What every app shares: UI, feature state, navigation, localization, and composition |
 | [`widgetbook/`](widgetbook/) | Web component catalog of `ui_kit` components and app widgets |
-| [`packages/quiz_questions/`](packages/quiz_questions/) | Pure Dart question domain, exam rules, and the bank loader, parser and compiler |
+| [`packages/quiz_questions/`](packages/quiz_questions/) | Pure Dart question domain, glossary, exam rules, JSON codecs and the bank loader |
+| [`packages/quiz_question_compiler/`](packages/quiz_question_compiler/) | Compiles banks from their text sources into JSON; for bank tools and tests only |
 | [`packages/pm_questions_bank/`](packages/pm_questions_bank/) | Mercancías questions: sources, compiled assets, and manifest |
 | [`packages/scs_enfermero_questions_bank/`](packages/scs_enfermero_questions_bank/) | SCS nursing questions: sources, compiled assets, and manifest |
 | [`packages/ui_kit/`](packages/ui_kit/) | Design system: theme and generic components |
 | [`packages/dart_kit/`](packages/dart_kit/), [`packages/flutter_kit/`](packages/flutter_kit/) | Generic utilities that know nothing about quizzes: pure Dart (`AsyncState`, future cache, load generations) and Flutter (`BuildContext` helpers) |
+| [`packages/quiz_analytics/`](packages/quiz_analytics/) | Pure Dart analytics contract: every event the apps may send and the `Analytics` interface each provider implements |
+| [`packages/quiz_entitlements/`](packages/quiz_entitlements/) | Pure Dart rules for paid features: what each app limits, what the user owns, and whether they may use a feature |
 | [`packages/quiz_persistence/`](packages/quiz_persistence/) | Drift-backed attempts/progress and shared-preferences settings |
 | [`packages/quiz_search/`](packages/quiz_search/) | Question search: its contract and a disposable index rebuilt from the bundled questions |
 | [`docs/decisions/`](docs/decisions/) | ADRs (behavioral and persistence decisions) and the decision log |

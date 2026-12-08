@@ -22,6 +22,10 @@ class $AssetsIllustrationsGen {
   AssetGenImage get clipboardTilted =>
       const AssetGenImage('assets/illustrations/clipboard_tilted.png');
 
+  /// File path: assets/illustrations/exam_paper.png
+  AssetGenImage get examPaper =>
+      const AssetGenImage('assets/illustrations/exam_paper.png');
+
   /// File path: assets/illustrations/file_box.png
   AssetGenImage get fileBox =>
       const AssetGenImage('assets/illustrations/file_box.png');
@@ -44,16 +48,22 @@ class $AssetsIllustrationsGen {
   AssetGenImage get stethoscope =>
       const AssetGenImage('assets/illustrations/stethoscope.png');
 
+  /// File path: assets/illustrations/television_no_ads.png
+  AssetGenImage get televisionNoAds =>
+      const AssetGenImage('assets/illustrations/television_no_ads.png');
+
   /// List of all assets
   List<AssetGenImage> get values => [
     clipboard,
     clipboardTilted,
+    examPaper,
     fileBox,
     magnifier,
     mug,
     pen,
     plaster,
     stethoscope,
+    televisionNoAds,
   ];
 }
 

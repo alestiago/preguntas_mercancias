@@ -707,7 +707,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingStart.
   ///
   /// In es, this message translates to:
-  /// **'Empezar'**
+  /// **'Empezar a practicar'**
   String get onboardingStart;
 
   /// No description provided for @onboardingPageIndicatorSemantics.
@@ -1082,6 +1082,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'En curso'**
   String get examHistoryInProgressTitle;
+
+  /// What screen readers say for a term of a question's prompt that opens its definition.
+  ///
+  /// In es, this message translates to:
+  /// **'{words}, ver definición'**
+  String glossaryTermSemanticLabel(String words);
+
+  /// Under a term's definition: what supports it, such as a clinical guideline.
+  ///
+  /// In es, this message translates to:
+  /// **'Fuente: {source}'**
+  String glossaryTermSource(String source);
 }
 
 class _AppLocalizationsDelegate

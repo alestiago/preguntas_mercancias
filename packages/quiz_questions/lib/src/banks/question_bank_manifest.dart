@@ -12,6 +12,7 @@ final class QuestionBankManifest {
     required this.exams,
     this.defaultExamPresets = const [],
     this.filePrefix = '',
+    this.hasGlossary = false,
   });
 
   /// Stored with the user's answers, so it must not change once released.
@@ -37,12 +38,23 @@ final class QuestionBankManifest {
   /// Precedes the section code in file names.
   final String filePrefix;
 
+  /// Whether the bank defines terms of its questions, in
+  /// [glossarySourcePath]. Without a glossary, questions have no terms.
+  final bool hasGlossary;
+
   String get sourceDirectoryPath => 'assets/$edition';
 
   String get outputDirectoryPath => 'assets/${edition}_json';
 
   String get nonShuffleableCodesPath =>
       '$sourceDirectoryPath/non_shuffleable.txt';
+
+  String get glossarySourcePath => '$sourceDirectoryPath/glossary.txt';
+
+  String get glossaryOutputPath => '$outputDirectoryPath/glossary.json';
+
+  /// The key of the glossary in an app's asset bundle.
+  String get glossaryAssetKey => 'packages/$packageName/$glossaryOutputPath';
 
   String sourceFilePath(QuestionSection section) =>
       '$sourceDirectoryPath/${_fileName(section)}.txt';

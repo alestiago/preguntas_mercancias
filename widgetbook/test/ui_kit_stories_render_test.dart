@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pm_app/component_library.dart';
-import 'package:ui_kit/ui_kit.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 import '../src/support/use_case_frame.dart';
+import '../src/widgetbook_app.dart';
 import '../src/widgetbook_directories.dart';
 
 void main() {
@@ -27,19 +26,7 @@ void main() {
       addTearDown(tester.view.reset);
       final route = path.replaceAll(' ', '-').toLowerCase();
 
-      await tester.pumpWidget(
-        Widgetbook.material(
-          initialRoute: '/?path=$route',
-          directories: widgetbookDirectories,
-          addons: [
-            ThemeAddon<UiKitThemeData>(
-              themes: [WidgetbookTheme(name: 'Test', data: PmTheme.light)],
-              themeBuilder: (context, theme, child) =>
-                  UiKitTheme(data: theme, child: child),
-            ),
-          ],
-        ),
-      );
+      await tester.pumpWidget(QuizWidgetbookApp(initialRoute: '/?path=$route'));
       await tester.pump();
 
       expect(tester.takeException(), isNull);

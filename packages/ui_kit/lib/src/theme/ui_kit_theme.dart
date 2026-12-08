@@ -10,6 +10,7 @@ import '../internal/material_theme.dart';
 import '../list_row/app_list_row.dart';
 import '../list_section/app_list_section.dart';
 import '../loading_indicator/app_loading_indicator.dart';
+import '../annotated_text/app_annotated_text.dart';
 import '../message_panel/app_message_panel.dart';
 import '../number_stepper/app_number_stepper.dart';
 import '../pill/app_pill.dart';
@@ -79,6 +80,7 @@ class UiKitThemeData {
     this.listRowStyle,
     this.listSectionStyle,
     this.loadingIndicatorStyle,
+    this.annotatedTextStyle,
     this.messagePanelStyle,
     this.numberStepperStyle,
     this.pillStyle,
@@ -104,6 +106,7 @@ class UiKitThemeData {
   final AppListRowStyle? listRowStyle;
   final AppListSectionStyle? listSectionStyle;
   final AppLoadingIndicatorStyle? loadingIndicatorStyle;
+  final AppAnnotatedTextStyle? annotatedTextStyle;
   final AppMessagePanelStyle? messagePanelStyle;
   final AppNumberStepperStyle? numberStepperStyle;
   final AppPillStyle? pillStyle;

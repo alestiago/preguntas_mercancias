@@ -1,7 +1,8 @@
 # Preguntas Mercancias Widgetbook
 
 Interactive catalog of the `ui_kit` design system and the reusable widgets in
-`quiz_app` and `pm_app`.
+`quiz_app`. `pm_app` has no widgets of its own; its configuration feeds the
+onboarding story.
 
 The use-case sources under `src/<package>/lib/src` mirror
 the source trees. They import the real widgets through `package:ui_kit/ui_kit.dart`

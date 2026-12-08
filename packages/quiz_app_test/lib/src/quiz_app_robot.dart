@@ -287,6 +287,13 @@ final class QuizAppRobot {
 
   Future<void> cancelDialog() => _tap(find.text('Cancelar'));
 
+  /// Taps [words] in the question's prompt, a glossary term, to open its
+  /// definition.
+  Future<void> openGlossaryTerm(String words) async {
+    await tester.tapOnText(find.textRange.ofSubstring(words));
+    await tester.pumpAndSettle();
+  }
+
   Future<void> requestProgressReset() => _tapKey('reset-progress-tile');
 
   /// Leaves the current page with its back button.

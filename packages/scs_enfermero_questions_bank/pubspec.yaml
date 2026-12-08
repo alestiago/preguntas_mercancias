@@ -13,6 +13,9 @@ dependencies:
     path: ../quiz_questions
 
 dev_dependencies:
+  # The compile command and the tests; the apps only need quiz_questions.
+  quiz_question_compiler:
+    path: ../quiz_question_compiler
   flutter_lints: ^6.0.0
   test: ^1.31.1
 

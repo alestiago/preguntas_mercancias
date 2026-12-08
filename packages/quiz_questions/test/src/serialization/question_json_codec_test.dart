@@ -34,6 +34,60 @@ void main() {
     expect(QuestionJsonCodec.encode(question)['shuffleable'], isFalse);
   });
 
+  test('reads and writes prompt terms after the prompt', () async {
+    final json = _validQuestionJson()
+      ..['prompt'] = 'Paciente con EPOC'
+      ..['promptTerms'] = [
+        {'term': 'epoc', 'start': 13, 'end': 17},
+      ];
+
+    final question = await QuestionJsonCodec.decode(json);
+
+    expect(question.promptTerms, [
+      const QuestionTerm(termId: 'epoc', start: 13, end: 17),
+    ]);
+    final encoded = QuestionJsonCodec.encode(question);
+    expect(encoded, json);
+    expect(encoded.keys.take(4), [
+      'code',
+      'section',
+      'prompt',
+      'promptTerms',
+    ], reason: 'a diff shows the terms next to their text');
+  });
+
+  test('leaves out prompt terms when there are none', () async {
+    final question = await QuestionJsonCodec.decode(_validQuestionJson());
+
+    expect(question.promptTerms, isEmpty);
+    expect(QuestionJsonCodec.encode(question), isNot(contains('promptTerms')));
+  });
+
+  test('rejects malformed prompt terms', () async {
+    for (final terms in [
+      [
+        {'term': 'epoc', 'start': 0},
+      ],
+      [
+        {'term': '', 'start': 0, 'end': 4},
+      ],
+      [
+        {'term': 'epoc', 'start': 0, 'end': 4, 'extra': true},
+      ],
+      [
+        {'term': 'epoc', 'start': 0, 'end': 400},
+      ],
+    ]) {
+      final json = _validQuestionJson()..['promptTerms'] = terms;
+
+      await expectLater(
+        QuestionJsonCodec.decode(json),
+        throwsFormatException,
+        reason: '$terms',
+      );
+    }
+  });
+
   test('rejects missing required fields', () async {
     final json = _validQuestionJson()..remove('prompt');
 

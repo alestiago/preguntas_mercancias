@@ -4,6 +4,10 @@ export 'src/app/quiz_app_configuration.dart' show QuizAppConfiguration;
 export 'src/app/quiz_app_illustrations.dart' show QuizAppIllustrations;
 export 'src/app/run_quiz_app.dart' show runQuizApp;
 export 'src/onboarding/onboarding_content.dart'
-    show OnboardingContent, OnboardingIllustrationBuilder, OnboardingStep;
+    show OnboardingContent, OnboardingStep;
 export 'src/app/load_question_catalog.dart'
-    show LoadQuestionCatalog, loadQuestionCatalogFrom;
+    show
+        LoadGlossary,
+        LoadQuestionCatalog,
+        loadGlossaryFrom,
+        loadQuestionCatalogFrom;

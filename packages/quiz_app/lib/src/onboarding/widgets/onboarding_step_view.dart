@@ -50,8 +50,17 @@ class OnboardingStepView extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: AppSpacing.space12),
-                    Text(
-                      step.body,
+                    Text.rich(
+                      TextSpan(
+                        children: emphasizedSpans(
+                          step.body,
+                          step.emphasized,
+                          emphasisStyle: TextStyle(
+                            fontWeight: FontWeight.w600,
+                            color: theme.colors.onSurface,
+                          ),
+                        ),
+                      ),
                       key: const ValueKey('onboarding-step-body'),
                       style: theme.typography.bodyLarge.copyWith(
                         color: theme.colors.onSurfaceMuted,
@@ -66,4 +75,42 @@ class OnboardingStepView extends StatelessWidget {
       ],
     );
   }
+}
+
+/// [text] split into spans, with each part in [emphasized] in
+/// [emphasisStyle]. Parts that don't appear in [text] are ignored.
+@visibleForTesting
+List<TextSpan> emphasizedSpans(
+  String text,
+  List<String> emphasized, {
+  required TextStyle emphasisStyle,
+}) {
+  assert(
+    emphasized.every(text.contains),
+    'Every emphasized part must appear in the text.',
+  );
+  final spans = <TextSpan>[];
+  var start = 0;
+  while (start < text.length) {
+    String? match;
+    var matchStart = text.length;
+    for (final part in emphasized) {
+      if (part.isEmpty) continue;
+      final index = text.indexOf(part, start);
+      if (index >= 0 && index < matchStart) {
+        matchStart = index;
+        match = part;
+      }
+    }
+    if (match == null) {
+      spans.add(TextSpan(text: text.substring(start)));
+      break;
+    }
+    if (matchStart > start) {
+      spans.add(TextSpan(text: text.substring(start, matchStart)));
+    }
+    spans.add(TextSpan(text: match, style: emphasisStyle));
+    start = matchStart + match.length;
+  }
+  return spans;
 }

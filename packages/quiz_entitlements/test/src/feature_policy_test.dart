@@ -1,0 +1,76 @@
+import 'package:quiz_entitlements/quiz_entitlements.dart';
+import 'package:test/test.dart';
+
+void main() {
+  group(FeaturePolicy, () {
+    const policy = FeaturePolicy(
+      free: {
+        Feature.simulacro: UsageLimitFeatureRule(3),
+        Feature.customPreset: LockedFeatureRule(),
+        Feature.fullSearch: PreviewFeatureRule(3),
+      },
+      grants: {
+        Entitlement.premium: {
+          Feature.simulacro: UnlimitedFeatureRule(),
+          Feature.fullSearch: LockedFeatureRule(),
+        },
+      },
+    );
+
+    group('ruleFor', () {
+      test('gives the free rule to a user who owns nothing', () {
+        expect(
+          policy.ruleFor(Feature.simulacro, {}),
+          const UsageLimitFeatureRule(3),
+        );
+      });
+
+      test('gives the granted rule to a user who owns the entitlement', () {
+        expect(
+          policy.ruleFor(Feature.simulacro, {Entitlement.premium}),
+          const UnlimitedFeatureRule(),
+        );
+      });
+
+      test('falls back to the free rule when nothing owned grants one', () {
+        expect(
+          policy.ruleFor(Feature.customPreset, {Entitlement.premium}),
+          const LockedFeatureRule(),
+        );
+      });
+
+      test('leaves a feature with no rule unlimited', () {
+        expect(
+          FeaturePolicy.unrestricted.ruleFor(Feature.simulacro, {}),
+          const UnlimitedFeatureRule(),
+        );
+      });
+    });
+
+    group('unlocksFor', () {
+      test('offers the entitlements the user lacks, with what they give', () {
+        expect(policy.unlocksFor(Feature.simulacro, {}), const [
+          FeatureUnlock(
+            entitlement: Entitlement.premium,
+            rule: UnlimitedFeatureRule(),
+          ),
+        ]);
+      });
+
+      test('offers nothing the user already owns', () {
+        expect(
+          policy.unlocksFor(Feature.simulacro, {Entitlement.premium}),
+          isEmpty,
+        );
+      });
+
+      test('offers nothing when no entitlement grants the feature', () {
+        expect(policy.unlocksFor(Feature.customPreset, {}), isEmpty);
+      });
+
+      test('leaves out grants that keep the feature locked', () {
+        expect(policy.unlocksFor(Feature.fullSearch, {}), isEmpty);
+      });
+    });
+  });
+}
