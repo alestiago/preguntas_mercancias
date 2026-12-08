@@ -3,6 +3,13 @@
     "code": "1A01001",
     "section": "1A",
     "prompt": "Si a una empresa de transportes, propietaria de unas naves industriales, el arrendatario le adeuda varias mensualidades de renta, ¿cómo debe proceder para cobrarlas?",
+    "promptTerms": [
+      {
+        "term": "arrendatario",
+        "start": 76,
+        "end": 88
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -28,6 +35,13 @@
     "code": "1A01002",
     "section": "1A",
     "prompt": "La definición siguiente: \"Por el contrato de arrendamiento una de las partes se obliga a ceder a otra el goce o uso de una cosa\"…",
+    "promptTerms": [
+      {
+        "term": "arrendamiento",
+        "start": 33,
+        "end": 58
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -53,6 +67,13 @@
     "code": "1A01003",
     "section": "1A",
     "prompt": "¿Qué es un arrendamiento?",
+    "promptTerms": [
+      {
+        "term": "arrendamiento",
+        "start": 11,
+        "end": 24
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -103,6 +124,13 @@
     "code": "1A01005",
     "section": "1A",
     "prompt": "¿Permite la normativa un contrato de arrendamiento por tiempo indefinido?",
+    "promptTerms": [
+      {
+        "term": "arrendamiento",
+        "start": 25,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -128,6 +156,18 @@
     "code": "1A01006",
     "section": "1A",
     "prompt": "En un contrato de arrendamiento, ¿cuáles son las obligaciones del arrendador?",
+    "promptTerms": [
+      {
+        "term": "arrendamiento",
+        "start": 6,
+        "end": 31
+      },
+      {
+        "term": "arrendador",
+        "start": 66,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -153,6 +193,13 @@
     "code": "1A01007",
     "section": "1A",
     "prompt": "¿Cuáles son las obligaciones del arrendatario de cosas?",
+    "promptTerms": [
+      {
+        "term": "arrendatario",
+        "start": 33,
+        "end": 45
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -178,6 +225,23 @@
     "code": "1A01008",
     "section": "1A",
     "prompt": "En un contrato de arrendamiento de bienes, ¿cuáles son las obligaciones principales del arrendador y del arrendatario?",
+    "promptTerms": [
+      {
+        "term": "arrendamiento",
+        "start": 6,
+        "end": 31
+      },
+      {
+        "term": "arrendador",
+        "start": 88,
+        "end": 98
+      },
+      {
+        "term": "arrendatario",
+        "start": 105,
+        "end": 117
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -203,6 +267,18 @@
     "code": "1A01009",
     "section": "1A",
     "prompt": "En el contrato de arrendamiento de cosas, ¿el arrendatario adquiere la propiedad de las cosas durante el período de duración del contrato?",
+    "promptTerms": [
+      {
+        "term": "arrendamiento",
+        "start": 6,
+        "end": 40
+      },
+      {
+        "term": "arrendatario",
+        "start": 46,
+        "end": 58
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -228,6 +304,13 @@
     "code": "1A01010",
     "section": "1A",
     "prompt": "¿Qué personas intervienen en un contrato de arrendamiento?",
+    "promptTerms": [
+      {
+        "term": "arrendamiento",
+        "start": 32,
+        "end": 57
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -253,6 +336,18 @@
     "code": "1A01011",
     "section": "1A",
     "prompt": "¿Quién es el arrendatario en el contrato de arrendamiento de cosas?",
+    "promptTerms": [
+      {
+        "term": "arrendatario",
+        "start": 13,
+        "end": 25
+      },
+      {
+        "term": "arrendamiento",
+        "start": 32,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -278,6 +373,18 @@
     "code": "1A01012",
     "section": "1A",
     "prompt": "¿Quién es el arrendador en el contrato de arrendamiento de cosas?",
+    "promptTerms": [
+      {
+        "term": "arrendador",
+        "start": 13,
+        "end": 23
+      },
+      {
+        "term": "arrendamiento",
+        "start": 30,
+        "end": 64
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -303,6 +410,13 @@
     "code": "1A01013",
     "section": "1A",
     "prompt": "¿Qué caracteriza al contrato de renting?",
+    "promptTerms": [
+      {
+        "term": "renting",
+        "start": 20,
+        "end": 39
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -328,6 +442,13 @@
     "code": "1A01014",
     "section": "1A",
     "prompt": "¿Qué finalidad tiene el renting?",
+    "promptTerms": [
+      {
+        "term": "renting",
+        "start": 24,
+        "end": 31
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -353,6 +474,13 @@
     "code": "1A01015",
     "section": "1A",
     "prompt": "¿Qué caracteriza al contrato de renting?",
+    "promptTerms": [
+      {
+        "term": "renting",
+        "start": 20,
+        "end": 39
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -403,6 +531,13 @@
     "code": "1A01017",
     "section": "1A",
     "prompt": "¿En qué consiste la provisión de fondos en el contrato de comisión mercantil?",
+    "promptTerms": [
+      {
+        "term": "comision_mercantil",
+        "start": 46,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -428,6 +563,13 @@
     "code": "1A01018",
     "section": "1A",
     "prompt": "En un contrato de comisión, ¿es obligatorio hacer provisión de fondos por parte del comitente?",
+    "promptTerms": [
+      {
+        "term": "comision_mercantil",
+        "start": 6,
+        "end": 26
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -478,6 +620,13 @@
     "code": "1A01020",
     "section": "1A",
     "prompt": "Cuando el comisionista contrate en nombre propio, ¿cómo queda afectado?",
+    "promptTerms": [
+      {
+        "term": "comisionista",
+        "start": 10,
+        "end": 22
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -503,6 +652,13 @@
     "code": "1A01021",
     "section": "1A",
     "prompt": "El comisionista, ¿puede delegar el encargo que le haya hecho el comitente en otra persona?",
+    "promptTerms": [
+      {
+        "term": "comisionista",
+        "start": 3,
+        "end": 15
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -528,6 +684,13 @@
     "code": "1A01022",
     "section": "1A",
     "prompt": "En el caso de rehusar un comisionista el encargo que se le haga, ¿qué debe hacerse?",
+    "promptTerms": [
+      {
+        "term": "comisionista",
+        "start": 25,
+        "end": 37
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -553,6 +716,13 @@
     "code": "1A01023",
     "section": "1A",
     "prompt": "En el contrato de comisión mercantil, ¿qué característica específica deben tener las partes?",
+    "promptTerms": [
+      {
+        "term": "comision_mercantil",
+        "start": 6,
+        "end": 26
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -578,6 +748,13 @@
     "code": "1A01024",
     "section": "1A",
     "prompt": "En el contrato de comisión, ¿quién es el comitente?",
+    "promptTerms": [
+      {
+        "term": "comision_mercantil",
+        "start": 6,
+        "end": 26
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -603,6 +780,13 @@
     "code": "1A01025",
     "section": "1A",
     "prompt": "Señale cuál de las siguiente obligaciones no le corresponde al comisionista.",
+    "promptTerms": [
+      {
+        "term": "comisionista",
+        "start": 63,
+        "end": 75
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -653,6 +837,13 @@
     "code": "1A01027",
     "section": "1A",
     "prompt": "¿Qué es un contrato de compraventa?",
+    "promptTerms": [
+      {
+        "term": "compraventa",
+        "start": 11,
+        "end": 34
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -679,6 +870,13 @@
     "code": "1A01028",
     "section": "1A",
     "prompt": "El contrato de compraventa y el de permuta, ¿son la misma cosa?",
+    "promptTerms": [
+      {
+        "term": "compraventa",
+        "start": 3,
+        "end": 26
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -704,6 +902,13 @@
     "code": "1A01029",
     "section": "1A",
     "prompt": "¿A cargo de quién corre la obligación de conservar y custodiar la cosa hasta el momento de la entrega en el contrato de compraventa?",
+    "promptTerms": [
+      {
+        "term": "compraventa",
+        "start": 108,
+        "end": 131
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -754,6 +959,13 @@
     "code": "1A01031",
     "section": "1A",
     "prompt": "¿Qué obligaciones tiene el vendedor en la compraventa?",
+    "promptTerms": [
+      {
+        "term": "compraventa",
+        "start": 42,
+        "end": 53
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -779,6 +991,13 @@
     "code": "1A01032",
     "section": "1A",
     "prompt": "En el contrato de compraventa, ¿a qué está obligado el comprador?",
+    "promptTerms": [
+      {
+        "term": "compraventa",
+        "start": 6,
+        "end": 29
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -804,6 +1023,13 @@
     "code": "1A01033",
     "section": "1A",
     "prompt": "Si en el momento de la celebración de un contrato de compraventa no se señala el momento del pago, ¿cuándo debe realizarse?",
+    "promptTerms": [
+      {
+        "term": "compraventa",
+        "start": 41,
+        "end": 64
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -829,6 +1055,13 @@
     "code": "1A01034",
     "section": "1A",
     "prompt": "El precio en el contrato de compraventa...",
+    "promptTerms": [
+      {
+        "term": "compraventa",
+        "start": 16,
+        "end": 39
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -854,6 +1087,13 @@
     "code": "1A01035",
     "section": "1A",
     "prompt": "En un contrato de compraventa se establece que el precio se determinará por el valor que alcance el bien en la cotización un día concreto en la bolsa de Tokio, ¿es válido el contrato?",
+    "promptTerms": [
+      {
+        "term": "compraventa",
+        "start": 6,
+        "end": 29
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -904,6 +1144,18 @@
     "code": "1A01037",
     "section": "1A",
     "prompt": "Cuando el depositante, en un contrato de depósito mercantil, autoriza al depositario a disponer de las cosas objeto del depósito, ¿continuará la relación regida por los derechos y obligaciones de depositante y depositario?",
+    "promptTerms": [
+      {
+        "term": "deposito_mercantil",
+        "start": 29,
+        "end": 59
+      },
+      {
+        "term": "depositario",
+        "start": 73,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -929,6 +1181,13 @@
     "code": "1A01038",
     "section": "1A",
     "prompt": "Con carácter general, ¿cómo se perfecciona el contrato de depósito mercantil?",
+    "promptTerms": [
+      {
+        "term": "deposito_mercantil",
+        "start": 46,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -954,6 +1213,13 @@
     "code": "1A01039",
     "section": "1A",
     "prompt": "Si el depositario tiene permiso para usar la cosa depositada, ¿en qué tipo de contrato se convierte?",
+    "promptTerms": [
+      {
+        "term": "depositario",
+        "start": 6,
+        "end": 17
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -979,6 +1245,18 @@
     "code": "1A01040",
     "section": "1A",
     "prompt": "¿Tiene derecho el depositario a exigir retribución por un depósito mercantil?",
+    "promptTerms": [
+      {
+        "term": "depositario",
+        "start": 18,
+        "end": 29
+      },
+      {
+        "term": "deposito_mercantil",
+        "start": 58,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1004,6 +1282,13 @@
     "code": "1A01041",
     "section": "1A",
     "prompt": "En un contrato de depósito mercantil, si las partes contratantes no han fijado la cuota de retribución, ¿cómo deberá regularse dicha cuota?",
+    "promptTerms": [
+      {
+        "term": "deposito_mercantil",
+        "start": 6,
+        "end": 36
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1029,6 +1314,13 @@
     "code": "1A01042",
     "section": "1A",
     "prompt": "En un contrato de depósito mercantil, ¿quién debe responder de los daños y perjuicios que sufran las cosas depositadas por naturaleza o vicio de las mismas cuando no se adoptan las medidas necesarias para evitarlos?",
+    "promptTerms": [
+      {
+        "term": "deposito_mercantil",
+        "start": 6,
+        "end": 36
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1054,6 +1346,18 @@
     "code": "1A01043",
     "section": "1A",
     "prompt": "En un contrato de depósito mercantil, ¿a qué queda obligado el depositario?",
+    "promptTerms": [
+      {
+        "term": "deposito_mercantil",
+        "start": 6,
+        "end": 36
+      },
+      {
+        "term": "depositario",
+        "start": 63,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1079,6 +1383,13 @@
     "code": "1A01044",
     "section": "1A",
     "prompt": "¿El depositario tiene derecho al reembolso de los gastos realizados para conservar las cosas depositadas?",
+    "promptTerms": [
+      {
+        "term": "depositario",
+        "start": 4,
+        "end": 15
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1104,6 +1415,13 @@
     "code": "1A01045",
     "section": "1A",
     "prompt": "¿Cuál es la obligación fundamental del depositario en un contrato mercantil?",
+    "promptTerms": [
+      {
+        "term": "depositario",
+        "start": 39,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1129,6 +1447,18 @@
     "code": "1A01046",
     "section": "1A",
     "prompt": "¿Cuándo deberá devolver el depositario la cosa objeto de depósito mercantil?",
+    "promptTerms": [
+      {
+        "term": "depositario",
+        "start": 27,
+        "end": 38
+      },
+      {
+        "term": "deposito_mercantil",
+        "start": 57,
+        "end": 75
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1154,6 +1484,13 @@
     "code": "1A01047",
     "section": "1A",
     "prompt": "¿Cómo se denomina el derecho que permite al depositario conservar en su poder la cosa depositada hasta que se abone el completo pago de lo que se le deba por razón del depósito?",
+    "promptTerms": [
+      {
+        "term": "depositario",
+        "start": 44,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1179,6 +1516,18 @@
     "code": "1A01048",
     "section": "1A",
     "prompt": "En un contrato de depósito mercantil, ¿puede el depositario usar la cosa depositada mientras dure el contrato?",
+    "promptTerms": [
+      {
+        "term": "deposito_mercantil",
+        "start": 6,
+        "end": 36
+      },
+      {
+        "term": "depositario",
+        "start": 48,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1229,6 +1578,13 @@
     "code": "1A01050",
     "section": "1A",
     "prompt": "Si las mercancías depositadas en los locales de un almacenista-distribuidor se pierden o dañan por dolo o negligencia del mismo, ¿quién responde de los perjuicios ocasionados?",
+    "promptTerms": [
+      {
+        "term": "almacenista_distribuidor",
+        "start": 51,
+        "end": 75
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1279,6 +1635,18 @@
     "code": "1A01052",
     "section": "1A",
     "prompt": "En el contrato de depósito, ¿quién es el depositario?",
+    "promptTerms": [
+      {
+        "term": "deposito_mercantil",
+        "start": 6,
+        "end": 26
+      },
+      {
+        "term": "depositario",
+        "start": 41,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1354,6 +1722,18 @@
     "code": "1A01055",
     "section": "1A",
     "prompt": "En el contrato de renting, el arrendador…",
+    "promptTerms": [
+      {
+        "term": "renting",
+        "start": 6,
+        "end": 25
+      },
+      {
+        "term": "arrendador",
+        "start": 30,
+        "end": 40
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1379,6 +1759,18 @@
     "code": "1A01056",
     "section": "1A",
     "prompt": "Cuando una compraventa se documenta en escritura pública,…",
+    "promptTerms": [
+      {
+        "term": "compraventa",
+        "start": 11,
+        "end": 22
+      },
+      {
+        "term": "escritura_constitucion",
+        "start": 39,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1404,6 +1796,13 @@
     "code": "1A01057",
     "section": "1A",
     "prompt": "En un contrato de compraventa, salvo pacto en contrario, ¿quién debe pagar los gastos de transporte de la cosa para su entrega?",
+    "promptTerms": [
+      {
+        "term": "compraventa",
+        "start": 6,
+        "end": 29
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1454,6 +1853,13 @@
     "code": "1A01059",
     "section": "1A",
     "prompt": "Si, en un local arrendado por la empresa como garaje, el arrendador hace obras de conservación, ¿tiene derecho a incrementar la renta mensual?",
+    "promptTerms": [
+      {
+        "term": "arrendador",
+        "start": 57,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1529,6 +1935,13 @@
     "code": "1A01062",
     "section": "1A",
     "prompt": "En el caso de que el arrendador de un inmueble arrendado como oficina quiera venderlo…",
+    "promptTerms": [
+      {
+        "term": "arrendador",
+        "start": 21,
+        "end": 31
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1554,6 +1967,13 @@
     "code": "1A01063",
     "section": "1A",
     "prompt": "Una empresa de transporte tiene arrendado un local que utiliza, desde hace 8 años, para atención a sus clientes y recepción de mercancías. ¿Tiene algún derecho en el momento del vencimiento del contrato de arrendamiento?",
+    "promptTerms": [
+      {
+        "term": "arrendamiento",
+        "start": 194,
+        "end": 219
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1579,6 +1999,13 @@
     "code": "1A01064",
     "section": "1A",
     "prompt": "Una empresa de transportes alquila un local para uso de garaje, ¿qué fianza establece la norma que debe constituir?",
+    "promptTerms": [
+      {
+        "term": "fianza",
+        "start": 69,
+        "end": 75
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1604,6 +2031,23 @@
     "code": "1A01065",
     "section": "1A",
     "prompt": "Una empresa de transporte con forma jurídica de S.L. no debe actualizar la fianza constituida en el contrato de arrendamiento de sus oficinas hasta pasados…",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 48,
+        "end": 51
+      },
+      {
+        "term": "fianza",
+        "start": 75,
+        "end": 81
+      },
+      {
+        "term": "arrendamiento",
+        "start": 100,
+        "end": 125
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1654,6 +2098,13 @@
     "code": "1A01067",
     "section": "1A",
     "prompt": "En el contrato compraventa a plazos de unos vehículos debe constar obligatoriamente…",
+    "promptTerms": [
+      {
+        "term": "compraventa",
+        "start": 15,
+        "end": 26
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1879,6 +2330,18 @@
     "code": "1A01086",
     "section": "1A",
     "prompt": "En el contrato de arrendamiento de cosas, ¿qué caracteriza el uso y disfrute a que tiene derecho el arrendatario?",
+    "promptTerms": [
+      {
+        "term": "arrendamiento",
+        "start": 6,
+        "end": 40
+      },
+      {
+        "term": "arrendatario",
+        "start": 100,
+        "end": 112
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1904,6 +2367,13 @@
     "code": "1A01087",
     "section": "1A",
     "prompt": "¿Quiénes pueden pactar un contrato de arrendamiento de cosa?",
+    "promptTerms": [
+      {
+        "term": "arrendamiento",
+        "start": 26,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1979,6 +2449,13 @@
     "code": "1A01090",
     "section": "1A",
     "prompt": "Para comprar un vehículo a plazos, ¿una empresa de transporte debe formalizar por escrito el contrato de compraventa?",
+    "promptTerms": [
+      {
+        "term": "compraventa",
+        "start": 93,
+        "end": 116
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2004,6 +2481,13 @@
     "code": "1A01091",
     "section": "1A",
     "prompt": "¿Cuál de las siguientes no es una de las obligaciones del comitente en un contrato de comisión?",
+    "promptTerms": [
+      {
+        "term": "comision_mercantil",
+        "start": 74,
+        "end": 94
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2029,6 +2513,13 @@
     "code": "1A01092",
     "section": "1A",
     "prompt": "¿Cuál de las siguientes es una característica de un depósito mercantil?",
+    "promptTerms": [
+      {
+        "term": "deposito_mercantil",
+        "start": 52,
+        "end": 70
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2054,6 +2545,18 @@
     "code": "1A02001",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, ¿constituye la carta de porte un medio de prueba del contrato de transporte y de sus circunstancias?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 70,
+        "end": 84
+      },
+      {
+        "term": "contrato_transporte",
+        "start": 108,
+        "end": 130
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2079,6 +2582,18 @@
     "code": "1A02002",
     "section": "1A",
     "prompt": "¿Es la carta de porte el documento en que se materializa el contrato de transporte?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 7,
+        "end": 21
+      },
+      {
+        "term": "contrato_transporte",
+        "start": 60,
+        "end": 82
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2104,6 +2619,18 @@
     "code": "1A02003",
     "section": "1A",
     "prompt": "¿Es obligatorio suscribir la carta o declaración de porte para que nazca el contrato de transporte de mercancías por carretera?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 29,
+        "end": 57
+      },
+      {
+        "term": "contrato_transporte",
+        "start": 76,
+        "end": 112
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2129,6 +2656,13 @@
     "code": "1A02004",
     "section": "1A",
     "prompt": "¿Cómo debe identificarse el envío en una carta de porte correspondiente a un transporte nacional por carretera?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 41,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2155,6 +2689,18 @@
     "code": "1A02005",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, si un envío incluye mercancías peligrosas, ¿deberá especificarse en la carta de porte el peligro que estas suponen?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 75,
+        "end": 96
+      },
+      {
+        "term": "carta_porte",
+        "start": 126,
+        "end": 140
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2180,6 +2726,23 @@
     "code": "1A02006",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, ¿puede el porteador exigir, antes de hacerse cargo del envío, que el cargador le extienda una carta de porte?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 65,
+        "end": 74
+      },
+      {
+        "term": "cargador",
+        "start": 124,
+        "end": 132
+      },
+      {
+        "term": "carta_porte",
+        "start": 149,
+        "end": 163
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2205,6 +2768,18 @@
     "code": "1A02007",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, la carta de porte es el documento que acredita la existencia del contrato de transporte. ¿Afectará a la validez del contrato la irregularidad o pérdida de dicho documento?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 58,
+        "end": 72
+      },
+      {
+        "term": "contrato_transporte",
+        "start": 120,
+        "end": 142
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2230,6 +2805,13 @@
     "code": "1A02008",
     "section": "1A",
     "prompt": "De los siguientes datos, ¿cuáles forman parte de la carta de porte?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 52,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2255,6 +2837,13 @@
     "code": "1A02009",
     "section": "1A",
     "prompt": "¿Cómo se emitirá la carta de porte correspondiente a un transporte nacional de mercancías por carretera?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 20,
+        "end": 34
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2280,6 +2869,13 @@
     "code": "1A02010",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, ¿cómo se distribuyen los ejemplares de la carta de porte?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 97,
+        "end": 111
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2305,6 +2901,13 @@
     "code": "1A02011",
     "section": "1A",
     "prompt": "En un servicio de transporte en el que exista carta de porte firmada por las dos partes, ¿las controversias en torno al mismo se decidirán por ésta?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 46,
+        "end": 60
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2330,6 +2933,13 @@
     "code": "1A02012",
     "section": "1A",
     "prompt": "¿Cuándo debe emitirse carta de porte en un transporte nacional de mercancías por carretera?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 22,
+        "end": 36
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2355,6 +2965,13 @@
     "code": "1A02013",
     "section": "1A",
     "prompt": "¿Es válida la emisión de cartas de porte electrónicas para un transporte de mercancías por carretera?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 25,
+        "end": 40
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2380,6 +2997,18 @@
     "code": "1A02014",
     "section": "1A",
     "prompt": "¿Quién asume la responsabilidad de la ejecución íntegra en un supuesto de transporte sucesivo de mercancías por carretera de ámbito nacional documentado en una carta de porte?",
+    "promptTerms": [
+      {
+        "term": "transporte_sucesivo",
+        "start": 74,
+        "end": 93
+      },
+      {
+        "term": "carta_porte",
+        "start": 160,
+        "end": 174
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2405,6 +3034,18 @@
     "code": "1A02015",
     "section": "1A",
     "prompt": "¿Qué se considera transporte sucesivo en la Ley 15/2009, del contrato de transporte terrestre de mercancías?",
+    "promptTerms": [
+      {
+        "term": "transporte_sucesivo",
+        "start": 18,
+        "end": 37
+      },
+      {
+        "term": "ley_contrato_transporte",
+        "start": 44,
+        "end": 107
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2430,6 +3071,13 @@
     "code": "1A02016",
     "section": "1A",
     "prompt": "Según la normativa sobre contratación de transportes nacionales de mercancías por carretera, ¿qué se conoce como contrato de transporte multimodal?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 113,
+        "end": 135
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2455,6 +3103,18 @@
     "code": "1A02017",
     "section": "1A",
     "prompt": "Antes de iniciar la mudanza, el porteador…",
+    "promptTerms": [
+      {
+        "term": "mudanza",
+        "start": 20,
+        "end": 27
+      },
+      {
+        "term": "porteador",
+        "start": 32,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2480,6 +3140,13 @@
     "code": "1A02018",
     "section": "1A",
     "prompt": "Según la normativa sobre contratación de transportes nacionales de mercancías por carretera, ¿qué se conoce como contrato de transporte continuado?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 113,
+        "end": 135
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2505,6 +3172,13 @@
     "code": "1A02019",
     "section": "1A",
     "prompt": "Se habla de transporte sucesivo cuando varios transportistas se obligan a ejecutar sucesivos trayectos de un transporte…",
+    "promptTerms": [
+      {
+        "term": "transporte_sucesivo",
+        "start": 12,
+        "end": 31
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2530,6 +3204,13 @@
     "code": "1A02020",
     "section": "1A",
     "prompt": "¿Qué término se usa para referirse a la intervención en un único contrato de transporte de dos o más transportistas que ejecutan trayectos parciales del mismo?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 65,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2555,6 +3236,13 @@
     "code": "1A02021",
     "section": "1A",
     "prompt": "¿Entre quiénes se celebra el contrato de transporte de mercancías por carretera?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 29,
+        "end": 65
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2580,6 +3268,23 @@
     "code": "1A02022",
     "section": "1A",
     "prompt": "¿A quién se denomina porteador en un contrato de transporte de mercancías por carretera, según la Ley 15/2009?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 21,
+        "end": 30
+      },
+      {
+        "term": "contrato_transporte",
+        "start": 37,
+        "end": 73
+      },
+      {
+        "term": "ley_contrato_transporte",
+        "start": 98,
+        "end": 109
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2605,6 +3310,13 @@
     "code": "1A02023",
     "section": "1A",
     "prompt": "El término \"porteador\" es equivalente a:",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 12,
+        "end": 21
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2630,6 +3342,13 @@
     "code": "1A02024",
     "section": "1A",
     "prompt": "¿Pueden ser la misma persona cargador y destinatario?",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 29,
+        "end": 37
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2680,6 +3399,13 @@
     "code": "1A02026",
     "section": "1A",
     "prompt": "¿Por qué ley se rige el contrato de transporte terrestre de mercancías por carretera de carácter nacional?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 24,
+        "end": 70
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2705,6 +3431,18 @@
     "code": "1A02027",
     "section": "1A",
     "prompt": "¿Tiene validez el contrato de transporte suscrito por una empresa porteadora que carece de la autorización prevista en la Ley de Ordenación de los Transportes Terrestres?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 18,
+        "end": 40
+      },
+      {
+        "term": "lott",
+        "start": 122,
+        "end": 169
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2755,6 +3493,18 @@
     "code": "1A02029",
     "section": "1A",
     "prompt": "¿Qué regula la Ley 15/2009, relativa al contrato de transporte de mercancías?",
+    "promptTerms": [
+      {
+        "term": "ley_contrato_transporte",
+        "start": 15,
+        "end": 26
+      },
+      {
+        "term": "contrato_transporte",
+        "start": 40,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2780,6 +3530,18 @@
     "code": "1A02030",
     "section": "1A",
     "prompt": "¿Cuál de los siguientes servicios entra dentro del ámbito de aplicación de la Ley 15/2009, relativa al contrato de transporte terrestre de mercancías?",
+    "promptTerms": [
+      {
+        "term": "ley_contrato_transporte",
+        "start": 78,
+        "end": 89
+      },
+      {
+        "term": "contrato_transporte",
+        "start": 103,
+        "end": 149
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2831,6 +3593,23 @@
     "code": "1A02032",
     "section": "1A",
     "prompt": "¿A quién se denomina cargador en un contrato de transporte de mercancías por carretera, según la Ley 15/2009?",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 21,
+        "end": 29
+      },
+      {
+        "term": "contrato_transporte",
+        "start": 36,
+        "end": 72
+      },
+      {
+        "term": "ley_contrato_transporte",
+        "start": 97,
+        "end": 108
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2856,6 +3635,23 @@
     "code": "1A02033",
     "section": "1A",
     "prompt": "¿A quién se denomina expedidor en un contrato de transporte de mercancías por carretera, según la Ley 15/2009?",
+    "promptTerms": [
+      {
+        "term": "expedidor",
+        "start": 21,
+        "end": 30
+      },
+      {
+        "term": "contrato_transporte",
+        "start": 37,
+        "end": 73
+      },
+      {
+        "term": "ley_contrato_transporte",
+        "start": 98,
+        "end": 109
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2881,6 +3677,18 @@
     "code": "1A02034",
     "section": "1A",
     "prompt": "¿A qué se denomina \"envío\" en un contrato de transporte de mercancías por carretera, según la Ley 15/2009?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 33,
+        "end": 69
+      },
+      {
+        "term": "ley_contrato_transporte",
+        "start": 94,
+        "end": 105
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2906,6 +3714,18 @@
     "code": "1A02035",
     "section": "1A",
     "prompt": "¿A qué se denomina bulto en un contrato de transporte de mercancías por carretera, según la Ley 15/2009?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 31,
+        "end": 67
+      },
+      {
+        "term": "ley_contrato_transporte",
+        "start": 92,
+        "end": 103
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2931,6 +3751,13 @@
     "code": "1A02036",
     "section": "1A",
     "prompt": "La Ley 15/2009, del contrato de transporte terrestre de mercancías, se aplica a:",
+    "promptTerms": [
+      {
+        "term": "ley_contrato_transporte",
+        "start": 3,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2956,6 +3783,23 @@
     "code": "1A02037",
     "section": "1A",
     "prompt": "Un cargador y un porteador acuerdan la realización de diez expediciones sucesivas por carretera entre dos puntos del territorio nacional. ¿Debe haber en este caso un contrato de transporte escrito?",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 3,
+        "end": 11
+      },
+      {
+        "term": "porteador",
+        "start": 17,
+        "end": 26
+      },
+      {
+        "term": "contrato_transporte",
+        "start": 166,
+        "end": 188
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3006,6 +3850,23 @@
     "code": "1A02039",
     "section": "1A",
     "prompt": "En un contrato de transporte de alimentos, ¿pueden considerarse idénticas o sinónimas las denominaciones de cargador y remitente?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 6,
+        "end": 28
+      },
+      {
+        "term": "cargador",
+        "start": 108,
+        "end": 116
+      },
+      {
+        "term": "remitente",
+        "start": 119,
+        "end": 128
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3031,6 +3892,13 @@
     "code": "1A02040",
     "section": "1A",
     "prompt": "En el transporte de mercancías por carretera, ¿destinatario y consignatario son términos sinónimos?",
+    "promptTerms": [
+      {
+        "term": "consignatario",
+        "start": 62,
+        "end": 75
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3132,6 +4000,18 @@
     "code": "1A02044",
     "section": "1A",
     "prompt": "En un contrato de transporte nacional de mercancías por carretera, cuando exista controversia sobre su contenido o sobre cualquier aspecto de su cumplimiento, no existiendo carta de porte, ¿qué normas deberán aplicarse?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 6,
+        "end": 28
+      },
+      {
+        "term": "carta_porte",
+        "start": 173,
+        "end": 187
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3157,6 +4037,18 @@
     "code": "1A02045",
     "section": "1A",
     "prompt": "Si no existe pacto previo entre cargador y porteador respecto al itinerario del transporte, ¿por qué itinerario deberá conducir el vehículo el porteador en un transporte nacional de mercancías por carretera?",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 32,
+        "end": 40
+      },
+      {
+        "term": "porteador",
+        "start": 43,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3182,6 +4074,23 @@
     "code": "1A02046",
     "section": "1A",
     "prompt": "Si al realizar un transporte nacional de mercancías por carretera, el porteador no encuentra al consignatario en el domicilio indicado por el cargador, ¿cómo deberá proceder?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 70,
+        "end": 79
+      },
+      {
+        "term": "consignatario",
+        "start": 96,
+        "end": 109
+      },
+      {
+        "term": "cargador",
+        "start": 142,
+        "end": 150
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3357,6 +4266,18 @@
     "code": "1A02053",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, cuando el cargador solo entregue al porteador una parte del envío convenido, sin perjuicio del pago del transporte de esa parte, ¿con cuánto deberá indemnizarlo?",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 65,
+        "end": 73
+      },
+      {
+        "term": "porteador",
+        "start": 91,
+        "end": 100
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3382,6 +4303,13 @@
     "code": "1A02054",
     "section": "1A",
     "prompt": "En un transporte nacional por carretera de maquinaria industrial pesada, ¿quién es responsable de los daños ocasionados como consecuencia de las deficiencias que se produzcan en las operaciones de desestiba y descarga de un envío de mercancías?",
+    "promptTerms": [
+      {
+        "term": "desestiba",
+        "start": 197,
+        "end": 206
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3482,6 +4410,23 @@
     "code": "1A02058",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, en el caso de rehusar el consignatario el envío, si el porteador recibe instrucciones del cargador para hacer un traslado de la mercancía a otro municipio diferente del inicial, ¿tiene obligación de obedecer dichas órdenes?",
+    "promptTerms": [
+      {
+        "term": "consignatario",
+        "start": 80,
+        "end": 93
+      },
+      {
+        "term": "porteador",
+        "start": 110,
+        "end": 119
+      },
+      {
+        "term": "cargador",
+        "start": 145,
+        "end": 153
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3507,6 +4452,23 @@
     "code": "1A02059",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, ¿se entiende por derecho de disposición la facultad del cargador de modificar algunos aspectos del contrato de transporte después de su celebración?",
+    "promptTerms": [
+      {
+        "term": "derecho_disposicion",
+        "start": 72,
+        "end": 94
+      },
+      {
+        "term": "cargador",
+        "start": 111,
+        "end": 119
+      },
+      {
+        "term": "contrato_transporte",
+        "start": 154,
+        "end": 176
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3532,6 +4494,13 @@
     "code": "1A02060",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, el porteador que no haya sido informado de la peligrosidad de las mercancías, ¿qué podrá hacer con ellas?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 58,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3608,6 +4577,13 @@
     "code": "1A02063",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, el porteador que se haya comprometido a efectuar un transporte, ¿podrá rechazar una parte de la carga?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 58,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3633,6 +4609,28 @@
     "code": "1A02064",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, en caso de rehusar el consignatario las mercancías transportadas en régimen de porte debido, ¿cómo puede el porteador cobrar los portes una vez solicitadas instrucciones al remitente?",
+    "promptTerms": [
+      {
+        "term": "consignatario",
+        "start": 77,
+        "end": 90
+      },
+      {
+        "term": "porteador",
+        "start": 163,
+        "end": 172
+      },
+      {
+        "term": "portes",
+        "start": 184,
+        "end": 190
+      },
+      {
+        "term": "remitente",
+        "start": 228,
+        "end": 237
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3659,6 +4657,18 @@
     "code": "1A02065",
     "section": "1A",
     "prompt": "En el transporte nacional por carretera, ¿cuándo podrá el porteador exigir del remitente la verificación del peso de las mercancías a transportar?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 58,
+        "end": 67
+      },
+      {
+        "term": "remitente",
+        "start": 79,
+        "end": 88
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3809,6 +4819,18 @@
     "code": "1A02071",
     "section": "1A",
     "prompt": "En los servicios de paquetería, ¿por cuenta de quién serán las operaciones de colocación, estiba y desestiba de la mercancía?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 90,
+        "end": 96
+      },
+      {
+        "term": "desestiba",
+        "start": 99,
+        "end": 108
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3884,6 +4906,13 @@
     "code": "1A02074",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, si el consignatario no se encuentra en el punto de destino para hacerse cargo de la mercancía transportada, ¿qué deberá hacer el transportista?",
+    "promptTerms": [
+      {
+        "term": "consignatario",
+        "start": 61,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3909,6 +4938,13 @@
     "code": "1A02075",
     "section": "1A",
     "prompt": "¿A quién corresponderá el pago de la prima de reembolso en un transporte nacional de mercancías por carretera cuando este se efectúa a portes debidos?",
+    "promptTerms": [
+      {
+        "term": "portes",
+        "start": 135,
+        "end": 141
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3959,6 +4995,18 @@
     "code": "1A02077",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, salvo pacto en contrario, los soportes utilizados para el transporte de mercancías aportados por el cargador o el expedidor:",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 155,
+        "end": 163
+      },
+      {
+        "term": "expedidor",
+        "start": 169,
+        "end": 178
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3984,6 +5032,18 @@
     "code": "1A02078",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, cuando el porteador ponga a disposición el vehículo para su carga y el cargador no le entregue la mercancía para su transporte, ¿con cuánto deberá indemnizarlo?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 65,
+        "end": 74
+      },
+      {
+        "term": "cargador",
+        "start": 126,
+        "end": 134
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4009,6 +5069,13 @@
     "code": "1A02079",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, el porteador podrá rechazar:",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 58,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4034,6 +5101,13 @@
     "code": "1A02080",
     "section": "1A",
     "prompt": "Si, por tener sospechas fundadas de falsedad en la declaración del contenido de un bulto, el porteador determina su apertura ante notario y sus sospechas resultan ser ciertas, ¿quién correrá con los gastos ocasionados por las operaciones de registro?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 93,
+        "end": 102
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4059,6 +5133,13 @@
     "code": "1A02081",
     "section": "1A",
     "prompt": "Cuando en un envío sea necesaria una precisa identificación del consignatario o del lugar de entrega, ¿quién debe proceder al etiquetado de los bultos?",
+    "promptTerms": [
+      {
+        "term": "consignatario",
+        "start": 64,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4084,6 +5165,18 @@
     "code": "1A02082",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, en los servicios de paquetería ¿por cuenta de quién son las operaciones de estiba y desestiba?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 130,
+        "end": 136
+      },
+      {
+        "term": "desestiba",
+        "start": 139,
+        "end": 148
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4134,6 +5227,13 @@
     "code": "1A02084",
     "section": "1A",
     "prompt": "¿De qué plazo se dispone para realizar la carga de un envío nacional a bordo de un vehículo de transporte por carretera, desde su puesta a disposición por el porteador?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 158,
+        "end": 167
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4159,6 +5259,13 @@
     "code": "1A02085",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, en el caso de no indicarse por parte del cargador los horarios de carga existentes en el lugar donde esta debe realizarse, cuando el plazo establecido a tal fin no hubiera transcurrido completamente a las 18 horas, ¿hasta qué hora se suspenderá su cómputo?",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 96,
+        "end": 104
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4184,6 +5291,13 @@
     "code": "1A02086",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, si un cargador incumple el plazo determinado para realizar la carga de un envío, ¿qué responsabilidad se derivará?",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 61,
+        "end": 69
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4209,6 +5323,13 @@
     "code": "1A02087",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, si un cargador incumple el plazo determinado para realizar la carga de un envío y no existe pacto respecto a la cantidad a cobrar por paralización, ¿qué cantidad podrá cobrar el transportista?",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 61,
+        "end": 69
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4234,6 +5355,13 @@
     "code": "1A02088",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, ¿puede el porteador cambiar la ruta que se pactó para realizar el transporte?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 65,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4259,6 +5387,18 @@
     "code": "1A02089",
     "section": "1A",
     "prompt": "¿Qué ocurrirá en caso de no haber acuerdo entre cargador y porteador, en un transporte nacional de mercancías, sobre la longitud del itinerario?",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 48,
+        "end": 56
+      },
+      {
+        "term": "porteador",
+        "start": 59,
+        "end": 68
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4309,6 +5449,13 @@
     "code": "1A02091",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, ¿de qué responderá el porteador?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 77,
+        "end": 86
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4334,6 +5481,13 @@
     "code": "1A02092",
     "section": "1A",
     "prompt": "¿De qué plazo dispone el consignatario para la descarga de un envío, en un transporte nacional de mercancías por carretera, salvo pacto de las partes en contrario?",
+    "promptTerms": [
+      {
+        "term": "consignatario",
+        "start": 25,
+        "end": 38
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4359,6 +5513,13 @@
     "code": "1A02093",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, en ausencia de precisión por parte del cargador sobre los horarios de descarga del lugar en que esta deba realizarse, cuando el plazo establecido a tal fin no hubiera transcurrido completamente a las 18 horas, su cómputo se suspenderá hasta:",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 94,
+        "end": 102
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4409,6 +5570,18 @@
     "code": "1A02095",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, ¿cuándo deberá el porteador poner el vehículo a disposición del cargador si no se pacta nada respecto a la hora?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 73,
+        "end": 82
+      },
+      {
+        "term": "cargador",
+        "start": 119,
+        "end": 127
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4434,6 +5607,13 @@
     "code": "1A02096",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, ¿cuándo comienza la responsabilidad del porteador sobre la mercancía transportada?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 95,
+        "end": 104
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4459,6 +5639,13 @@
     "code": "1A02097",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, ¿a qué se llama derecho de disposición sobre la mercancía?",
+    "promptTerms": [
+      {
+        "term": "derecho_disposicion",
+        "start": 71,
+        "end": 93
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4484,6 +5671,18 @@
     "code": "1A02098",
     "section": "1A",
     "prompt": "Cuando no se pueda realizar la entrega de un envío por no hallarse el destinatario en el domicilio indicado en la carta de porte, ¿qué debe hacer el porteador?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 114,
+        "end": 128
+      },
+      {
+        "term": "porteador",
+        "start": 149,
+        "end": 158
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4534,6 +5733,13 @@
     "code": "1A02100",
     "section": "1A",
     "prompt": "¿Cuándo se inicia la responsabilidad del porteador respecto de las mercancías en un transporte nacional por carretera?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 41,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4584,6 +5790,13 @@
     "code": "1A02102",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, en el caso de deudas de un consignatario con un transportista, este podrá depositar la mercancía y pedir su venta:",
+    "promptTerms": [
+      {
+        "term": "consignatario",
+        "start": 82,
+        "end": 95
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4609,6 +5822,13 @@
     "code": "1A02103",
     "section": "1A",
     "prompt": "En el caso de un transporte nacional de paquetería en el que no se haya realizado declaración de valor, el porteador que haya optado por descargar la mercancía ante la imposibilidad de entrega podrá entender abandonado el correspondiente envío si, desde la fecha en que por primera vez intentó su entrega al destinatario, no ha recibido instrucciones de quién tenga poder de disposición sobre ella y han transcurrido:",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 107,
+        "end": 116
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4659,6 +5879,18 @@
     "code": "1A02105",
     "section": "1A",
     "prompt": "¿A qué queda obligado el porteador en un contrato de transporte terrestre de mercancías?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 25,
+        "end": 34
+      },
+      {
+        "term": "contrato_transporte",
+        "start": 41,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4684,6 +5916,18 @@
     "code": "1A02106",
     "section": "1A",
     "prompt": "¿A qué está obligado el porteador, por lo que se refiere a la entrega de las mercancías, en un contrato de transporte nacional por carretera?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 24,
+        "end": 33
+      },
+      {
+        "term": "contrato_transporte",
+        "start": 95,
+        "end": 117
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4709,6 +5953,18 @@
     "code": "1A02107",
     "section": "1A",
     "prompt": "¿Se puede pagar un transporte de mercancías por carretera de ámbito nacional, contratado a portes pagados, mediante una letra de cambio con fecha de vencimiento posterior a la realización del servicio?",
+    "promptTerms": [
+      {
+        "term": "portes",
+        "start": 91,
+        "end": 97
+      },
+      {
+        "term": "letra_cambio",
+        "start": 120,
+        "end": 135
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4734,6 +5990,13 @@
     "code": "1A02108",
     "section": "1A",
     "prompt": "En el transporte nacional por carretera, si la mercancía se transporta a portes debidos y el destinatario no paga:",
+    "promptTerms": [
+      {
+        "term": "portes",
+        "start": 73,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4759,6 +6022,13 @@
     "code": "1A02109",
     "section": "1A",
     "prompt": "¿El precio es un elemento esencial del contrato de transporte?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 39,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4784,6 +6054,13 @@
     "code": "1A02110",
     "section": "1A",
     "prompt": "¿Tiene derecho el transportista de mercancías por carretera a percibir, además de los portes, alguna otra cantidad?",
+    "promptTerms": [
+      {
+        "term": "portes",
+        "start": 86,
+        "end": 92
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4809,6 +6086,13 @@
     "code": "1A02111",
     "section": "1A",
     "prompt": "Cuando en un contrato de transporte nacional de mercancías por carretera no exista pacto previo entre las partes, ¿a quién corresponderá la obligación del pago del precio del transporte y demás gastos accesorios?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 13,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4834,6 +6118,13 @@
     "code": "1A02112",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera concertado a portes pagados, ¿cuándo se podrá exigir el pago del precio del transporte?",
+    "promptTerms": [
+      {
+        "term": "portes",
+        "start": 67,
+        "end": 73
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4909,6 +6200,13 @@
     "code": "1A02115",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, ¿cuándo incurre en mora el obligado al pago del transporte?",
+    "promptTerms": [
+      {
+        "term": "mora",
+        "start": 74,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4959,6 +6257,13 @@
     "code": "1A02117",
     "section": "1A",
     "prompt": "Si, llegadas las mercancías a destino, el obligado no pagase el precio, el porteador podrá:",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 75,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4984,6 +6289,13 @@
     "code": "1A02118",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, si el porteador, debido a fuerza mayor, se ve obligado a variar la ruta pactada, ¿qué ocurrirá con el aumento del precio del porte si la variación supusiera un incremento de costes para él?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 61,
+        "end": 70
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5009,6 +6321,13 @@
     "code": "1A02119",
     "section": "1A",
     "prompt": "¿A quién corresponderá el pago de la prima de reembolso en un transporte nacional de mercancías por carretera cuando este se efectúa a portes debidos?",
+    "promptTerms": [
+      {
+        "term": "portes",
+        "start": 135,
+        "end": 141
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5034,6 +6353,18 @@
     "code": "1A02120",
     "section": "1A",
     "prompt": "En el transporte nacional por carretera, en caso de envíos en lo que ha pactado una entrega contra reembolso, el porteador que entregue la mercancía sin cobrar la cantidad pactada:",
+    "promptTerms": [
+      {
+        "term": "entrega_contra_reembolso",
+        "start": 84,
+        "end": 108
+      },
+      {
+        "term": "porteador",
+        "start": 113,
+        "end": 122
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5134,6 +6465,13 @@
     "code": "1A02124",
     "section": "1A",
     "prompt": "Según la normativa, el contrato de mudanza es el que…",
+    "promptTerms": [
+      {
+        "term": "mudanza",
+        "start": 35,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5159,6 +6497,18 @@
     "code": "1A02125",
     "section": "1A",
     "prompt": "En el contrato de mudanza, ¿es necesario que el cargador entregue previamente un inventario de los bienes que se van a trasladar?",
+    "promptTerms": [
+      {
+        "term": "mudanza",
+        "start": 18,
+        "end": 25
+      },
+      {
+        "term": "cargador",
+        "start": 48,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5184,6 +6534,18 @@
     "code": "1A02126",
     "section": "1A",
     "prompt": "En el contrato de mudanza, salvo pacto en contrario, el porteador está obligado a…",
+    "promptTerms": [
+      {
+        "term": "mudanza",
+        "start": 18,
+        "end": 25
+      },
+      {
+        "term": "porteador",
+        "start": 56,
+        "end": 65
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5259,6 +6621,13 @@
     "code": "1A02129",
     "section": "1A",
     "prompt": "En un transporte de mercancías por carretera ¿qué es la entrega contra reembolso?",
+    "promptTerms": [
+      {
+        "term": "entrega_contra_reembolso",
+        "start": 56,
+        "end": 80
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5309,6 +6678,13 @@
     "code": "1A02131",
     "section": "1A",
     "prompt": "Cuando el porteador en un transporte de mercancías cobra una prima de reembolso, ¿qué debe hacer con la cantidad cobrada?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 10,
+        "end": 19
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5334,6 +6710,18 @@
     "code": "1A02132",
     "section": "1A",
     "prompt": "Si, al intentar realizar la entrega de un envío, el destinatario se niega a efectuar la descarga de las mercancías, ¿qué puede hacer el porteador si no recibe instrucciones, al respecto, por parte del cargador?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 136,
+        "end": 145
+      },
+      {
+        "term": "cargador",
+        "start": 201,
+        "end": 209
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5359,6 +6747,18 @@
     "code": "1A02133",
     "section": "1A",
     "prompt": "¿Cuándo se extingue el derecho de disposición del cargador sobre las mercancías en un transporte por carretera de las mismas?",
+    "promptTerms": [
+      {
+        "term": "derecho_disposicion",
+        "start": 23,
+        "end": 45
+      },
+      {
+        "term": "cargador",
+        "start": 50,
+        "end": 58
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5384,6 +6784,18 @@
     "code": "1A02134",
     "section": "1A",
     "prompt": "Uno de los límites del derecho de disposición del cargador sobre el transporte de mercancías contratado por él es que…",
+    "promptTerms": [
+      {
+        "term": "derecho_disposicion",
+        "start": 23,
+        "end": 45
+      },
+      {
+        "term": "cargador",
+        "start": 50,
+        "end": 58
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5409,6 +6821,18 @@
     "code": "1A02135",
     "section": "1A",
     "prompt": "Uno de los límites del derecho de disposición del cargador sobre el transporte de mercancías contratado por él es …",
+    "promptTerms": [
+      {
+        "term": "derecho_disposicion",
+        "start": 23,
+        "end": 45
+      },
+      {
+        "term": "cargador",
+        "start": 50,
+        "end": 58
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5434,6 +6858,18 @@
     "code": "1A02136",
     "section": "1A",
     "prompt": "Cuando el cargador ejercite el derecho de disposición, debe cumplir la condición de…",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 10,
+        "end": 18
+      },
+      {
+        "term": "derecho_disposicion",
+        "start": 31,
+        "end": 53
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5509,6 +6945,13 @@
     "code": "1A02139",
     "section": "1A",
     "prompt": "En la ejecución de un contrato de transporte de mercancías en el que no hay pactado el itinerario, ¿cuál se considera más adecuado por defecto?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 22,
+        "end": 58
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5534,6 +6977,13 @@
     "code": "1A02140",
     "section": "1A",
     "prompt": "Si se ha pactado una ruta para realizar un transporte de mercancías y el porteador no la sigue, ¿qué responsabilidad tiene si estas sufren daños?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 73,
+        "end": 82
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5559,6 +7009,13 @@
     "code": "1A02141",
     "section": "1A",
     "prompt": "En caso de que un transporte nacional de mercancías no pueda llevarse a cabo, si el porteador hubiera solicitado instrucciones, ¿cuándo podría considerar que estas no se han dado?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 84,
+        "end": 93
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5584,6 +7041,13 @@
     "code": "1A02142",
     "section": "1A",
     "prompt": "¿Tiene alguna limitación el derecho de disposición del destinatario respecto de un transporte de mercancías por carretera?",
+    "promptTerms": [
+      {
+        "term": "derecho_disposicion",
+        "start": 28,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5609,6 +7073,13 @@
     "code": "1A02143",
     "section": "1A",
     "prompt": "Si en el momento de la entrega de las mercancías transportadas no hay acuerdo sobre su estado entre el porteador y el destinatario, ¿qué pueden hacer?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 103,
+        "end": 112
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5659,6 +7130,18 @@
     "code": "1A02145",
     "section": "1A",
     "prompt": "Cuando la ejecución de un contrato de transporte de mercancías no la lleva a cabo el porteador contratado directamente sino que se hace a través de un colaborador, ¿contra quién dirigirá las reservas por el estado de la mercancía el destinatario?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 26,
+        "end": 62
+      },
+      {
+        "term": "porteador",
+        "start": 85,
+        "end": 94
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5734,6 +7217,13 @@
     "code": "1A02148",
     "section": "1A",
     "prompt": "En un transporte de mercancías por carretera, ante la imposibilidad de entrega, ¿qué tiempo tiene que esperar el porteador antes de realizar alguna acción?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 113,
+        "end": 122
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5759,6 +7249,18 @@
     "code": "1A02149",
     "section": "1A",
     "prompt": "En un transporte de mercancías por carretera, ante la imposibilidad de entrega al destinatario, ¿puede el porteador solicitar la enajenación de las mismas sin esperar instrucciones del cargador?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 106,
+        "end": 115
+      },
+      {
+        "term": "cargador",
+        "start": 185,
+        "end": 193
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5784,6 +7286,18 @@
     "code": "1A02150",
     "section": "1A",
     "prompt": "En un transporte de mercancías por carretera, ante la imposibilidad de entrega, si no recibe instrucciones del cargador, ¿qué opción da la normativa al porteador?",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 111,
+        "end": 119
+      },
+      {
+        "term": "porteador",
+        "start": 152,
+        "end": 161
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5809,6 +7323,23 @@
     "code": "1A02151",
     "section": "1A",
     "prompt": "Si, en relación con la ejecución de un contrato de transporte de mercancías, el porteador no presenta el vehículo para su carga, ¿qué puede hacer el cargador?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 39,
+        "end": 75
+      },
+      {
+        "term": "porteador",
+        "start": 80,
+        "end": 89
+      },
+      {
+        "term": "cargador",
+        "start": 149,
+        "end": 157
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5834,6 +7365,13 @@
     "code": "1A02152",
     "section": "1A",
     "prompt": "Cuando un mismo transporte de mercancías por carretera esté compuesto por varios envíos, ¿cuántas cartas de porte deben emitirse?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 98,
+        "end": 113
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5859,6 +7397,13 @@
     "code": "1A02153",
     "section": "1A",
     "prompt": "Si se contrata el transporte de varios envíos simultáneamente en varios vehículos, ¿cuántas cartas de porte deben emitirse?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 92,
+        "end": 107
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5884,6 +7429,13 @@
     "code": "1A02154",
     "section": "1A",
     "prompt": "¿Tiene validez una carta de porte en la que no se indica la cantidad de mercancía transportada?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 19,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5909,6 +7461,13 @@
     "code": "1A02155",
     "section": "1A",
     "prompt": "¿Qué ocurre si el transportista se niega a firmar la carta de porte?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 53,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5934,6 +7493,18 @@
     "code": "1A02156",
     "section": "1A",
     "prompt": "¿Puede el cargador exigir al porteador un depósito o garantía respecto de los soportes utilizados para el transporte de mercancías?",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 10,
+        "end": 18
+      },
+      {
+        "term": "porteador",
+        "start": 29,
+        "end": 38
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5959,6 +7530,13 @@
     "code": "1A02157",
     "section": "1A",
     "prompt": "Según la normativa, en relación con la ejecución de un transporte de mercancías, ¿cuándo debe asumir el porteador expresamente la realización de las operaciones de carga?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 104,
+        "end": 113
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5984,6 +7562,13 @@
     "code": "1A02158",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, cuando las operaciones de carga sean por cuenta del porteador, ¿quién es el responsable de los daños de la mercancías durante las mismas?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 107,
+        "end": 116
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6009,6 +7594,13 @@
     "code": "1A02159",
     "section": "1A",
     "prompt": "¿Cuándo puede pedir el porteador una indemnización por paralización?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 23,
+        "end": 32
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6059,6 +7651,18 @@
     "code": "1A02161",
     "section": "1A",
     "prompt": "Según determinan las condiciones generales de contratación del transporte de mercancías por carretera, ¿cuándo se entiende que las ha recibo el porteador cuando este sea el responsable de la carga y estiba de las mismas?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 144,
+        "end": 153
+      },
+      {
+        "term": "estiba",
+        "start": 199,
+        "end": 205
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6084,6 +7688,13 @@
     "code": "1A02162",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, ¿cómo debe efectuar el transportista un registro de los bultos si sospecha falsedad en la declaración del cargador?",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 161,
+        "end": 169
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6134,6 +7745,13 @@
     "code": "1A02164",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, ¿qué condiciones deben cumplirse para que el porteador sea responsable de las operaciones de carga?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 100,
+        "end": 109
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6159,6 +7777,13 @@
     "code": "1A02165",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, ¿qué condiciones deben cumplirse para que el porteador sea responsable de las operaciones de descarga?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 100,
+        "end": 109
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6184,6 +7809,13 @@
     "code": "1A02166",
     "section": "1A",
     "prompt": "Cuando el porteador lleve a cabo, en un transporte de mercancías por carretera, las operaciones de carga…",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 10,
+        "end": 19
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6209,6 +7841,13 @@
     "code": "1A02167",
     "section": "1A",
     "prompt": "Cuando el porteador lleve a cabo, en un transporte de mercancías por carretera, las operaciones de descarga…",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 10,
+        "end": 19
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6259,6 +7898,13 @@
     "code": "1A02169",
     "section": "1A",
     "prompt": "¿En qué caso se entiende como precio de un transporte de mercancías por carretera el que resulte usual para el tipo de servicio en el momento y lugar en el que el porteador haya de recibir las mercancías?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 163,
+        "end": 172
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6359,6 +8005,18 @@
     "code": "1A02173",
     "section": "1A",
     "prompt": "La mercancía que el cargador entrega en un único acto al porteador para su transporte y entrega a un único destinatario se denomina:",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 20,
+        "end": 28
+      },
+      {
+        "term": "porteador",
+        "start": 57,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6384,6 +8042,23 @@
     "code": "1A02174",
     "section": "1A",
     "prompt": "En un contrato de transportes de mercancías, ¿cómo se documentan las instrucciones del cargador al porteador en base a su derecho de disposición?",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 87,
+        "end": 95
+      },
+      {
+        "term": "porteador",
+        "start": 99,
+        "end": 108
+      },
+      {
+        "term": "derecho_disposicion",
+        "start": 122,
+        "end": 144
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6409,6 +8084,18 @@
     "code": "1A02175",
     "section": "1A",
     "prompt": "En un contrato de transporte de mercancías, ¿cómo debe reflejarse la cantidad recibida por el porteador por la realización de las operaciones de carga?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 6,
+        "end": 42
+      },
+      {
+        "term": "porteador",
+        "start": 94,
+        "end": 103
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6434,6 +8121,18 @@
     "code": "1A02176",
     "section": "1A",
     "prompt": "En un contrato de transporte de mercancías, en caso de daños en las mismas, ¿quién es el responsable de los mismos si la carga la hizo el porteador?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 6,
+        "end": 42
+      },
+      {
+        "term": "porteador",
+        "start": 138,
+        "end": 147
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6459,6 +8158,18 @@
     "code": "1A03001",
     "section": "1A",
     "prompt": "¿A qué órgano se solicita la ejecución de los laudos dictados por las Juntas Arbitrales del Transporte?",
+    "promptTerms": [
+      {
+        "term": "laudo",
+        "start": 46,
+        "end": 52
+      },
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 70,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6484,6 +8195,13 @@
     "code": "1A03002",
     "section": "1A",
     "prompt": "¿A quién incumbe la carga de la prueba, en un contrato de transporte nacional de mercancías por carretera, en el supuesto de circunstancias inevitables que originen la pérdida o avería de la mercancía o el retraso en la entrega?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 46,
+        "end": 68
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6509,6 +8227,18 @@
     "code": "1A03003",
     "section": "1A",
     "prompt": "¿A quién se debe solicitar la ejecución de los laudos dictados en España por las Juntas Arbitrales de Transporte?",
+    "promptTerms": [
+      {
+        "term": "laudo",
+        "start": 47,
+        "end": 53
+      },
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 81,
+        "end": 112
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6534,6 +8264,13 @@
     "code": "1A03004",
     "section": "1A",
     "prompt": "¿Cómo es el procedimiento que la normativa establece para el funcionamiento de las Juntas Arbitrales de Transportes?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 83,
+        "end": 100
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6585,6 +8322,13 @@
     "code": "1A03006",
     "section": "1A",
     "prompt": "¿Cómo se insta la actuación de las Juntas Arbitrales?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 35,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6610,6 +8354,13 @@
     "code": "1A03007",
     "section": "1A",
     "prompt": "¿Cuál es el plazo máximo del que disponen las Juntas Arbitrales del transporte para adoptar las resoluciones sobre la procedencia de la constitución del depósito y de la enajenación de las mercancías?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 46,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6635,6 +8386,18 @@
     "code": "1A03008",
     "section": "1A",
     "prompt": "¿Cuál es la composición de las Juntas Arbitrales de Transporte según la LOTT (Ley de Ordenación de los Transportes Terrestres)?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 31,
+        "end": 62
+      },
+      {
+        "term": "lott",
+        "start": 72,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6660,6 +8423,13 @@
     "code": "1A03009",
     "section": "1A",
     "prompt": "¿Cuál es la composición de las Juntas Arbitrales de transporte?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 31,
+        "end": 62
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6685,6 +8455,13 @@
     "code": "1A03010",
     "section": "1A",
     "prompt": "Una vez presentada la reclamación ante la Junta Arbitral, ¿cuál es la primera acción que esta lleva a cabo?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 42,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6710,6 +8487,13 @@
     "code": "1A03011",
     "section": "1A",
     "prompt": "¿Cuándo prescribe la posibilidad de reclamar o ejercitar una acción ante las Juntas Arbitrales de Transporte?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 77,
+        "end": 108
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6760,6 +8544,13 @@
     "code": "1A03013",
     "section": "1A",
     "prompt": "¿De qué es responsable el porteador en un transporte de mercancías por carretera?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 26,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6810,6 +8601,13 @@
     "code": "1A03015",
     "section": "1A",
     "prompt": "¿En qué caso puede el Presidente de la Junta Arbitral decidir que se prescinda de la vista oral?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 39,
+        "end": 53
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6835,6 +8633,18 @@
     "code": "1A03016",
     "section": "1A",
     "prompt": "¿En qué plazo habrá de ejercitarse la acción de anulación del laudo de una Junta Arbitral?",
+    "promptTerms": [
+      {
+        "term": "laudo",
+        "start": 62,
+        "end": 67
+      },
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 75,
+        "end": 89
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6860,6 +8670,18 @@
     "code": "1A03017",
     "section": "1A",
     "prompt": "¿En que plazo prescriben las acciones de indemnización por daños en las mercancías ocurridos durante el desarrollo de un contrato de transporte por carretera cuando se deriven de una actuación dolosa del porteador?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 121,
+        "end": 143
+      },
+      {
+        "term": "porteador",
+        "start": 204,
+        "end": 213
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6885,6 +8707,18 @@
     "code": "1A03018",
     "section": "1A",
     "prompt": "¿En qué supuestos una controversia relacionada con el incumplimiento de un contrato de transporte terrestre nacional habrá de ser sometida a la Junta Arbitral si lo pide una de las partes?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 75,
+        "end": 97
+      },
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 144,
+        "end": 158
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6910,6 +8744,13 @@
     "code": "1A03019",
     "section": "1A",
     "prompt": "¿Es responsable el porteador de los daños causados a la mercancía durante su transporte?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 19,
+        "end": 28
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6935,6 +8776,13 @@
     "code": "1A03021",
     "section": "1A",
     "prompt": "¿Puede decidir una Junta Arbitral de Transportes sobre una materia laboral de una empresa de transportes?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 19,
+        "end": 48
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6960,6 +8808,13 @@
     "code": "1A03022",
     "section": "1A",
     "prompt": "¿Qué debe contener el escrito de reclamación ante una Junta Arbitral?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 54,
+        "end": 68
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6985,6 +8840,13 @@
     "code": "1A03024",
     "section": "1A",
     "prompt": "¿Qué efectos tendrán las decisiones de las Juntas Arbitrales?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 43,
+        "end": 60
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7010,6 +8872,13 @@
     "code": "1A03025",
     "section": "1A",
     "prompt": "¿Qué hace falta para comparecer ante la Junta Arbitral de Transporte?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 40,
+        "end": 68
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7035,6 +8904,18 @@
     "code": "1A03026",
     "section": "1A",
     "prompt": "¿Qué organismos o instituciones contempla la LOTT para intentar el cobro de portes impagados?",
+    "promptTerms": [
+      {
+        "term": "lott",
+        "start": 45,
+        "end": 49
+      },
+      {
+        "term": "portes",
+        "start": 76,
+        "end": 82
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7060,6 +8941,13 @@
     "code": "1A03027",
     "section": "1A",
     "prompt": "¿Qué prevé la normativa que puede hacer una empresa de transportes si tiene dudas sobre la cuantía o las condiciones de los portes a facturar por un servicio concreto?",
+    "promptTerms": [
+      {
+        "term": "portes",
+        "start": 124,
+        "end": 130
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7085,6 +8973,13 @@
     "code": "1A03028",
     "section": "1A",
     "prompt": "¿Se puede denegar la petición de depósito de mercancías u objetos ante una Junta Arbitral?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 75,
+        "end": 89
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7110,6 +9005,13 @@
     "code": "1A03029",
     "section": "1A",
     "prompt": "¿Se puede denegar la petición de depósito de mercancías u objetos ante una Junta Arbitral?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 75,
+        "end": 89
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7135,6 +9037,13 @@
     "code": "1A03030",
     "section": "1A",
     "prompt": "¿Son competentes las Juntas Arbitrales de Transporte para resolver los conflictos por competencia ilícita surgidos entre transportistas?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 21,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7160,6 +9069,13 @@
     "code": "1A03031",
     "section": "1A",
     "prompt": "A petición del solicitante, la Junta Arbitral de Transportes podrá acordar que la venta de unas mercancías depositadas se realice por persona o entidad especializada, ¿en qué plazo máximo debe esta persona o entidad realizar la venta?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 31,
+        "end": 60
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7185,6 +9101,18 @@
     "code": "1A03032",
     "section": "1A",
     "prompt": "Como consecuencia de un error en las instrucciones dadas por el cargador, se produce un retraso en la entrega de las mercancías. ¿Es responsable el porteador por los daños que puedan haberse derivado del mismo?",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 64,
+        "end": 72
+      },
+      {
+        "term": "porteador",
+        "start": 148,
+        "end": 157
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7210,6 +9138,13 @@
     "code": "1A03033",
     "section": "1A",
     "prompt": "Como regla general, ¿en qué plazo prescriben las acciones de indemnización por daños en las mercancías ocurridos durante el desarrollo de un contrato de transporte por carretera?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 141,
+        "end": 163
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7235,6 +9170,13 @@
     "code": "1A03034",
     "section": "1A",
     "prompt": "Cuando el importe obtenido en la subasta o en la venta directa de las mercancías depositadas no alcance a pagar todos los gastos generados a la Junta Arbitral, ¿qué pagará en segundo lugar?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 144,
+        "end": 158
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7285,6 +9227,13 @@
     "code": "1A03036",
     "section": "1A",
     "prompt": "Cuando exista controversia acerca del cumplimiento del contrato de transporte por carretera nacional, la parte demandante, ¿dónde podrá presentar su reclamación?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 55,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7310,6 +9259,18 @@
     "code": "1A03037",
     "section": "1A",
     "prompt": "Cuando la Junta Arbitral de Transportes determine la celebración de una subasta y así lo acuerde su Presidente, ¿cuál es la máxima fianza que los licitadores deberán depositar al inicio de la subasta?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 10,
+        "end": 39
+      },
+      {
+        "term": "fianza",
+        "start": 131,
+        "end": 137
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7335,6 +9296,13 @@
     "code": "1A03038",
     "section": "1A",
     "prompt": "Cuando las mercancías transportadas corrieran el riesgo de perderse o de sufrir daños graves, ¿qué puede hacer el porteador si la naturaleza o estado de la mercancía lo justifica?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 114,
+        "end": 123
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7385,6 +9353,18 @@
     "code": "1A03040",
     "section": "1A",
     "prompt": "Cuando, durante la estiba de un envío nacional por carretera, el porteador haya dado instrucciones que hayan sido determinantes de daños en los bultos, ¿quién será responsable de los daños ocasionados?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 19,
+        "end": 25
+      },
+      {
+        "term": "porteador",
+        "start": 65,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7410,6 +9390,13 @@
     "code": "1A03041",
     "section": "1A",
     "prompt": "Durante un transporte se producen daños a la mercancías como consecuencia de un defecto en la suspensión del vehículo no conocido por el porteador al inicio del transporte, ¿es responsable, no obstante, de dichos daños?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 137,
+        "end": 146
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7435,6 +9422,18 @@
     "code": "1A03042",
     "section": "1A",
     "prompt": "El presidente de la Junta Arbitral de Transportes, recibido el escrito solicitando la constitución del depósito, lo comunicará al cargador y destinatario y les concederá un plazo para que efectúen alegaciones. ¿Cuál es el plazo máximo?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 20,
+        "end": 49
+      },
+      {
+        "term": "cargador",
+        "start": 130,
+        "end": 138
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7460,6 +9459,13 @@
     "code": "1A03043",
     "section": "1A",
     "prompt": "El retraso en la entrega de las mercancías por causas dolosas imputables al porteador, ¿obliga a este a indemnización?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 76,
+        "end": 85
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7485,6 +9491,13 @@
     "code": "1A03044",
     "section": "1A",
     "prompt": "En caso de controversias en relación con el cumplimiento del contrato de transporte terrestre nacional, ¿a qué institución corresponde resolver cuando la controversia no exceda de 15.000 euros?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 61,
+        "end": 83
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7535,6 +9548,13 @@
     "code": "1A03046",
     "section": "1A",
     "prompt": "En caso de haberse dictado un laudo arbitral en el extranjero, en materia de transportes, ¿cómo se regirá su ejecución en España?",
+    "promptTerms": [
+      {
+        "term": "laudo",
+        "start": 30,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7560,6 +9580,13 @@
     "code": "1A03047",
     "section": "1A",
     "prompt": "En caso de retención de la mercancía por impago de los portes en un transporte nacional por carretera, ¿desde cuándo se computa el plazo en el que el transportista debe solicitar el depósito y venta de la misma?",
+    "promptTerms": [
+      {
+        "term": "portes",
+        "start": 55,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7585,6 +9612,13 @@
     "code": "1A03048",
     "section": "1A",
     "prompt": "En caso de retención de la mercancía por impago de los portes en un transporte nacional por carretera, ¿en qué plazo debe solicitar el transportista el depósito y venta de la misma?",
+    "promptTerms": [
+      {
+        "term": "portes",
+        "start": 55,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7610,6 +9644,13 @@
     "code": "1A03049",
     "section": "1A",
     "prompt": "En cualquier supuesto de depósito constituido ante la Junta Arbitral de Transportes, cuando el que haya promovido el depósito no se haya hecho cargo de los gastos, procederá la enajenación de las mercancías siempre que:",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 54,
+        "end": 83
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7636,6 +9677,13 @@
     "code": "1A03050",
     "section": "1A",
     "prompt": "En el escrito en el que se solicite la actuación de la Junta Arbitral como depositaria, ¿qué se indicará?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 55,
+        "end": 69
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7661,6 +9709,23 @@
     "code": "1A03051",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, ¿cuál es el plazo de prescripción de las acciones judiciales, o ante las juntas arbitrales, sobre entrega del cargamento o indemnizaciones por retraso si son consecuencia de una infracción consciente del porteador?",
+    "promptTerms": [
+      {
+        "term": "prescripcion",
+        "start": 67,
+        "end": 88
+      },
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 128,
+        "end": 145
+      },
+      {
+        "term": "porteador",
+        "start": 259,
+        "end": 268
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7686,6 +9751,13 @@
     "code": "1A03052",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, ¿cuándo prescribe, como regla general, la acción para reclamar el pago de los portes?",
+    "promptTerms": [
+      {
+        "term": "portes",
+        "start": 133,
+        "end": 139
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7711,6 +9783,13 @@
     "code": "1A03053",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, ¿el consignatario tiene el mismo plazo para reclamar cuando las mercancías están embaladas que cuando no lo están?",
+    "promptTerms": [
+      {
+        "term": "consignatario",
+        "start": 59,
+        "end": 72
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7736,6 +9815,13 @@
     "code": "1A03054",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, ¿qué límite legal tiene la indemnización que deberá abonar el porteador en caso de pérdida o avería de la mercancía de las que resulte responsable?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 117,
+        "end": 126
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7761,6 +9847,13 @@
     "code": "1A03055",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, ¿qué limite legal tiene la indemnización que deberá abonar el porteador en caso de que sea responsable de un retraso en la entrega de la que se derive un perjuicio?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 117,
+        "end": 126
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7786,6 +9879,13 @@
     "code": "1A03056",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, ¿el porteador tendrá obligación de indemnizar en caso de retraso en la entrega?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 59,
+        "end": 68
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7811,6 +9911,13 @@
     "code": "1A03057",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, ante la avería de parte de los géneros transportados que impiden la utilización del resto de la carga no inutilizada, ¿qué puede hacer el consignatario?",
+    "promptTerms": [
+      {
+        "term": "consignatario",
+        "start": 193,
+        "end": 206
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7836,6 +9943,13 @@
     "code": "1A03058",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, cuando no se puede hacer la entrega de la mercancía al destinatario, ¿qué opción tiene el porteador para concluir el contrato?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 145,
+        "end": 154
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7861,6 +9975,18 @@
     "code": "1A03059",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, el depósito provisional de las mercancías en un juzgado o en una Junta Arbitral de Transporte, ¿de qué libera al porteador?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 120,
+        "end": 148
+      },
+      {
+        "term": "porteador",
+        "start": 168,
+        "end": 177
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7886,6 +10012,13 @@
     "code": "1A03060",
     "section": "1A",
     "prompt": "Si se aprecia externamente la existencia de daño en un envío en el momento de la entrega, en un transporte nacional de mercancías, ¿de cuánto tiempo se dispone para hacer la reclamación al porteador?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 189,
+        "end": 198
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7911,6 +10044,18 @@
     "code": "1A03061",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, el retraso en la entrega por culpa del porteador, ¿puede originar que el consignatario rechace las mercancías y exija su importe?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 94,
+        "end": 103
+      },
+      {
+        "term": "consignatario",
+        "start": 128,
+        "end": 141
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7937,6 +10082,13 @@
     "code": "1A03062",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, el retraso en la entrega tan solo dará lugar a indemnización cuando se hayan dirigido reservas escritas al porteador en el plazo de:",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 162,
+        "end": 171
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7962,6 +10114,13 @@
     "code": "1A03063",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, en el caso de impago de portes, la solicitud de depósito y venta administrativa o judicial de la mercancía, ¿dónde se realizará?",
+    "promptTerms": [
+      {
+        "term": "portes",
+        "start": 69,
+        "end": 85
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8012,6 +10171,13 @@
     "code": "1A03065",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, si las partes contratantes han pactado el sometimiento al arbitraje de las Juntas Arbitrales de Transporte, ¿hasta qué límite de cuantía podrán intervenir éstas?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 130,
+        "end": 161
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8037,6 +10203,13 @@
     "code": "1A03066",
     "section": "1A",
     "prompt": "En los casos en que se pierda parte de la mercancía durante el transporte por circunstancias que el porteador no pudo evitar y cuyas consecuencias no pudo impedir, ¿quién soporta dicha pérdida?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 100,
+        "end": 109
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8062,6 +10235,18 @@
     "code": "1A03067",
     "section": "1A",
     "prompt": "En los transportes nacionales por carretera, ¿qué carácter tiene la tramitación y resolución de reclamaciones por impago de portes que llevan a cabo las Juntas Arbitrales del Transporte?",
+    "promptTerms": [
+      {
+        "term": "portes",
+        "start": 114,
+        "end": 130
+      },
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 153,
+        "end": 170
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8087,6 +10272,18 @@
     "code": "1A03068",
     "section": "1A",
     "prompt": "En un contrato de mudanza, ¿cuál es la indemnización máxima que deberá abonar el porteador en caso de daños o pérdida de los bienes transportados?",
+    "promptTerms": [
+      {
+        "term": "mudanza",
+        "start": 18,
+        "end": 25
+      },
+      {
+        "term": "porteador",
+        "start": 81,
+        "end": 90
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8112,6 +10309,18 @@
     "code": "1A03069",
     "section": "1A",
     "prompt": "En un contrato de mudanza, ¿de qué plazo dispone el destinatario para manifestar sus reservas por escrito al porteador, en el caso de pérdidas y averías no aparentes?",
+    "promptTerms": [
+      {
+        "term": "mudanza",
+        "start": 18,
+        "end": 25
+      },
+      {
+        "term": "porteador",
+        "start": 109,
+        "end": 118
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8137,6 +10346,18 @@
     "code": "1A03070",
     "section": "1A",
     "prompt": "En un contrato de transporte nacional de mercancías por carretera, ¿se puede pactar el sometimiento a una determinada Junta Arbitral?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 6,
+        "end": 28
+      },
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 118,
+        "end": 132
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8162,6 +10383,13 @@
     "code": "1A03071",
     "section": "1A",
     "prompt": "En un contrato de transporte nacional de mercancías, ¿a quién corresponde la carga de la prueba en el caso de deterioro de las mercancías por naturaleza y vicio propio de las cosas?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 6,
+        "end": 28
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8212,6 +10440,18 @@
     "code": "1A03073",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, ¿a partir de qué momento empieza a correr el plazo de prescripción de la acción para reclamar el pago de los portes?",
+    "promptTerms": [
+      {
+        "term": "prescripcion",
+        "start": 100,
+        "end": 121
+      },
+      {
+        "term": "portes",
+        "start": 164,
+        "end": 170
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8287,6 +10527,13 @@
     "code": "1A03076",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, ¿cuándo comenzará a contarse el plazo de prescripción para las acciones de indemnización por pérdida total de las mercancías?",
+    "promptTerms": [
+      {
+        "term": "prescripcion",
+        "start": 87,
+        "end": 108
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8312,6 +10559,13 @@
     "code": "1A03077",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, ¿cuándo comenzará a contarse el plazo de prescripción para las acciones de reclamación de una indemnización por paralización?",
+    "promptTerms": [
+      {
+        "term": "prescripcion",
+        "start": 87,
+        "end": 108
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8337,6 +10591,13 @@
     "code": "1A03078",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, ¿cuándo comenzará a contarse el plazo de prescripción para las acciones de reclamación del precio del transporte?",
+    "promptTerms": [
+      {
+        "term": "prescripcion",
+        "start": 87,
+        "end": 108
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8462,6 +10723,13 @@
     "code": "1A03083",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, ¿qué circunstancia debe darse para que el porteador tenga que responder por un retraso en la entrega de la mercancía?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 97,
+        "end": 106
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8562,6 +10830,13 @@
     "code": "1A03087",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, en caso de venta de las mercancías transportadas para efectuar el pago de los portes, si no existe ningún pacto al respecto, ¿qué ocurrirá cuando el producto de la misma no alcance a cubrir la deuda?",
+    "promptTerms": [
+      {
+        "term": "portes",
+        "start": 133,
+        "end": 139
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8587,6 +10862,13 @@
     "code": "1A03088",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, si el porteador prueba que los daños o menoscabos experimentados por un envío han podido resultar de los riesgos particulares inherentes al empleo de vehículos abiertos, ¿se le exonerará de responsabilidad?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 61,
+        "end": 70
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8612,6 +10894,18 @@
     "code": "1A03089",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, si entre el consignatario y el porteador surgen discrepancias acerca del estado en que se encuentran las mercancías en el momento de la entrega, ¿quién deberá determinar el estado en que se encuentran dichas mercancías?",
+    "promptTerms": [
+      {
+        "term": "consignatario",
+        "start": 67,
+        "end": 80
+      },
+      {
+        "term": "porteador",
+        "start": 86,
+        "end": 95
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8637,6 +10931,18 @@
     "code": "1A03090",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, si se realiza el transporte de una mercancía por un itinerario distinto al pactado por el cargador, cuando dicho cambio no se deba a una causa de fuerza mayor, ¿qué responsabilidad asumirá el porteador?",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 145,
+        "end": 153
+      },
+      {
+        "term": "porteador",
+        "start": 247,
+        "end": 256
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8662,6 +10968,13 @@
     "code": "1A03091",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías por carretera, si un transportista realiza un servicio y no le son abonados los portes correspondientes, ¿tiene derecho a cobrarse con las mercancías transportadas?",
+    "promptTerms": [
+      {
+        "term": "portes",
+        "start": 120,
+        "end": 126
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8687,6 +11000,13 @@
     "code": "1A03092",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías, en el caso de daños en las mismas, ¿en qué caso no es necesario que el destinatario manifieste sus reservas al porteador para tener derecho a indemnización?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 152,
+        "end": 161
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8712,6 +11032,13 @@
     "code": "1A03093",
     "section": "1A",
     "prompt": "En un transporte nacional de mercancías, en el caso de daños en las mismas, si el destinatario y el porteador las revisan conjuntamente y no llegan a un acuerdo sobre su estado ¿qué pueden hacer?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 100,
+        "end": 109
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8737,6 +11064,13 @@
     "code": "1A03094",
     "section": "1A",
     "prompt": "En un transporte nacional por carretera, ¿cuándo debe el destinatario manifestar al porteador sus reservas sobre el estado en que se entregan los objetos transportados en el caso de las mercancías sin embalaje?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 84,
+        "end": 93
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8762,6 +11096,18 @@
     "code": "1A03095",
     "section": "1A",
     "prompt": "En un transporte nacional por carretera, ¿de qué forma se puede acudir a la correspondiente Junta Arbitral para formular una reclamación por impago de portes?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 92,
+        "end": 106
+      },
+      {
+        "term": "portes",
+        "start": 141,
+        "end": 157
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8787,6 +11133,13 @@
     "code": "1A03096",
     "section": "1A",
     "prompt": "En un transporte nacional por carretera, si la cuantía de una controversia no excede de 15.000 euros, ¿las partes deberán someter el conflicto a las Juntas Arbitrales del Transporte?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 149,
+        "end": 166
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8812,6 +11165,13 @@
     "code": "1A03097",
     "section": "1A",
     "prompt": "En un transporte nacional por carretera, si una empresa de transportes tiene dudas sobre la cuantía o las condiciones de los portes a facturar por un servicio concreto, ¿cómo debe actuar?",
+    "promptTerms": [
+      {
+        "term": "portes",
+        "start": 125,
+        "end": 131
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8837,6 +11197,18 @@
     "code": "1A03098",
     "section": "1A",
     "prompt": "Si el resultado económico de una subasta, llevada a cabo para hacer frente a los portes impagados a un porteador, es inferior al importe debido, la normativa establece que debe ofrecérsele la posibilidad de enajenar él mismo las mercancías depositadas. ¿Qué plazo tiene para aceptar o rechazar dicho ofrecimiento?",
+    "promptTerms": [
+      {
+        "term": "portes",
+        "start": 81,
+        "end": 87
+      },
+      {
+        "term": "porteador",
+        "start": 103,
+        "end": 112
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8862,6 +11234,13 @@
     "code": "1A03099",
     "section": "1A",
     "prompt": "En un transporte nacional por carretera, una vez celebrada la vista oral y dictado el laudo, ¿qué plazo hay que esperar para obtener la ejecución del laudo por el órgano judicial competente?",
+    "promptTerms": [
+      {
+        "term": "laudo",
+        "start": 86,
+        "end": 91
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8887,6 +11266,13 @@
     "code": "1A03100",
     "section": "1A",
     "prompt": "En un procedimiento ante una Junta Arbitral de transportes, ¿qué ocurrirá si el reclamante no comparece a la vista?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 29,
+        "end": 58
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8912,6 +11298,13 @@
     "code": "1A03101",
     "section": "1A",
     "prompt": "En una Junta Arbitral de transportes, ¿qué ocurrirá si la parte reclamada no comparece a la vista?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 7,
+        "end": 36
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8937,6 +11330,13 @@
     "code": "1A03102",
     "section": "1A",
     "prompt": "En una segunda subasta de mercancías acordada por parte de una Junta Arbitral del Transporte, ¿cuál es el tipo de licitación con respecto al precio de las mercancías fijado en la valoración que al efecto se haya realizado para la primera subasta?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 63,
+        "end": 92
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8962,6 +11362,13 @@
     "code": "1A03103",
     "section": "1A",
     "prompt": "En una tercera subasta de mercancías acordada por parte de una Junta Arbitral del Transporte, ¿cuál es el tipo de licitación con respecto al precio de la primera subasta?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 63,
+        "end": 92
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8987,6 +11394,18 @@
     "code": "1A03104",
     "section": "1A",
     "prompt": "La ejecución de los laudos dictados en España por las Juntas Arbitrales de Transporte, ¿dónde será solicitada?",
+    "promptTerms": [
+      {
+        "term": "laudo",
+        "start": 20,
+        "end": 26
+      },
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 54,
+        "end": 85
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9012,6 +11431,13 @@
     "code": "1A03105",
     "section": "1A",
     "prompt": "La Ley de Arbitraje, ¿se aplicará al funcionamiento de las Juntas Arbitrales del Transporte?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 59,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9037,6 +11463,13 @@
     "code": "1A03106",
     "section": "1A",
     "prompt": "Las Juntas Arbitrales de Transporte, ¿en qué ámbito son competentes por razón de la materia?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 4,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9062,6 +11495,18 @@
     "code": "1A03107",
     "section": "1A",
     "prompt": "Las Juntas Arbitrales, ¿tienen competencia en el transporte multimodal?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 4,
+        "end": 21
+      },
+      {
+        "term": "transporte_multimodal",
+        "start": 49,
+        "end": 70
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9087,6 +11532,13 @@
     "code": "1A03108",
     "section": "1A",
     "prompt": "Para la comparecencia ante una Junta Arbitral, ¿es necesaria la asistencia de abogado y procurador?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 31,
+        "end": 45
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9112,6 +11564,13 @@
     "code": "1A03109",
     "section": "1A",
     "prompt": "Según la Ley del contrato de transporte terrestre de mercancías, en caso de entrega de solo una parte de las mercancías transportadas, ¿cómo se determinará el valor de la indemnización?",
+    "promptTerms": [
+      {
+        "term": "ley_contrato_transporte",
+        "start": 9,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9137,6 +11596,13 @@
     "code": "1A03110",
     "section": "1A",
     "prompt": "En el transporte nacional de mercancías por carretera, ¿qué límite legal tiene la indemnización que deberá abonar el porteador en caso de que sea responsable de avería de la mercancías junto con un retraso en la entrega de la que se derive un perjuicio?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 117,
+        "end": 126
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9162,6 +11628,13 @@
     "code": "1A03111",
     "section": "1A",
     "prompt": "Si los daños en un transporte nacional de mercancías por carretera se producen por circunstancias que el porteador no pudo evitar y cuyas consecuencias no pudo impedir, ¿incurre el porteador en responsabilidad?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 105,
+        "end": 114
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9187,6 +11660,13 @@
     "code": "1A03112",
     "section": "1A",
     "prompt": "Si los daños en un transporte nacional de mercancías por carretera se producen por naturaleza o vicio propio de las cosas, ¿incurre el porteador en responsabilidad?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 135,
+        "end": 144
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9237,6 +11717,13 @@
     "code": "1A03114",
     "section": "1A",
     "prompt": "Según la Ley del contrato de transporte terrestre de mercancías, en caso de pérdida total de las mercancías, ¿cómo se determinará dicho el valor de la indemnización?",
+    "promptTerms": [
+      {
+        "term": "ley_contrato_transporte",
+        "start": 9,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9262,6 +11749,18 @@
     "code": "1A03115",
     "section": "1A",
     "prompt": "Una Junta Arbitral de Transportes dicta un laudo sobre una materia laboral relativa a una empresa de transportes, ¿puede hacerlo?",
+    "promptTerms": [
+      {
+        "term": "junta_arbitral_transporte",
+        "start": 4,
+        "end": 33
+      },
+      {
+        "term": "laudo",
+        "start": 43,
+        "end": 48
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9287,6 +11786,13 @@
     "code": "1A03116",
     "section": "1A",
     "prompt": "En relación con un contrato de transporte de mercancías, ¿quién puede resolver una controversia que no exceda de 15.000 euros cuando no se ha pactado nada al respecto?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 19,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9337,6 +11843,13 @@
     "code": "1A03118",
     "section": "1A",
     "prompt": "¿En qué caso no incurre en responsabilidad el porteador en un transporte de mercancías?",
+    "promptTerms": [
+      {
+        "term": "porteador",
+        "start": 46,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9362,6 +11875,18 @@
     "code": "1A04001",
     "section": "1A",
     "prompt": "En el Convenio CMR, ¿cómo se certifica la carta de porte electrónica?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 6,
+        "end": 18
+      },
+      {
+        "term": "carta_porte",
+        "start": 42,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9387,6 +11912,18 @@
     "code": "1A04002",
     "section": "1A",
     "prompt": "En el Convenio CMR, ¿es válida la carta de porte electrónica?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 6,
+        "end": 18
+      },
+      {
+        "term": "carta_porte",
+        "start": 34,
+        "end": 48
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9412,6 +11949,13 @@
     "code": "1A04003",
     "section": "1A",
     "prompt": "En un transporte de mercancías por carretera sometido al Convenio CMR, ¿qué debe revisar el transportista en el momento de hacerse cargo de la mercancía?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 57,
+        "end": 69
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9437,6 +11981,13 @@
     "code": "1A04004",
     "section": "1A",
     "prompt": "En un transporte de mercancías por carretera sometido al Convenio CMR, ¿qué debe revisar el transportista en el momento de hacerse cargo de la mercancía?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 57,
+        "end": 69
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9462,6 +12013,13 @@
     "code": "1A04005",
     "section": "1A",
     "prompt": "¿Quién responde de los perjuicios que sufra el transportista por causa de inexactitud o insuficiencia en la denominación de la naturaleza de la mercancía y del modo de embalaje en un transporte sujeto al Convenio CMR?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 204,
+        "end": 216
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9537,6 +12095,23 @@
     "code": "1A04008",
     "section": "1A",
     "prompt": "En un transporte sucesivo de mercancías por carretera sometido al Convenio CMR, si un tribunal determina la cantidad a pagar en caso de pérdida de la mercancía y el transportista que efectúa el pago repite contra todos los demás porteadores al no poderse determinar quién fue el causante de la pérdida, ¿podrán estos promover discusión sobre el hecho de que la indemnización haya sido pagada?",
+    "promptTerms": [
+      {
+        "term": "transporte_sucesivo",
+        "start": 6,
+        "end": 25
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 66,
+        "end": 78
+      },
+      {
+        "term": "porteador",
+        "start": 229,
+        "end": 240
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9562,6 +12137,18 @@
     "code": "1A04009",
     "section": "1A",
     "prompt": "Si en una carta de porte CMR se incluye una cláusula en la que se invierte la carga de la prueba, ¿cómo calificaría esta cláusula el Convenio CMR?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 10,
+        "end": 28
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 133,
+        "end": 145
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9587,6 +12174,18 @@
     "code": "1A04010",
     "section": "1A",
     "prompt": "Si en una carta de porte CMR se incluye una cláusula en virtud de la cual el transportista se hace ceder las indemnizaciones derivadas del seguro de las mercancías. ¿cómo calificaría esta cláusula el Convenio CMR?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 10,
+        "end": 28
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 200,
+        "end": 212
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9612,6 +12211,18 @@
     "code": "1A04011",
     "section": "1A",
     "prompt": "En un transporte sucesivo de mercancías por carretera sometido al Convenio CMR, el transportista que haya pagado una indemnización en virtud de las disposiciones de dicho convenio, ¿tiene derecho a repetir contra los transportistas que hayan participado en la ejecución del contrato?",
+    "promptTerms": [
+      {
+        "term": "transporte_sucesivo",
+        "start": 6,
+        "end": 25
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 66,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9637,6 +12248,23 @@
     "code": "1A04012",
     "section": "1A",
     "prompt": "En un transporte sucesivo de mercancías sometido al Convenio CMR, como norma general, la acción por responsabilidad por pérdida, avería, o mora, ¿contra quién no se puede dirigir?",
+    "promptTerms": [
+      {
+        "term": "transporte_sucesivo",
+        "start": 6,
+        "end": 25
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 52,
+        "end": 64
+      },
+      {
+        "term": "mora",
+        "start": 139,
+        "end": 143
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9662,6 +12290,18 @@
     "code": "1A04013",
     "section": "1A",
     "prompt": "El contrato de transporte internacional de mercancías por carretera sometido al Convenio CMR, ¿puede contener una cláusula atribuyendo competencia a un órgano arbitral?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 3,
+        "end": 25
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 80,
+        "end": 92
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9688,6 +12328,13 @@
     "code": "1A04014",
     "section": "1A",
     "prompt": "En un transporte sometido al Convenio CMR, en el caso de que el vehículo de carretera sea transportado por mar, ferrocarril, vía navegable interior o aire en una parte de su recorrido, sin ruptura de carga, ¿se aplicarán las normas del Convenio CMR a todo el recorrido?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 29,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9713,6 +12360,13 @@
     "code": "1A04015",
     "section": "1A",
     "prompt": "Si durante un transporte realizado de modo sucesivo por varios transportistas se produce daño a la mercancía, ¿quién deviene responsable, según el CMR?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 147,
+        "end": 150
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9738,6 +12392,18 @@
     "code": "1A04016",
     "section": "1A",
     "prompt": "¿Puede acogerse un transportista, según el Convenio CMR, al límite de responsabilidad en los casos de pérdida, avería o retrasos causados en el transporte internacional?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      },
+      {
+        "term": "transporte_internacional",
+        "start": 144,
+        "end": 168
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9763,6 +12429,23 @@
     "code": "1A04017",
     "section": "1A",
     "prompt": "En un transporte internacional de mercancías por carretera sometido a las reglas del Convenio CMR, ¿puede el remitente exigir del transportista la verificación del contenido de los paquetes?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 85,
+        "end": 97
+      },
+      {
+        "term": "remitente",
+        "start": 109,
+        "end": 118
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9789,6 +12472,13 @@
     "code": "1A04018",
     "section": "1A",
     "prompt": "En un transporte de mercancías por carretera sometido al Convenio CMR, ¿qué debe revisar el transportista en el momento de hacerse cargo de la mercancía?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 57,
+        "end": 69
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9814,6 +12504,13 @@
     "code": "1A04019",
     "section": "1A",
     "prompt": "¿Admite el Convenio CMR el cambio de destinatario y de lugar de entrega de la mercancía?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 11,
+        "end": 23
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9839,6 +12536,23 @@
     "code": "1A04020",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, ¿en qué casos tendría aplicación la inclusión en la carta de porte de un interés especial en la entrega de la mercancía?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      },
+      {
+        "term": "carta_porte",
+        "start": 109,
+        "end": 123
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9864,6 +12578,23 @@
     "code": "1A04021",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, ejecutado de modo sucesivo por varios transportistas, ¿contra quién se puede dirigir, normalmente, la acción de responsabilidad en caso de pérdida, avería o mora?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      },
+      {
+        "term": "mora",
+        "start": 214,
+        "end": 218
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9889,6 +12620,23 @@
     "code": "1A04022",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, ¿cuándo empieza a computar la prescripción en casos distintos de pérdida total o parcial, avería o retraso?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      },
+      {
+        "term": "prescripcion",
+        "start": 87,
+        "end": 99
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9914,6 +12662,23 @@
     "code": "1A04023",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, ¿cuándo comienza el cómputo del plazo de prescripción en caso de pérdida total?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      },
+      {
+        "term": "prescripcion",
+        "start": 89,
+        "end": 110
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9940,6 +12705,23 @@
     "code": "1A04024",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, ¿cuándo comienza el cómputo del plazo de prescripción en caso de pérdida total?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      },
+      {
+        "term": "prescripcion",
+        "start": 89,
+        "end": 110
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9965,6 +12747,28 @@
     "code": "1A04025",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, ¿cuándo comienza el cómputo del plazo de prescripción en caso de mora?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      },
+      {
+        "term": "prescripcion",
+        "start": 89,
+        "end": 110
+      },
+      {
+        "term": "mora",
+        "start": 122,
+        "end": 126
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9990,6 +12794,18 @@
     "code": "1A04026",
     "section": "1A",
     "prompt": "En un transporte internacional sujeto al Convenio CMR, cuando no ha habido pacto expreso de sometimiento, ¿qué jurisdicción de las que se mencionan no es competente?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 41,
+        "end": 53
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10015,6 +12831,18 @@
     "code": "1A04027",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, ¿qué jurisdicción podrá escoger el demandante para la resolución de los litigios, aparte de las de los países contratantes designadas de común acuerdo?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10040,6 +12868,18 @@
     "code": "1A04028",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, un retraso en la entrega no dará lugar a indemnización más que en el caso de que se haya dirigido reserva por escrito. ¿Cuál es el plazo para presentar dichas reservas?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10065,6 +12905,23 @@
     "code": "1A04029",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, en el caso de averías o pérdidas no manifiestas, ¿qué plazo tiene el consignatario para reclamar?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      },
+      {
+        "term": "consignatario",
+        "start": 126,
+        "end": 139
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10090,6 +12947,18 @@
     "code": "1A04030",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR que dé lugar a indemnización a quien tiene derecho sobre la mercancía, si esta se paga con retraso, ¿se pueden reclamar intereses?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10115,6 +12984,18 @@
     "code": "1A04031",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, cuando no hay declaración de valor de la mercancía, ¿cuál es el límite de responsabilidad del transportista?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10140,6 +13021,18 @@
     "code": "1A04032",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, si un transportista tiene que abonar una indemnización por pérdida total o parcial de la mercancía, ¿cómo será calculada dicha indemnización?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10165,6 +13058,33 @@
     "code": "1A04033",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, si el remitente entrega al transportista una mercancía peligrosa sin comunicarle tal circunstancia ni hacerlo constar en la carta de porte, ¿qué puede hacer el transportista?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      },
+      {
+        "term": "remitente",
+        "start": 63,
+        "end": 72
+      },
+      {
+        "term": "mercancias_peligrosas",
+        "start": 102,
+        "end": 121
+      },
+      {
+        "term": "carta_porte",
+        "start": 181,
+        "end": 195
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10190,6 +13110,18 @@
     "code": "1A04034",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, si no se ha convenido plazo para la entrega de la mercancía, ¿cuándo se considera perdida?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10215,6 +13147,18 @@
     "code": "1A04035",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, ¿cuándo se considera perdida una mercancía?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10240,6 +13184,18 @@
     "code": "1A04036",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, ¿puede el transportista proceder a la venta de la mercancía sin esperar instrucciones del que tiene derecho sobre ella?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10266,6 +13222,23 @@
     "code": "1A04037",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, cuando el destinatario haya hecho uso del poder de disposición y el nuevo consignatario rechace recibir la mercancía, ¿qué deberá hacer el transportista?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      },
+      {
+        "term": "consignatario",
+        "start": 131,
+        "end": 144
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10291,6 +13264,18 @@
     "code": "1A04038",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, cuando después de la llegada de la mercancía al lugar de destino se presenten impedimentos para la entrega, ¿cómo debe proceder el transportista?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10316,6 +13301,23 @@
     "code": "1A04039",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, cuando el transportista no ejecute las órdenes que se le den en virtud del derecho de disposición, siendo posible su cumplimiento, ¿cómo tendrá que responder?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      },
+      {
+        "term": "derecho_disposicion",
+        "start": 132,
+        "end": 154
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10342,6 +13344,23 @@
     "code": "1A04040",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, cuando se ejercita el derecho de disposición, ¿qué debe hacer el transportista si no puede llevar a cabo las nuevas instrucciones recibidas?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      },
+      {
+        "term": "derecho_disposicion",
+        "start": 79,
+        "end": 101
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10367,6 +13386,18 @@
     "code": "1A04041",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, ejecutado de modo sucesivo por varios transportistas, en el caso de que no se pueda determinar quién ha causado la pérdida o avería de la mercancía transportada, ¿cómo se responderá?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10392,6 +13423,23 @@
     "code": "1A04042",
     "section": "1A",
     "prompt": "¿Qué limite tiene el derecho de disposición en un transporte internacional de mercancías por carretera sometido al CMR?",
+    "promptTerms": [
+      {
+        "term": "derecho_disposicion",
+        "start": 21,
+        "end": 43
+      },
+      {
+        "term": "transporte_internacional",
+        "start": 50,
+        "end": 74
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 115,
+        "end": 118
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10417,6 +13465,23 @@
     "code": "1A04043",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, ¿cómo se puede ejercer el derecho de disposición?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      },
+      {
+        "term": "derecho_disposicion",
+        "start": 83,
+        "end": 105
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10442,6 +13507,18 @@
     "code": "1A04044",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, ejecutado de modo sucesivo por varios transportistas, en el caso de reclamación por pérdida, avería o retraso, si un transportista resulta insolvente y no paga, ¿qué ocurrirá con la parte de la indemnización que le corresponda pagar?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10467,6 +13544,28 @@
     "code": "1A04045",
     "section": "1A",
     "prompt": "En el transporte internacional de mercancías por carretera sujeto al CMR, ¿en qué consiste el derecho de disposición del remitente?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 69,
+        "end": 72
+      },
+      {
+        "term": "derecho_disposicion",
+        "start": 94,
+        "end": 116
+      },
+      {
+        "term": "remitente",
+        "start": 121,
+        "end": 130
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10493,6 +13592,23 @@
     "code": "1A04046",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, si el transportista no tiene medios razonables para verificar la exactitud de los datos contenidos en la carta de porte sobre el número de paquetes y sus marcas, ¿qué debe hacer?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      },
+      {
+        "term": "carta_porte",
+        "start": 162,
+        "end": 176
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10518,6 +13634,18 @@
     "code": "1A04047",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, ¿qué cuestión de las siguientes no está obligado a revisar el transportista en el momento de hacerse cargo de la mercancía?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10543,6 +13671,13 @@
     "code": "1A04048",
     "section": "1A",
     "prompt": "¿Cuál de las menciones enumeradas a continuación no es obligatorio que figure en la carta de porte CMR?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 84,
+        "end": 102
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10568,6 +13703,18 @@
     "code": "1A04049",
     "section": "1A",
     "prompt": "Si un transporte sometido al Convenio CMR está compuesto por lotes distintos o incluye mercancías diferentes o que deban ser cargadas en vehículos distintos, ¿cuántas cartas de porte se expedirán?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 29,
+        "end": 41
+      },
+      {
+        "term": "carta_porte",
+        "start": 167,
+        "end": 182
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10593,6 +13740,18 @@
     "code": "1A04050",
     "section": "1A",
     "prompt": "¿Cómo se reparten los ejemplares en que se expida la carta de porte de un transporte sometido al Convenio CMR?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 53,
+        "end": 67
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 97,
+        "end": 109
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10618,6 +13777,18 @@
     "code": "1A04051",
     "section": "1A",
     "prompt": "¿Cuántos ejemplares se expedirán de la carta de porte correspondiente a un transporte sometido a las reglas del Convenio CMR?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 39,
+        "end": 53
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 112,
+        "end": 124
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10643,6 +13814,13 @@
     "code": "1A04052",
     "section": "1A",
     "prompt": "¿Cuál es el ámbito de responsabilidad del transportista en un transporte sujeto al Convenio CMR?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 83,
+        "end": 95
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10669,6 +13847,13 @@
     "code": "1A04053",
     "section": "1A",
     "prompt": "¿Las disposiciones del Convenio CMR se pueden alterar por acuerdos particulares entre dos partes firmantes del mismo?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 23,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10694,6 +13879,13 @@
     "code": "1A04054",
     "section": "1A",
     "prompt": "¿A cuál de los transportes enumerados a continuación se aplica el Convenio CMR?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 66,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10719,6 +13911,18 @@
     "code": "1A04055",
     "section": "1A",
     "prompt": "¿Se aplicará el Convenio CMR en una mudanza internacional realizada por carretera, entre dos países que son firmantes de dicho convenio, y efectuada por un transportista perteneciente a un país que también ha firmado el convenio?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 16,
+        "end": 28
+      },
+      {
+        "term": "mudanza",
+        "start": 36,
+        "end": 43
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10744,6 +13948,28 @@
     "code": "1A04056",
     "section": "1A",
     "prompt": "¿Se aplicará el Convenio CMR en un transporte internacional con destino a un país firmante de este convenio, en el que el cargador es un organismo internacional y el consignatario un organismo oficial del país de destino?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 16,
+        "end": 28
+      },
+      {
+        "term": "transporte_internacional",
+        "start": 35,
+        "end": 59
+      },
+      {
+        "term": "cargador",
+        "start": 122,
+        "end": 130
+      },
+      {
+        "term": "consignatario",
+        "start": 166,
+        "end": 179
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10769,6 +13995,13 @@
     "code": "1A04057",
     "section": "1A",
     "prompt": "¿El CMR se aplica a todos los contratos de transporte?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 4,
+        "end": 7
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10794,6 +14027,18 @@
     "code": "1A04058",
     "section": "1A",
     "prompt": "El remitente, según el Convenio CMR, ¿puede modificar el punto de entrega?",
+    "promptTerms": [
+      {
+        "term": "remitente",
+        "start": 3,
+        "end": 12
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 23,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10819,6 +14064,28 @@
     "code": "1A04059",
     "section": "1A",
     "prompt": "Si el Convenio CMR regula las condiciones por las que se rigen los contratos de transporte internacional de mercancías por carretera, ¿para qué sirve la regulación del contrato de transporte contenida en la Ley 15/2009?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 6,
+        "end": 18
+      },
+      {
+        "term": "transporte_internacional",
+        "start": 80,
+        "end": 104
+      },
+      {
+        "term": "contrato_transporte",
+        "start": 168,
+        "end": 190
+      },
+      {
+        "term": "ley_contrato_transporte",
+        "start": 207,
+        "end": 218
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10844,6 +14111,23 @@
     "code": "1A04060",
     "section": "1A",
     "prompt": "Cuando un transporte internacional de mercancías, sujeto a las prescripciones del Convenio CMR, está pactado en un único contrato, pero es ejecutado por sucesivos transportistas, ¿cada uno de ellos responde ante el cargador de la totalidad del transporte?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 10,
+        "end": 34
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 82,
+        "end": 94
+      },
+      {
+        "term": "cargador",
+        "start": 215,
+        "end": 223
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10869,6 +14153,18 @@
     "code": "1A04061",
     "section": "1A",
     "prompt": "¿Quiénes deben firmar la carta de porte correspondiente a un transporte sujeto al Convenio CMR?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 25,
+        "end": 39
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 82,
+        "end": 94
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10894,6 +14190,23 @@
     "code": "1A04062",
     "section": "1A",
     "prompt": "¿El Convenio sobre el contrato de transporte internacional de mercancías por carretera, CMR, es de aplicación a los servicios de transporte internacional por carretera efectuados con vehículos de temperatura dirigida?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 22,
+        "end": 44
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 88,
+        "end": 91
+      },
+      {
+        "term": "transporte_internacional",
+        "start": 129,
+        "end": 153
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10919,6 +14232,23 @@
     "code": "1A04063",
     "section": "1A",
     "prompt": "Si el que tiene derecho sobre una mercancía, transportada conforme al Convenio CMR, prueba que resultó perjudicado por la mora en la entrega y no existe en la carta de porte una declaración de interés especial en la entrega, ¿cuál es el límite de responsabilidad para el transportista?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 70,
+        "end": 82
+      },
+      {
+        "term": "mora",
+        "start": 122,
+        "end": 126
+      },
+      {
+        "term": "carta_porte",
+        "start": 159,
+        "end": 173
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10944,6 +14274,18 @@
     "code": "1A04064",
     "section": "1A",
     "prompt": "En el Convenio CMR se establece un tipo uniforme de contrato de transporte. ¿Cómo se denomina el documento en el cual se formaliza dicho contrato?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 6,
+        "end": 18
+      },
+      {
+        "term": "contrato_transporte",
+        "start": 52,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10969,6 +14311,13 @@
     "code": "1A04065",
     "section": "1A",
     "prompt": "¿Qué se conoce con las siglas CMR?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 30,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10994,6 +14343,13 @@
     "code": "1A04066",
     "section": "1A",
     "prompt": "Según el Convenio CMR, ¿corresponde al transportista probar que la pérdida o avería de una mercancía se ha producido por circunstancias inevitables durante el transporte, para quedar exonerado de responsabilidad?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 9,
+        "end": 21
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11019,6 +14375,18 @@
     "code": "1A04067",
     "section": "1A",
     "prompt": "Según el Convenio CMR, en el caso de que el transportista acepte las mercancías sin anotar reservas motivadas en la carta de porte:",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 9,
+        "end": 21
+      },
+      {
+        "term": "carta_porte",
+        "start": 116,
+        "end": 130
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11044,6 +14412,13 @@
     "code": "1A04068",
     "section": "1A",
     "prompt": "Según el Convenio CMR, ¿el transportista puede aducir defecto de los vehículos utilizados para exonerarse de responsabilidad?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 9,
+        "end": 21
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11069,6 +14444,13 @@
     "code": "1A04069",
     "section": "1A",
     "prompt": "Según el Convenio CMR, ¿es responsable el transportista en caso de pérdida o avería de la mercancía transportada?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 9,
+        "end": 21
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11094,6 +14476,13 @@
     "code": "1A04070",
     "section": "1A",
     "prompt": "¿Puede el transportista, según el Convenio CMR, proceder a la venta de las mercancías transportadas?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 34,
+        "end": 46
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11119,6 +14508,13 @@
     "code": "1A04071",
     "section": "1A",
     "prompt": "Si el transportista no hace la anotación de reservas en la carta de porte CMR, ¿se presume que la mercancía y su embalaje estaban en buen estado cuando fue entregada para el transporte?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 59,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11144,6 +14540,18 @@
     "code": "1A04072",
     "section": "1A",
     "prompt": "¿La pérdida de la carta de porte correspondiente a un transporte de mercancías sujeto al Convenio CMR afecta a la validez del contrato?",
+    "promptTerms": [
+      {
+        "term": "carta_porte",
+        "start": 18,
+        "end": 32
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 89,
+        "end": 101
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11169,6 +14577,23 @@
     "code": "1A04073",
     "section": "1A",
     "prompt": "Si, en un transporte internacional de mercancías sujeto al Convenio CMR, no se confecciona la carta de porte, ¿cómo queda afectado el contrato?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 10,
+        "end": 34
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 59,
+        "end": 71
+      },
+      {
+        "term": "carta_porte",
+        "start": 94,
+        "end": 108
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11194,6 +14619,23 @@
     "code": "1A04074",
     "section": "1A",
     "prompt": "¿Están sujetos al Convenio CMR los contratos de transporte internacional de mudanzas por carretera?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 18,
+        "end": 30
+      },
+      {
+        "term": "transporte_internacional",
+        "start": 48,
+        "end": 72
+      },
+      {
+        "term": "mudanza",
+        "start": 76,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11219,6 +14661,13 @@
     "code": "1A04075",
     "section": "1A",
     "prompt": "¿Cuál es el ámbito de aplicación del Convenio CMR?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 37,
+        "end": 49
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11244,6 +14693,18 @@
     "code": "1A04076",
     "section": "1A",
     "prompt": "¿Cuándo prescribe la responsabilidad por la pérdida o avería de las mercancías en un servicio de transporte internacional por carretera sometido al CMR?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 97,
+        "end": 121
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 148,
+        "end": 151
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11269,6 +14730,13 @@
     "code": "1A04077",
     "section": "1A",
     "prompt": "En el ámbito del Convenio CMR, ¿puede emitirse por medios electrónicos algún documento?",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 17,
+        "end": 29
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11295,6 +14763,18 @@
     "code": "1A04078",
     "section": "1A",
     "prompt": "En el ámbito del Convenio CMR, en caso de utilizar la carta de porte electrónica:",
+    "promptTerms": [
+      {
+        "term": "convenio_cmr",
+        "start": 17,
+        "end": 29
+      },
+      {
+        "term": "carta_porte",
+        "start": 54,
+        "end": 68
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11320,6 +14800,23 @@
     "code": "1A04079",
     "section": "1A",
     "prompt": "En un transporte internacional sometido al Convenio CMR, ¿qué debe hacer el transportista si, antes de llegar al destino, se hace imposible la ejecución del contrato en los términos previstos en la carta de porte?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 6,
+        "end": 30
+      },
+      {
+        "term": "convenio_cmr",
+        "start": 43,
+        "end": 55
+      },
+      {
+        "term": "carta_porte",
+        "start": 198,
+        "end": 212
+      }
+    ],
     "answers": [
       {
         "option": "A",

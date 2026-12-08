@@ -17,11 +17,12 @@ workspace:
   - packages/quiz_search
   - packages/questions_bank/transporte_mercancias_questions_bank
   - packages/questions_bank/scs_enfermero_questions_bank
+  - packages/quiz_analytics
+  - packages/quiz_analytics_posthog
   - packages/ui_kit
   - packages/quiz_app
   - packages/flutter_test_kit
   - packages/quiz_app_test
-  - packages/quiz_analytics
   - apps/pm_app
   - apps/scs_preguntas
   - widgetbook

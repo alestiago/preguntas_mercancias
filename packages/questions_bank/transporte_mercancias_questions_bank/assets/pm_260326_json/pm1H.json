@@ -3,6 +3,18 @@
     "code": "1H01001",
     "section": "1H",
     "prompt": "¿Qué período de vigencia tendrá el permiso de conducción de la clase C cuando el titular haya cumplido 66 años?",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 35,
+        "end": 56
+      },
+      {
+        "term": "clase_c",
+        "start": 63,
+        "end": 70
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -28,6 +40,13 @@
     "code": "1H01002",
     "section": "1H",
     "prompt": "¿Qué período de vigencia tendrán los permisos de conducción de las clases C1 y C1+E cuando el titular tenga 25 años?",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 37,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -53,6 +72,18 @@
     "code": "1H01003",
     "section": "1H",
     "prompt": "El permiso de conducción de la clase C+E solo podrá expedirse a los conductores que ya sean titulares de un permiso en vigor de la clase:",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 3,
+        "end": 24
+      },
+      {
+        "term": "clase_c",
+        "start": 31,
+        "end": 38
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -78,6 +109,23 @@
     "code": "1H01004",
     "section": "1H",
     "prompt": "Como regla general, ¿durante cuánto tiempo puede conducir en España una persona titular de un permiso de conducción extranjero no expedido por un país de la UE o el EEE?",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 94,
+        "end": 115
+      },
+      {
+        "term": "union_europea",
+        "start": 157,
+        "end": 159
+      },
+      {
+        "term": "eee",
+        "start": 165,
+        "end": 168
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -103,6 +151,23 @@
     "code": "1H01005",
     "section": "1H",
     "prompt": "Como regla general, ¿durante cuánto tiempo puede conducir en España una persona titular de un permiso de conducción extranjero no expedido por un país de la UE o el EEE?",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 94,
+        "end": 115
+      },
+      {
+        "term": "union_europea",
+        "start": 157,
+        "end": 159
+      },
+      {
+        "term": "eee",
+        "start": 165,
+        "end": 168
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -128,6 +193,18 @@
     "code": "1H01006",
     "section": "1H",
     "prompt": "Transcurrido el plazo de validez de un permiso extranjero, no UE ni EEE, ¿qué debe hacer su titular para poder seguir conduciendo en España?",
+    "promptTerms": [
+      {
+        "term": "union_europea",
+        "start": 62,
+        "end": 64
+      },
+      {
+        "term": "eee",
+        "start": 68,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -178,6 +255,13 @@
     "code": "1H01008",
     "section": "1H",
     "prompt": "¿Qué es la autorización administrativa especial para conducir vehículos que transportan mercancías peligrosas?",
+    "promptTerms": [
+      {
+        "term": "autorizacion_especial_mercancias_peligrosas",
+        "start": 11,
+        "end": 109
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -203,6 +287,13 @@
     "code": "1H01009",
     "section": "1H",
     "prompt": "La autorización administrativa especial para conducir vehículos que transportan mercancías peligrosas, ¿habilita por sí misma para la conducción?",
+    "promptTerms": [
+      {
+        "term": "autorizacion_especial_mercancias_peligrosas",
+        "start": 3,
+        "end": 101
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -228,6 +319,13 @@
     "code": "1H01010",
     "section": "1H",
     "prompt": "¿Qué requisitos son necesarios para obtener la autorización administrativa especial para conducir vehículos que transportan mercancías peligrosas?",
+    "promptTerms": [
+      {
+        "term": "autorizacion_especial_mercancias_peligrosas",
+        "start": 47,
+        "end": 145
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -253,6 +351,13 @@
     "code": "1H01011",
     "section": "1H",
     "prompt": "¿Qué requisitos son necesarios para prorrogar la autorización administrativa especial para conducir vehículos que transportan mercancías peligrosas?",
+    "promptTerms": [
+      {
+        "term": "autorizacion_especial_mercancias_peligrosas",
+        "start": 49,
+        "end": 147
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -278,6 +383,13 @@
     "code": "1H01012",
     "section": "1H",
     "prompt": "¿Qué vigencia tiene la autorización administrativa especial para conducir vehículos que transportan mercancías peligrosas?",
+    "promptTerms": [
+      {
+        "term": "autorizacion_especial_mercancias_peligrosas",
+        "start": 23,
+        "end": 121
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -303,6 +415,13 @@
     "code": "1H01013",
     "section": "1H",
     "prompt": "¿Puede prorrogarse la autorización administrativa especial para conducir vehículos que transportan mercancías peligrosas?",
+    "promptTerms": [
+      {
+        "term": "autorizacion_especial_mercancias_peligrosas",
+        "start": 22,
+        "end": 120
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -328,6 +447,13 @@
     "code": "1H01014",
     "section": "1H",
     "prompt": "¿Qué requisitos son necesarios para prorrogar la autorización administrativa especial para conducir vehículos que transportan mercancías peligrosas?",
+    "promptTerms": [
+      {
+        "term": "autorizacion_especial_mercancias_peligrosas",
+        "start": 49,
+        "end": 147
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -353,6 +479,18 @@
     "code": "1H01015",
     "section": "1H",
     "prompt": "El permiso de conducción de la clase C1+E solo podrá expedirse a los conductores que ya sean titulares de un permiso en vigor de la clase:",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 3,
+        "end": 24
+      },
+      {
+        "term": "clase_c1e",
+        "start": 31,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -403,6 +541,23 @@
     "code": "1H01017",
     "section": "1H",
     "prompt": "¿Cuál será la edad mínima requerida para la obtención del permiso de conducción de la clase C si no se ha obtenido el CAP en la modalidad inicial ordinaria?",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 58,
+        "end": 79
+      },
+      {
+        "term": "clase_c",
+        "start": 86,
+        "end": 93
+      },
+      {
+        "term": "cap",
+        "start": 118,
+        "end": 121
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -428,6 +583,13 @@
     "code": "1H01018",
     "section": "1H",
     "prompt": "¿Qué documento puede sustituir temporalmente, cuando sea necesario, un permiso de circulación con los mismos efectos que este?",
+    "promptTerms": [
+      {
+        "term": "permiso_circulacion",
+        "start": 71,
+        "end": 93
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -453,6 +615,13 @@
     "code": "1H01019",
     "section": "1H",
     "prompt": "¿De cuántos permisos de conducción puede ser titular una persona?",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 12,
+        "end": 34
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -503,6 +672,18 @@
     "code": "1H01021",
     "section": "1H",
     "prompt": "¿Cuál será la edad mínima requerida para la obtención del permiso de conducción de la clase C1+E?",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 58,
+        "end": 79
+      },
+      {
+        "term": "clase_c1e",
+        "start": 86,
+        "end": 96
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -528,6 +709,23 @@
     "code": "1H01022",
     "section": "1H",
     "prompt": "¿Cuál será la edad mínima requerida para la obtención del permiso de conducción de la clase C+E si no se ha obtenido el CAP en la modalidad inicial ordinaria?",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 58,
+        "end": 79
+      },
+      {
+        "term": "clase_c",
+        "start": 86,
+        "end": 93
+      },
+      {
+        "term": "cap",
+        "start": 120,
+        "end": 123
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -553,6 +751,13 @@
     "code": "1H01023",
     "section": "1H",
     "prompt": "Cualquier variación de los datos que figuran en el permiso de conducción deberá ser comunicada por el titular a la Jefatura Provincial de Tráfico dentro del plazo de:",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 51,
+        "end": 72
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -578,6 +783,13 @@
     "code": "1H01024",
     "section": "1H",
     "prompt": "¿Qué vehículos autoriza a conducir el permiso de la clase C1+E?",
+    "promptTerms": [
+      {
+        "term": "clase_c1e",
+        "start": 38,
+        "end": 62
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -628,6 +840,13 @@
     "code": "1H01026",
     "section": "1H",
     "prompt": "¿Qué vehículos autoriza a conducir el permiso de la clase C?",
+    "promptTerms": [
+      {
+        "term": "clase_c",
+        "start": 38,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -653,6 +872,13 @@
     "code": "1H01027",
     "section": "1H",
     "prompt": "¿Qué requisito es necesario para obtener un permiso de conducción?",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 44,
+        "end": 65
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -678,6 +904,13 @@
     "code": "1H01028",
     "section": "1H",
     "prompt": "¿Qué requisitos son necesarios para obtener un permiso de conducción?",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 47,
+        "end": 68
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -728,6 +961,13 @@
     "code": "1H01030",
     "section": "1H",
     "prompt": "¿Qué período de vigencia tendrá el permiso de conducir de la clase B si su titular tiene menos de 65 años?",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 35,
+        "end": 54
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -753,6 +993,23 @@
     "code": "1H01031",
     "section": "1H",
     "prompt": "Los permisos de conducción expedidos en países de la UE o del EEE …",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 4,
+        "end": 26
+      },
+      {
+        "term": "union_europea",
+        "start": 53,
+        "end": 55
+      },
+      {
+        "term": "eee",
+        "start": 62,
+        "end": 65
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -803,6 +1060,13 @@
     "code": "1H01033",
     "section": "1H",
     "prompt": "La obtención del permiso de conducir C+E implica la concesión del permiso..",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 17,
+        "end": 36
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -828,6 +1092,13 @@
     "code": "1H01035",
     "section": "1H",
     "prompt": "¿En qué caso se podrán expedir duplicados del permiso de conducción?",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 46,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -853,6 +1124,13 @@
     "code": "1H01036",
     "section": "1H",
     "prompt": "¿En qué casos se podrán expedir duplicados del permiso de conducción?",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 47,
+        "end": 68
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -878,6 +1156,13 @@
     "code": "1H01037",
     "section": "1H",
     "prompt": "¿Qué documentos deben adjuntarse a la solicitud de duplicado del permiso de conducción?",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 65,
+        "end": 86
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -928,6 +1213,13 @@
     "code": "1H01039",
     "section": "1H",
     "prompt": "Para conducir vehículos que transporten mercancías peligrosas, se exigirá una autorización:",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 40,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -953,6 +1245,23 @@
     "code": "1H01040",
     "section": "1H",
     "prompt": "¿Cuál será la edad mínima requerida para la obtención del permiso de conducción de la clase C si se ha obtenido previamente el CAP con un curso de la modalidad inicial ordinaria?",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 58,
+        "end": 79
+      },
+      {
+        "term": "clase_c",
+        "start": 86,
+        "end": 93
+      },
+      {
+        "term": "cap",
+        "start": 127,
+        "end": 130
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -978,6 +1287,23 @@
     "code": "1H01041",
     "section": "1H",
     "prompt": "¿Cuál será la edad mínima requerida para la obtención del permiso de conducción de la clase C+E si se ha obtenido previamente el CAP con un curso de la modalidad inicial ordinaria?",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 58,
+        "end": 79
+      },
+      {
+        "term": "clase_c",
+        "start": 86,
+        "end": 93
+      },
+      {
+        "term": "cap",
+        "start": 129,
+        "end": 132
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1003,6 +1329,13 @@
     "code": "1H02001",
     "section": "1H",
     "prompt": "¿Cuál es la velocidad máxima a la que pueden circular los vehículos que transporten mercancías peligrosas en travesías?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 84,
+        "end": 105
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1028,6 +1361,13 @@
     "code": "1H02002",
     "section": "1H",
     "prompt": "¿Cuál es la velocidad máxima a la que pueden circular los vehículos que realicen transporte de mercancías peligrosas en vías urbanas con límite genérico de 50 km/h?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 95,
+        "end": 116
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1103,6 +1443,13 @@
     "code": "1H02005",
     "section": "1H",
     "prompt": "¿Se pueden establecer restricciones a la circulación por una carretera a vehículos con Masa Máxima Autorizada superior a 3.500 kilogramos?",
+    "promptTerms": [
+      {
+        "term": "mma",
+        "start": 87,
+        "end": 109
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1128,6 +1475,13 @@
     "code": "1H02006",
     "section": "1H",
     "prompt": "¿Qué constituye un delito contra la seguridad vial?",
+    "promptTerms": [
+      {
+        "term": "seguridad_vial",
+        "start": 36,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1153,6 +1507,13 @@
     "code": "1H02007",
     "section": "1H",
     "prompt": "¿Qué constituye un delito contra la seguridad vial?",
+    "promptTerms": [
+      {
+        "term": "seguridad_vial",
+        "start": 36,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1178,6 +1539,23 @@
     "code": "1H02008",
     "section": "1H",
     "prompt": "¿Cuál es la tasa de alcohol en sangre a partir de la cual establece el Código Penal que un conductor ha cometido un delito contra la seguridad vial?",
+    "promptTerms": [
+      {
+        "term": "tasa_alcohol",
+        "start": 12,
+        "end": 27
+      },
+      {
+        "term": "codigo_penal",
+        "start": 71,
+        "end": 83
+      },
+      {
+        "term": "seguridad_vial",
+        "start": 133,
+        "end": 147
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1203,6 +1581,13 @@
     "code": "1H02009",
     "section": "1H",
     "prompt": "Conducir un vehículo con temeridad manifiesta, sin poner en peligro concreto la vida o integridad de las personas, ¿es un delito contra la seguridad vial?",
+    "promptTerms": [
+      {
+        "term": "seguridad_vial",
+        "start": 139,
+        "end": 153
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1403,6 +1788,13 @@
     "code": "1H02017",
     "section": "1H",
     "prompt": "¿Qué vehículos deben circular por el arcén transitable de su derecha?",
+    "promptTerms": [
+      {
+        "term": "arcen",
+        "start": 37,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1453,6 +1845,13 @@
     "code": "1H02019",
     "section": "1H",
     "prompt": "¿A qué velocidad máxima puede circular un camión que transporta mercancías peligrosas por una autopista?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 64,
+        "end": 85
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1478,6 +1877,13 @@
     "code": "1H02020",
     "section": "1H",
     "prompt": "¿A qué velocidad máxima puede circular un camión que transporta mercancías peligrosas por una carretera convencional?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 64,
+        "end": 85
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1778,6 +2184,13 @@
     "code": "1H02032",
     "section": "1H",
     "prompt": "Conducir un vehículo sin poseer el permiso de conducción necesario es …",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 35,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1828,6 +2241,13 @@
     "code": "1H02034",
     "section": "1H",
     "prompt": "Un conductor que, a requerimiento de un agente de la autoridad, se niegue a someterse a las pruebas legalmente establecidas para la comprobación de las tasas de alcoholemia:",
+    "promptTerms": [
+      {
+        "term": "tasa_alcohol",
+        "start": 161,
+        "end": 172
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2112,6 +2532,13 @@
     "code": "1H03010",
     "section": "1H",
     "prompt": "¿Qué es un lecho de frenado?",
+    "promptTerms": [
+      {
+        "term": "lecho_frenado",
+        "start": 11,
+        "end": 27
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2138,6 +2565,13 @@
     "code": "1H03011",
     "section": "1H",
     "prompt": "Normalmente, ¿a qué distancia de su entrada encontraremos una señal que indique la existencia de un lecho de frenado?",
+    "promptTerms": [
+      {
+        "term": "lecho_frenado",
+        "start": 100,
+        "end": 116
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2241,6 +2675,13 @@
     "code": "1H03015",
     "section": "1H",
     "prompt": "¿Qué se entiende por \"seguridad vial activa\"?",
+    "promptTerms": [
+      {
+        "term": "seguridad_vial",
+        "start": 22,
+        "end": 36
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2421,6 +2862,13 @@
     "code": "1H03022",
     "section": "1H",
     "prompt": "En un vehículo, que conserva las características esenciales de los turismos, que esté dispuesto para el transporte de mercancías con una Masa Máxima Autorizada de hasta 3.500 kilogramos, ¿es obligatorio utilizar cinturones de seguridad?",
+    "promptTerms": [
+      {
+        "term": "mma",
+        "start": 137,
+        "end": 159
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2471,6 +2919,13 @@
     "code": "1H04002",
     "section": "1H",
     "prompt": "¿Cómo se debe comprobar que se ha producido parada cardiaca?",
+    "promptTerms": [
+      {
+        "term": "parada_cardiaca",
+        "start": 44,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2497,6 +2952,13 @@
     "code": "1H04003",
     "section": "1H",
     "prompt": "¿Cómo se debe realizar la reanimación cardiopulmonar?",
+    "promptTerms": [
+      {
+        "term": "rcp",
+        "start": 26,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2550,6 +3012,13 @@
     "code": "1H04005",
     "section": "1H",
     "prompt": "¿Cuál debe ser la relación entre las compresiones y ventilaciones en la reanimación cardiopulmonar?",
+    "promptTerms": [
+      {
+        "term": "rcp",
+        "start": 72,
+        "end": 98
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2576,6 +3045,13 @@
     "code": "1H04006",
     "section": "1H",
     "prompt": "¿Cuál es el segundo paso a realizar, tras preservar la seguridad de la circulación, ante un accidente de tráfico con víctimas?",
+    "promptTerms": [
+      {
+        "term": "accidente_trafico",
+        "start": 92,
+        "end": 112
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2654,6 +3130,13 @@
     "code": "1H04009",
     "section": "1H",
     "prompt": "¿Cuál es la mejor forma de trasladar a los heridos de un accidente de tráfico?",
+    "promptTerms": [
+      {
+        "term": "accidente_trafico",
+        "start": 57,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2680,6 +3163,13 @@
     "code": "1H04010",
     "section": "1H",
     "prompt": "¿Cuál es la posición más adecuada para practicar la reanimación cardiopulmonar (RCP) a un accidentado?",
+    "promptTerms": [
+      {
+        "term": "rcp",
+        "start": 52,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2810,6 +3300,13 @@
     "code": "1H04015",
     "section": "1H",
     "prompt": "¿Qué es la parada cardiorrespiratoria?",
+    "promptTerms": [
+      {
+        "term": "parada_cardiaca",
+        "start": 11,
+        "end": 37
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2836,6 +3333,13 @@
     "code": "1H04016",
     "section": "1H",
     "prompt": "¿Qué es lo primero que debemos hacer en caso de encontrarnos con un accidente de tráfico con víctimas?",
+    "promptTerms": [
+      {
+        "term": "accidente_trafico",
+        "start": 68,
+        "end": 88
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2862,6 +3366,13 @@
     "code": "1H04017",
     "section": "1H",
     "prompt": "¿Quiénes están legalmente obligados a actuar ante un accidente de tráfico?",
+    "promptTerms": [
+      {
+        "term": "accidente_trafico",
+        "start": 53,
+        "end": 73
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2887,6 +3398,13 @@
     "code": "1H04018",
     "section": "1H",
     "prompt": "¿Se debe tapar a los heridos de un accidente de tráfico?",
+    "promptTerms": [
+      {
+        "term": "accidente_trafico",
+        "start": 35,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3043,6 +3561,13 @@
     "code": "1H04024",
     "section": "1H",
     "prompt": "¿Es habitual el politraumatismo en las víctimas de accidentes de tráfico?",
+    "promptTerms": [
+      {
+        "term": "accidente_trafico",
+        "start": 51,
+        "end": 72
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3355,6 +3880,13 @@
     "code": "1H04036",
     "section": "1H",
     "prompt": "Cuando quede inmovilizado un vehículo en un accidente, el conductor...",
+    "promptTerms": [
+      {
+        "term": "inmovilizado",
+        "start": 13,
+        "end": 25
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3562,6 +4094,13 @@
     "code": "1H04044",
     "section": "1H",
     "prompt": "Los usuarios de las vías que se vean implicados en un accidente de tráfico, lo presencien o tengan conocimiento de él, ¿a qué estarán obligados?",
+    "promptTerms": [
+      {
+        "term": "accidente_trafico",
+        "start": 54,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3639,6 +4178,13 @@
     "code": "1H04047",
     "section": "1H",
     "prompt": "Si en un accidente de tráfico un herido sufre una hemorragia externa, ¿qué debemos hacer, entre otras cosas, para intentar que deje de sangrar?",
+    "promptTerms": [
+      {
+        "term": "accidente_trafico",
+        "start": 9,
+        "end": 29
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3716,6 +4262,13 @@
     "code": "1H04050",
     "section": "1H",
     "prompt": "Si nos encontramos ante un accidente de tráfico con heridos graves:",
+    "promptTerms": [
+      {
+        "term": "accidente_trafico",
+        "start": 27,
+        "end": 47
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3950,6 +4503,13 @@
     "code": "1H05003",
     "section": "1H",
     "prompt": "A la hora de la estiba, ¿qué regla general debemos aplicar?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 16,
+        "end": 22
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4028,6 +4588,13 @@
     "code": "1H05006",
     "section": "1H",
     "prompt": "¿Qué función cumplen las cantoneras en la estiba?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 42,
+        "end": 48
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4054,6 +4621,13 @@
     "code": "1H05007",
     "section": "1H",
     "prompt": "¿Para qué se emplean los tensores en la estiba?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 40,
+        "end": 46
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4080,6 +4654,13 @@
     "code": "1H05008",
     "section": "1H",
     "prompt": "Una buena estiba requiere que la carga sea colocada:",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 10,
+        "end": 16
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4106,6 +4687,13 @@
     "code": "1H05009",
     "section": "1H",
     "prompt": "Una buena estiba requiere que la carga sea colocada:",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 10,
+        "end": 16
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4132,6 +4720,13 @@
     "code": "1H05010",
     "section": "1H",
     "prompt": "Una buena estiba requiere que la carga sea colocada:",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 10,
+        "end": 16
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4158,6 +4753,13 @@
     "code": "1H05011",
     "section": "1H",
     "prompt": "¿Para qué sirve un tensor en la estiba de mercancía en un vehículo?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 32,
+        "end": 38
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4184,6 +4786,13 @@
     "code": "1H05012",
     "section": "1H",
     "prompt": "¿Qué utilidad principal tiene la madera en la estiba de una mercancía?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 46,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4210,6 +4819,13 @@
     "code": "1H05013",
     "section": "1H",
     "prompt": "¿Qué es la estiba?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 11,
+        "end": 17
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4288,6 +4904,13 @@
     "code": "1H05016",
     "section": "1H",
     "prompt": "¿Cómo se deben estibar los troncos y piezas de madera que se van a transportar transversalmente?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 15,
+        "end": 22
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4365,6 +4988,13 @@
     "code": "1H05019",
     "section": "1H",
     "prompt": "¿El modo de estibar la mercancía tiene influencia en la estabilidad del vehículo?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 12,
+        "end": 19
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4390,6 +5020,18 @@
     "code": "1H05020",
     "section": "1H",
     "prompt": "¿El modo de estibar la mercancía en un camión tiene alguna incidencia sobre la seguridad vial?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 12,
+        "end": 19
+      },
+      {
+        "term": "seguridad_vial",
+        "start": 79,
+        "end": 93
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4441,6 +5083,13 @@
     "code": "1H05022",
     "section": "1H",
     "prompt": "¿Qué factor de los siguientes tiene incidencia en la estiba de la carga?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 53,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4519,6 +5168,13 @@
     "code": "1H05025",
     "section": "1H",
     "prompt": "¿Cuál de los siguientes es un método de sujeción de la carga?",
+    "promptTerms": [
+      {
+        "term": "sujecion_carga",
+        "start": 40,
+        "end": 60
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4545,6 +5201,13 @@
     "code": "1H05026",
     "section": "1H",
     "prompt": "Para efectuar una estiba adecuada de la mercancía hay que considerar:",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 18,
+        "end": 24
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4572,6 +5235,13 @@
     "code": "1H05027",
     "section": "1H",
     "prompt": "A efectos de organizar la carga y estiba de un vehículo, se consideran cargas indivisibles:",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 34,
+        "end": 40
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4597,6 +5267,18 @@
     "code": "1H05028",
     "section": "1H",
     "prompt": "Una correcta estiba requiere considerar los requisitos de resistencia de los puntos de amarre:",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 13,
+        "end": 19
+      },
+      {
+        "term": "amarre",
+        "start": 87,
+        "end": 93
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4749,6 +5431,13 @@
     "code": "1H05034",
     "section": "1H",
     "prompt": "¿Cuál es el mejor método de sujeción de la carga sobre un vehículo de carretera?",
+    "promptTerms": [
+      {
+        "term": "sujecion_carga",
+        "start": 28,
+        "end": 48
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4801,6 +5490,13 @@
     "code": "1H05036",
     "section": "1H",
     "prompt": "El bloqueo, en cuanto método de sujeción de la carga, consiste en:",
+    "promptTerms": [
+      {
+        "term": "sujecion_carga",
+        "start": 32,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4931,6 +5627,13 @@
     "code": "1H05041",
     "section": "1H",
     "prompt": "Si solo se aplica el bloqueo global como método de sujeción de la carga, la suma de espacios vacíos en cualquier dirección horizontal:",
+    "promptTerms": [
+      {
+        "term": "sujecion_carga",
+        "start": 51,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4957,6 +5660,13 @@
     "code": "1H05042",
     "section": "1H",
     "prompt": "¿Cuál de los siguientes es un sistema de amarre directo?",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 41,
+        "end": 47
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4983,6 +5693,13 @@
     "code": "1H05043",
     "section": "1H",
     "prompt": "Los sistemas de amarre directo de la carga:",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 4,
+        "end": 22
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5010,6 +5727,13 @@
     "code": "1H05044",
     "section": "1H",
     "prompt": "Los sistemas de amarre de la carga que se basan en crear una fuerza contraria a las fuerzas de inercia se denominan:",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 4,
+        "end": 22
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5036,6 +5760,13 @@
     "code": "1H05045",
     "section": "1H",
     "prompt": "Si solo se utilizan cuatro amarres para el amarre directo de una carga, ¿cómo se colocarán?",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 27,
+        "end": 34
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5062,6 +5793,13 @@
     "code": "1H05046",
     "section": "1H",
     "prompt": "¿Cuántos amarres se usan en el amarre paralelo?",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 9,
+        "end": 16
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5088,6 +5826,13 @@
     "code": "1H05047",
     "section": "1H",
     "prompt": "¿Qué tipo de amarres experimentan menos fuerza?",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 13,
+        "end": 20
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5114,6 +5859,13 @@
     "code": "1H05048",
     "section": "1H",
     "prompt": "¿Cómo se denomina también a los amarres de medio rizo?",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 32,
+        "end": 39
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5140,6 +5892,13 @@
     "code": "1H05049",
     "section": "1H",
     "prompt": "Los amarres de medio rizo tienen como finalidad principal impedir los desplazamientos:",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 4,
+        "end": 11
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5166,6 +5925,13 @@
     "code": "1H05050",
     "section": "1H",
     "prompt": "¿Cuántos amarres se requieren para un amarre de medio rizo?",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 9,
+        "end": 16
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5245,6 +6011,13 @@
     "code": "1H05053",
     "section": "1H",
     "prompt": "Durante el transporte, la fuerza de un amarre superior:",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 39,
+        "end": 54
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5271,6 +6044,13 @@
     "code": "1H05054",
     "section": "1H",
     "prompt": "Los sistemas de amarre superior de la carga:",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 4,
+        "end": 22
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5298,6 +6078,13 @@
     "code": "1H05055",
     "section": "1H",
     "prompt": "En los sistemas de amarre superior de la carga, la intensidad del rozamiento depende de:",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 7,
+        "end": 25
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5324,6 +6111,13 @@
     "code": "1H05056",
     "section": "1H",
     "prompt": "En los sistemas de amarre superior de la carga, la intensidad del rozamiento depende de:",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 7,
+        "end": 25
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5350,6 +6144,13 @@
     "code": "1H05057",
     "section": "1H",
     "prompt": "Los sistemas de amarre de la carga que se basan en aumentar el rozamiento entre la carga y la caja del vehículo se denominan:",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 4,
+        "end": 22
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5376,6 +6177,13 @@
     "code": "1H05058",
     "section": "1H",
     "prompt": "¿Qué sucede en un amarre superior si el ángulo entre los elementos de amarre y la plataforma de carga es reducido?",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 18,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5402,6 +6210,13 @@
     "code": "1H05059",
     "section": "1H",
     "prompt": "¿Cómo se ubican los puntos de amarre de un vehículo?",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 30,
+        "end": 36
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5480,6 +6295,13 @@
     "code": "1H05062",
     "section": "1H",
     "prompt": "¿En qué material se fabrican la mayoría de las correas de estiba?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 58,
+        "end": 64
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5506,6 +6328,13 @@
     "code": "1H05063",
     "section": "1H",
     "prompt": "¿En qué material se fabrican las correas de estiba?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 44,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5532,6 +6361,13 @@
     "code": "1H05064",
     "section": "1H",
     "prompt": "Una característica de las correas de estiba fabricadas en poliéster es:",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 37,
+        "end": 43
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5559,6 +6395,13 @@
     "code": "1H05065",
     "section": "1H",
     "prompt": "¿Qué datos se indican en la etiqueta de una correa de estiba?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 54,
+        "end": 60
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5585,6 +6428,13 @@
     "code": "1H05066",
     "section": "1H",
     "prompt": "¿En qué momento se recomienda sustituir una correa de estiba?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 54,
+        "end": 60
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5611,6 +6461,13 @@
     "code": "1H05067",
     "section": "1H",
     "prompt": "Se considera que un cable de acero usado en la estiba de mercancía presenta deterioro cuando:",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 47,
+        "end": 53
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5637,6 +6494,13 @@
     "code": "1H05068",
     "section": "1H",
     "prompt": "Si los cables de acero utilizados en la estiba se colocan sobre esquinas:",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 40,
+        "end": 46
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5689,6 +6553,13 @@
     "code": "1H05070",
     "section": "1H",
     "prompt": "Las cadenas de estiba y las cadenas de elevación:",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 15,
+        "end": 21
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5715,6 +6586,13 @@
     "code": "1H05071",
     "section": "1H",
     "prompt": "¿Qué se debe hacer si un eslabón de una cadena de estiba de mercancía se ha torcido?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 50,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5741,6 +6619,13 @@
     "code": "1H05072",
     "section": "1H",
     "prompt": "Una cadena de amarre:",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 4,
+        "end": 20
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5768,6 +6653,13 @@
     "code": "1H05073",
     "section": "1H",
     "prompt": "¿Cuándo se considera que una cadena está deteriorada y no se debe utilizar en la estiba de mercancía?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 81,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5795,6 +6687,13 @@
     "code": "1H05074",
     "section": "1H",
     "prompt": "¿De qué material se fabrican las eslingas utilizadas en la estiba de mercancías?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 59,
+        "end": 65
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5822,6 +6721,13 @@
     "code": "1H05075",
     "section": "1H",
     "prompt": "En la estiba de mercancías los ganchos se usan para enlazar:",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 6,
+        "end": 12
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5848,6 +6754,13 @@
     "code": "1H05076",
     "section": "1H",
     "prompt": "¿Para qué se utilizan los grilletes en la estiba de mercancías?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 42,
+        "end": 48
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5874,6 +6787,13 @@
     "code": "1H05077",
     "section": "1H",
     "prompt": "¿De qué material están hechos los tensores utilizados en la estiba de mercancías?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 60,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6084,6 +7004,13 @@
     "code": "1H05085",
     "section": "1H",
     "prompt": "¿Cuál de los siguientes es un material utilizado en la estiba para aumentar el rozamiento de la carga?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 55,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6110,6 +7037,13 @@
     "code": "1H05086",
     "section": "1H",
     "prompt": "¿Cómo se coloca el material utilizado en la estiba para aumentar el rozamiento de la carga?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 44,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6188,6 +7122,13 @@
     "code": "1H05089",
     "section": "1H",
     "prompt": "¿Se utilizan bolsas de aire hinchables en la estiba de cargas?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 45,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6241,6 +7182,13 @@
     "code": "1H05091",
     "section": "1H",
     "prompt": "¿Cuándo es necesario utilizar materiales de relleno para la estiba correcta de la mercancía en un vehículo?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 60,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6267,6 +7215,18 @@
     "code": "1H05092",
     "section": "1H",
     "prompt": "Los criterios de estiba de un contenedor en un vehículo de carretera son diferentes dependiendo de:",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 17,
+        "end": 23
+      },
+      {
+        "term": "contenedor",
+        "start": 30,
+        "end": 40
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6294,6 +7254,13 @@
     "code": "1H05093",
     "section": "1H",
     "prompt": "Para el transporte por carretera de un contenedor en condiciones adecuadas, ¿el vehículo debe disponer necesariamente de cierres giratorios?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 39,
+        "end": 49
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6320,6 +7287,13 @@
     "code": "1H05094",
     "section": "1H",
     "prompt": "¿Cuál de los siguientes es el elemento de sujeción más apropiado para la sujeción de un contenedor en un vehículo de carretera?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 88,
+        "end": 98
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6346,6 +7320,13 @@
     "code": "1H05095",
     "section": "1H",
     "prompt": "¿Qué equipo se debe utilizar para fijar un contenedor grande sobre un vehículo de carretera?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 43,
+        "end": 53
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6372,6 +7353,13 @@
     "code": "1H05096",
     "section": "1H",
     "prompt": "¿Cuántos cierres giratorios se deben utilizar, como mínimo, para fijar un contenedor grande sobre un vehículo de carretera?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 74,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6398,6 +7386,13 @@
     "code": "1H05097",
     "section": "1H",
     "prompt": "Cuando un contenedor se fija en un vehículo de carretera con cierres giratorios:",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 10,
+        "end": 20
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6424,6 +7419,13 @@
     "code": "1H05098",
     "section": "1H",
     "prompt": "¿Cuál de los siguientes es un tipo de cierre giratorio para fijación de contenedores sobre vehículos de carretera?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 72,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6740,6 +7742,13 @@
     "code": "1H05110",
     "section": "1H",
     "prompt": "¿Cuántos amarres se recomiendan, como mínimo, para la sujeción de troncos sin corteza en una plataforma con compuerta delantera resistente?",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 9,
+        "end": 16
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6766,6 +7775,13 @@
     "code": "1H05111",
     "section": "1H",
     "prompt": "¿Cómo se deben estibar los troncos y piezas de madera que se van a transportar transversalmente?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 15,
+        "end": 22
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6975,6 +7991,13 @@
     "code": "1H05119",
     "section": "1H",
     "prompt": "¿Qué elemento es el más adecuado para la estiba de bobinas?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 41,
+        "end": 47
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7053,6 +8076,13 @@
     "code": "1H05122",
     "section": "1H",
     "prompt": "El amarre cruzado superior está recomendado para inmovilizar:",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 3,
+        "end": 9
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7079,6 +8109,13 @@
     "code": "1H05123",
     "section": "1H",
     "prompt": "El amarre cruzado superior inmoviliza los palés:",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 3,
+        "end": 9
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7105,6 +8142,13 @@
     "code": "1H05124",
     "section": "1H",
     "prompt": "Se considera que la sujeción de la carga es correcta cuando, en cualquier situación de funcionamiento del vehículo:",
+    "promptTerms": [
+      {
+        "term": "sujecion_carga",
+        "start": 20,
+        "end": 40
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7130,6 +8174,13 @@
     "code": "1H05125",
     "section": "1H",
     "prompt": "Se considera que la sujeción de la carga es correcta cuando:",
+    "promptTerms": [
+      {
+        "term": "sujecion_carga",
+        "start": 20,
+        "end": 40
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7156,6 +8207,13 @@
     "code": "1H05126",
     "section": "1H",
     "prompt": "¿Las Fuerzas de Seguridad están habilitadas para inspeccionar la sujeción de la carga de un camión?",
+    "promptTerms": [
+      {
+        "term": "sujecion_carga",
+        "start": 65,
+        "end": 85
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7181,6 +8239,13 @@
     "code": "1H05127",
     "section": "1H",
     "prompt": "¿Cómo se clasifican las deficiencias detectadas en la sujeción de la carga durante una inspección en carretera?",
+    "promptTerms": [
+      {
+        "term": "sujecion_carga",
+        "start": 54,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7281,6 +8346,13 @@
     "code": "1H05131",
     "section": "1H",
     "prompt": "¿Qué grado de deficiencia se asignará si, durante una inspección en carretera, se observa que la sujeción de la carga presenta varias de ellas?",
+    "promptTerms": [
+      {
+        "term": "sujecion_carga",
+        "start": 97,
+        "end": 117
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7306,6 +8378,13 @@
     "code": "1H05132",
     "section": "1H",
     "prompt": "¿Cómo se debe estibar los bloques de granito en el transporte?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 14,
+        "end": 21
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7357,6 +8436,13 @@
     "code": "1H05134",
     "section": "1H",
     "prompt": "¿Cuál es un principio básico al estibar cargas combinadas en un vehículo?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 32,
+        "end": 39
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7460,6 +8546,13 @@
     "code": "1H05138",
     "section": "1H",
     "prompt": "¿Qué regla general aplicaremos a la hora de la estiba?",
+    "promptTerms": [
+      {
+        "term": "estiba",
+        "start": 47,
+        "end": 53
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7641,6 +8734,13 @@
     "code": "1H05145",
     "section": "1H",
     "prompt": "A mayor altura del centro de gravedad, la estabilidad del vehículo:",
+    "promptTerms": [
+      {
+        "term": "centro_gravedad",
+        "start": 19,
+        "end": 37
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7667,6 +8767,13 @@
     "code": "1H05146",
     "section": "1H",
     "prompt": "Para garantizar que el vehículo reaccione correctamente durante una frenada, ¿qué se tendrá en cuenta respecto a su centro de gravedad?",
+    "promptTerms": [
+      {
+        "term": "centro_gravedad",
+        "start": 116,
+        "end": 134
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7693,6 +8800,13 @@
     "code": "1H05147",
     "section": "1H",
     "prompt": "¿Qué supone un incremento de la altura del centro de gravedad del vehículo?",
+    "promptTerms": [
+      {
+        "term": "centro_gravedad",
+        "start": 43,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7719,6 +8833,13 @@
     "code": "1H05148",
     "section": "1H",
     "prompt": "¿Qué supone un incremento de la altura del centro de gravedad del vehículo?",
+    "promptTerms": [
+      {
+        "term": "centro_gravedad",
+        "start": 43,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7745,6 +8866,13 @@
     "code": "1H05149",
     "section": "1H",
     "prompt": "Un incremento de la altura del centro de gravedad del vehículo supone:",
+    "promptTerms": [
+      {
+        "term": "centro_gravedad",
+        "start": 31,
+        "end": 49
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7771,6 +8899,13 @@
     "code": "1H05150",
     "section": "1H",
     "prompt": "¿Qué supone un incremento de la altura del centro de gravedad del vehículo?",
+    "promptTerms": [
+      {
+        "term": "centro_gravedad",
+        "start": 43,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7797,6 +8932,13 @@
     "code": "1H05151",
     "section": "1H",
     "prompt": "¿Qué supone un incremento de la altura del centro de gravedad del vehículo?",
+    "promptTerms": [
+      {
+        "term": "centro_gravedad",
+        "start": 43,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",

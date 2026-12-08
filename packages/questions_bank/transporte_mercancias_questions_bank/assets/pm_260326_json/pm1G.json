@@ -78,6 +78,13 @@
     "code": "1G01004",
     "section": "1G",
     "prompt": "Todo vehículo a motor o conjunto de vehículos deberá poder describir una trayectoria circular completa de 360 grados cuyos radios, exterior e interior, sean respectivamente de:",
+    "promptTerms": [
+      {
+        "term": "conjunto_vehiculos",
+        "start": 24,
+        "end": 45
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -103,6 +110,13 @@
     "code": "1G01005",
     "section": "1G",
     "prompt": "Un remolque de tres ejes puede circular, transportando mercancías, con una masa total de hasta:",
+    "promptTerms": [
+      {
+        "term": "remolque",
+        "start": 3,
+        "end": 11
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -128,6 +142,13 @@
     "code": "1G01006",
     "section": "1G",
     "prompt": "¿Cuál es la distancia máxima autorizada entre el eje del pivote de enganche y un punto cualquiera de la parte delantera del semirremolque, medida horizontalmente?",
+    "promptTerms": [
+      {
+        "term": "semirremolque",
+        "start": 124,
+        "end": 137
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -153,6 +174,13 @@
     "code": "1G01007",
     "section": "1G",
     "prompt": "¿Cuál es la distancia máxima autorizada entre el eje pivote de enganche y la parte trasera del semirremolque?",
+    "promptTerms": [
+      {
+        "term": "semirremolque",
+        "start": 95,
+        "end": 108
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -178,6 +206,13 @@
     "code": "1G01008",
     "section": "1G",
     "prompt": "¿Cuál es la distancia mínima permitida entre el eje posterior del vehículo tractor y el eje delantero del remolque para que tenga permitida la circulación?",
+    "promptTerms": [
+      {
+        "term": "remolque",
+        "start": 106,
+        "end": 114
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -228,6 +263,13 @@
     "code": "1G01010",
     "section": "1G",
     "prompt": "¿Cuál es la longitud máxima autorizada para un remolque?",
+    "promptTerms": [
+      {
+        "term": "remolque",
+        "start": 47,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -328,6 +370,18 @@
     "code": "1G01014",
     "section": "1G",
     "prompt": "¿Cuál es la Masa Máxima Autorizada para permitir la circulación de remolques de dos ejes?",
+    "promptTerms": [
+      {
+        "term": "mma",
+        "start": 12,
+        "end": 34
+      },
+      {
+        "term": "remolque",
+        "start": 67,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -353,6 +407,18 @@
     "code": "1G01015",
     "section": "1G",
     "prompt": "¿Cuál es la Masa Máxima Autorizada para permitir la circulación de remolques de tres ejes?",
+    "promptTerms": [
+      {
+        "term": "mma",
+        "start": 12,
+        "end": 34
+      },
+      {
+        "term": "remolque",
+        "start": 67,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -378,6 +444,18 @@
     "code": "1G01016",
     "section": "1G",
     "prompt": "Como regla general, ¿cuál es la Masa Máxima Autorizada para un vehículo articulado de 4 ejes?",
+    "promptTerms": [
+      {
+        "term": "mma",
+        "start": 32,
+        "end": 54
+      },
+      {
+        "term": "vehiculo_articulado",
+        "start": 63,
+        "end": 82
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -403,6 +481,23 @@
     "code": "1G01017",
     "section": "1G",
     "prompt": "¿Cuál es la Masa Máxima Autorizada para un vehículo de motor de tres ejes, con semirremolque de dos o tres ejes, en operaciones de transporte intermodal?",
+    "promptTerms": [
+      {
+        "term": "mma",
+        "start": 12,
+        "end": 34
+      },
+      {
+        "term": "semirremolque",
+        "start": 79,
+        "end": 92
+      },
+      {
+        "term": "transporte_intermodal",
+        "start": 131,
+        "end": 152
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -428,6 +523,13 @@
     "code": "1G01018",
     "section": "1G",
     "prompt": "Un vehículo de tres ejes que utilice combustible alternativo puede incrementar su MMA, debido al peso adicional requerido por la tecnología de combustible, hasta un máximo de…",
+    "promptTerms": [
+      {
+        "term": "mma",
+        "start": 82,
+        "end": 85
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -453,6 +555,13 @@
     "code": "1G01019",
     "section": "1G",
     "prompt": "Con carácter general, ¿qué condición es necesaria para que un vehículo de tres ejes incremente su MMA por encima del máximo permitido por la norma?",
+    "promptTerms": [
+      {
+        "term": "mma",
+        "start": 98,
+        "end": 101
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -478,6 +587,13 @@
     "code": "1G01020",
     "section": "1G",
     "prompt": "¿Cuál es la Masa Máxima Autorizada, con carácter general, para los vehículos de motor de dos ejes?",
+    "promptTerms": [
+      {
+        "term": "mma",
+        "start": 12,
+        "end": 34
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -503,6 +619,13 @@
     "code": "1G01021",
     "section": "1G",
     "prompt": "¿Cuál es la masa máxima permitida para trenes de carretera compuestos por un vehículo motor de dos ejes y un remolque de dos ejes?",
+    "promptTerms": [
+      {
+        "term": "remolque",
+        "start": 109,
+        "end": 117
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -528,6 +651,33 @@
     "code": "1G01022",
     "section": "1G",
     "prompt": "¿Cuál es la masa máxima permitida para un vehículo articulado, compuesto de vehículo motor de dos ejes y semirremolque de tres ejes, llevando en transporte intermodal un contenedor o caja móvil cerrados?",
+    "promptTerms": [
+      {
+        "term": "vehiculo_articulado",
+        "start": 42,
+        "end": 61
+      },
+      {
+        "term": "semirremolque",
+        "start": 105,
+        "end": 118
+      },
+      {
+        "term": "transporte_intermodal",
+        "start": 145,
+        "end": 166
+      },
+      {
+        "term": "contenedor",
+        "start": 170,
+        "end": 180
+      },
+      {
+        "term": "caja_movil",
+        "start": 183,
+        "end": 193
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -553,6 +703,18 @@
     "code": "1G01023",
     "section": "1G",
     "prompt": "¿Cuándo un vehículo articulado o un tren de carretera puede tener autorizada una masa máxima superior a 40 toneladas?",
+    "promptTerms": [
+      {
+        "term": "vehiculo_articulado",
+        "start": 11,
+        "end": 30
+      },
+      {
+        "term": "tren_carretera",
+        "start": 36,
+        "end": 53
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -578,6 +740,13 @@
     "code": "1G01024",
     "section": "1G",
     "prompt": "¿El Reglamento General de Vehículos establece la posibilidad de autorizaciones especiales para transportar cargas que excedan de la longitud, anchura o altura de los vehículos o de su capacidad de carga?",
+    "promptTerms": [
+      {
+        "term": "reglamento_general_vehiculos",
+        "start": 4,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -603,6 +772,13 @@
     "code": "1G01025",
     "section": "1G",
     "prompt": "¿El Reglamento General de Vehículos establece la necesidad de autorizaciones especiales para transportar cargas que excedan de la longitud, anchura o altura de los vehículos o de su capacidad de carga?",
+    "promptTerms": [
+      {
+        "term": "reglamento_general_vehiculos",
+        "start": 4,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -653,6 +829,13 @@
     "code": "1G01027",
     "section": "1G",
     "prompt": "¿Qué es la MMTA o Masa Máxima Técnicamente Admisible?",
+    "promptTerms": [
+      {
+        "term": "mmta",
+        "start": 11,
+        "end": 15
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -703,6 +886,13 @@
     "code": "1G01029",
     "section": "1G",
     "prompt": "¿Qué es la Masa Máxima Autorizada (MMA)?",
+    "promptTerms": [
+      {
+        "term": "mma",
+        "start": 11,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -803,6 +993,18 @@
     "code": "1G01033",
     "section": "1G",
     "prompt": "¿Se puede dar el caso de que la Masa Técnica Máxima Admisible (MTMA) sea superior a la Masa Máxima Autorizada (MMA)?",
+    "promptTerms": [
+      {
+        "term": "mmta",
+        "start": 63,
+        "end": 67
+      },
+      {
+        "term": "mma",
+        "start": 87,
+        "end": 109
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -878,6 +1080,13 @@
     "code": "1G01036",
     "section": "1G",
     "prompt": "Como norma general, ¿cuál es la longitud máxima autorizada de un vehículo articulado?",
+    "promptTerms": [
+      {
+        "term": "vehiculo_articulado",
+        "start": 65,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -928,6 +1137,18 @@
     "code": "1G01038",
     "section": "1G",
     "prompt": "Con carácter general, ¿cuál es la Masa Máxima Autorizada para los vehículos articulados y trenes de carretera de cinco o más ejes?",
+    "promptTerms": [
+      {
+        "term": "mma",
+        "start": 34,
+        "end": 56
+      },
+      {
+        "term": "vehiculo_articulado",
+        "start": 66,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -953,6 +1174,13 @@
     "code": "1G01039",
     "section": "1G",
     "prompt": "Con carácter general, ¿cuál es la Masa Máxima Autorizada para los vehículos de motor de cuatro ejes?",
+    "promptTerms": [
+      {
+        "term": "mma",
+        "start": 34,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -978,6 +1206,13 @@
     "code": "1G01040",
     "section": "1G",
     "prompt": "Con carácter general, ¿cuál es la Masa Máxima Autorizada para los vehículos de motor de tres ejes?",
+    "promptTerms": [
+      {
+        "term": "mma",
+        "start": 34,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1028,6 +1263,13 @@
     "code": "1G01042",
     "section": "1G",
     "prompt": "La Masa Máxima Autorizada por eje tándem de los vehículos de motor puede variar entre:",
+    "promptTerms": [
+      {
+        "term": "mma",
+        "start": 3,
+        "end": 25
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1078,6 +1320,13 @@
     "code": "1G01044",
     "section": "1G",
     "prompt": "No se permite la circulación de vehículos o conjuntos de vehículos en los que la masa soportada por el eje motor o los eje motores sea inferior al:",
+    "promptTerms": [
+      {
+        "term": "conjunto_vehiculos",
+        "start": 44,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1128,6 +1377,18 @@
     "code": "1G01046",
     "section": "1G",
     "prompt": "¿Cuál es la Masa Máxima Autorizada para semirremolques con eje tándem cuya separación entre ejes es igual o superior a 1,8 metros?",
+    "promptTerms": [
+      {
+        "term": "mma",
+        "start": 12,
+        "end": 34
+      },
+      {
+        "term": "semirremolque",
+        "start": 40,
+        "end": 54
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1178,6 +1439,13 @@
     "code": "1G02002",
     "section": "1G",
     "prompt": "¿Cómo se denomina al vehículo no autopropulsado diseñado y concebido para ser remolcado por un vehículo de motor y cuya Masa Máxima Autorizada no exceda de 750 kg?",
+    "promptTerms": [
+      {
+        "term": "mma",
+        "start": 120,
+        "end": 142
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1228,6 +1496,13 @@
     "code": "1G02004",
     "section": "1G",
     "prompt": "¿Cuál sería el vehículo más adecuado para realizar mudanzas?",
+    "promptTerms": [
+      {
+        "term": "mudanza",
+        "start": 51,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1253,6 +1528,13 @@
     "code": "1G02005",
     "section": "1G",
     "prompt": "¿Cuántos ejes delanteros tiene un semirremolque?",
+    "promptTerms": [
+      {
+        "term": "semirremolque",
+        "start": 34,
+        "end": 47
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1278,6 +1560,13 @@
     "code": "1G02006",
     "section": "1G",
     "prompt": "¿Hay que tener en consideración la tara de un automóvil para poder calificarlo como camión, a efectos reglamentarios?",
+    "promptTerms": [
+      {
+        "term": "tara",
+        "start": 35,
+        "end": 39
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1353,6 +1642,13 @@
     "code": "1G02009",
     "section": "1G",
     "prompt": "¿Qué es un tren de carretera?",
+    "promptTerms": [
+      {
+        "term": "tren_carretera",
+        "start": 11,
+        "end": 28
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1378,6 +1674,13 @@
     "code": "1G02010",
     "section": "1G",
     "prompt": "¿Se considera vehículo \"no ligero\" a un semirremolque?",
+    "promptTerms": [
+      {
+        "term": "semirremolque",
+        "start": 40,
+        "end": 53
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1453,6 +1756,18 @@
     "code": "1G02013",
     "section": "1G",
     "prompt": "Para que un remolque no sea considerado ligero, ¿cuál debe ser su Masa Máxima Autorizada (MMA)?",
+    "promptTerms": [
+      {
+        "term": "remolque",
+        "start": 12,
+        "end": 20
+      },
+      {
+        "term": "mma",
+        "start": 66,
+        "end": 88
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1503,6 +1818,13 @@
     "code": "1G02015",
     "section": "1G",
     "prompt": "Según la normativa vigente, ¿qué se entiende por conjunto de vehículos?",
+    "promptTerms": [
+      {
+        "term": "conjunto_vehiculos",
+        "start": 49,
+        "end": 70
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1528,6 +1850,13 @@
     "code": "1G02016",
     "section": "1G",
     "prompt": "Según la normativa vigente, ¿qué se entiende por conjunto de vehículos?",
+    "promptTerms": [
+      {
+        "term": "conjunto_vehiculos",
+        "start": 49,
+        "end": 70
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1553,6 +1882,13 @@
     "code": "1G02017",
     "section": "1G",
     "prompt": "¿Qué es una cisterna?",
+    "promptTerms": [
+      {
+        "term": "vehiculo_cisterna",
+        "start": 12,
+        "end": 20
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1863,6 +2199,18 @@
     "code": "1G02029",
     "section": "1G",
     "prompt": "Teniendo en cuenta su Masa Máxima Autorizada, ¿cómo se clasifican los remolques?",
+    "promptTerms": [
+      {
+        "term": "mma",
+        "start": 22,
+        "end": 44
+      },
+      {
+        "term": "remolque",
+        "start": 70,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1913,6 +2261,13 @@
     "code": "1G03001",
     "section": "1G",
     "prompt": "¿Quién puede solicitar la matriculación de un vehículo en España?",
+    "promptTerms": [
+      {
+        "term": "matriculacion",
+        "start": 26,
+        "end": 39
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1938,6 +2293,13 @@
     "code": "1G03002",
     "section": "1G",
     "prompt": "¿Dónde debe solicitarse la matriculación?",
+    "promptTerms": [
+      {
+        "term": "matriculacion",
+        "start": 27,
+        "end": 40
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1963,6 +2325,13 @@
     "code": "1G03003",
     "section": "1G",
     "prompt": "¿Qué documentos deben acompañar la solicitud de matriculación?",
+    "promptTerms": [
+      {
+        "term": "matriculacion",
+        "start": 48,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1988,6 +2357,13 @@
     "code": "1G03004",
     "section": "1G",
     "prompt": "En relación con un vehículo que vaya a realizar transporte, ¿debe acreditarse, en el momento de su matriculación, el cumplimiento de los requisitos para la obtención de la autorización administrativa cuando esta sea necesaria?",
+    "promptTerms": [
+      {
+        "term": "matriculacion",
+        "start": 99,
+        "end": 112
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2013,6 +2389,13 @@
     "code": "1G03005",
     "section": "1G",
     "prompt": "¿Qué ocurre cuando la Jefatura de Tráfico competente autoriza la matriculación de un vehículo?",
+    "promptTerms": [
+      {
+        "term": "matriculacion",
+        "start": 65,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2088,6 +2471,13 @@
     "code": "1G03008",
     "section": "1G",
     "prompt": "¿Qué documento es imprescindible para la matriculación de un vehículo?",
+    "promptTerms": [
+      {
+        "term": "matriculacion",
+        "start": 41,
+        "end": 54
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2113,6 +2503,13 @@
     "code": "1G03009",
     "section": "1G",
     "prompt": "¿Qué se entiende por matricular un vehículo?",
+    "promptTerms": [
+      {
+        "term": "matriculacion",
+        "start": 21,
+        "end": 31
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2138,6 +2535,13 @@
     "code": "1G03010",
     "section": "1G",
     "prompt": "¿Qué se entiende por matricular un vehículo?",
+    "promptTerms": [
+      {
+        "term": "matriculacion",
+        "start": 21,
+        "end": 31
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2188,6 +2592,18 @@
     "code": "1G03012",
     "section": "1G",
     "prompt": "¿Quién establecerá el procedimiento para obtener la homologación de tipo de un vehículo y, en su caso, para someterlo a la inspección técnica unitaria?",
+    "promptTerms": [
+      {
+        "term": "homologacion",
+        "start": 52,
+        "end": 64
+      },
+      {
+        "term": "inspeccion_tecnica_unitaria",
+        "start": 123,
+        "end": 150
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2213,6 +2629,13 @@
     "code": "1G03014",
     "section": "1G",
     "prompt": "¿A qué vehículos se aplican las normas relativas a la inspección técnica de vehículos?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 54,
+        "end": 85
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2238,6 +2661,18 @@
     "code": "1G03015",
     "section": "1G",
     "prompt": "¿A quién corresponde la responsabilidad del mantenimiento de la vigencia de la tarjeta ITV (Inspección Técnica de Vehículos)?",
+    "promptTerms": [
+      {
+        "term": "ficha_caracteristicas_tecnicas",
+        "start": 79,
+        "end": 90
+      },
+      {
+        "term": "itv",
+        "start": 92,
+        "end": 123
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2263,6 +2698,18 @@
     "code": "1G03016",
     "section": "1G",
     "prompt": "¿A quién corresponde la responsabilidad del mantenimiento de la vigencia de la tarjeta ITV (Inspección Técnica de Vehículos)?",
+    "promptTerms": [
+      {
+        "term": "ficha_caracteristicas_tecnicas",
+        "start": 79,
+        "end": 90
+      },
+      {
+        "term": "itv",
+        "start": 92,
+        "end": 123
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2288,6 +2735,23 @@
     "code": "1G03017",
     "section": "1G",
     "prompt": "¿A quién se atribuyen las competencias en materia de matriculación de vehículos de motor, remolques y semirremolques?",
+    "promptTerms": [
+      {
+        "term": "matriculacion",
+        "start": 53,
+        "end": 66
+      },
+      {
+        "term": "remolque",
+        "start": 90,
+        "end": 99
+      },
+      {
+        "term": "semirremolque",
+        "start": 102,
+        "end": 116
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2313,6 +2777,18 @@
     "code": "1G03018",
     "section": "1G",
     "prompt": "¿Con qué frecuencia pasarán la inspección técnica los vehículos dedicados al transporte de mercancías, Masa Máxima Autorizada superior a 3,5 toneladas, de hasta 10 años de antigüedad?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 31,
+        "end": 49
+      },
+      {
+        "term": "mma",
+        "start": 103,
+        "end": 125
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2338,6 +2814,18 @@
     "code": "1G03019",
     "section": "1G",
     "prompt": "¿Con qué frecuencia pasarán la inspección técnica los vehículos dedicados al transporte de mercancías o cosas, de Masa Máxima Autorizada superior a 3,5 toneladas, de más de 10 años de antigüedad?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 31,
+        "end": 49
+      },
+      {
+        "term": "mma",
+        "start": 114,
+        "end": 136
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2363,6 +2851,13 @@
     "code": "1G03020",
     "section": "1G",
     "prompt": "¿Con qué frecuencia pasarán la inspección técnica los vehículos especiales destinados a obras y servicios y maquinaria autopropulsada cuya velocidad por construcción sea superior a 25 km/h, de 4 a 10 años de antigüedad?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 31,
+        "end": 49
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2388,6 +2883,13 @@
     "code": "1G03021",
     "section": "1G",
     "prompt": "¿Con qué frecuencia pasarán la inspección técnica los vehículos especiales destinados a obras y servicios y maquinaria autopropulsada, cuya velocidad por construcción sea superior a 25 km/h, de hasta 4 años de antigüedad?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 31,
+        "end": 49
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2413,6 +2915,23 @@
     "code": "1G03022",
     "section": "1G",
     "prompt": "¿Con qué frecuencia pasarán la inspección técnica los vehículos y conjunto de vehículos dedicados al transporte de mercancías o cosas, de Masa Máxima Autorizada igual o inferior a 3,5 toneladas, de 6 a 10 años de antigüedad?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 31,
+        "end": 49
+      },
+      {
+        "term": "conjunto_vehiculos",
+        "start": 66,
+        "end": 87
+      },
+      {
+        "term": "mma",
+        "start": 138,
+        "end": 160
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2438,6 +2957,23 @@
     "code": "1G03023",
     "section": "1G",
     "prompt": "¿Con qué frecuencia pasarán la inspección técnica los vehículos y conjunto de vehículos dedicados al transporte de mercancías, de Masa Máxima Autorizada igual o inferior a 3,5 toneladas, de más de 10 años de antigüedad?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 31,
+        "end": 49
+      },
+      {
+        "term": "conjunto_vehiculos",
+        "start": 66,
+        "end": 87
+      },
+      {
+        "term": "mma",
+        "start": 130,
+        "end": 152
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2463,6 +2999,23 @@
     "code": "1G03024",
     "section": "1G",
     "prompt": "¿Con qué frecuencia pasarán la inspección técnica los vehículos y conjunto de vehículos dedicados al transporte de mercancías, de Masa Máxima Autorizada igual o inferior a 3,5 toneladas, de 2 a 6 años de antigüedad?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 31,
+        "end": 49
+      },
+      {
+        "term": "conjunto_vehiculos",
+        "start": 66,
+        "end": 87
+      },
+      {
+        "term": "mma",
+        "start": 130,
+        "end": 152
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2488,6 +3041,23 @@
     "code": "1G03025",
     "section": "1G",
     "prompt": "¿Con qué frecuencia pasarán la inspección técnica los vehículos y conjunto de vehículos dedicados al transporte de mercancías, de Masa Máxima Autorizada igual o inferior a 3,5 toneladas, de hasta 2 años de antigüedad?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 31,
+        "end": 49
+      },
+      {
+        "term": "conjunto_vehiculos",
+        "start": 66,
+        "end": 87
+      },
+      {
+        "term": "mma",
+        "start": 130,
+        "end": 152
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2513,6 +3083,13 @@
     "code": "1G03026",
     "section": "1G",
     "prompt": "¿Con qué frecuencia se debe realizar la inspección técnica de una cabeza tractora con una antigüedad de más de 10 años?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 40,
+        "end": 58
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2538,6 +3115,18 @@
     "code": "1G03027",
     "section": "1G",
     "prompt": "¿Con qué periodicidad hay que pasar la inspección técnica de un camión de más de 3,5 toneladas de Masa Máxima Autorizada que tenga 11 años de antigüedad?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 39,
+        "end": 57
+      },
+      {
+        "term": "mma",
+        "start": 98,
+        "end": 120
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2563,6 +3152,13 @@
     "code": "1G03028",
     "section": "1G",
     "prompt": "¿Cuál de las siguientes es una posibilidad contemplada por la normativa sobre homologación de vehículos?",
+    "promptTerms": [
+      {
+        "term": "homologacion",
+        "start": 78,
+        "end": 90
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2613,6 +3209,13 @@
     "code": "1G03031",
     "section": "1G",
     "prompt": "¿De quién es competencia la expedición del permiso de circulación?",
+    "promptTerms": [
+      {
+        "term": "permiso_circulacion",
+        "start": 43,
+        "end": 65
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2638,6 +3241,13 @@
     "code": "1G03032",
     "section": "1G",
     "prompt": "¿Dónde se realizará la inspección previa a la matriculación y las inspecciones técnicas periódicas?",
+    "promptTerms": [
+      {
+        "term": "matriculacion",
+        "start": 46,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2688,6 +3298,13 @@
     "code": "1G03034",
     "section": "1G",
     "prompt": "El titular de un vehículo de transporte, ¿puede elegir libremente la estación ITV para pasar la inspección técnica?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 78,
+        "end": 81
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2713,6 +3330,13 @@
     "code": "1G03035",
     "section": "1G",
     "prompt": "¿Puede sustituirse la revisión de un vehículo en la ITV por la justificación de su reforma y reparación en un taller oficial?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 52,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2763,6 +3387,13 @@
     "code": "1G03038",
     "section": "1G",
     "prompt": "¿Pueden realizarse de forma separada las inspecciones técnicas de los tractocamiones y los semirremolques?",
+    "promptTerms": [
+      {
+        "term": "semirremolque",
+        "start": 91,
+        "end": 105
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2788,6 +3419,13 @@
     "code": "1G03039",
     "section": "1G",
     "prompt": "El procedimiento para obtener la homologación de tipo de un vehículo será fijado por:",
+    "promptTerms": [
+      {
+        "term": "homologacion",
+        "start": 33,
+        "end": 45
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2813,6 +3451,13 @@
     "code": "1G03040",
     "section": "1G",
     "prompt": "¿Qué es la inspección técnica unitaria?",
+    "promptTerms": [
+      {
+        "term": "inspeccion_tecnica_unitaria",
+        "start": 11,
+        "end": 38
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2838,6 +3483,13 @@
     "code": "1G03042",
     "section": "1G",
     "prompt": "¿Qué harán los agentes de la autoridad encargados de la vigilancia del tráfico cuando detecten un incumplimiento en los plazos de la Inspección Técnica de Vehículos?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 133,
+        "end": 164
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2863,6 +3515,13 @@
     "code": "1G03043",
     "section": "1G",
     "prompt": "¿Qué organismo dicta instrucciones en materia de inspección técnica de vehículos?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 49,
+        "end": 80
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2888,6 +3547,13 @@
     "code": "1G03044",
     "section": "1G",
     "prompt": "¿Qué se debe hacer en caso de que una estación ITV detecte un defecto que constituye un peligro para sus ocupantes o para los demás usuarios de la vía pública y se califique la inspección como negativa?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 47,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2913,6 +3579,13 @@
     "code": "1G03045",
     "section": "1G",
     "prompt": "¿Qué tipos de inspección puede realizar una estación de inspección técnica?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 56,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2938,6 +3611,13 @@
     "code": "1G03046",
     "section": "1G",
     "prompt": "¿Qué se entiende por homologación de tipo CE?",
+    "promptTerms": [
+      {
+        "term": "homologacion",
+        "start": 21,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2963,6 +3643,13 @@
     "code": "1G03047",
     "section": "1G",
     "prompt": "¿Qué se entiende por homologación de tipo nacional?",
+    "promptTerms": [
+      {
+        "term": "homologacion",
+        "start": 21,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2988,6 +3675,13 @@
     "code": "1G03048",
     "section": "1G",
     "prompt": "¿Qué se entiende por homologación individual?",
+    "promptTerms": [
+      {
+        "term": "homologacion",
+        "start": 21,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3013,6 +3707,13 @@
     "code": "1G03049",
     "section": "1G",
     "prompt": "A efectos de los períodos de vigencia de la inspección técnica, ¿cómo se computa la antigüedad del vehículo?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 44,
+        "end": 62
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3114,6 +3815,13 @@
     "code": "1G03053",
     "section": "1G",
     "prompt": "En el caso de vehículos matriculados con anterioridad, tanto en territorio nacional como en el extranjero, ¿cómo se computa la antigüedad del vehículo, a efectos de la inspección técnica periódica?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 168,
+        "end": 186
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3139,6 +3847,13 @@
     "code": "1G03054",
     "section": "1G",
     "prompt": "En el marco del proceso de homologación de vehículos, el procedimiento de conformidad de la producción se lleva a cabo mediante la realización de los siguientes controles.",
+    "promptTerms": [
+      {
+        "term": "homologacion",
+        "start": 27,
+        "end": 39
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3165,6 +3880,13 @@
     "code": "1G03055",
     "section": "1G",
     "prompt": "En el marco del proceso de homologación de vehículos, el procedimiento de conformidad de la producción tiene por objeto:",
+    "promptTerms": [
+      {
+        "term": "homologacion",
+        "start": 27,
+        "end": 39
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3190,6 +3912,13 @@
     "code": "1G03056",
     "section": "1G",
     "prompt": "La inspección técnica de un vehículo se debe realizar por diversos motivos. ¿Cuál de los que se enumeran a continuación no es cierto?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 3,
+        "end": 21
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3240,6 +3969,13 @@
     "code": "1G03058",
     "section": "1G",
     "prompt": "Los vehículos que hayan superado favorablemente la inspección técnica periódica, ¿deberán llevar un distintivo indicativo al efecto?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 51,
+        "end": 69
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3265,6 +4001,13 @@
     "code": "1G03059",
     "section": "1G",
     "prompt": "Si el resultado de una inspección técnica fuese desfavorable, ¿qué plazo concede la estación ITV a su titular para subsanar los defectos observados?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 23,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3315,6 +4058,13 @@
     "code": "1G03061",
     "section": "1G",
     "prompt": "Un vehículo que, por su configuración, solo pueda recibir una homologación aplicando determinadas exenciones…",
+    "promptTerms": [
+      {
+        "term": "homologacion",
+        "start": 62,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3340,6 +4090,13 @@
     "code": "1G03062",
     "section": "1G",
     "prompt": "Una vez ha sido denunciado un vehículo por no cumplir con las ITV periódicas, ¿qué consecuencias tiene el hecho de no pasar la ITV en el plazo de 10 días posteriores a la denuncia?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 62,
+        "end": 65
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3365,6 +4122,13 @@
     "code": "1G03063",
     "section": "1G",
     "prompt": "Según la normativa, ¿en qué momento se realiza la inspección técnica unitaria de un vehículo?",
+    "promptTerms": [
+      {
+        "term": "inspeccion_tecnica_unitaria",
+        "start": 50,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3390,6 +4154,13 @@
     "code": "1G03064",
     "section": "1G",
     "prompt": "Cuando detecten en carretera un incumplimiento en los plazos de la Inspección Técnica de Vehículos, ¿qué harán los agentes de vigilancia del tráfico?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 67,
+        "end": 98
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3415,6 +4186,13 @@
     "code": "1G03065",
     "section": "1G",
     "prompt": "¿Qué se debe hacer en caso ITV negativa por defecto grave?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 27,
+        "end": 30
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3440,6 +4218,18 @@
     "code": "1G03066",
     "section": "1G",
     "prompt": "¿Dónde pueden realizarse las ITV previas a la matriculación de un vehículo?",
+    "promptTerms": [
+      {
+        "term": "itv",
+        "start": 29,
+        "end": 32
+      },
+      {
+        "term": "matriculacion",
+        "start": 46,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3543,6 +4333,13 @@
     "code": "1G04004",
     "section": "1G",
     "prompt": "¿Qué incluyen las normas de la UE en relación con el medio ambiente y el transporte?",
+    "promptTerms": [
+      {
+        "term": "union_europea",
+        "start": 31,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3569,6 +4366,13 @@
     "code": "1G04005",
     "section": "1G",
     "prompt": "¿Qué incluyen las normas de la UE en relación con el medio ambiente y el transporte?",
+    "promptTerms": [
+      {
+        "term": "union_europea",
+        "start": 31,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3595,6 +4399,13 @@
     "code": "1G04006",
     "section": "1G",
     "prompt": "¿Qué incluyen las normas de la UE en relación con el medio ambiente y el transporte?",
+    "promptTerms": [
+      {
+        "term": "union_europea",
+        "start": 31,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3621,6 +4432,13 @@
     "code": "1G04007",
     "section": "1G",
     "prompt": "La UE ha definido un transporte energéticamente eficiente en base…",
+    "promptTerms": [
+      {
+        "term": "union_europea",
+        "start": 3,
+        "end": 5
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4059,6 +4877,13 @@
     "code": "1G04024",
     "section": "1G",
     "prompt": "En la homologación de un tipo de vehículo para su puesta en circulación, ¿qué se tiene en cuenta?",
+    "promptTerms": [
+      {
+        "term": "homologacion",
+        "start": 6,
+        "end": 18
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4084,6 +4909,13 @@
     "code": "1G04025",
     "section": "1G",
     "prompt": "¿En qué tipo de vías prohíbe el Reglamento General de Circulación la circulación de vehículos a motor y ciclomotores con el llamado escape libre, sin el preceptivo dispositivo silenciador de las explosiones?",
+    "promptTerms": [
+      {
+        "term": "reglamento_general_circulacion",
+        "start": 32,
+        "end": 65
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4109,6 +4941,13 @@
     "code": "1G04026",
     "section": "1G",
     "prompt": "¿En qué unidad se mide la contaminación acústica emanada de los vehículos de motor?",
+    "promptTerms": [
+      {
+        "term": "contaminacion_acustica",
+        "start": 26,
+        "end": 48
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4440,6 +5279,18 @@
     "code": "1G04039",
     "section": "1G",
     "prompt": "¿Regula el Reglamento General de Circulación la emisión de gases contaminantes por los vehículos?",
+    "promptTerms": [
+      {
+        "term": "reglamento_general_circulacion",
+        "start": 11,
+        "end": 44
+      },
+      {
+        "term": "emisiones_contaminantes",
+        "start": 48,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4491,6 +5342,13 @@
     "code": "1G04041",
     "section": "1G",
     "prompt": "El Reglamento General de Circulación:",
+    "promptTerms": [
+      {
+        "term": "reglamento_general_circulacion",
+        "start": 3,
+        "end": 36
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4594,6 +5452,18 @@
     "code": "1G04045",
     "section": "1G",
     "prompt": "La Ley 37/2003, del Ruido, considera contaminación acústica:",
+    "promptTerms": [
+      {
+        "term": "ley_ruido",
+        "start": 3,
+        "end": 25
+      },
+      {
+        "term": "contaminacion_acustica",
+        "start": 37,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4619,6 +5489,18 @@
     "code": "1G04046",
     "section": "1G",
     "prompt": "La Ley 37/2003, del Ruido, considera contaminación acústica los ruidos provenientes de:",
+    "promptTerms": [
+      {
+        "term": "ley_ruido",
+        "start": 3,
+        "end": 25
+      },
+      {
+        "term": "contaminacion_acustica",
+        "start": 37,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4747,6 +5629,18 @@
     "code": "1G04051",
     "section": "1G",
     "prompt": "¿Qué entiende la Ley 37/2003, del Ruido, como contaminación acústica?",
+    "promptTerms": [
+      {
+        "term": "ley_ruido",
+        "start": 17,
+        "end": 39
+      },
+      {
+        "term": "contaminacion_acustica",
+        "start": 46,
+        "end": 68
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4772,6 +5666,13 @@
     "code": "1G04052",
     "section": "1G",
     "prompt": "La legislación sobre tráfico, circulación de vehículos a motor y seguridad vial, ¿qué prohíbe respecto de las emisiones contaminantes?",
+    "promptTerms": [
+      {
+        "term": "seguridad_vial",
+        "start": 65,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4797,6 +5698,13 @@
     "code": "1G04053",
     "section": "1G",
     "prompt": "La UE ha definido un transporte energéticamente eficiente en base a:",
+    "promptTerms": [
+      {
+        "term": "union_europea",
+        "start": 3,
+        "end": 5
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4823,6 +5731,13 @@
     "code": "1G04054",
     "section": "1G",
     "prompt": "La UE, en el horizonte 2050, plantea un transporte…",
+    "promptTerms": [
+      {
+        "term": "union_europea",
+        "start": 3,
+        "end": 5
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4873,6 +5788,18 @@
     "code": "1G04056",
     "section": "1G",
     "prompt": "La Ley de Tráfico, Circulación de Vehículos a Motor y Seguridad Vial, ¿regula alguna materia relacionada con el medio ambiente?",
+    "promptTerms": [
+      {
+        "term": "ley_trafico",
+        "start": 3,
+        "end": 17
+      },
+      {
+        "term": "seguridad_vial",
+        "start": 54,
+        "end": 68
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4949,6 +5876,13 @@
     "code": "1G04059",
     "section": "1G",
     "prompt": "Los vehículos a motor, ¿tienen establecidos límites a la emisión de gases contaminantes?",
+    "promptTerms": [
+      {
+        "term": "emisiones_contaminantes",
+        "start": 57,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5000,6 +5934,13 @@
     "code": "1G04061",
     "section": "1G",
     "prompt": "Respecto de las emisiones y contaminantes, ¿qué no prohíbe el Reglamento General de la Circulación?",
+    "promptTerms": [
+      {
+        "term": "reglamento_general_circulacion",
+        "start": 62,
+        "end": 98
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5025,6 +5966,13 @@
     "code": "1G04062",
     "section": "1G",
     "prompt": "Respecto del medio ambiente, ¿qué regula la legislación sobre tráfico, circulación de vehículos a motor y seguridad vial?",
+    "promptTerms": [
+      {
+        "term": "seguridad_vial",
+        "start": 106,
+        "end": 120
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5126,6 +6074,13 @@
     "code": "1G04066",
     "section": "1G",
     "prompt": "Para ayudar en las actuaciones contra la contaminación acústica, en relación con el diseño de una carretera, el territorio se divide en…",
+    "promptTerms": [
+      {
+        "term": "contaminacion_acustica",
+        "start": 41,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5513,6 +6468,13 @@
     "code": "1G05013",
     "section": "1G",
     "prompt": "En relación con el mantenimiento correctivo, ¿qué debe hacer un plan de mantenimiento?",
+    "promptTerms": [
+      {
+        "term": "mantenimiento_correctivo",
+        "start": 19,
+        "end": 43
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5539,6 +6501,13 @@
     "code": "1G05014",
     "section": "1G",
     "prompt": "¿Cuándo se lleva a cabo un mantenimiento correctivo del vehículo?",
+    "promptTerms": [
+      {
+        "term": "mantenimiento_correctivo",
+        "start": 27,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5565,6 +6534,13 @@
     "code": "1G05015",
     "section": "1G",
     "prompt": "¿Cuándo se lleva a cabo un mantenimiento correctivo del vehículo?",
+    "promptTerms": [
+      {
+        "term": "mantenimiento_correctivo",
+        "start": 27,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5643,6 +6619,13 @@
     "code": "1G05018",
     "section": "1G",
     "prompt": "¿Qué objetivo tiene el mantenimiento preventivo de un vehículo?",
+    "promptTerms": [
+      {
+        "term": "mantenimiento_preventivo",
+        "start": 23,
+        "end": 47
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5669,6 +6652,13 @@
     "code": "1G05019",
     "section": "1G",
     "prompt": "¿Qué beneficios tiene el mantenimiento preventivo de los vehículos para una empresa de transporte?",
+    "promptTerms": [
+      {
+        "term": "mantenimiento_preventivo",
+        "start": 25,
+        "end": 49
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5695,6 +6685,13 @@
     "code": "1G05020",
     "section": "1G",
     "prompt": "¿Cuál es una de las acciones fundamentales del mantenimiento preventivo?",
+    "promptTerms": [
+      {
+        "term": "mantenimiento_preventivo",
+        "start": 47,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6450,6 +7447,13 @@
     "code": "1G05049",
     "section": "1G",
     "prompt": "¿En qué repercutirá el mantenimiento preventivo del vehículo?",
+    "promptTerms": [
+      {
+        "term": "mantenimiento_preventivo",
+        "start": 23,
+        "end": 47
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6528,6 +7532,13 @@
     "code": "1G05052",
     "section": "1G",
     "prompt": "¿Qué significa la denominación SAE 10 W/50 de un aceite?",
+    "promptTerms": [
+      {
+        "term": "sae",
+        "start": 31,
+        "end": 34
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6814,6 +7825,13 @@
     "code": "1G06001",
     "section": "1G",
     "prompt": "¿Existen normas europeas de normalización sobre la estructura de los vehículos de transporte de mercancías y sus puntos de amarre?",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 123,
+        "end": 129
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6840,6 +7858,13 @@
     "code": "1G06002",
     "section": "1G",
     "prompt": "Según las normas europeas de normalización aplicables, el número de amarres de un vehículo de transporte de mercancías depende…",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 68,
+        "end": 75
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6866,6 +7891,13 @@
     "code": "1G06003",
     "section": "1G",
     "prompt": "Según las normas europeas de normalización aplicables, el número de amarres de un vehículo de transporte de mercancías depende…",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 68,
+        "end": 75
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6892,6 +7924,13 @@
     "code": "1G06004",
     "section": "1G",
     "prompt": "Según las normas europeas de normalización sobre sobre la estructura de los vehículos de transporte, ¿cómo se pueden clasificar los vehículos o remolques en función de la resistencia de la estructura de las paredes laterales de la zona de carga?",
+    "promptTerms": [
+      {
+        "term": "remolque",
+        "start": 144,
+        "end": 153
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6996,6 +8035,13 @@
     "code": "1G06008",
     "section": "1G",
     "prompt": "¿Qué es un punto de amarre de la zona de carga de un vehículo de transporte de mercancías?",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 20,
+        "end": 26
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7022,6 +8068,13 @@
     "code": "1G06009",
     "section": "1G",
     "prompt": "¿Cómo deben estar distribuidos los puntos de amarre de la zona de carga de un vehículo de transporte de mercancías?",
+    "promptTerms": [
+      {
+        "term": "amarre",
+        "start": 45,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7048,6 +8101,13 @@
     "code": "1G06010",
     "section": "1G",
     "prompt": "¿Están diseñados lo contenedores para apilarse?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 20,
+        "end": 32
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7074,6 +8134,13 @@
     "code": "1G06011",
     "section": "1G",
     "prompt": "¿Para qué están concebidos principalmente los contenedores?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 46,
+        "end": 58
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7100,6 +8167,13 @@
     "code": "1G06012",
     "section": "1G",
     "prompt": "Un contenedor está diseñado…",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 3,
+        "end": 13
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7126,6 +8200,18 @@
     "code": "1G06013",
     "section": "1G",
     "prompt": "Según las normas ISO, ¿cuál es la resistencia de las paredes laterales de un contenedor?",
+    "promptTerms": [
+      {
+        "term": "normas_iso",
+        "start": 10,
+        "end": 20
+      },
+      {
+        "term": "contenedor",
+        "start": 77,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7152,6 +8238,18 @@
     "code": "1G06014",
     "section": "1G",
     "prompt": "Según las normas ISO, ¿cuál es la resistencia de la pared frontal y las puertas traseras de un contenedor?",
+    "promptTerms": [
+      {
+        "term": "normas_iso",
+        "start": 10,
+        "end": 20
+      },
+      {
+        "term": "contenedor",
+        "start": 95,
+        "end": 105
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7178,6 +8276,13 @@
     "code": "1G06015",
     "section": "1G",
     "prompt": "En relación con los contenedores para transporte de mercancías, ¿qué son los pestillos giratorios?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 20,
+        "end": 32
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7438,6 +8543,18 @@
     "code": "1G06025",
     "section": "1G",
     "prompt": "¿Cuál es la medida del palé europeo o europalé ISO 1?",
+    "promptTerms": [
+      {
+        "term": "europale",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "term": "normas_iso",
+        "start": 47,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7464,6 +8581,18 @@
     "code": "1G06026",
     "section": "1G",
     "prompt": "¿Cuál es la medida del palé universal o europalé ISO 2?",
+    "promptTerms": [
+      {
+        "term": "europale",
+        "start": 40,
+        "end": 48
+      },
+      {
+        "term": "normas_iso",
+        "start": 49,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8248,6 +9377,18 @@
     "code": "1G06058",
     "section": "1G",
     "prompt": "Según las normas ISO, las paredes laterales de un contenedor pueden aguantar hasta…",
+    "promptTerms": [
+      {
+        "term": "normas_iso",
+        "start": 10,
+        "end": 20
+      },
+      {
+        "term": "contenedor",
+        "start": 50,
+        "end": 60
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8274,6 +9415,18 @@
     "code": "1G06059",
     "section": "1G",
     "prompt": "Según las normas ISO, las paredes delantera y las puertas traseras de un contenedor pueden aguantar hasta…",
+    "promptTerms": [
+      {
+        "term": "normas_iso",
+        "start": 10,
+        "end": 20
+      },
+      {
+        "term": "contenedor",
+        "start": 73,
+        "end": 83
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8375,6 +9528,13 @@
     "code": "1G06063",
     "section": "1G",
     "prompt": "La señal V-20 indica que la carga sobresale del vehículo:",
+    "promptTerms": [
+      {
+        "term": "senal_v20",
+        "start": 3,
+        "end": 13
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8502,6 +9662,13 @@
     "code": "1G07003",
     "section": "1G",
     "prompt": "Un contrato de transporte multimodal:",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 3,
+        "end": 25
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8527,6 +9694,18 @@
     "code": "1G07004",
     "section": "1G",
     "prompt": "¿Está la construcción de contenedores CSC sometida a reglamentación?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 25,
+        "end": 37
+      },
+      {
+        "term": "convenio_csc",
+        "start": 38,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8552,6 +9731,18 @@
     "code": "1G07005",
     "section": "1G",
     "prompt": "¿En qué se diferencia una caja móvil de un contenedor?",
+    "promptTerms": [
+      {
+        "term": "caja_movil",
+        "start": 26,
+        "end": 36
+      },
+      {
+        "term": "contenedor",
+        "start": 43,
+        "end": 53
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8578,6 +9769,13 @@
     "code": "1G07006",
     "section": "1G",
     "prompt": "¿Qué se conoce como double-stack en transporte intermodal?",
+    "promptTerms": [
+      {
+        "term": "transporte_intermodal",
+        "start": 36,
+        "end": 57
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8604,6 +9802,13 @@
     "code": "1G07007",
     "section": "1G",
     "prompt": "¿Cuál es el ancho interior de un contenedor estándar de 20 pies?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 33,
+        "end": 43
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8630,6 +9835,18 @@
     "code": "1G07008",
     "section": "1G",
     "prompt": "¿Cuál es el ancho interior de un contenedor europalé?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 33,
+        "end": 43
+      },
+      {
+        "term": "europale",
+        "start": 44,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8682,6 +9899,13 @@
     "code": "1G07010",
     "section": "1G",
     "prompt": "¿Qué se entiende por sistema canguro en transporte intermodal?",
+    "promptTerms": [
+      {
+        "term": "transporte_intermodal",
+        "start": 40,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8734,6 +9958,13 @@
     "code": "1G07012",
     "section": "1G",
     "prompt": "¿Cómo se denomina en inglés a las técnicas de transporte intermodal carretera-ferrocarril que permiten cargar camiones sobre un tren?",
+    "promptTerms": [
+      {
+        "term": "transporte_intermodal",
+        "start": 46,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8760,6 +9991,13 @@
     "code": "1G07013",
     "section": "1G",
     "prompt": "En el transporte intermodal:",
+    "promptTerms": [
+      {
+        "term": "transporte_intermodal",
+        "start": 6,
+        "end": 27
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8786,6 +10024,13 @@
     "code": "1G07014",
     "section": "1G",
     "prompt": "¿En qué se distingue el transporte complementario del transporte multimodal?",
+    "promptTerms": [
+      {
+        "term": "transporte_multimodal",
+        "start": 54,
+        "end": 75
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8838,6 +10083,13 @@
     "code": "1G07016",
     "section": "1G",
     "prompt": "¿Se pueden apilar las cajas móviles?",
+    "promptTerms": [
+      {
+        "term": "caja_movil",
+        "start": 22,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8864,6 +10116,13 @@
     "code": "1G07017",
     "section": "1G",
     "prompt": "¿Cómo se llama la unidad de medida que equivale a la capacidad del contenedor de 20 pies?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 67,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8890,6 +10149,13 @@
     "code": "1G07018",
     "section": "1G",
     "prompt": "¿Cuál es la denominación comercial que indica que el contenedor lleva mercancías para una sola consignación?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 53,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8916,6 +10182,18 @@
     "code": "1G07019",
     "section": "1G",
     "prompt": "¿A qué se refieren las normas ISO sobre contenedores?",
+    "promptTerms": [
+      {
+        "term": "normas_iso",
+        "start": 23,
+        "end": 33
+      },
+      {
+        "term": "contenedor",
+        "start": 40,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8942,6 +10220,18 @@
     "code": "1G07020",
     "section": "1G",
     "prompt": "¿Qué significa la denominación LCL aplicada a un contenedor?",
+    "promptTerms": [
+      {
+        "term": "lcl",
+        "start": 31,
+        "end": 34
+      },
+      {
+        "term": "contenedor",
+        "start": 49,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8968,6 +10258,18 @@
     "code": "1G07021",
     "section": "1G",
     "prompt": "¿Qué contenidos incluyen las normas ISO sobre contenedores?",
+    "promptTerms": [
+      {
+        "term": "normas_iso",
+        "start": 29,
+        "end": 39
+      },
+      {
+        "term": "contenedor",
+        "start": 46,
+        "end": 58
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8994,6 +10296,13 @@
     "code": "1G07022",
     "section": "1G",
     "prompt": "¿Cómo se denomina al contenedor construido con materiales aislantes que limitan el paso del calor entre el interior y el exterior?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 21,
+        "end": 31
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9020,6 +10329,18 @@
     "code": "1G07023",
     "section": "1G",
     "prompt": "¿Cuál es el volumen interior mínimo para que se considere un recipiente como contenedor, según las normas ISO?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 77,
+        "end": 87
+      },
+      {
+        "term": "normas_iso",
+        "start": 99,
+        "end": 109
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9046,6 +10367,13 @@
     "code": "1G07024",
     "section": "1G",
     "prompt": "¿Qué normas establecen los requisitos que deben reunir los contenedores?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 59,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9072,6 +10400,18 @@
     "code": "1G07025",
     "section": "1G",
     "prompt": "¿Cuál es la capacidad aproximada que tiene un contenedor ISO cerrado de 20 pies?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 46,
+        "end": 56
+      },
+      {
+        "term": "normas_iso",
+        "start": 57,
+        "end": 60
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9098,6 +10438,13 @@
     "code": "1G07026",
     "section": "1G",
     "prompt": "¿Qué se conoce como contenedor frigorífico?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 20,
+        "end": 30
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9125,6 +10472,18 @@
     "code": "1G07027",
     "section": "1G",
     "prompt": "¿Qué tipo de contenedores escogería si tuviera que transportar a granel líquidos o gases licuados?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 13,
+        "end": 25
+      },
+      {
+        "term": "transporte_granel",
+        "start": 65,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9151,6 +10510,13 @@
     "code": "1G07028",
     "section": "1G",
     "prompt": "¿Qué es un contenedor ventilado?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 11,
+        "end": 21
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9229,6 +10595,18 @@
     "code": "1G07031",
     "section": "1G",
     "prompt": "Según las reglas del CSC (Convenio Internacional sobre la Seguridad de los Contenedores), ¿cuándo debe pasar un contenedor su primera inspección?",
+    "promptTerms": [
+      {
+        "term": "convenio_csc",
+        "start": 21,
+        "end": 24
+      },
+      {
+        "term": "contenedor",
+        "start": 112,
+        "end": 122
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9254,6 +10632,13 @@
     "code": "1G07032",
     "section": "1G",
     "prompt": "¿Qué es un contenedor IGLOO?",
+    "promptTerms": [
+      {
+        "term": "contenedor_igloo",
+        "start": 11,
+        "end": 27
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9280,6 +10665,23 @@
     "code": "1G07033",
     "section": "1G",
     "prompt": "¿Dónde se establece la obligatoriedad de la placa de aprobación de seguridad para los contenedores homologados para el transporte internacional?",
+    "promptTerms": [
+      {
+        "term": "placa_aprobacion_seguridad",
+        "start": 44,
+        "end": 76
+      },
+      {
+        "term": "contenedor",
+        "start": 86,
+        "end": 98
+      },
+      {
+        "term": "transporte_internacional",
+        "start": 119,
+        "end": 143
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9358,6 +10760,13 @@
     "code": "1G07036",
     "section": "1G",
     "prompt": "¿Cuál es la principal ventaja del contenedor?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 34,
+        "end": 44
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9383,6 +10792,13 @@
     "code": "1G07037",
     "section": "1G",
     "prompt": "¿Por qué se caracteriza el contenedor?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 27,
+        "end": 37
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9408,6 +10824,13 @@
     "code": "1G07038",
     "section": "1G",
     "prompt": "¿Qué es el contenedor half height?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 11,
+        "end": 21
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9434,6 +10857,13 @@
     "code": "1G07039",
     "section": "1G",
     "prompt": "¿Qué se considera unidad de transporte intermodal (UTI)?",
+    "promptTerms": [
+      {
+        "term": "uti",
+        "start": 18,
+        "end": 49
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9461,6 +10891,13 @@
     "code": "1G07040",
     "section": "1G",
     "prompt": "¿Cuál es la capacidad aproximada de un contenedor cerrado de 40 pies?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 39,
+        "end": 49
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9487,6 +10924,23 @@
     "code": "1G07041",
     "section": "1G",
     "prompt": "¿En qué idioma vendrán redactados los datos de la placa de aprobación de seguridad CSC de los contenedores?",
+    "promptTerms": [
+      {
+        "term": "placa_aprobacion_seguridad",
+        "start": 50,
+        "end": 82
+      },
+      {
+        "term": "convenio_csc",
+        "start": 83,
+        "end": 86
+      },
+      {
+        "term": "contenedor",
+        "start": 94,
+        "end": 106
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9538,6 +10992,18 @@
     "code": "1G07043",
     "section": "1G",
     "prompt": "En un transporte intermodal efectuado con semirremolques de tecnología bimodal:",
+    "promptTerms": [
+      {
+        "term": "transporte_intermodal",
+        "start": 6,
+        "end": 27
+      },
+      {
+        "term": "semirremolque",
+        "start": 42,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9565,6 +11031,13 @@
     "code": "1G07044",
     "section": "1G",
     "prompt": "¿Cuál de las características siguientes corresponde a un contenedor?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 57,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9616,6 +11089,18 @@
     "code": "1G07046",
     "section": "1G",
     "prompt": "¿Qué superficie mínima debe tener un contenedor para que pueda ser homologado conforme al Convenio CSC?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 37,
+        "end": 47
+      },
+      {
+        "term": "convenio_csc",
+        "start": 90,
+        "end": 102
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9641,6 +11126,18 @@
     "code": "1G07047",
     "section": "1G",
     "prompt": "¿Qué superficie mínima debe tener un contenedor para que pueda ser homologado conforme al Convenio CSC?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 37,
+        "end": 47
+      },
+      {
+        "term": "convenio_csc",
+        "start": 90,
+        "end": 102
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9666,6 +11163,18 @@
     "code": "1G07048",
     "section": "1G",
     "prompt": "La unidad TEU equivale a la capacidad de un contenedor de:",
+    "promptTerms": [
+      {
+        "term": "teu",
+        "start": 10,
+        "end": 13
+      },
+      {
+        "term": "contenedor",
+        "start": 44,
+        "end": 54
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9692,6 +11201,13 @@
     "code": "1G07049",
     "section": "1G",
     "prompt": "La capacidad de un contenedor de 40 pies es equivalente a:",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 19,
+        "end": 29
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9796,6 +11312,13 @@
     "code": "1G07053",
     "section": "1G",
     "prompt": "En el transporte intermodal carretera/ferrocarril acompañado viaja:",
+    "promptTerms": [
+      {
+        "term": "transporte_intermodal",
+        "start": 6,
+        "end": 27
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9822,6 +11345,13 @@
     "code": "1G07054",
     "section": "1G",
     "prompt": "¿Qué es un contenedor open top?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 11,
+        "end": 21
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9875,6 +11405,13 @@
     "code": "1G07056",
     "section": "1G",
     "prompt": "El Convenio Internacional sobre la Seguridad de los Contenedores (CSC) se aplica:",
+    "promptTerms": [
+      {
+        "term": "convenio_csc",
+        "start": 3,
+        "end": 64
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9900,6 +11437,13 @@
     "code": "1G07057",
     "section": "1G",
     "prompt": "El Convenio Internacional sobre la Seguridad de los Contenedores (CSC) se aplica a:",
+    "promptTerms": [
+      {
+        "term": "convenio_csc",
+        "start": 3,
+        "end": 64
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9926,6 +11470,18 @@
     "code": "1G07058",
     "section": "1G",
     "prompt": "¿Qué dato debe figurar en la placa de aprobación de seguridad de un contenedor?",
+    "promptTerms": [
+      {
+        "term": "placa_aprobacion_seguridad",
+        "start": 29,
+        "end": 61
+      },
+      {
+        "term": "contenedor",
+        "start": 68,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9977,6 +11533,18 @@
     "code": "1G07060",
     "section": "1G",
     "prompt": "Según las reglas del CSC (Convenio Internacional sobre la Seguridad de los Contenedores), ¿cuál es la validez de las inspecciones de un contenedor posteriores a la primera?",
+    "promptTerms": [
+      {
+        "term": "convenio_csc",
+        "start": 21,
+        "end": 24
+      },
+      {
+        "term": "contenedor",
+        "start": 136,
+        "end": 146
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10002,6 +11570,13 @@
     "code": "1G07061",
     "section": "1G",
     "prompt": "¿Qué denominación se usa para indicar que la mercancía que lleva un contenedor tiene varias consignaciones?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 68,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10028,6 +11603,18 @@
     "code": "1G07062",
     "section": "1G",
     "prompt": "Todos los contenedores ISO llevan escrita una combinación de:",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 10,
+        "end": 22
+      },
+      {
+        "term": "normas_iso",
+        "start": 23,
+        "end": 26
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10054,6 +11641,13 @@
     "code": "1G07063",
     "section": "1G",
     "prompt": "El sistema LASH es un modo de transporte:",
+    "promptTerms": [
+      {
+        "term": "lash",
+        "start": 3,
+        "end": 15
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10080,6 +11674,13 @@
     "code": "1G07064",
     "section": "1G",
     "prompt": "En el transporte intermodal en el que interviene el barco, ¿cómo se denomina al conjunto de técnicas que permiten el embarque y desembarque rodado de vehículos?",
+    "promptTerms": [
+      {
+        "term": "transporte_intermodal",
+        "start": 6,
+        "end": 27
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10106,6 +11707,13 @@
     "code": "1G07065",
     "section": "1G",
     "prompt": "El sistema de transporte intermodal roll/on-roll/off es un transporte:",
+    "promptTerms": [
+      {
+        "term": "transporte_intermodal",
+        "start": 14,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10132,6 +11740,13 @@
     "code": "1G07066",
     "section": "1G",
     "prompt": "¿Qué se entiende por transporte intermodal?",
+    "promptTerms": [
+      {
+        "term": "transporte_intermodal",
+        "start": 21,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10158,6 +11773,13 @@
     "code": "1G07067",
     "section": "1G",
     "prompt": "¿En qué consiste la técnica canguro en un transporte intermodal?",
+    "promptTerms": [
+      {
+        "term": "transporte_intermodal",
+        "start": 42,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10236,6 +11858,13 @@
     "code": "1G07070",
     "section": "1G",
     "prompt": "Se conoce como unidad TEU:",
+    "promptTerms": [
+      {
+        "term": "teu",
+        "start": 22,
+        "end": 25
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10262,6 +11891,13 @@
     "code": "1G07071",
     "section": "1G",
     "prompt": "Hablamos de transporte intermodal no acompañado cuando:",
+    "promptTerms": [
+      {
+        "term": "transporte_intermodal",
+        "start": 12,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10288,6 +11924,13 @@
     "code": "1G07072",
     "section": "1G",
     "prompt": "El contenedor se caracteriza principalmente por:",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 3,
+        "end": 13
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10313,6 +11956,13 @@
     "code": "1G07073",
     "section": "1G",
     "prompt": "El contenedor IGLOO es característico del transporte por:",
+    "promptTerms": [
+      {
+        "term": "contenedor_igloo",
+        "start": 3,
+        "end": 19
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10365,6 +12015,23 @@
     "code": "1G07075",
     "section": "1G",
     "prompt": "¿Se puede utilizar para el transporte un contenedor sujeto al Convenio CSC que no lleve placa de aprobación?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 41,
+        "end": 51
+      },
+      {
+        "term": "convenio_csc",
+        "start": 62,
+        "end": 74
+      },
+      {
+        "term": "placa_aprobacion_seguridad",
+        "start": 88,
+        "end": 107
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10390,6 +12057,13 @@
     "code": "1G07076",
     "section": "1G",
     "prompt": "El operador de transporte multimodal:",
+    "promptTerms": [
+      {
+        "term": "operador_transporte",
+        "start": 3,
+        "end": 25
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10416,6 +12090,13 @@
     "code": "1G07077",
     "section": "1G",
     "prompt": "¿Cómo se denominan los buques específicamente preparados para el transporte de contenedores?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 79,
+        "end": 91
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10469,6 +12150,23 @@
     "code": "1G07079",
     "section": "1G",
     "prompt": "La expresión FCL/LCL en el ámbito del transporte de contenedores indica:",
+    "promptTerms": [
+      {
+        "term": "fcl",
+        "start": 13,
+        "end": 16
+      },
+      {
+        "term": "lcl",
+        "start": 17,
+        "end": 20
+      },
+      {
+        "term": "contenedor",
+        "start": 52,
+        "end": 64
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10495,6 +12193,23 @@
     "code": "1G07080",
     "section": "1G",
     "prompt": "La expresión LCL/FCL en el ámbito del transporte de contenedores, ¿qué indica?",
+    "promptTerms": [
+      {
+        "term": "lcl",
+        "start": 13,
+        "end": 16
+      },
+      {
+        "term": "fcl",
+        "start": 17,
+        "end": 20
+      },
+      {
+        "term": "contenedor",
+        "start": 52,
+        "end": 64
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10547,6 +12262,13 @@
     "code": "1G07082",
     "section": "1G",
     "prompt": "El transporte intermodal no acompañado:",
+    "promptTerms": [
+      {
+        "term": "transporte_intermodal",
+        "start": 3,
+        "end": 24
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10574,6 +12296,18 @@
     "code": "1G07083",
     "section": "1G",
     "prompt": "El sistema de transporte intermodal denominado \"ROLA\":",
+    "promptTerms": [
+      {
+        "term": "transporte_intermodal",
+        "start": 14,
+        "end": 35
+      },
+      {
+        "term": "rola",
+        "start": 48,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10600,6 +12334,13 @@
     "code": "1G07084",
     "section": "1G",
     "prompt": "¿En qué sistema de transporte intermodal los vehículos de carretera se cargan por el lateral del tren?",
+    "promptTerms": [
+      {
+        "term": "transporte_intermodal",
+        "start": 19,
+        "end": 40
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10626,6 +12367,13 @@
     "code": "1G07085",
     "section": "1G",
     "prompt": "¿Qué característica es propia del sistema de transporte intermodal Modalohr?",
+    "promptTerms": [
+      {
+        "term": "transporte_intermodal",
+        "start": 45,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10652,6 +12400,13 @@
     "code": "1G07086",
     "section": "1G",
     "prompt": "¿Qué sistema de transporte intermodal ferrocarril-carretera permite la carga y descarga en puntos intermedios del recorrido?",
+    "promptTerms": [
+      {
+        "term": "transporte_intermodal",
+        "start": 16,
+        "end": 37
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10679,6 +12434,13 @@
     "code": "1G07087",
     "section": "1G",
     "prompt": "¿Cómo se denominan los buques acondicionados para apilar contenedores que también tienen espacio para transporte de carga rodada?",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 57,
+        "end": 69
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10757,6 +12519,13 @@
     "code": "1G07090",
     "section": "1G",
     "prompt": "¿Qué término utiliza la Comisión Europea para referirse al transporte intermodal entre Estados de la Unión con el mínimo recorrido posible por carretera?",
+    "promptTerms": [
+      {
+        "term": "transporte_intermodal",
+        "start": 59,
+        "end": 80
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10783,6 +12552,13 @@
     "code": "1G07091",
     "section": "1G",
     "prompt": "Las políticas de la Unión Europea se orientan a:",
+    "promptTerms": [
+      {
+        "term": "union_europea",
+        "start": 20,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10810,6 +12586,13 @@
     "code": "1G07092",
     "section": "1G",
     "prompt": "¿Qué término se usa para referirse a la intervención en un único contrato de transporte de dos o más transportistas que ejecutan trayectos parciales del mismo, existiendo un único modo de transporte?",
+    "promptTerms": [
+      {
+        "term": "contrato_transporte",
+        "start": 65,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10835,6 +12618,13 @@
     "code": "1G07093",
     "section": "1G",
     "prompt": "El tamaño mínimo de un contenedor será de:",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 23,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10861,6 +12651,18 @@
     "code": "1G07094",
     "section": "1G",
     "prompt": "La capacidad de carga de un contenedor ISO cerrado de 20 pies, expresada en metros cúbicos, es aproximadamente de:",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 28,
+        "end": 38
+      },
+      {
+        "term": "normas_iso",
+        "start": 39,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10887,6 +12689,18 @@
     "code": "1G08001",
     "section": "1G",
     "prompt": "En el transporte de mercancías peligrosas en cisternas, ¿cómo van situadas las placas-etiquetas de peligro?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      },
+      {
+        "term": "vehiculo_cisterna",
+        "start": 45,
+        "end": 54
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10912,6 +12726,13 @@
     "code": "1G08002",
     "section": "1G",
     "prompt": "¿Qué llevan en el exterior las unidades de transporte que transportan mercancías peligrosas?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 70,
+        "end": 91
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10937,6 +12758,13 @@
     "code": "1G08003",
     "section": "1G",
     "prompt": "Las empresas que transportan mercancías peligrosas por carretera o que sean responsables de operaciones de carga o descarga vinculadas a dicho transporte, ¿qué persona deberán designar?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 29,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10962,6 +12790,13 @@
     "code": "1G08004",
     "section": "1G",
     "prompt": "¿Qué debe hacer el conductor de un vehículo que transporta mercancías peligrosas en caso de accidente o avería?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 59,
+        "end": 80
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10987,6 +12822,13 @@
     "code": "1G08005",
     "section": "1G",
     "prompt": "Al informar a los servicios de emergencia de la avería o accidente de un vehículo que transporta mercancías peligrosas, ¿debe indicarse el código de peligro de la mercancía?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 97,
+        "end": 118
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11012,6 +12854,13 @@
     "code": "1G08006",
     "section": "1G",
     "prompt": "¿Qué significa si, en el número que identifica la peligrosidad de una mercancía en el panel naranja, los dos primeros dígitos son iguales?",
+    "promptTerms": [
+      {
+        "term": "panel_naranja",
+        "start": 86,
+        "end": 99
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11037,6 +12886,13 @@
     "code": "1G08007",
     "section": "1G",
     "prompt": "¿Quién está obligado a ocuparse de que ningún residuo peligroso se adhiera a la cisterna durante su llenado?",
+    "promptTerms": [
+      {
+        "term": "vehiculo_cisterna",
+        "start": 80,
+        "end": 88
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11062,6 +12918,18 @@
     "code": "1G08008",
     "section": "1G",
     "prompt": "Si en el transporte de residuos de mercancías peligrosas con riesgo de emanación de vapores inflamables se utiliza un vehículo para transporte a granel, se debe:",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 35,
+        "end": 56
+      },
+      {
+        "term": "transporte_granel",
+        "start": 132,
+        "end": 151
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11112,6 +12980,13 @@
     "code": "1G08010",
     "section": "1G",
     "prompt": "Antes de efectuar un traslado de residuos de una Comunidad Autónoma a otra para su eliminación, el operador que lo vaya a realizar:",
+    "promptTerms": [
+      {
+        "term": "traslado_residuos",
+        "start": 21,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11137,6 +13012,13 @@
     "code": "1G08011",
     "section": "1G",
     "prompt": "¿Debe notificarse previamente la realización de un traslado de residuos, para su eliminación, de una Comunidad Autónoma a otra?",
+    "promptTerms": [
+      {
+        "term": "traslado_residuos",
+        "start": 51,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11162,6 +13044,18 @@
     "code": "1G08012",
     "section": "1G",
     "prompt": "Llevar las instrucciones escritas para caso de incidente o accidente, en el transporte de mercancías peligrosas, es…",
+    "promptTerms": [
+      {
+        "term": "instrucciones_escritas",
+        "start": 11,
+        "end": 33
+      },
+      {
+        "term": "mercancias_peligrosas",
+        "start": 90,
+        "end": 111
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11262,6 +13156,13 @@
     "code": "1G08016",
     "section": "1G",
     "prompt": "¿Qué hemos de tener en cuenta a la hora de la carga de distintos productos de mercancías peligrosas?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 78,
+        "end": 99
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11287,6 +13188,13 @@
     "code": "1G08017",
     "section": "1G",
     "prompt": "Los bultos que contengan mercancías peligrosas con embalajes sensibles a la humedad:",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 25,
+        "end": 46
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11312,6 +13220,13 @@
     "code": "1G08018",
     "section": "1G",
     "prompt": "¿Dónde no puede efectuarse el estacionamiento de los vehículos que transporten mercancías peligrosas?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 79,
+        "end": 100
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11337,6 +13252,13 @@
     "code": "1G08019",
     "section": "1G",
     "prompt": "En cada cargamento de mercancías peligrosas, ¿qué comprobaciones deberán realizarse para mayor seguridad?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 22,
+        "end": 43
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11362,6 +13284,13 @@
     "code": "1G08020",
     "section": "1G",
     "prompt": "En el grupaje, ¿se pueden mezclar bultos de diferentes mercancías peligrosas?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 55,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11412,6 +13341,13 @@
     "code": "1G08022",
     "section": "1G",
     "prompt": "¿Cuáles son las siglas con las que son conocidos los reglamentos de carácter internacional y nacional que regulan el transporte de mercancías peligrosas por carretera?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 131,
+        "end": 152
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11437,6 +13373,13 @@
     "code": "1G08023",
     "section": "1G",
     "prompt": "¿Qué itinerarios deberán utilizar obligatoriamente los vehículos que transportan materias peligrosas?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 81,
+        "end": 100
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11462,6 +13405,23 @@
     "code": "1G08024",
     "section": "1G",
     "prompt": "En el transporte de mercancías peligrosas, cuando se utilicen cisternas y, previamente a la carga, cuando el producto previamente transportado sea incompatible con el que se va a cargar, ¿qué documento debe exigir el expedidor al transportista antes de la carga?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      },
+      {
+        "term": "vehiculo_cisterna",
+        "start": 62,
+        "end": 71
+      },
+      {
+        "term": "expedidor",
+        "start": 217,
+        "end": 226
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11487,6 +13447,13 @@
     "code": "1G08025",
     "section": "1G",
     "prompt": "¿Qué significa que en un transporte de mercancías peligrosas aparezca en la parte superior del panel el número 44?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 39,
+        "end": 60
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11512,6 +13479,13 @@
     "code": "1G08026",
     "section": "1G",
     "prompt": "¿Qué significa que, en un transporte de mercancías peligrosas, aparezca en la parte superior del panel el número 22?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 40,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11537,6 +13511,13 @@
     "code": "1G08027",
     "section": "1G",
     "prompt": "En el transporte de mercancías peligrosas, ¿qué significa un panel que en su parte superior presenta el número 23?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11562,6 +13543,18 @@
     "code": "1G08028",
     "section": "1G",
     "prompt": "En la carga/descarga de una mercancía peligrosa, ¿es obligatorio derivar a tierra la masa metálica de la cisterna?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 28,
+        "end": 47
+      },
+      {
+        "term": "vehiculo_cisterna",
+        "start": 105,
+        "end": 113
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11587,6 +13580,13 @@
     "code": "1G08029",
     "section": "1G",
     "prompt": "En el transporte de mercancías peligrosas, ¿quién debe certificar que la materia transportada se admite al transporte por carretera?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11612,6 +13612,18 @@
     "code": "1G08030",
     "section": "1G",
     "prompt": "¿Qué significa la letra X colocada delante de los números de identificación de peligro que aparecen en los paneles naranja que debe llevar un vehículo que transporta mercancías peligrosas por carretera?",
+    "promptTerms": [
+      {
+        "term": "panel_naranja",
+        "start": 107,
+        "end": 122
+      },
+      {
+        "term": "mercancias_peligrosas",
+        "start": 166,
+        "end": 187
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11637,6 +13649,23 @@
     "code": "1G08031",
     "section": "1G",
     "prompt": "Cuando el transporte de mercancías peligrosas se realiza en cisternas, ¿qué indican los paneles naranja que van divididos a la mitad en dos partes con numeraciones?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 24,
+        "end": 45
+      },
+      {
+        "term": "vehiculo_cisterna",
+        "start": 60,
+        "end": 69
+      },
+      {
+        "term": "panel_naranja",
+        "start": 88,
+        "end": 103
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11662,6 +13691,13 @@
     "code": "1G08032",
     "section": "1G",
     "prompt": "En el transporte de mercancías peligrosas, ¿qué significa un panel de peligro que en la parte superior aparezca el número 80?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11687,6 +13723,13 @@
     "code": "1G08033",
     "section": "1G",
     "prompt": "¿Cuál de la siguiente documentación no está obligado a presentar el transportista a la empresa cargadora para realizar un transporte de mercancías peligrosas?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 136,
+        "end": 157
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11712,6 +13755,13 @@
     "code": "1G08034",
     "section": "1G",
     "prompt": "Según el Acuerdo ADR, ¿qué equipamiento debe llevarse a bordo para cada miembro de la tripulación del vehículo?",
+    "promptTerms": [
+      {
+        "term": "acuerdo_adr",
+        "start": 9,
+        "end": 20
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11738,6 +13788,13 @@
     "code": "1G08035",
     "section": "1G",
     "prompt": "Cuando se dé aviso de la inmovilización de un vehículo que transporte mercancías peligrosas, ¿qué debe indicarse especialmente?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 70,
+        "end": 91
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11763,6 +13820,18 @@
     "code": "1G08036",
     "section": "1G",
     "prompt": "En el transporte de mercancías peligrosas, ¿qué indica el número que aparece en la parte superior de los paneles de color naranja?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      },
+      {
+        "term": "panel_naranja",
+        "start": 105,
+        "end": 129
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11788,6 +13857,18 @@
     "code": "1G08037",
     "section": "1G",
     "prompt": "En el transporte de mercancías peligrosas, ¿qué indica el número que aparece en la parte inferior de los paneles de color naranja?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      },
+      {
+        "term": "panel_naranja",
+        "start": 105,
+        "end": 129
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11813,6 +13894,13 @@
     "code": "1G08038",
     "section": "1G",
     "prompt": "¿Cuántas cifras tiene el número de identificación de la materia peligrosa oficialmente asignado por la Organización de las Naciones Unidas?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 56,
+        "end": 73
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11838,6 +13926,13 @@
     "code": "1G08039",
     "section": "1G",
     "prompt": "¿Cómo es el número que identifica la peligrosidad de una mercancía en un transporte de mercancías peligrosas y que aparece en los paneles naranjas adosados al vehículo?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 87,
+        "end": 108
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11863,6 +13958,13 @@
     "code": "1G08040",
     "section": "1G",
     "prompt": "En el transporte de mercancías peligrosas de la clase 1 …",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11888,6 +13990,18 @@
     "code": "1G08041",
     "section": "1G",
     "prompt": "El número de peligrosidad, que figura en los paneles de color naranja de los vehículos que transportan mercancías peligrosas ¿puede ir acompañado de algún otro tipo de carácter?",
+    "promptTerms": [
+      {
+        "term": "panel_naranja",
+        "start": 45,
+        "end": 69
+      },
+      {
+        "term": "mercancias_peligrosas",
+        "start": 103,
+        "end": 124
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11913,6 +14027,13 @@
     "code": "1G08042",
     "section": "1G",
     "prompt": "¿Qué se aplica en el caso del transporte de mercancías peligrosas que obedezca a actividades militares?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 44,
+        "end": 65
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11938,6 +14059,13 @@
     "code": "1G08043",
     "section": "1G",
     "prompt": "En el transporte de mercancías peligrosas, ¿qué indica una etiqueta con fondo verde y una botella negra o blanca?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11963,6 +14091,18 @@
     "code": "1G08044",
     "section": "1G",
     "prompt": "¿Cómo será el sistema de alarma para controlar el grado de llenado máximo de las cisternas de mercancías peligrosas?",
+    "promptTerms": [
+      {
+        "term": "vehiculo_cisterna",
+        "start": 81,
+        "end": 90
+      },
+      {
+        "term": "mercancias_peligrosas",
+        "start": 94,
+        "end": 115
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11988,6 +14128,18 @@
     "code": "1G08045",
     "section": "1G",
     "prompt": "¿A qué tipo de mercancía peligrosa corresponde la clase 3 del acuerdo ADR?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 15,
+        "end": 34
+      },
+      {
+        "term": "acuerdo_adr",
+        "start": 62,
+        "end": 73
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12013,6 +14165,13 @@
     "code": "1G08046",
     "section": "1G",
     "prompt": "¿Qué materias recoge la clase 6 del acuerdo ADR?",
+    "promptTerms": [
+      {
+        "term": "acuerdo_adr",
+        "start": 36,
+        "end": 47
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12038,6 +14197,13 @@
     "code": "1G08047",
     "section": "1G",
     "prompt": "¿Qué deben cumplir los envases destinados al transporte de mercancías peligrosas?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 59,
+        "end": 80
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12063,6 +14229,23 @@
     "code": "1G08048",
     "section": "1G",
     "prompt": "En el transporte de mercancías peligrosas, si una cisterna va vacía, limpia y desgasificada, ¿cómo llevará los paneles naranja?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      },
+      {
+        "term": "vehiculo_cisterna",
+        "start": 50,
+        "end": 58
+      },
+      {
+        "term": "panel_naranja",
+        "start": 111,
+        "end": 126
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12088,6 +14271,13 @@
     "code": "1G08049",
     "section": "1G",
     "prompt": "En el transporte de mercancías peligrosas, ¿qué significa un panel en el que en su parte superior aparece el número 33?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12113,6 +14303,13 @@
     "code": "1G08050",
     "section": "1G",
     "prompt": "En el transporte de mercancías peligrosas, cuando el transportista observe que se le ha cargado más de lo que la ley permite, ¿qué debe hacer?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12138,6 +14335,23 @@
     "code": "1G08051",
     "section": "1G",
     "prompt": "El cargador de un vehículo cisterna para transporte de mercancías peligrosas, ¿qué deberá hacer con el fin de garantizar la seguridad?",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 3,
+        "end": 11
+      },
+      {
+        "term": "vehiculo_cisterna",
+        "start": 18,
+        "end": 35
+      },
+      {
+        "term": "mercancias_peligrosas",
+        "start": 55,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12163,6 +14377,13 @@
     "code": "1G08052",
     "section": "1G",
     "prompt": "En el transporte de mercancías peligrosas, ¿a qué corresponde una etiqueta de fondo rojo con una llama negra y la cifra 3 en la esquina inferior?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12188,6 +14409,13 @@
     "code": "1G08053",
     "section": "1G",
     "prompt": "Según el ADR, ¿qué quiere indicar una etiqueta de peligro en la que haya una bomba negra sobre fondo naranja?",
+    "promptTerms": [
+      {
+        "term": "acuerdo_adr",
+        "start": 9,
+        "end": 12
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12263,6 +14491,13 @@
     "code": "1G08056",
     "section": "1G",
     "prompt": "En el transporte de mercancías peligrosas, ¿qué indica un panel de peligro en el que, en su parte superior, aparezca el número 36?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12288,6 +14523,13 @@
     "code": "1G08057",
     "section": "1G",
     "prompt": "¿Cuántos calzos deben llevar los vehículos que efectúan un transporte de mercancías peligrosas?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 73,
+        "end": 94
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12313,6 +14555,13 @@
     "code": "1G08058",
     "section": "1G",
     "prompt": "En el transporte de mercancías peligrosas, ¿qué indica una etiqueta en su parte inferior blanca y en la superior con barras negras?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12338,6 +14587,13 @@
     "code": "1G08059",
     "section": "1G",
     "prompt": "Antes de efectuar un traslado de residuos peligrosos de una Comunidad Autónoma a otra para su valoración, el operador que lo vaya a realizar…",
+    "promptTerms": [
+      {
+        "term": "traslado_residuos",
+        "start": 21,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12363,6 +14619,13 @@
     "code": "1G08060",
     "section": "1G",
     "prompt": "Según el ADR, ¿qué indica una etiqueta, en su parte inferior roja y en la superior blanca, con una llama en negro?",
+    "promptTerms": [
+      {
+        "term": "acuerdo_adr",
+        "start": 9,
+        "end": 12
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12388,6 +14651,13 @@
     "code": "1G08061",
     "section": "1G",
     "prompt": "Durante las maniobras de carga y descarga de las mercancías peligrosas, ¿se permite fumar?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 49,
+        "end": 70
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12413,6 +14683,18 @@
     "code": "1G08062",
     "section": "1G",
     "prompt": "¿Quién es el responsable de que las mercancías peligrosas cumplan las condiciones exigidas por el acuerdo ADR para ser admitidas al transporte?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 36,
+        "end": 57
+      },
+      {
+        "term": "acuerdo_adr",
+        "start": 98,
+        "end": 109
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12438,6 +14720,13 @@
     "code": "1G08063",
     "section": "1G",
     "prompt": "¿Qué tipo de materias peligrosas pertenecen a la clase 8?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 13,
+        "end": 32
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12463,6 +14752,13 @@
     "code": "1G08064",
     "section": "1G",
     "prompt": "En el caso de conductores de vehículos que transportan mercancías peligrosas, ¿cuál es la tasa máxima de alcohol permitida en sangre por la normativa vigente?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 55,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12488,6 +14784,13 @@
     "code": "1G08065",
     "section": "1G",
     "prompt": "En el caso de conductores de vehículos que transportan mercancías peligrosas, ¿cuál es la tasa máxima de alcohol por litro de aire espirado permitida por la normativa vigente?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 55,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12513,6 +14816,13 @@
     "code": "1G08066",
     "section": "1G",
     "prompt": "¿En qué caso los bultos que contengan materias peligrosas para el medio ambiente deberán ir marcados con un símbolo (pez y árbol) negro sobre fondo blanco?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 38,
+        "end": 57
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12538,6 +14848,18 @@
     "code": "1G08067",
     "section": "1G",
     "prompt": "En un transporte de mercancías peligrosas, ¿qué significa un panel naranja que en su parte superior figura el número 556?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      },
+      {
+        "term": "panel_naranja",
+        "start": 61,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12563,6 +14885,18 @@
     "code": "1G08068",
     "section": "1G",
     "prompt": "A los efectos del transporte de mercancías peligrosas por carretera, ¿qué se entiende por cargador/descargador?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 32,
+        "end": 53
+      },
+      {
+        "term": "cargador",
+        "start": 90,
+        "end": 98
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12588,6 +14922,13 @@
     "code": "1G08069",
     "section": "1G",
     "prompt": "A los efectos del transporte de mercancías peligrosas por carretera, ¿qué se entiende por transportista?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 32,
+        "end": 53
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12613,6 +14954,13 @@
     "code": "1G08070",
     "section": "1G",
     "prompt": "¿Qué itinerarios podrán utilizar los transportes de mercancías peligrosas por carretera?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 52,
+        "end": 73
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12638,6 +14986,13 @@
     "code": "1G08071",
     "section": "1G",
     "prompt": "En el caso de embalajes y envases para el transporte de mercancías peligrosas por carretera, ¿con qué frecuencia mínima se efectuará la conformidad de la producción en serie?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 56,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12663,6 +15018,13 @@
     "code": "1G08072",
     "section": "1G",
     "prompt": "¿En qué casos deberá efectuarse una inspección extraordinaria del depósito o sus equipos destinados al transporte de mercancías peligrosas por carretera?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 117,
+        "end": 138
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12688,6 +15050,13 @@
     "code": "1G08073",
     "section": "1G",
     "prompt": "¿Quién proporcionará la información necesaria para la correcta elección de un vehículo destinado al transporte de mercancías peligrosas por carretera?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 114,
+        "end": 135
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12713,6 +15082,13 @@
     "code": "1G08074",
     "section": "1G",
     "prompt": "¿Cuándo deberá entregar el expedidor el documento o documentos de transporte al conductor del vehículo?",
+    "promptTerms": [
+      {
+        "term": "expedidor",
+        "start": 27,
+        "end": 36
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12738,6 +15114,18 @@
     "code": "1G08075",
     "section": "1G",
     "prompt": "Cuando en un transporte de mercancías peligrosas por carretera intervenga un operador de transportes, ¿de quién se recabará la documentación obligatoria?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 27,
+        "end": 48
+      },
+      {
+        "term": "operador_transporte",
+        "start": 77,
+        "end": 100
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12763,6 +15151,13 @@
     "code": "1G08076",
     "section": "1G",
     "prompt": "Según el ADR, ¿a qué tipo de productos corresponde la clase 5.1?",
+    "promptTerms": [
+      {
+        "term": "acuerdo_adr",
+        "start": 9,
+        "end": 12
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12788,6 +15183,13 @@
     "code": "1G08077",
     "section": "1G",
     "prompt": "¿Debe notificarse previamente la realización de un traslado de residuos peligrosos, para su valoración, de una Comunidad Autónoma a otra?",
+    "promptTerms": [
+      {
+        "term": "traslado_residuos",
+        "start": 51,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12813,6 +15215,18 @@
     "code": "1G08078",
     "section": "1G",
     "prompt": "En la descarga de mercancías peligrosas transportadas por carretera, ¿será siempre responsable del cumplimiento de las obligaciones establecidas en el acuerdo ADR el descargador?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 18,
+        "end": 39
+      },
+      {
+        "term": "acuerdo_adr",
+        "start": 151,
+        "end": 162
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12838,6 +15252,13 @@
     "code": "1G08079",
     "section": "1G",
     "prompt": "¿Con qué fin se realizará una inspección ocular antes de permitir la salida de un vehículo destinado al transporte de mercancías peligrosas por carretera, después de la carga y/o descarga del mismo?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 118,
+        "end": 139
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12863,6 +15284,18 @@
     "code": "1G08080",
     "section": "1G",
     "prompt": "En el transporte de mercancías peligrosas por carretera, cuando las disposiciones legales exijan la adecuación de las cisternas para efectuar la carga de un producto incompatible con el anteriormente transportado, ¿las instalaciones de carga deberán contar necesariamente con instalaciones de limpieza?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      },
+      {
+        "term": "vehiculo_cisterna",
+        "start": 118,
+        "end": 127
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12888,6 +15321,18 @@
     "code": "1G08081",
     "section": "1G",
     "prompt": "El transportista informará al cargador de cisternas de cuál ha sido la última mercancía cargada. ¿Qué documento debe exigir el cargador de cisternas al transportista?",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 30,
+        "end": 38
+      },
+      {
+        "term": "vehiculo_cisterna",
+        "start": 42,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12913,6 +15358,18 @@
     "code": "1G08082",
     "section": "1G",
     "prompt": "¿Cómo se calculará la carga máxima de una cisterna destinada al transporte de mercancías peligrosas por carretera?",
+    "promptTerms": [
+      {
+        "term": "vehiculo_cisterna",
+        "start": 42,
+        "end": 50
+      },
+      {
+        "term": "mercancias_peligrosas",
+        "start": 78,
+        "end": 99
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12939,6 +15396,18 @@
     "code": "1G08083",
     "section": "1G",
     "prompt": "Al finalizar la carga, ¿a quién corresponderá la limpieza externa de una cisterna cargada con mercancías peligrosas destinadas a ser transportadas por carretera?",
+    "promptTerms": [
+      {
+        "term": "vehiculo_cisterna",
+        "start": 73,
+        "end": 81
+      },
+      {
+        "term": "mercancias_peligrosas",
+        "start": 94,
+        "end": 115
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12964,6 +15433,18 @@
     "code": "1G08084",
     "section": "1G",
     "prompt": "Después de realizar un transporte de mercancías peligrosas, las cisternas que no se limpien reglamentariamente, ¿cómo se considerarán?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 37,
+        "end": 58
+      },
+      {
+        "term": "vehiculo_cisterna",
+        "start": 64,
+        "end": 73
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12989,6 +15470,23 @@
     "code": "1G08085",
     "section": "1G",
     "prompt": "¿Qué debe hacer el cargador para garantizar la seguridad durante la carga y descarga de mercancías peligrosas en cisternas?",
+    "promptTerms": [
+      {
+        "term": "cargador",
+        "start": 19,
+        "end": 27
+      },
+      {
+        "term": "mercancias_peligrosas",
+        "start": 88,
+        "end": 109
+      },
+      {
+        "term": "vehiculo_cisterna",
+        "start": 113,
+        "end": 122
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13014,6 +15512,18 @@
     "code": "1G08086",
     "section": "1G",
     "prompt": "Las instalaciones de carga y descarga de vehículos cisterna transportadores de mercancías peligrosas, ¿deben disponer de áreas de estacionamiento adecuadas?",
+    "promptTerms": [
+      {
+        "term": "vehiculo_cisterna",
+        "start": 51,
+        "end": 59
+      },
+      {
+        "term": "mercancias_peligrosas",
+        "start": 79,
+        "end": 100
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13039,6 +15549,18 @@
     "code": "1G08087",
     "section": "1G",
     "prompt": "En un transporte de mercancías peligrosas, ¿qué significa un panel naranja que en su parte superior figura el número 668?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      },
+      {
+        "term": "panel_naranja",
+        "start": 61,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13064,6 +15586,13 @@
     "code": "1G08088",
     "section": "1G",
     "prompt": "De las opciones siguientes, ¿qué norma será de aplicación al transporte nacional de mercancías peligrosas por carretera?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 84,
+        "end": 105
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13089,6 +15618,13 @@
     "code": "1G08089",
     "section": "1G",
     "prompt": "Respecto a las condiciones relativas a la fabricación de vehículos para el transporte de mercancías peligrosas por carretera, ¿en qué grado podrán exigirse dichas condiciones?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 89,
+        "end": 110
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13114,6 +15650,18 @@
     "code": "1G08090",
     "section": "1G",
     "prompt": "¿Qué se entiende por expedidor a los efectos del transporte de mercancías peligrosas por carretera?",
+    "promptTerms": [
+      {
+        "term": "expedidor",
+        "start": 21,
+        "end": 30
+      },
+      {
+        "term": "mercancias_peligrosas",
+        "start": 63,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13139,6 +15687,13 @@
     "code": "1G08091",
     "section": "1G",
     "prompt": "¿Qué deberá hacer el conductor si se producen escapes de la carga de una mercancía peligrosa durante su transporte?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 73,
+        "end": 92
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13164,6 +15719,13 @@
     "code": "1G08092",
     "section": "1G",
     "prompt": "¿Qué deberá hacer el conductor del vehículo en caso de accidente en un transporte de mercancías peligrosas?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 85,
+        "end": 106
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13189,6 +15751,13 @@
     "code": "1G08093",
     "section": "1G",
     "prompt": "En caso de fuga durante el transporte de mercancías peligrosas, una vez acudan los servicios de emergencia y se hagan cargo de la situación, ¿qué deberá hacer el conductor?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 41,
+        "end": 62
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13214,6 +15783,13 @@
     "code": "1G08094",
     "section": "1G",
     "prompt": "El conductor de un vehículo en el que se ha producido un escape de mercancías peligrosas, ¿qué datos incluirá en la comunicación que haga utilizando el teléfono de emergencia que corresponda ?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 67,
+        "end": 88
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13240,6 +15816,18 @@
     "code": "1G08095",
     "section": "1G",
     "prompt": "Las instalaciones de carga y descarga de mercancías peligrosas transportadas en vehículos cisternas, ¿deben disponer de un dispositivo de control de la cantidad máxima admisible?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 41,
+        "end": 62
+      },
+      {
+        "term": "vehiculo_cisterna",
+        "start": 90,
+        "end": 99
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13265,6 +15853,18 @@
     "code": "1G08096",
     "section": "1G",
     "prompt": "¿Se exigen equipos y productos especiales para la limpieza de cisternas utilizadas en el transporte de mercancías peligrosas?",
+    "promptTerms": [
+      {
+        "term": "vehiculo_cisterna",
+        "start": 62,
+        "end": 71
+      },
+      {
+        "term": "mercancias_peligrosas",
+        "start": 103,
+        "end": 124
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13290,6 +15890,18 @@
     "code": "1G08097",
     "section": "1G",
     "prompt": "En una unidad de transporte de mercancías peligrosas de 3,5 toneladas de Masa Máxima Autorizada, ¿qué medios de extinción de incendios se deberán llevar a bordo del vehículo?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 31,
+        "end": 52
+      },
+      {
+        "term": "mma",
+        "start": 73,
+        "end": 95
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13315,6 +15927,18 @@
     "code": "1G08098",
     "section": "1G",
     "prompt": "En una unidad de transporte de mercancías peligrosas superior a 3,5 t de Masa Máxima Autorizada e inferior o igual a 7,5 t, ¿qué medios de extinción de incendios se deberán llevar a bordo del vehículo?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 31,
+        "end": 52
+      },
+      {
+        "term": "mma",
+        "start": 73,
+        "end": 95
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13340,6 +15964,13 @@
     "code": "1G08099",
     "section": "1G",
     "prompt": "En el transporte de mercancías peligrosas, ¿qué clase de materias peligrosas pertenecen a la clase 5.2?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13365,6 +15996,13 @@
     "code": "1G08100",
     "section": "1G",
     "prompt": "En el transporte de mercancías peligrosas, ¿qué clase de materias peligrosas pertenecen a la clase 6.2?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13390,6 +16028,13 @@
     "code": "1G08101",
     "section": "1G",
     "prompt": "En el transporte de mercancías peligrosas, ¿qué clase de materias peligrosas pertenecen a la clase 4.1?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13416,6 +16061,13 @@
     "code": "1G08102",
     "section": "1G",
     "prompt": "En el transporte de mercancías peligrosas, ¿qué clase de materias peligrosas pertenecen a la clase 4.3?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13441,6 +16093,13 @@
     "code": "1G08103",
     "section": "1G",
     "prompt": "En el transporte de mercancías peligrosas, ¿a qué materia corresponde una etiqueta de fondo azul con una llama negra?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 20,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13466,6 +16125,18 @@
     "code": "1G08104",
     "section": "1G",
     "prompt": "¿En un transporte interior pueden cargarse productos alimenticios en una cisterna que ha transportado mercancía peligrosa, una vez haya sido limpiada según establece la normativa?",
+    "promptTerms": [
+      {
+        "term": "vehiculo_cisterna",
+        "start": 73,
+        "end": 81
+      },
+      {
+        "term": "mercancias_peligrosas",
+        "start": 102,
+        "end": 121
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13491,6 +16162,13 @@
     "code": "1G08105",
     "section": "1G",
     "prompt": "¿Qué considera el ADR como residuo?",
+    "promptTerms": [
+      {
+        "term": "acuerdo_adr",
+        "start": 18,
+        "end": 21
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13516,6 +16194,13 @@
     "code": "1G08106",
     "section": "1G",
     "prompt": "Los bultos que contengan materia peligrosa sin embalaje deben estibarse de tal forma que:",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 25,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13541,6 +16226,13 @@
     "code": "1G08109",
     "section": "1G",
     "prompt": "¿Pueden apilarse dentro del vehículo los bultos que contengan mercancía peligrosa?",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 62,
+        "end": 81
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13566,6 +16258,18 @@
     "code": "1G08110",
     "section": "1G",
     "prompt": "Una materia peligrosa que no puede ser utilizada y se transporta para ser eliminada se considera por el ADR como:",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 4,
+        "end": 21
+      },
+      {
+        "term": "acuerdo_adr",
+        "start": 104,
+        "end": 107
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13591,6 +16295,13 @@
     "code": "1G08111",
     "section": "1G",
     "prompt": "Si durante el llenado de una cisterna se adhiere a la misma un residuo, ¿quién debe ocuparse de él?",
+    "promptTerms": [
+      {
+        "term": "vehiculo_cisterna",
+        "start": 29,
+        "end": 37
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13641,6 +16352,13 @@
     "code": "1G08113",
     "section": "1G",
     "prompt": "Los desechos médicos que tienen una probabilidad baja de contener materias infecciosas (nº ONU 3291) si contienen objetos cortantes o punzantes:",
+    "promptTerms": [
+      {
+        "term": "numero_onu",
+        "start": 91,
+        "end": 94
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13666,6 +16384,28 @@
     "code": "1G08114",
     "section": "1G",
     "prompt": "¿Qué operación establece el ADR que debe realizarse después de haber transportado a granel, en un contenedor, desechos médicos con baja probabilidad de contener materias infecciosas (nº ONU 3291)?",
+    "promptTerms": [
+      {
+        "term": "acuerdo_adr",
+        "start": 28,
+        "end": 31
+      },
+      {
+        "term": "transporte_granel",
+        "start": 84,
+        "end": 90
+      },
+      {
+        "term": "contenedor",
+        "start": 98,
+        "end": 108
+      },
+      {
+        "term": "numero_onu",
+        "start": 186,
+        "end": 189
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13716,6 +16456,13 @@
     "code": "1G08116",
     "section": "1G",
     "prompt": "¿Está sometido al ADR el transporte de residuos médicos que han contenido materias infecciosas una vez hayan sido descontaminados?",
+    "promptTerms": [
+      {
+        "term": "acuerdo_adr",
+        "start": 18,
+        "end": 21
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13741,6 +16488,13 @@
     "code": "1G08117",
     "section": "1G",
     "prompt": "Los embalajes desechados que hayan contenido mercancía peligrosa y que se encuentren vacíos y sin limpiar:",
+    "promptTerms": [
+      {
+        "term": "mercancias_peligrosas",
+        "start": 45,
+        "end": 64
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13766,6 +16520,13 @@
     "code": "1G08118",
     "section": "1G",
     "prompt": "Según el ADR, los residuos que contengan restos líquidos de pintura:",
+    "promptTerms": [
+      {
+        "term": "acuerdo_adr",
+        "start": 9,
+        "end": 12
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13791,6 +16552,13 @@
     "code": "1G08119",
     "section": "1G",
     "prompt": "Según el ADR, los residuos que contengan restos de embalajes, restos solidificados y restos líquidos de pintura:",
+    "promptTerms": [
+      {
+        "term": "acuerdo_adr",
+        "start": 9,
+        "end": 12
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13816,6 +16584,13 @@
     "code": "1G08120",
     "section": "1G",
     "prompt": "Según el ADR, los residuos que contengan restos solidificados de pintura:",
+    "promptTerms": [
+      {
+        "term": "acuerdo_adr",
+        "start": 9,
+        "end": 12
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13841,6 +16616,13 @@
     "code": "1G08121",
     "section": "1G",
     "prompt": "Según el ADR, los embalajes sucios con residuos de materias comburentes:",
+    "promptTerms": [
+      {
+        "term": "acuerdo_adr",
+        "start": 9,
+        "end": 12
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13866,6 +16648,18 @@
     "code": "1G08122",
     "section": "1G",
     "prompt": "Según el ADR, si se transportan embalajes desechados, vacíos, sin limpiar, que hayan contenido mercancías peligrosas,:",
+    "promptTerms": [
+      {
+        "term": "acuerdo_adr",
+        "start": 9,
+        "end": 12
+      },
+      {
+        "term": "mercancias_peligrosas",
+        "start": 95,
+        "end": 116
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13891,6 +16685,18 @@
     "code": "1G08123",
     "section": "1G",
     "prompt": "En un contenedor para transporte a granel no se puede:",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 6,
+        "end": 16
+      },
+      {
+        "term": "transporte_granel",
+        "start": 22,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13916,6 +16722,23 @@
     "code": "1G08124",
     "section": "1G",
     "prompt": "En un contenedor para transporte a granel pueden transportarse residuos de mercancías peligrosas:",
+    "promptTerms": [
+      {
+        "term": "contenedor",
+        "start": 6,
+        "end": 16
+      },
+      {
+        "term": "transporte_granel",
+        "start": 22,
+        "end": 41
+      },
+      {
+        "term": "mercancias_peligrosas",
+        "start": 75,
+        "end": 96
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13941,6 +16764,18 @@
     "code": "1G08125",
     "section": "1G",
     "prompt": "No pueden transportarse a granel residuos de materias peligrosas que:",
+    "promptTerms": [
+      {
+        "term": "transporte_granel",
+        "start": 26,
+        "end": 32
+      },
+      {
+        "term": "mercancias_peligrosas",
+        "start": 45,
+        "end": 64
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13966,6 +16801,13 @@
     "code": "1G08126",
     "section": "1G",
     "prompt": "¿Permite la normativa mezclar o diluir los residuos peligrosos con otros residuos o sustancias?",
+    "promptTerms": [
+      {
+        "term": "residuos_peligrosos",
+        "start": 43,
+        "end": 62
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13991,6 +16833,13 @@
     "code": "1G08127",
     "section": "1G",
     "prompt": "El almacenamiento de residuos peligrosos en el lugar de su producción no puede exceder, como regla general, el plazo de:",
+    "promptTerms": [
+      {
+        "term": "residuos_peligrosos",
+        "start": 21,
+        "end": 40
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14066,6 +16915,13 @@
     "code": "1G08130",
     "section": "1G",
     "prompt": "¿Es responsable la empresa que realiza el transporte de residuos peligrosos de entregarlos a un empresa gestora autorizada?",
+    "promptTerms": [
+      {
+        "term": "residuos_peligrosos",
+        "start": 56,
+        "end": 75
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14091,6 +16947,13 @@
     "code": "1G08131",
     "section": "1G",
     "prompt": "¿Durante cuánto tiempo pueden almacenarse residuos peligrosos para su eliminación?",
+    "promptTerms": [
+      {
+        "term": "residuos_peligrosos",
+        "start": 42,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14141,6 +17004,13 @@
     "code": "1G08133",
     "section": "1G",
     "prompt": "¿Durante cuánto tiempo pueden almacenarse residuos peligrosos para su valoración?",
+    "promptTerms": [
+      {
+        "term": "residuos_peligrosos",
+        "start": 42,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14191,6 +17061,13 @@
     "code": "1G08135",
     "section": "1G",
     "prompt": "¿Debe documentarse un traslado de residuos de una Comunidad Autónoma a otra?",
+    "promptTerms": [
+      {
+        "term": "traslado_residuos",
+        "start": 22,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14216,6 +17093,13 @@
     "code": "1G08136",
     "section": "1G",
     "prompt": "Un traslado de residuos de una Comunidad Autónoma a otra ¿debe ir acompañado de un documento de identificación?",
+    "promptTerms": [
+      {
+        "term": "traslado_residuos",
+        "start": 3,
+        "end": 23
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14241,6 +17125,18 @@
     "code": "1G09001",
     "section": "1G",
     "prompt": "¿Deben someterse a un control de conformidad previo a su puesta en servicio los vehículos caloríficos, destinados al transporte de mercancías perecederas?",
+    "promptTerms": [
+      {
+        "term": "vehiculo_calorifico",
+        "start": 80,
+        "end": 101
+      },
+      {
+        "term": "mercancias_perecederas",
+        "start": 131,
+        "end": 153
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14266,6 +17162,13 @@
     "code": "1G09002",
     "section": "1G",
     "prompt": "¿Cada cuánto tiempo tendrá lugar, como mínimo, el control periódico de conformidad de los vehículos especiales dedicados al transporte de mercancías perecederas?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 138,
+        "end": 160
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14291,6 +17194,13 @@
     "code": "1G09003",
     "section": "1G",
     "prompt": "Según la reglamentación sobre transporte de mercancías perecederas, ¿a qué tipo de vehículo corresponden las siglas IN?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 44,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14316,6 +17226,13 @@
     "code": "1G09004",
     "section": "1G",
     "prompt": "Según la reglamentación sobre transporte de mercancías perecederas, ¿a qué tipo de vehículo corresponden las siglas IR?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 44,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14341,6 +17258,13 @@
     "code": "1G09005",
     "section": "1G",
     "prompt": "Según la reglamentación sobre transporte de mercancías perecederas, ¿a qué tipo de vehículo corresponden las siglas RNA?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 44,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14366,6 +17290,13 @@
     "code": "1G09006",
     "section": "1G",
     "prompt": "Según la reglamentación sobre transporte de mercancías perecederas, ¿a qué tipo de vehículo corresponden las siglas FNA?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 44,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14391,6 +17322,13 @@
     "code": "1G09007",
     "section": "1G",
     "prompt": "Según la reglamentación sobre transporte de mercancías perecederas, ¿a qué tipo de vehículo corresponden las siglas RRA?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 44,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14416,6 +17354,13 @@
     "code": "1G09008",
     "section": "1G",
     "prompt": "Según la reglamentación sobre transporte de mercancías perecederas, ¿a qué tipo de vehículo corresponden las siglas RRB?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 44,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14441,6 +17386,13 @@
     "code": "1G09009",
     "section": "1G",
     "prompt": "Según la reglamentación sobre transporte de mercancías perecederas, ¿a qué tipo de vehículo corresponden las siglas RRC?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 44,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14466,6 +17418,13 @@
     "code": "1G09010",
     "section": "1G",
     "prompt": "Según la reglamentación sobre transporte de mercancías perecederas, ¿a qué tipo de vehículo corresponden las siglas FRB?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 44,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14491,6 +17450,13 @@
     "code": "1G09011",
     "section": "1G",
     "prompt": "Según la reglamentación sobre transporte de mercancías perecederas, ¿a qué tipo de vehículo corresponden las siglas FRA?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 44,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14516,6 +17482,13 @@
     "code": "1G09012",
     "section": "1G",
     "prompt": "Un vehículo destinado al transporte de mercancías perecederas, dotado de un dispositivo térmico amovible o no autónomo, ¿qué indicación deberá llevar en su marca de identificación?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 39,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14541,6 +17514,13 @@
     "code": "1G09013",
     "section": "1G",
     "prompt": "Según la reglamentación sobre transporte de mercancías perecederas, ¿a qué tipo de vehículo corresponden las siglas FRC?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 44,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14566,6 +17546,13 @@
     "code": "1G09014",
     "section": "1G",
     "prompt": "Según la reglamentación sobre transporte de mercancías perecederas, ¿a qué tipo de vehículo corresponden las siglas FND?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 44,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14591,6 +17578,13 @@
     "code": "1G09015",
     "section": "1G",
     "prompt": "Según la reglamentación sobre transporte de mercancías perecederas, ¿a qué tipo de vehículo corresponden las siglas FRD?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 44,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14616,6 +17610,13 @@
     "code": "1G09016",
     "section": "1G",
     "prompt": "Según la reglamentación sobre transporte de mercancías perecederas, ¿a qué tipo de vehículo corresponden las siglas FRE?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 44,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14641,6 +17642,13 @@
     "code": "1G09017",
     "section": "1G",
     "prompt": "Según la reglamentación sobre transporte de mercancías perecederas, ¿a qué tipo de vehículo corresponden las siglas FRF?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 44,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14666,6 +17674,13 @@
     "code": "1G09018",
     "section": "1G",
     "prompt": "Según la reglamentación sobre transporte de mercancías perecederas, ¿a qué tipo de vehículo corresponden las siglas CNA?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 44,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14691,6 +17706,13 @@
     "code": "1G09019",
     "section": "1G",
     "prompt": "Según la reglamentación sobre transporte de mercancías perecederas, ¿a qué tipo de vehículo corresponden las siglas CRA?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 44,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14741,6 +17763,13 @@
     "code": "1G09021",
     "section": "1G",
     "prompt": "¿Existe alguna diferencia entre un vehículo refrigerante y uno frigorífico?",
+    "promptTerms": [
+      {
+        "term": "vehiculo_refrigerante",
+        "start": 35,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14766,6 +17795,18 @@
     "code": "1G09022",
     "section": "1G",
     "prompt": "¿Cuáles de los siguientes tipos de vehículos pueden ser utilizados para el transporte internacional de mercancías perecederas?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 75,
+        "end": 99
+      },
+      {
+        "term": "mercancias_perecederas",
+        "start": 103,
+        "end": 125
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14791,6 +17832,13 @@
     "code": "1G09023",
     "section": "1G",
     "prompt": "De la que se cita a continuación, ¿qué documentación deben tener los vehículos destinados al transporte de mercancías perecederas?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 107,
+        "end": 129
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14816,6 +17864,13 @@
     "code": "1G09024",
     "section": "1G",
     "prompt": "¿A qué inspecciones periódicas deben someterse los vehículos destinados al transporte de mercancías perecederas?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 89,
+        "end": 111
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14841,6 +17896,13 @@
     "code": "1G09025",
     "section": "1G",
     "prompt": "¿Qué indicaciones debe recoger la placa de certificación de conformidad de un vehículo acondicionado para el transporte de mercancías perecederas?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 123,
+        "end": 145
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14892,6 +17954,18 @@
     "code": "1G09027",
     "section": "1G",
     "prompt": "¿Cuál es el acuerdo que regula el transporte internacional de mercancías perecederas en vehículos especiales?",
+    "promptTerms": [
+      {
+        "term": "transporte_internacional",
+        "start": 34,
+        "end": 58
+      },
+      {
+        "term": "mercancias_perecederas",
+        "start": 62,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14917,6 +17991,13 @@
     "code": "1G09028",
     "section": "1G",
     "prompt": "¿Qué clase de transporte está sujeto al ATP?",
+    "promptTerms": [
+      {
+        "term": "acuerdo_atp",
+        "start": 40,
+        "end": 43
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14942,6 +18023,13 @@
     "code": "1G09029",
     "section": "1G",
     "prompt": "¿A qué tipo de transporte se aplica el ATP?",
+    "promptTerms": [
+      {
+        "term": "acuerdo_atp",
+        "start": 39,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -14967,6 +18055,13 @@
     "code": "1G09030",
     "section": "1G",
     "prompt": "¿El ATP se aplica al transporte marítimo?",
+    "promptTerms": [
+      {
+        "term": "acuerdo_atp",
+        "start": 4,
+        "end": 7
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15017,6 +18112,13 @@
     "code": "1G09032",
     "section": "1G",
     "prompt": "El Acuerdo ATP se aplica:",
+    "promptTerms": [
+      {
+        "term": "acuerdo_atp",
+        "start": 3,
+        "end": 14
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15042,6 +18144,13 @@
     "code": "1G09033",
     "section": "1G",
     "prompt": "¿Pueden los Estados firmantes del Acuerdo ATP dejar de aplicarlo en algún caso?",
+    "promptTerms": [
+      {
+        "term": "acuerdo_atp",
+        "start": 34,
+        "end": 45
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15068,6 +18177,13 @@
     "code": "1G09034",
     "section": "1G",
     "prompt": "Respecto de los productos congelados, el Acuerdo ATP regula:",
+    "promptTerms": [
+      {
+        "term": "acuerdo_atp",
+        "start": 41,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15093,6 +18209,18 @@
     "code": "1G09035",
     "section": "1G",
     "prompt": "¿Cuándo es obligatorio transportar las mercancías perecederas especificadas en el Acuerdo ATP en los vehículos especiales definidos en dicho acuerdo?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 39,
+        "end": 61
+      },
+      {
+        "term": "acuerdo_atp",
+        "start": 82,
+        "end": 93
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15118,6 +18246,13 @@
     "code": "1G09036",
     "section": "1G",
     "prompt": "¿Qué es un vehículo isotermo?",
+    "promptTerms": [
+      {
+        "term": "vehiculo_isotermo",
+        "start": 11,
+        "end": 28
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15143,6 +18278,13 @@
     "code": "1G09037",
     "section": "1G",
     "prompt": "El coeficiente global de transmisión térmica de un vehículo isotermo se denomina:",
+    "promptTerms": [
+      {
+        "term": "vehiculo_isotermo",
+        "start": 51,
+        "end": 68
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15168,6 +18310,13 @@
     "code": "1G09038",
     "section": "1G",
     "prompt": "¿Durante cuánto tiempo tiene que poder mantener elevada la temperatura, sin repostado, un vehículo calorífico?",
+    "promptTerms": [
+      {
+        "term": "vehiculo_calorifico",
+        "start": 90,
+        "end": 109
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15193,6 +18342,18 @@
     "code": "1G09039",
     "section": "1G",
     "prompt": "Según la reglamentación sobre transporte de mercancías perecederas, ¿cuántas categorías de vehículo calorífico existen?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 44,
+        "end": 66
+      },
+      {
+        "term": "vehiculo_calorifico",
+        "start": 91,
+        "end": 110
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15268,6 +18429,13 @@
     "code": "1G09042",
     "section": "1G",
     "prompt": "Las marcas de identificación estipuladas por el ATP que identifican la clase de vehículo:",
+    "promptTerms": [
+      {
+        "term": "acuerdo_atp",
+        "start": 48,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15293,6 +18461,13 @@
     "code": "1G09043",
     "section": "1G",
     "prompt": "Las marcas de identificación estipuladas por el Acuerdo ATP, que identifican la clase de vehículo, se deben situar:",
+    "promptTerms": [
+      {
+        "term": "acuerdo_atp",
+        "start": 48,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15318,6 +18493,13 @@
     "code": "1G09044",
     "section": "1G",
     "prompt": "¿Qué placa debe llevar un vehículo especial, de acuerdo con el ATP?",
+    "promptTerms": [
+      {
+        "term": "acuerdo_atp",
+        "start": 63,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15343,6 +18525,13 @@
     "code": "1G09045",
     "section": "1G",
     "prompt": "¿Dónde se deben colocar las placas de identificación de un vehículo especial, de acuerdo con el ATP?",
+    "promptTerms": [
+      {
+        "term": "acuerdo_atp",
+        "start": 96,
+        "end": 99
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15369,6 +18558,13 @@
     "code": "1G09046",
     "section": "1G",
     "prompt": "¿Cuándo deben someterse a un control de conformidad los vehículos dedicados al transporte de mercancías perecederas?",
+    "promptTerms": [
+      {
+        "term": "mercancias_perecederas",
+        "start": 93,
+        "end": 115
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15419,6 +18615,13 @@
     "code": "1G10002",
     "section": "1G",
     "prompt": "En el caso de que se vayan a realizar viajes largos entre Estados miembros de la Unión Europea transportando animales domésticos de las especies bovina, ovina, caprina o porcina, ¿qué documento es imprescindible llevar?",
+    "promptTerms": [
+      {
+        "term": "union_europea",
+        "start": 81,
+        "end": 94
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15444,6 +18647,13 @@
     "code": "1G10003",
     "section": "1G",
     "prompt": "¿En qué caso no se aplicará la normativa comunitaria relativa a la protección de los animales vivos durante su transporte?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 67,
+        "end": 121
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15469,6 +18679,13 @@
     "code": "1G10004",
     "section": "1G",
     "prompt": "¿En qué caso no se aplicará la normativa comunitaria relativa a la protección de los animales vivos durante su transporte?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 67,
+        "end": 121
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15494,6 +18711,13 @@
     "code": "1G10005",
     "section": "1G",
     "prompt": "A los efectos de la normativa relativa a la protección de los animales vivos durante su transporte, ¿qué se entiende por lugar de descanso o transbordo?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 44,
+        "end": 98
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15519,6 +18743,13 @@
     "code": "1G10006",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿qué se considera un viaje largo?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15544,6 +18775,13 @@
     "code": "1G10007",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿qué tipo de animales no se consideran aptos para el transporte?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15569,6 +18807,13 @@
     "code": "1G10008",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿cuál será, como regla general, el tiempo máximo de viaje para las especies bovina, ovina, caprina y porcina?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15594,6 +18839,13 @@
     "code": "1G10009",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿cuál será el tiempo máximo de viaje para las especies bovina, ovina o porcina cuando el vehículo no se encuentre especialmente acondicionado para viajes largos?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15619,6 +18871,13 @@
     "code": "1G10010",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿qué son los puestos de control?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15644,6 +18903,13 @@
     "code": "1G10011",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿cuál será el tiempo máximo de viaje para la especie porcina cuando el vehículo se encuentre especialmente acondicionado, siempre que los animales dispongan continuamente de agua?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15719,6 +18985,13 @@
     "code": "1G10014",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿cuánto tiempo deben descansar los animales de las especies bovina y ovina al término del tiempo máximo de viaje establecido?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15744,6 +19017,13 @@
     "code": "1G10015",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿qué es necesario cumplir en lo referente a la documentación que permita determinar su procedencia y otras circunstancias?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15769,6 +19049,13 @@
     "code": "1G10016",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿qué datos debe acreditar la documentación que acompaña a los animales durante el transporte?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15794,6 +19081,13 @@
     "code": "1G10017",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿qué requisitos deben cumplir los transportistas para realizar el transporte de animales vertebrados?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15819,6 +19113,13 @@
     "code": "1G10018",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿qué deberá consignar el organizador del transporte en el cuaderno de a bordo u hoja de ruta cuando este documento sea necesario?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15894,6 +19195,13 @@
     "code": "1G10021",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿qué duración mínima debe tener el viaje de las aves de corral y los conejos domésticos para que sea obligatorio disponer de una cantidad suficiente de alimentos y agua durante el mismo?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15919,6 +19227,13 @@
     "code": "1G10022",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿en qué caso no se consideran aptos para el transporte?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15945,6 +19260,13 @@
     "code": "1G10023",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿en cuál de las situaciones que se citan a continuación pueden los animales viajar juntos?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15970,6 +19292,13 @@
     "code": "1G10024",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿cómo se denomina el certificado que deben obtener los conductores y cuidadores de vehículos de carretera que transporten équidos domésticos, animales domésticos de las especies bovina, ovina, caprina o porcina o aves de corral tras superar los correspondientes cursos de formación?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -15995,6 +19324,13 @@
     "code": "1G10025",
     "section": "1G",
     "prompt": "¿En qué caso solo se aplica en parte la normativa comunitaria relativa a la protección de los animales vivos durante su transporte?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 76,
+        "end": 130
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16020,6 +19356,13 @@
     "code": "1G10026",
     "section": "1G",
     "prompt": "¿En qué caso solo se aplica en parte la normativa comunitaria relativa a la protección de los animales vivos durante su transporte?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 76,
+        "end": 130
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16045,6 +19388,13 @@
     "code": "1G10027",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿a quién se considera organizador?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16070,6 +19420,13 @@
     "code": "1G10028",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿qué condición, entre otras, se debe cumplir para que en un viaje un lugar sea considerado lugar de salida?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16095,6 +19452,13 @@
     "code": "1G10029",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿qué forma parte del viaje?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16120,6 +19484,13 @@
     "code": "1G10030",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿qué condición, entre otras, se debe cumplir para que en un viaje un lugar sea considerado lugar de destino?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16145,6 +19516,13 @@
     "code": "1G10031",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿qué clases de autorización de medios de transporte existen?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16195,6 +19573,13 @@
     "code": "1G10033",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿qué documentación debe ir a bordo del vehículo en todos los transportes?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16220,6 +19605,13 @@
     "code": "1G10034",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿deben disponer los vehículos de un sistema de navegación por satélite?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16245,6 +19637,13 @@
     "code": "1G10035",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿qué duración debe tener, como mínimo, la formación que han de cursar los conductores de vehículos que transporten équidos domésticos, animales domésticos de las especies bovina, ovina, caprina o porcina o aves de corral?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16270,6 +19669,13 @@
     "code": "1G10036",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿qué información debe contener el cuaderno de a bordo u hoja de ruta?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16295,6 +19701,13 @@
     "code": "1G10038",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, son criterios que se deben seguir:",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16320,6 +19733,13 @@
     "code": "1G10039",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿se pueden utilizar aparatos que administren descargas eléctricas para manejar a los animales?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16345,6 +19765,13 @@
     "code": "1G10040",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, los medios de transporte deben disponer de:",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16370,6 +19797,18 @@
     "code": "1G10041",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, los medios de transporte por carretera distintos de contenedores deben disponer de:",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      },
+      {
+        "term": "contenedor",
+        "start": 141,
+        "end": 153
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16421,6 +19860,13 @@
     "code": "1G10043",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿cuántas clases de autorización como transportista existen?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16446,6 +19892,13 @@
     "code": "1G10044",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿qué clases de autorización como transportista existen?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16471,6 +19924,13 @@
     "code": "1G10045",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿qué clases de autorización de medios de transporte existen?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16496,6 +19956,13 @@
     "code": "1G10046",
     "section": "1G",
     "prompt": "Según la normativa relativa a la protección de los animales vivos durante su transporte, ¿cuántas clases de autorización de medios de transporte existen?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 33,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16521,6 +19988,13 @@
     "code": "1G10047",
     "section": "1G",
     "prompt": "¿En qué caso no se aplicará la normativa interna española relativa a la protección de los animales vivos durante su transporte?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 72,
+        "end": 126
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16546,6 +20020,13 @@
     "code": "1G10048",
     "section": "1G",
     "prompt": "¿En qué caso es de aplicación la normativa interna española relativa a la protección de los animales vivos durante su transporte?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 74,
+        "end": 128
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16572,6 +20053,13 @@
     "code": "1G10049",
     "section": "1G",
     "prompt": "¿En qué caso es de aplicación la normativa interna española relativa a la protección de los animales vivos durante su transporte?",
+    "promptTerms": [
+      {
+        "term": "proteccion_animales_transporte",
+        "start": 74,
+        "end": 128
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -16597,6 +20085,13 @@
     "code": "1G10050",
     "section": "1G",
     "prompt": "¿Qué deben hacer las autoridades cuando una partida de animales se introduzca en la Unión Europea y no cumpla con la normativa vigente?",
+    "promptTerms": [
+      {
+        "term": "union_europea",
+        "start": 84,
+        "end": 97
+      }
+    ],
     "answers": [
       {
         "option": "A",

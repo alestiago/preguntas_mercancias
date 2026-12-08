@@ -59,6 +59,10 @@ Or start an Android emulator or connect an Android device, then run:
 fvm flutter run
 ```
 
+These runs send no analytics. Release builds pass the PostHog project token
+with `--dart-define-from-file=../../config/posthog.json` (see
+[`quiz_analytics_posthog`](packages/quiz_analytics_posthog/README.md)).
+
 Each web runner depends on `web/sqlite3.wasm` and `web/drift_worker.js`. Keep
 both files available when changing web hosting or build output. Every app must
 ship the same copies; the gate checks it.
@@ -78,6 +82,8 @@ ship the same copies; the gate checks it.
 | [`packages/ui_kit/`](packages/ui_kit/) | Design system: theme and generic components |
 | [`packages/dart_kit/`](packages/dart_kit/), [`packages/flutter_kit/`](packages/flutter_kit/) | Generic utilities that know nothing about quizzes: pure Dart (`AsyncState`, future cache, load generations) and Flutter (`BuildContext` helpers) |
 | [`packages/quiz_analytics/`](packages/quiz_analytics/) | Pure Dart analytics contract: every event the apps may send and the `Analytics` interface each provider implements |
+| [`packages/quiz_analytics_posthog/`](packages/quiz_analytics_posthog/) | The PostHog provider of `quiz_analytics`, anonymous; only apps depend on it |
+| [`config/`](config/) | Build-time settings passed with `--dart-define-from-file`, such as the PostHog project token |
 | [`packages/quiz_entitlements/`](packages/quiz_entitlements/) | Pure Dart rules for paid features: what each app limits, what the user owns, and whether they may use a feature |
 | [`packages/quiz_persistence/`](packages/quiz_persistence/) | Drift-backed attempts/progress and shared-preferences settings |
 | [`packages/quiz_search/`](packages/quiz_search/) | Question search: its contract and a disposable index rebuilt from the bundled questions |

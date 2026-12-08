@@ -3,6 +3,13 @@
     "code": "1D01001",
     "section": "1D",
     "prompt": "¿Qué requisitos tiene que cumplir una empresa para poder acogerse al régimen simplificado del IVA?",
+    "promptTerms": [
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 69,
+        "end": 97
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -28,6 +35,13 @@
     "code": "1D01002",
     "section": "1D",
     "prompt": "¿Qué implica el régimen simplificado del IVA?",
+    "promptTerms": [
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 16,
+        "end": 44
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -53,6 +67,18 @@
     "code": "1D01003",
     "section": "1D",
     "prompt": "Como norma general, ¿cuál es la base imponible del IVA en un servicio de transporte?",
+    "promptTerms": [
+      {
+        "term": "base_imponible",
+        "start": 32,
+        "end": 46
+      },
+      {
+        "term": "iva",
+        "start": 51,
+        "end": 54
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -78,6 +104,13 @@
     "code": "1D01004",
     "section": "1D",
     "prompt": "La compra de un vehículo nuevo para destinarlo al transporte, por un empresario debidamente autorizado para esta actividad, ¿está gravada con el IVA?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 145,
+        "end": 148
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -103,6 +136,18 @@
     "code": "1D01005",
     "section": "1D",
     "prompt": "¿Cuál de los siguientes es requisito para acogerse al régimen simplificado del Impuesto sobre el Valor Añadido?",
+    "promptTerms": [
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 54,
+        "end": 74
+      },
+      {
+        "term": "iva",
+        "start": 79,
+        "end": 110
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -128,6 +173,13 @@
     "code": "1D01006",
     "section": "1D",
     "prompt": "¿Son los empresarios del transporte sujetos pasivos del IVA?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 56,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -153,6 +205,13 @@
     "code": "1D01007",
     "section": "1D",
     "prompt": "¿Cuáles son los tipos impositivos del Impuesto sobre el Valor Añadido aplicables al transporte?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 38,
+        "end": 69
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -178,6 +237,13 @@
     "code": "1D01008",
     "section": "1D",
     "prompt": "¿Cuál es, en España, el ámbito territorial de aplicación del Impuesto sobre el Valor Añadido?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 61,
+        "end": 92
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -203,6 +269,13 @@
     "code": "1D01009",
     "section": "1D",
     "prompt": "¿Quién paga el Impuesto sobre el Valor Añadido?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 15,
+        "end": 46
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -228,6 +301,18 @@
     "code": "1D01010",
     "section": "1D",
     "prompt": "¿Qué libros deberán llevar los empresarios incluidos en el régimen general del IVA, aparte de los que obliga el Código de Comercio?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 79,
+        "end": 82
+      },
+      {
+        "term": "codigo_comercio",
+        "start": 112,
+        "end": 130
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -253,6 +338,13 @@
     "code": "1D01011",
     "section": "1D",
     "prompt": "¿Cómo se considera el transporte de una mercancía a efectos del IVA?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 64,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -278,6 +370,13 @@
     "code": "1D01012",
     "section": "1D",
     "prompt": "¿Qué grava el Impuesto sobre el Valor Añadido?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 14,
+        "end": 45
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -303,6 +402,13 @@
     "code": "1D01013",
     "section": "1D",
     "prompt": "¿Cuándo deben presentarse las declaraciones-liquidaciones del Impuesto sobre el Valor Añadido en el caso de las pequeñas empresas?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 62,
+        "end": 93
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -353,6 +459,13 @@
     "code": "1D01015",
     "section": "1D",
     "prompt": "¿Cómo se determinan las cantidades a ingresar en Hacienda en el régimen simplificado del IVA?",
+    "promptTerms": [
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 64,
+        "end": 92
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -403,6 +516,13 @@
     "code": "1D01017",
     "section": "1D",
     "prompt": "¿Cómo se considera al transporte a efectos del IVA?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 47,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -428,6 +548,13 @@
     "code": "1D01018",
     "section": "1D",
     "prompt": "¿Cuáles de los siguientes bienes y servicios permiten deducir el IVA soportado en su adquisición?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 65,
+        "end": 68
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -453,6 +580,13 @@
     "code": "1D01019",
     "section": "1D",
     "prompt": "¿Qué grava el Impuesto sobre el Valor Añadido?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 14,
+        "end": 45
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -478,6 +612,13 @@
     "code": "1D01020",
     "section": "1D",
     "prompt": "¿Qué operación de las siguientes no está gravada por IVA?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 53,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -503,6 +644,13 @@
     "code": "1D01021",
     "section": "1D",
     "prompt": "¿Cuál es el porcentaje aplicable para la determinación de la cuota trimestral del Impuesto sobre el Valor Añadido para la actividad de transporte de mercancías por carretera en el régimen especial simplificado?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 82,
+        "end": 113
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -528,6 +676,18 @@
     "code": "1D01022",
     "section": "1D",
     "prompt": "¿Qué se considera personal empleado a efectos de la aplicación de los módulos del régimen simplificado del IVA a la actividad de transporte de mercancías por carretera?",
+    "promptTerms": [
+      {
+        "term": "estimacion_objetiva",
+        "start": 70,
+        "end": 77
+      },
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 82,
+        "end": 110
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -553,6 +713,18 @@
     "code": "1D01023",
     "section": "1D",
     "prompt": "¿Qué se considera carga del vehículo a efectos de la aplicación de los módulos del régimen simplificado del IVA a una empresa de transporte de mercancías por carretera?",
+    "promptTerms": [
+      {
+        "term": "estimacion_objetiva",
+        "start": 71,
+        "end": 78
+      },
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 83,
+        "end": 111
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -578,6 +750,13 @@
     "code": "1D01024",
     "section": "1D",
     "prompt": "¿Son deducibles en el régimen simplificado del IVA las cuotas soportadas por la adquisición de un vehículo para desarrollar la actividad de transporte?",
+    "promptTerms": [
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 22,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -603,6 +782,18 @@
     "code": "1D01025",
     "section": "1D",
     "prompt": "¿Qué puede hacer un sujeto pasivo que efectúa liquidaciones trimestrales de IVA si, a final de año, tiene deducciones que superan la cuota devengada?",
+    "promptTerms": [
+      {
+        "term": "sujeto_pasivo",
+        "start": 20,
+        "end": 33
+      },
+      {
+        "term": "iva",
+        "start": 76,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -628,6 +819,18 @@
     "code": "1D01026",
     "section": "1D",
     "prompt": "¿Qué libros deben llevar los empresarios individuales sujetos al régimen simplificado del IVA?",
+    "promptTerms": [
+      {
+        "term": "empresario_individual",
+        "start": 29,
+        "end": 53
+      },
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 65,
+        "end": 93
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -653,6 +856,13 @@
     "code": "1D01027",
     "section": "1D",
     "prompt": "¿Qué importe de facturación no deben superar los empresarios en el conjunto de sus actividades empresariales o profesionales, excepto las agrícolas, ganaderas o forestales, para no ser excluidos del régimen simplificado del IVA?",
+    "promptTerms": [
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 199,
+        "end": 227
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -678,6 +888,23 @@
     "code": "1D01028",
     "section": "1D",
     "prompt": "¿Cuál es el plazo de presentación de las declaraciones-liquidaciones correspondientes a los pagos a cuenta trimestrales que tiene que realizar el sujeto pasivo en el régimen simplificado del Impuesto sobre el Valor Añadido?",
+    "promptTerms": [
+      {
+        "term": "sujeto_pasivo",
+        "start": 146,
+        "end": 159
+      },
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 166,
+        "end": 186
+      },
+      {
+        "term": "iva",
+        "start": 191,
+        "end": 222
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -703,6 +930,13 @@
     "code": "1D01029",
     "section": "1D",
     "prompt": "¿Cuál de estas operaciones está exenta del Impuesto sobre el Valor Añadido?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 43,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -728,6 +962,18 @@
     "code": "1D01030",
     "section": "1D",
     "prompt": "¿Cuándo se produce, normalmente, el devengo en las prestaciones de servicios de transporte, a efectos del Impuesto sobre el Valor Añadido?",
+    "promptTerms": [
+      {
+        "term": "devengo",
+        "start": 36,
+        "end": 43
+      },
+      {
+        "term": "iva",
+        "start": 106,
+        "end": 137
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -753,6 +999,13 @@
     "code": "1D01031",
     "section": "1D",
     "prompt": "¿Cuáles son los tipos impositivos en el Impuesto sobre el Valor Añadido?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 40,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -778,6 +1031,13 @@
     "code": "1D01032",
     "section": "1D",
     "prompt": "¿Cómo se calcula la cuota del Impuesto sobre el Valor Añadido que se repercute al cliente?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 30,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -804,6 +1064,13 @@
     "code": "1D01033",
     "section": "1D",
     "prompt": "¿A qué tipo impositivo tributan los transportes de mercancías en el Impuesto sobre el Valor Añadido?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 68,
+        "end": 99
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -829,6 +1096,18 @@
     "code": "1D01034",
     "section": "1D",
     "prompt": "¿Cuándo se podrá modificar la base imponible del IVA?",
+    "promptTerms": [
+      {
+        "term": "base_imponible",
+        "start": 30,
+        "end": 44
+      },
+      {
+        "term": "iva",
+        "start": 49,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -854,6 +1133,13 @@
     "code": "1D01035",
     "section": "1D",
     "prompt": "¿Cuál de estas operaciones gravadas con el Impuesto sobre el Valor Añadido no permite deducir las cuotas soportadas?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 43,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -879,6 +1165,18 @@
     "code": "1D01036",
     "section": "1D",
     "prompt": "¿Computa el propio empresario como personal empleado a efectos de la aplicación de los módulos del régimen simplificado del IVA?",
+    "promptTerms": [
+      {
+        "term": "estimacion_objetiva",
+        "start": 87,
+        "end": 94
+      },
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 99,
+        "end": 127
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -904,6 +1202,13 @@
     "code": "1D01037",
     "section": "1D",
     "prompt": "¿A qué se refiere el módulo \"carga vehículos\" en el régimen simplificado del IVA?",
+    "promptTerms": [
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 52,
+        "end": 80
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -929,6 +1234,13 @@
     "code": "1D01038",
     "section": "1D",
     "prompt": "¿Qué podrá hacer una empresa que efectúa declaraciones-liquidaciones trimestrales de IVA, si en el primer trimestre tiene deducciones que superan la cuota devengada?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 85,
+        "end": 88
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -954,6 +1266,13 @@
     "code": "1D01039",
     "section": "1D",
     "prompt": "¿Cuál es la cuota mínima por operaciones corrientes en el régimen simplificado del IVA, aplicable a la actividad de transporte de mercancías por carretera, excepto residuos?",
+    "promptTerms": [
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 58,
+        "end": 86
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -979,6 +1298,18 @@
     "code": "1D01040",
     "section": "1D",
     "prompt": "¿Qué ocurre si un empresario individual, sujeto al régimen simplificado del IVA, sufre una incapacidad temporal y no tiene otro personal empleado?",
+    "promptTerms": [
+      {
+        "term": "empresario_individual",
+        "start": 18,
+        "end": 39
+      },
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 51,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1004,6 +1335,18 @@
     "code": "1D01041",
     "section": "1D",
     "prompt": "¿Cómo se calcula la cuota devengada por operaciones corrientes en el régimen simplificado del Impuesto sobre el Valor Añadido?",
+    "promptTerms": [
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 69,
+        "end": 89
+      },
+      {
+        "term": "iva",
+        "start": 94,
+        "end": 125
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1029,6 +1372,13 @@
     "code": "1D01042",
     "section": "1D",
     "prompt": "¿Qué se incluye como \"cuotas soportadas por operaciones corrientes\" en el régimen simplificado del IVA?",
+    "promptTerms": [
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 74,
+        "end": 102
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1054,6 +1404,13 @@
     "code": "1D01043",
     "section": "1D",
     "prompt": "¿Qué bienes permiten a los empresarios deducir, en todo o en parte, las cuotas de IVA soportadas en su adquisición?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 82,
+        "end": 85
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1080,6 +1437,18 @@
     "code": "1D01044",
     "section": "1D",
     "prompt": "¿Quién tiene la condición de sujeto pasivo del IVA en una adquisición intracomunitaria de bienes?",
+    "promptTerms": [
+      {
+        "term": "sujeto_pasivo",
+        "start": 29,
+        "end": 42
+      },
+      {
+        "term": "iva",
+        "start": 47,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1105,6 +1474,13 @@
     "code": "1D01045",
     "section": "1D",
     "prompt": "Los transportes intracomunitarios de bienes, cuyo destinatario no sea un empresario o profesional actuando como tal, se consideran realizados en el territorio español de aplicación del IVA:",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 185,
+        "end": 188
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1155,6 +1531,13 @@
     "code": "1D01047",
     "section": "1D",
     "prompt": "¿Cuál de las siguientes es causa de exclusión del régimen simplificado del IVA para un transportista de mercancías por carretera?",
+    "promptTerms": [
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 50,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1181,6 +1564,18 @@
     "code": "1D01048",
     "section": "1D",
     "prompt": "¿Cómo se consignará la cuota repercutida de IVA en las facturas no simplificadas?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 44,
+        "end": 47
+      },
+      {
+        "term": "factura",
+        "start": 55,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1206,6 +1601,13 @@
     "code": "1D01049",
     "section": "1D",
     "prompt": "¿A qué tipo impositivo tributan los vehículos adaptados a personas con movilidad reducida en el Impuesto sobre el Valor Añadido?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 96,
+        "end": 127
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1231,6 +1633,18 @@
     "code": "1D01050",
     "section": "1D",
     "prompt": "¿Cómo se calcula la base imponible del IVA en un caso de autoconsumo de bienes?",
+    "promptTerms": [
+      {
+        "term": "base_imponible",
+        "start": 20,
+        "end": 34
+      },
+      {
+        "term": "iva",
+        "start": 39,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1256,6 +1670,13 @@
     "code": "1D01051",
     "section": "1D",
     "prompt": "¿Cómo se deben llevar los libros registro que exige el Impuesto sobre el Valor Añadido?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 55,
+        "end": 86
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1281,6 +1702,18 @@
     "code": "1D01052",
     "section": "1D",
     "prompt": "¿Cómo se determina la base imponible del IVA de una operación cuando su contraprestación se ha fijado en moneda extranjera?",
+    "promptTerms": [
+      {
+        "term": "base_imponible",
+        "start": 22,
+        "end": 36
+      },
+      {
+        "term": "iva",
+        "start": 41,
+        "end": 44
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1306,6 +1739,13 @@
     "code": "1D01053",
     "section": "1D",
     "prompt": "¿Cuál de las siguientes importaciones está exenta de IVA?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 53,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1331,6 +1771,13 @@
     "code": "1D01054",
     "section": "1D",
     "prompt": "¿Cuál de las siguientes operaciones está exenta de IVA?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 51,
+        "end": 54
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1356,6 +1803,13 @@
     "code": "1D01055",
     "section": "1D",
     "prompt": "¿Cuál de las siguientes operaciones no está sujeta al IVA?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 54,
+        "end": 57
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1408,6 +1862,23 @@
     "code": "1D01057",
     "section": "1D",
     "prompt": "¿Cuándo debe aplicar un sujeto pasivo del IVA la regla de prorrata?",
+    "promptTerms": [
+      {
+        "term": "sujeto_pasivo",
+        "start": 24,
+        "end": 37
+      },
+      {
+        "term": "iva",
+        "start": 42,
+        "end": 45
+      },
+      {
+        "term": "prorrata",
+        "start": 49,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1433,6 +1904,13 @@
     "code": "1D01058",
     "section": "1D",
     "prompt": "¿Cuándo debe hacer un empresario la repercusión del IVA a su cliente?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 52,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1458,6 +1936,13 @@
     "code": "1D01059",
     "section": "1D",
     "prompt": "¿Cuándo se pierde el derecho a repercutir las cuotas de IVA a los clientes?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 56,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1483,6 +1968,18 @@
     "code": "1D01060",
     "section": "1D",
     "prompt": "¿Cuándo se produce el devengo del IVA en una entrega de bienes de tracto sucesivo?",
+    "promptTerms": [
+      {
+        "term": "devengo",
+        "start": 22,
+        "end": 29
+      },
+      {
+        "term": "iva",
+        "start": 34,
+        "end": 37
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1508,6 +2005,18 @@
     "code": "1D01061",
     "section": "1D",
     "prompt": "¿Cuándo se produce el devengo del IVA en una entrega de bienes con pagos anticipados?",
+    "promptTerms": [
+      {
+        "term": "devengo",
+        "start": 22,
+        "end": 29
+      },
+      {
+        "term": "iva",
+        "start": 34,
+        "end": 37
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1533,6 +2042,13 @@
     "code": "1D01062",
     "section": "1D",
     "prompt": "¿Cuándo se puede hacer la rectificación de las cuotas de IVA repercutidas a los clientes?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 57,
+        "end": 60
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1558,6 +2074,13 @@
     "code": "1D01063",
     "section": "1D",
     "prompt": "¿Deben registrar de algún modo los activos fijos adquiridos quienes están acogidos al régimen simplificado del IVA?",
+    "promptTerms": [
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 86,
+        "end": 114
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1583,6 +2106,13 @@
     "code": "1D01064",
     "section": "1D",
     "prompt": "¿En qué caso se presumirá, a efectos del IVA, que se ejerce una actividad empresarial?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 41,
+        "end": 44
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1608,6 +2138,13 @@
     "code": "1D01065",
     "section": "1D",
     "prompt": "¿En qué condiciones se entiende que una sociedad mercantil es empresario o profesional a efectos del IVA?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 101,
+        "end": 104
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1634,6 +2171,18 @@
     "code": "1D01066",
     "section": "1D",
     "prompt": "¿En qué supuestos se puede modificar la base imponible del IVA fijada para una operación?",
+    "promptTerms": [
+      {
+        "term": "base_imponible",
+        "start": 40,
+        "end": 54
+      },
+      {
+        "term": "iva",
+        "start": 59,
+        "end": 62
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1659,6 +2208,13 @@
     "code": "1D01067",
     "section": "1D",
     "prompt": "¿Está sujeta al IVA la prestación de un servicio por un empresario a título gratuito?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 16,
+        "end": 19
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1684,6 +2240,18 @@
     "code": "1D01068",
     "section": "1D",
     "prompt": "¿Esta sujeta al IVA la prestación de un servicio por una sociedad anónima a uno de sus socios?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 16,
+        "end": 19
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 57,
+        "end": 73
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1709,6 +2277,13 @@
     "code": "1D01069",
     "section": "1D",
     "prompt": "¿Está sujeta al IVA la transmisión de la totalidad de los bienes que integran el patrimonio empresarial por cese en la actividad?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 16,
+        "end": 19
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1734,6 +2309,13 @@
     "code": "1D01070",
     "section": "1D",
     "prompt": "¿Está sujeto al IVA el autoconsumo de bienes?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 16,
+        "end": 19
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1759,6 +2341,18 @@
     "code": "1D01071",
     "section": "1D",
     "prompt": "¿Forman parte de la base imponible del IVA los embalajes de un producto que es objeto de venta?",
+    "promptTerms": [
+      {
+        "term": "base_imponible",
+        "start": 20,
+        "end": 34
+      },
+      {
+        "term": "iva",
+        "start": 39,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1784,6 +2378,18 @@
     "code": "1D01072",
     "section": "1D",
     "prompt": "¿Pueden ser sujetos pasivos del IVA entidades que carezcan de personalidad jurídica?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 32,
+        "end": 35
+      },
+      {
+        "term": "personalidad_juridica",
+        "start": 62,
+        "end": 83
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1809,6 +2415,18 @@
     "code": "1D01073",
     "section": "1D",
     "prompt": "¿Qué afirmación, referida al cálculo de las cuotas soportadas por operaciones corrientes en el régimen simplificado de IVA, es cierta?",
+    "promptTerms": [
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 95,
+        "end": 115
+      },
+      {
+        "term": "iva",
+        "start": 119,
+        "end": 122
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1834,6 +2452,13 @@
     "code": "1D01074",
     "section": "1D",
     "prompt": "¿Qué carácter se atribuye al transporte por carretera a efectos del IVA?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 68,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1859,6 +2484,18 @@
     "code": "1D01075",
     "section": "1D",
     "prompt": "¿Qué carácter tiene el régimen simplificado de IVA?",
+    "promptTerms": [
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 23,
+        "end": 43
+      },
+      {
+        "term": "iva",
+        "start": 47,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1884,6 +2521,13 @@
     "code": "1D01076",
     "section": "1D",
     "prompt": "¿Qué condición tienen las exportaciones y las importaciones de bienes a efectos del IVA?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 84,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1909,6 +2553,13 @@
     "code": "1D01077",
     "section": "1D",
     "prompt": "¿Qué consideración tienen, a efectos del IVA, los materiales utilizados para proteger las mercancías e importados junto con las mismas?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 41,
+        "end": 44
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1934,6 +2585,13 @@
     "code": "1D01078",
     "section": "1D",
     "prompt": "¿Qué cuotas se pueden deducir en la liquidación del Impuesto sobre el Valor Añadido?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 52,
+        "end": 83
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1960,6 +2618,13 @@
     "code": "1D01079",
     "section": "1D",
     "prompt": "¿Qué cuotas se pueden deducir para la liquidación del Impuesto sobre el Valor Añadido?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 54,
+        "end": 85
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1985,6 +2650,13 @@
     "code": "1D01080",
     "section": "1D",
     "prompt": "¿Qué cuotas son deducibles en el IVA?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 33,
+        "end": 36
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2011,6 +2683,13 @@
     "code": "1D01081",
     "section": "1D",
     "prompt": "¿Qué documentos son soporte adecuado para justificar las deducciones practicadas en la liquidación del IVA?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 103,
+        "end": 106
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2036,6 +2715,18 @@
     "code": "1D01082",
     "section": "1D",
     "prompt": "¿Qué empresarios no pueden acogerse al régimen simplificado de IVA?",
+    "promptTerms": [
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 39,
+        "end": 59
+      },
+      {
+        "term": "iva",
+        "start": 63,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2062,6 +2753,13 @@
     "code": "1D01083",
     "section": "1D",
     "prompt": "¿Qué empresarios pueden acogerse al régimen del criterio de caja para declarar el IRPF?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 82,
+        "end": 86
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2087,6 +2785,13 @@
     "code": "1D01084",
     "section": "1D",
     "prompt": "¿Qué empresarios pueden acogerse al régimen del criterio de caja para declarar el IVA?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 82,
+        "end": 85
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2112,6 +2817,13 @@
     "code": "1D01085",
     "section": "1D",
     "prompt": "¿Qué prestaciones de servicios se consideran realizadas en el territorio español de aplicación del IVA?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 99,
+        "end": 102
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2137,6 +2849,13 @@
     "code": "1D01086",
     "section": "1D",
     "prompt": "¿Qué responsabilidad incumbe a los destinatarios de una operación sujeta a IVA respecto de la deuda tributaria?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 75,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2162,6 +2881,13 @@
     "code": "1D01087",
     "section": "1D",
     "prompt": "¿Qué responsabilidad incumbe, respecto de las deudas tributarias por IVA derivadas de una importación, a las asociaciones garantes que contemplan algunos convenios internacionales?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 69,
+        "end": 72
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2187,6 +2913,18 @@
     "code": "1D01088",
     "section": "1D",
     "prompt": "¿Qué sucede con la cuota del IVA cuando no se haya repercutido expresamente en la factura?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 29,
+        "end": 32
+      },
+      {
+        "term": "factura",
+        "start": 82,
+        "end": 89
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2212,6 +2950,13 @@
     "code": "1D01089",
     "section": "1D",
     "prompt": "¿Qué tipo de operaciones intracomunitarias están sujetas al pago de IVA en España?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 68,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2238,6 +2983,18 @@
     "code": "1D01090",
     "section": "1D",
     "prompt": "¿Quién tiene la condición de sujeto pasivo del IVA en una entrega de bienes?",
+    "promptTerms": [
+      {
+        "term": "sujeto_pasivo",
+        "start": 29,
+        "end": 42
+      },
+      {
+        "term": "iva",
+        "start": 47,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2263,6 +3020,18 @@
     "code": "1D01091",
     "section": "1D",
     "prompt": "¿Quién tiene la condición de sujeto pasivo del IVA en una importación de bienes?",
+    "promptTerms": [
+      {
+        "term": "sujeto_pasivo",
+        "start": 29,
+        "end": 42
+      },
+      {
+        "term": "iva",
+        "start": 47,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2288,6 +3057,13 @@
     "code": "1D01092",
     "section": "1D",
     "prompt": "¿Se considera empresarios a efectos del IVA a las personas que realicen actividades que impliquen la ordenación por cuenta propia de factores de producción materiales, pero no humanos, con la finalidad de intervenir en la producción de bienes?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 40,
+        "end": 43
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2313,6 +3089,18 @@
     "code": "1D01093",
     "section": "1D",
     "prompt": "¿Se incluyen en la base imponible del IVA los descuentos aplicados en la prestación de un servicio?",
+    "promptTerms": [
+      {
+        "term": "base_imponible",
+        "start": 19,
+        "end": 33
+      },
+      {
+        "term": "iva",
+        "start": 38,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2338,6 +3126,13 @@
     "code": "1D01094",
     "section": "1D",
     "prompt": "¿Sobre qué cantidad hay que aplicar el IVA cuando una operación está gravada simultáneamente con otros tributos?",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 39,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2413,6 +3208,13 @@
     "code": "1D01097",
     "section": "1D",
     "prompt": "La importación de carburantes contenidos en los depósitos de vehículos se considera a efectos del IVA:",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 98,
+        "end": 101
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2438,6 +3240,18 @@
     "code": "1D01098",
     "section": "1D",
     "prompt": "La renuncia al régimen simplificado de IVA se aplica para:",
+    "promptTerms": [
+      {
+        "term": "regimen_simplificado_iva",
+        "start": 15,
+        "end": 35
+      },
+      {
+        "term": "iva",
+        "start": 39,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2463,6 +3277,13 @@
     "code": "1D01099",
     "section": "1D",
     "prompt": "Las entregas de bienes muebles corporales que deban ser objeto de transporte con destino a un adquirente en Canarias se consideran realizadas en el territorio español de aplicación del IVA:",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 185,
+        "end": 188
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2488,6 +3309,13 @@
     "code": "1D01100",
     "section": "1D",
     "prompt": "Si una operación está sujeta al IVA:",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 32,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2513,6 +3341,13 @@
     "code": "1D01101",
     "section": "1D",
     "prompt": "Las prestaciones de servicios accesorios al transporte se consideran realizadas en el territorio español de aplicación del IVA:",
+    "promptTerms": [
+      {
+        "term": "iva",
+        "start": 123,
+        "end": 126
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2538,6 +3373,13 @@
     "code": "1D02001",
     "section": "1D",
     "prompt": "¿Cuándo se devenga por primera vez el Impuesto sobre Vehículos de Tracción Mecánica?",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 38,
+        "end": 83
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2563,6 +3405,13 @@
     "code": "1D02002",
     "section": "1D",
     "prompt": "¿Qué grava el Impuesto sobre Vehículos de Tracción Mecánica?",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 14,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2589,6 +3438,13 @@
     "code": "1D02003",
     "section": "1D",
     "prompt": "¿Qué vehículos están exentos del Impuesto sobre Vehículos de Tracción Mecánica?",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 33,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2614,6 +3470,13 @@
     "code": "1D02004",
     "section": "1D",
     "prompt": "¿A quién corresponde la gestión y liquidación del Impuesto sobre Vehículos de Tracción Mecánica?",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 50,
+        "end": 95
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2639,6 +3502,13 @@
     "code": "1D02005",
     "section": "1D",
     "prompt": "El Impuesto sobre Vehículos de Tracción Mecánica se exigirá de acuerdo:",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 3,
+        "end": 48
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2665,6 +3535,18 @@
     "code": "1D02006",
     "section": "1D",
     "prompt": "¿Quién es el sujeto pasivo del Impuesto sobre Vehículos de Tracción Mecánica?",
+    "promptTerms": [
+      {
+        "term": "sujeto_pasivo",
+        "start": 13,
+        "end": 26
+      },
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 31,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2691,6 +3573,13 @@
     "code": "1D02007",
     "section": "1D",
     "prompt": "De las opciones siguientes, ¿cuál es un caso de exención del Impuesto sobre Vehículos de Tracción Mecánica?",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 61,
+        "end": 106
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2717,6 +3606,13 @@
     "code": "1D02008",
     "section": "1D",
     "prompt": "¿Qué vehículos están sujetos al Impuesto sobre Vehículos de Tracción Mecánica?",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 32,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2743,6 +3639,13 @@
     "code": "1D02009",
     "section": "1D",
     "prompt": "¿A quién van destinados los recursos recaudados con el Impuesto sobre Vehículos de Tracción Mecánica?",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 55,
+        "end": 100
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2768,6 +3671,13 @@
     "code": "1D02010",
     "section": "1D",
     "prompt": "¿Pueden los ayuntamientos establecer bonificaciones en la cuota del Impuesto sobre Vehículos de Tracción Mecánica?",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 68,
+        "end": 113
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2794,6 +3704,13 @@
     "code": "1D02011",
     "section": "1D",
     "prompt": "¿Cómo se aplica la cuota del Impuesto sobre Vehículos de Tracción Mecánica el año en el que se produce la primera adquisición del vehículo?",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 29,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2819,6 +3736,13 @@
     "code": "1D02012",
     "section": "1D",
     "prompt": "¿Es preciso efectuar alguna gestión en relación con el Impuesto sobre Vehículos de Tracción Mecánica para poder tramitar el cambio de titularidad de un vehículo?",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 55,
+        "end": 100
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2844,6 +3768,13 @@
     "code": "1D02013",
     "section": "1D",
     "prompt": "¿Pueden los ayuntamientos bonificar la cuota del Impuesto sobre Vehículos de Tracción Mecánica en atención a la antigüedad de los mismos?",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 49,
+        "end": 94
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2869,6 +3800,13 @@
     "code": "1D02014",
     "section": "1D",
     "prompt": "¿Pueden los ayuntamientos incrementar la cuota del Impuesto sobre Vehículos de Tracción Mecánica?",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 51,
+        "end": 96
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2894,6 +3832,13 @@
     "code": "1D02015",
     "section": "1D",
     "prompt": "¿Qué vehículo se considera apto para la circulación y, por tanto, sujeto, en principio, al Impuesto sobre Vehículos de Tracción Mecánica?",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 91,
+        "end": 136
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2920,6 +3865,13 @@
     "code": "1D02016",
     "section": "1D",
     "prompt": "¿Qué vehículos están exentos del Impuesto sobre Vehículos de Tracción Mecánica?",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 33,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2945,6 +3897,13 @@
     "code": "1D02017",
     "section": "1D",
     "prompt": "¿Qué vehículos están exentos del Impuesto sobre Vehículos de Tracción Mecánica?",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 33,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2970,6 +3929,13 @@
     "code": "1D02018",
     "section": "1D",
     "prompt": "¿Qué vehículos no están sujetos al Impuesto sobre Vehículos de Tracción Mecánica?",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 35,
+        "end": 80
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2995,6 +3961,13 @@
     "code": "1D02019",
     "section": "1D",
     "prompt": "El Impuesto sobre Vehículos de Tracción Mecánica:",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 3,
+        "end": 48
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3020,6 +3993,13 @@
     "code": "1D02020",
     "section": "1D",
     "prompt": "En el caso de los autobuses, la tarifa del Impuesto sobre Vehículos de Tracción Mecánica:",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 43,
+        "end": 88
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3045,6 +4025,13 @@
     "code": "1D02021",
     "section": "1D",
     "prompt": "En el caso de los camiones, la tarifa del Impuesto sobre Vehículos de Tracción Mecánica:",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 42,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3070,6 +4057,28 @@
     "code": "1D02022",
     "section": "1D",
     "prompt": "En el caso de que el titular de un vehículo sea una entidad sin personalidad jurídica, pero que constituye una unidad económica, como una comunidad de bienes, ¿quién será el sujeto pasivo del Impuesto sobre Vehículos de Tracción Mecánica?",
+    "promptTerms": [
+      {
+        "term": "personalidad_juridica",
+        "start": 64,
+        "end": 85
+      },
+      {
+        "term": "comunidad_bienes",
+        "start": 138,
+        "end": 157
+      },
+      {
+        "term": "sujeto_pasivo",
+        "start": 174,
+        "end": 187
+      },
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 192,
+        "end": 237
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3095,6 +4104,13 @@
     "code": "1D02023",
     "section": "1D",
     "prompt": "¿Cómo se aplica la cuota del Impuesto sobre Vehículos de Tracción Mecánica el año en el que se produce la baja definitiva del vehículo?",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 29,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3120,6 +4136,13 @@
     "code": "1D02024",
     "section": "1D",
     "prompt": "¿Cómo se aplica la cuota del Impuesto sobre Vehículos de Tracción Mecánica el año en el que se produce una baja temporal del vehículo?",
+    "promptTerms": [
+      {
+        "term": "impuesto_vehiculos_traccion_mecanica",
+        "start": 29,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3170,6 +4193,23 @@
     "code": "1D03002",
     "section": "1D",
     "prompt": "Para tener derecho a la devolución parcial del Impuesto sobre Hidrocarburos por consumo de gasóleo de uso profesional, ¿qué masa máxima autorizada deberán tener los vehículos de motor destinados al transporte de mercancías por carretera?",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 47,
+        "end": 75
+      },
+      {
+        "term": "gasoleo_profesional",
+        "start": 91,
+        "end": 117
+      },
+      {
+        "term": "mma",
+        "start": 124,
+        "end": 146
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3195,6 +4235,13 @@
     "code": "1D03003",
     "section": "1D",
     "prompt": "¿Qué cantidad máxima de litros genera derecho a devolución parcial del Impuesto sobre Hidrocarburos en el caso de empresas de transporte de mercancías y de viajeros en autobús?",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 71,
+        "end": 99
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3220,6 +4267,13 @@
     "code": "1D03004",
     "section": "1D",
     "prompt": "¿Qué cantidad máxima de litros por vehículo y año genera derecho a devolución parcial del Impuesto sobre Hidrocarburos en el caso de empresas de transporte de mercancías y de viajeros en autobús?",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 90,
+        "end": 118
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3245,6 +4299,13 @@
     "code": "1D03005",
     "section": "1D",
     "prompt": "¿Qué vehículos generan derecho a la devolución parcial del Impuesto sobre Hidrocarburos?",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 59,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3270,6 +4331,13 @@
     "code": "1D03006",
     "section": "1D",
     "prompt": "¿Qué vehículos generan derecho a la devolución parcial del Impuesto sobre Hidrocarburos?",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 59,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3295,6 +4363,13 @@
     "code": "1D03007",
     "section": "1D",
     "prompt": "¿Deben tributar por el Impuesto sobre Hidrocarburos los biocarburantes y los biocombustibles?",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 23,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3320,6 +4395,13 @@
     "code": "1D03008",
     "section": "1D",
     "prompt": "¿Sobre qué producto de los siguientes recae el tipo de gravamen estatal más elevado del Impuesto sobre Hidrocarburos?",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 88,
+        "end": 116
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3345,6 +4427,13 @@
     "code": "1D03009",
     "section": "1D",
     "prompt": "A los efectos del Impuesto sobre Hidrocarburos, la utilización de un producto comprendido en el ámbito objetivo de este impuesto con fines de combustión en un motor se considera:",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 18,
+        "end": 46
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3370,6 +4459,13 @@
     "code": "1D03010",
     "section": "1D",
     "prompt": "¿Permite la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, que dos Estados miembros acuerden el establecimiento de un sistema común de tasas?",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 12,
+        "end": 32
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3395,6 +4491,18 @@
     "code": "1D03011",
     "section": "1D",
     "prompt": "Según la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, ¿cuándo pueden los Estados optar por cobrar peajes únicamente a vehículos pesados de mercancías con masa máxima en carga admisible igual o superior a 12 toneladas?",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 9,
+        "end": 29
+      },
+      {
+        "term": "peaje",
+        "start": 178,
+        "end": 184
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3421,6 +4529,18 @@
     "code": "1D03012",
     "section": "1D",
     "prompt": "Según la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, si concurren determinadas circunstancias, los Estados pueden optar por cobrar peajes únicamente a vehículos pesados de mercancías con masa máxima en carga admisible igual o superior a:",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 9,
+        "end": 29
+      },
+      {
+        "term": "peaje",
+        "start": 212,
+        "end": 218
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3446,6 +4566,23 @@
     "code": "1D03013",
     "section": "1D",
     "prompt": "Según la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, ¿los vehículos pesados exentos de instalar y utilizar tacógrafo pueden tener algún beneficio en cuanto al pago de peajes?",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 9,
+        "end": 29
+      },
+      {
+        "term": "tacografo",
+        "start": 188,
+        "end": 197
+      },
+      {
+        "term": "peaje",
+        "start": 248,
+        "end": 254
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3472,6 +4609,18 @@
     "code": "1D03014",
     "section": "1D",
     "prompt": "Según la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, los Estados pueden aplicar tarifas reducidas o exenciones de los peajes a:",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 9,
+        "end": 29
+      },
+      {
+        "term": "peaje",
+        "start": 199,
+        "end": 205
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3497,6 +4646,18 @@
     "code": "1D03015",
     "section": "1D",
     "prompt": "Según la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, los peajes por el uso de vías no supondrán discriminación por razón:",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 9,
+        "end": 29
+      },
+      {
+        "term": "peaje",
+        "start": 138,
+        "end": 144
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3522,6 +4683,18 @@
     "code": "1D03016",
     "section": "1D",
     "prompt": "¿Permite la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, la aplicación de peajes en carreteras convencionales?",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 12,
+        "end": 32
+      },
+      {
+        "term": "peaje",
+        "start": 154,
+        "end": 160
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3547,6 +4720,18 @@
     "code": "1D03017",
     "section": "1D",
     "prompt": "¿En qué vías se pueden aplicar peajes en las condiciones fijadas por la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias?",
+    "promptTerms": [
+      {
+        "term": "peaje",
+        "start": 31,
+        "end": 37
+      },
+      {
+        "term": "directiva_1999_62",
+        "start": 72,
+        "end": 92
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3573,6 +4758,13 @@
     "code": "1D03018",
     "section": "1D",
     "prompt": "Según la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, ¿qué información debe figurar en el recibo acreditativo del pago?",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 9,
+        "end": 29
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3598,6 +4790,18 @@
     "code": "1D03019",
     "section": "1D",
     "prompt": "Según la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, la tasa por infraestructura para vehículos pesados puede incluir:",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 9,
+        "end": 29
+      },
+      {
+        "term": "tasa_infraestructura",
+        "start": 137,
+        "end": 161
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3623,6 +4827,18 @@
     "code": "1D03020",
     "section": "1D",
     "prompt": "Según la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, ¿se puede añadir algún tipo de recargo a la tasa por infraestructura?",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 9,
+        "end": 29
+      },
+      {
+        "term": "tasa_infraestructura",
+        "start": 178,
+        "end": 202
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3649,6 +4865,13 @@
     "code": "1D03021",
     "section": "1D",
     "prompt": "Según la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, en el caso de tramos de carretera que sufran graves problemas de congestión, si concurren determinadas circunstancias, se puede:",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 9,
+        "end": 29
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3674,6 +4897,18 @@
     "code": "1D03022",
     "section": "1D",
     "prompt": "Según la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, la tasa por costes externos correspondiente a contaminación atmosférica no se aplica a vehículos pesados que cumplan las normas de emisiones EURO más estrictas hasta:",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 9,
+        "end": 29
+      },
+      {
+        "term": "tasa_costes_externos",
+        "start": 137,
+        "end": 161
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3699,6 +4934,23 @@
     "code": "1D03023",
     "section": "1D",
     "prompt": "Según la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, ¿en qué caso la tasa por costes externos puede incluir el coste de la contaminación acústica?",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 9,
+        "end": 29
+      },
+      {
+        "term": "tasa_costes_externos",
+        "start": 150,
+        "end": 174
+      },
+      {
+        "term": "contaminacion_acustica",
+        "start": 204,
+        "end": 226
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3724,6 +4976,23 @@
     "code": "1D03024",
     "section": "1D",
     "prompt": "Según la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, cuando un transportista no pueda acreditar la categoría EURO de su vehículo a efectos de emisiones, ¿qué peaje se le puede aplicar?",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 9,
+        "end": 29
+      },
+      {
+        "term": "categoria_euro",
+        "start": 180,
+        "end": 194
+      },
+      {
+        "term": "peaje",
+        "start": 239,
+        "end": 244
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3749,6 +5018,18 @@
     "code": "1D03025",
     "section": "1D",
     "prompt": "Según la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, salvo excepciones, ¿en qué porcentaje, como máximo, puede ser superior la tasa por infraestructura cobrada a un vehículo pesado respecto de la que se cobra a vehículos equivalentes que cumplen las normas de emisiones EURO más estrictas?",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 9,
+        "end": 29
+      },
+      {
+        "term": "tasa_infraestructura",
+        "start": 208,
+        "end": 232
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3774,6 +5055,13 @@
     "code": "1D03026",
     "section": "1D",
     "prompt": "Según la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, los Estados pueden obligar a que los vehículos matriculados en su territorio abonen la tasa por utilización:",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 9,
+        "end": 29
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3799,6 +5087,18 @@
     "code": "1D03027",
     "section": "1D",
     "prompt": "La Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, establece los criterios que deben seguirse en caso de imposición de peajes a:",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 3,
+        "end": 23
+      },
+      {
+        "term": "peaje",
+        "start": 196,
+        "end": 202
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3824,6 +5124,18 @@
     "code": "1D03028",
     "section": "1D",
     "prompt": "Según la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, ¿qué elementos de coste pueden integrarse en el peaje?",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 9,
+        "end": 29
+      },
+      {
+        "term": "peaje",
+        "start": 182,
+        "end": 187
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3850,6 +5162,18 @@
     "code": "1D03029",
     "section": "1D",
     "prompt": "Según la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, la tasa por costes externos tiene por objeto recuperar los costes generados por el tráfico y soportados en un Estado como consecuencia de:",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 9,
+        "end": 29
+      },
+      {
+        "term": "tasa_costes_externos",
+        "start": 137,
+        "end": 161
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3876,6 +5200,18 @@
     "code": "1D03030",
     "section": "1D",
     "prompt": "Según la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, la tasa por costes externos tiene por objeto recuperar los costes generados por el tráfico y soportados en un Estado como consecuencia de:",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 9,
+        "end": 29
+      },
+      {
+        "term": "tasa_costes_externos",
+        "start": 137,
+        "end": 161
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3901,6 +5237,18 @@
     "code": "1D03031",
     "section": "1D",
     "prompt": "Según la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, la tasa por infraestructura tiene por objeto recuperar los costes de:",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 9,
+        "end": 29
+      },
+      {
+        "term": "tasa_infraestructura",
+        "start": 137,
+        "end": 161
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3926,6 +5274,18 @@
     "code": "1D03032",
     "section": "1D",
     "prompt": "¿Afecta la Directiva 1999/62/CE, relativa a la aplicación de gravámenes a los vehículos por la utilización de infraestructuras viarias, a todos los vehículos españoles con independencia de su lugar de matriculación?",
+    "promptTerms": [
+      {
+        "term": "directiva_1999_62",
+        "start": 11,
+        "end": 31
+      },
+      {
+        "term": "matriculacion",
+        "start": 201,
+        "end": 214
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3951,6 +5311,18 @@
     "code": "1D03033",
     "section": "1D",
     "prompt": "¿Con qué periodicidad debe la Agencia Tributaria acordar la devolución del Impuesto sobre Hidrocarburos por consumo de gasóleo en el transporte por carretera?",
+    "promptTerms": [
+      {
+        "term": "agencia_tributaria",
+        "start": 30,
+        "end": 48
+      },
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 75,
+        "end": 103
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3976,6 +5348,18 @@
     "code": "1D03034",
     "section": "1D",
     "prompt": "¿Cuál es el momento de devengo del Impuesto sobre Hidrocarburos?",
+    "promptTerms": [
+      {
+        "term": "devengo",
+        "start": 23,
+        "end": 30
+      },
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 35,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4001,6 +5385,18 @@
     "code": "1D03035",
     "section": "1D",
     "prompt": "¿Cuál es el momento de devengo del Impuesto sobre Hidrocarburos?",
+    "promptTerms": [
+      {
+        "term": "devengo",
+        "start": 23,
+        "end": 30
+      },
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 35,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4026,6 +5422,13 @@
     "code": "1D03036",
     "section": "1D",
     "prompt": "¿El beneficiario de devoluciones del Impuesto sobre Hidrocarburos por el gasóleo consumido en el transporte por carretera tiene que efectuar alguna gestión administrativa en relación con dichas devoluciones?",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 37,
+        "end": 65
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4051,6 +5454,13 @@
     "code": "1D03037",
     "section": "1D",
     "prompt": "¿En qué casos se tiene derecho a la devolución del Impuesto sobre Hidrocarburos?",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 51,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4076,6 +5486,13 @@
     "code": "1D03038",
     "section": "1D",
     "prompt": "¿Están sujetas al Impuesto sobre Hidrocarburos las pérdidas de producto inherentes a la propia naturaleza del mismo que se produzcan durante el transporte?",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 18,
+        "end": 46
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4101,6 +5518,13 @@
     "code": "1D03039",
     "section": "1D",
     "prompt": "¿Qué carácter tiene el Impuesto sobre Hidrocarburos?",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 23,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4126,6 +5550,13 @@
     "code": "1D03040",
     "section": "1D",
     "prompt": "¿Qué carácter tiene el Impuesto sobre Hidrocarburos?",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 23,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4151,6 +5582,13 @@
     "code": "1D03041",
     "section": "1D",
     "prompt": "¿Qué producto de los siguientes es objeto del Impuesto sobre Hidrocarburos?",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 46,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4176,6 +5614,13 @@
     "code": "1D03042",
     "section": "1D",
     "prompt": "¿Qué se requiere para poder optar a la devolución parcial del Impuesto sobre Hidrocarburos por el gasóleo consumido en actividades agrarias?",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 62,
+        "end": 90
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4201,6 +5646,13 @@
     "code": "1D03043",
     "section": "1D",
     "prompt": "¿Qué se requiere para poder optar a la devolución parcial del Impuesto sobre Hidrocarburos por el gasóleo consumido en el transporte por carretera?",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 62,
+        "end": 90
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4226,6 +5678,13 @@
     "code": "1D03044",
     "section": "1D",
     "prompt": "¿Qué se requiere para tener derecho a la devolución del Impuesto sobre Hidrocarburos por el gasóleo consumido como carburante en barcos?",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 56,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4252,6 +5711,13 @@
     "code": "1D03045",
     "section": "1D",
     "prompt": "¿Qué se requiere para tener derecho a devolución parcial del Impuesto sobre Hidrocarburos por el gasóleo consumido en el transporte por carretera?",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 61,
+        "end": 89
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4277,6 +5743,13 @@
     "code": "1D03046",
     "section": "1D",
     "prompt": "¿Se tiene derecho a la devolución parcial del Impuesto sobre Hidrocarburos por el gasóleo consumido en el transporte por carretera si se hace el pago con una tarjeta-gasóleo?",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 46,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4302,6 +5775,13 @@
     "code": "1D03047",
     "section": "1D",
     "prompt": "A efectos del Impuesto sobre Hidrocarburos, se considera importación:",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 14,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4327,6 +5807,13 @@
     "code": "1D03048",
     "section": "1D",
     "prompt": "El hecho imponible del Impuesto sobre Hidrocarburos es:",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 23,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4352,6 +5839,13 @@
     "code": "1D03049",
     "section": "1D",
     "prompt": "El Impuesto sobre Hidrocarburos se aplica:",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 3,
+        "end": 31
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4377,6 +5871,13 @@
     "code": "1D03050",
     "section": "1D",
     "prompt": "El Impuesto sobre Hidrocarburos se gestiona:",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 3,
+        "end": 31
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4402,6 +5903,13 @@
     "code": "1D03051",
     "section": "1D",
     "prompt": "El Impuesto sobre Hidrocarburos se liquida:",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 3,
+        "end": 31
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4428,6 +5936,13 @@
     "code": "1D03052",
     "section": "1D",
     "prompt": "El transporte de productos objeto del Impuesto sobre Hidrocarburos:",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 38,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4453,6 +5968,13 @@
     "code": "1D03053",
     "section": "1D",
     "prompt": "En el sentido que les atribuye la normativa reguladora del Impuesto sobre Hidrocarburos:",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 59,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4479,6 +6001,13 @@
     "code": "1D03054",
     "section": "1D",
     "prompt": "En el transporte por carretera de productos objeto del Impuesto sobre Hidrocarburos, en caso de carecer de documento de circulación:",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 55,
+        "end": 83
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4504,6 +6033,13 @@
     "code": "1D03055",
     "section": "1D",
     "prompt": "En el transporte por carretera de productos objeto del Impuesto sobre Hidrocarburos:",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 55,
+        "end": 83
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4529,6 +6065,13 @@
     "code": "1D03056",
     "section": "1D",
     "prompt": "Está exento del Impuesto sobre Hidrocarburos:",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 16,
+        "end": 44
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4554,6 +6097,13 @@
     "code": "1D03057",
     "section": "1D",
     "prompt": "La cuota tributaria exigible en virtud del Impuesto sobre Hidrocarburos resulta de:",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 43,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4580,6 +6130,13 @@
     "code": "1D03058",
     "section": "1D",
     "prompt": "En lo que se refiere al Impuesto sobre Hidrocarburos, la importación de gasóleo en el depósito de un vehículo comercial:",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 24,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4605,6 +6162,13 @@
     "code": "1D03059",
     "section": "1D",
     "prompt": "Los documentos que amparan el transporte por carretera de productos objeto del Impuesto sobre Hidrocarburos:",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 79,
+        "end": 107
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4630,6 +6194,13 @@
     "code": "1D03060",
     "section": "1D",
     "prompt": "Señale la afirmación correcta, referida al Impuesto sobre Hidrocarburos:",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 43,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4655,6 +6226,13 @@
     "code": "1D03061",
     "section": "1D",
     "prompt": "Son contribuyentes del Impuesto sobre Hidrocarburos:",
+    "promptTerms": [
+      {
+        "term": "impuesto_hidrocarburos",
+        "start": 23,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4680,6 +6258,13 @@
     "code": "1D04001",
     "section": "1D",
     "prompt": "¿Qué caracteriza al Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 20,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4705,6 +6290,13 @@
     "code": "1D04002",
     "section": "1D",
     "prompt": "¿Qué grava el Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 14,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4730,6 +6322,13 @@
     "code": "1D04003",
     "section": "1D",
     "prompt": "¿Qué impuesto grava el beneficio obtenido con su actividad si un transportista se constituye como empresario individual?",
+    "promptTerms": [
+      {
+        "term": "empresario_individual",
+        "start": 98,
+        "end": 119
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4755,6 +6354,13 @@
     "code": "1D04004",
     "section": "1D",
     "prompt": "¿Cuándo prescribe el derecho de la Administración para determinar la deuda tributaria por el IRPF mediante la oportuna liquidación?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 93,
+        "end": 97
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4780,6 +6386,18 @@
     "code": "1D04005",
     "section": "1D",
     "prompt": "¿A quién es aplicable el régimen de estimación objetiva en el Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "estimacion_objetiva",
+        "start": 25,
+        "end": 55
+      },
+      {
+        "term": "irpf",
+        "start": 62,
+        "end": 109
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4805,6 +6423,13 @@
     "code": "1D04006",
     "section": "1D",
     "prompt": "¿Qué periodicidad tienen los pagos fraccionados del Impuesto sobre la Renta de las Personas Físicas por obtención de rendimientos de actividades económicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 52,
+        "end": 99
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4830,6 +6455,18 @@
     "code": "1D04007",
     "section": "1D",
     "prompt": "Como norma general, ¿cuándo debe comunicar su renuncia al régimen de estimación objetiva del IRPF un empresario acogido al mismo?",
+    "promptTerms": [
+      {
+        "term": "estimacion_objetiva",
+        "start": 58,
+        "end": 88
+      },
+      {
+        "term": "irpf",
+        "start": 93,
+        "end": 97
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4855,6 +6492,18 @@
     "code": "1D04008",
     "section": "1D",
     "prompt": "¿Qué obligaciones formales tiene que cumplir un empresario transportista que tribute en el régimen de estimación objetiva del IRPF?",
+    "promptTerms": [
+      {
+        "term": "estimacion_objetiva",
+        "start": 91,
+        "end": 121
+      },
+      {
+        "term": "irpf",
+        "start": 126,
+        "end": 130
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4880,6 +6529,18 @@
     "code": "1D04009",
     "section": "1D",
     "prompt": "¿En qué plazos están obligados los empresarios y profesionales a ingresar en Hacienda los pagos a cuenta si determinan el rendimiento neto de la actividad por el régimen de estimación directa del IRPF?",
+    "promptTerms": [
+      {
+        "term": "estimacion_directa",
+        "start": 173,
+        "end": 191
+      },
+      {
+        "term": "irpf",
+        "start": 196,
+        "end": 200
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4905,6 +6566,13 @@
     "code": "1D04010",
     "section": "1D",
     "prompt": "¿Cuándo deben ingresar los empresarios la parte de salario retenida a sus trabajadores a cuenta del IRPF?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 100,
+        "end": 104
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4930,6 +6598,13 @@
     "code": "1D04011",
     "section": "1D",
     "prompt": "¿Qué variaciones patrimoniales se tienen en cuenta a efectos del Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 65,
+        "end": 112
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4955,6 +6630,13 @@
     "code": "1D04012",
     "section": "1D",
     "prompt": "¿Cómo tributa en el IRPF el empresario que ejerza diversas actividades?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 20,
+        "end": 24
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4980,6 +6662,18 @@
     "code": "1D04013",
     "section": "1D",
     "prompt": "¿Cuál de los siguientes forma parte de los módulos a cuantificar en el método de estimación objetiva del Impuesto sobre la Renta de las Personas Físicas, en el caso de la actividad de transporte de mercancías por carretera?",
+    "promptTerms": [
+      {
+        "term": "estimacion_objetiva",
+        "start": 43,
+        "end": 50
+      },
+      {
+        "term": "irpf",
+        "start": 105,
+        "end": 152
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5006,6 +6700,18 @@
     "code": "1D04014",
     "section": "1D",
     "prompt": "¿Qué se entiende por capacidad de carga del vehículo en el sistema de estimación objetiva del Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "estimacion_objetiva",
+        "start": 59,
+        "end": 89
+      },
+      {
+        "term": "irpf",
+        "start": 94,
+        "end": 141
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5032,6 +6738,23 @@
     "code": "1D04015",
     "section": "1D",
     "prompt": "¿Cuál es el coeficiente lineal máximo de amortización de los vehículos de transporte en el sistema de estimación objetiva del IRPF?",
+    "promptTerms": [
+      {
+        "term": "amortizacion",
+        "start": 41,
+        "end": 53
+      },
+      {
+        "term": "estimacion_objetiva",
+        "start": 91,
+        "end": 121
+      },
+      {
+        "term": "irpf",
+        "start": 126,
+        "end": 130
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5057,6 +6780,18 @@
     "code": "1D04016",
     "section": "1D",
     "prompt": "¿Qué transportistas de mercancías por carretera pueden tributar por el régimen de estimación objetiva en el Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "estimacion_objetiva",
+        "start": 71,
+        "end": 101
+      },
+      {
+        "term": "irpf",
+        "start": 108,
+        "end": 155
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5082,6 +6817,18 @@
     "code": "1D04017",
     "section": "1D",
     "prompt": "¿Cuánto tiempo se debe permanecer, normalmente, fuera del sistema de estimación objetiva del IRPF si se renuncia a su aplicación?",
+    "promptTerms": [
+      {
+        "term": "estimacion_objetiva",
+        "start": 58,
+        "end": 88
+      },
+      {
+        "term": "irpf",
+        "start": 93,
+        "end": 97
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5107,6 +6854,18 @@
     "code": "1D04018",
     "section": "1D",
     "prompt": "¿Quiénes están sometidos obligatoriamente al régimen de estimación directa normal del Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "estimacion_directa",
+        "start": 56,
+        "end": 74
+      },
+      {
+        "term": "irpf",
+        "start": 86,
+        "end": 133
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5132,6 +6891,23 @@
     "code": "1D04019",
     "section": "1D",
     "prompt": "¿A qué régimen de estimación del rendimiento a efectos del IRPF puede acogerse un empresario individual del transporte con dos vehículos, si en el año anterior el volumen de rendimientos íntegros del conjunto de sus actividades no supera 150.000 euros anuales, el volumen de rendimientos por el que está obligado a expedir factura no supera 75.000 euros y el volumen de compras no supera 150.000 euros?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 59,
+        "end": 63
+      },
+      {
+        "term": "empresario_individual",
+        "start": 82,
+        "end": 103
+      },
+      {
+        "term": "factura",
+        "start": 323,
+        "end": 330
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5158,6 +6934,18 @@
     "code": "1D04020",
     "section": "1D",
     "prompt": "¿Qué empresarios de los que se señalan a continuación pueden tributar en el régimen de estimación objetiva del Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "estimacion_objetiva",
+        "start": 76,
+        "end": 106
+      },
+      {
+        "term": "irpf",
+        "start": 111,
+        "end": 158
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5183,6 +6971,23 @@
     "code": "1D04021",
     "section": "1D",
     "prompt": "¿Cómo se considera la amortización de los elementos de transporte en el sistema de estimación objetiva del Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "amortizacion",
+        "start": 22,
+        "end": 34
+      },
+      {
+        "term": "estimacion_objetiva",
+        "start": 72,
+        "end": 102
+      },
+      {
+        "term": "irpf",
+        "start": 107,
+        "end": 154
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5208,6 +7013,23 @@
     "code": "1D04022",
     "section": "1D",
     "prompt": "¿Cuál es el pago fraccionado a realizar trimestralmente por un empresario acogido a la modalidad de estimación objetiva del IRPF si tiene cinco personas contratadas a jornada completa?",
+    "promptTerms": [
+      {
+        "term": "pago_fraccionado",
+        "start": 12,
+        "end": 28
+      },
+      {
+        "term": "estimacion_objetiva",
+        "start": 100,
+        "end": 119
+      },
+      {
+        "term": "irpf",
+        "start": 124,
+        "end": 128
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5233,6 +7055,18 @@
     "code": "1D04023",
     "section": "1D",
     "prompt": "¿Se puede reducir el rendimiento neto resultante de la aplicación de los índices o módulos en el sistema de estimación objetiva del Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "estimacion_objetiva",
+        "start": 83,
+        "end": 90
+      },
+      {
+        "term": "irpf",
+        "start": 132,
+        "end": 179
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5258,6 +7092,18 @@
     "code": "1D04024",
     "section": "1D",
     "prompt": "¿A quién se considera personal no asalariado en el sistema de estimación objetiva del Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "estimacion_objetiva",
+        "start": 51,
+        "end": 81
+      },
+      {
+        "term": "irpf",
+        "start": 86,
+        "end": 133
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5284,6 +7130,18 @@
     "code": "1D04025",
     "section": "1D",
     "prompt": "¿Cuál es, con carácter general, el período impositivo en el Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "periodo_impositivo",
+        "start": 35,
+        "end": 53
+      },
+      {
+        "term": "irpf",
+        "start": 60,
+        "end": 107
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5309,6 +7167,18 @@
     "code": "1D04026",
     "section": "1D",
     "prompt": "¿Cuál es, con carácter general, la fecha de devengo del Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "devengo",
+        "start": 44,
+        "end": 51
+      },
+      {
+        "term": "irpf",
+        "start": 56,
+        "end": 103
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5334,6 +7204,18 @@
     "code": "1D04027",
     "section": "1D",
     "prompt": "¿Por qué conceptos está constituida la base imponible del Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "base_imponible",
+        "start": 39,
+        "end": 53
+      },
+      {
+        "term": "irpf",
+        "start": 58,
+        "end": 105
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5360,6 +7242,13 @@
     "code": "1D04028",
     "section": "1D",
     "prompt": "De las opciones siguientes, ¿cuáles tendrán la consideración de bienes afectos a la actividad de transporte en el Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 114,
+        "end": 161
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5385,6 +7274,18 @@
     "code": "1D04029",
     "section": "1D",
     "prompt": "¿Qué gasto no tendrá la consideración de deducible para la determinación del rendimiento neto de la actividad de transporte en el sistema de estimación directa del IRPF?",
+    "promptTerms": [
+      {
+        "term": "estimacion_directa",
+        "start": 141,
+        "end": 159
+      },
+      {
+        "term": "irpf",
+        "start": 164,
+        "end": 168
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5411,6 +7312,13 @@
     "code": "1D04030",
     "section": "1D",
     "prompt": "¿Quiénes son contribuyentes del Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 32,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5436,6 +7344,13 @@
     "code": "1D04031",
     "section": "1D",
     "prompt": "¿Cómo se podrá realizar el pago de la deuda tributaria en el caso de que la autoliquidación del IRPF resulte positiva y el contribuyente esté obligado a presentar declaración?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 96,
+        "end": 100
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5461,6 +7376,13 @@
     "code": "1D04032",
     "section": "1D",
     "prompt": "¿Qué es la base liquidable en el Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 33,
+        "end": 80
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5486,6 +7408,18 @@
     "code": "1D04033",
     "section": "1D",
     "prompt": "¿Cómo se obtiene la cuota íntegra del Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "cuota_integra",
+        "start": 20,
+        "end": 33
+      },
+      {
+        "term": "irpf",
+        "start": 38,
+        "end": 85
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5511,6 +7445,23 @@
     "code": "1D04034",
     "section": "1D",
     "prompt": "¿Cuánto debe ingresar trimestralmente en concepto de pago fraccionado un transportista que no tiene trabajadores asalariados y tributa en el régimen de estimación objetiva del IRPF?",
+    "promptTerms": [
+      {
+        "term": "pago_fraccionado",
+        "start": 53,
+        "end": 69
+      },
+      {
+        "term": "estimacion_objetiva",
+        "start": 141,
+        "end": 171
+      },
+      {
+        "term": "irpf",
+        "start": 176,
+        "end": 180
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5536,6 +7487,18 @@
     "code": "1D04035",
     "section": "1D",
     "prompt": "¿Cuál de las siguientes rentas es propia de la base imponible del Impuesto sobre la Renta de las Personas Físicas de un empresario?",
+    "promptTerms": [
+      {
+        "term": "base_imponible",
+        "start": 47,
+        "end": 61
+      },
+      {
+        "term": "irpf",
+        "start": 66,
+        "end": 113
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5561,6 +7524,13 @@
     "code": "1D04036",
     "section": "1D",
     "prompt": "¿Cómo es el tipo de gravamen en el Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 35,
+        "end": 82
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5586,6 +7556,28 @@
     "code": "1D04037",
     "section": "1D",
     "prompt": "¿Cómo se calcula el valor de las amortizaciones del inmovilizado material en el sistema de estimación directa simplificada del IRPF?",
+    "promptTerms": [
+      {
+        "term": "amortizacion",
+        "start": 33,
+        "end": 47
+      },
+      {
+        "term": "inmovilizado",
+        "start": 52,
+        "end": 64
+      },
+      {
+        "term": "estimacion_directa",
+        "start": 91,
+        "end": 122
+      },
+      {
+        "term": "irpf",
+        "start": 127,
+        "end": 131
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5611,6 +7603,18 @@
     "code": "1D04038",
     "section": "1D",
     "prompt": "¿Qué porcentaje del rendimiento neto deben ingresar trimestralmente a Hacienda los empresarios que calculan este rendimiento por el régimen de estimación directa del IRPF?",
+    "promptTerms": [
+      {
+        "term": "estimacion_directa",
+        "start": 143,
+        "end": 161
+      },
+      {
+        "term": "irpf",
+        "start": 166,
+        "end": 170
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5636,6 +7640,13 @@
     "code": "1D04039",
     "section": "1D",
     "prompt": "Cuando un contribuyente fracciona el pago del Impuesto sobre la Renta de las Personas Físicas, ¿cuánto debe pagar en el momento de presentar la declaración?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 46,
+        "end": 93
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5661,6 +7672,18 @@
     "code": "1D04040",
     "section": "1D",
     "prompt": "¿Cuál de las siguientes es, con carácter general, causa de exclusión del régimen de estimación objetiva del Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "estimacion_objetiva",
+        "start": 73,
+        "end": 103
+      },
+      {
+        "term": "irpf",
+        "start": 108,
+        "end": 155
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5686,6 +7709,18 @@
     "code": "1D04041",
     "section": "1D",
     "prompt": "¿Por cuánto computa en el módulo \"personal no asalariado\" del régimen de estimación objetiva del Impuesto sobre la Renta de las Personas Físicas el titular de la actividad que solo realiza tareas de dirección?",
+    "promptTerms": [
+      {
+        "term": "estimacion_objetiva",
+        "start": 62,
+        "end": 92
+      },
+      {
+        "term": "irpf",
+        "start": 97,
+        "end": 144
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5711,6 +7746,18 @@
     "code": "1D04042",
     "section": "1D",
     "prompt": "¿Qué forma parte de los módulos a cuantificar en el método de estimación objetiva del Impuesto sobre la Renta de las Personas Físicas para la actividad de transporte de mercancías por carretera?",
+    "promptTerms": [
+      {
+        "term": "estimacion_objetiva",
+        "start": 24,
+        "end": 31
+      },
+      {
+        "term": "irpf",
+        "start": 86,
+        "end": 133
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5736,6 +7783,18 @@
     "code": "1D04043",
     "section": "1D",
     "prompt": "¿Qué se entiende por capacidad de carga del vehículo en el sistema de estimación objetiva del Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "estimacion_objetiva",
+        "start": 59,
+        "end": 89
+      },
+      {
+        "term": "irpf",
+        "start": 94,
+        "end": 141
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5761,6 +7820,18 @@
     "code": "1D04044",
     "section": "1D",
     "prompt": "¿Cuáles son los plazos de presentación de las declaraciones trimestrales para un transportista acogido al régimen de estimación objetiva del IRPF?",
+    "promptTerms": [
+      {
+        "term": "estimacion_objetiva",
+        "start": 106,
+        "end": 136
+      },
+      {
+        "term": "irpf",
+        "start": 141,
+        "end": 145
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5786,6 +7857,13 @@
     "code": "1D04045",
     "section": "1D",
     "prompt": "¿Cuál de las siguientes rentas está exenta del IRPF?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 47,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5812,6 +7890,13 @@
     "code": "1D04046",
     "section": "1D",
     "prompt": "¿Qué impuesto grava la obtención de renta por un empresario de transportes constituido en sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 90,
+        "end": 106
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5837,6 +7922,13 @@
     "code": "1D04047",
     "section": "1D",
     "prompt": "¿Cómo se denomina en el Impuesto de Sociedades el importe de la depreciación efectiva sufrida por los bienes del inmovilizado a causa de su uso?",
+    "promptTerms": [
+      {
+        "term": "inmovilizado",
+        "start": 113,
+        "end": 125
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5862,6 +7954,18 @@
     "code": "1D04048",
     "section": "1D",
     "prompt": "¿Qué se requiere para que la amortización practicada se pueda considerar un gasto deducible en el Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "amortizacion",
+        "start": 29,
+        "end": 41
+      },
+      {
+        "term": "impuesto_sociedades",
+        "start": 98,
+        "end": 123
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5887,6 +7991,18 @@
     "code": "1D04049",
     "section": "1D",
     "prompt": "¿Qué conceptos se computan para determinar la base imponible en el Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "base_imponible",
+        "start": 46,
+        "end": 60
+      },
+      {
+        "term": "impuesto_sociedades",
+        "start": 67,
+        "end": 92
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5912,6 +8028,13 @@
     "code": "1D04050",
     "section": "1D",
     "prompt": "¿Qué requisito deben cumplir los contribuyentes del Impuesto sobre Sociedades para ser considerados entidades de reducida dimensión?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 52,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5937,6 +8060,18 @@
     "code": "1D04051",
     "section": "1D",
     "prompt": "¿Qué consideración tienen las amortizaciones en el Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "amortizacion",
+        "start": 30,
+        "end": 44
+      },
+      {
+        "term": "impuesto_sociedades",
+        "start": 51,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5962,6 +8097,13 @@
     "code": "1D04052",
     "section": "1D",
     "prompt": "¿Qué clase de impuesto es el Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 29,
+        "end": 54
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5987,6 +8129,13 @@
     "code": "1D04053",
     "section": "1D",
     "prompt": "¿Qué obligaciones formales tienen que cumplir las empresas sujetas al Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 70,
+        "end": 95
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6012,6 +8161,13 @@
     "code": "1D04054",
     "section": "1D",
     "prompt": "¿Cuál es, con carácter general, el tipo de gravamen del Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 56,
+        "end": 81
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6037,6 +8193,23 @@
     "code": "1D04055",
     "section": "1D",
     "prompt": "¿Cuál es el tiempo máximo admitido para el período impositivo del Impuesto sobre Sociedades, en el caso de una sociedad anónima que desarrolla la actividad de transporte?",
+    "promptTerms": [
+      {
+        "term": "periodo_impositivo",
+        "start": 43,
+        "end": 61
+      },
+      {
+        "term": "impuesto_sociedades",
+        "start": 66,
+        "end": 91
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 111,
+        "end": 127
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6062,6 +8235,13 @@
     "code": "1D04056",
     "section": "1D",
     "prompt": "¿Quiénes están exentos del Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 27,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6087,6 +8267,13 @@
     "code": "1D04057",
     "section": "1D",
     "prompt": "¿Cómo se realiza la liquidación de la deuda correspondiente al Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 63,
+        "end": 88
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6113,6 +8300,13 @@
     "code": "1D04058",
     "section": "1D",
     "prompt": "¿Cuándo deberán efectuar los sujetos pasivos los pagos fraccionados del Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 72,
+        "end": 97
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6138,6 +8332,18 @@
     "code": "1D04059",
     "section": "1D",
     "prompt": "Como regla general, ¿cómo se determinará la base imponible en el Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "base_imponible",
+        "start": 44,
+        "end": 58
+      },
+      {
+        "term": "impuesto_sociedades",
+        "start": 65,
+        "end": 90
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6163,6 +8369,18 @@
     "code": "1D04060",
     "section": "1D",
     "prompt": "¿Qué se consideran correcciones de valor para determinar la base imponible en el Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "base_imponible",
+        "start": 60,
+        "end": 74
+      },
+      {
+        "term": "impuesto_sociedades",
+        "start": 81,
+        "end": 106
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6188,6 +8406,13 @@
     "code": "1D04061",
     "section": "1D",
     "prompt": "¿Cuál es el porcentaje mínimo admisible en el Impuesto de Sociedades para el método de amortización a porcentaje constante sobre valor pendiente?",
+    "promptTerms": [
+      {
+        "term": "amortizacion",
+        "start": 87,
+        "end": 99
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6213,6 +8438,18 @@
     "code": "1D04062",
     "section": "1D",
     "prompt": "¿Cuál de las siguientes opciones da derecho a los sujetos pasivos a practicar deducciones en la cuota íntegra del Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "cuota_integra",
+        "start": 96,
+        "end": 109
+      },
+      {
+        "term": "impuesto_sociedades",
+        "start": 114,
+        "end": 139
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6238,6 +8475,18 @@
     "code": "1D04063",
     "section": "1D",
     "prompt": "¿Qué es la cuota íntegra en el Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "cuota_integra",
+        "start": 11,
+        "end": 24
+      },
+      {
+        "term": "impuesto_sociedades",
+        "start": 31,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6263,6 +8512,13 @@
     "code": "1D04064",
     "section": "1D",
     "prompt": "¿Cuándo se devenga el Impuesto sobre Sociedades por las rentas sujetas al tipo general de gravamen?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 22,
+        "end": 47
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6288,6 +8544,13 @@
     "code": "1D04065",
     "section": "1D",
     "prompt": "¿Cuándo hay que presentar la declaración del Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 45,
+        "end": 70
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6313,6 +8576,13 @@
     "code": "1D04066",
     "section": "1D",
     "prompt": "¿Quién de los siguientes es contribuyente del Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 46,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6338,6 +8608,13 @@
     "code": "1D04067",
     "section": "1D",
     "prompt": "¿Qué plazo tiene que transcurrir para poder deducir, en el Impuesto sobre Sociedades, las pérdidas por posibles insolvencias de los deudores, si no concurre ninguna otra de las circunstancias previstas por la Ley?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 59,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6363,6 +8640,13 @@
     "code": "1D04068",
     "section": "1D",
     "prompt": "¿Cómo podrá realizarse el pago de la deuda tributaria correspondiente al Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 73,
+        "end": 98
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6389,6 +8673,18 @@
     "code": "1D04069",
     "section": "1D",
     "prompt": "¿Qué constituye la base imponible del Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "base_imponible",
+        "start": 19,
+        "end": 33
+      },
+      {
+        "term": "impuesto_sociedades",
+        "start": 38,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6414,6 +8710,13 @@
     "code": "1D04070",
     "section": "1D",
     "prompt": "A efectos del Impuesto sobre Sociedades, ¿cuál será el domicilio fiscal de las sociedades residentes en territorio español que desarrollan la actividad de transporte?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 14,
+        "end": 39
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6439,6 +8742,18 @@
     "code": "1D04071",
     "section": "1D",
     "prompt": "¿Qué activos permiten aplicar una deducción en concepto de amortización en el Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "amortizacion",
+        "start": 59,
+        "end": 71
+      },
+      {
+        "term": "impuesto_sociedades",
+        "start": 78,
+        "end": 103
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6489,6 +8804,13 @@
     "code": "1D04073",
     "section": "1D",
     "prompt": "El empresario que abone determinadas rentas sujetas al Impuesto sobre Sociedades, ¿está obligado a efectuar retenciones con ocasión de su pago?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 55,
+        "end": 80
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6514,6 +8836,13 @@
     "code": "1D04074",
     "section": "1D",
     "prompt": "¿Qué constituye el hecho imponible del Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 39,
+        "end": 64
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6539,6 +8868,18 @@
     "code": "1D04075",
     "section": "1D",
     "prompt": "Si en la liquidación del Impuesto sobre Sociedades la base imponible resulta negativa, ¿podrá ser compensada en los ejercicios siguientes?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 25,
+        "end": 50
+      },
+      {
+        "term": "base_imponible",
+        "start": 54,
+        "end": 68
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6564,6 +8905,13 @@
     "code": "1D04076",
     "section": "1D",
     "prompt": "¿Cuáles de los siguientes gastos no son deducibles en el Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 57,
+        "end": 82
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6590,6 +8938,18 @@
     "code": "1D04077",
     "section": "1D",
     "prompt": "¿Qué sucede con el beneficio o pérdida antes de impuestos que figura en la cuenta de pérdidas y ganancias de una sociedad limitada?",
+    "promptTerms": [
+      {
+        "term": "cuenta_perdidas_ganancias",
+        "start": 75,
+        "end": 105
+      },
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 113,
+        "end": 130
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6615,6 +8975,18 @@
     "code": "1D04078",
     "section": "1D",
     "prompt": "¿Deben cumplir algún requisito las amortizaciones practicadas para que puedan deducirse en el cálculo del Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "amortizacion",
+        "start": 35,
+        "end": 49
+      },
+      {
+        "term": "impuesto_sociedades",
+        "start": 106,
+        "end": 131
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6640,6 +9012,13 @@
     "code": "1D04079",
     "section": "1D",
     "prompt": "¿Qué conceptos no serán deducibles en el Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 41,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6665,6 +9044,23 @@
     "code": "1D04080",
     "section": "1D",
     "prompt": "¿Qué tipo de amortización se permite aplicar para el cálculo del rendimiento en el sistema de estimación objetiva del Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "amortizacion",
+        "start": 13,
+        "end": 25
+      },
+      {
+        "term": "estimacion_objetiva",
+        "start": 83,
+        "end": 113
+      },
+      {
+        "term": "irpf",
+        "start": 118,
+        "end": 165
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6691,6 +9087,23 @@
     "code": "1D04081",
     "section": "1D",
     "prompt": "¿Tributa en el Impuesto sobre la Renta de las Personas Físicas una ganancia patrimonial puesta de manifiesto por la disolución de una comunidad de bienes?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 15,
+        "end": 62
+      },
+      {
+        "term": "ganancia_patrimonial",
+        "start": 67,
+        "end": 87
+      },
+      {
+        "term": "comunidad_bienes",
+        "start": 134,
+        "end": 153
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6766,6 +9179,13 @@
     "code": "1D04084",
     "section": "1D",
     "prompt": "¿Qué consideración tienen en el Impuesto sobre la Renta de las Personas Físicas las pérdidas derivadas de la transmisión de elementos patrimoniales?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 32,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6791,6 +9211,18 @@
     "code": "1D04085",
     "section": "1D",
     "prompt": "¿Cómo se determina en el Impuesto sobre la Renta de las Personas Físicas el importe de una ganancia patrimonial en caso de transmisión?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 25,
+        "end": 72
+      },
+      {
+        "term": "ganancia_patrimonial",
+        "start": 91,
+        "end": 111
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6816,6 +9248,13 @@
     "code": "1D04086",
     "section": "1D",
     "prompt": "¿Cómo se calcula el valor de adquisición de un elemento patrimonial en el Impuesto sobre la Renta de las Personas Físicas, a efectos de determinar la existencia de ganancia o pérdida patrimonial con ocasión de su transmisión?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 74,
+        "end": 121
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6841,6 +9280,13 @@
     "code": "1D04087",
     "section": "1D",
     "prompt": "Los bienes cuya tenencia no se corresponda con la renta declarada en el Impuesto sobre la Renta de las Personas Físicas:",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 72,
+        "end": 119
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6866,6 +9312,13 @@
     "code": "1D04088",
     "section": "1D",
     "prompt": "¿Qué se entiende por \"cuota diferencial\" en el Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 47,
+        "end": 94
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6891,6 +9344,18 @@
     "code": "1D04089",
     "section": "1D",
     "prompt": "¿Qué obligaciones formales tienen que cumplir los empresarios de carácter mercantil sujetos al régimen de estimación directa normal del IRPF?",
+    "promptTerms": [
+      {
+        "term": "estimacion_directa",
+        "start": 106,
+        "end": 124
+      },
+      {
+        "term": "irpf",
+        "start": 136,
+        "end": 140
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6916,6 +9381,13 @@
     "code": "1D04090",
     "section": "1D",
     "prompt": "Serán contribuyentes del Impuesto sobre la Renta de las Personas Físicas:",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 25,
+        "end": 72
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6942,6 +9414,18 @@
     "code": "1D04091",
     "section": "1D",
     "prompt": "A efectos del Impuesto sobre la Renta de las Personas Físicas, ¿a qué período impositivo se imputan los salarios percibidos por un trabajador?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 14,
+        "end": 61
+      },
+      {
+        "term": "periodo_impositivo",
+        "start": 70,
+        "end": 88
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6968,6 +9452,18 @@
     "code": "1D04092",
     "section": "1D",
     "prompt": "¿Cómo se determinan, normalmente, las ganancias patrimoniales en el Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "ganancia_patrimonial",
+        "start": 38,
+        "end": 61
+      },
+      {
+        "term": "irpf",
+        "start": 68,
+        "end": 115
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6993,6 +9489,13 @@
     "code": "1D04093",
     "section": "1D",
     "prompt": "¿Cómo se determinan, normalmente, los rendimientos netos en el Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 63,
+        "end": 110
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7018,6 +9521,18 @@
     "code": "1D04094",
     "section": "1D",
     "prompt": "¿Cómo clasifica la base imponible el Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "base_imponible",
+        "start": 19,
+        "end": 33
+      },
+      {
+        "term": "irpf",
+        "start": 37,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7043,6 +9558,18 @@
     "code": "1D04095",
     "section": "1D",
     "prompt": "¿Qué tipo de renta son los rendimientos del trabajo en el Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "rendimientos_trabajo",
+        "start": 27,
+        "end": 51
+      },
+      {
+        "term": "irpf",
+        "start": 58,
+        "end": 105
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7068,6 +9595,18 @@
     "code": "1D04096",
     "section": "1D",
     "prompt": "¿Qué tipo de renta son en el Impuesto sobre la Renta de las Personas Físicas las ganancias patrimoniales derivadas de la transmisión de un elemento patrimonial?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 29,
+        "end": 76
+      },
+      {
+        "term": "ganancia_patrimonial",
+        "start": 81,
+        "end": 104
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7093,6 +9632,13 @@
     "code": "1D04097",
     "section": "1D",
     "prompt": "¿Cómo se calcula el mínimo personal y familiar en el Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 53,
+        "end": 100
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7118,6 +9664,18 @@
     "code": "1D04098",
     "section": "1D",
     "prompt": "¿Cómo se calcula, generalmente, en el Impuesto sobre la Renta de las Personas Físicas, la cuantía de la base imponible?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 38,
+        "end": 85
+      },
+      {
+        "term": "base_imponible",
+        "start": 104,
+        "end": 118
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7143,6 +9701,13 @@
     "code": "1D04099",
     "section": "1D",
     "prompt": "¿Cuál de las siguientes retribuciones se considera rendimiento del trabajo en el Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 81,
+        "end": 128
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7169,6 +9734,13 @@
     "code": "1D04100",
     "section": "1D",
     "prompt": "¿Qué operación de las siguientes se hace para calcular los rendimientos netos del trabajo en el Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 96,
+        "end": 143
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7195,6 +9767,13 @@
     "code": "1D04101",
     "section": "1D",
     "prompt": "¿Qué tipos de rendimientos del capital se distinguen en el Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 59,
+        "end": 106
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7220,6 +9799,13 @@
     "code": "1D04102",
     "section": "1D",
     "prompt": "¿Cuál de los siguientes no es rendimiento de capital mobiliario a efectos del Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 78,
+        "end": 125
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7246,6 +9832,13 @@
     "code": "1D04103",
     "section": "1D",
     "prompt": "¿Qué se requiere para que un rendimiento tenga la consideración de rendimiento de actividad económica en el Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 108,
+        "end": 155
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7272,6 +9865,13 @@
     "code": "1D04104",
     "section": "1D",
     "prompt": "¿Qué rendimientos del capital están sujetos a tributación en el Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 64,
+        "end": 111
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7297,6 +9897,18 @@
     "code": "1D04105",
     "section": "1D",
     "prompt": "¿Qué actividades se tienen en cuenta para excluir a un empresario del sistema de estimación objetiva del Impuesto sobre la Renta de las Personas Físicas por haber superado el volumen de ingresos estipulado?",
+    "promptTerms": [
+      {
+        "term": "estimacion_objetiva",
+        "start": 70,
+        "end": 100
+      },
+      {
+        "term": "irpf",
+        "start": 105,
+        "end": 152
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7322,6 +9934,13 @@
     "code": "1D04106",
     "section": "1D",
     "prompt": "¿Qué rendimientos de actividades económicas se reducen en un 30 % para calcular el Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 83,
+        "end": 130
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7347,6 +9966,18 @@
     "code": "1D04107",
     "section": "1D",
     "prompt": "¿Qué modalidades de determinación de los rendimientos de actividades económicas admite el método de estimación directa del Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "estimacion_directa",
+        "start": 90,
+        "end": 118
+      },
+      {
+        "term": "irpf",
+        "start": 123,
+        "end": 170
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7372,6 +10003,18 @@
     "code": "1D04108",
     "section": "1D",
     "prompt": "¿Qué se requiere para poder aplicar el método de estimación directa simplificada en el cálculo de rendimientos de actividades económicas a efectos del Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "estimacion_directa",
+        "start": 39,
+        "end": 67
+      },
+      {
+        "term": "irpf",
+        "start": 151,
+        "end": 198
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7397,6 +10040,18 @@
     "code": "1D04109",
     "section": "1D",
     "prompt": "El método de estimación directa simplificada del Impuesto sobre la Renta de las Personas Físicas:",
+    "promptTerms": [
+      {
+        "term": "estimacion_directa",
+        "start": 3,
+        "end": 31
+      },
+      {
+        "term": "irpf",
+        "start": 49,
+        "end": 96
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7422,6 +10077,18 @@
     "code": "1D04110",
     "section": "1D",
     "prompt": "¿Qué gastos se pueden deducir en el método de estimación directa normal del Impuesto sobre la Renta de las Personas Físicas para calcular el rendimiento neto?",
+    "promptTerms": [
+      {
+        "term": "estimacion_directa",
+        "start": 36,
+        "end": 64
+      },
+      {
+        "term": "irpf",
+        "start": 76,
+        "end": 123
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7447,6 +10114,18 @@
     "code": "1D04111",
     "section": "1D",
     "prompt": "En el método de estimación directa simplificada del Impuesto sobre la Renta de las Personas Físicas, ¿se admite alguna deducción por gastos de difícil justificación?",
+    "promptTerms": [
+      {
+        "term": "estimacion_directa",
+        "start": 6,
+        "end": 34
+      },
+      {
+        "term": "irpf",
+        "start": 52,
+        "end": 99
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7472,6 +10151,13 @@
     "code": "1D04112",
     "section": "1D",
     "prompt": "¿Cómo clasifica la renta el Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 28,
+        "end": 75
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7497,6 +10183,13 @@
     "code": "1D04113",
     "section": "1D",
     "prompt": "¿Cómo se articula la relación entre el Impuesto sobre la Renta de las Personas Físicas (IRPF) y el Impuesto sobre Sucesiones y Donaciones?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 39,
+        "end": 86
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7522,6 +10215,13 @@
     "code": "1D04114",
     "section": "1D",
     "prompt": "¿Cómo son los tipos impositivos del Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 36,
+        "end": 83
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7547,6 +10247,13 @@
     "code": "1D04115",
     "section": "1D",
     "prompt": "¿Cuál de las siguientes es una renta exenta a efectos del Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 58,
+        "end": 105
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7573,6 +10280,13 @@
     "code": "1D04116",
     "section": "1D",
     "prompt": "A efectos del Impuesto sobre la Renta de las Personas Físicas, las comunidades de bienes:",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 14,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7598,6 +10312,13 @@
     "code": "1D04117",
     "section": "1D",
     "prompt": "¿Se permite la tributación conjunta en el Impuesto sobre la Renta de las Personas Físicas?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 42,
+        "end": 89
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7623,6 +10344,18 @@
     "code": "1D04118",
     "section": "1D",
     "prompt": "¿Qué regla se aplica en el Impuesto sobre la Renta de las Personas Físicas cuando hay diferencia entre los rendimientos reales de un empresario y los que resultan de la aplicación correcta del método de estimación objetiva?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 27,
+        "end": 74
+      },
+      {
+        "term": "estimacion_objetiva",
+        "start": 193,
+        "end": 222
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7648,6 +10381,18 @@
     "code": "1D04119",
     "section": "1D",
     "prompt": "¿Qué documentación deben llevar quienes determinen el rendimiento de sus actividades empresariales, a efectos del Impuesto sobre la Renta de las Personas Físicas, mediante el método de estimación directa simplificada?",
+    "promptTerms": [
+      {
+        "term": "irpf",
+        "start": 114,
+        "end": 161
+      },
+      {
+        "term": "estimacion_directa",
+        "start": 175,
+        "end": 203
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7673,6 +10418,13 @@
     "code": "1D04120",
     "section": "1D",
     "prompt": "¿Qué se considera entidad patrimonial a efectos del Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 52,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7698,6 +10450,13 @@
     "code": "1D04121",
     "section": "1D",
     "prompt": "La normativa del Impuesto sobre Sociedades considera:",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 17,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7723,6 +10482,23 @@
     "code": "1D04122",
     "section": "1D",
     "prompt": "¿Cómo se calcula la base imponible en el método de estimación directa del Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "base_imponible",
+        "start": 20,
+        "end": 34
+      },
+      {
+        "term": "estimacion_directa",
+        "start": 41,
+        "end": 69
+      },
+      {
+        "term": "impuesto_sociedades",
+        "start": 74,
+        "end": 99
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7748,6 +10524,13 @@
     "code": "1D04123",
     "section": "1D",
     "prompt": "¿Cómo se imputan los ingresos y gastos a efectos del Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 53,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7773,6 +10556,13 @@
     "code": "1D04124",
     "section": "1D",
     "prompt": "A efectos del Impuesto sobre Sociedades, las entidades patrimoniales:",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 14,
+        "end": 39
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7798,6 +10588,13 @@
     "code": "1D04125",
     "section": "1D",
     "prompt": "Las entidades consideradas como de reducida dimensión, a efectos del Impuesto sobre Sociedades, podrán:",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 69,
+        "end": 94
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7823,6 +10620,23 @@
     "code": "1D04126",
     "section": "1D",
     "prompt": "¿Qué sistemas de amortización del inmovilizado son admisibles a efectos del Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "amortizacion",
+        "start": 17,
+        "end": 29
+      },
+      {
+        "term": "inmovilizado",
+        "start": 34,
+        "end": 46
+      },
+      {
+        "term": "impuesto_sociedades",
+        "start": 76,
+        "end": 101
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7848,6 +10662,13 @@
     "code": "1D04127",
     "section": "1D",
     "prompt": "¿Qué método de amortización se puede aplicar a los edificios a efectos del Impuesto de Sociedades?",
+    "promptTerms": [
+      {
+        "term": "amortizacion",
+        "start": 15,
+        "end": 27
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7873,6 +10694,18 @@
     "code": "1D04128",
     "section": "1D",
     "prompt": "¿Permiten las normas del Impuesto sobre Sociedades la amortización libre?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 25,
+        "end": 50
+      },
+      {
+        "term": "amortizacion",
+        "start": 54,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7898,6 +10731,13 @@
     "code": "1D04129",
     "section": "1D",
     "prompt": "Las entidades que abonen rentas sujetas al Impuesto sobre Sociedades:",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 43,
+        "end": 68
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7924,6 +10764,13 @@
     "code": "1D04130",
     "section": "1D",
     "prompt": "Cuando, conforme a la normativa, se presuma la existencia de renta no declarada en el Impuesto sobre Sociedades:",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 86,
+        "end": 111
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7949,6 +10796,13 @@
     "code": "1D04131",
     "section": "1D",
     "prompt": "¿Cuáles de las siguientes son personas o entidades vinculadas según las normas del Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 83,
+        "end": 108
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7974,6 +10828,13 @@
     "code": "1D04132",
     "section": "1D",
     "prompt": "¿Qué se debe hacer en el cálculo del Impuesto sobre Sociedades cuando se transmite un elemento patrimonial que tiene diferente valor contable y fiscal?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 37,
+        "end": 62
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8074,6 +10935,13 @@
     "code": "1D04136",
     "section": "1D",
     "prompt": "¿Qué tratamiento tienen, en el Impuesto sobre Sociedades, las rentas positivas procedentes de la cesión de patentes que deriven de actividades de investigación?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 31,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8099,6 +10967,18 @@
     "code": "1D04137",
     "section": "1D",
     "prompt": "¿Tienen algún beneficio en el Impuesto sobre Sociedades las entidades que incrementen sus fondos propios sin aumento de su plantilla?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 30,
+        "end": 55
+      },
+      {
+        "term": "patrimonio_neto",
+        "start": 90,
+        "end": 104
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8124,6 +11004,13 @@
     "code": "1D04138",
     "section": "1D",
     "prompt": "¿Se pueden compensar las bases imponibles negativas del Impuesto sobre Sociedades en ejercicios posteriores?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 56,
+        "end": 81
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8149,6 +11036,18 @@
     "code": "1D04139",
     "section": "1D",
     "prompt": "¿Cuándo finaliza el período impositivo a efectos del Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "periodo_impositivo",
+        "start": 20,
+        "end": 38
+      },
+      {
+        "term": "impuesto_sociedades",
+        "start": 53,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8175,6 +11074,13 @@
     "code": "1D04140",
     "section": "1D",
     "prompt": "El tipo impositivo del Impuesto sobre Sociedades:",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 23,
+        "end": 48
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8227,6 +11133,13 @@
     "code": "1D04142",
     "section": "1D",
     "prompt": "Cuando en el cálculo del Impuesto sobre Sociedades se incluyan dividendos pagados por una sociedad no residente, si se cumplen determinadas condiciones:",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 25,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8252,6 +11165,13 @@
     "code": "1D04143",
     "section": "1D",
     "prompt": "¿Qué tratamiento tienen en el Impuesto sobre Sociedades las rentas obtenidas en Ceuta y Melilla?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 30,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8277,6 +11197,13 @@
     "code": "1D04144",
     "section": "1D",
     "prompt": "Tienen bonificación o deducción en la cuota del Impuesto sobre Sociedades:",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 48,
+        "end": 73
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8302,6 +11229,13 @@
     "code": "1D04145",
     "section": "1D",
     "prompt": "¿Cuál es la base que se utiliza para calcular los pagos fraccionados del Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 73,
+        "end": 98
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8328,6 +11262,18 @@
     "code": "1D04146",
     "section": "1D",
     "prompt": "¿Qué sucederá si las retenciones, ingresos a cuenta y pagos fraccionados superan el importe de la cuota líquida o, en su caso, de la cuota líquida mínima del Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "cuota_liquida",
+        "start": 98,
+        "end": 111
+      },
+      {
+        "term": "impuesto_sociedades",
+        "start": 158,
+        "end": 183
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8378,6 +11324,13 @@
     "code": "1D04148",
     "section": "1D",
     "prompt": "A efectos del Impuesto sobre Sociedades, se consideran residentes en territorio español:",
+    "promptTerms": [
+      {
+        "term": "impuesto_sociedades",
+        "start": 14,
+        "end": 39
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8403,6 +11356,23 @@
     "code": "1D04149",
     "section": "1D",
     "prompt": "¿Es obligatorio, para un empresario sometido al régimen de estimación directa del IRPF, expedir factura de las operaciones?",
+    "promptTerms": [
+      {
+        "term": "estimacion_directa",
+        "start": 59,
+        "end": 77
+      },
+      {
+        "term": "irpf",
+        "start": 82,
+        "end": 86
+      },
+      {
+        "term": "factura",
+        "start": 96,
+        "end": 103
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8428,6 +11398,18 @@
     "code": "1D04150",
     "section": "1D",
     "prompt": "¿Qué es la cuota líquida en el Impuesto sobre Sociedades?",
+    "promptTerms": [
+      {
+        "term": "cuota_liquida",
+        "start": 11,
+        "end": 24
+      },
+      {
+        "term": "impuesto_sociedades",
+        "start": 31,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8453,6 +11435,18 @@
     "code": "1D04151",
     "section": "1D",
     "prompt": "La cuota líquida del Impuesto sobre Sociedades:",
+    "promptTerms": [
+      {
+        "term": "cuota_liquida",
+        "start": 3,
+        "end": 16
+      },
+      {
+        "term": "impuesto_sociedades",
+        "start": 21,
+        "end": 46
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8478,6 +11472,18 @@
     "code": "1D04152",
     "section": "1D",
     "prompt": "Entre otros supuestos, la cuota líquida del Impuesto sobre Sociedades debe tener un valor mínimo determinado para las sociedades que tributan al tipo general cuando:",
+    "promptTerms": [
+      {
+        "term": "cuota_liquida",
+        "start": 26,
+        "end": 39
+      },
+      {
+        "term": "impuesto_sociedades",
+        "start": 44,
+        "end": 69
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8503,6 +11509,23 @@
     "code": "1D04153",
     "section": "1D",
     "prompt": "Cuando el importe neto de la cifra de negocios sea, al menos, de 20 millones de euros durante los 12 meses anteriores a la fecha en que se inicie el período impositivo, para las sociedades que tributan al tipo de gravamen general la cuota líquida del Impuesto sobre Sociedades debe ascender, como mínimo:",
+    "promptTerms": [
+      {
+        "term": "periodo_impositivo",
+        "start": 149,
+        "end": 167
+      },
+      {
+        "term": "cuota_liquida",
+        "start": 233,
+        "end": 246
+      },
+      {
+        "term": "impuesto_sociedades",
+        "start": 251,
+        "end": 276
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8528,6 +11551,23 @@
     "code": "1D04154",
     "section": "1D",
     "prompt": "Cuando el importe neto de la cifra de negocios sea, al menos, de 20 millones de euros durante los 12 meses anteriores a la fecha en que se inicie el período impositivo, para las sociedades que tributan al tipo de gravamen del 15 por 100 la cuota líquida del Impuesto sobre Sociedades debe ascender, como mínimo:",
+    "promptTerms": [
+      {
+        "term": "periodo_impositivo",
+        "start": 149,
+        "end": 167
+      },
+      {
+        "term": "cuota_liquida",
+        "start": 240,
+        "end": 253
+      },
+      {
+        "term": "impuesto_sociedades",
+        "start": 258,
+        "end": 283
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8553,6 +11593,23 @@
     "code": "1D04155",
     "section": "1D",
     "prompt": "Cuando el importe neto de la cifra de negocios sea, al menos, de 20 millones de euros durante los 12 meses anteriores a la fecha en que se inicie el período impositivo, para las sociedades que tributan al tipo de gravamen del 30 por 100 la cuota líquida del Impuesto sobre Sociedades debe ascender, como mínimo:",
+    "promptTerms": [
+      {
+        "term": "periodo_impositivo",
+        "start": 149,
+        "end": 167
+      },
+      {
+        "term": "cuota_liquida",
+        "start": 240,
+        "end": 253
+      },
+      {
+        "term": "impuesto_sociedades",
+        "start": 258,
+        "end": 283
+      }
+    ],
     "answers": [
       {
         "option": "A",

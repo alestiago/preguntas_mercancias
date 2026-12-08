@@ -38,7 +38,9 @@ To upload a build:
    needs a higher one.
 2. The first time, open `ios/Runner.xcworkspace` in Xcode and choose your team
    under Runner → Signing & Capabilities. Leave automatic signing on.
-3. Run `fvm flutter build ipa --release`.
+3. Run `fvm flutter build ipa --release --dart-define-from-file=../../config/posthog.json`.
+   The file holds the analytics project token; without it, the build sends
+   nothing (see [quiz_analytics_posthog](../../packages/quiz_analytics_posthog/README.md)).
 4. Upload `build/ios/ipa/*.ipa` with Apple's Transporter app, or open the
    archive in Xcode → Organizer → Distribute App.
 

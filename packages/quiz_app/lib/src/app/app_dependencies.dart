@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:dart_kit/dart_kit.dart';
+import 'package:quiz_analytics/quiz_analytics.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:quiz_search/quiz_search.dart';
@@ -19,12 +20,17 @@ final class AppDependencies {
     required this._loadQuestionCatalog,
     required LoadGlossary loadGlossary,
     this._closeSearchIndexes,
+    this.analytics = const NoopAnalytics(),
     Random? random,
   }) : _loadGlossary = cacheSuccessfulFuture(loadGlossary),
        random = random ?? Random();
 
-  /// Opens the stores and the question bank of [configuration].
-  factory AppDependencies.open(QuizAppConfiguration configuration) {
+  /// Opens the stores and the question bank of [configuration]. Events go to
+  /// [analytics], which the app chose.
+  factory AppDependencies.open(
+    QuizAppConfiguration configuration, {
+    Analytics analytics = const NoopAnalytics(),
+  }) {
     final stores = openDriftStores(
       databaseName: configuration.storageName,
       bankId: configuration.questionBank.id,
@@ -46,6 +52,7 @@ final class AppDependencies {
       closeSearchIndexes: searchIndexes.close,
       loadQuestionCatalog: loadQuestionCatalogFrom(configuration.questionBank),
       loadGlossary: loadGlossaryFrom(configuration.questionBank),
+      analytics: analytics,
     );
   }
 
@@ -53,6 +60,10 @@ final class AppDependencies {
   final ExamPresetStore examPresetStore;
   final SettingsStore settingsStore;
   final QuestionSearch questionSearch;
+
+  /// Counts what users do. Sends nothing until the user's choice enables it,
+  /// and nothing at all in builds without a provider, tests and screenshots.
+  final Analytics analytics;
 
   /// Finds glossary terms. Indexed in the background once the glossary loads.
   final GlossarySearch glossarySearch;

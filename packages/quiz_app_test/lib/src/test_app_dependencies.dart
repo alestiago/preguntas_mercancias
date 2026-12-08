@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:quiz_analytics/quiz_analytics.dart';
 import 'package:quiz_app/quiz_app.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
@@ -16,7 +17,7 @@ import 'fakes/fake_settings_store.dart';
 /// Default fakes are closed after the test, and the default settings belong to
 /// an onboarded user, so the app opens on home. Without
 /// [loadQuestionCatalog], the catalog is empty, and without [loadGlossary],
-/// so is the glossary. Pass the dependencies a test
+/// so is the glossary, and without [analytics], nothing is counted. Pass the dependencies a test
 /// checks; let the rest default, so adding a dependency changes one place.
 AppDependencies testAppDependencies({
   QuestionProgressStore? questionProgressStore,
@@ -26,6 +27,7 @@ AppDependencies testAppDependencies({
   GlossarySearch? glossarySearch,
   LoadQuestionCatalog? loadQuestionCatalog,
   LoadGlossary? loadGlossary,
+  Analytics? analytics,
   Random? random,
 }) {
   return AppDependencies(
@@ -40,6 +42,7 @@ AppDependencies testAppDependencies({
     loadQuestionCatalog:
         loadQuestionCatalog ?? () async => QuestionCatalog(const []),
     loadGlossary: loadGlossary ?? () async => Glossary.empty,
+    analytics: analytics ?? const NoopAnalytics(),
     random: random,
   );
 }

@@ -3,8 +3,11 @@
 What the apps count about how they are used, independent of the analytics
 provider. Pure Dart, shared by every app.
 
-Not connected to the apps yet: nothing sends events, and no provider implements
-`Analytics`.
+Each app passes its `Analytics` to `runQuizApp`, and features read it from the
+context. The PostHog provider is
+[`quiz_analytics_posthog`](../quiz_analytics_posthog/). Nothing sends yet: no
+feature tracks an event, and providers start disabled until the user's choice,
+which doesn't exist yet, enables them.
 
 ## Pieces
 

@@ -34,6 +34,7 @@ body:
         - label: packages/questions_bank/transporte_mercancias_questions_bank
         - label: packages/questions_bank/scs_enfermero_questions_bank
         - label: packages/quiz_analytics
+        - label: packages/quiz_analytics_posthog
         - label: packages/quiz_entitlements
         - label: packages/quiz_persistence
         - label: packages/quiz_search

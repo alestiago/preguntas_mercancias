@@ -24,6 +24,8 @@ dependencies:
   flutter_sticky_header: ^0.8.0
   intl: ^0.20.2
   meta: ^1.19.0
+  quiz_analytics:
+    path: ../quiz_analytics
   quiz_persistence:
     path: ../quiz_persistence
   quiz_questions:

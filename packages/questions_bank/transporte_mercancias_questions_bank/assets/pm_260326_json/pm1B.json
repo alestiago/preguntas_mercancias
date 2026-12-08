@@ -3,6 +3,13 @@
     "code": "1B01001",
     "section": "1B",
     "prompt": "¿Un transportista es un empresario mercantil?",
+    "promptTerms": [
+      {
+        "term": "empresario_mercantil",
+        "start": 24,
+        "end": 44
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -103,6 +110,13 @@
     "code": "1B01005",
     "section": "1B",
     "prompt": "¿A quién se llama empresario individual?",
+    "promptTerms": [
+      {
+        "term": "empresario_individual",
+        "start": 18,
+        "end": 39
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -179,6 +193,13 @@
     "code": "1B01009",
     "section": "1B",
     "prompt": "¿Los socios de las sociedades mercantiles pueden considerarse empresarios individuales?",
+    "promptTerms": [
+      {
+        "term": "empresario_individual",
+        "start": 62,
+        "end": 86
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -408,6 +429,13 @@
     "code": "1B01018",
     "section": "1B",
     "prompt": "¿Qué debe hacer constar en toda su documentación un empresario individual que se haya acogido a la limitación de responsabilidad por deudas?",
+    "promptTerms": [
+      {
+        "term": "empresario_individual",
+        "start": 52,
+        "end": 73
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -434,6 +462,13 @@
     "code": "1B01019",
     "section": "1B",
     "prompt": "¿Debe hacerse constar en el Registro de la Propiedad la no sujeción a las resultas del tráfico empresarial de la vivienda habitual de un emprendedor de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 137,
+        "end": 176
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -459,6 +494,13 @@
     "code": "1B01020",
     "section": "1B",
     "prompt": "¿Qué trámites debe realizar un empresario para adquirir la condición de emprendedor de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 72,
+        "end": 111
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -485,6 +527,13 @@
     "code": "1B01021",
     "section": "1B",
     "prompt": "La vivienda habitual de un emprendedor de responsabilidad limitada, situada en poblaciones de más de un millón de habitantes, se beneficia de la limitación de responsabilidad por deudas si:",
+    "promptTerms": [
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 27,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -510,6 +559,13 @@
     "code": "1B01022",
     "section": "1B",
     "prompt": "¿Qué requisito se debe cumplir para que la vivienda habitual del emprendedor de responsabilidad limitada se beneficie de la limitación de responsabilidad por deudas?",
+    "promptTerms": [
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 65,
+        "end": 104
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -535,6 +591,13 @@
     "code": "1B01023",
     "section": "1B",
     "prompt": "¿Qué bienes se benefician de la limitación de responsabilidad por deudas de que goza el emprendedor de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 88,
+        "end": 127
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -560,6 +623,13 @@
     "code": "1B01024",
     "section": "1B",
     "prompt": "¿Qué tipo de bienes se benefician de la limitación de responsabilidad por deudas de que goza el emprendedor de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 96,
+        "end": 135
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -585,6 +655,13 @@
     "code": "1B01025",
     "section": "1B",
     "prompt": "El emprendedor de responsabilidad limitada:",
+    "promptTerms": [
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 3,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -635,6 +712,13 @@
     "code": "1B01027",
     "section": "1B",
     "prompt": "¿Qué carácter tienen los libros de contabilidad de los empresarios?",
+    "promptTerms": [
+      {
+        "term": "libros_contabilidad",
+        "start": 25,
+        "end": 47
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -660,6 +744,13 @@
     "code": "1B01028",
     "section": "1B",
     "prompt": "¿Qué debe recoger, como mínimo, el libro de Inventarios y Cuentas anuales?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 58,
+        "end": 73
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -685,6 +776,13 @@
     "code": "1B01029",
     "section": "1B",
     "prompt": "¿Dónde se legalizan los libros de contabilidad que obligatoriamente deben llevar los empresarios?",
+    "promptTerms": [
+      {
+        "term": "libros_contabilidad",
+        "start": 24,
+        "end": 46
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -710,6 +808,18 @@
     "code": "1B01030",
     "section": "1B",
     "prompt": "¿Qué libros de contabilidad son obligatorios para todos los empresarios mercantiles?",
+    "promptTerms": [
+      {
+        "term": "libros_contabilidad",
+        "start": 5,
+        "end": 27
+      },
+      {
+        "term": "empresario_mercantil",
+        "start": 60,
+        "end": 83
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -735,6 +845,18 @@
     "code": "1B01031",
     "section": "1B",
     "prompt": "¿Los empresarios mercantiles están obligados a inscribirse en el Registro Mercantil?",
+    "promptTerms": [
+      {
+        "term": "empresario_mercantil",
+        "start": 5,
+        "end": 28
+      },
+      {
+        "term": "registro_mercantil",
+        "start": 65,
+        "end": 83
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -785,6 +907,13 @@
     "code": "1B01033",
     "section": "1B",
     "prompt": "¿Qué organismo público legaliza los libros de comercio de los empresarios de transportes?",
+    "promptTerms": [
+      {
+        "term": "libros_contabilidad",
+        "start": 36,
+        "end": 54
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -810,6 +939,13 @@
     "code": "1B01034",
     "section": "1B",
     "prompt": "¿Debe conservar el empresario los libros de contabilidad durante los seis años siguientes al último asiento realizado?",
+    "promptTerms": [
+      {
+        "term": "libros_contabilidad",
+        "start": 34,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -835,6 +971,13 @@
     "code": "1B01035",
     "section": "1B",
     "prompt": "¿Con qué frecuencia se transcribirán los balances de comprobación en el libro de Inventarios y Cuentas anuales?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 95,
+        "end": 110
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -860,6 +1003,13 @@
     "code": "1B01036",
     "section": "1B",
     "prompt": "¿Cuándo se dice que los libros de comercio están legalizados?",
+    "promptTerms": [
+      {
+        "term": "libros_contabilidad",
+        "start": 24,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -910,6 +1060,13 @@
     "code": "1B01038",
     "section": "1B",
     "prompt": "¿Qué no debe registrarse en el Libro de Inventarios y Cuentas anuales?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 54,
+        "end": 69
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -935,6 +1092,13 @@
     "code": "1B01039",
     "section": "1B",
     "prompt": "¿Qué se puede consultar en el libro de Inventarios y Cuentas anuales?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 53,
+        "end": 68
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -960,6 +1124,13 @@
     "code": "1B01040",
     "section": "1B",
     "prompt": "¿Dónde se legalizan los libros de comercio?",
+    "promptTerms": [
+      {
+        "term": "libros_contabilidad",
+        "start": 24,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1010,6 +1181,13 @@
     "code": "1B01042",
     "section": "1B",
     "prompt": "¿Qué se debe hacer con los libros de contabilidad en caso de fallecimiento del empresario?",
+    "promptTerms": [
+      {
+        "term": "libros_contabilidad",
+        "start": 27,
+        "end": 49
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1085,6 +1263,13 @@
     "code": "1B01045",
     "section": "1B",
     "prompt": "¿Quiénes deben llevar la contabilidad en las empresas, según se refleja en el Código de Comercio?",
+    "promptTerms": [
+      {
+        "term": "codigo_comercio",
+        "start": 78,
+        "end": 96
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1110,6 +1295,13 @@
     "code": "1B01046",
     "section": "1B",
     "prompt": "¿Quién debe presentar la declaración censal para constituir una empresa?",
+    "promptTerms": [
+      {
+        "term": "declaracion_censal",
+        "start": 25,
+        "end": 43
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1135,6 +1327,13 @@
     "code": "1B01047",
     "section": "1B",
     "prompt": "¿Quiénes son los obligados a conservar los libros de comercio y documentos contables durante el período establecido por la ley, en el caso de disolución de sociedades?",
+    "promptTerms": [
+      {
+        "term": "libros_contabilidad",
+        "start": 43,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1236,6 +1435,13 @@
     "code": "1B01051",
     "section": "1B",
     "prompt": "Si el empresario cesa en el ejercicio de su actividad mercantil, ¿queda exento del deber de conservar los libros de comercio concernientes a su negocio?",
+    "promptTerms": [
+      {
+        "term": "libros_contabilidad",
+        "start": 106,
+        "end": 124
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1261,6 +1467,13 @@
     "code": "1B01052",
     "section": "1B",
     "prompt": "¿Cuándo deberán formularse las cuentas anuales por el empresario?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 31,
+        "end": 46
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1286,6 +1499,13 @@
     "code": "1B01053",
     "section": "1B",
     "prompt": "¿En qué moneda deben expresar las empresas españolas los valores en las cuentas anuales?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 72,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1311,6 +1531,13 @@
     "code": "1B01054",
     "section": "1B",
     "prompt": "¿A qué empresas es de aplicación obligatoria el Plan General de Contabilidad?",
+    "promptTerms": [
+      {
+        "term": "plan_general_contabilidad",
+        "start": 48,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1336,6 +1563,13 @@
     "code": "1B01055",
     "section": "1B",
     "prompt": "¿Qué plazo establece la ley para que un empresario legalice sus libros de contabilidad cumplimentados en soporte electrónico?",
+    "promptTerms": [
+      {
+        "term": "libros_contabilidad",
+        "start": 64,
+        "end": 86
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1361,6 +1595,13 @@
     "code": "1B01056",
     "section": "1B",
     "prompt": "¿Cuándo debe realizarse la inscripción de los empresarios en la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 64,
+        "end": 80
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1386,6 +1627,13 @@
     "code": "1B01057",
     "section": "1B",
     "prompt": "La inscripción de la empresa en la Seguridad Social:",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 35,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1411,6 +1659,13 @@
     "code": "1B01058",
     "section": "1B",
     "prompt": "De conformidad con lo establecido en el Código de Comercio, ¿qué se requiere para ser empresario?",
+    "promptTerms": [
+      {
+        "term": "codigo_comercio",
+        "start": 40,
+        "end": 58
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1436,6 +1691,13 @@
     "code": "1B01059",
     "section": "1B",
     "prompt": "¿Con qué bienes responde el empresario individual no acogido a ningún tipo de limitación de responsabilidad?",
+    "promptTerms": [
+      {
+        "term": "empresario_individual",
+        "start": 28,
+        "end": 49
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1486,6 +1748,18 @@
     "code": "1B01061",
     "section": "1B",
     "prompt": "¿Pueden los empresarios individuales no inscritos en el Registro Mercantil conseguir la inscripción de algún documento en dicho Registro?",
+    "promptTerms": [
+      {
+        "term": "empresario_individual",
+        "start": 12,
+        "end": 36
+      },
+      {
+        "term": "registro_mercantil",
+        "start": 56,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1511,6 +1785,13 @@
     "code": "1B01062",
     "section": "1B",
     "prompt": "¿Los empresarios individuales están obligados a llevar un libro de actas?",
+    "promptTerms": [
+      {
+        "term": "empresario_individual",
+        "start": 5,
+        "end": 29
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1536,6 +1817,18 @@
     "code": "1B01063",
     "section": "1B",
     "prompt": "¿Qué carácter tiene la inscripción de los empresarios individuales que no sean navieros en el Registro Mercantil?",
+    "promptTerms": [
+      {
+        "term": "empresario_individual",
+        "start": 42,
+        "end": 66
+      },
+      {
+        "term": "registro_mercantil",
+        "start": 94,
+        "end": 112
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1561,6 +1854,13 @@
     "code": "1B01064",
     "section": "1B",
     "prompt": "¿Quiénes de los siguientes pueden ostentar la condición de empresario mercantil?",
+    "promptTerms": [
+      {
+        "term": "empresario_mercantil",
+        "start": 59,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1686,6 +1986,13 @@
     "code": "1B01069",
     "section": "1B",
     "prompt": "¿Puede el empresario individual afectar u obligar con su actividad mercantil los bienes propios (privativos) de su cónyuge sin el consentimiento de éste?",
+    "promptTerms": [
+      {
+        "term": "empresario_individual",
+        "start": 10,
+        "end": 31
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1736,6 +2043,13 @@
     "code": "1B01071",
     "section": "1B",
     "prompt": "¿El cónyuge del empresario mercantil podrá revocar libremente el consentimiento prestado para obligarse con sus bienes propios?",
+    "promptTerms": [
+      {
+        "term": "empresario_mercantil",
+        "start": 16,
+        "end": 36
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1836,6 +2150,13 @@
     "code": "1B01075",
     "section": "1B",
     "prompt": "¿Qué exige el Código de Comercio?",
+    "promptTerms": [
+      {
+        "term": "codigo_comercio",
+        "start": 14,
+        "end": 32
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1861,6 +2182,13 @@
     "code": "1B01076",
     "section": "1B",
     "prompt": "¿Quién estará obligado a inscribirse en el Registro Mercantil?",
+    "promptTerms": [
+      {
+        "term": "registro_mercantil",
+        "start": 43,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1886,6 +2214,13 @@
     "code": "1B01077",
     "section": "1B",
     "prompt": "Como norma general, ¿cómo se hace la inscripción en el Registro Mercantil?",
+    "promptTerms": [
+      {
+        "term": "registro_mercantil",
+        "start": 55,
+        "end": 73
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1911,6 +2246,13 @@
     "code": "1B01078",
     "section": "1B",
     "prompt": "¿Qué se anota en la hoja abierta a cada sociedad en el Registro Mercantil?",
+    "promptTerms": [
+      {
+        "term": "registro_mercantil",
+        "start": 55,
+        "end": 73
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1961,6 +2303,13 @@
     "code": "1B01080",
     "section": "1B",
     "prompt": "¿Desde qué momento, como regla general, son oponibles frente a terceros de buena fe los actos inscritos en el Registro Mercantil?",
+    "promptTerms": [
+      {
+        "term": "registro_mercantil",
+        "start": 110,
+        "end": 128
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1986,6 +2335,13 @@
     "code": "1B01081",
     "section": "1B",
     "prompt": "¿Qué datos, de los siguientes, deberá comunicar el empresario a la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 67,
+        "end": 83
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2062,6 +2418,13 @@
     "code": "1B01084",
     "section": "1B",
     "prompt": "Uno de los criterios de valoración que presenta el Plan General de Contabilidad indica que los activos de la empresa se contabilizarán por:",
+    "promptTerms": [
+      {
+        "term": "plan_general_contabilidad",
+        "start": 51,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2113,6 +2476,13 @@
     "code": "1B01086",
     "section": "1B",
     "prompt": "¿Son aplicables a las empresas de transporte los principios, cuentas, criterios y normas del Plan General de Contabilidad?",
+    "promptTerms": [
+      {
+        "term": "plan_general_contabilidad",
+        "start": 93,
+        "end": 121
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2239,6 +2609,13 @@
     "code": "1B01091",
     "section": "1B",
     "prompt": "¿Para quién es obligatoria la formulación de cuentas anuales?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 45,
+        "end": 60
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2264,6 +2641,13 @@
     "code": "1B01092",
     "section": "1B",
     "prompt": "¿Cuáles son las cuentas anuales?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 16,
+        "end": 31
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2289,6 +2673,13 @@
     "code": "1B01093",
     "section": "1B",
     "prompt": "¿Cuándo se debe formular, como mínimo, la cuenta de pérdidas y ganancias?",
+    "promptTerms": [
+      {
+        "term": "cuenta_perdidas_ganancias",
+        "start": 42,
+        "end": 72
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2314,6 +2705,13 @@
     "code": "1B01094",
     "section": "1B",
     "prompt": "¿Cuál de las siguientes afirmaciones, referida a la cuenta de pérdidas y ganancias, es correcta?",
+    "promptTerms": [
+      {
+        "term": "cuenta_perdidas_ganancias",
+        "start": 52,
+        "end": 82
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2339,6 +2737,18 @@
     "code": "1B01095",
     "section": "1B",
     "prompt": "¿Qué características debe reunir la cuenta de pérdidas y ganancias como parte integrante de las cuentas anuales?",
+    "promptTerms": [
+      {
+        "term": "cuenta_perdidas_ganancias",
+        "start": 36,
+        "end": 66
+      },
+      {
+        "term": "cuentas_anuales",
+        "start": 96,
+        "end": 111
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2365,6 +2775,13 @@
     "code": "1B01096",
     "section": "1B",
     "prompt": "¿Qué caracteriza a las cuentas anuales?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 23,
+        "end": 38
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2415,6 +2832,13 @@
     "code": "1B01098",
     "section": "1B",
     "prompt": "¿Qué documentos integran las cuentas anuales?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 29,
+        "end": 44
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2440,6 +2864,13 @@
     "code": "1B01099",
     "section": "1B",
     "prompt": "¿Qué incluye el libro de Inventarios y Cuentas Anuales?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 39,
+        "end": 54
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2491,6 +2922,18 @@
     "code": "1B01101",
     "section": "1B",
     "prompt": "¿Deben formular cuenta de pérdidas y ganancias los empresarios mercantiles individuales?",
+    "promptTerms": [
+      {
+        "term": "cuenta_perdidas_ganancias",
+        "start": 16,
+        "end": 46
+      },
+      {
+        "term": "empresario_mercantil",
+        "start": 51,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2516,6 +2959,13 @@
     "code": "1B01102",
     "section": "1B",
     "prompt": "¿De qué forma pueden expresar las cuentas anuales sus valores?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 34,
+        "end": 49
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2567,6 +3017,23 @@
     "code": "1B01104",
     "section": "1B",
     "prompt": "¿Cómo afecta a las cuentas anuales que debe formular un empresario individual el hecho de que se constituya en emprendedor de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 19,
+        "end": 34
+      },
+      {
+        "term": "empresario_individual",
+        "start": 56,
+        "end": 77
+      },
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 111,
+        "end": 150
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2617,6 +3084,13 @@
     "code": "1B01108",
     "section": "1B",
     "prompt": "¿Contiene alguna disposición el Código de Comercio sobre la contabilidad de los empresarios?",
+    "promptTerms": [
+      {
+        "term": "codigo_comercio",
+        "start": 32,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2692,6 +3166,13 @@
     "code": "1B01111",
     "section": "1B",
     "prompt": "¿En qué moneda se valorarán los elementos que figuran en las cuentas anuales de una empresa?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 61,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2717,6 +3198,13 @@
     "code": "1B01112",
     "section": "1B",
     "prompt": "¿Cuáles de los siguientes son requisitos que se deben cumplir en la llevanza de los libros de contabilidad?",
+    "promptTerms": [
+      {
+        "term": "libros_contabilidad",
+        "start": 84,
+        "end": 106
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2768,6 +3256,13 @@
     "code": "1B01114",
     "section": "1B",
     "prompt": "¿Cuántos trabajadores debe tener, como máximo, una empresa para ser considerada PYME?",
+    "promptTerms": [
+      {
+        "term": "pyme",
+        "start": 80,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2818,6 +3313,13 @@
     "code": "1B01116",
     "section": "1B",
     "prompt": "¿En qué condiciones se debe efectuar el reconocimiento de los libros de comercio por terceras personas?",
+    "promptTerms": [
+      {
+        "term": "libros_contabilidad",
+        "start": 62,
+        "end": 80
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2870,6 +3372,13 @@
     "code": "1B01118",
     "section": "1B",
     "prompt": "¿Cuál es el plazo para comunicar a la Seguridad Social el cese en la actividad de la empresa?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 38,
+        "end": 54
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2895,6 +3404,13 @@
     "code": "1B01119",
     "section": "1B",
     "prompt": "¿En qué plazo se deben formular las cuentas anuales?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 36,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2945,6 +3461,18 @@
     "code": "1B01121",
     "section": "1B",
     "prompt": "¿Los empresarios individuales deben someter sus cuentas anuales a auditoría?",
+    "promptTerms": [
+      {
+        "term": "empresario_individual",
+        "start": 5,
+        "end": 29
+      },
+      {
+        "term": "cuentas_anuales",
+        "start": 48,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2970,6 +3498,13 @@
     "code": "1B01126",
     "section": "1B",
     "prompt": "¿Qué datos deben figurar en las cuentas anuales de una empresa?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 32,
+        "end": 47
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2995,6 +3530,13 @@
     "code": "1B01127",
     "section": "1B",
     "prompt": "¿Dónde se debe solicitar el Número de Identificación Fiscal (NIF)?",
+    "promptTerms": [
+      {
+        "term": "nif",
+        "start": 28,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3020,6 +3562,13 @@
     "code": "1B01128",
     "section": "1B",
     "prompt": "¿Qué deben hacer los empresarios obligados a inscribirse en el Registro Mercantil en relación con dicha inscripción?",
+    "promptTerms": [
+      {
+        "term": "registro_mercantil",
+        "start": 63,
+        "end": 81
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3071,6 +3620,18 @@
     "code": "1B01130",
     "section": "1B",
     "prompt": "¿Qué documentos de las cuentas anuales son obligatorios para los empresarios individuales?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 23,
+        "end": 38
+      },
+      {
+        "term": "empresario_individual",
+        "start": 65,
+        "end": 89
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3096,6 +3657,13 @@
     "code": "1B01131",
     "section": "1B",
     "prompt": "En el momento de solicitar la inscripción de la empresa en la Seguridad Social, ¿se debe comunicar también la entidad por la que se opta para cubrir determinadas contingencias?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 62,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3122,6 +3690,13 @@
     "code": "1B01133",
     "section": "1B",
     "prompt": "¿Qué información debe recoger el balance de una empresa?",
+    "promptTerms": [
+      {
+        "term": "balance",
+        "start": 33,
+        "end": 40
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3148,6 +3723,13 @@
     "code": "1B01134",
     "section": "1B",
     "prompt": "¿Qué información debe recoger el documento denominado \"Estado de cambios en el patrimonio neto\" de una empresa?",
+    "promptTerms": [
+      {
+        "term": "patrimonio_neto",
+        "start": 79,
+        "end": 94
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3173,6 +3755,13 @@
     "code": "1B01135",
     "section": "1B",
     "prompt": "¿Qué información debe recoger el documento denominado \"Estado de flujos de efectivo\" de una empresa?",
+    "promptTerms": [
+      {
+        "term": "estado_flujos_efectivo",
+        "start": 55,
+        "end": 83
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3199,6 +3788,13 @@
     "code": "1B01136",
     "section": "1B",
     "prompt": "¿Qué información debe recoger la cuenta de pérdidas y ganancias de una empresa?",
+    "promptTerms": [
+      {
+        "term": "cuenta_perdidas_ganancias",
+        "start": 33,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3225,6 +3821,13 @@
     "code": "1B01137",
     "section": "1B",
     "prompt": "¿Qué información debe recoger la memoria que forma parte de las cuentas anuales de una empresa?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 64,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3250,6 +3853,13 @@
     "code": "1B01138",
     "section": "1B",
     "prompt": "¿Qué libros de contabilidad son obligatorios para las sociedades mercantiles?",
+    "promptTerms": [
+      {
+        "term": "libros_contabilidad",
+        "start": 5,
+        "end": 27
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3275,6 +3885,13 @@
     "code": "1B01139",
     "section": "1B",
     "prompt": "¿Qué principio se debe aplicar en el registro y valoración de los elementos que figuran en las cuentas anuales de una empresa?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 95,
+        "end": 110
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3300,6 +3917,13 @@
     "code": "1B01141",
     "section": "1B",
     "prompt": "¿Quién y cuándo debe comunicar a la Seguridad Social la baja de un trabajador en la empresa?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 36,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3351,6 +3975,18 @@
     "code": "1B01143",
     "section": "1B",
     "prompt": "¿Qué se anota en la hoja abierta a un empresario individual en el Registro Mercantil?",
+    "promptTerms": [
+      {
+        "term": "empresario_individual",
+        "start": 38,
+        "end": 59
+      },
+      {
+        "term": "registro_mercantil",
+        "start": 66,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3428,6 +4064,13 @@
     "code": "1B01146",
     "section": "1B",
     "prompt": "La inscripción de la empresa en la Seguridad Social:",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 35,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3453,6 +4096,13 @@
     "code": "1B01147",
     "section": "1B",
     "prompt": "¿Cuándo se debe presentar ante la Administración Tributaria la declaración censal de alta?",
+    "promptTerms": [
+      {
+        "term": "declaracion_censal",
+        "start": 63,
+        "end": 81
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3478,6 +4128,18 @@
     "code": "1B01148",
     "section": "1B",
     "prompt": "¿Quién puede acordar que las cuentas anuales de un empresario individual sean auditadas?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 29,
+        "end": 44
+      },
+      {
+        "term": "empresario_individual",
+        "start": 51,
+        "end": 72
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3530,6 +4192,13 @@
     "code": "1B01150",
     "section": "1B",
     "prompt": "¿Quién puede utilizar modelos abreviados para formular las cuentas anuales?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 59,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3581,6 +4250,13 @@
     "code": "1B01153",
     "section": "1B",
     "prompt": "¿En qué plazo debe presentar, generalmente, un empresario declaración censal de modificación de datos ante la Administración Tributaria?",
+    "promptTerms": [
+      {
+        "term": "declaracion_censal",
+        "start": 58,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3656,6 +4332,13 @@
     "code": "1B01156",
     "section": "1B",
     "prompt": "El Plan General de Contabilidad de Pequeñas y Medianas Empresas se aplica a:",
+    "promptTerms": [
+      {
+        "term": "pgc_pymes",
+        "start": 3,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3706,6 +4389,13 @@
     "code": "1B01158",
     "section": "1B",
     "prompt": "En las cuentas anuales de una empresa, los activos se contabilizarán:",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 7,
+        "end": 22
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3756,6 +4446,13 @@
     "code": "1B01160",
     "section": "1B",
     "prompt": "La vivienda habitual de un emprendedor de responsabilidad limitada, situada en poblaciones que no superan un millón de habitantes, se beneficia de la limitación de responsabilidad por deudas si:",
+    "promptTerms": [
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 27,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3857,6 +4554,13 @@
     "code": "1B01164",
     "section": "1B",
     "prompt": "¿Qué requisitos se exigen, entre otros, para poder presentar una declaración censal simplificada?",
+    "promptTerms": [
+      {
+        "term": "declaracion_censal",
+        "start": 65,
+        "end": 83
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3883,6 +4587,13 @@
     "code": "1B01165",
     "section": "1B",
     "prompt": "¿Qué trámites se pueden llevar a cabo mediante la declaración censal de alta de un empresario?",
+    "promptTerms": [
+      {
+        "term": "declaracion_censal",
+        "start": 50,
+        "end": 68
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4012,6 +4723,18 @@
     "code": "1B01170",
     "section": "1B",
     "prompt": "Mediante la declaración censal de alta de un empresario individual se comunicará:",
+    "promptTerms": [
+      {
+        "term": "declaracion_censal",
+        "start": 12,
+        "end": 30
+      },
+      {
+        "term": "empresario_individual",
+        "start": 45,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4264,6 +4987,13 @@
     "code": "1B01180",
     "section": "1B",
     "prompt": "¿Con qué periodicidad se debe elaborar la Cuenta de Pérdidas y Ganancias?",
+    "promptTerms": [
+      {
+        "term": "cuenta_perdidas_ganancias",
+        "start": 42,
+        "end": 72
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4289,6 +5019,13 @@
     "code": "1B01181",
     "section": "1B",
     "prompt": "¿Quiénes no podrán ser declarados en concurso?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 37,
+        "end": 45
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4314,6 +5051,13 @@
     "code": "1B01182",
     "section": "1B",
     "prompt": "En un concurso de acreedores, ¿quién puede ser concursado?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 6,
+        "end": 28
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4339,6 +5083,13 @@
     "code": "1B01183",
     "section": "1B",
     "prompt": "¿Cómo justifica el deudor la insolvencia al presentar la solicitud de declaración de concurso?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 70,
+        "end": 93
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4390,6 +5141,13 @@
     "code": "1B01185",
     "section": "1B",
     "prompt": "¿Cuál es el plazo para que el juez competente examine una solicitud de concurso de acreedores presentada por el deudor?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 71,
+        "end": 93
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4415,6 +5173,13 @@
     "code": "1B01186",
     "section": "1B",
     "prompt": "¿Cuáles son los efectos del \"concurso principal\"?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 29,
+        "end": 37
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4465,6 +5230,13 @@
     "code": "1B01188",
     "section": "1B",
     "prompt": "¿El deudor tiene algún plazo para solicitar la declaración de concurso?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 47,
+        "end": 70
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4490,6 +5262,13 @@
     "code": "1B01189",
     "section": "1B",
     "prompt": "¿En cuál de los siguientes hechos puede basarse la solicitud de declaración de concurso presentada por un acreedor?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 64,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4515,6 +5294,13 @@
     "code": "1B01190",
     "section": "1B",
     "prompt": "¿En cuál de los siguientes hechos puede basarse la solicitud de declaración de concurso presentada por un acreedor?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 64,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4541,6 +5327,13 @@
     "code": "1B01191",
     "section": "1B",
     "prompt": "¿En qué debe basarse la solicitud de declaración de concurso presentada por un acreedor?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 37,
+        "end": 60
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4566,6 +5359,13 @@
     "code": "1B01192",
     "section": "1B",
     "prompt": "El auto de declaración de concurso de acreedores, ¿qué debe contener?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 11,
+        "end": 34
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4591,6 +5391,13 @@
     "code": "1B01193",
     "section": "1B",
     "prompt": "El auto de declaración de concurso de acreedores, ¿qué debe contener?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 11,
+        "end": 34
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4616,6 +5423,13 @@
     "code": "1B01194",
     "section": "1B",
     "prompt": "¿Debe hacerse pública la declaración de concurso de acreedores?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 25,
+        "end": 48
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4641,6 +5455,13 @@
     "code": "1B01195",
     "section": "1B",
     "prompt": "¿Cuántas personas componen la administración concursal?",
+    "promptTerms": [
+      {
+        "term": "administracion_concursal",
+        "start": 30,
+        "end": 54
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4666,6 +5487,13 @@
     "code": "1B01196",
     "section": "1B",
     "prompt": "Los administradores concursales, ¿pueden ser retribuidos?",
+    "promptTerms": [
+      {
+        "term": "administracion_concursal",
+        "start": 4,
+        "end": 31
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4691,6 +5519,13 @@
     "code": "1B01197",
     "section": "1B",
     "prompt": "¿Qué constituye la masa activa en una declaración de concurso?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 38,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4717,6 +5552,13 @@
     "code": "1B01198",
     "section": "1B",
     "prompt": "¿Qué constituye la masa activa en una declaración de concurso?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 38,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4743,6 +5585,13 @@
     "code": "1B01199",
     "section": "1B",
     "prompt": "¿Cuándo se considera un concurso como voluntario?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 24,
+        "end": 32
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4768,6 +5617,13 @@
     "code": "1B01200",
     "section": "1B",
     "prompt": "¿Cuándo se considera un concurso como necesario?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 24,
+        "end": 32
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4793,6 +5649,13 @@
     "code": "1B01201",
     "section": "1B",
     "prompt": "¿Cuándo se puede calificar un concurso como culpable?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 30,
+        "end": 38
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4818,6 +5681,13 @@
     "code": "1B01202",
     "section": "1B",
     "prompt": "¿Qué implica, en caso de concurso, llevar una doble contabilidad?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 25,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4843,6 +5713,13 @@
     "code": "1B01203",
     "section": "1B",
     "prompt": "En un concurso, ¿cuáles de los siguientes son créditos subordinados?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 6,
+        "end": 14
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4868,6 +5745,13 @@
     "code": "1B01204",
     "section": "1B",
     "prompt": "¿Quién está legitimado para solicitar la declaración de concurso?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 41,
+        "end": 64
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4893,6 +5777,13 @@
     "code": "1B01205",
     "section": "1B",
     "prompt": "¿Quién está legitimado para solicitar la declaración de concurso?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 41,
+        "end": 64
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4918,6 +5809,13 @@
     "code": "1B01206",
     "section": "1B",
     "prompt": "¿Quién no está legitimado para solicitar la declaración de concurso?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 44,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4943,6 +5841,13 @@
     "code": "1B01207",
     "section": "1B",
     "prompt": "¿Quiénes son competentes para conocer del concurso de acreedores?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 42,
+        "end": 64
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4994,6 +5899,13 @@
     "code": "1B01209",
     "section": "1B",
     "prompt": "El deudor, en la solicitud de declaración de concurso, deberá acompañar la memoria de las actividades a que se haya dedicado, ¿de cuántos años atrás?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 30,
+        "end": 53
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5019,6 +5931,13 @@
     "code": "1B01210",
     "section": "1B",
     "prompt": "En cuanto a la competencia para declarar y tramitar el concurso, ¿qué se entenderá como centro de interés principal?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 55,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5044,6 +5963,13 @@
     "code": "1B01211",
     "section": "1B",
     "prompt": "En el caso de concurso por insolvencia, ¿puede el deudor conservar las facultades de administración y disposición sobre su patrimonio?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 14,
+        "end": 22
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5069,6 +5995,13 @@
     "code": "1B01212",
     "section": "1B",
     "prompt": "En el caso de una solicitud de concurso que se refiera a una entidad de crédito o a una empresa de servicios de inversión, ¿a quién lo comunicará el juez?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 31,
+        "end": 39
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5094,6 +6027,13 @@
     "code": "1B01213",
     "section": "1B",
     "prompt": "En la declaración de concurso, ¿en qué podrá basar su oposición el deudor?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 6,
+        "end": 29
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5119,6 +6059,13 @@
     "code": "1B01214",
     "section": "1B",
     "prompt": "En la declaración de concurso, ¿en qué podrá basar su oposición el deudor?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 6,
+        "end": 29
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5144,6 +6091,13 @@
     "code": "1B01215",
     "section": "1B",
     "prompt": "En la declaración de concurso, ¿hasta dónde se extiende la jurisdicción del juez?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 6,
+        "end": 29
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5170,6 +6124,13 @@
     "code": "1B01216",
     "section": "1B",
     "prompt": "En la solicitud de declaración de concurso que haya sido presentada por un acreedor, ¿será suficiente la prueba testifical del solicitante para acreditar los hechos en que fundamenta la solicitud?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 19,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5196,6 +6157,13 @@
     "code": "1B01217",
     "section": "1B",
     "prompt": "En los casos de solicitud de declaración conjunta de concurso de varios deudores, ¿qué juez será competente para la declaración del concurso?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 53,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5221,6 +6189,13 @@
     "code": "1B01218",
     "section": "1B",
     "prompt": "En un procedimiento de concurso, el deudor podrá plantear cuestión de competencia territorial. ¿Qué consecuencias tendrá el planteamiento de esta cuestión?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 23,
+        "end": 31
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5246,6 +6221,13 @@
     "code": "1B01219",
     "section": "1B",
     "prompt": "En un procedimiento de declaración de concurso en la que se formula oposición, ¿en qué plazo se celebrará la vista?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 23,
+        "end": 46
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5271,6 +6253,13 @@
     "code": "1B01220",
     "section": "1B",
     "prompt": "Hasta la aprobación judicial del convenio ¿qué sucede con los bienes del concurso?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 73,
+        "end": 81
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5297,6 +6286,13 @@
     "code": "1B01221",
     "section": "1B",
     "prompt": "Junto con el escrito de solicitud de concurso, el deudor debe acompañar:",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 37,
+        "end": 45
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5322,6 +6318,13 @@
     "code": "1B01222",
     "section": "1B",
     "prompt": "Junto con el escrito de solicitud de concurso, el deudor debe acompañar:",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 37,
+        "end": 45
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5347,6 +6350,13 @@
     "code": "1B01223",
     "section": "1B",
     "prompt": "Junto con el escrito de solicitud de concurso, el deudor debe acompañar:",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 37,
+        "end": 45
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5372,6 +6382,13 @@
     "code": "1B01224",
     "section": "1B",
     "prompt": "Si la declaración del concurso la presenta un acreedor, ¿puede fundarla en la existencia de alguno de los siguientes hechos?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 22,
+        "end": 30
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5397,6 +6414,13 @@
     "code": "1B01225",
     "section": "1B",
     "prompt": "Si se presentan solicitudes de declaraciones de concurso ante dos o más juzgados competentes, ¿cuál será el preferente?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 48,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5422,6 +6446,13 @@
     "code": "1B01226",
     "section": "1B",
     "prompt": "En el caso de concurso de acreedores de carácter necesario,…",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 14,
+        "end": 36
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5472,6 +6503,13 @@
     "code": "1B01228",
     "section": "1B",
     "prompt": "¿Cómo se clasifican los créditos incluidos en la lista de acreedores, a efectos del concurso?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 84,
+        "end": 92
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5497,6 +6535,13 @@
     "code": "1B01229",
     "section": "1B",
     "prompt": "¿Qué consecuencia, entre otras, tiene la declaración de un concurso como \"culpable\"?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 59,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5522,6 +6567,13 @@
     "code": "1B01230",
     "section": "1B",
     "prompt": "¿Qué consecuencia, entre otras, tiene la declaración de un concurso como \"culpable\"?",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 59,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5547,6 +6599,13 @@
     "code": "1B01232",
     "section": "1B",
     "prompt": "¿Qué tipo de bienes se benefician de la limitación de responsabilidad por deudas de que goza el emprendedor de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 96,
+        "end": 135
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5572,6 +6631,13 @@
     "code": "1B01233",
     "section": "1B",
     "prompt": "El emprendedor de responsabilidad limitada no podrá beneficiarse de la limitación de responsabilidad si ha actuado con negligencia grave en el cumplimiento de sus obligaciones con terceros:",
+    "promptTerms": [
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 3,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5597,6 +6663,13 @@
     "code": "1B01234",
     "section": "1B",
     "prompt": "El emprendedor de responsabilidad limitada no podrá beneficiarse de la limitación de responsabilidad si ha actuado con negligencia grave en el cumplimiento de sus obligaciones con terceros:",
+    "promptTerms": [
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 3,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5623,6 +6696,18 @@
     "code": "1B01235",
     "section": "1B",
     "prompt": "¿Debe el emprendedor de responsabilidad limitada hacer algún trámite en el Registro Mercantil respecto de los bienes que no quedan obligados por las resultas de su actividad empresarial?",
+    "promptTerms": [
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 9,
+        "end": 48
+      },
+      {
+        "term": "registro_mercantil",
+        "start": 75,
+        "end": 93
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5648,6 +6733,13 @@
     "code": "1B01236",
     "section": "1B",
     "prompt": "¿Debe hacerse constar en el Registro de la Propiedad la no sujeción de una vivienda de temporada, propiedad de un emprendedor de responsabilidad limitada, a las resultas de su tráfico empresarial?",
+    "promptTerms": [
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 114,
+        "end": 153
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5673,6 +6765,13 @@
     "code": "1B01237",
     "section": "1B",
     "prompt": "¿Debe hacerse constar en el Registro de Bienes Muebles la no sujeción a las resultas del tráfico empresarial de los bienes de equipo afectos a la explotación de un emprendedor de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 164,
+        "end": 203
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5698,6 +6797,13 @@
     "code": "1B01238",
     "section": "1B",
     "prompt": "¿En qué Registro debe hacerse constar la no sujeción a las resultas del tráfico empresarial de los bienes de equipo afectos a la explotación de un emprendedor de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 147,
+        "end": 186
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5724,6 +6830,13 @@
     "code": "1B01239",
     "section": "1B",
     "prompt": "¿Cuál es el procedimiento establecido para hacer constar en el Registro de Bienes Muebles la no sujeción a las resultas del tráfico empresarial de los bienes de equipo afectos a la explotación de un emprendedor de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 199,
+        "end": 238
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5750,6 +6863,23 @@
     "code": "1B01240",
     "section": "1B",
     "prompt": "¿Qué obligación asume, respecto de las cuentas anuales de la empresa, un empresario individual que se constituya en emprendedor de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 39,
+        "end": 54
+      },
+      {
+        "term": "empresario_individual",
+        "start": 73,
+        "end": 94
+      },
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 116,
+        "end": 155
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5775,6 +6905,23 @@
     "code": "1B01241",
     "section": "1B",
     "prompt": "¿En qué plazo debe depositar en el Registro Mercantil sus cuentas anuales un emprendedor de responsabilidad limitada para no perder los beneficios que se derivan de dicha condición?",
+    "promptTerms": [
+      {
+        "term": "registro_mercantil",
+        "start": 35,
+        "end": 53
+      },
+      {
+        "term": "cuentas_anuales",
+        "start": 58,
+        "end": 73
+      },
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 77,
+        "end": 116
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5800,6 +6947,23 @@
     "code": "1B01242",
     "section": "1B",
     "prompt": "¿Qué consecuencias tiene para un emprendedor de responsabilidad limitada la falta de depósito de sus cuentas anuales en el Registro Mercantil, una vez transcurridos siete meses desde el cierre del ejercicio?",
+    "promptTerms": [
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 33,
+        "end": 72
+      },
+      {
+        "term": "cuentas_anuales",
+        "start": 101,
+        "end": 116
+      },
+      {
+        "term": "registro_mercantil",
+        "start": 123,
+        "end": 141
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5825,6 +6989,13 @@
     "code": "1B01243",
     "section": "1B",
     "prompt": "¿Hasta qué cuantía se benefician de la limitación de responsabilidad por deudas los bienes de equipo productivo afectos a la explotación del emprendedor de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 141,
+        "end": 180
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5850,6 +7021,13 @@
     "code": "1B01244",
     "section": "1B",
     "prompt": "¿Cualquier vivienda que pertenezca a un emprendedor de responsabilidad limitada se beneficia de la limitación de responsabilidad por deudas?",
+    "promptTerms": [
+      {
+        "term": "emprendedor_responsabilidad_limitada",
+        "start": 40,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5925,6 +7103,13 @@
     "code": "1B02001",
     "section": "1B",
     "prompt": "¿Quién puede consultar las cuentas de una sociedad depositadas en el Registro Mercantil?",
+    "promptTerms": [
+      {
+        "term": "registro_mercantil",
+        "start": 69,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6000,6 +7185,13 @@
     "code": "1B02004",
     "section": "1B",
     "prompt": "¿Cómo participa cada socio capitalista en el beneficio de una sociedad colectiva, cuando no se ha dispuesto nada en el contrato de constitución?",
+    "promptTerms": [
+      {
+        "term": "sociedad_colectiva",
+        "start": 62,
+        "end": 80
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6025,6 +7217,13 @@
     "code": "1B02005",
     "section": "1B",
     "prompt": "¿Cómo responden los socios de una sociedad colectiva?",
+    "promptTerms": [
+      {
+        "term": "sociedad_colectiva",
+        "start": 34,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6050,6 +7249,13 @@
     "code": "1B02006",
     "section": "1B",
     "prompt": "En una sociedad colectiva responde, en primer lugar, la sociedad con su patrimonio. Si este no es suficiente, ¿quién responde con carácter subsidiario?",
+    "promptTerms": [
+      {
+        "term": "sociedad_colectiva",
+        "start": 7,
+        "end": 25
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6075,6 +7281,13 @@
     "code": "1B02007",
     "section": "1B",
     "prompt": "¿Con qué bienes responde el socio de una sociedad colectiva?",
+    "promptTerms": [
+      {
+        "term": "sociedad_colectiva",
+        "start": 41,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6100,6 +7313,13 @@
     "code": "1B02008",
     "section": "1B",
     "prompt": "¿Qué número mínimo de socios se exige para constituir una sociedad colectiva?",
+    "promptTerms": [
+      {
+        "term": "sociedad_colectiva",
+        "start": 58,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6150,6 +7370,13 @@
     "code": "1B02010",
     "section": "1B",
     "prompt": "¿Qué afirmación de las siguientes, referida a la sociedad colectiva y a la comanditaria simple, es correcta?",
+    "promptTerms": [
+      {
+        "term": "sociedad_colectiva",
+        "start": 49,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6175,6 +7402,18 @@
     "code": "1B02011",
     "section": "1B",
     "prompt": "¿Cuál es el capital social mínimo en la sociedad comanditaria por acciones?",
+    "promptTerms": [
+      {
+        "term": "capital_social",
+        "start": 12,
+        "end": 26
+      },
+      {
+        "term": "sociedad_comanditaria",
+        "start": 40,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6200,6 +7439,13 @@
     "code": "1B02012",
     "section": "1B",
     "prompt": "¿Cuándo adquiere personalidad jurídica una sociedad mercantil?",
+    "promptTerms": [
+      {
+        "term": "personalidad_juridica",
+        "start": 17,
+        "end": 38
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6225,6 +7471,13 @@
     "code": "1B02013",
     "section": "1B",
     "prompt": "¿Cuál de las siguientes no es causa legal de disolución de una sociedad colectiva?",
+    "promptTerms": [
+      {
+        "term": "sociedad_colectiva",
+        "start": 63,
+        "end": 81
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6250,6 +7503,13 @@
     "code": "1B02014",
     "section": "1B",
     "prompt": "¿Qué papel desempeñan los socios comanditarios en las sociedades comanditarias?",
+    "promptTerms": [
+      {
+        "term": "socio_comanditario",
+        "start": 26,
+        "end": 46
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6275,6 +7535,13 @@
     "code": "1B02015",
     "section": "1B",
     "prompt": "Después de otorgar escritura pública, ¿qué requisito debe cumplirse para que una sociedad mercantil quede constituida?",
+    "promptTerms": [
+      {
+        "term": "escritura_constitucion",
+        "start": 19,
+        "end": 36
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6325,6 +7592,13 @@
     "code": "1B02017",
     "section": "1B",
     "prompt": "¿A quién corresponde la administración de la sociedad comanditaria por acciones?",
+    "promptTerms": [
+      {
+        "term": "sociedad_comanditaria",
+        "start": 45,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6350,6 +7624,23 @@
     "code": "1B02018",
     "section": "1B",
     "prompt": "¿Qué sucede si un socio comanditario incluye su nombre en la razón social de una compañía en comandita?",
+    "promptTerms": [
+      {
+        "term": "socio_comanditario",
+        "start": 18,
+        "end": 36
+      },
+      {
+        "term": "razon_social",
+        "start": 61,
+        "end": 73
+      },
+      {
+        "term": "sociedad_comanditaria",
+        "start": 81,
+        "end": 102
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6375,6 +7666,18 @@
     "code": "1B02019",
     "section": "1B",
     "prompt": "¿Cómo responde el socio comanditario de las pérdidas de una sociedad en comandita?",
+    "promptTerms": [
+      {
+        "term": "socio_comanditario",
+        "start": 18,
+        "end": 36
+      },
+      {
+        "term": "sociedad_comanditaria",
+        "start": 60,
+        "end": 81
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6400,6 +7703,13 @@
     "code": "1B02020",
     "section": "1B",
     "prompt": "¿Cómo se denominan los títulos que emite una sociedad anónima, en los que reconoce la existencia de una deuda de esa sociedad a favor de quien los adquiere?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 45,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6425,6 +7735,13 @@
     "code": "1B02021",
     "section": "1B",
     "prompt": "Las acciones de una sociedad anónima se pueden transmitir:",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 20,
+        "end": 36
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6450,6 +7767,18 @@
     "code": "1B02022",
     "section": "1B",
     "prompt": "¿Cómo se calcula el capital social de una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "capital_social",
+        "start": 20,
+        "end": 34
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 42,
+        "end": 58
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6475,6 +7804,18 @@
     "code": "1B02023",
     "section": "1B",
     "prompt": "¿Cómo se denomina el título que representa una parte alícuota del capital social y que confiere a su titular la condición de socio de una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "capital_social",
+        "start": 66,
+        "end": 80
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 138,
+        "end": 154
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6500,6 +7841,13 @@
     "code": "1B02024",
     "section": "1B",
     "prompt": "¿Con qué bienes responde el socio de una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 41,
+        "end": 57
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6525,6 +7873,13 @@
     "code": "1B02025",
     "section": "1B",
     "prompt": "¿Cuál de los siguientes contenidos puede ser incluido en la denominación de una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 80,
+        "end": 96
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6550,6 +7905,13 @@
     "code": "1B02026",
     "section": "1B",
     "prompt": "¿Cómo pueden ser las acciones de una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 37,
+        "end": 53
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6600,6 +7962,18 @@
     "code": "1B02028",
     "section": "1B",
     "prompt": "¿Qué es la Junta General en una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "junta_general",
+        "start": 11,
+        "end": 24
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 32,
+        "end": 48
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6625,6 +7999,18 @@
     "code": "1B02029",
     "section": "1B",
     "prompt": "¿Cómo se denomina en una sociedad anónima a la junta general que queda válidamente constituida sin necesidad de previa convocatoria si, encontrándose todos los socios reunidos, deciden celebrarla?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 25,
+        "end": 41
+      },
+      {
+        "term": "junta_general",
+        "start": 47,
+        "end": 60
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6650,6 +8036,13 @@
     "code": "1B02030",
     "section": "1B",
     "prompt": "Cuando en una sociedad anónima la administración se confía conjuntamente a más de dos personas, ¿cómo se llama el órgano que se constituye?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 14,
+        "end": 30
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6675,6 +8068,13 @@
     "code": "1B02031",
     "section": "1B",
     "prompt": "¿Qué misión tienen los auditores de cuentas de una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 51,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6700,6 +8100,13 @@
     "code": "1B02032",
     "section": "1B",
     "prompt": "¿Son divisibles las acciones de una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 36,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6725,6 +8132,13 @@
     "code": "1B02033",
     "section": "1B",
     "prompt": "En la sociedad anónima laboral, ¿qué capital mínimo estará en manos de socios trabajadores con contrato por tiempo indefinido?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 6,
+        "end": 22
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6750,6 +8164,13 @@
     "code": "1B02034",
     "section": "1B",
     "prompt": "En las sociedades anónimas laborales, ¿qué proporción de capital no puede superar normalmente ningún socio?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 7,
+        "end": 26
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6775,6 +8196,18 @@
     "code": "1B02035",
     "section": "1B",
     "prompt": "¿A qué cantidad no podrá ser inferior el capital social en una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "capital_social",
+        "start": 41,
+        "end": 55
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 63,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6800,6 +8233,13 @@
     "code": "1B02036",
     "section": "1B",
     "prompt": "En las sociedades anónimas laborales, ¿cómo serán las acciones?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 7,
+        "end": 26
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6825,6 +8265,18 @@
     "code": "1B02037",
     "section": "1B",
     "prompt": "Para que una sociedad anónima se constituya válidamente, ¿cómo ha de tener su capital social?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 13,
+        "end": 29
+      },
+      {
+        "term": "capital_social",
+        "start": 78,
+        "end": 92
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6850,6 +8302,13 @@
     "code": "1B02038",
     "section": "1B",
     "prompt": "¿Qué se requiere en la emisión de obligaciones por una sociedad limitada?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 55,
+        "end": 72
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6876,6 +8335,13 @@
     "code": "1B02039",
     "section": "1B",
     "prompt": "¿Cuántas denominaciones puede tener una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 40,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6901,6 +8367,18 @@
     "code": "1B02040",
     "section": "1B",
     "prompt": "¿Qué debe figurar en los estatutos de una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "estatutos_sociales",
+        "start": 25,
+        "end": 34
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 42,
+        "end": 58
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6926,6 +8404,13 @@
     "code": "1B02041",
     "section": "1B",
     "prompt": "¿Cuál es el número mínimo de socios para constituir una sociedad anónima laboral?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 56,
+        "end": 72
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6951,6 +8436,13 @@
     "code": "1B02042",
     "section": "1B",
     "prompt": "¿Pueden aportar los socios de una sociedad anónima su propio trabajo a cambio de las acciones que les correspondan?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 34,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6976,6 +8468,13 @@
     "code": "1B02043",
     "section": "1B",
     "prompt": "Si la sociedad anónima se liquida, ¿quiénes tienen preferencia en el cobro?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 6,
+        "end": 22
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7001,6 +8500,18 @@
     "code": "1B02044",
     "section": "1B",
     "prompt": "¿Es requisito previo en una sociedad anónima la convocatoria de la junta general antes de su celebración?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 28,
+        "end": 44
+      },
+      {
+        "term": "junta_general",
+        "start": 67,
+        "end": 80
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7026,6 +8537,18 @@
     "code": "1B02045",
     "section": "1B",
     "prompt": "Los estatutos de la sociedad anónima:",
+    "promptTerms": [
+      {
+        "term": "estatutos_sociales",
+        "start": 4,
+        "end": 13
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 20,
+        "end": 36
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7051,6 +8574,13 @@
     "code": "1B02046",
     "section": "1B",
     "prompt": "Las acciones de la sociedad anónima:",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 19,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7076,6 +8606,18 @@
     "code": "1B02047",
     "section": "1B",
     "prompt": "En caso de reducción del capital social de una sociedad anónima por pérdidas, ¿qué tipo de acciones gozan del privilegio de no reducción en un primer momento?",
+    "promptTerms": [
+      {
+        "term": "capital_social",
+        "start": 25,
+        "end": 39
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 47,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7102,6 +8644,13 @@
     "code": "1B02048",
     "section": "1B",
     "prompt": "¿Quién deberá convocar las juntas generales en una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 51,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7127,6 +8676,13 @@
     "code": "1B02049",
     "section": "1B",
     "prompt": "¿Qué socios tienen derecho a asistir a la junta general de accionistas?",
+    "promptTerms": [
+      {
+        "term": "junta_general",
+        "start": 42,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7152,6 +8708,18 @@
     "code": "1B02050",
     "section": "1B",
     "prompt": "¿Qué requisitos deben concurrir para que la junta general de una sociedad anónima se pueda celebrar válidamente sin previa convocatoria?",
+    "promptTerms": [
+      {
+        "term": "junta_general",
+        "start": 44,
+        "end": 57
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 65,
+        "end": 81
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7177,6 +8745,13 @@
     "code": "1B02051",
     "section": "1B",
     "prompt": "¿Cómo se adoptan, normalmente, los acuerdos sobre asuntos ordinarios en las juntas generales de una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 100,
+        "end": 116
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7202,6 +8777,18 @@
     "code": "1B02052",
     "section": "1B",
     "prompt": "¿Qué funciones cumple el consejo de administración de una sociedad de capital?",
+    "promptTerms": [
+      {
+        "term": "consejo_administracion",
+        "start": 25,
+        "end": 50
+      },
+      {
+        "term": "sociedad_capital",
+        "start": 58,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7227,6 +8814,13 @@
     "code": "1B02053",
     "section": "1B",
     "prompt": "¿Por qué causa debe disolverse obligatoriamente una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 52,
+        "end": 68
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7252,6 +8846,18 @@
     "code": "1B02054",
     "section": "1B",
     "prompt": "¿Dónde debe inscribirse la escritura pública de constitución de toda sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "escritura_constitucion",
+        "start": 27,
+        "end": 44
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 69,
+        "end": 85
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7277,6 +8883,13 @@
     "code": "1B02055",
     "section": "1B",
     "prompt": "¿Debe cumplirse algún requisito al adoptar su denominación una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 63,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7302,6 +8915,13 @@
     "code": "1B02056",
     "section": "1B",
     "prompt": "¿Qué consecuencias tiene la falta de inscripción registral de una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 66,
+        "end": 82
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7327,6 +8947,13 @@
     "code": "1B02057",
     "section": "1B",
     "prompt": "¿Cómo responden los fundadores de una sociedad anónima frente a la sociedad, los accionistas y terceros respecto de la realidad de las aportaciones no dinerarias?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 38,
+        "end": 54
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7352,6 +8979,13 @@
     "code": "1B02058",
     "section": "1B",
     "prompt": "¿Cómo se denomina la junta de una sociedad anónima que se reúne dentro de los seis primeros meses de cada ejercicio para censurar la gestión social, aprobar, en su caso, las cuentas del ejercicio anterior y resolver sobre la aplicación del resultado?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 34,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7377,6 +9011,13 @@
     "code": "1B02059",
     "section": "1B",
     "prompt": "¿Qué tipo de sociedad es una sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 29,
+        "end": 65
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7402,6 +9043,18 @@
     "code": "1B02060",
     "section": "1B",
     "prompt": "¿A continuación del nombre de qué sociedad mercantil figurarán las abreviaturas S.L. y S.A.?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 80,
+        "end": 83
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 87,
+        "end": 90
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7427,6 +9080,18 @@
     "code": "1B02061",
     "section": "1B",
     "prompt": "¿En qué se divide el capital social de una sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "capital_social",
+        "start": 21,
+        "end": 35
+      },
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 43,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7452,6 +9117,18 @@
     "code": "1B02062",
     "section": "1B",
     "prompt": "En la sociedad de responsabilidad limitada, ¿en qué porcentaje debe estar desembolsado el capital social desde su origen?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 6,
+        "end": 42
+      },
+      {
+        "term": "capital_social",
+        "start": 90,
+        "end": 104
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7477,6 +9154,18 @@
     "code": "1B02063",
     "section": "1B",
     "prompt": "¿A qué cantidad no puede ser inferior el capital social de una sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "capital_social",
+        "start": 41,
+        "end": 55
+      },
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 63,
+        "end": 99
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7502,6 +9191,13 @@
     "code": "1B02064",
     "section": "1B",
     "prompt": "¿Por qué se caracteriza la sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 27,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7527,6 +9223,18 @@
     "code": "1B02065",
     "section": "1B",
     "prompt": "¿Qué tienen en común la sociedad de responsabilidad limitada y la sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 24,
+        "end": 60
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 66,
+        "end": 82
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7552,6 +9260,18 @@
     "code": "1B02066",
     "section": "1B",
     "prompt": "¿En qué se diferencian la sociedad de responsabilidad limitada y la sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 26,
+        "end": 62
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 68,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7577,6 +9297,13 @@
     "code": "1B02067",
     "section": "1B",
     "prompt": "¿Cómo se constituye la sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 23,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7602,6 +9329,18 @@
     "code": "1B02068",
     "section": "1B",
     "prompt": "Para constituir una sociedad de responsabilidad limitada o una sociedad anónima, ¿qué requisitos deben cumplirse respecto del capital?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 20,
+        "end": 56
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 63,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7627,6 +9366,13 @@
     "code": "1B02069",
     "section": "1B",
     "prompt": "¿Tienen el carácter de títulos valores las participaciones en el capital de las sociedades de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 80,
+        "end": 118
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7653,6 +9399,13 @@
     "code": "1B02070",
     "section": "1B",
     "prompt": "En una sociedad de responsabilidad limitada, ¿dónde deben describirse las aportaciones no dinerarias efectuadas para su constitución?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 7,
+        "end": 43
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7678,6 +9431,13 @@
     "code": "1B02071",
     "section": "1B",
     "prompt": "¿Pueden emitir obligaciones las sociedades de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 32,
+        "end": 70
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7703,6 +9463,13 @@
     "code": "1B02072",
     "section": "1B",
     "prompt": "¿Qué consideración tendrán las participaciones en una sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 54,
+        "end": 90
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7728,6 +9495,13 @@
     "code": "1B02073",
     "section": "1B",
     "prompt": "Las participaciones sociales en el capital de una sociedad de responsabilidad limitada:",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 50,
+        "end": 86
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7753,6 +9527,18 @@
     "code": "1B02074",
     "section": "1B",
     "prompt": "¿Por quién puede ser convocada la junta general en una sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "junta_general",
+        "start": 34,
+        "end": 47
+      },
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 55,
+        "end": 91
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7778,6 +9564,18 @@
     "code": "1B02075",
     "section": "1B",
     "prompt": "¿Qué número de socios es necesario para solicitar la convocatoria de junta general de una sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "junta_general",
+        "start": 69,
+        "end": 82
+      },
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 90,
+        "end": 126
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7803,6 +9601,18 @@
     "code": "1B02076",
     "section": "1B",
     "prompt": "¿Quién debe acordar la modificación de los estatutos de una sociedad de responsabilidad limitada para ampliar su objeto social?",
+    "promptTerms": [
+      {
+        "term": "estatutos_sociales",
+        "start": 43,
+        "end": 52
+      },
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 60,
+        "end": 96
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7828,6 +9638,18 @@
     "code": "1B02077",
     "section": "1B",
     "prompt": "¿Como se hará la modificación de los estatutos de una sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "estatutos_sociales",
+        "start": 37,
+        "end": 46
+      },
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 54,
+        "end": 90
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7853,6 +9675,18 @@
     "code": "1B02078",
     "section": "1B",
     "prompt": "¿Cómo puede realizarse el aumento de capital social de una sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "capital_social",
+        "start": 37,
+        "end": 51
+      },
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 59,
+        "end": 95
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7878,6 +9712,13 @@
     "code": "1B02079",
     "section": "1B",
     "prompt": "¿Cuándo pueden transmitirse las participaciones de la sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 54,
+        "end": 90
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7903,6 +9744,18 @@
     "code": "1B02080",
     "section": "1B",
     "prompt": "¿Cómo se realizará la distribución de dividendos en una sociedad de responsabilidad limitada, salvo disposición contraria de los estatutos?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 56,
+        "end": 92
+      },
+      {
+        "term": "estatutos_sociales",
+        "start": 129,
+        "end": 138
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7928,6 +9781,13 @@
     "code": "1B02081",
     "section": "1B",
     "prompt": "¿Cuál es el principal efecto que se produce después de la disolución de una sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 76,
+        "end": 112
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7953,6 +9813,13 @@
     "code": "1B02082",
     "section": "1B",
     "prompt": "En una sociedad de responsabilidad limitada:",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 7,
+        "end": 43
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7978,6 +9845,13 @@
     "code": "1B02083",
     "section": "1B",
     "prompt": "Señale qué causa de las citadas a continuación puede ser alegada para la disolución de una sociedad de responsabilidad limitada:",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 91,
+        "end": 127
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8003,6 +9877,18 @@
     "code": "1B02085",
     "section": "1B",
     "prompt": "¿Qué responsabilidad tendrán los socios de una sociedad de responsabilidad limitada cuya cifra de capital social inferior a 3.000 euros, si la sociedad es liquidada y su patrimonio no alcanza para atender al pago de todas sus obligaciones?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 47,
+        "end": 83
+      },
+      {
+        "term": "capital_social",
+        "start": 98,
+        "end": 112
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8028,6 +9914,18 @@
     "code": "1B02086",
     "section": "1B",
     "prompt": "¿Qué sucede con una sociedad de responsabilidad limitada que al constituirse no alcance un capital social de 3.000 euros?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 20,
+        "end": 56
+      },
+      {
+        "term": "capital_social",
+        "start": 91,
+        "end": 105
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8053,6 +9951,18 @@
     "code": "1B02088",
     "section": "1B",
     "prompt": "La sociedad de responsabilidad limitada cuyo capital social no alcanza la cifra de 3.000 euros deberá:",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 3,
+        "end": 39
+      },
+      {
+        "term": "capital_social",
+        "start": 45,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8078,6 +9988,18 @@
     "code": "1B02090",
     "section": "1B",
     "prompt": "¿Pueden constituirse sociedades de responsabilidad limitada con un capital social inferior a 3.000 euros?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 21,
+        "end": 59
+      },
+      {
+        "term": "capital_social",
+        "start": 67,
+        "end": 81
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8103,6 +10025,13 @@
     "code": "1B02091",
     "section": "1B",
     "prompt": "La sociedad cooperativa se constituye mediante:",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 3,
+        "end": 23
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8128,6 +10057,13 @@
     "code": "1B02092",
     "section": "1B",
     "prompt": "¿Qué es la Asamblea General de una cooperativa?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 35,
+        "end": 46
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8153,6 +10089,13 @@
     "code": "1B02093",
     "section": "1B",
     "prompt": "¿Cuáles son los órganos de una sociedad cooperativa?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 31,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8178,6 +10121,13 @@
     "code": "1B02094",
     "section": "1B",
     "prompt": "¿Qué número mínimo de personas debe formar el Consejo Rector de una cooperativa integrada por diez socios?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 68,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8203,6 +10153,13 @@
     "code": "1B02095",
     "section": "1B",
     "prompt": "¿Quién compondrá el órgano de gobierno, gestión y representación de la cooperativa?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 71,
+        "end": 82
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8228,6 +10185,13 @@
     "code": "1B02096",
     "section": "1B",
     "prompt": "¿Cuál es la finalidad del Comité de Recursos en una cooperativa de primer grado?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 52,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8253,6 +10217,18 @@
     "code": "1B02097",
     "section": "1B",
     "prompt": "¿Cuál es el importe mínimo de capital social que impone la ley para las cooperativas?",
+    "promptTerms": [
+      {
+        "term": "capital_social",
+        "start": 30,
+        "end": 44
+      },
+      {
+        "term": "sociedad_cooperativa",
+        "start": 72,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8278,6 +10254,13 @@
     "code": "1B02098",
     "section": "1B",
     "prompt": "¿Qué número de interventores titulares debe tener una cooperativa?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 54,
+        "end": 65
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8303,6 +10286,13 @@
     "code": "1B02099",
     "section": "1B",
     "prompt": "¿Cómo deberán constituirse las cooperativas de segundo grado?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 31,
+        "end": 43
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8328,6 +10318,13 @@
     "code": "1B02100",
     "section": "1B",
     "prompt": "¿Qué características concurren en las agrupaciones de interés económico?",
+    "promptTerms": [
+      {
+        "term": "agrupacion_interes_economico",
+        "start": 38,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8353,6 +10350,18 @@
     "code": "1B02101",
     "section": "1B",
     "prompt": "¿Qué deberá constar, entre otras menciones, en los estatutos de una sociedad cooperativa?",
+    "promptTerms": [
+      {
+        "term": "estatutos_sociales",
+        "start": 51,
+        "end": 60
+      },
+      {
+        "term": "sociedad_cooperativa",
+        "start": 68,
+        "end": 88
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8379,6 +10388,13 @@
     "code": "1B02102",
     "section": "1B",
     "prompt": "¿Quién puede ser socio de una cooperativa de transportistas?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 30,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8404,6 +10420,13 @@
     "code": "1B02103",
     "section": "1B",
     "prompt": "¿Qué tipo de relación tienen los socios trabajadores con la cooperativa de trabajo asociado a la que pertenecen?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 60,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8429,6 +10452,13 @@
     "code": "1B02104",
     "section": "1B",
     "prompt": "Los socios trabajadores de una cooperativa de trabajo asociado:",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 31,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8454,6 +10484,13 @@
     "code": "1B02105",
     "section": "1B",
     "prompt": "¿A quién corresponderá la representación y gestión de una sociedad cooperativa?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 58,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8479,6 +10516,13 @@
     "code": "1B02106",
     "section": "1B",
     "prompt": "¿Cuántos socios deben integrar, al menos, las sociedades cooperativas de primer grado, como norma general?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 57,
+        "end": 69
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8504,6 +10548,18 @@
     "code": "1B02107",
     "section": "1B",
     "prompt": "¿En la escritura pública de constitución de una sociedad cooperativa debe constar la identificación de las personas que, una vez inscrita la sociedad, han de ocupar los cargos del primer Consejo Rector?",
+    "promptTerms": [
+      {
+        "term": "escritura_constitucion",
+        "start": 7,
+        "end": 24
+      },
+      {
+        "term": "sociedad_cooperativa",
+        "start": 48,
+        "end": 68
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8529,6 +10585,13 @@
     "code": "1B02108",
     "section": "1B",
     "prompt": "¿Quiénes pueden ser socios trabajadores de una cooperativa de trabajo asociado?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 47,
+        "end": 58
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8555,6 +10618,13 @@
     "code": "1B02109",
     "section": "1B",
     "prompt": "Los miembros del Consejo Rector de una sociedad cooperativa serán elegidos por un período de entre:",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 39,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8580,6 +10650,23 @@
     "code": "1B02110",
     "section": "1B",
     "prompt": "¿En qué plazo se deben formular las cuentas anuales obligatorias por los administradores de una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 36,
+        "end": 51
+      },
+      {
+        "term": "administrador_sociedad",
+        "start": 73,
+        "end": 88
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 96,
+        "end": 112
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8605,6 +10692,18 @@
     "code": "1B02111",
     "section": "1B",
     "prompt": "¿En qué plazo se debe formular la cuenta de pérdidas y ganancias de una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "cuenta_perdidas_ganancias",
+        "start": 34,
+        "end": 64
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 72,
+        "end": 88
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8630,6 +10729,13 @@
     "code": "1B02112",
     "section": "1B",
     "prompt": "¿Quién debe firmar las cuentas anuales de una sociedad?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 23,
+        "end": 38
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8655,6 +10761,13 @@
     "code": "1B02113",
     "section": "1B",
     "prompt": "¿A qué órgano corresponde en una cooperativa la supervisión de sus directivos?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 33,
+        "end": 44
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8680,6 +10793,13 @@
     "code": "1B02114",
     "section": "1B",
     "prompt": "¿A quién corresponde la administración de la sociedad colectiva?",
+    "promptTerms": [
+      {
+        "term": "sociedad_colectiva",
+        "start": 45,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8705,6 +10825,18 @@
     "code": "1B02115",
     "section": "1B",
     "prompt": "¿A quién obligan los acuerdos adoptados por la junta general de una sociedad de capital?",
+    "promptTerms": [
+      {
+        "term": "junta_general",
+        "start": 47,
+        "end": 60
+      },
+      {
+        "term": "sociedad_capital",
+        "start": 68,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8730,6 +10862,18 @@
     "code": "1B02116",
     "section": "1B",
     "prompt": "¿Cada cuánto tiempo debe reunirse el consejo de administración de una sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "consejo_administracion",
+        "start": 37,
+        "end": 62
+      },
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 70,
+        "end": 106
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8755,6 +10899,18 @@
     "code": "1B02117",
     "section": "1B",
     "prompt": "¿Cómo adquiere personalidad jurídica una cooperativa?",
+    "promptTerms": [
+      {
+        "term": "personalidad_juridica",
+        "start": 15,
+        "end": 36
+      },
+      {
+        "term": "sociedad_cooperativa",
+        "start": 41,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8781,6 +10937,18 @@
     "code": "1B02118",
     "section": "1B",
     "prompt": "¿Cómo participan los socios industriales en el beneficio de una sociedad colectiva cuando no se ha dispuesto nada en el contrato de constitución?",
+    "promptTerms": [
+      {
+        "term": "socio_industrial",
+        "start": 21,
+        "end": 40
+      },
+      {
+        "term": "sociedad_colectiva",
+        "start": 64,
+        "end": 82
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8806,6 +10974,18 @@
     "code": "1B02119",
     "section": "1B",
     "prompt": "¿Cómo participan los socios industriales en las pérdidas de una sociedad colectiva?",
+    "promptTerms": [
+      {
+        "term": "socio_industrial",
+        "start": 21,
+        "end": 40
+      },
+      {
+        "term": "sociedad_colectiva",
+        "start": 64,
+        "end": 82
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8831,6 +11011,13 @@
     "code": "1B02120",
     "section": "1B",
     "prompt": "¿Cómo puede constituirse una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 29,
+        "end": 45
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8857,6 +11044,13 @@
     "code": "1B02122",
     "section": "1B",
     "prompt": "¿Cómo responde el socio colectivo de las pérdidas de una sociedad en comandita?",
+    "promptTerms": [
+      {
+        "term": "sociedad_comanditaria",
+        "start": 57,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8882,6 +11076,13 @@
     "code": "1B02123",
     "section": "1B",
     "prompt": "¿Cómo responden los socios de una agrupación de interés económico por las deudas de ésta?",
+    "promptTerms": [
+      {
+        "term": "agrupacion_interes_economico",
+        "start": 34,
+        "end": 65
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8907,6 +11108,13 @@
     "code": "1B02124",
     "section": "1B",
     "prompt": "¿Cómo se adoptan, normalmente, los acuerdos sobre asuntos ordinarios en las juntas generales de una sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 100,
+        "end": 136
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8932,6 +11140,13 @@
     "code": "1B02125",
     "section": "1B",
     "prompt": "¿Cómo se clasifican las cooperativas?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 24,
+        "end": 36
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8958,6 +11173,18 @@
     "code": "1B02126",
     "section": "1B",
     "prompt": "¿Cómo se forma la razón social de una sociedad comanditaria?",
+    "promptTerms": [
+      {
+        "term": "razon_social",
+        "start": 18,
+        "end": 30
+      },
+      {
+        "term": "sociedad_comanditaria",
+        "start": 38,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8983,6 +11210,18 @@
     "code": "1B02127",
     "section": "1B",
     "prompt": "¿Cómo se hace el nombramiento de los administradores de una sociedad de capital?",
+    "promptTerms": [
+      {
+        "term": "administrador_sociedad",
+        "start": 37,
+        "end": 52
+      },
+      {
+        "term": "sociedad_capital",
+        "start": 60,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9008,6 +11247,18 @@
     "code": "1B02128",
     "section": "1B",
     "prompt": "¿Cómo se puede ejecutar la reducción del capital social de una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "capital_social",
+        "start": 41,
+        "end": 55
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 63,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9034,6 +11285,13 @@
     "code": "1B02129",
     "section": "1B",
     "prompt": "¿Cómo son las aportaciones al capital de una cooperativa?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 45,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9059,6 +11317,13 @@
     "code": "1B02130",
     "section": "1B",
     "prompt": "¿Cuál de las siguientes afirmaciones, referida a las obligaciones emitidas por una sociedad anónima, es cierta?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 83,
+        "end": 99
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9084,6 +11349,13 @@
     "code": "1B02131",
     "section": "1B",
     "prompt": "¿Cuál de las siguientes es causa legal de disolución de una sociedad colectiva?",
+    "promptTerms": [
+      {
+        "term": "sociedad_colectiva",
+        "start": 60,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9110,6 +11382,13 @@
     "code": "1B02132",
     "section": "1B",
     "prompt": "¿Cuál de las siguientes es una competencia de la Asamblea General de una cooperativa?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 73,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9135,6 +11414,13 @@
     "code": "1B02133",
     "section": "1B",
     "prompt": "¿Cuál de los siguientes no es un libro que deban llevar las cooperativas?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 60,
+        "end": 72
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9160,6 +11446,18 @@
     "code": "1B02134",
     "section": "1B",
     "prompt": "¿Cuál es, como regla general, el capital social máximo que puede tener un socio en una cooperativa de segundo grado?",
+    "promptTerms": [
+      {
+        "term": "capital_social",
+        "start": 33,
+        "end": 47
+      },
+      {
+        "term": "sociedad_cooperativa",
+        "start": 87,
+        "end": 115
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9185,6 +11483,13 @@
     "code": "1B02135",
     "section": "1B",
     "prompt": "¿Cuál es la duración de una sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 28,
+        "end": 64
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9210,6 +11515,13 @@
     "code": "1B02136",
     "section": "1B",
     "prompt": "¿Cuáles se consideran asambleas generales ordinarias en el ámbito de una cooperativa?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 73,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9235,6 +11547,18 @@
     "code": "1B02137",
     "section": "1B",
     "prompt": "¿Cuándo adquiere personalidad jurídica una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "personalidad_juridica",
+        "start": 17,
+        "end": 38
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 43,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9260,6 +11584,13 @@
     "code": "1B02138",
     "section": "1B",
     "prompt": "¿Cuándo puede un socio comanditario examinar la situación de la administración social?",
+    "promptTerms": [
+      {
+        "term": "socio_comanditario",
+        "start": 17,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9285,6 +11616,13 @@
     "code": "1B02139",
     "section": "1B",
     "prompt": "¿Cuántos socios deben integrar, al menos, las sociedades cooperativas de segundo grado, como norma general?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 57,
+        "end": 69
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9310,6 +11648,13 @@
     "code": "1B02140",
     "section": "1B",
     "prompt": "¿De qué clase son las acciones de una sociedad anónima laboral?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 38,
+        "end": 54
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9336,6 +11681,18 @@
     "code": "1B02141",
     "section": "1B",
     "prompt": "¿De qué modo responde el administrador de una sociedad comanditaria por acciones por las deudas sociales?",
+    "promptTerms": [
+      {
+        "term": "administrador_sociedad",
+        "start": 25,
+        "end": 38
+      },
+      {
+        "term": "sociedad_comanditaria",
+        "start": 46,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9361,6 +11718,13 @@
     "code": "1B02142",
     "section": "1B",
     "prompt": "¿De qué tipo de recursos puede disponer una cooperativa para su funcionamiento?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 44,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9386,6 +11750,13 @@
     "code": "1B02143",
     "section": "1B",
     "prompt": "Dejando a salvo las excepciones, ¿las cooperativas pueden realizar actividades cooperativizadas con terceros no socios?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 38,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9411,6 +11782,13 @@
     "code": "1B02144",
     "section": "1B",
     "prompt": "¿Dónde puede tener su domicilio una cooperativa?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 36,
+        "end": 47
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9437,6 +11815,13 @@
     "code": "1B02145",
     "section": "1B",
     "prompt": "¿Dónde puede tener su domicilio una sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 36,
+        "end": 72
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9462,6 +11847,13 @@
     "code": "1B02146",
     "section": "1B",
     "prompt": "¿En qué circunstancias es posible la baja voluntaria de un socio en una cooperativa?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 72,
+        "end": 83
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9487,6 +11879,13 @@
     "code": "1B02147",
     "section": "1B",
     "prompt": "¿En qué consiste la aportación de los socios de una sociedad colectiva?",
+    "promptTerms": [
+      {
+        "term": "sociedad_colectiva",
+        "start": 52,
+        "end": 70
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9512,6 +11911,18 @@
     "code": "1B02148",
     "section": "1B",
     "prompt": "¿En qué momento adquiere personalidad jurídica una sociedad laboral?",
+    "promptTerms": [
+      {
+        "term": "personalidad_juridica",
+        "start": 25,
+        "end": 46
+      },
+      {
+        "term": "sociedad_laboral",
+        "start": 51,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9537,6 +11948,18 @@
     "code": "1B02149",
     "section": "1B",
     "prompt": "¿En qué plazo se debe celebrar la junta general de las sociedades de responsabilidad limitada a fin de aprobar las cuentas del ejercicio anterior?",
+    "promptTerms": [
+      {
+        "term": "junta_general",
+        "start": 34,
+        "end": 47
+      },
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 55,
+        "end": 93
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9562,6 +11985,13 @@
     "code": "1B02150",
     "section": "1B",
     "prompt": "¿En qué situación queda el accionista que incurre en mora en el pago de los desembolsos pendientes por suscripción de acciones?",
+    "promptTerms": [
+      {
+        "term": "mora",
+        "start": 53,
+        "end": 57
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9587,6 +12017,13 @@
     "code": "1B02151",
     "section": "1B",
     "prompt": "¿En qué sociedades de capital debe figurar la identidad de los socios colectivos?",
+    "promptTerms": [
+      {
+        "term": "sociedad_capital",
+        "start": 8,
+        "end": 29
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9612,6 +12049,13 @@
     "code": "1B02152",
     "section": "1B",
     "prompt": "¿En qué sociedades de capital existirá un consejero delegado?",
+    "promptTerms": [
+      {
+        "term": "sociedad_capital",
+        "start": 8,
+        "end": 29
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9637,6 +12081,13 @@
     "code": "1B02153",
     "section": "1B",
     "prompt": "¿Es legal que los estatutos de una sociedad prevean derechos económicos especiales para los fundadores?",
+    "promptTerms": [
+      {
+        "term": "estatutos_sociales",
+        "start": 18,
+        "end": 27
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9662,6 +12113,13 @@
     "code": "1B02154",
     "section": "1B",
     "prompt": "¿Es posible ejecutar una rescisión parcial del contrato de sociedad colectiva que tenga efectos únicamente frente a alguno de los socios?",
+    "promptTerms": [
+      {
+        "term": "sociedad_colectiva",
+        "start": 59,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9687,6 +12145,13 @@
     "code": "1B02155",
     "section": "1B",
     "prompt": "¿Hasta dónde alcanza la responsabilidad de los socios de una cooperativa por las deudas sociales?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 61,
+        "end": 72
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9712,6 +12177,13 @@
     "code": "1B02156",
     "section": "1B",
     "prompt": "¿La disolución de una cooperativa puede ser acordada libremente por alguno de sus órganos?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 22,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9737,6 +12209,13 @@
     "code": "1B02157",
     "section": "1B",
     "prompt": "¿La agrupación de interés económico necesita inscripción en algún registro?",
+    "promptTerms": [
+      {
+        "term": "agrupacion_interes_economico",
+        "start": 4,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9762,6 +12241,13 @@
     "code": "1B02158",
     "section": "1B",
     "prompt": "¿Las aportaciones de los socios a una cooperativa son remuneradas?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 38,
+        "end": 49
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9787,6 +12273,13 @@
     "code": "1B02159",
     "section": "1B",
     "prompt": "¿Las sociedades de capital pueden adquirir sus propias acciones o participaciones sociales?",
+    "promptTerms": [
+      {
+        "term": "sociedad_capital",
+        "start": 5,
+        "end": 26
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9812,6 +12305,13 @@
     "code": "1B02160",
     "section": "1B",
     "prompt": "¿Las sociedades de capital pueden ser unipersonales?",
+    "promptTerms": [
+      {
+        "term": "sociedad_capital",
+        "start": 5,
+        "end": 26
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9837,6 +12337,18 @@
     "code": "1B02161",
     "section": "1B",
     "prompt": "¿Los menores de edad pueden ser administradores de una sociedad de capital?",
+    "promptTerms": [
+      {
+        "term": "administrador_sociedad",
+        "start": 32,
+        "end": 47
+      },
+      {
+        "term": "sociedad_capital",
+        "start": 55,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9862,6 +12374,13 @@
     "code": "1B02162",
     "section": "1B",
     "prompt": "¿Los socios de una cooperativa tienen obligación de aceptar los cargos para los que sean elegidos?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 19,
+        "end": 30
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9887,6 +12406,18 @@
     "code": "1B02163",
     "section": "1B",
     "prompt": "¿Para qué plazo son nombrados los administradores de una sociedad de capital?",
+    "promptTerms": [
+      {
+        "term": "administrador_sociedad",
+        "start": 34,
+        "end": 49
+      },
+      {
+        "term": "sociedad_capital",
+        "start": 57,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9913,6 +12444,18 @@
     "code": "1B02165",
     "section": "1B",
     "prompt": "¿Puede existir en una cooperativa la figura del administrador único?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 22,
+        "end": 33
+      },
+      {
+        "term": "administrador_sociedad",
+        "start": 48,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9938,6 +12481,13 @@
     "code": "1B02166",
     "section": "1B",
     "prompt": "¿Puede haber sociedades unipersonales que hayan sido constituidas por varios socios?",
+    "promptTerms": [
+      {
+        "term": "sociedad_unipersonal",
+        "start": 13,
+        "end": 37
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9963,6 +12513,13 @@
     "code": "1B02167",
     "section": "1B",
     "prompt": "¿Puede ser sancionado un socio por la cooperativa a la que pertenece?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 38,
+        "end": 49
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9988,6 +12545,13 @@
     "code": "1B02168",
     "section": "1B",
     "prompt": "¿Puede tener página web corporativa cualquier sociedad de capital?",
+    "promptTerms": [
+      {
+        "term": "sociedad_capital",
+        "start": 46,
+        "end": 65
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10013,6 +12577,13 @@
     "code": "1B02169",
     "section": "1B",
     "prompt": "¿Puede transmitir un socio las aportaciones hechas a su cooperativa?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 56,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10038,6 +12609,18 @@
     "code": "1B02170",
     "section": "1B",
     "prompt": "¿Pueden cobrar los administradores de una sociedad de responsabilidad limitada por el desempeño de su cargo?",
+    "promptTerms": [
+      {
+        "term": "administrador_sociedad",
+        "start": 19,
+        "end": 34
+      },
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 42,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10063,6 +12646,13 @@
     "code": "1B02172",
     "section": "1B",
     "prompt": "¿Qué actividad puede desarrollar una cooperativa?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 37,
+        "end": 48
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10088,6 +12678,13 @@
     "code": "1B02173",
     "section": "1B",
     "prompt": "¿Qué afirmación de las siguientes, referida a una cooperativa de transportistas, es correcta?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 50,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10114,6 +12711,13 @@
     "code": "1B02174",
     "section": "1B",
     "prompt": "¿Qué afirmación, referida a la disolución de una sociedad colectiva, es correcta?",
+    "promptTerms": [
+      {
+        "term": "sociedad_colectiva",
+        "start": 49,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10139,6 +12743,13 @@
     "code": "1B02175",
     "section": "1B",
     "prompt": "¿Qué afirmación, referida a las aportaciones adicionales a la mínima necesaria para ser socio de una cooperativa, es correcta?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 101,
+        "end": 112
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10164,6 +12775,18 @@
     "code": "1B02176",
     "section": "1B",
     "prompt": "¿Qué afirmación, referida a la razón social de una sociedad colectiva, es correcta?",
+    "promptTerms": [
+      {
+        "term": "razon_social",
+        "start": 31,
+        "end": 43
+      },
+      {
+        "term": "sociedad_colectiva",
+        "start": 51,
+        "end": 69
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10190,6 +12813,13 @@
     "code": "1B02177",
     "section": "1B",
     "prompt": "¿Qué aportaciones puede hacer cada socio a una cooperativa, como máximo?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 47,
+        "end": 58
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10215,6 +12845,13 @@
     "code": "1B02178",
     "section": "1B",
     "prompt": "¿Qué carácter pueden tener los socios de una sociedad colectiva?",
+    "promptTerms": [
+      {
+        "term": "sociedad_colectiva",
+        "start": 45,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10241,6 +12878,23 @@
     "code": "1B02180",
     "section": "1B",
     "prompt": "¿Qué consecuencias tiene la falta de depósito de las cuentas anuales de una sociedad anónima en el Registro Mercantil?",
+    "promptTerms": [
+      {
+        "term": "cuentas_anuales",
+        "start": 53,
+        "end": 68
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 76,
+        "end": 92
+      },
+      {
+        "term": "registro_mercantil",
+        "start": 99,
+        "end": 117
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10266,6 +12920,13 @@
     "code": "1B02181",
     "section": "1B",
     "prompt": "¿Qué consecuencias tiene la utilización de la firma social de una sociedad colectiva por parte de uno de los socios para hacer negocios por cuenta propia?",
+    "promptTerms": [
+      {
+        "term": "sociedad_colectiva",
+        "start": 66,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10291,6 +12952,18 @@
     "code": "1B02182",
     "section": "1B",
     "prompt": "¿Qué datos figurarán en la escritura de constitución de una sociedad colectiva?",
+    "promptTerms": [
+      {
+        "term": "escritura_constitucion",
+        "start": 27,
+        "end": 52
+      },
+      {
+        "term": "sociedad_colectiva",
+        "start": 60,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10316,6 +12989,18 @@
     "code": "1B02183",
     "section": "1B",
     "prompt": "¿Qué debe figurar en los estatutos de una sociedad de capital?",
+    "promptTerms": [
+      {
+        "term": "estatutos_sociales",
+        "start": 25,
+        "end": 34
+      },
+      {
+        "term": "sociedad_capital",
+        "start": 42,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10342,6 +13027,13 @@
     "code": "1B02184",
     "section": "1B",
     "prompt": "¿Qué destino se da a los libros de una sociedad anónima liquidada?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 39,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10367,6 +13059,18 @@
     "code": "1B02185",
     "section": "1B",
     "prompt": "¿Qué documentos debe depositar anualmente una sociedad de capital en el Registro Mercantil?",
+    "promptTerms": [
+      {
+        "term": "sociedad_capital",
+        "start": 46,
+        "end": 65
+      },
+      {
+        "term": "registro_mercantil",
+        "start": 72,
+        "end": 90
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10417,6 +13121,18 @@
     "code": "1B02187",
     "section": "1B",
     "prompt": "¿Qué finalidad tiene la reducción del capital social de una sociedad anónima en caso de que haya incurrido en pérdidas?",
+    "promptTerms": [
+      {
+        "term": "capital_social",
+        "start": 38,
+        "end": 52
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 60,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10443,6 +13159,13 @@
     "code": "1B02188",
     "section": "1B",
     "prompt": "¿Qué indicación figurará en la denominación de una sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 51,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10469,6 +13192,13 @@
     "code": "1B02189",
     "section": "1B",
     "prompt": "¿Qué indicación figurará en la denominación de una sociedad laboral?",
+    "promptTerms": [
+      {
+        "term": "sociedad_laboral",
+        "start": 51,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10495,6 +13225,18 @@
     "code": "1B02190",
     "section": "1B",
     "prompt": "¿Qué mención debe constar en la escritura de constitución de una cooperativa?",
+    "promptTerms": [
+      {
+        "term": "escritura_constitucion",
+        "start": 32,
+        "end": 57
+      },
+      {
+        "term": "sociedad_cooperativa",
+        "start": 65,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10520,6 +13262,18 @@
     "code": "1B02191",
     "section": "1B",
     "prompt": "¿Qué menciones debe contener la escritura de constitución de una sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "escritura_constitucion",
+        "start": 32,
+        "end": 57
+      },
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 65,
+        "end": 101
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10546,6 +13300,13 @@
     "code": "1B02192",
     "section": "1B",
     "prompt": "¿Qué naturaleza jurídica tienen los beneficios que obtenga una agrupación de interés económico?",
+    "promptTerms": [
+      {
+        "term": "agrupacion_interes_economico",
+        "start": 63,
+        "end": 94
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10571,6 +13332,13 @@
     "code": "1B02193",
     "section": "1B",
     "prompt": "¿Qué normativa se aplica a las agrupaciones de interés económico?",
+    "promptTerms": [
+      {
+        "term": "agrupacion_interes_economico",
+        "start": 31,
+        "end": 64
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10672,6 +13440,13 @@
     "code": "1B02197",
     "section": "1B",
     "prompt": "¿Qué sociedades deben elaborar un informe de gestión anual?",
+    "promptTerms": [
+      {
+        "term": "informe_gestion",
+        "start": 34,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10722,6 +13497,13 @@
     "code": "1B02199",
     "section": "1B",
     "prompt": "¿Qué son los denominados \"socios de trabajo\" de una cooperativa?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 52,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10747,6 +13529,13 @@
     "code": "1B02200",
     "section": "1B",
     "prompt": "¿Qué sucede al cumplimiento del término prefijado para una sociedad colectiva?",
+    "promptTerms": [
+      {
+        "term": "sociedad_colectiva",
+        "start": 59,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10772,6 +13561,13 @@
     "code": "1B02201",
     "section": "1B",
     "prompt": "¿Qué sucede con la apertura del período de liquidación de una sociedad de capital?",
+    "promptTerms": [
+      {
+        "term": "sociedad_capital",
+        "start": 62,
+        "end": 81
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10798,6 +13594,13 @@
     "code": "1B02202",
     "section": "1B",
     "prompt": "¿Qué sucede cuando una cooperativa incurre en pérdidas?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 23,
+        "end": 34
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10823,6 +13626,18 @@
     "code": "1B02203",
     "section": "1B",
     "prompt": "¿Qué sucede si los socios no administradores de una sociedad colectiva contraen algún compromiso con terceros contraviniendo la decisión de los administradores?",
+    "promptTerms": [
+      {
+        "term": "administrador_sociedad",
+        "start": 29,
+        "end": 44
+      },
+      {
+        "term": "sociedad_colectiva",
+        "start": 52,
+        "end": 70
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10848,6 +13663,13 @@
     "code": "1B02204",
     "section": "1B",
     "prompt": "¿Qué sucede si una sociedad anónima suscribe sus propias acciones?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 19,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10898,6 +13720,13 @@
     "code": "1B02206",
     "section": "1B",
     "prompt": "¿Quién acuerda la emisión de obligaciones en una sociedad de responsabilidad limitada, como norma general?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 49,
+        "end": 85
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10923,6 +13752,13 @@
     "code": "1B02207",
     "section": "1B",
     "prompt": "¿Quién debe firmar el informe de gestión de una sociedad?",
+    "promptTerms": [
+      {
+        "term": "informe_gestion",
+        "start": 22,
+        "end": 40
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10948,6 +13784,13 @@
     "code": "1B02208",
     "section": "1B",
     "prompt": "¿Quién legaliza los libros de una cooperativa?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 34,
+        "end": 45
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10998,6 +13841,13 @@
     "code": "1B02210",
     "section": "1B",
     "prompt": "Una cooperativa está obligada a auditar sus cuentas:",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 4,
+        "end": 15
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11023,6 +13873,18 @@
     "code": "1B02211",
     "section": "1B",
     "prompt": "¿Quién otorga la escritura pública de emisión de obligaciones de una sociedad de capital?",
+    "promptTerms": [
+      {
+        "term": "escritura_constitucion",
+        "start": 17,
+        "end": 34
+      },
+      {
+        "term": "sociedad_capital",
+        "start": 69,
+        "end": 88
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11048,6 +13910,13 @@
     "code": "1B02212",
     "section": "1B",
     "prompt": "¿Quién puede administrar una sociedad comanditaria?",
+    "promptTerms": [
+      {
+        "term": "sociedad_comanditaria",
+        "start": 29,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11073,6 +13942,13 @@
     "code": "1B02213",
     "section": "1B",
     "prompt": "¿Quién puede impugnar los acuerdos del consejo de administración?",
+    "promptTerms": [
+      {
+        "term": "consejo_administracion",
+        "start": 39,
+        "end": 64
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11098,6 +13974,13 @@
     "code": "1B02214",
     "section": "1B",
     "prompt": "¿Quién puede instar la convocatoria de una Asamblea General extraordinaria en el ámbito de una cooperativa?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 95,
+        "end": 106
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11123,6 +14006,13 @@
     "code": "1B02215",
     "section": "1B",
     "prompt": "¿Quién puede ser interventor de una cooperativa?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 36,
+        "end": 47
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11148,6 +14038,13 @@
     "code": "1B02216",
     "section": "1B",
     "prompt": "¿Quién puede ser socio de una cooperativa?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 30,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11173,6 +14070,13 @@
     "code": "1B02217",
     "section": "1B",
     "prompt": "¿Quién tiene preferencia en la adquisición de las acciones de una sociedad laboral en caso de transmisión inter vivos?",
+    "promptTerms": [
+      {
+        "term": "sociedad_laboral",
+        "start": 66,
+        "end": 82
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11198,6 +14102,13 @@
     "code": "1B02218",
     "section": "1B",
     "prompt": "¿Tienen los socios de una sociedad de responsabilidad limitada derecho a separarse de la sociedad?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 26,
+        "end": 62
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11224,6 +14135,13 @@
     "code": "1B02219",
     "section": "1B",
     "prompt": "¿Una cooperativa de trabajo asociado puede tener trabajadores por cuenta ajena?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 5,
+        "end": 16
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11249,6 +14167,18 @@
     "code": "1B02220",
     "section": "1B",
     "prompt": "El administrador de una sociedad comanditaria por acciones:",
+    "promptTerms": [
+      {
+        "term": "administrador_sociedad",
+        "start": 3,
+        "end": 16
+      },
+      {
+        "term": "sociedad_comanditaria",
+        "start": 24,
+        "end": 45
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11274,6 +14204,13 @@
     "code": "1B02221",
     "section": "1B",
     "prompt": "Si un socio causa baja en una cooperativa, ¿qué destino tienen sus aportaciones?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 30,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11324,6 +14261,18 @@
     "code": "1B02223",
     "section": "1B",
     "prompt": "El aumento de capital social de una sociedad de responsabilidad limitada se efectuará:",
+    "promptTerms": [
+      {
+        "term": "capital_social",
+        "start": 14,
+        "end": 28
+      },
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 36,
+        "end": 72
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11349,6 +14298,18 @@
     "code": "1B02227",
     "section": "1B",
     "prompt": "El capital social mínimo de una cooperativa:",
+    "promptTerms": [
+      {
+        "term": "capital_social",
+        "start": 3,
+        "end": 17
+      },
+      {
+        "term": "sociedad_cooperativa",
+        "start": 32,
+        "end": 43
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11374,6 +14335,13 @@
     "code": "1B02228",
     "section": "1B",
     "prompt": "El Comité de Recursos de una cooperativa es:",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 29,
+        "end": 40
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11399,6 +14367,18 @@
     "code": "1B02229",
     "section": "1B",
     "prompt": "El consejo de administración de una sociedad de responsabilidad limitada estará formado por:",
+    "promptTerms": [
+      {
+        "term": "consejo_administracion",
+        "start": 3,
+        "end": 28
+      },
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 36,
+        "end": 72
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11424,6 +14404,13 @@
     "code": "1B02232",
     "section": "1B",
     "prompt": "En las cooperativas de segundo grado pueden integrarse:",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 7,
+        "end": 19
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11475,6 +14462,18 @@
     "code": "1B02234",
     "section": "1B",
     "prompt": "En una sociedad anónima, el deber de lealtad de los administradores hacia la sociedad que administran no les exige:",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 7,
+        "end": 23
+      },
+      {
+        "term": "administrador_sociedad",
+        "start": 52,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11500,6 +14499,13 @@
     "code": "1B02235",
     "section": "1B",
     "prompt": "En una sociedad anónima:",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 7,
+        "end": 23
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11525,6 +14531,13 @@
     "code": "1B02236",
     "section": "1B",
     "prompt": "En una sociedad colectiva, la facultad de administrar otorgada a alguno de los socios:",
+    "promptTerms": [
+      {
+        "term": "sociedad_colectiva",
+        "start": 7,
+        "end": 25
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11550,6 +14563,13 @@
     "code": "1B02237",
     "section": "1B",
     "prompt": "Entre las causas de disolución de una sociedad de capital se encuentra:",
+    "promptTerms": [
+      {
+        "term": "sociedad_capital",
+        "start": 38,
+        "end": 57
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11575,6 +14595,18 @@
     "code": "1B02238",
     "section": "1B",
     "prompt": "Es competencia de la junta general de una sociedad anónima, prevista en la ley:",
+    "promptTerms": [
+      {
+        "term": "junta_general",
+        "start": 21,
+        "end": 34
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 42,
+        "end": 58
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11601,6 +14633,13 @@
     "code": "1B02239",
     "section": "1B",
     "prompt": "Es un derecho de los socios de una sociedad anónima:",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 35,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11627,6 +14666,13 @@
     "code": "1B02240",
     "section": "1B",
     "prompt": "La adquisición de personalidad jurídica supone para una sociedad mercantil:",
+    "promptTerms": [
+      {
+        "term": "personalidad_juridica",
+        "start": 18,
+        "end": 39
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11654,6 +14700,18 @@
     "code": "1B02241",
     "section": "1B",
     "prompt": "La declaración de concurso de una sociedad anónima:",
+    "promptTerms": [
+      {
+        "term": "concurso_acreedores",
+        "start": 3,
+        "end": 26
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 34,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11679,6 +14737,13 @@
     "code": "1B02242",
     "section": "1B",
     "prompt": "La delegación permanente de facultades por parte del consejo de administración de una sociedad requiere:",
+    "promptTerms": [
+      {
+        "term": "consejo_administracion",
+        "start": 53,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11704,6 +14769,13 @@
     "code": "1B02243",
     "section": "1B",
     "prompt": "La finalidad de una agrupación de interés económico es:",
+    "promptTerms": [
+      {
+        "term": "agrupacion_interes_economico",
+        "start": 20,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11779,6 +14851,13 @@
     "code": "1B02248",
     "section": "1B",
     "prompt": "Las obligaciones emitidas por una sociedad de capital estarán representadas mediante:",
+    "promptTerms": [
+      {
+        "term": "sociedad_capital",
+        "start": 34,
+        "end": 53
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11804,6 +14883,13 @@
     "code": "1B02250",
     "section": "1B",
     "prompt": "Las sociedades de capital deben llevar un libro registro:",
+    "promptTerms": [
+      {
+        "term": "sociedad_capital",
+        "start": 4,
+        "end": 25
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11830,6 +14916,18 @@
     "code": "1B02251",
     "section": "1B",
     "prompt": "Los administradores de una sociedad anónima:",
+    "promptTerms": [
+      {
+        "term": "administrador_sociedad",
+        "start": 4,
+        "end": 19
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 27,
+        "end": 43
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11856,6 +14954,18 @@
     "code": "1B02252",
     "section": "1B",
     "prompt": "Los administradores de una sociedad anónima:",
+    "promptTerms": [
+      {
+        "term": "administrador_sociedad",
+        "start": 4,
+        "end": 19
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 27,
+        "end": 43
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11881,6 +14991,18 @@
     "code": "1B02253",
     "section": "1B",
     "prompt": "Los administradores de una sociedad de responsabilidad limitada responderán del daño que causen:",
+    "promptTerms": [
+      {
+        "term": "administrador_sociedad",
+        "start": 4,
+        "end": 19
+      },
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 27,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11906,6 +15028,13 @@
     "code": "1B02254",
     "section": "1B",
     "prompt": "Los interventores de una cooperativa pueden:",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 25,
+        "end": 36
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11957,6 +15086,13 @@
     "code": "1B02256",
     "section": "1B",
     "prompt": "Los socios de una sociedad anónima que se separen de ella por una de las causas previstas en la ley:",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 18,
+        "end": 34
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11982,6 +15118,13 @@
     "code": "1B02257",
     "section": "1B",
     "prompt": "Los socios de una sociedad colectiva:",
+    "promptTerms": [
+      {
+        "term": "sociedad_colectiva",
+        "start": 18,
+        "end": 36
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12007,6 +15150,13 @@
     "code": "1B02260",
     "section": "1B",
     "prompt": "Salvo excepciones, respecto de las aportaciones dinerarias efectuadas para la constitución de una sociedad de capital se exige:",
+    "promptTerms": [
+      {
+        "term": "sociedad_capital",
+        "start": 98,
+        "end": 117
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12057,6 +15207,13 @@
     "code": "1B02262",
     "section": "1B",
     "prompt": "Señale la afirmación correcta referida a las sociedades anónimas:",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 45,
+        "end": 64
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12107,6 +15264,13 @@
     "code": "1B02264",
     "section": "1B",
     "prompt": "Señale la afirmación correcta referida a los socios colaboradores de sociedades cooperativas:",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 80,
+        "end": 92
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12157,6 +15321,13 @@
     "code": "1B02266",
     "section": "1B",
     "prompt": "Si, después de otorgar las escrituras públicas, transcurre un año sin haberse inscrito la sociedad en el Registro Mercantil, ¿qué pueden hacer los socios?",
+    "promptTerms": [
+      {
+        "term": "registro_mercantil",
+        "start": 105,
+        "end": 123
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12182,6 +15353,13 @@
     "code": "1B02268",
     "section": "1B",
     "prompt": "Una sociedad de responsabilidad civil limitada queda sujeta al cumplimiento de requisitos específicos de funcionamiento:",
+    "promptTerms": [
+      {
+        "term": "responsabilidad_civil",
+        "start": 16,
+        "end": 37
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12207,6 +15385,23 @@
     "code": "1B02269",
     "section": "1B",
     "prompt": "En el caso de una sociedad de responsabilidad civil limitada constituida con un capital social inferior a 3.000 euros, la suma anual de las retribuciones satisfechas a los socios y administradores por el desempeño de su cargo no podrá exceder de:",
+    "promptTerms": [
+      {
+        "term": "responsabilidad_civil",
+        "start": 30,
+        "end": 51
+      },
+      {
+        "term": "capital_social",
+        "start": 80,
+        "end": 94
+      },
+      {
+        "term": "administrador_sociedad",
+        "start": 181,
+        "end": 196
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12232,6 +15427,13 @@
     "code": "1B02270",
     "section": "1B",
     "prompt": "La sujeción de una sociedad de responsabilidad limitada al cumplimiento de unos requisitos específicos de funcionamiento tiene lugar cuando:",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 19,
+        "end": 55
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12257,6 +15459,18 @@
     "code": "1B02271",
     "section": "1B",
     "prompt": "El capital social de la sociedad de responsabilidad civil limitada no será inferior a:",
+    "promptTerms": [
+      {
+        "term": "capital_social",
+        "start": 3,
+        "end": 17
+      },
+      {
+        "term": "responsabilidad_civil",
+        "start": 36,
+        "end": 57
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12282,6 +15496,18 @@
     "code": "1B02272",
     "section": "1B",
     "prompt": "El capital social de la sociedad de responsabilidad limitada no puede ser superior a:",
+    "promptTerms": [
+      {
+        "term": "capital_social",
+        "start": 3,
+        "end": 17
+      },
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 24,
+        "end": 60
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12307,6 +15533,13 @@
     "code": "1B02273",
     "section": "1B",
     "prompt": "En la sociedad de responsabilidad civil limitada podrán ser objeto de aportación a la sociedad:",
+    "promptTerms": [
+      {
+        "term": "responsabilidad_civil",
+        "start": 18,
+        "end": 39
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12332,6 +15565,13 @@
     "code": "1B02274",
     "section": "1B",
     "prompt": "¿Qué indicación figurará en la denominación de una sociedad de responsabilidad civil limitada?",
+    "promptTerms": [
+      {
+        "term": "responsabilidad_civil",
+        "start": 63,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12358,6 +15598,13 @@
     "code": "1B02275",
     "section": "1B",
     "prompt": "La denominación de una sociedad de capital:",
+    "promptTerms": [
+      {
+        "term": "sociedad_capital",
+        "start": 23,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12384,6 +15631,13 @@
     "code": "1B02276",
     "section": "1B",
     "prompt": "¿Qué se requiere para que una sociedad anónima tenga nacionalidad española?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 30,
+        "end": 46
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12410,6 +15664,13 @@
     "code": "1B02277",
     "section": "1B",
     "prompt": "¿Dónde puede tener su domicilio una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 36,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12436,6 +15697,13 @@
     "code": "1B02278",
     "section": "1B",
     "prompt": "Una sociedad de responsabilidad limitada:",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 4,
+        "end": 40
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12461,6 +15729,18 @@
     "code": "1B02279",
     "section": "1B",
     "prompt": "¿En qué plazo se debe presentar a inscripción en el Registro la escritura de constitución de una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "escritura_constitucion",
+        "start": 64,
+        "end": 89
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 97,
+        "end": 113
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12486,6 +15766,13 @@
     "code": "1B02280",
     "section": "1B",
     "prompt": "Una sociedad anónima constituida por un único socio:",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 4,
+        "end": 20
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12512,6 +15799,13 @@
     "code": "1B02281",
     "section": "1B",
     "prompt": "La adquisición de la condición de unipersonalidad por parte de una sociedad anónima:",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 67,
+        "end": 83
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12537,6 +15831,18 @@
     "code": "1B02282",
     "section": "1B",
     "prompt": "Cuando una sociedad de responsabilidad civil limitada adquiere la condición de sociedad unipersonal:",
+    "promptTerms": [
+      {
+        "term": "responsabilidad_civil",
+        "start": 23,
+        "end": 44
+      },
+      {
+        "term": "sociedad_unipersonal",
+        "start": 79,
+        "end": 99
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12587,6 +15893,13 @@
     "code": "1B02284",
     "section": "1B",
     "prompt": "¿Cuándo finaliza el ejercicio social de una sociedad de responsabilidad civil limitada?",
+    "promptTerms": [
+      {
+        "term": "responsabilidad_civil",
+        "start": 56,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12612,6 +15925,13 @@
     "code": "1B02285",
     "section": "1B",
     "prompt": "¿Quién tiene obligación de solicitar la inscripción registral de una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 69,
+        "end": 85
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12637,6 +15957,13 @@
     "code": "1B02286",
     "section": "1B",
     "prompt": "¿En qué casos deben tener página web las sociedades de capital?",
+    "promptTerms": [
+      {
+        "term": "sociedad_capital",
+        "start": 41,
+        "end": 62
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12663,6 +15990,13 @@
     "code": "1B02287",
     "section": "1B",
     "prompt": "¿Qué se requiere para que una sociedad anónima se considere española?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 30,
+        "end": 46
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12689,6 +16023,18 @@
     "code": "1B02288",
     "section": "1B",
     "prompt": "En caso de liquidación de una sociedad de responsabilidad limitada cuyo capital social es inferior a tres mil euros, si su patrimonio no alcanza para atender al pago de todas sus obligaciones:",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 30,
+        "end": 66
+      },
+      {
+        "term": "capital_social",
+        "start": 72,
+        "end": 86
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12740,6 +16086,13 @@
     "code": "1B02290",
     "section": "1B",
     "prompt": "Si todas las acciones de una sociedad anónima pasan a pertenecer a un único socio:",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 29,
+        "end": 45
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12765,6 +16118,18 @@
     "code": "1B02291",
     "section": "1B",
     "prompt": "Si una sociedad anónima se constituye como sociedad unipersonal:",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 7,
+        "end": 23
+      },
+      {
+        "term": "sociedad_unipersonal",
+        "start": 43,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12790,6 +16155,23 @@
     "code": "1B02292",
     "section": "1B",
     "prompt": "Si una sociedad anónima adquiere el carácter de sociedad unipersonal, ¿es necesario que conste en el Registro Mercantil la identidad del socio único?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 7,
+        "end": 23
+      },
+      {
+        "term": "sociedad_unipersonal",
+        "start": 48,
+        "end": 68
+      },
+      {
+        "term": "registro_mercantil",
+        "start": 101,
+        "end": 119
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12815,6 +16197,18 @@
     "code": "1B02293",
     "section": "1B",
     "prompt": "Si todas las acciones de una sociedad anónima pasan a pertenecer a un único socio, ¿qué consecuencias se derivan del hecho de que esa circunstancia no sea inscrita en el Registro Mercantil en el plazo de seis meses?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 29,
+        "end": 45
+      },
+      {
+        "term": "registro_mercantil",
+        "start": 170,
+        "end": 188
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12841,6 +16235,18 @@
     "code": "1B02294",
     "section": "1B",
     "prompt": "Si todas las acciones de una sociedad anónima pasan a pertenecer a un único socio y tal circunstancia no se inscribe en el Registro Mercantil en el plazo de seis meses:",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 29,
+        "end": 45
+      },
+      {
+        "term": "registro_mercantil",
+        "start": 123,
+        "end": 141
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12866,6 +16272,13 @@
     "code": "1B02295",
     "section": "1B",
     "prompt": "¿Cómo puede constituirse una sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 29,
+        "end": 65
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12891,6 +16304,13 @@
     "code": "1B02296",
     "section": "1B",
     "prompt": "¿Cómo puede constituirse una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 29,
+        "end": 45
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12916,6 +16336,18 @@
     "code": "1B02297",
     "section": "1B",
     "prompt": "¿Qué consecuencias se derivan para los socios fundadores del hecho de que no presenten a inscripción registral la escritura de constitución de una sociedad anónima en el plazo de dos meses?",
+    "promptTerms": [
+      {
+        "term": "escritura_constitucion",
+        "start": 114,
+        "end": 139
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 147,
+        "end": 163
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12941,6 +16373,13 @@
     "code": "1B02298",
     "section": "1B",
     "prompt": "¿Qué sociedades de capital pueden ser unipersonales?",
+    "promptTerms": [
+      {
+        "term": "sociedad_capital",
+        "start": 5,
+        "end": 26
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12966,6 +16405,13 @@
     "code": "1B02299",
     "section": "1B",
     "prompt": "¿Qué elementos incluye la denominación de una agrupación de interés económico?",
+    "promptTerms": [
+      {
+        "term": "agrupacion_interes_economico",
+        "start": 46,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -12991,6 +16437,13 @@
     "code": "1B02300",
     "section": "1B",
     "prompt": "La finalidad de una agrupación de interés económico es:",
+    "promptTerms": [
+      {
+        "term": "agrupacion_interes_economico",
+        "start": 20,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13017,6 +16470,13 @@
     "code": "1B02301",
     "section": "1B",
     "prompt": "¿Cómo puede ser administrada una agrupación de interés económico?",
+    "promptTerms": [
+      {
+        "term": "agrupacion_interes_economico",
+        "start": 33,
+        "end": 64
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13043,6 +16503,18 @@
     "code": "1B02302",
     "section": "1B",
     "prompt": "¿Qué socios tienen derecho a asistir a la junta general de una sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "junta_general",
+        "start": 42,
+        "end": 55
+      },
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 63,
+        "end": 99
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13068,6 +16540,13 @@
     "code": "1B02303",
     "section": "1B",
     "prompt": "¿Debe incluir necesariamente algún término la denominación de una cooperativa?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 66,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13093,6 +16572,13 @@
     "code": "1B02304",
     "section": "1B",
     "prompt": "¿Qué forma pueden adoptar las sociedades cooperativas?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 41,
+        "end": 53
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13118,6 +16604,18 @@
     "code": "1B02305",
     "section": "1B",
     "prompt": "En la escritura de constitución de una cooperativa se debe expresar:",
+    "promptTerms": [
+      {
+        "term": "escritura_constitucion",
+        "start": 6,
+        "end": 31
+      },
+      {
+        "term": "sociedad_cooperativa",
+        "start": 39,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13144,6 +16642,13 @@
     "code": "1B02306",
     "section": "1B",
     "prompt": "¿Qué clase de cooperativas puede tener socios de trabajo?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 14,
+        "end": 26
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13169,6 +16674,13 @@
     "code": "1B02307",
     "section": "1B",
     "prompt": "Es obligación de los socios de una cooperativa:",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 35,
+        "end": 46
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13194,6 +16706,13 @@
     "code": "1B02308",
     "section": "1B",
     "prompt": "Los socios de una cooperativa tienen derecho a:",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 18,
+        "end": 29
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13219,6 +16738,13 @@
     "code": "1B02309",
     "section": "1B",
     "prompt": "La junta de una sociedad anónima que se reúne para deliberar sobre cuestiones distintas de la censura de la gestión social, la aprobación de las cuentas del ejercicio anterior y la aplicación del resultado se considera:",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 16,
+        "end": 32
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13244,6 +16770,13 @@
     "code": "1B02310",
     "section": "1B",
     "prompt": "El socio de una cooperativa que pierda los requisitos exigidos para serlo:",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 16,
+        "end": 27
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13270,6 +16803,13 @@
     "code": "1B02311",
     "section": "1B",
     "prompt": "Para que un socio pueda ser sancionado por la cooperativa a la que pertenece, es necesario que la falta por la que lo sancionan esté tipificada:",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 46,
+        "end": 57
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13295,6 +16835,13 @@
     "code": "1B02312",
     "section": "1B",
     "prompt": "Las faltas por las que un socio puede ser sancionado por la cooperativa a la que pertenece se clasifican en:",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 60,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13320,6 +16867,13 @@
     "code": "1B02313",
     "section": "1B",
     "prompt": "¿Qué órgano es competente para sancionar las faltas cometidas por el socio de una cooperativa en relación con la misma?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 82,
+        "end": 93
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13345,6 +16899,18 @@
     "code": "1B02314",
     "section": "1B",
     "prompt": "¿Puede ser expulsado de una cooperativa el socio que cometa alguna falta tipificada en los estatutos?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 28,
+        "end": 39
+      },
+      {
+        "term": "estatutos_sociales",
+        "start": 91,
+        "end": 100
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13370,6 +16936,18 @@
     "code": "1B02315",
     "section": "1B",
     "prompt": "¿Qué funciones cumple el consejo de administración de una sociedad de capital?",
+    "promptTerms": [
+      {
+        "term": "consejo_administracion",
+        "start": 25,
+        "end": 50
+      },
+      {
+        "term": "sociedad_capital",
+        "start": 58,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13395,6 +16973,18 @@
     "code": "1B02316",
     "section": "1B",
     "prompt": "¿Para qué plazo son nombrados los administradores de una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "administrador_sociedad",
+        "start": 34,
+        "end": 49
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 57,
+        "end": 73
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13420,6 +17010,18 @@
     "code": "1B02317",
     "section": "1B",
     "prompt": "¿Qué debe figurar en los estatutos de una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "estatutos_sociales",
+        "start": 25,
+        "end": 34
+      },
+      {
+        "term": "sociedad_anonima",
+        "start": 42,
+        "end": 58
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13445,6 +17047,18 @@
     "code": "1B02318",
     "section": "1B",
     "prompt": "¿Qué debe figurar en los estatutos de una sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "estatutos_sociales",
+        "start": 25,
+        "end": 34
+      },
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 42,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13470,6 +17084,13 @@
     "code": "1B02319",
     "section": "1B",
     "prompt": "¿Qué clase de sociedades de capital puede emitir obligaciones convertibles?",
+    "promptTerms": [
+      {
+        "term": "sociedad_capital",
+        "start": 14,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13495,6 +17116,13 @@
     "code": "1B02320",
     "section": "1B",
     "prompt": "¿Quién acuerda la emisión de obligaciones no convertibles en una sociedad anónima?",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 65,
+        "end": 81
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13520,6 +17148,13 @@
     "code": "1B02321",
     "section": "1B",
     "prompt": "El accionista que incurre en mora en el pago de los desembolsos pendientes por suscripción de acciones:",
+    "promptTerms": [
+      {
+        "term": "mora",
+        "start": 29,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13546,6 +17181,13 @@
     "code": "1B02322",
     "section": "1B",
     "prompt": "¿En qué casos son divisibles las participaciones sociales de una sociedad de responsabilidad limitada?",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 65,
+        "end": 101
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13571,6 +17213,13 @@
     "code": "1B02323",
     "section": "1B",
     "prompt": "Las acciones de la sociedad anónima:",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 19,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13596,6 +17245,13 @@
     "code": "1B02324",
     "section": "1B",
     "prompt": "Las acciones de la sociedad anónima:",
+    "promptTerms": [
+      {
+        "term": "sociedad_anonima",
+        "start": 19,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -13622,6 +17278,13 @@
     "code": "1B02325",
     "section": "1B",
     "prompt": "Es un derecho de los socios de una sociedad de responsabilidad limitada:",
+    "promptTerms": [
+      {
+        "term": "sociedad_responsabilidad_limitada",
+        "start": 35,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",

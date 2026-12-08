@@ -17,6 +17,12 @@ wrong:
   what saved progress points to. That needs a compatibility decision (ADR 0004).
 - **Content correctness**: this repo checks structure, not legal accuracy.
   Never change an answer key without a cited source in the PR description.
+- **Glossary**: terms go in `assets/pm_260326/glossary.txt` (ADR 0010), never
+  in `pm1*.txt`. The manifest has `hasGlossary: true`, so every term needs a
+  real definition: a `PENDIENTE` would show in the app. After a change,
+  regenerate and review which questions gained or lost terms. Look up
+  definitions in the priority order of "Glossary sources" in the README, and
+  write them in our own words.
 - **Parsing and validation live in `quiz_question_compiler` and
   `quiz_questions`** (ADR 0005). This package holds only the corpus, the
   manifest and the compile command. Pure Dart.

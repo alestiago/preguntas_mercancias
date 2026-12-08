@@ -19,4 +19,5 @@ const transporteMercanciasQuestionBank = QuestionBankManifest(
   ],
   exams: [ExamSpecification(id: 'simulacro', questionCount: 30)],
   defaultExamPresets: ExamPreset.standardPresets,
+  hasGlossary: true,
 );

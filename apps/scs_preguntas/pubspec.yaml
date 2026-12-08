@@ -11,6 +11,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  quiz_analytics_posthog:
+    path: ../../packages/quiz_analytics_posthog
   quiz_app:
     path: ../../packages/quiz_app
   scs_enfermero_questions_bank:

@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quiz_analytics/quiz_analytics.dart';
 import 'package:quiz_app/quiz_app.dart';
 import 'package:quiz_app/src/app/app_dependencies_owner.dart';
 import 'package:quiz_questions/quiz_questions.dart';
@@ -192,6 +194,23 @@ void main() {
     expect(loadCount, 2);
   });
 
+  testWidgets('the app provides the analytics it was given', (tester) async {
+    const analytics = _Analytics();
+
+    await tester.pumpWidget(
+      QuizApp(
+        configuration: testConfiguration,
+        dependencies: testAppDependencies(analytics: analytics),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.element(find.byType(Navigator).first).read<Analytics>(),
+      same(analytics),
+    );
+  });
+
   testWidgets('the app does not close injected dependencies', (tester) async {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
     final settingsStore = FakeSettingsStore.closedAfterTest();
@@ -243,4 +262,17 @@ final class _FailingQuestionProgressStore extends FakeQuestionProgressStore {
     closeCallCount += 1;
     throw StateError('Could not close progress storage.');
   }
+}
+
+final class _Analytics implements Analytics {
+  const _Analytics();
+
+  @override
+  void track(AnalyticsEvent event) {}
+
+  @override
+  void screen(String name) {}
+
+  @override
+  Future<void> setEnabled(bool enabled) async {}
 }

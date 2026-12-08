@@ -3,6 +3,13 @@
     "code": "1C01001",
     "section": "1C",
     "prompt": "Según la normativa vigente, el derecho de libertad sindical comprende…",
+    "promptTerms": [
+      {
+        "term": "libertad_sindical",
+        "start": 42,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -28,6 +35,13 @@
     "code": "1C01002",
     "section": "1C",
     "prompt": "¿Qué puede hacer un trabajador en el ejercicio del derecho de libertad sindical?",
+    "promptTerms": [
+      {
+        "term": "libertad_sindical",
+        "start": 62,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -53,6 +67,13 @@
     "code": "1C01003",
     "section": "1C",
     "prompt": "¿A qué tienen derecho las organizaciones sindicales en el ejercicio de la libertad sindical?",
+    "promptTerms": [
+      {
+        "term": "libertad_sindical",
+        "start": 74,
+        "end": 91
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -128,6 +149,18 @@
     "code": "1C01006",
     "section": "1C",
     "prompt": "¿A qué tienen derecho los delegados sindicales que no formen parte del comité de empresa, salvo lo que se pudiera establecer por convenio colectivo?",
+    "promptTerms": [
+      {
+        "term": "comite_empresa",
+        "start": 71,
+        "end": 88
+      },
+      {
+        "term": "convenio_colectivo",
+        "start": 129,
+        "end": 147
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -178,6 +211,23 @@
     "code": "1C01008",
     "section": "1C",
     "prompt": "¿Ampara el Estatuto de los Trabajadores el derecho del comité de empresa a conocer las cuentas anuales de la empresa?",
+    "promptTerms": [
+      {
+        "term": "estatuto_trabajadores",
+        "start": 11,
+        "end": 39
+      },
+      {
+        "term": "comite_empresa",
+        "start": 55,
+        "end": 72
+      },
+      {
+        "term": "cuentas_anuales",
+        "start": 87,
+        "end": 102
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -203,6 +253,13 @@
     "code": "1C01009",
     "section": "1C",
     "prompt": "¿Cuál de las siguientes facultades no le corresponde a los Inspectores de Trabajo y Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 84,
+        "end": 100
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -228,6 +285,13 @@
     "code": "1C01010",
     "section": "1C",
     "prompt": "¿Sobre qué materias encarga, la normativa vigente, la labor de vigilancia a la Inspección de Trabajo?",
+    "promptTerms": [
+      {
+        "term": "inspeccion_trabajo",
+        "start": 79,
+        "end": 100
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -253,6 +317,18 @@
     "code": "1C01011",
     "section": "1C",
     "prompt": "¿Cuál de las siguientes funciones no corresponde a la Inspección de Trabajo y Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "inspeccion_trabajo",
+        "start": 54,
+        "end": 75
+      },
+      {
+        "term": "seguridad_social",
+        "start": 78,
+        "end": 94
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -278,6 +354,13 @@
     "code": "1C01012",
     "section": "1C",
     "prompt": "¿Cuál de las siguientes medidas no podrán adoptar los Inspectores de Trabajo y Seguridad Social finalizada la actividad comprobatoria?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 79,
+        "end": 95
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -303,6 +386,13 @@
     "code": "1C01013",
     "section": "1C",
     "prompt": "¿Cuál de los siguientes colectivos no puede afiliarse a las organizaciones sindicales constituidas de acuerdo con la Ley Orgánica de Libertad Sindical?",
+    "promptTerms": [
+      {
+        "term": "libertad_sindical",
+        "start": 117,
+        "end": 150
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -328,6 +418,13 @@
     "code": "1C01014",
     "section": "1C",
     "prompt": "¿Cuál de los siguientes derechos no está comprendido en la libertad sindical?",
+    "promptTerms": [
+      {
+        "term": "libertad_sindical",
+        "start": 59,
+        "end": 76
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -353,6 +450,13 @@
     "code": "1C01015",
     "section": "1C",
     "prompt": "¿Cuál de los siguientes no es un cometido de la Inspección de Trabajo?",
+    "promptTerms": [
+      {
+        "term": "inspeccion_trabajo",
+        "start": 48,
+        "end": 69
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -378,6 +482,13 @@
     "code": "1C01016",
     "section": "1C",
     "prompt": "¿Puede afiliarse a un sindicado un trabajador autónomo?",
+    "promptTerms": [
+      {
+        "term": "trabajador_autonomo",
+        "start": 35,
+        "end": 54
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -403,6 +514,13 @@
     "code": "1C01017",
     "section": "1C",
     "prompt": "¿Cuál no es un derecho otorgado por la ley a las secciones sindicales de los sindicatos con presencia en los comités de empresa?",
+    "promptTerms": [
+      {
+        "term": "comite_empresa",
+        "start": 109,
+        "end": 127
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -528,6 +646,13 @@
     "code": "1C01022",
     "section": "1C",
     "prompt": "¿Qué es el comité de empresa?",
+    "promptTerms": [
+      {
+        "term": "comite_empresa",
+        "start": 11,
+        "end": 28
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -578,6 +703,18 @@
     "code": "1C01024",
     "section": "1C",
     "prompt": "¿Qué trabajadores de la empresa pueden ser elegidos como delegados de personal o miembros del comité de empresa?",
+    "promptTerms": [
+      {
+        "term": "delegados_personal",
+        "start": 57,
+        "end": 78
+      },
+      {
+        "term": "comite_empresa",
+        "start": 94,
+        "end": 111
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -603,6 +740,18 @@
     "code": "1C01025",
     "section": "1C",
     "prompt": "¿Quién o quiénes pueden promover elecciones a delegados de personal y miembros del comité de empresa?",
+    "promptTerms": [
+      {
+        "term": "delegados_personal",
+        "start": 46,
+        "end": 67
+      },
+      {
+        "term": "comite_empresa",
+        "start": 83,
+        "end": 100
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -678,6 +827,13 @@
     "code": "1C01028",
     "section": "1C",
     "prompt": "¿En qué caso o casos debe emitir informe el comité de empresa?",
+    "promptTerms": [
+      {
+        "term": "comite_empresa",
+        "start": 44,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -703,6 +859,13 @@
     "code": "1C01029",
     "section": "1C",
     "prompt": "De las siguientes competencias, ¿cuál es la que no tiene el comité de empresa?",
+    "promptTerms": [
+      {
+        "term": "comite_empresa",
+        "start": 60,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -728,6 +891,23 @@
     "code": "1C01030",
     "section": "1C",
     "prompt": "De las siguientes garantías, ¿cuál es la que el Estatuto de los Trabajadores no establece para los miembros del comité de empresa y los delegados de personal como representantes legales de los trabajadores?",
+    "promptTerms": [
+      {
+        "term": "estatuto_trabajadores",
+        "start": 48,
+        "end": 76
+      },
+      {
+        "term": "comite_empresa",
+        "start": 112,
+        "end": 129
+      },
+      {
+        "term": "delegados_personal",
+        "start": 136,
+        "end": 157
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -778,6 +958,18 @@
     "code": "1C01032",
     "section": "1C",
     "prompt": "En las elecciones de los delegados de personal y miembros del comité de empresa, ¿quiénes podrán ser electores?",
+    "promptTerms": [
+      {
+        "term": "delegados_personal",
+        "start": 25,
+        "end": 46
+      },
+      {
+        "term": "comite_empresa",
+        "start": 62,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -828,6 +1020,13 @@
     "code": "1C01034",
     "section": "1C",
     "prompt": "En las empresas de más de cincuenta trabajadores y menos de cien, ¿cuál será el número de miembros del comité de empresa?",
+    "promptTerms": [
+      {
+        "term": "comite_empresa",
+        "start": 103,
+        "end": 120
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -853,6 +1052,13 @@
     "code": "1C01035",
     "section": "1C",
     "prompt": "En relación con los comités de empresa, ¿cuál de las siguientes opciones no es correcta?",
+    "promptTerms": [
+      {
+        "term": "comite_empresa",
+        "start": 20,
+        "end": 38
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -878,6 +1084,13 @@
     "code": "1C01036",
     "section": "1C",
     "prompt": "En relación con los delegados de personal, ¿cuál de las siguientes opciones no es correcta?",
+    "promptTerms": [
+      {
+        "term": "delegados_personal",
+        "start": 20,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -928,6 +1141,18 @@
     "code": "1C01038",
     "section": "1C",
     "prompt": "La actuación de la Inspección de Trabajo y Seguridad Social se puede desarrollar mediante:",
+    "promptTerms": [
+      {
+        "term": "inspeccion_trabajo",
+        "start": 19,
+        "end": 40
+      },
+      {
+        "term": "seguridad_social",
+        "start": 43,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -953,6 +1178,13 @@
     "code": "1C01039",
     "section": "1C",
     "prompt": "La empresa puede negar la información al comité de empresa cuando…",
+    "promptTerms": [
+      {
+        "term": "comite_empresa",
+        "start": 41,
+        "end": 58
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -978,6 +1210,18 @@
     "code": "1C01040",
     "section": "1C",
     "prompt": "Los miembros del comité de empresa y los delegados de personal, como representantes legales de los trabajadores, dispondrán de un crédito de horas mensuales retribuidas para el ejercicio de sus funciones de representación, ¿de cuántas horas es este crédito en empresas de hasta 100 trabajadores?",
+    "promptTerms": [
+      {
+        "term": "comite_empresa",
+        "start": 17,
+        "end": 34
+      },
+      {
+        "term": "delegados_personal",
+        "start": 41,
+        "end": 62
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1003,6 +1247,18 @@
     "code": "1C01041",
     "section": "1C",
     "prompt": "¿Quién ejerce la Inspección de Trabajo y Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "inspeccion_trabajo",
+        "start": 17,
+        "end": 38
+      },
+      {
+        "term": "seguridad_social",
+        "start": 41,
+        "end": 57
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1028,6 +1284,13 @@
     "code": "1C01042",
     "section": "1C",
     "prompt": "En relación con la actividad de su empresa, ¿qué competencia o competencias de las siguientes corresponde al comité de empresa?",
+    "promptTerms": [
+      {
+        "term": "comite_empresa",
+        "start": 109,
+        "end": 126
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1078,6 +1341,18 @@
     "code": "1C01044",
     "section": "1C",
     "prompt": "Según el Estatuto de los Trabajadores, ¿en qué caso tiene derecho del comité de empresa a conocer la situación económica de la empresa?",
+    "promptTerms": [
+      {
+        "term": "estatuto_trabajadores",
+        "start": 9,
+        "end": 37
+      },
+      {
+        "term": "comite_empresa",
+        "start": 70,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1103,6 +1378,13 @@
     "code": "1C01045",
     "section": "1C",
     "prompt": "¿Es un cometido de la Inspección de Trabajo control y el seguimiento de las prestaciones económicas de las incapacidades laborales temporales?",
+    "promptTerms": [
+      {
+        "term": "inspeccion_trabajo",
+        "start": 22,
+        "end": 43
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1128,6 +1410,13 @@
     "code": "1C01051",
     "section": "1C",
     "prompt": "En un centro de trabajo con 45 trabajadores, ¿cuantos miembros, como mínimo debe tener el comité de empresa?",
+    "promptTerms": [
+      {
+        "term": "comite_empresa",
+        "start": 90,
+        "end": 107
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1153,6 +1442,13 @@
     "code": "1C02001",
     "section": "1C",
     "prompt": "¿A qué Régimen de Seguridad Social deberán estar afiliados los empleados de una empresa de transportes?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 18,
+        "end": 34
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1178,6 +1474,13 @@
     "code": "1C02002",
     "section": "1C",
     "prompt": "¿Con qué fuentes se financia la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 32,
+        "end": 48
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1203,6 +1506,13 @@
     "code": "1C02003",
     "section": "1C",
     "prompt": "¿Quién puede conceder un aplazamiento en el pago de las deudas de la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 69,
+        "end": 85
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1228,6 +1538,13 @@
     "code": "1C02004",
     "section": "1C",
     "prompt": "Por regla general, ¿qué duración máxima puede tener el aplazamiento de deudas con la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 85,
+        "end": 101
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1253,6 +1570,13 @@
     "code": "1C02005",
     "section": "1C",
     "prompt": "¿De qué deudas de la Seguridad Social se puede conceder el aplazamiento de ingreso?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 21,
+        "end": 37
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1278,6 +1602,13 @@
     "code": "1C02006",
     "section": "1C",
     "prompt": "¿De qué deudas no concede aplazamiento la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 42,
+        "end": 58
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1303,6 +1634,13 @@
     "code": "1C02007",
     "section": "1C",
     "prompt": "Desde la finalización del plazo para realizarla, ¿cuándo prescribe la obligación de pago de las cuotas de la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 109,
+        "end": 125
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1328,6 +1666,13 @@
     "code": "1C02008",
     "section": "1C",
     "prompt": "¿Cuál es el plazo reglamentario para ingresar las cuotas, dentro del período voluntario de recaudación en el Régimen General de la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "regimen_general_seguridad_social",
+        "start": 109,
+        "end": 147
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1353,6 +1698,13 @@
     "code": "1C02009",
     "section": "1C",
     "prompt": "¿Cuáles son los tipos de cotización al Régimen General de la Seguridad Social para contingencias comunes?",
+    "promptTerms": [
+      {
+        "term": "regimen_general_seguridad_social",
+        "start": 39,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1378,6 +1730,13 @@
     "code": "1C02010",
     "section": "1C",
     "prompt": "¿Cuándo prescribe la acción para exigir el pago de las cotizaciones a la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 73,
+        "end": 89
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1403,6 +1762,13 @@
     "code": "1C02011",
     "section": "1C",
     "prompt": "¿En qué régimen de la Seguridad Social están expresamente comprendidos los conductores de vehículos de turismo al servicio de particulares?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 22,
+        "end": 38
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1428,6 +1794,13 @@
     "code": "1C02012",
     "section": "1C",
     "prompt": "A efectos de prestaciones contributivas, un extranjero que no se encuentra legalmente en España, ¿está protegido por el sistema de la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 134,
+        "end": 150
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1453,6 +1826,13 @@
     "code": "1C02013",
     "section": "1C",
     "prompt": "¿Los estudiantes están protegidos por el Sistema de la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 55,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1478,6 +1858,13 @@
     "code": "1C02014",
     "section": "1C",
     "prompt": "¿Qué integra el sistema de la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 30,
+        "end": 46
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1528,6 +1915,13 @@
     "code": "1C02016",
     "section": "1C",
     "prompt": "¿Qué órgano de la Administración Pública tiene encargada la gestión recaudadora de las cuotas de la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 100,
+        "end": 116
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1553,6 +1947,13 @@
     "code": "1C02017",
     "section": "1C",
     "prompt": "¿Qué períodos de recaudación establece la caja general de la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 61,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1578,6 +1979,13 @@
     "code": "1C02018",
     "section": "1C",
     "prompt": "¿Qué tipo de trabajadores por cuenta ajena están obligatoriamente incluidos en el Régimen General de la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "regimen_general_seguridad_social",
+        "start": 82,
+        "end": 120
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1603,6 +2011,18 @@
     "code": "1C02019",
     "section": "1C",
     "prompt": "¿Quién está obligado a solicitar la afiliación inicial del trabajador al Régimen General de la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "afiliacion",
+        "start": 36,
+        "end": 46
+      },
+      {
+        "term": "regimen_general_seguridad_social",
+        "start": 73,
+        "end": 111
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1628,6 +2048,18 @@
     "code": "1C02020",
     "section": "1C",
     "prompt": "¿Cuál es el tipo de cotización adicional a la Seguridad social por horas extras motivadas por fuerza mayor?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 46,
+        "end": 62
+      },
+      {
+        "term": "horas_extraordinarias",
+        "start": 67,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1653,6 +2085,18 @@
     "code": "1C02021",
     "section": "1C",
     "prompt": "¿Cuál es el tipo de cotización adicional a la Seguridad social por horas extras no motivadas por fuerza mayor?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 46,
+        "end": 62
+      },
+      {
+        "term": "horas_extraordinarias",
+        "start": 67,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1678,6 +2122,13 @@
     "code": "1C02022",
     "section": "1C",
     "prompt": "¿Subsiste la obligación de cotizar a la Seguridad Social en las situaciones de paternidad por nacimiento de hijo?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 40,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1703,6 +2154,13 @@
     "code": "1C02023",
     "section": "1C",
     "prompt": "A efectos de alta en la Seguridad Social, cuando una persona ejerza simultáneamente distintas actividades que supongan su encuadramiento en más de un Régimen …",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 24,
+        "end": 40
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1728,6 +2186,13 @@
     "code": "1C02024",
     "section": "1C",
     "prompt": "A efectos de alta en la Seguridad Social, cuando una persona trabaje por cuenta ajena simultáneamente para varios empresarios, de forma que de lugar a su inclusión en el mismo Régimen,…",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 24,
+        "end": 40
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1753,6 +2218,18 @@
     "code": "1C02025",
     "section": "1C",
     "prompt": "Como norma general, ¿cómo cotiza la remuneración que obtengan los trabajadores incluidos en el Régimen General de la Seguridad Social por el concepto de horas extras?",
+    "promptTerms": [
+      {
+        "term": "regimen_general_seguridad_social",
+        "start": 95,
+        "end": 133
+      },
+      {
+        "term": "horas_extraordinarias",
+        "start": 153,
+        "end": 165
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1778,6 +2255,18 @@
     "code": "1C02026",
     "section": "1C",
     "prompt": "¿Cuál es la base de cotización a la Seguridad Social en el Régimen General para todas las contingencias?",
+    "promptTerms": [
+      {
+        "term": "base_cotizacion",
+        "start": 12,
+        "end": 30
+      },
+      {
+        "term": "seguridad_social",
+        "start": 36,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1803,6 +2292,13 @@
     "code": "1C02027",
     "section": "1C",
     "prompt": "De los siguientes conceptos, ¿cuál se incluye en la base de cotización para todas las contingencias protegidas por el Régimen General?",
+    "promptTerms": [
+      {
+        "term": "base_cotizacion",
+        "start": 52,
+        "end": 70
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1828,6 +2324,13 @@
     "code": "1C02028",
     "section": "1C",
     "prompt": "Si un empresario no descuenta, en el momento de entregar las retribuciones a los trabajadores, la aportación de estos a la cotización a la Seguridad Social, ¿qué puede hacer?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 139,
+        "end": 155
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1878,6 +2381,13 @@
     "code": "1C02030",
     "section": "1C",
     "prompt": "En el Régimen General de la Seguridad Social, ¿cuáles son los conceptos por los que tiene que cotizar el empresario?",
+    "promptTerms": [
+      {
+        "term": "regimen_general_seguridad_social",
+        "start": 6,
+        "end": 44
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1903,6 +2413,13 @@
     "code": "1C02031",
     "section": "1C",
     "prompt": "En el Régimen General de la Seguridad Social, ¿la obligación de cotizar los trabajadores y empresarios se mantiene mientras el trabajador esté en alta o preste sus servicios?",
+    "promptTerms": [
+      {
+        "term": "regimen_general_seguridad_social",
+        "start": 6,
+        "end": 44
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1928,6 +2445,13 @@
     "code": "1C02032",
     "section": "1C",
     "prompt": "En el Régimen General de la Seguridad Social, ¿qué tipo de trabajadores están obligatoriamente incluidos?",
+    "promptTerms": [
+      {
+        "term": "regimen_general_seguridad_social",
+        "start": 6,
+        "end": 44
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1953,6 +2477,18 @@
     "code": "1C02033",
     "section": "1C",
     "prompt": "En el Régimen General de la Seguridad Social, salvo algunas excepciones, ¿cuál es la base de cotización por las contingencias de Desempleo, Fondo de Garantía Salarial y Formación Profesional?",
+    "promptTerms": [
+      {
+        "term": "regimen_general_seguridad_social",
+        "start": 6,
+        "end": 44
+      },
+      {
+        "term": "base_cotizacion",
+        "start": 85,
+        "end": 103
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -1978,6 +2514,13 @@
     "code": "1C02034",
     "section": "1C",
     "prompt": "En relación con el Régimen General de la Seguridad Social, ¿cuál de las siguientes afirmaciones es la correcta?",
+    "promptTerms": [
+      {
+        "term": "regimen_general_seguridad_social",
+        "start": 19,
+        "end": 57
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2003,6 +2546,18 @@
     "code": "1C02035",
     "section": "1C",
     "prompt": "La afiliación de los trabajadores por cuenta propia y la de los trabajadores por cuenta ajena:",
+    "promptTerms": [
+      {
+        "term": "afiliacion",
+        "start": 3,
+        "end": 13
+      },
+      {
+        "term": "trabajador_autonomo",
+        "start": 21,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2028,6 +2583,18 @@
     "code": "1C02036",
     "section": "1C",
     "prompt": "La afiliación de los trabajadores por cuenta propia y la de los trabajadores por cuenta ajena:",
+    "promptTerms": [
+      {
+        "term": "afiliacion",
+        "start": 3,
+        "end": 13
+      },
+      {
+        "term": "trabajador_autonomo",
+        "start": 21,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2053,6 +2620,18 @@
     "code": "1C02037",
     "section": "1C",
     "prompt": "Según el reglamento general sobre inscripción de empresas y afiliación, altas, bajas y variaciones de datos de trabajadores en la Seguridad Social:",
+    "promptTerms": [
+      {
+        "term": "afiliacion",
+        "start": 60,
+        "end": 70
+      },
+      {
+        "term": "seguridad_social",
+        "start": 130,
+        "end": 146
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2078,6 +2657,18 @@
     "code": "1C02038",
     "section": "1C",
     "prompt": "¿Cómo serán dados de alta en la Seguridad Social lo socios de una cooperativa?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 32,
+        "end": 48
+      },
+      {
+        "term": "sociedad_cooperativa",
+        "start": 66,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2103,6 +2694,13 @@
     "code": "1C02039",
     "section": "1C",
     "prompt": "¿Puede tener trabajadores asalariados un trabajador por cuenta propia?",
+    "promptTerms": [
+      {
+        "term": "trabajador_autonomo",
+        "start": 41,
+        "end": 69
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2128,6 +2726,18 @@
     "code": "1C02040",
     "section": "1C",
     "prompt": "¿Puede ser trabajador por cuenta propia el administrador de una empresa que ejerza funciones de gerencia y dirección?",
+    "promptTerms": [
+      {
+        "term": "trabajador_autonomo",
+        "start": 11,
+        "end": 39
+      },
+      {
+        "term": "administrador_sociedad",
+        "start": 43,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2153,6 +2763,18 @@
     "code": "1C02041",
     "section": "1C",
     "prompt": "¿Qué obligaciones tiene el trabajador autónomo respecto de la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "trabajador_autonomo",
+        "start": 27,
+        "end": 46
+      },
+      {
+        "term": "seguridad_social",
+        "start": 62,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2178,6 +2800,18 @@
     "code": "1C02042",
     "section": "1C",
     "prompt": "Un trabajador autónomo que tenga a su cargo un menor de 12 años, ¿tiene algún tipo de bonificación en su cotización a la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "trabajador_autonomo",
+        "start": 3,
+        "end": 22
+      },
+      {
+        "term": "seguridad_social",
+        "start": 121,
+        "end": 137
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2203,6 +2837,18 @@
     "code": "1C02043",
     "section": "1C",
     "prompt": "Un trabajador autónomo que tenga a su cargo un hermano en situación de dependencia acreditada, ¿tiene algún tipo de bonificación en su cotización a la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "trabajador_autonomo",
+        "start": 3,
+        "end": 22
+      },
+      {
+        "term": "seguridad_social",
+        "start": 151,
+        "end": 167
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2228,6 +2874,18 @@
     "code": "1C02044",
     "section": "1C",
     "prompt": "Al darse de alta por primera vez, ¿tiene, el trabajador autónomo, alguna bonificación en relación con sus cotizaciones a la Seguridad social?",
+    "promptTerms": [
+      {
+        "term": "trabajador_autonomo",
+        "start": 45,
+        "end": 64
+      },
+      {
+        "term": "seguridad_social",
+        "start": 124,
+        "end": 140
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2253,6 +2911,13 @@
     "code": "1C02045",
     "section": "1C",
     "prompt": "Un trabajador autónomo que se da de alta por primera vez y opta por la cotización mínima, ¿tiene de alguna bonificación sobre la cuota?",
+    "promptTerms": [
+      {
+        "term": "trabajador_autonomo",
+        "start": 3,
+        "end": 22
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2278,6 +2943,23 @@
     "code": "1C02046",
     "section": "1C",
     "prompt": "¿Qué característica, de entre las siguientes, tiene la afiliación a la Seguridad Social de un trabajador por cuenta propia?",
+    "promptTerms": [
+      {
+        "term": "afiliacion",
+        "start": 55,
+        "end": 65
+      },
+      {
+        "term": "seguridad_social",
+        "start": 71,
+        "end": 87
+      },
+      {
+        "term": "trabajador_autonomo",
+        "start": 94,
+        "end": 122
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2303,6 +2985,23 @@
     "code": "1C02047",
     "section": "1C",
     "prompt": "¿Tiene alguna responsabilidad la cooperativa de trabajo asociado respecto de las cuotas no pagadas por sus socios cuando el régimen de afiliación elegido para los mismos sea el Especial de Trabajadores Autónomos?",
+    "promptTerms": [
+      {
+        "term": "sociedad_cooperativa",
+        "start": 33,
+        "end": 44
+      },
+      {
+        "term": "afiliacion",
+        "start": 135,
+        "end": 145
+      },
+      {
+        "term": "trabajador_autonomo",
+        "start": 189,
+        "end": 211
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2328,6 +3027,18 @@
     "code": "1C02048",
     "section": "1C",
     "prompt": "¿Cuál es la base de cotización de un trabajador por cuenta propia?",
+    "promptTerms": [
+      {
+        "term": "base_cotizacion",
+        "start": 12,
+        "end": 30
+      },
+      {
+        "term": "trabajador_autonomo",
+        "start": 37,
+        "end": 65
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2353,6 +3064,13 @@
     "code": "1C02049",
     "section": "1C",
     "prompt": "En el Régimen Especial de Autónomos de la Seguridad Social, ¿cuándo hay que efectuar la liquidación de las cuotas?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 42,
+        "end": 58
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2378,6 +3096,13 @@
     "code": "1C02050",
     "section": "1C",
     "prompt": "En el Régimen Especial de Trabajadores Autónomos o por cuenta propia, ¿cuál de las siguientes opciones es correcta?",
+    "promptTerms": [
+      {
+        "term": "reta",
+        "start": 6,
+        "end": 48
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2403,6 +3128,13 @@
     "code": "1C02051",
     "section": "1C",
     "prompt": "¿Cuándo prescriben las infracciones en materia de Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 50,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2478,6 +3210,13 @@
     "code": "1C02054",
     "section": "1C",
     "prompt": "¿Constituye una infracción iniciar la actividad empresarial sin solicitar la inscripción en la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 95,
+        "end": 111
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2503,6 +3242,13 @@
     "code": "1C02055",
     "section": "1C",
     "prompt": "Un empresario que subcontrate con otro la prestación de un servicio, ¿debe comprobar que los trabajadores que realicen el servicio contratado están dados de alta en la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 168,
+        "end": 184
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2528,6 +3274,13 @@
     "code": "1C02056",
     "section": "1C",
     "prompt": "¿Qué tipo de infracción es no solicitar, por parte del empresario, la afiliación de un trabajador que haya contratado?",
+    "promptTerms": [
+      {
+        "term": "afiliacion",
+        "start": 70,
+        "end": 80
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2578,6 +3331,18 @@
     "code": "1C02058",
     "section": "1C",
     "prompt": "¿Puede el empresario pactar con sus trabajadores el contenido de las bases de cotización a la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "base_cotizacion",
+        "start": 69,
+        "end": 88
+      },
+      {
+        "term": "seguridad_social",
+        "start": 94,
+        "end": 110
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2603,6 +3368,13 @@
     "code": "1C02059",
     "section": "1C",
     "prompt": "¿Cuándo se extingue la obligación de cotizar a la Seguridad Social por parte del empresario?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 50,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2628,6 +3400,13 @@
     "code": "1C02060",
     "section": "1C",
     "prompt": "Si un empresario no comunica el cese de un trabajador, ¿cuándo se extingue su obligación de cotizar a la Seguridad Social?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 105,
+        "end": 121
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2653,6 +3432,13 @@
     "code": "1C02061",
     "section": "1C",
     "prompt": "¿Puede la Seguridad Social aprobar un aplazamiento de deudas superior a 5 años?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 10,
+        "end": 26
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2678,6 +3464,18 @@
     "code": "1C02062",
     "section": "1C",
     "prompt": "¿En qué régimen de la Seguridad Social están expresamente comprendidos los conductores de vehículos que realizan habitualmente transporte de mercancías peligrosas?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 22,
+        "end": 38
+      },
+      {
+        "term": "mercancias_peligrosas",
+        "start": 141,
+        "end": 162
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2703,6 +3501,13 @@
     "code": "1C02063",
     "section": "1C",
     "prompt": "¿Puede un empresario pactar con sus trabajadores que se hagan cargo de pagar parte de las cuotas de la Seguridad Social que le corresponden como empresario?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 103,
+        "end": 119
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2728,6 +3533,13 @@
     "code": "1C03002",
     "section": "1C",
     "prompt": "¿Qué caracteriza el contrato de trabajo para la obtención de la práctica profesional adecuada al nivel de estudios?",
+    "promptTerms": [
+      {
+        "term": "contrato_trabajo",
+        "start": 20,
+        "end": 39
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2804,6 +3616,13 @@
     "code": "1C03005",
     "section": "1C",
     "prompt": "¿Cuándo puede contratarse un trabajador como fijo-discontinuo?",
+    "promptTerms": [
+      {
+        "term": "fijo_discontinuo",
+        "start": 45,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2954,6 +3773,13 @@
     "code": "1C03011",
     "section": "1C",
     "prompt": "¿Cómo puede celebrarse el contrato de trabajo indefinido y con jornada completa?",
+    "promptTerms": [
+      {
+        "term": "contrato_trabajo",
+        "start": 26,
+        "end": 45
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -2979,6 +3805,13 @@
     "code": "1C03012",
     "section": "1C",
     "prompt": "¿Cómo pueden celebrarse los contratos de trabajo a tiempo parcial?",
+    "promptTerms": [
+      {
+        "term": "tiempo_parcial",
+        "start": 51,
+        "end": 65
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3029,6 +3862,13 @@
     "code": "1C03014",
     "section": "1C",
     "prompt": "¿Cómo se formaliza el contrato de trabajo por tiempo determinado?",
+    "promptTerms": [
+      {
+        "term": "contrato_trabajo",
+        "start": 22,
+        "end": 41
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3054,6 +3894,13 @@
     "code": "1C03015",
     "section": "1C",
     "prompt": "¿Cuál de las causas siguientes se considera falta grave y culpable del trabajador para merecer el despido disciplinario?",
+    "promptTerms": [
+      {
+        "term": "despido",
+        "start": 98,
+        "end": 105
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3079,6 +3926,13 @@
     "code": "1C03016",
     "section": "1C",
     "prompt": "¿Cuál de las causas siguientes no se considera falta grave y culpable del trabajador para merecer el despido disciplinario?",
+    "promptTerms": [
+      {
+        "term": "despido",
+        "start": 101,
+        "end": 108
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3129,6 +3983,13 @@
     "code": "1C03018",
     "section": "1C",
     "prompt": "¿Cuál de los siguientes supuestos no podría ser calificado por el juez como despido disciplinario nulo?",
+    "promptTerms": [
+      {
+        "term": "despido",
+        "start": 76,
+        "end": 83
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3154,6 +4015,13 @@
     "code": "1C03019",
     "section": "1C",
     "prompt": "¿Cuál es la duración de la suspensión del contrato de trabajo por paternidad?",
+    "promptTerms": [
+      {
+        "term": "contrato_trabajo",
+        "start": 42,
+        "end": 61
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3179,6 +4047,18 @@
     "code": "1C03020",
     "section": "1C",
     "prompt": "¿Puede un trabajador disponer libremente, dentro del ámbito de la negociación de un contrato de trabajo, de los derechos que le reconoce el convenio colectivo aplicable?",
+    "promptTerms": [
+      {
+        "term": "contrato_trabajo",
+        "start": 84,
+        "end": 103
+      },
+      {
+        "term": "convenio_colectivo",
+        "start": 140,
+        "end": 158
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3254,6 +4134,13 @@
     "code": "1C03023",
     "section": "1C",
     "prompt": "¿Existe alguna diferencia entre los efectos de un despido nulo y un despido improcedente?",
+    "promptTerms": [
+      {
+        "term": "despido",
+        "start": 50,
+        "end": 57
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3354,6 +4241,13 @@
     "code": "1C03028",
     "section": "1C",
     "prompt": "Como regla general, ¿cuántas horas extraordinarias puede realizar un trabajador al año?",
+    "promptTerms": [
+      {
+        "term": "horas_extraordinarias",
+        "start": 29,
+        "end": 50
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3379,6 +4273,13 @@
     "code": "1C03029",
     "section": "1C",
     "prompt": "En ausencia de pacto, ¿cómo se retribuirán las horas extras?",
+    "promptTerms": [
+      {
+        "term": "horas_extraordinarias",
+        "start": 47,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3429,6 +4330,13 @@
     "code": "1C03031",
     "section": "1C",
     "prompt": "¿Cuál es el interés de mora por impago del salario?",
+    "promptTerms": [
+      {
+        "term": "mora",
+        "start": 23,
+        "end": 27
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3454,6 +4362,13 @@
     "code": "1C03032",
     "section": "1C",
     "prompt": "¿Puede prever un convenio colectivo que las gratificaciones extraordinarias se prorrateen en las doce mensualidades y el empresario pagarlas así?",
+    "promptTerms": [
+      {
+        "term": "convenio_colectivo",
+        "start": 17,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3479,6 +4394,13 @@
     "code": "1C03033",
     "section": "1C",
     "prompt": "¿Pueden realizar horas extraordinarias los menores de 18 años?",
+    "promptTerms": [
+      {
+        "term": "horas_extraordinarias",
+        "start": 17,
+        "end": 38
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3529,6 +4451,13 @@
     "code": "1C03035",
     "section": "1C",
     "prompt": "¿Cuál de las siguientes es causa de extinción de un contrato de trabajo",
+    "promptTerms": [
+      {
+        "term": "contrato_trabajo",
+        "start": 52,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3554,6 +4483,13 @@
     "code": "1C03036",
     "section": "1C",
     "prompt": "¿Qué efectos produce un despido disciplinario procedente?",
+    "promptTerms": [
+      {
+        "term": "despido",
+        "start": 24,
+        "end": 31
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3579,6 +4515,13 @@
     "code": "1C03037",
     "section": "1C",
     "prompt": "¿Qué forma de celebración tiene el contrato de trabajo de los trabajadores fijos discontinuos?",
+    "promptTerms": [
+      {
+        "term": "contrato_trabajo",
+        "start": 35,
+        "end": 54
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3604,6 +4547,13 @@
     "code": "1C03038",
     "section": "1C",
     "prompt": "¿Qué ocurriría si resultase nula solo una parte del contrato de trabajo?",
+    "promptTerms": [
+      {
+        "term": "contrato_trabajo",
+        "start": 52,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3629,6 +4579,13 @@
     "code": "1C03039",
     "section": "1C",
     "prompt": "¿Qué puede ser causa de despido disciplinario?",
+    "promptTerms": [
+      {
+        "term": "despido",
+        "start": 24,
+        "end": 31
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3704,6 +4661,13 @@
     "code": "1C03043",
     "section": "1C",
     "prompt": "¿Qué sucede cuando se declara improcedente un despido?",
+    "promptTerms": [
+      {
+        "term": "despido",
+        "start": 46,
+        "end": 53
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3754,6 +4718,13 @@
     "code": "1C03045",
     "section": "1C",
     "prompt": "¿Tiene derecho a vacaciones el trabajador autónomo económicamente dependiente?",
+    "promptTerms": [
+      {
+        "term": "trade",
+        "start": 31,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3779,6 +4750,13 @@
     "code": "1C03046",
     "section": "1C",
     "prompt": "¿Qué efectos tiene la falta de formalización por escrito del contrato entre el trabajador autónomo económicamente dependiente y su cliente?",
+    "promptTerms": [
+      {
+        "term": "trade",
+        "start": 79,
+        "end": 125
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3804,6 +4782,13 @@
     "code": "1C03047",
     "section": "1C",
     "prompt": "¿Cómo se formaliza el contrato entre el trabajador autónomo económicamente dependiente y su cliente?",
+    "promptTerms": [
+      {
+        "term": "trade",
+        "start": 40,
+        "end": 86
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3829,6 +4814,13 @@
     "code": "1C03048",
     "section": "1C",
     "prompt": "¿Qué característica debe tener un trabajador autónomo económicamente dependiente?",
+    "promptTerms": [
+      {
+        "term": "trade",
+        "start": 34,
+        "end": 80
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3854,6 +4846,13 @@
     "code": "1C03049",
     "section": "1C",
     "prompt": "¿Puede el trabajador autónomo económicamente dependiente tener trabajadores asalariados?",
+    "promptTerms": [
+      {
+        "term": "trade",
+        "start": 10,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3879,6 +4878,13 @@
     "code": "1C03050",
     "section": "1C",
     "prompt": "¿Quién puede ser considerado trabajador autónomo económicamente dependiente (TRADE)?",
+    "promptTerms": [
+      {
+        "term": "trade",
+        "start": 29,
+        "end": 75
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3904,6 +4910,13 @@
     "code": "1C03051",
     "section": "1C",
     "prompt": "¿Quién será competente, en su caso, para conocer de los litigios derivados del contrato de trabajo?",
+    "promptTerms": [
+      {
+        "term": "contrato_trabajo",
+        "start": 79,
+        "end": 98
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3929,6 +4942,13 @@
     "code": "1C03052",
     "section": "1C",
     "prompt": "¿Pueden los trabajadores ocupar el centro de trabajo en base al ejercicio del derecho de huelga?",
+    "promptTerms": [
+      {
+        "term": "huelga",
+        "start": 89,
+        "end": 95
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3954,6 +4974,13 @@
     "code": "1C03053",
     "section": "1C",
     "prompt": "El derecho de huelga, ¿puede ser objeto de restricción en los contratos de trabajo por parte de los propios trabajadores a cambio de una compensación económica?",
+    "promptTerms": [
+      {
+        "term": "huelga",
+        "start": 14,
+        "end": 20
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -3979,6 +5006,13 @@
     "code": "1C03054",
     "section": "1C",
     "prompt": "El acuerdo de declaración de huelga debe ser expreso, ¿dónde debe adoptarse?",
+    "promptTerms": [
+      {
+        "term": "huelga",
+        "start": 29,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4004,6 +5038,13 @@
     "code": "1C03055",
     "section": "1C",
     "prompt": "¿Con qué antelación, al inicio de la huelga, debe comunicarse al empresario el acuerdo de declaración de la misma?",
+    "promptTerms": [
+      {
+        "term": "huelga",
+        "start": 37,
+        "end": 43
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4029,6 +5070,13 @@
     "code": "1C03056",
     "section": "1C",
     "prompt": "¿Con qué antelación, al inicio de la huelga, debe comunicarse al empresario el acuerdo de declaración de la misma en el caso de empresas encargadas de cualquier clase de servicios públicos?",
+    "promptTerms": [
+      {
+        "term": "huelga",
+        "start": 37,
+        "end": 43
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4054,6 +5102,18 @@
     "code": "1C03057",
     "section": "1C",
     "prompt": "¿Cómo afecta el derecho de huelga al contrato de trabajo?",
+    "promptTerms": [
+      {
+        "term": "huelga",
+        "start": 27,
+        "end": 33
+      },
+      {
+        "term": "contrato_trabajo",
+        "start": 37,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4079,6 +5139,18 @@
     "code": "1C03058",
     "section": "1C",
     "prompt": "En relación con las obligaciones respecto de la Seguridad Social, ¿qué efectos tiene el ejercicio del derecho de huelga por parte de los trabajadores?",
+    "promptTerms": [
+      {
+        "term": "seguridad_social",
+        "start": 48,
+        "end": 64
+      },
+      {
+        "term": "huelga",
+        "start": 113,
+        "end": 119
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4129,6 +5201,13 @@
     "code": "1C03061",
     "section": "1C",
     "prompt": "Cuando un empresario decida el cierre de un centro de trabajo por causa de huelga o irregularidad colectiva grave, ¿qué debe hacer?",
+    "promptTerms": [
+      {
+        "term": "huelga",
+        "start": 75,
+        "end": 81
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4179,6 +5258,13 @@
     "code": "1C03063",
     "section": "1C",
     "prompt": "¿Cuáles de las siguientes se consideran modificaciones sustanciales de un contrato de trabajo?",
+    "promptTerms": [
+      {
+        "term": "contrato_trabajo",
+        "start": 74,
+        "end": 93
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4204,6 +5290,18 @@
     "code": "1C03064",
     "section": "1C",
     "prompt": "Ante el planteamiento, por parte del empresario, de una modificación sustancial de su contrato de trabajo, ¿qué puede hacer el trabajador si no está de acuerdo?",
+    "promptTerms": [
+      {
+        "term": "modificacion_sustancial",
+        "start": 56,
+        "end": 79
+      },
+      {
+        "term": "contrato_trabajo",
+        "start": 86,
+        "end": 105
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4254,6 +5352,13 @@
     "code": "1C03066",
     "section": "1C",
     "prompt": "Cuando los trabajadores ejercen su derecho de huelga, ¿qué sucede con los contratos de trabajo?",
+    "promptTerms": [
+      {
+        "term": "huelga",
+        "start": 46,
+        "end": 52
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4279,6 +5384,13 @@
     "code": "1C03067",
     "section": "1C",
     "prompt": "Un despido se considera colectivo cuando…",
+    "promptTerms": [
+      {
+        "term": "despido",
+        "start": 3,
+        "end": 10
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4304,6 +5416,13 @@
     "code": "1C03068",
     "section": "1C",
     "prompt": "¿Qué debe hacer una empresa que se plantee llevar a cabo un despido colectivo?",
+    "promptTerms": [
+      {
+        "term": "despido",
+        "start": 60,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4329,6 +5448,13 @@
     "code": "1C03069",
     "section": "1C",
     "prompt": "¿Qué causas pueden motivar un despido colectivo?",
+    "promptTerms": [
+      {
+        "term": "despido",
+        "start": 30,
+        "end": 37
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4379,6 +5505,13 @@
     "code": "1C03071",
     "section": "1C",
     "prompt": "¿Qué caracteriza el contrato a tiempo parcial?",
+    "promptTerms": [
+      {
+        "term": "tiempo_parcial",
+        "start": 20,
+        "end": 45
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4480,6 +5613,13 @@
     "code": "1C03075",
     "section": "1C",
     "prompt": "Puede ser causa de suspensión del contrato de trabajo …",
+    "promptTerms": [
+      {
+        "term": "contrato_trabajo",
+        "start": 34,
+        "end": 53
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4505,6 +5645,13 @@
     "code": "1C03076",
     "section": "1C",
     "prompt": "En caso de incapacidad temporal del trabajador, ¿en qué situación se encuentra el contrato de trabajo?",
+    "promptTerms": [
+      {
+        "term": "contrato_trabajo",
+        "start": 82,
+        "end": 101
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4555,6 +5702,13 @@
     "code": "1C03078",
     "section": "1C",
     "prompt": "¿Puede un trabajador disponer libremente, dentro del ámbito de la negociación de un contrato de trabajo, de los derechos que le reconocen las normas del Estado?",
+    "promptTerms": [
+      {
+        "term": "contrato_trabajo",
+        "start": 84,
+        "end": 103
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4605,6 +5759,18 @@
     "code": "1C03080",
     "section": "1C",
     "prompt": "La persona física titular de una autorización de transporte público de mercancías que gestione, como porteador, con autonomía económica su empresa, ¿puede realizar también transportes como asalariado con sus propios vehículos?",
+    "promptTerms": [
+      {
+        "term": "autorizacion_transporte",
+        "start": 33,
+        "end": 67
+      },
+      {
+        "term": "porteador",
+        "start": 101,
+        "end": 110
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4731,6 +5897,13 @@
     "code": "1C03085",
     "section": "1C",
     "prompt": "Para que un contrato de trabajo se entienda celebrado por un tiempo determinado, ¿dónde debe figurar dicho plazo o tiempo?",
+    "promptTerms": [
+      {
+        "term": "contrato_trabajo",
+        "start": 12,
+        "end": 31
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4756,6 +5929,13 @@
     "code": "1C03086",
     "section": "1C",
     "prompt": "Según la normativa vigente, ¿durante qué período de tiempo, como máximo, queda suspendido el contrato de trabajo en caso de maternidad?",
+    "promptTerms": [
+      {
+        "term": "contrato_trabajo",
+        "start": 93,
+        "end": 112
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4931,6 +6111,13 @@
     "code": "1C03093",
     "section": "1C",
     "prompt": "Si el empresario, a la hora de despedir a un trabajador, se basa en causas como pertenecer a un partido político o sindicato, religión, edad, sexo, etc., ¿cómo se califica el despido?",
+    "promptTerms": [
+      {
+        "term": "despido",
+        "start": 175,
+        "end": 182
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -4956,6 +6143,13 @@
     "code": "1C03094",
     "section": "1C",
     "prompt": "Si un trabajador es despedido y la empresa resulta obligada por una sentencia judicial a readmitirle, ¿cómo habrá sido calificado el despido por el juez?",
+    "promptTerms": [
+      {
+        "term": "despido",
+        "start": 133,
+        "end": 140
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5231,6 +6425,13 @@
     "code": "1C03105",
     "section": "1C",
     "prompt": "¿Puede no ser voluntaria la prestación de trabajo en horas extraordinarias?",
+    "promptTerms": [
+      {
+        "term": "horas_extraordinarias",
+        "start": 53,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5257,6 +6458,18 @@
     "code": "1C03106",
     "section": "1C",
     "prompt": "¿Puede realizar horas extraordinarias una persona contratada a tiempo parcial?",
+    "promptTerms": [
+      {
+        "term": "horas_extraordinarias",
+        "start": 16,
+        "end": 37
+      },
+      {
+        "term": "tiempo_parcial",
+        "start": 63,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5282,6 +6495,13 @@
     "code": "1C03107",
     "section": "1C",
     "prompt": "¿Puede realizar horas extraordinarias una persona contratada contrato de formación para la obtención de practica profesional?",
+    "promptTerms": [
+      {
+        "term": "horas_extraordinarias",
+        "start": 16,
+        "end": 37
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5307,6 +6527,13 @@
     "code": "1C03108",
     "section": "1C",
     "prompt": "¿Puede realizar horas extraordinarias una persona contratada contrato de formación en alternancia?",
+    "promptTerms": [
+      {
+        "term": "horas_extraordinarias",
+        "start": 16,
+        "end": 37
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5357,6 +6584,13 @@
     "code": "1C03110",
     "section": "1C",
     "prompt": "En un contrato a tiempo parcial, ¿cuántas horas complementarias pueden pactarse como regla general?",
+    "promptTerms": [
+      {
+        "term": "tiempo_parcial",
+        "start": 6,
+        "end": 31
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5382,6 +6616,13 @@
     "code": "1C03111",
     "section": "1C",
     "prompt": "¿Qué contrato de trabajo de los siguientes debe formalizarse por escrito siempre?",
+    "promptTerms": [
+      {
+        "term": "contrato_trabajo",
+        "start": 5,
+        "end": 24
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5432,6 +6673,18 @@
     "code": "1C03113",
     "section": "1C",
     "prompt": "El transportista titular de un vehículo con autorización de transporte, cuando efectúa servicios de manera exclusiva para un único cargador, ¿puede tener una relación laboral con él?",
+    "promptTerms": [
+      {
+        "term": "autorizacion_transporte",
+        "start": 44,
+        "end": 70
+      },
+      {
+        "term": "cargador",
+        "start": 131,
+        "end": 139
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5457,6 +6710,13 @@
     "code": "1C03114",
     "section": "1C",
     "prompt": "El contrato entre el trabajador autónomo económicamente dependiente y su cliente, ¿es un contrato formal?",
+    "promptTerms": [
+      {
+        "term": "trade",
+        "start": 21,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5482,6 +6742,13 @@
     "code": "1C03115",
     "section": "1C",
     "prompt": "En una empresa de 50 trabajadores, ¿cuántos trabajadores, como mínimo, deben ser objeto de despido para que se considere despido colectivo?",
+    "promptTerms": [
+      {
+        "term": "despido",
+        "start": 91,
+        "end": 98
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5507,6 +6774,13 @@
     "code": "1C03116",
     "section": "1C",
     "prompt": "En una empresa de 150 trabajadores, ¿cuántos trabajadores, como mínimo, deben ser objeto de despido para que se considere despido colectivo?",
+    "promptTerms": [
+      {
+        "term": "despido",
+        "start": 92,
+        "end": 99
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5532,6 +6806,13 @@
     "code": "1C03117",
     "section": "1C",
     "prompt": "En una empresa de 750 trabajadores, ¿cuántos trabajadores, como mínimo, deben ser objeto de despido para que se considere despido colectivo?",
+    "promptTerms": [
+      {
+        "term": "despido",
+        "start": 92,
+        "end": 99
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5557,6 +6838,13 @@
     "code": "1C03118",
     "section": "1C",
     "prompt": "¿En que caso debe notificar la empresa su intención de realizar un despido a los representantes de los trabajadores para iniciar un período de consultas?",
+    "promptTerms": [
+      {
+        "term": "despido",
+        "start": 67,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5582,6 +6870,13 @@
     "code": "1C03119",
     "section": "1C",
     "prompt": "¿Cuál es una característica del contrato a tiempo parcial?",
+    "promptTerms": [
+      {
+        "term": "tiempo_parcial",
+        "start": 32,
+        "end": 57
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5607,6 +6902,18 @@
     "code": "1C03120",
     "section": "1C",
     "prompt": "¿Cuántas horas extraordinarias, como máximo, puede realizar una persona contratada a tiempo parcial?",
+    "promptTerms": [
+      {
+        "term": "horas_extraordinarias",
+        "start": 9,
+        "end": 30
+      },
+      {
+        "term": "tiempo_parcial",
+        "start": 85,
+        "end": 99
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5632,6 +6939,18 @@
     "code": "1C03121",
     "section": "1C",
     "prompt": "En un contrato a tiempo parcial, ¿cuántas horas complementarias pueden pactarse como máximo si lo permite el convenio colectivo aplicable?",
+    "promptTerms": [
+      {
+        "term": "tiempo_parcial",
+        "start": 6,
+        "end": 31
+      },
+      {
+        "term": "convenio_colectivo",
+        "start": 109,
+        "end": 127
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5657,6 +6976,13 @@
     "code": "1C04001",
     "section": "1C",
     "prompt": "¿A qué vehículos, de los que se enumeran, no se aplican el Reglamento (CE) 561/2006?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 59,
+        "end": 83
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5682,6 +7008,13 @@
     "code": "1C04002",
     "section": "1C",
     "prompt": "¿Cómo se llama la tarjeta que identifica a la empresa y permite visualizar, imprimir y transferir la información almacenada en el tacógrafo y activar y desactivar el bloqueo del tacógrafo?",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 130,
+        "end": 139
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5707,6 +7040,13 @@
     "code": "1C04003",
     "section": "1C",
     "prompt": "¿Cómo se realiza el control del cumplimiento de los tiempos de conducción establecido por la normativa de la Unión Europea?",
+    "promptTerms": [
+      {
+        "term": "union_europea",
+        "start": 109,
+        "end": 122
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5732,6 +7072,13 @@
     "code": "1C04004",
     "section": "1C",
     "prompt": "¿Cuál de los datos siguientes registra el aparato de control o tacógrafo?",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 63,
+        "end": 72
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5757,6 +7104,13 @@
     "code": "1C04005",
     "section": "1C",
     "prompt": "¿Cuándo no será obligatorio el cumplimiento de las obligaciones impuestas en los Reglamentos (CE) 561/2006 y (UE) 165/2014?",
+    "promptTerms": [
+      {
+        "term": "union_europea",
+        "start": 110,
+        "end": 112
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5782,6 +7136,13 @@
     "code": "1C04006",
     "section": "1C",
     "prompt": "¿Debe el conductor anotar la matrícula del vehículo que conduzca en el disco del tacógrafo?",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 81,
+        "end": 90
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5807,6 +7168,13 @@
     "code": "1C04007",
     "section": "1C",
     "prompt": "¿Dónde se efectuará la instalación de los aparatos de control previstos en el Reglamento (UE) 165/2014?",
+    "promptTerms": [
+      {
+        "term": "reglamento_165_2014",
+        "start": 78,
+        "end": 102
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5832,6 +7200,23 @@
     "code": "1C04008",
     "section": "1C",
     "prompt": "Para poder homologar un tacógrafo en la UE, ¿dónde presentará el fabricante la solicitud de homologación?",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 24,
+        "end": 33
+      },
+      {
+        "term": "union_europea",
+        "start": 40,
+        "end": 42
+      },
+      {
+        "term": "homologacion",
+        "start": 92,
+        "end": 104
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5857,6 +7242,13 @@
     "code": "1C04009",
     "section": "1C",
     "prompt": "¿Dónde se presentarán las adiciones o modificaciones a un modelo homologado de un aparato tacógrafo?",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 82,
+        "end": 99
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5882,6 +7274,13 @@
     "code": "1C04010",
     "section": "1C",
     "prompt": "¿Cuándo puede retirar del tacógrafo su tarjeta el conductor?",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 26,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5907,6 +7306,13 @@
     "code": "1C04011",
     "section": "1C",
     "prompt": "¿Cuándo puede retirar del tacógrafo su disco diagrama el conductor?",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 26,
+        "end": 35
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5932,6 +7338,13 @@
     "code": "1C04012",
     "section": "1C",
     "prompt": "¿En qué posición debe estar colocado el conmutador del aparato tacógrafo mientras el conductor carga el vehículo?",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 55,
+        "end": 72
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -5982,6 +7395,13 @@
     "code": "1C04014",
     "section": "1C",
     "prompt": "¿Qué deben hacer los conductores en los casos de avería del aparato tacógrafo?",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 60,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6007,6 +7427,13 @@
     "code": "1C04015",
     "section": "1C",
     "prompt": "¿Qué fin tiene el Reglamento (CE) 561/2006?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 18,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6032,6 +7459,13 @@
     "code": "1C04016",
     "section": "1C",
     "prompt": "¿Qué función debe garantizar el tacógrafo digital?",
+    "promptTerms": [
+      {
+        "term": "tacografo_digital",
+        "start": 32,
+        "end": 49
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6058,6 +7492,18 @@
     "code": "1C04017",
     "section": "1C",
     "prompt": "¿Qué marca de homologación deben llevar los aparatos de control, según el Reglamento (UE) 165/2014?",
+    "promptTerms": [
+      {
+        "term": "homologacion",
+        "start": 14,
+        "end": 26
+      },
+      {
+        "term": "reglamento_165_2014",
+        "start": 74,
+        "end": 98
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6083,6 +7529,13 @@
     "code": "1C04018",
     "section": "1C",
     "prompt": "¿Qué objetivos persigue el Reglamento (CE) 561/2006 con las normas sobre tiempos de conducción y descanso?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 27,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6108,6 +7561,13 @@
     "code": "1C04019",
     "section": "1C",
     "prompt": "¿Qué se entiende por descanso a los efectos previstos en el Reglamento (CE) 561/2006?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 60,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6133,6 +7593,13 @@
     "code": "1C04020",
     "section": "1C",
     "prompt": "¿Quién es responsable de hacer reparar el tacógrafo en caso de avería?",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 42,
+        "end": 51
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6158,6 +7625,13 @@
     "code": "1C04022",
     "section": "1C",
     "prompt": "¿Sobre qué trata el Reglamento (CE) 561/2006?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 20,
+        "end": 44
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6183,6 +7657,13 @@
     "code": "1C04023",
     "section": "1C",
     "prompt": "A efectos del Reglamento (CE) 561/2006, se produce transporte por carretera:",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 14,
+        "end": 38
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6208,6 +7689,13 @@
     "code": "1C04024",
     "section": "1C",
     "prompt": "A los efectos del Reglamento (CE) 561/2006, ¿qué se entiende por semana?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 18,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6233,6 +7721,13 @@
     "code": "1C04025",
     "section": "1C",
     "prompt": "Cuando sean dos las personas que se alternen en la conducción de un vehículo obligado a llevar instalado un tacógrafo digital:",
+    "promptTerms": [
+      {
+        "term": "tacografo_digital",
+        "start": 108,
+        "end": 125
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6258,6 +7753,18 @@
     "code": "1C04026",
     "section": "1C",
     "prompt": "De acuerdo con el Reglamento (CE) 561/2006, ¿a cuánto puede reducirse el tiempo de descanso diario?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 18,
+        "end": 42
+      },
+      {
+        "term": "descanso_diario",
+        "start": 83,
+        "end": 98
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6283,6 +7790,23 @@
     "code": "1C04027",
     "section": "1C",
     "prompt": "De acuerdo con el Reglamento (CE) 561/2006, las empresas de transporte que utilicen vehículos dotados de tacógrafo digital garantizarán que todos los datos transferidos de la unidad instalada en el vehículo y de la tarjeta de conductor se conserven durante al menos:",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 18,
+        "end": 42
+      },
+      {
+        "term": "tacografo_digital",
+        "start": 105,
+        "end": 122
+      },
+      {
+        "term": "tarjeta_conductor",
+        "start": 215,
+        "end": 235
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6308,6 +7832,13 @@
     "code": "1C04028",
     "section": "1C",
     "prompt": "De acuerdo con el Reglamento (CE) 561/2006, si un conductor conduce una semana 25 horas, ¿cuántas horas podrá conducir, como máximo, la semana siguiente?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 18,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6333,6 +7864,18 @@
     "code": "1C04029",
     "section": "1C",
     "prompt": "De acuerdo con el Reglamento (UE) 165/2014 el aparato control tacógrafo, ¿con qué frecuencia debe pasar una revisión obligatoria?",
+    "promptTerms": [
+      {
+        "term": "reglamento_165_2014",
+        "start": 18,
+        "end": 42
+      },
+      {
+        "term": "tacografo",
+        "start": 62,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6358,6 +7901,13 @@
     "code": "1C04030",
     "section": "1C",
     "prompt": "El control periódico del aparato tacógrafo analógico:",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 25,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6383,6 +7933,18 @@
     "code": "1C04031",
     "section": "1C",
     "prompt": "Según lo señalado en el Reglamento (UE) 165/2014 sobre utilización del tacógrafo, ¿qué deben hacer los conductores durante el tiempo de avería del aparato?",
+    "promptTerms": [
+      {
+        "term": "reglamento_165_2014",
+        "start": 24,
+        "end": 48
+      },
+      {
+        "term": "tacografo",
+        "start": 71,
+        "end": 80
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6408,6 +7970,23 @@
     "code": "1C04032",
     "section": "1C",
     "prompt": "Según la Orden FOM/1190/2005, por la que se regula la implantación del tacógrafo digital, los conductores que deseen renovar su tarjeta de conductor, ¿cuántos días antes de su caducidad deben solicitarla?",
+    "promptTerms": [
+      {
+        "term": "orden_fom_1190_2005",
+        "start": 9,
+        "end": 28
+      },
+      {
+        "term": "tacografo_digital",
+        "start": 71,
+        "end": 88
+      },
+      {
+        "term": "tarjeta_conductor",
+        "start": 128,
+        "end": 148
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6433,6 +8012,23 @@
     "code": "1C04033",
     "section": "1C",
     "prompt": "Según la Orden FOM/1190/2005, por la que se regula la implantación del tacógrafo digital, en caso de pérdida, robo, deterioro o mal funcionamiento de la tarjeta de conductor, ¿en qué plazo deben solicitar los conductores la sustitución de la misma al órgano competente en materia de transporte por carretera?",
+    "promptTerms": [
+      {
+        "term": "orden_fom_1190_2005",
+        "start": 9,
+        "end": 28
+      },
+      {
+        "term": "tacografo_digital",
+        "start": 71,
+        "end": 88
+      },
+      {
+        "term": "tarjeta_conductor",
+        "start": 153,
+        "end": 173
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6458,6 +8054,13 @@
     "code": "1C04034",
     "section": "1C",
     "prompt": "Según la normativa comunitaria, ¿qué componentes tiene el tacógrafo digital?",
+    "promptTerms": [
+      {
+        "term": "tacografo_digital",
+        "start": 58,
+        "end": 75
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6483,6 +8086,13 @@
     "code": "1C04035",
     "section": "1C",
     "prompt": "Según la Ley 16/1987 de Ordenación de los Transportes Terrestres, ¿hasta qué límite no son sancionables los excesos en los tiempos máximos de conducción?",
+    "promptTerms": [
+      {
+        "term": "lott",
+        "start": 9,
+        "end": 20
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6508,6 +8118,13 @@
     "code": "1C04036",
     "section": "1C",
     "prompt": "Según la Ley 16/1987 de Ordenación de los Transportes Terrestres, ¿hasta qué límite no son sancionables las disminuciones de los períodos de descanso de los conductores?",
+    "promptTerms": [
+      {
+        "term": "lott",
+        "start": 9,
+        "end": 20
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6533,6 +8150,13 @@
     "code": "1C04037",
     "section": "1C",
     "prompt": "El Reglamento (CE) 561/2006 ¿a qué tipo de vehículos de transporte no se aplica?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 3,
+        "end": 27
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6558,6 +8182,18 @@
     "code": "1C04038",
     "section": "1C",
     "prompt": "Según el Reglamento (UE) 165/2014, si un conductor descarga el vehículo y se dirige en vacío a recoger una carga, ¿cómo debe llevar el tacógrafo digital?",
+    "promptTerms": [
+      {
+        "term": "reglamento_165_2014",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "tacografo_digital",
+        "start": 135,
+        "end": 152
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6583,6 +8219,18 @@
     "code": "1C04039",
     "section": "1C",
     "prompt": "Según el Reglamento (UE) 165/2014, de entre las opciones enumeradas, ¿qué deberá registrar necesariamente el aparato tacógrafo?",
+    "promptTerms": [
+      {
+        "term": "reglamento_165_2014",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "tacografo",
+        "start": 109,
+        "end": 126
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6608,6 +8256,18 @@
     "code": "1C04040",
     "section": "1C",
     "prompt": "Según el Reglamento (UE) 165/2014, ¿la lectura del cuentakilómetros es un dato que el conductor debe indicar en la hoja de registro?",
+    "promptTerms": [
+      {
+        "term": "reglamento_165_2014",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "hoja_registro",
+        "start": 115,
+        "end": 131
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6633,6 +8293,18 @@
     "code": "1C04041",
     "section": "1C",
     "prompt": "Según el Reglamento (UE) 165/2014, ¿es obligatorio que el tacógrafo esté homologado?",
+    "promptTerms": [
+      {
+        "term": "reglamento_165_2014",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "tacografo",
+        "start": 58,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6658,6 +8330,23 @@
     "code": "1C04042",
     "section": "1C",
     "prompt": "Según el Reglamento (UE) 165/2014, ¿el conductor debe indicar en la hoja de registro del tacógrafo el número de matrícula del vehículo?",
+    "promptTerms": [
+      {
+        "term": "reglamento_165_2014",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "hoja_registro",
+        "start": 68,
+        "end": 84
+      },
+      {
+        "term": "tacografo",
+        "start": 89,
+        "end": 98
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6683,6 +8372,23 @@
     "code": "1C04043",
     "section": "1C",
     "prompt": "Según el Reglamento (UE) 165/2014, ¿el conductor debe consignar en la hoja de registro del tacógrafo los datos de fecha y lugar?",
+    "promptTerms": [
+      {
+        "term": "reglamento_165_2014",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "hoja_registro",
+        "start": 70,
+        "end": 86
+      },
+      {
+        "term": "tacografo",
+        "start": 91,
+        "end": 100
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6708,6 +8414,13 @@
     "code": "1C04044",
     "section": "1C",
     "prompt": "Según el Reglamento (UE) 165/2014, ¿durante cuántos segundos tiene que producirse el rebasamiento de la velocidad autorizada para un vehículo para considerarse exceso de velocidad?",
+    "promptTerms": [
+      {
+        "term": "reglamento_165_2014",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6733,6 +8446,18 @@
     "code": "1C04045",
     "section": "1C",
     "prompt": "Según el Reglamento (UE) 165/2014, ¿dónde se puede proceder a la instalación de un tacógrafo en España?",
+    "promptTerms": [
+      {
+        "term": "reglamento_165_2014",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "tacografo",
+        "start": 83,
+        "end": 92
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6758,6 +8483,18 @@
     "code": "1C04046",
     "section": "1C",
     "prompt": "Según el Reglamento (UE) 165/2014 relativo al aparato de control en el sector de los transportes por carretera, ¿qué deberá hacer el conductor en caso de deterioro de la tarjeta de conductor o en caso de que no obre en poder de este?",
+    "promptTerms": [
+      {
+        "term": "reglamento_165_2014",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "tarjeta_conductor",
+        "start": 170,
+        "end": 190
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6784,6 +8521,18 @@
     "code": "1C04047",
     "section": "1C",
     "prompt": "Según el Reglamento (UE) 165/2014 ¿qué deberá registrar necesariamente el aparato tacógrafo?",
+    "promptTerms": [
+      {
+        "term": "reglamento_165_2014",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "tacografo",
+        "start": 74,
+        "end": 91
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6809,6 +8558,13 @@
     "code": "1C04048",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, si una semana se conduce 45 horas, ¿cuánto se podrá conducir la semana siguiente?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6834,6 +8590,13 @@
     "code": "1C04049",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, si durante una semana se conduce 56 horas, ¿cuánto puede conducirse la semana siguiente?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6859,6 +8622,13 @@
     "code": "1C04050",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, si durante una semana no se descansan todos los días 11 horas ininterrumpidas, ¿cuándo deberá recuperarse necesariamente el tiempo de descanso que falta?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6884,6 +8654,13 @@
     "code": "1C04051",
     "section": "1C",
     "prompt": "De entre las opciones enumeradas a continuación, ¿a qué tipo de transportes no se aplicará el Reglamento (CE) 561/2006?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 94,
+        "end": 118
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6909,6 +8686,13 @@
     "code": "1C04052",
     "section": "1C",
     "prompt": "Durante el período de avería del tacógrafo y hasta que este sea reparado, ¿qué debe hacerse?",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 33,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6934,6 +8718,13 @@
     "code": "1C04053",
     "section": "1C",
     "prompt": "El Reglamento (UE) 165/2014 y el 561/06, ¿a qué tipo de transportes no se aplicarán?",
+    "promptTerms": [
+      {
+        "term": "reglamento_165_2014",
+        "start": 3,
+        "end": 27
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6959,6 +8750,18 @@
     "code": "1C04054",
     "section": "1C",
     "prompt": "El Reglamento (CE) 561/2006, ¿qué descanso establece para el régimen de conducción en equipo de un vehículo?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 3,
+        "end": 27
+      },
+      {
+        "term": "conduccion_en_equipo",
+        "start": 72,
+        "end": 92
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -6984,6 +8787,13 @@
     "code": "1C04055",
     "section": "1C",
     "prompt": "El Reglamento (CE) 561/2006 tiene, entre otras, la finalidad de:",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 3,
+        "end": 27
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7009,6 +8819,13 @@
     "code": "1C04056",
     "section": "1C",
     "prompt": "El Reglamento (CE) 561/2006, relativo a la armonización de determinadas disposiciones en materia social en el sector de los transportes por carretera, ¿a qué tipo de vehículos de transporte de mercancías no se aplica?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 3,
+        "end": 27
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7034,6 +8851,13 @@
     "code": "1C04057",
     "section": "1C",
     "prompt": "El Reglamento (CE) 561/2006, relativo a la armonización de determinadas disposiciones en materia social en el sector de los transportes por carretera, ¿a qué tipo de vehículos de transporte no se aplica?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 3,
+        "end": 27
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7059,6 +8883,13 @@
     "code": "1C04058",
     "section": "1C",
     "prompt": "El tacógrafo es un aparato de control de tiempos de conducción, descansos y otros datos que…",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 3,
+        "end": 12
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7084,6 +8915,13 @@
     "code": "1C04059",
     "section": "1C",
     "prompt": "En caso de avería del tacógrafo en el curso de un viaje, la reparación debe ser efectuada en el camino cuando el regreso a la oficina central esté previsto efectuarlo en un plazo superior a:",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 22,
+        "end": 31
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7109,6 +8947,18 @@
     "code": "1C04060",
     "section": "1C",
     "prompt": "En caso de avería del tacógrafo, según lo dispuesto en el Reglamento (UE) 165/2014, ¿qué debe hacer el empresario?",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 22,
+        "end": 31
+      },
+      {
+        "term": "reglamento_165_2014",
+        "start": 58,
+        "end": 82
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7134,6 +8984,13 @@
     "code": "1C04061",
     "section": "1C",
     "prompt": "En caso de avería o funcionamiento defectuoso del tacógrafo, ¿en qué plazo deberá el empresario hacerlo reparar?",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 50,
+        "end": 59
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7159,6 +9016,13 @@
     "code": "1C04062",
     "section": "1C",
     "prompt": "En el caso de conducción en equipo, ¿cómo se considera el tiempo transcurrido durante la circulación del vehículo en el que uno de los dos conductores permanece sentado junto al conductor o acostado en una litera?",
+    "promptTerms": [
+      {
+        "term": "conduccion_en_equipo",
+        "start": 14,
+        "end": 34
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7184,6 +9048,13 @@
     "code": "1C04063",
     "section": "1C",
     "prompt": "En el Reglamento (CE) 561/2006 ¿qué edad mínima tienen que tener los ayudantes?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 6,
+        "end": 30
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7209,6 +9080,18 @@
     "code": "1C04064",
     "section": "1C",
     "prompt": "En un tacógrafo digital, ¿cómo se llama la tarjeta que identifica al titular y permite activar, probar y calibrar el tacógrafo, así como transferir datos registrados en el mismo?",
+    "promptTerms": [
+      {
+        "term": "tacografo_digital",
+        "start": 6,
+        "end": 23
+      },
+      {
+        "term": "tacografo",
+        "start": 117,
+        "end": 126
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7234,6 +9117,13 @@
     "code": "1C04065",
     "section": "1C",
     "prompt": "La normativa de tacógrafo y tiempos de conducción, ¿a qué vehículos no se aplicará?",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 16,
+        "end": 25
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7259,6 +9149,18 @@
     "code": "1C04066",
     "section": "1C",
     "prompt": "Para que la tarjeta de conductor sea legalmente utilizable en un tacógrafo, ¿qué deberá llevar impreso?",
+    "promptTerms": [
+      {
+        "term": "tarjeta_conductor",
+        "start": 12,
+        "end": 32
+      },
+      {
+        "term": "tacografo",
+        "start": 65,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7284,6 +9186,13 @@
     "code": "1C04067",
     "section": "1C",
     "prompt": "Para que la hoja de registro (disco-diagrama) sea legalmente utilizable, ¿qué deberá llevar impreso?",
+    "promptTerms": [
+      {
+        "term": "hoja_registro",
+        "start": 12,
+        "end": 28
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7309,6 +9218,13 @@
     "code": "1C04068",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿cómo debe el empresario organizar el trabajo de los conductores?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7335,6 +9251,18 @@
     "code": "1C04069",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿cómo puede ser el descanso diario de los conductores tomado fuera del centro de explotación de la empresa?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "descanso_diario",
+        "start": 54,
+        "end": 69
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7360,6 +9288,13 @@
     "code": "1C04070",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿cuándo puede el conductor apartarse de lo dispuesto en dicho Reglamento?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7385,6 +9320,13 @@
     "code": "1C04071",
     "section": "1C",
     "prompt": "Según el Reglamento (UE) 165/2014 ¿qué deberá estar en condiciones de presentar el conductor, siempre que lo solicite un inspector?",
+    "promptTerms": [
+      {
+        "term": "reglamento_165_2014",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7410,6 +9352,13 @@
     "code": "1C04072",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, cuando un conductor acompañe a un vehículo transportado en un transbordador o en tren, ¿puede interrumpir su descanso?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7435,6 +9384,18 @@
     "code": "1C04073",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿cómo puede sustituirse la pausa de 45 minutos?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "pausa",
+        "start": 62,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7460,6 +9421,13 @@
     "code": "1C04075",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿cómo se considerará el tiempo utilizado en viajar a un lugar para hacerse cargo de un vehículo comprendido en el ámbito de aplicación del reglamento mencionado, o en volver de ese lugar, cuando el vehículo no se encuentre ni en el domicilio del conductor ni en el centro de operaciones del empresario?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7485,6 +9453,18 @@
     "code": "1C04076",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿cómo se puede fraccionar el descanso diario?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "descanso_diario",
+        "start": 64,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7510,6 +9490,18 @@
     "code": "1C04077",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿cuál es el máximo permitido de conducción diaria?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "conduccion_diaria",
+        "start": 67,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7535,6 +9527,18 @@
     "code": "1C04078",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿cuál es el mínimo descanso semanal reducido que puede efectuar un conductor?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "descanso_semanal_reducido",
+        "start": 54,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7560,6 +9564,18 @@
     "code": "1C04079",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿cuál será el máximo período de conducción semanal?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "conduccion_semanal",
+        "start": 67,
+        "end": 85
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7585,6 +9601,13 @@
     "code": "1C04080",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿cuál será el período de conducción máximo bisemanal?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7610,6 +9633,13 @@
     "code": "1C04081",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿cuál será el período máximo de conducción ininterrumpida?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7635,6 +9665,18 @@
     "code": "1C04082",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿cuándo hay que compensar una reducción del descanso semanal?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "descanso_semanal",
+        "start": 79,
+        "end": 95
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7660,6 +9702,18 @@
     "code": "1C04083",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿cuántas horas tendrá como mínimo el período de descanso semanal reducido?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "descanso_semanal_reducido",
+        "start": 83,
+        "end": 108
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7685,6 +9739,18 @@
     "code": "1C04084",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿cuántas horas tendrá el período de descanso semanal normal?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "descanso_semanal",
+        "start": 71,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7710,6 +9776,18 @@
     "code": "1C04085",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿cuántas veces se permite reducir el descanso diario a 9 horas diarias?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "descanso_diario",
+        "start": 72,
+        "end": 87
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7735,6 +9813,13 @@
     "code": "1C04086",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿durante cuánto tiempo tiene la empresa la obligación de conservar los datos de la tarjeta del conductor?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7760,6 +9845,18 @@
     "code": "1C04087",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿es obligatorio instalar y utilizar un aparato de control o tacógrafo en un vehículo destinado al transporte de mercancías matriculado en España?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "tacografo",
+        "start": 95,
+        "end": 104
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7785,6 +9882,13 @@
     "code": "1C04088",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿está prohibido remunerar a los conductores asalariados mediante primas en función de la distancia recorrida?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7810,6 +9914,18 @@
     "code": "1C04089",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿para qué vehículos es obligatorio el uso del tacógrafo?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "tacografo",
+        "start": 81,
+        "end": 90
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7835,6 +9951,13 @@
     "code": "1C04090",
     "section": "1C",
     "prompt": "Según el Reglamento (UE) 165/2014 ¿qué deberá el conductor estar en condiciones de presentar, siempre que lo solicite un inspector?",
+    "promptTerms": [
+      {
+        "term": "reglamento_165_2014",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7860,6 +9983,13 @@
     "code": "1C04091",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿qué se entiende por tiempo diario de conducción?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7885,6 +10015,13 @@
     "code": "1C04093",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿qué tipo de actividad son las operaciones de carga y descarga de las mercancías?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7910,6 +10047,13 @@
     "code": "1C04094",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿qué tipo de actividad son las operaciones de limpieza y mantenimiento técnico del vehículo efectuadas por el conductor?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7935,6 +10079,13 @@
     "code": "1C04095",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, cuando vayan dos conductores a bordo, en cada período de 30 horas, ¿cuántas horas de descanso deberán disfrutar cada conductor como mínimo?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7960,6 +10111,18 @@
     "code": "1C04096",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, después de 4 horas y media de conducción, ¿cuál es la duración mínima de la pausa del conductor?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "pausa",
+        "start": 111,
+        "end": 116
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -7985,6 +10148,18 @@
     "code": "1C04097",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, después de un máximo de 6 períodos consecutivos de 24 horas desde el final del anterior período de descanso semanal, ¿qué debería hacer el conductor?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "descanso_semanal",
+        "start": 134,
+        "end": 150
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8010,6 +10185,13 @@
     "code": "1C04098",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, durante las pausas de los períodos de conducción, ¿qué se puede hacer?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8035,6 +10217,23 @@
     "code": "1C04099",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, el conductor de un vehículo obligado a llevar tacógrafo, ¿cuántos períodos consecutivos de 24 horas, como máximo, puede realizar conducciones antes de efectuar un descanso semanal?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "tacografo",
+        "start": 81,
+        "end": 90
+      },
+      {
+        "term": "descanso_semanal",
+        "start": 198,
+        "end": 214
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8060,6 +10259,13 @@
     "code": "1C04100",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, cuando vaya más de un conductor, ¿de que forma podrá tomarse el descanso?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8086,6 +10292,13 @@
     "code": "1C04101",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, el período de conducción diario, ¿puede alcanzar las 10 horas?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8111,6 +10324,13 @@
     "code": "1C04102",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, en cada período de 24 horas, ¿de cuántas horas de descanso gozará el conductor?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8136,6 +10356,18 @@
     "code": "1C04103",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, los descansos tomados como compensación por un período de descanso semanal reducido, ¿cómo deberán tomarse ?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "descanso_semanal_reducido",
+        "start": 93,
+        "end": 118
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8161,6 +10393,13 @@
     "code": "1C04104",
     "section": "1C",
     "prompt": "A los efectos del Reglamento (CE) 561/2006, ¿qué se entenderá por \"transporte por carretera\"?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 18,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8186,6 +10425,13 @@
     "code": "1C04105",
     "section": "1C",
     "prompt": "¿Qué es una tarjeta de tacógrafo?",
+    "promptTerms": [
+      {
+        "term": "tarjeta_conductor",
+        "start": 12,
+        "end": 32
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8211,6 +10457,13 @@
     "code": "1C04106",
     "section": "1C",
     "prompt": "¿Qué funciones tiene la tarjeta de tacógrafo?",
+    "promptTerms": [
+      {
+        "term": "tarjeta_conductor",
+        "start": 24,
+        "end": 44
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8236,6 +10489,13 @@
     "code": "1C04107",
     "section": "1C",
     "prompt": "¿Qué tipos de tarjeta de tacógrafo establece la normativa?",
+    "promptTerms": [
+      {
+        "term": "tarjeta_conductor",
+        "start": 14,
+        "end": 34
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8261,6 +10521,28 @@
     "code": "1C04108",
     "section": "1C",
     "prompt": "En el procedimiento de homologación de una tarjeta de conductor, para tacógrafo, en la UE, ¿puede ser presentada la solicitud en más de un Estado?",
+    "promptTerms": [
+      {
+        "term": "homologacion",
+        "start": 23,
+        "end": 35
+      },
+      {
+        "term": "tarjeta_conductor",
+        "start": 43,
+        "end": 63
+      },
+      {
+        "term": "tacografo",
+        "start": 70,
+        "end": 79
+      },
+      {
+        "term": "union_europea",
+        "start": 87,
+        "end": 89
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8286,6 +10568,18 @@
     "code": "1C04109",
     "section": "1C",
     "prompt": "En un período de 15 días, ¿cuántas veces puede un conductor efectuar un descanso diario de 10 horas según el Reglamento (CE) 561/2006?",
+    "promptTerms": [
+      {
+        "term": "descanso_diario",
+        "start": 72,
+        "end": 87
+      },
+      {
+        "term": "reglamento_561_2006",
+        "start": 109,
+        "end": 133
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8311,6 +10605,13 @@
     "code": "1C04110",
     "section": "1C",
     "prompt": "Un conductor, que efectua un transporte de mercancías, inicia su jornada laboral con una conducción de 2 horas tras la que,hace una pausa de 30 minutos, ¿qué duración mínima tiene que tener la pausa que haga después de una conducción posterior de 2 horas y media?",
+    "promptTerms": [
+      {
+        "term": "pausa",
+        "start": 132,
+        "end": 137
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8336,6 +10637,13 @@
     "code": "1C04111",
     "section": "1C",
     "prompt": "Cuando un vehículo obligado al uso de tacógrafo viaja en un transbordador durante el desarrollo de un transporte, ¿hay alguna excepción respecto de los tiempos de descanso del conductor?",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 38,
+        "end": 47
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8361,6 +10669,13 @@
     "code": "1C04112",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿cómo se considera el tiempo utilizado por un conductor en conducir un vehículo no comprendido en el ámbito de aplicación de dicho Reglamento hasta o desde un vehículo comprendido en el ámbito de aplicación del reglamento mencionado cuando el vehículo no se encuentre ni en el domicilio del conductor ni en el de la empresa?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8386,6 +10701,23 @@
     "code": "1C04113",
     "section": "1C",
     "prompt": "Dos conductores que realizan, en conducción en equipo, un transporte cuya duración total es de seis jornadas, ¿cuántas veces pueden realizar un descanso diario de 8 horas, según el Reglamento (CE) 561/2006?",
+    "promptTerms": [
+      {
+        "term": "conduccion_en_equipo",
+        "start": 33,
+        "end": 53
+      },
+      {
+        "term": "descanso_diario",
+        "start": 144,
+        "end": 159
+      },
+      {
+        "term": "reglamento_561_2006",
+        "start": 181,
+        "end": 205
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8411,6 +10743,18 @@
     "code": "1C04114",
     "section": "1C",
     "prompt": "Dos conductores que realizan un transporte en cuya duración total es de seis jornadas en conducción en equipo, ¿cuántas veces pueden realizar un descanso de 9 horas, según el Reglamento (CE) 561/2006?",
+    "promptTerms": [
+      {
+        "term": "conduccion_en_equipo",
+        "start": 89,
+        "end": 109
+      },
+      {
+        "term": "reglamento_561_2006",
+        "start": 175,
+        "end": 199
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8436,6 +10780,18 @@
     "code": "1C04115",
     "section": "1C",
     "prompt": "En un período comprendido entre dos jueves consecutivos, ¿cuántos días, como máximo, puede realizarse una conducción diaria de 10 horas, según el Reglamento (CE) 561/2006?",
+    "promptTerms": [
+      {
+        "term": "conduccion_diaria",
+        "start": 106,
+        "end": 123
+      },
+      {
+        "term": "reglamento_561_2006",
+        "start": 146,
+        "end": 170
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8461,6 +10817,18 @@
     "code": "1C04116",
     "section": "1C",
     "prompt": "¿Qué plazo de validez tiene la tarjeta de conductor para tacógrafo digital?",
+    "promptTerms": [
+      {
+        "term": "tarjeta_conductor",
+        "start": 31,
+        "end": 51
+      },
+      {
+        "term": "tacografo_digital",
+        "start": 57,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8486,6 +10854,23 @@
     "code": "1C04117",
     "section": "1C",
     "prompt": "Según el Reglamento (UE) 165/2014, un conductor que haya extraviado su tarjeta de conductor, ¿puede conducir un vehículo dotado de tacógrafo digital?",
+    "promptTerms": [
+      {
+        "term": "reglamento_165_2014",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "tarjeta_conductor",
+        "start": 71,
+        "end": 91
+      },
+      {
+        "term": "tacografo_digital",
+        "start": 131,
+        "end": 148
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8511,6 +10896,23 @@
     "code": "1C04118",
     "section": "1C",
     "prompt": "Según el Reglamento (UE) 165/2014, un conductor cuya tarjeta de conductor esté deteriorada ¿puede conducir un vehículo dotado de tacógrafo digital sin usar dicha tarjeta?",
+    "promptTerms": [
+      {
+        "term": "reglamento_165_2014",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "tarjeta_conductor",
+        "start": 53,
+        "end": 73
+      },
+      {
+        "term": "tacografo_digital",
+        "start": 129,
+        "end": 146
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8536,6 +10938,18 @@
     "code": "1C04119",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿qué condición debe cumplirse, entre otras, para que un conductor pueda superar el máximo de conducción diaria establecido?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "conduccion_diaria",
+        "start": 128,
+        "end": 145
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8561,6 +10975,18 @@
     "code": "1C04120",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿qué condición debe cumplirse, entre otras, para que un conductor pueda superar el máximo de conducción semanal establecido?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "conduccion_semanal",
+        "start": 128,
+        "end": 146
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8586,6 +11012,18 @@
     "code": "1C04121",
     "section": "1C",
     "prompt": "Está exento del uso de tacógrafo el vehículo de 7.500 kg de MMA que:",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 23,
+        "end": 32
+      },
+      {
+        "term": "mma",
+        "start": 60,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8611,6 +11049,18 @@
     "code": "1C04122",
     "section": "1C",
     "prompt": "Está exento del uso de tacógrafo el vehículo de 7.500 kg de MMA que:",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 23,
+        "end": 32
+      },
+      {
+        "term": "mma",
+        "start": 60,
+        "end": 63
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8636,6 +11086,23 @@
     "code": "1C04123",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿qué condición debe cumplirse, entre otras, para que se considere que un conductor se dedica al transporte internacional de mercancías a efectos del tiempo de descanso semanal?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "transporte_internacional",
+        "start": 131,
+        "end": 155
+      },
+      {
+        "term": "descanso_semanal",
+        "start": 194,
+        "end": 210
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8661,6 +11128,23 @@
     "code": "1C04124",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿qué condición debe cumplirse, entre otras, para que se considere que un conductor se dedica al transporte internacional de mercancías a efectos de los tiempos de descanso semanal?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "transporte_internacional",
+        "start": 131,
+        "end": 155
+      },
+      {
+        "term": "descanso_semanal",
+        "start": 198,
+        "end": 214
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8686,6 +11170,18 @@
     "code": "1C04125",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, cuando se cumplan determinadas condiciones y como excepción a la regla general, ¿cuántas horas de conducción diaria puede llegar a realizar un conductor?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "conduccion_diaria",
+        "start": 133,
+        "end": 150
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8711,6 +11207,18 @@
     "code": "1C04126",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, cuando se cumplan determinadas condiciones y como excepción a la regla general, ¿cuántas horas de conducción semanal puede llegar a realizar un conductor?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "conduccion_semanal",
+        "start": 133,
+        "end": 151
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8736,6 +11244,18 @@
     "code": "1C04127",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, un conductor puede prolongar su conducción diaria hasta un máximo de 1 hora si…",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "conduccion_diaria",
+        "start": 67,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8761,6 +11281,18 @@
     "code": "1C04128",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, un conductor puede prolongar su conducción diaria hasta un máximo de 2 horas si…",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "conduccion_diaria",
+        "start": 67,
+        "end": 84
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8786,6 +11318,18 @@
     "code": "1C04129",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, un conductor puede prolongar su conducción semanal hasta un máximo de 1 hora si…",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "conduccion_semanal",
+        "start": 67,
+        "end": 85
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8811,6 +11355,18 @@
     "code": "1C04130",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, un conductor puede prolongar su conducción semanal hasta un máximo de 2 horas si…",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "conduccion_semanal",
+        "start": 67,
+        "end": 85
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8836,6 +11392,18 @@
     "code": "1C04131",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, el conductor que haya superado el tiempo de conducción diario cumpliendo las condiciones que establece la propia norma debe…",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "conduccion_diaria",
+        "start": 69,
+        "end": 96
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8861,6 +11429,13 @@
     "code": "1C04132",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿cómo debe el empresario organizar el trabajo de los conductores?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8886,6 +11461,23 @@
     "code": "1C04133",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, el conductor que se dedique al transporte internacional de mercancías, ¿cómo puede realizar el descanso semanal?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "transporte_internacional",
+        "start": 66,
+        "end": 90
+      },
+      {
+        "term": "descanso_semanal",
+        "start": 130,
+        "end": 146
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8911,6 +11503,18 @@
     "code": "1C04134",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, el conductor que se dedique al transporte internacional de mercancías que haya efectuado dos descansos semanales reducidos consecutivos debe …",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "transporte_internacional",
+        "start": 66,
+        "end": 90
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8936,6 +11540,23 @@
     "code": "1C04135",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, el conductor que se dedique al transporte internacional de mercancías, ¿cómo puede realizar el descanso semanal ordinario?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "transporte_internacional",
+        "start": 66,
+        "end": 90
+      },
+      {
+        "term": "descanso_semanal",
+        "start": 130,
+        "end": 146
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8961,6 +11582,13 @@
     "code": "1C04136",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿qué conductores pueden realizar dos descansos semanales reducidos consecutivos?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -8986,6 +11614,18 @@
     "code": "1C04137",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿qué se entiende por conducción semanal?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "conduccion_semanal",
+        "start": 56,
+        "end": 74
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9011,6 +11651,18 @@
     "code": "1C04138",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿cómo puede realizar las pausas en la conducción un conductor que participe en conducción en equipo?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "conduccion_en_equipo",
+        "start": 114,
+        "end": 134
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9036,6 +11688,18 @@
     "code": "1C04139",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿durante cuánto tiempo tiene la empresa la obligación de conservar los datos del tacógrafo digital instalado en el vehículo?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      },
+      {
+        "term": "tacografo_digital",
+        "start": 116,
+        "end": 133
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9061,6 +11725,13 @@
     "code": "1C04140",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, ¿cómo se compensan los descansos diarios reducidos?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9086,6 +11757,13 @@
     "code": "1C04141",
     "section": "1C",
     "prompt": "Según el Reglamento (CE) 561/2006, un conductor que ha conducido 30 horas en una semana, ¿cuántas horas puede conducir la semana siguiente como máximo?",
+    "promptTerms": [
+      {
+        "term": "reglamento_561_2006",
+        "start": 9,
+        "end": 33
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9111,6 +11789,13 @@
     "code": "1C04142",
     "section": "1C",
     "prompt": "¿Qué es la placa descriptiva del tacógrafo?",
+    "promptTerms": [
+      {
+        "term": "placa_descriptiva",
+        "start": 11,
+        "end": 42
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9136,6 +11821,13 @@
     "code": "1C04143",
     "section": "1C",
     "prompt": "¿Cuándo tiene que colocarse la placa de instalación de un tacógrafo?",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 58,
+        "end": 67
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9161,6 +11853,13 @@
     "code": "1C04144",
     "section": "1C",
     "prompt": "¿Dónde tiene que colocarse la placa de instalación de un tacógrafo?",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 57,
+        "end": 66
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9186,6 +11885,18 @@
     "code": "1C04145",
     "section": "1C",
     "prompt": "¿En qué lugar debe estar colocada la placa descriptiva de un tacógrafo?",
+    "promptTerms": [
+      {
+        "term": "placa_descriptiva",
+        "start": 37,
+        "end": 54
+      },
+      {
+        "term": "tacografo",
+        "start": 61,
+        "end": 70
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9211,6 +11922,13 @@
     "code": "1C04146",
     "section": "1C",
     "prompt": "¿Cada cuánto tiempo debe efectuarse la revisión periódica del tacógrafo?",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 62,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9236,6 +11954,13 @@
     "code": "1C04147",
     "section": "1C",
     "prompt": "¿Cuál de los siguientes datos no queda registrado automática o semiautomáticamente en el tacógrafo analógico?",
+    "promptTerms": [
+      {
+        "term": "tacografo_analogico",
+        "start": 89,
+        "end": 108
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9261,6 +11986,18 @@
     "code": "1C04148",
     "section": "1C",
     "prompt": "En un tacógrafo analógico, ¿los registros de la distancia recorrida, la velocidad del vehículo y de la apertura de la caja que contiene la hoja de registro son automáticos?",
+    "promptTerms": [
+      {
+        "term": "tacografo_analogico",
+        "start": 6,
+        "end": 25
+      },
+      {
+        "term": "hoja_registro",
+        "start": 139,
+        "end": 155
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9286,6 +12023,13 @@
     "code": "1C04149",
     "section": "1C",
     "prompt": "En caso de avería, ¿es obligatorio reparar el tacógrafo analógico tan pronto las circunstancias lo permitan?",
+    "promptTerms": [
+      {
+        "term": "tacografo_analogico",
+        "start": 46,
+        "end": 65
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9311,6 +12055,13 @@
     "code": "1C04150",
     "section": "1C",
     "prompt": "En caso de avería o mal funcionamiento del tacógrafo analógico, el conductor:",
+    "promptTerms": [
+      {
+        "term": "tacografo_analogico",
+        "start": 43,
+        "end": 62
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9336,6 +12087,13 @@
     "code": "1C04151",
     "section": "1C",
     "prompt": "En caso de avería o mal funcionamiento del tacógrafo analógico, el conductor:",
+    "promptTerms": [
+      {
+        "term": "tacografo_analogico",
+        "start": 43,
+        "end": 62
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9361,6 +12119,13 @@
     "code": "1C04152",
     "section": "1C",
     "prompt": "¿Qué información debe facilitar el tacógrafo analógico de cada conductor?",
+    "promptTerms": [
+      {
+        "term": "tacografo_analogico",
+        "start": 35,
+        "end": 54
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9386,6 +12151,13 @@
     "code": "1C04153",
     "section": "1C",
     "prompt": "¿Un tacógrafo puede estar homologado por cualquier Estado?",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 4,
+        "end": 13
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9411,6 +12183,13 @@
     "code": "1C04154",
     "section": "1C",
     "prompt": "¿Un tacógrafo puede estar homologado por dos Estados a la vez?",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 4,
+        "end": 13
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9436,6 +12215,18 @@
     "code": "1C04155",
     "section": "1C",
     "prompt": "¿Dónde podemos encontrar la marca de homologación de un tacógrafo?",
+    "promptTerms": [
+      {
+        "term": "homologacion",
+        "start": 37,
+        "end": 49
+      },
+      {
+        "term": "tacografo",
+        "start": 56,
+        "end": 65
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9461,6 +12252,13 @@
     "code": "1C04156",
     "section": "1C",
     "prompt": "¿Se puede saber si un tacógrafo está homologado?",
+    "promptTerms": [
+      {
+        "term": "tacografo",
+        "start": 22,
+        "end": 31
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9486,6 +12284,13 @@
     "code": "1C04157",
     "section": "1C",
     "prompt": "¿Cuál es una de las diferencias que existen entre el tacógrafo analógico y el digital?",
+    "promptTerms": [
+      {
+        "term": "tacografo_analogico",
+        "start": 53,
+        "end": 72
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9511,6 +12316,13 @@
     "code": "1C04158",
     "section": "1C",
     "prompt": "¿Qué deberá registrar un tacógrafo analógico?",
+    "promptTerms": [
+      {
+        "term": "tacografo_analogico",
+        "start": 25,
+        "end": 44
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9536,6 +12348,13 @@
     "code": "1C04159",
     "section": "1C",
     "prompt": "Los diferentes bloques de tiempo se registran en el tacógrafo analógico:",
+    "promptTerms": [
+      {
+        "term": "tacografo_analogico",
+        "start": 52,
+        "end": 71
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9561,6 +12380,13 @@
     "code": "1C04160",
     "section": "1C",
     "prompt": "El tacógrafo analógico registra datos acerca del conductor y del vehículo en:",
+    "promptTerms": [
+      {
+        "term": "tacografo_analogico",
+        "start": 3,
+        "end": 22
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9586,6 +12412,13 @@
     "code": "1C04161",
     "section": "1C",
     "prompt": "¿Cómo se denominan los documentos en los que se registran los datos recogidos por el tacógrafo analógico?",
+    "promptTerms": [
+      {
+        "term": "tacografo_analogico",
+        "start": 85,
+        "end": 104
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9611,6 +12444,13 @@
     "code": "1C04162",
     "section": "1C",
     "prompt": "Los datos que registra un tacógrafo analógico son recogidos en unos documentos llamados:",
+    "promptTerms": [
+      {
+        "term": "tacografo_analogico",
+        "start": 26,
+        "end": 45
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9636,6 +12476,13 @@
     "code": "1C04163",
     "section": "1C",
     "prompt": "¿Es obligatorio un dispositivo indicador de velocidad en el tacógrafo analógico?",
+    "promptTerms": [
+      {
+        "term": "tacografo_analogico",
+        "start": 60,
+        "end": 79
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9661,6 +12508,13 @@
     "code": "1C04164",
     "section": "1C",
     "prompt": "¿Con qué otro nombre se conocen los discos-diagrama utilizados en el tacógrafo analógico?",
+    "promptTerms": [
+      {
+        "term": "tacografo_analogico",
+        "start": 69,
+        "end": 88
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9686,6 +12540,13 @@
     "code": "1C04165",
     "section": "1C",
     "prompt": "En un vehículo provisto de tacógrafo analógico, ¿qué deberá estar en disposición de presentar el conductor a los agentes de control, referido al día en curso y los 56 días anteriores?",
+    "promptTerms": [
+      {
+        "term": "tacografo_analogico",
+        "start": 27,
+        "end": 46
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9736,6 +12597,18 @@
     "code": "1C04167",
     "section": "1C",
     "prompt": "¿Está obligado un conductor a presentar a los agentes de control la tarjeta de conductor, aunque conduzca un vehículo con tacógrafo analógico?",
+    "promptTerms": [
+      {
+        "term": "tarjeta_conductor",
+        "start": 68,
+        "end": 88
+      },
+      {
+        "term": "tacografo_analogico",
+        "start": 122,
+        "end": 141
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9761,6 +12634,18 @@
     "code": "1C04168",
     "section": "1C",
     "prompt": "Al abrir la caja del tacógrafo analógico, se registra una marca de apertura en la hoja de registro:",
+    "promptTerms": [
+      {
+        "term": "tacografo_analogico",
+        "start": 21,
+        "end": 40
+      },
+      {
+        "term": "hoja_registro",
+        "start": 82,
+        "end": 98
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9786,6 +12671,13 @@
     "code": "1C04170",
     "section": "1C",
     "prompt": "¿Comete alguna infracción un conductor que realiza un descanso semanal de 30 horas y a la semana siguiente uno de 45 horas?",
+    "promptTerms": [
+      {
+        "term": "descanso_semanal",
+        "start": 54,
+        "end": 70
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9811,6 +12703,28 @@
     "code": "1C05001",
     "section": "1C",
     "prompt": "¿Qué tipo de vehículos de transporte de mercancías se pueden conducir sin cumplir los requisitos de cualificación inicial y formación continua de los conductores (CAP) prevista en el Real Decreto 284/2021?",
+    "promptTerms": [
+      {
+        "term": "cualificacion_inicial",
+        "start": 100,
+        "end": 121
+      },
+      {
+        "term": "formacion_continua",
+        "start": 124,
+        "end": 142
+      },
+      {
+        "term": "cap",
+        "start": 163,
+        "end": 166
+      },
+      {
+        "term": "real_decreto_284_2021",
+        "start": 183,
+        "end": 204
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9836,6 +12750,23 @@
     "code": "1C05002",
     "section": "1C",
     "prompt": "¿A qué tipo de vehículos no se aplica el Real Decreto 284/2021, relativo a la cualificación inicial y formación continua de los conductores de determinados vehículos destinados al transporte por carretera?",
+    "promptTerms": [
+      {
+        "term": "real_decreto_284_2021",
+        "start": 41,
+        "end": 62
+      },
+      {
+        "term": "cualificacion_inicial",
+        "start": 78,
+        "end": 99
+      },
+      {
+        "term": "formacion_continua",
+        "start": 102,
+        "end": 120
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9862,6 +12793,28 @@
     "code": "1C05003",
     "section": "1C",
     "prompt": "¿Qué tipo de vehículos se pueden conducir sin cumplir los requisitos de cualificación inicial y formación continua de los conductores (CAP) prevista en el Real Decreto 284/2021?",
+    "promptTerms": [
+      {
+        "term": "cualificacion_inicial",
+        "start": 72,
+        "end": 93
+      },
+      {
+        "term": "formacion_continua",
+        "start": 96,
+        "end": 114
+      },
+      {
+        "term": "cap",
+        "start": 135,
+        "end": 138
+      },
+      {
+        "term": "real_decreto_284_2021",
+        "start": 155,
+        "end": 176
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9887,6 +12840,33 @@
     "code": "1C05004",
     "section": "1C",
     "prompt": "¿Qué tipo de vehículos, con MMA superior a 3.500 kg, no se pueden conducir sin cumplir los requisitos de cualificación inicial y formación continua de los conductores (CAP) prevista en el Real Decreto 284/2021?",
+    "promptTerms": [
+      {
+        "term": "mma",
+        "start": 28,
+        "end": 31
+      },
+      {
+        "term": "cualificacion_inicial",
+        "start": 105,
+        "end": 126
+      },
+      {
+        "term": "formacion_continua",
+        "start": 129,
+        "end": 147
+      },
+      {
+        "term": "cap",
+        "start": 168,
+        "end": 171
+      },
+      {
+        "term": "real_decreto_284_2021",
+        "start": 188,
+        "end": 209
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9913,6 +12893,23 @@
     "code": "1C05005",
     "section": "1C",
     "prompt": "¿Se requiere ser titular de algún permiso de conducir para seguir los cursos y concurrir a los exámenes destinados a la obtención del CAP (Certificado de Aptitud Profesional), acreditativo de la cualificación inicial en su modalidad ordinaria?",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 34,
+        "end": 53
+      },
+      {
+        "term": "cap",
+        "start": 134,
+        "end": 137
+      },
+      {
+        "term": "cualificacion_inicial",
+        "start": 195,
+        "end": 216
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9938,6 +12935,23 @@
     "code": "1C05006",
     "section": "1C",
     "prompt": "Según el Real Decreto 284/2021, relativo al certificado de aptitud profesional (CAP), ¿cuál es la duración de los cursos de cualificación inicial ordinaria?",
+    "promptTerms": [
+      {
+        "term": "real_decreto_284_2021",
+        "start": 9,
+        "end": 30
+      },
+      {
+        "term": "cap",
+        "start": 44,
+        "end": 78
+      },
+      {
+        "term": "cualificacion_inicial",
+        "start": 124,
+        "end": 145
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9963,6 +12977,28 @@
     "code": "1C05007",
     "section": "1C",
     "prompt": "¿Está previsto en el Real Decreto 284/2021 que la superación de un curso de formación continua correspondiente al CAP (Certificado de Aptitud Profesional) suponga la recuperación de puntos en el permiso de conducir?",
+    "promptTerms": [
+      {
+        "term": "real_decreto_284_2021",
+        "start": 21,
+        "end": 42
+      },
+      {
+        "term": "formacion_continua",
+        "start": 76,
+        "end": 94
+      },
+      {
+        "term": "cap",
+        "start": 114,
+        "end": 117
+      },
+      {
+        "term": "permiso_conduccion",
+        "start": 195,
+        "end": 214
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -9988,6 +13024,13 @@
     "code": "1C05008",
     "section": "1C",
     "prompt": "¿Qué calificación tendrá la infracción consistente en realizar transporte utilizando conductores que carecen del certificado de aptitud profesional (CAP)?",
+    "promptTerms": [
+      {
+        "term": "cap",
+        "start": 113,
+        "end": 147
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10013,6 +13056,18 @@
     "code": "1C05009",
     "section": "1C",
     "prompt": "¿Qué condición se tiene que cumplir para que se permita realizar el curso de formación continua del CAP (Certificado de Aptitud Profesional) en períodos discontinuos?",
+    "promptTerms": [
+      {
+        "term": "formacion_continua",
+        "start": 77,
+        "end": 95
+      },
+      {
+        "term": "cap",
+        "start": 100,
+        "end": 103
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10063,6 +13118,13 @@
     "code": "1C05011",
     "section": "1C",
     "prompt": "Los cursos de formación del CAP (Certificado de Aptitud Profesional) deben ser:",
+    "promptTerms": [
+      {
+        "term": "cap",
+        "start": 28,
+        "end": 31
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10088,6 +13150,13 @@
     "code": "1C05012",
     "section": "1C",
     "prompt": "¿Qué entidades pueden impartir los distintos cursos de formación del CAP (Certificado de Aptitud Profesional)?",
+    "promptTerms": [
+      {
+        "term": "cap",
+        "start": 69,
+        "end": 72
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10113,6 +13182,18 @@
     "code": "1C05013",
     "section": "1C",
     "prompt": "¿Qué tipo de curso de formación continua deberán superar los conductores que ya poseen el CAP (Certificado de Aptitud Profesional)?",
+    "promptTerms": [
+      {
+        "term": "formacion_continua",
+        "start": 22,
+        "end": 40
+      },
+      {
+        "term": "cap",
+        "start": 90,
+        "end": 93
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10138,6 +13219,18 @@
     "code": "1C05014",
     "section": "1C",
     "prompt": "¿Quiénes pueden obtener la cualificación inicial del CAP (Certificado de Aptitud Profesional) en España?",
+    "promptTerms": [
+      {
+        "term": "cualificacion_inicial",
+        "start": 27,
+        "end": 48
+      },
+      {
+        "term": "cap",
+        "start": 53,
+        "end": 56
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10163,6 +13256,18 @@
     "code": "1C05015",
     "section": "1C",
     "prompt": "¿Quiénes pueden realizar los cursos de formación continua del CAP (Certificado de Aptitud Profesional) en la modalidad de transporte de mercancías?",
+    "promptTerms": [
+      {
+        "term": "formacion_continua",
+        "start": 39,
+        "end": 57
+      },
+      {
+        "term": "cap",
+        "start": 62,
+        "end": 65
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10188,6 +13293,18 @@
     "code": "1C05016",
     "section": "1C",
     "prompt": "¿Quiénes pueden recibir la formación continua del CAP (Certificado de Aptitud Profesional) en España?",
+    "promptTerms": [
+      {
+        "term": "formacion_continua",
+        "start": 27,
+        "end": 45
+      },
+      {
+        "term": "cap",
+        "start": 50,
+        "end": 53
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10214,6 +13331,18 @@
     "code": "1C05017",
     "section": "1C",
     "prompt": "¿Se permite a los conductores realizar el curso de formación continua del CAP (Certificado de Aptitud Profesional) en períodos discontinuos?",
+    "promptTerms": [
+      {
+        "term": "formacion_continua",
+        "start": 51,
+        "end": 69
+      },
+      {
+        "term": "cap",
+        "start": 74,
+        "end": 77
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10239,6 +13368,23 @@
     "code": "1C05018",
     "section": "1C",
     "prompt": "¿De qué tipo de permiso de conducir se debe ser titular para seguir los cursos destinados a la obtención del CAP (Certificado de Aptitud Profesional), acreditativo de la cualificación inicial en su modalidad acelerada?",
+    "promptTerms": [
+      {
+        "term": "permiso_conduccion",
+        "start": 16,
+        "end": 35
+      },
+      {
+        "term": "cap",
+        "start": 109,
+        "end": 112
+      },
+      {
+        "term": "cualificacion_inicial",
+        "start": 170,
+        "end": 191
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10264,6 +13410,28 @@
     "code": "1C05019",
     "section": "1C",
     "prompt": "¿Son polivalentes los cursos de cualificación inicial del CAP (Certificado de Aptitud Profesional) en la modalidad de transporte de mercancías con los cursos para la obtención del permiso ADR de los conductores de mercancías peligrosas?",
+    "promptTerms": [
+      {
+        "term": "cualificacion_inicial",
+        "start": 32,
+        "end": 53
+      },
+      {
+        "term": "cap",
+        "start": 58,
+        "end": 61
+      },
+      {
+        "term": "acuerdo_adr",
+        "start": 188,
+        "end": 191
+      },
+      {
+        "term": "mercancias_peligrosas",
+        "start": 214,
+        "end": 235
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10289,6 +13457,18 @@
     "code": "1C05020",
     "section": "1C",
     "prompt": "Según el Real Decreto 284/2021, relativo al certificado de aptitud profesional (CAP), ¿cuál es el plazo máximo de vigencia de la tarjeta de cualificación del conductor?",
+    "promptTerms": [
+      {
+        "term": "real_decreto_284_2021",
+        "start": 9,
+        "end": 30
+      },
+      {
+        "term": "cap",
+        "start": 44,
+        "end": 78
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10314,6 +13494,23 @@
     "code": "1C05021",
     "section": "1C",
     "prompt": "Según el Real Decreto 284/2021, relativo al certificado de aptitud profesional (CAP), ¿cuál es la duración de los cursos de cualificación inicial acelerada?",
+    "promptTerms": [
+      {
+        "term": "real_decreto_284_2021",
+        "start": 9,
+        "end": 30
+      },
+      {
+        "term": "cap",
+        "start": 44,
+        "end": 78
+      },
+      {
+        "term": "cualificacion_inicial",
+        "start": 124,
+        "end": 145
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10339,6 +13536,23 @@
     "code": "1C05022",
     "section": "1C",
     "prompt": "Según el Real Decreto 284/2021, relativo al certificado de aptitud profesional (CAP), ¿cuál es la duración de los cursos de formación continua?",
+    "promptTerms": [
+      {
+        "term": "real_decreto_284_2021",
+        "start": 9,
+        "end": 30
+      },
+      {
+        "term": "cap",
+        "start": 44,
+        "end": 78
+      },
+      {
+        "term": "formacion_continua",
+        "start": 124,
+        "end": 142
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10364,6 +13578,23 @@
     "code": "1C05023",
     "section": "1C",
     "prompt": "Según el Real Decreto 284/2021, relativo al certificado de aptitud profesional (CAP), ¿cuántas convocatorias de examen de cualificación inicial deberán realizarse al año?",
+    "promptTerms": [
+      {
+        "term": "real_decreto_284_2021",
+        "start": 9,
+        "end": 30
+      },
+      {
+        "term": "cap",
+        "start": 44,
+        "end": 78
+      },
+      {
+        "term": "cualificacion_inicial",
+        "start": 122,
+        "end": 143
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10389,6 +13620,23 @@
     "code": "1C05024",
     "section": "1C",
     "prompt": "Según el Real Decreto 284/2021, relativo al certificado de aptitud profesional (CAP), ¿se puede ampliar la cualificación inicial de mercancías a viajeros y viceversa?",
+    "promptTerms": [
+      {
+        "term": "real_decreto_284_2021",
+        "start": 9,
+        "end": 30
+      },
+      {
+        "term": "cap",
+        "start": 44,
+        "end": 78
+      },
+      {
+        "term": "cualificacion_inicial",
+        "start": 107,
+        "end": 128
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10414,6 +13662,23 @@
     "code": "1C05025",
     "section": "1C",
     "prompt": "Según el Real Decreto 284/2021, relativo al certificado de aptitud profesional (CAP), ¿qué debe hacer un conductor para ampliar la cualificación inicial de mercancías a viajeros o viceversa?",
+    "promptTerms": [
+      {
+        "term": "real_decreto_284_2021",
+        "start": 9,
+        "end": 30
+      },
+      {
+        "term": "cap",
+        "start": 44,
+        "end": 78
+      },
+      {
+        "term": "cualificacion_inicial",
+        "start": 131,
+        "end": 152
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10439,6 +13704,13 @@
     "code": "1C05026",
     "section": "1C",
     "prompt": "Según la normativa correspondiente, ¿qué calificación tendría la infracción consistente en impartir cursos del CAP utilizando profesores que no reúnen las condiciones de titulación o formación?",
+    "promptTerms": [
+      {
+        "term": "cap",
+        "start": 111,
+        "end": 114
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10464,6 +13736,18 @@
     "code": "1C05027",
     "section": "1C",
     "prompt": "Un conductor, titular del certificado de aptitud profesional (CAP) en las modalidades de transporte de mercancías y de viajeros, que realice el curso de formación continua en la modalidad de viajeros únicamente, ¿podrá conducir profesionalmente vehículos de mercancías?",
+    "promptTerms": [
+      {
+        "term": "cap",
+        "start": 26,
+        "end": 60
+      },
+      {
+        "term": "formacion_continua",
+        "start": 153,
+        "end": 171
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10489,6 +13773,18 @@
     "code": "1C05028",
     "section": "1C",
     "prompt": "Una vez finalizado el curso de formación, ¿cuál es el plazo máximo de que disponen los aspirantes a la cualificación inicial del CAP (Certificado de Aptitud Profesional) para superar el examen correspondiente?",
+    "promptTerms": [
+      {
+        "term": "cualificacion_inicial",
+        "start": 103,
+        "end": 124
+      },
+      {
+        "term": "cap",
+        "start": 129,
+        "end": 132
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -10514,6 +13810,18 @@
     "code": "1C05029",
     "section": "1C",
     "prompt": "Una vez obtenido el certificado de aptitud profesional (CAP), acreditativo de la formación inicial como conductor, ¿en qué plazo máximo se exige seguir el correspondiente curso de formación continua?",
+    "promptTerms": [
+      {
+        "term": "cap",
+        "start": 20,
+        "end": 54
+      },
+      {
+        "term": "formacion_continua",
+        "start": 180,
+        "end": 198
+      }
+    ],
     "answers": [
       {
         "option": "A",

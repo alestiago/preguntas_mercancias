@@ -12,6 +12,8 @@ dependencies:
   cupertino_icons: ^1.0.8
   flutter:
     sdk: flutter
+  quiz_analytics_posthog:
+    path: ../../packages/quiz_analytics_posthog
   quiz_app:
     path: ../../packages/quiz_app
   transporte_mercancias_questions_bank:
