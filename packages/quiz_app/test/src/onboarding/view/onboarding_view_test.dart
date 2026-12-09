@@ -7,6 +7,7 @@ import 'package:quiz_app/src/onboarding/widgets/onboarding_illustration.dart';
 import 'package:quiz_app/src/onboarding/widgets/onboarding_step_view.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:ui_kit/ui_kit.dart';
 
 const _steps = [
   OnboardingStep(title: 'Uno', body: 'Primero', illustration: _Illustration()),
@@ -23,25 +24,51 @@ const _next = ValueKey('onboarding-next-button');
 const _start = ValueKey('onboarding-start-button');
 const _back = ValueKey('onboarding-back-button');
 const _pageView = ValueKey('onboarding-page-view');
+const _shuffleRow = ValueKey('onboarding-answer-shuffle-switch');
 
 void main() {
   group('OnboardingView', () {
     late int finishedCount;
+    late List<bool> answerShuffleChanges;
 
     Future<void> pumpView(
       WidgetTester tester, {
       bool withIllustration = true,
+      bool answerShuffleEnabled = true,
+      bool canChangeAnswerShuffle = true,
     }) async {
       finishedCount = 0;
+      answerShuffleChanges = [];
       await tester.pumpLocalizedPage(
         OnboardingView(
           content: OnboardingContent(
             steps: withIllustration ? _steps : _textOnlySteps,
+            answerShuffleIllustration: withIllustration
+                ? const _Illustration()
+                : null,
           ),
           onFinished: () => finishedCount += 1,
+          answerShuffleEnabled: answerShuffleEnabled,
+          onAnswerShuffleChanged: canChangeAnswerShuffle
+              ? answerShuffleChanges.add
+              : null,
         ),
       );
     }
+
+    Future<void> goToLastPage(WidgetTester tester) async {
+      for (var i = 0; i < _steps.length; i++) {
+        await tester.tap(find.byKey(_next));
+        await tester.pumpAndSettle();
+      }
+    }
+
+    AppSwitch shuffleSwitch(WidgetTester tester) => tester.widget<AppSwitch>(
+      find.descendant(
+        of: find.byKey(_shuffleRow),
+        matching: find.byType(AppSwitch),
+      ),
+    );
 
     testWidgets('starts on the first step with skip and next', (tester) async {
       await pumpView(tester);
@@ -51,7 +78,7 @@ void main() {
       expect(find.text('Saltar'), findsOneWidget);
       expect(find.text('Siguiente'), findsOneWidget);
       expect(find.byKey(_start), findsNothing);
-      expect(find.bySemanticsLabel('Página 1 de 3'), findsOneWidget);
+      expect(find.bySemanticsLabel('Página 1 de 4'), findsOneWidget);
       // Kept in the tree (maintainSize) so the layout doesn't jump, but hidden.
       expect(find.byKey(_back).hitTestable(), findsNothing);
     });
@@ -133,7 +160,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Uno'), findsOneWidget);
-      expect(find.bySemanticsLabel('Página 1 de 3'), findsOneWidget);
+      expect(find.bySemanticsLabel('Página 1 de 4'), findsOneWidget);
     });
 
     testWidgets('swiping right returns to the previous step', (tester) async {
@@ -209,7 +236,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Dos'), findsOneWidget);
-      expect(find.bySemanticsLabel('Página 2 de 3'), findsOneWidget);
+      expect(find.bySemanticsLabel('Página 2 de 4'), findsOneWidget);
       expect(finishedCount, 0);
     });
 
@@ -235,7 +262,7 @@ void main() {
       expect(finishedCount, 1);
     });
 
-    testWidgets('last step shows start instead of skip and next', (
+    testWidgets('the answer-shuffle choice comes after the app steps', (
       tester,
     ) async {
       await pumpView(tester);
@@ -246,15 +273,73 @@ void main() {
       }
 
       expect(find.text('Tres'), findsOneWidget);
+      expect(find.byKey(_next), findsOneWidget);
+      expect(find.byKey(_start), findsNothing);
+
+      await tester.tap(find.byKey(_next));
+      await tester.pumpAndSettle();
+
+      expect(find.text('¿Mezclamos las respuestas?'), findsOneWidget);
+      expect(find.text('Mezclar las respuestas'), findsOneWidget);
+      expect(find.text('Recomendado'), findsOneWidget);
+    });
+
+    testWidgets('last step shows start instead of skip and next', (
+      tester,
+    ) async {
+      await pumpView(tester);
+      await goToLastPage(tester);
+
+      expect(find.text('¿Mezclamos las respuestas?'), findsOneWidget);
       expect(find.byKey(_next), findsNothing);
       // Kept in the tree (maintainSize) so the layout doesn't jump, but hidden.
       expect(find.text('Saltar').hitTestable(), findsNothing);
-      expect(find.bySemanticsLabel('Página 3 de 3'), findsOneWidget);
+      expect(find.bySemanticsLabel('Página 4 de 4'), findsOneWidget);
 
       await tester.tap(find.byKey(_start));
       await tester.pump();
 
       expect(finishedCount, 1);
+    });
+
+    testWidgets('shows the saved answer-shuffle preference', (tester) async {
+      await pumpView(tester, answerShuffleEnabled: false);
+      await goToLastPage(tester);
+
+      expect(shuffleSwitch(tester).value, isFalse);
+    });
+
+    testWidgets('reports a tap on the row or the switch without finishing', (
+      tester,
+    ) async {
+      await pumpView(tester);
+      await goToLastPage(tester);
+      await tester.ensureVisible(find.byKey(_shuffleRow));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Mezclar las respuestas'));
+      await tester.pump();
+      await tester.tap(find.byType(AppSwitch));
+      await tester.pump();
+
+      // The view shows what its caller passes, which stays on here.
+      expect(answerShuffleChanges, [false, false]);
+      expect(finishedCount, 0);
+    });
+
+    testWidgets('the answer-shuffle switch is read-only without a callback', (
+      tester,
+    ) async {
+      await pumpView(tester, canChangeAnswerShuffle: false);
+      await goToLastPage(tester);
+      await tester.ensureVisible(find.byKey(_shuffleRow));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(_shuffleRow));
+      await tester.pump();
+
+      expect(answerShuffleChanges, isEmpty);
+      expect(shuffleSwitch(tester).onChanged, isNull);
     });
 
     testWidgets('has only text without an illustration', (tester) async {

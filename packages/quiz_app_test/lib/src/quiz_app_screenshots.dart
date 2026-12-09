@@ -135,6 +135,14 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
       await takeScreenshot(tester, name('onboarding'));
     });
 
+    screenshotTest('onboarding answer shuffle (${viewport.name})', (
+      tester,
+    ) async {
+      final robot = await start(tester, viewport, onboarded: false);
+      await robot.goToLastOnboardingPage();
+      await takeScreenshot(tester, name('onboarding_answer_shuffle'));
+    });
+
     screenshotTest('home (${viewport.name})', (tester) async {
       await start(tester, viewport);
       await takeScreenshot(tester, name('home'));

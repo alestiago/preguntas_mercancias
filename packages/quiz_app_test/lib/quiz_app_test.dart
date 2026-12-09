@@ -2,6 +2,7 @@
 /// screenshots. For `dev_dependencies` only.
 library;
 
+export 'src/fakes/fake_analytics.dart';
 export 'src/fakes/fake_exam_preset_store.dart';
 export 'src/fakes/fake_glossary_search.dart';
 export 'src/fakes/fake_question_progress_store.dart';

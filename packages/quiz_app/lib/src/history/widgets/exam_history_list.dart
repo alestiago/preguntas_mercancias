@@ -107,7 +107,7 @@ class ExamHistoryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final finishedAt = result.finishedAt;
 
     final theme = UiKitTheme.of(context);
@@ -139,12 +139,12 @@ class ExamHistoryTile extends StatelessWidget {
         '${HistoryDateTimeFormat.time(context, finishedAt)}',
       ),
       subtitle: Text(
-        '${describeExamResultSettings(localizations, result.settings)}'
+        '${describeExamResultSettings(l10n, result.settings)}'
         ' · ${formatElapsedTime(result.elapsedTime)}',
       ),
       trailing: Text(
         '${result.correctCount}/${result.questionCount}',
-        semanticsLabel: localizations.scorePill(
+        semanticsLabel: l10n.scorePill(
           result.correctCount,
           result.questionCount,
           percentage,

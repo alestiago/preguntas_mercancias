@@ -76,6 +76,6 @@ the loader; `question_compiler.dart` is gone.
 
 - [`packages/quiz_questions/lib/quiz_questions.dart`](../../packages/quiz_questions/lib/quiz_questions.dart)
 - [`packages/quiz_questions/lib/question_ingestion.dart`](../../packages/quiz_questions/lib/question_ingestion.dart)
-- [`packages/quiz_question_compiler/lib/quiz_question_compiler.dart`](../../packages/quiz_question_compiler/lib/quiz_question_compiler.dart)
+- [`packages/question_tooling/quiz_question_compiler/lib/quiz_question_compiler.dart`](../../packages/question_tooling/quiz_question_compiler/lib/quiz_question_compiler.dart)
 - [`packages/questions_bank/transporte_mercancias_questions_bank/lib/transporte_mercancias_questions_bank.dart`](../../packages/questions_bank/transporte_mercancias_questions_bank/lib/transporte_mercancias_questions_bank.dart)
 - [`packages/quiz_persistence/lib/quiz_persistence.dart`](../../packages/quiz_persistence/lib/quiz_persistence.dart)

@@ -4,8 +4,9 @@ The design system shared by the quiz apps. The reasons are in
 [ADR 0006](../../docs/decisions/0006-design-system.md). Rules:
 
 - **Generic only.** A component knows nothing about questions, sessions, app
-  text, localization or app routes. This package depends on Flutter and on no
-  other package in this repository.
+  text, localization or app routes. This package depends on Flutter and, of
+  this repository, only on `dart_kit` and `flutter_kit` (such as `ClosedRange`
+  for `AppNumberStepperValue`).
 - **When to add one**: it has two real uses today, or both apps need it.
   Otherwise keep it in the app.
 - **Slots are widgets, even for text.** Take `Widget title`, not `String title`;

@@ -75,7 +75,7 @@ class _QuestionNavigationDrawerState extends State<QuestionNavigationDrawer> {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Drawer(
       width: MediaQuery.sizeOf(context).width.clamp(320, 420).toDouble(),
@@ -94,13 +94,13 @@ class _QuestionNavigationDrawerState extends State<QuestionNavigationDrawer> {
                 children: [
                   Expanded(
                     child: Text(
-                      localizations.questionNavigationTitle,
+                      l10n.questionNavigationTitle,
                       style: UiKitTheme.of(context).typography.heading,
                     ),
                   ),
                   const SizedBox(width: 4),
                   IconButton(
-                    tooltip: localizations.cancel,
+                    tooltip: l10n.cancel,
                     onPressed: () => Navigator.of(context).pop(),
                     icon: const Icon(Icons.arrow_forward),
                   ),
@@ -166,7 +166,7 @@ class _QuestionNavigationTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = UiKitTheme.of(context);
     final colors = theme.colors;
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Material(
       color: isCurrent ? colors.accentContainer : Colors.transparent,
@@ -192,7 +192,7 @@ class _QuestionNavigationTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${localizations.questionNavigationQuestion(number)} · ${question.code}',
+                      '${l10n.questionNavigationQuestion(number)} · ${question.code}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: theme.typography.code.copyWith(

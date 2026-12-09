@@ -3,16 +3,21 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:quiz_search/quiz_search.dart';
+import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
 
 import 'answer_history.dart';
 import 'cubit/answer_history_search_cubit.dart';
 import 'view/history_view.dart';
+import '../navigation/app_page.dart';
 
 /// The history: saved simulacros and every answer, in two tabs.
-class HistoryPage extends StatelessWidget {
+class HistoryPage extends StatelessWidget implements AppPage {
   const HistoryPage({super.key, required this.catalog});
 
   final QuestionCatalog catalog;
+
+  @override
+  AnalyticsScreen get screen => AnalyticsScreen.history;
 
   @override
   Widget build(BuildContext context) {

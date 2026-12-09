@@ -83,7 +83,7 @@ class _AnswerOption extends StatelessWidget {
     final selected = selectedOption == answer.option;
     final correct = correctOption == answer.option;
     final revealed = answered && showsResult;
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final state = switch ((revealed, selected, correct)) {
       (true, _, true) => AppChoiceState.correct,
       (true, true, false) => AppChoiceState.incorrect,
@@ -92,11 +92,10 @@ class _AnswerOption extends StatelessWidget {
     };
 
     final semanticsParts = [
-      localizations.answerOptionSemantics(displayOption.code, answer.text),
-      if (selected) localizations.selectedAnswerSemantics,
-      if (revealed && correct) localizations.correctAnswerFeedbackTitle,
-      if (revealed && selected && !correct)
-        localizations.incorrectAnswerFeedbackTitle,
+      l10n.answerOptionSemantics(displayOption.code, answer.text),
+      if (selected) l10n.selectedAnswerSemantics,
+      if (revealed && correct) l10n.correctAnswerFeedbackTitle,
+      if (revealed && selected && !correct) l10n.incorrectAnswerFeedbackTitle,
     ];
 
     return Semantics(

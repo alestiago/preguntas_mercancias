@@ -20,6 +20,13 @@ agents most often get wrong:
   that guard.
 - **Intentional no-ops**: duplicate taps, navigation during an answer write and
   duplicate reset requests are ignored on purpose. Don't "fix" them.
+- **Pages and analytics**: every page implements `AppPage` (its
+  `AnalyticsScreen`) and opens through `AppNavigator`, whose routes
+  `AnalyticsNavigatorObserver` counts. Never push a page with a bare
+  `MaterialPageRoute`: it wouldn't be counted. Content that changes without
+  navigation, like the onboarding gate's, wraps each screen in
+  `AnalyticsScreenScope`. Import `quiz_analytics` with `show`: its
+  `OnboardingCompleted` event clashes with `SettingsBloc`'s.
 - **Ownership**: stores belong to `AppDependenciesOwner`. BLoCs and Cubits are
   consumers and must never close injected stores.
 - **Strings**: edit `lib/l10n/app_es.arb`, then run `fvm flutter gen-l10n`.

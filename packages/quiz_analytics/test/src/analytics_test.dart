@@ -8,7 +8,7 @@ void main() {
 
       analytics
         ..track(const OnboardingCompleted())
-        ..screen('home');
+        ..screen(AnalyticsScreen.home);
       await expectLater(analytics.setEnabled(false), completes);
       await expectLater(analytics.setEnabled(true), completes);
     });

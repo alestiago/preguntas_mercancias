@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
+import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
 
 import '../../../l10n/app_localizations.dart';
 import '../../exam_attempts/exam_attempt_actions.dart';
@@ -11,13 +12,13 @@ import '../../shared/format_elapsed_time.dart';
 import '../launch/practice_launch.dart';
 import '../launch/exam_origin.dart';
 import '../practice_page.dart';
-import '../session/practice_question_policy.dart' show SessionQuestionStatus;
-import '../widgets/session_question_status_badge.dart';
 import 'practice_summary.dart';
+import 'widgets/practice_summary_question_tile.dart';
+import '../../navigation/app_page.dart';
 
 enum PracticeSummaryReturnDestination { home, answerHistory, search }
 
-class PracticeSummaryPage extends StatelessWidget {
+class PracticeSummaryPage extends StatelessWidget implements AppPage {
   const PracticeSummaryPage({
     super.key,
     required this.summary,
@@ -49,11 +50,14 @@ class PracticeSummaryPage extends StatelessWidget {
   ];
 
   @override
+  AnalyticsScreen get screen => AnalyticsScreen.practiceSummary;
+
+  @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppTopBar(title: Text(localizations.practiceSummaryTitle)),
+      appBar: AppTopBar(title: Text(l10n.practiceSummaryTitle)),
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
@@ -64,11 +68,11 @@ class PracticeSummaryPage extends StatelessWidget {
               ),
               sliver: SliverToBoxAdapter(
                 child: AppListSection(
-                  label: Text(localizations.practiceSummaryQuestionsTitle),
+                  label: Text(l10n.practiceSummaryQuestionsTitle),
                   dividerIndent: 52,
                   children: [
                     for (final question in summary.questions)
-                      _SummaryQuestionTile(question: question),
+                      PracticeSummaryQuestionTile(question: question),
                   ],
                 ),
               ),
@@ -91,16 +95,14 @@ class PracticeSummaryPage extends StatelessWidget {
                       AppButton(
                         key: const ValueKey('review-mistakes-button'),
                         onPressed: () => _reviewMistakes(context),
-                        child: Text(
-                          localizations.practiceSummaryReviewMistakes,
-                        ),
+                        child: Text(l10n.practiceSummaryReviewMistakes),
                       ),
                     if (exam case final exam? when _questionsInBank.isNotEmpty)
                       AppButton(
                         key: const ValueKey('retake-exam-button'),
                         kind: AppButtonKind.secondary,
                         onPressed: () => _retakeExam(context, exam),
-                        child: Text(localizations.practiceSummaryRetakeExam),
+                        child: Text(l10n.practiceSummaryRetakeExam),
                       ),
                     AppButton(
                       key: ValueKey(returnDestination.buttonKey),
@@ -108,7 +110,7 @@ class PracticeSummaryPage extends StatelessWidget {
                           ? AppButtonKind.secondary
                           : AppButtonKind.primary,
                       onPressed: () => AppNavigator.pop(context),
-                      child: Text(returnDestination.label(localizations)),
+                      child: Text(returnDestination.label(l10n)),
                     ),
                   ],
                 ),
@@ -168,7 +170,7 @@ class _SummaryHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final theme = UiKitTheme.of(context);
     final colors = theme.colors;
     final scorePercentage = (summary.scoreRatio * 100).round();
@@ -187,7 +189,7 @@ class _SummaryHeader extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            localizations.scorePill(
+            l10n.scorePill(
               summary.correctQuestionCount,
               summary.totalQuestionCount,
               scorePercentage,
@@ -199,7 +201,7 @@ class _SummaryHeader extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.space4),
           Text(
-            localizations.practiceSummaryElapsedTime(
+            l10n.practiceSummaryElapsedTime(
               formatElapsedTime(summary.elapsedTime),
             ),
             style: theme.typography.body.copyWith(
@@ -230,50 +232,6 @@ class _SummaryHeader extends StatelessWidget {
   }
 }
 
-class _SummaryQuestionTile extends StatelessWidget {
-  const _SummaryQuestionTile({required this.question});
-
-  final PracticeSummaryQuestion question;
-
-  @override
-  Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
-    final status = question.isCorrect
-        ? SessionQuestionStatus.correct
-        : question.isAnswered
-        ? SessionQuestionStatus.incorrect
-        : SessionQuestionStatus.unanswered;
-    final code = switch (status) {
-      SessionQuestionStatus.unanswered =>
-        '${question.questionCode} · ${localizations.practiceSummaryUnanswered}',
-      SessionQuestionStatus.incorrect ||
-      SessionQuestionStatus.correct => question.questionCode,
-    };
-    // An exam may keep the results for this page, so it is the first place
-    // where the person sees the right answer. A question that left the bank
-    // has no text to show.
-    final correctAnswerText = question.question?.correctAnswer.text;
-    final showsCorrectAnswer =
-        status != SessionQuestionStatus.correct && correctAnswerText != null;
-
-    return AppListRow(
-      key: ValueKey('summary-question-${question.questionCode}'),
-      leading: SessionQuestionStatusBadge.summary(status: status),
-      title: Text(
-        question.question?.prompt ?? localizations.answerHistoryUnknownQuestion,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-        style: const TextStyle(fontSize: 14.5),
-      ),
-      subtitle: Text(
-        showsCorrectAnswer
-            ? '$code\n${localizations.practiceSummaryCorrectAnswer(correctAnswerText)}'
-            : code,
-      ),
-    );
-  }
-}
-
 extension on PracticeSummaryReturnDestination {
   String get buttonKey => switch (this) {
     PracticeSummaryReturnDestination.home => 'back-to-home-button',
@@ -282,10 +240,9 @@ extension on PracticeSummaryReturnDestination {
     PracticeSummaryReturnDestination.search => 'back-to-search-button',
   };
 
-  String label(AppLocalizations localizations) => switch (this) {
-    PracticeSummaryReturnDestination.home => localizations.backToHome,
-    PracticeSummaryReturnDestination.answerHistory =>
-      localizations.backToAnswerHistory,
-    PracticeSummaryReturnDestination.search => localizations.backToSearch,
+  String label(AppLocalizations l10n) => switch (this) {
+    PracticeSummaryReturnDestination.home => l10n.backToHome,
+    PracticeSummaryReturnDestination.answerHistory => l10n.backToAnswerHistory,
+    PracticeSummaryReturnDestination.search => l10n.backToSearch,
   };
 }

@@ -191,7 +191,7 @@ final class PracticeSessionConfiguration extends Equatable {
     EndOfExamFeedback() => false,
   };
 
-  ExamScoring get scoring => exam?.scoring ?? const CountCorrectExamScoring();
+  ExamScoring get scoring => exam?.scoring ?? const PointsExamScoring();
 
   bool get showsExitAction => mode == PracticeMode.exam;
 

@@ -9,6 +9,8 @@ environment:
   sdk: ^3.13.3
 
 dependencies:
+  dart_kit:
+    path: ../dart_kit
   flutter:
     sdk: flutter
 

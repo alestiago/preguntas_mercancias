@@ -16,6 +16,8 @@ void main() {
     expect(widgetbookDirectories.map((node) => node.name), [
       'ui_kit',
       'quiz_app',
+      'pm_app',
+      'scs_preguntas',
     ]);
     for (final package in widgetbookDirectories) {
       expect(package.children!.single.name, 'lib');

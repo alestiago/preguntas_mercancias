@@ -13,14 +13,14 @@ class HistoryView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
 
     // Simulacros come first: they are the higher-level view, and the one
     // users asked for (plans/EXAM_HISTORY_PLAN.md).
     return DefaultTabController(
       length: 2,
       child: Scaffold(
-        appBar: AppTopBar(title: Text(localizations.answerHistoryTitle)),
+        appBar: AppTopBar(title: Text(l10n.answerHistoryTitle)),
         body: SafeArea(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -44,11 +44,11 @@ class HistoryView extends StatelessWidget {
                         onChanged: controller.animateTo,
                         segments: [
                           Text(
-                            localizations.historyExamsTab,
+                            l10n.historyExamsTab,
                             key: const ValueKey('history-exams-tab'),
                           ),
                           Text(
-                            localizations.historyAnswersTab,
+                            l10n.historyAnswersTab,
                             key: const ValueKey('history-answers-tab'),
                           ),
                         ],

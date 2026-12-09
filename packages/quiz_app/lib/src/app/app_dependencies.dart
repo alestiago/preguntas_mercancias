@@ -7,6 +7,7 @@ import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:quiz_search/quiz_search.dart';
 
+import '../navigation/analytics_navigator_observer.dart';
 import 'load_question_catalog.dart';
 import 'quiz_app_configuration.dart';
 
@@ -64,6 +65,11 @@ final class AppDependencies {
   /// Counts what users do. Sends nothing until the user's choice enables it,
   /// and nothing at all in builds without a provider, tests and screenshots.
   final Analytics analytics;
+
+  /// Counts the screens the user sees with [analytics]. One for the app's
+  /// navigator, made once.
+  late final AnalyticsNavigatorObserver analyticsNavigatorObserver =
+      AnalyticsNavigatorObserver(analytics);
 
   /// Finds glossary terms. Indexed in the background once the glossary loads.
   final GlossarySearch glossarySearch;

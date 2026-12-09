@@ -32,18 +32,20 @@ final testConfiguration = buildTestConfiguration();
 QuizAppConfiguration buildTestConfiguration({
   QuestionBankManifest questionBank = testQuestionBank,
   String? questionCredits,
+  List<StudyTip> studyTips = const [],
 }) {
   return QuizAppConfiguration(
-    title: 'Preguntas de prueba',
+    title: (_) => 'Preguntas de prueba',
     theme: testTheme,
     questionBank: questionBank,
     storageName: 'test',
-    questionCredits: questionCredits,
-    onboarding: const OnboardingContent(
+    questionCredits: questionCredits == null ? null : (_) => questionCredits,
+    onboarding: (_) => const OnboardingContent(
       steps: [
         OnboardingStep(title: 'Bienvenida', body: 'Primer paso'),
         OnboardingStep(title: 'Practica', body: 'Segundo paso'),
       ],
     ),
+    studyTips: (_) => studyTips,
   );
 }

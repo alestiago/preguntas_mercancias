@@ -1,6 +1,6 @@
 ---
 status: active
-updated: 2026-12-04
+updated: 2026-12-08
 issue: "#1 (O01), #2 (O02), #3 (O03), #5 (O04, superseded by O05)"
 ---
 
@@ -23,8 +23,8 @@ Goals:
 Non-goals:
 
 - No account, no permissions, no data collection. The app stays offline.
-- No configuration steps (such as picking sections or setting a daily goal).
-  These can come later as separate pages, but they are out of scope here.
+- No configuration steps (such as picking sections or setting a daily goal),
+  except the answer-shuffle choice on the last page (O07, §2).
 - No mascot and no animation. Each page has one still, hand-drawn
   illustration, and they cross-fade while the pages slide, the same in every
   app (O05, §4 "Illustration"). The product owner chose a sober look for adult
@@ -44,6 +44,26 @@ tier might hold, so every claim stays true for every user.
 | 2 | No ads, private, offline | Sin anuncios | Nada interrumpe tu estudio. Sin registro y sin conexión: tus datos se quedan en tu móvil. | `television_no_ads.png` |
 | 3 | Exam readiness | Llega al examen con confianza | Haz simulacros de 30 preguntas como en el examen y mira cómo sube tu nota. | Placeholder (to draw: an exam sheet with ticked boxes) |
 
+After the benefit pages, every app shows one more page (O07), whose text is
+shared (`app_es.arb`) and only its illustration comes from the app
+(`OnboardingContent.answerShuffleIllustration`):
+
+| # | Purpose | Title | Body | Control |
+| --- | --- | --- | --- | --- |
+| 4 | Answer-shuffle preference | ¿Mezclamos las respuestas? | Así aprendes la respuesta, no su posición. Puedes cambiarlo en Ajustes. | The Settings switch: "Mezclar las respuestas", subtitle "Recomendado" |
+
+The switch shows the saved preference (on by default) and saves each change
+at once through `SettingsBloc`, so Settings shows the same value. "Saltar"
+never reaches this page: skipping keeps the default. The page must fit below
+the band on a phone, so its body stays at two lines; a longer body or a second
+control pushes the switch off screen (checked with the
+`onboarding_answer_shuffle` screenshots).
+
+Both apps show the same `answer_shuffle.png`: four answer rows, with arrows
+moving the answers to other rows. Its letters A–D are a second exception to
+the no-text rule (after the "Ad" on the television), because they are the
+app's own answer labels, not words.
+
 The SCS app uses the same pages. Its page 1 names its exam and source ("el
 examen de Enfermería con las 500+ preguntas oficiales del **Servicio Canario
 de la Salud**"),
@@ -53,7 +73,7 @@ emblem-free exam sheet, a turquoise television (mercancías has a green one, mat
 app's color) and the tilted clipboard.
 
 Wording choices: page 1 names who publishes the questions, in bold
-(`OnboardingStep.emphasized`), in words only: no emblem (§7, 2026-12-04). The
+(`**` markdown in `OnboardingStep.body`), in words only: no emblem (§7, 2026-12-04). The
 counts are rounded down ("4000+", "500+") so the copy stays true across bank
 editions. "opciones" rather than "probabilidad", with no figures ("el
 95 % aprueba") or "a la primera", because nothing measures them. "Con
@@ -149,6 +169,8 @@ small item so the PRs rebase easily.
 | O03 | Debug-only Settings › "Ver introducción" | `pm_app` | `l10n` |
 | O04 | Shared truck illustration (`OnboardingRoad`), `flutter_svg`, assets, Widgetbook use case. **Superseded by O05** and removed. | `pm_app`, `widgetbook` | — |
 | O05 | Benefit-led copy in three pages (§2), "Empezar a practicar", still per-step illustrations shared by every app (§4), `television_no_ads.png` | `quiz_app`, `pm_app`, `scs_preguntas`, `widgetbook` | `l10n` |
+| O07 | Answer-shuffle page after the benefit pages (§2), switch saved through `SettingsBloc`, `answerShuffleIllustration` per app, `onboarding_answer_shuffle` screenshots | `quiz_app`, `quiz_app_test`, `pm_app`, `scs_preguntas`, `widgetbook` | `l10n` |
+| O08 | Art for the answer-shuffle page: `answer_shuffle.png`, the same in both apps (done 2026-12-09) | `pm_app`, `scs_preguntas` | — |
 | O06 | Final art for PM page 3, replacing the placeholder; optionally the "APTO" version of the exam sheet for page 1 in both apps | `pm_app`, `scs_preguntas` | — |
 
 O02 depends on O01. O03 depends on O02. O04 depends on O02 (stacked on O03's branch, which has the latest view).
@@ -167,6 +189,11 @@ O02 depends on O01. O03 depends on O02. O04 depends on O02 (stacked on O03's bra
     no "Saltar".
   - Full-app journey: fresh install, then onboarding, "Empezar", then home.
     Relaunching goes straight to home.
+- O07: the page comes after the app's steps and shows the saved value; a tap
+  on the row or the switch reports the change without finishing; it is
+  read-only without a callback. In the full app, the choice is saved and
+  survives finishing, skipping keeps shuffling on, and a choice made in a
+  replay shows in Settings.
 - O03: in debug, the tile pushes onboarding, finishing it returns to Settings,
   and the flag is unchanged. The tile is hidden when the debug check is false.
   Inject the check, so the test doesn't depend on the build mode.

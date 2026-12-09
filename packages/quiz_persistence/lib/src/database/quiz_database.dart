@@ -71,6 +71,16 @@ class ExamResultRecords extends Table {
   /// they were drawn from the whole bank.
   TextColumn get searchText => text().nullable()();
 
+  /// Points of each correct, incorrect and unanswered question. Rows from
+  /// before version 5 get those of the bank's exam: +1, 0 and 0.
+  RealColumn get correctPoints => real().withDefault(const Constant(1.0))();
+  RealColumn get incorrectPoints => real().withDefault(const Constant(0.0))();
+  RealColumn get unansweredPoints => real().withDefault(const Constant(0.0))();
+
+  /// `balancedBySection`, `unansweredFirst` or `mistakesFirst`.
+  TextColumn get draw =>
+      text().withDefault(const Constant('balancedBySection'))();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -110,6 +120,13 @@ class ExamAttemptRecords extends Table {
   IntColumn get requestedQuestionCount => integer()();
   TextColumn get feedback => text()();
   TextColumn get searchText => text().nullable()();
+
+  // As in [ExamResultRecords].
+  RealColumn get correctPoints => real().withDefault(const Constant(1.0))();
+  RealColumn get incorrectPoints => real().withDefault(const Constant(0.0))();
+  RealColumn get unansweredPoints => real().withDefault(const Constant(0.0))();
+  TextColumn get draw =>
+      text().withDefault(const Constant('balancedBySection'))();
 
   DateTimeColumn get startedAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime()();
@@ -158,6 +175,14 @@ class ExamPresetRecords extends Table {
   /// `immediate` or `endOfExam`.
   TextColumn get feedback => text()();
 
+  // As in [ExamResultRecords]. Presets saved before version 5 score and draw
+  // as the bank's exam.
+  RealColumn get correctPoints => real().withDefault(const Constant(1.0))();
+  RealColumn get incorrectPoints => real().withDefault(const Constant(0.0))();
+  RealColumn get unansweredPoints => real().withDefault(const Constant(0.0))();
+  TextColumn get draw =>
+      text().withDefault(const Constant('balancedBySection'))();
+
   /// Where the preset is shown: smaller first.
   IntColumn get position => integer()();
 
@@ -200,7 +225,7 @@ final class QuizDatabase extends _$QuizDatabase {
   QuizDatabase.named(String name) : super(openDatabaseFile(name));
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   /// Forward migrations from every released version (ADR 0004). Each step is
   /// tested in test/drift/quiz_database/migration_test.dart.
@@ -247,6 +272,26 @@ final class QuizDatabase extends _$QuizDatabase {
         from3To4: (m, schema) async {
           await m.createTable(schema.examAttemptRecords);
           await m.createTable(schema.examAttemptQuestionRecords);
+        },
+        // Simulacros that score with points and favor some questions. Every
+        // preset, result and simulacro in progress saved before scored and
+        // drew as the bank's exam, which is what the column defaults say.
+        from4To5: (m, schema) async {
+          final presets = schema.examPresetRecords;
+          await m.addColumn(presets, presets.correctPoints);
+          await m.addColumn(presets, presets.incorrectPoints);
+          await m.addColumn(presets, presets.unansweredPoints);
+          await m.addColumn(presets, presets.draw);
+          final results = schema.examResultRecords;
+          await m.addColumn(results, results.correctPoints);
+          await m.addColumn(results, results.incorrectPoints);
+          await m.addColumn(results, results.unansweredPoints);
+          await m.addColumn(results, results.draw);
+          final attempts = schema.examAttemptRecords;
+          await m.addColumn(attempts, attempts.correctPoints);
+          await m.addColumn(attempts, attempts.incorrectPoints);
+          await m.addColumn(attempts, attempts.unansweredPoints);
+          await m.addColumn(attempts, attempts.draw);
         },
       ),
     );

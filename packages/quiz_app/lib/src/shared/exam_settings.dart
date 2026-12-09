@@ -36,34 +36,34 @@ ExamSpecification examFollowing(
     feedback: settings.feedback,
     draw: bankExam?.draw ?? const BalancedBySectionExamDraw(),
     timeLimit: bankExam?.timeLimit ?? const NoExamTimeLimit(),
-    scoring: bankExam?.scoring ?? const CountCorrectExamScoring(),
+    scoring: bankExam?.scoring ?? const PointsExamScoring(),
   );
 }
 
 /// What a saved exam was: "Examen oficial" or its preset's name, and the
 /// search it was drawn from, if any.
 String describeExamResultSettings(
-  AppLocalizations localizations,
+  AppLocalizations l10n,
   ExamResultSettings settings,
 ) {
   return [
-    settings.presetName ?? localizations.officialExamName,
+    settings.presetName ?? l10n.officialExamName,
     if (settings.searchText case final text?)
-      localizations.examHistorySearchOrigin(text),
+      l10n.examHistorySearchOrigin(text),
   ].join(' · ');
 }
 
 /// "30 preguntas · corrección al final".
 String describeExamSettings(
-  AppLocalizations localizations, {
+  AppLocalizations l10n, {
   required int questionCount,
   required ExamFeedback feedback,
 }) {
-  return localizations.examSettingsSummary(
-    localizations.examQuestionCount(questionCount),
+  return l10n.examSettingsSummary(
+    l10n.examQuestionCount(questionCount),
     switch (feedback) {
-      ImmediateExamFeedback() => localizations.examFeedbackImmediateShort,
-      EndOfExamFeedback() => localizations.examFeedbackEndOfExamShort,
+      ImmediateExamFeedback() => l10n.examFeedbackImmediateShort,
+      EndOfExamFeedback() => l10n.examFeedbackEndOfExamShort,
     },
   );
 }

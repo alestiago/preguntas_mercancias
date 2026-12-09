@@ -7,11 +7,17 @@ import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../onboarding_content.dart';
+import '../widgets/onboarding_answer_shuffle_switch.dart';
 import '../widgets/onboarding_illustration.dart';
 import '../widgets/onboarding_page_indicator.dart';
 import '../widgets/onboarding_step_view.dart';
 
 /// Swipeable onboarding pages with back, skip, next and start controls.
+///
+/// The app's steps come first. The last page asks whether to shuffle the
+/// answers: it shows [answerShuffleEnabled] and reports a choice through
+/// [onAnswerShuffleChanged], which the caller saves. Skipping never reaches
+/// it, so the saved preference (on by default) stays.
 ///
 /// If any page has an illustration, a full-width band fills the top of the
 /// screen, behind the status bar and the back and skip buttons. All pages share
@@ -29,10 +35,16 @@ class OnboardingView extends StatefulWidget {
     super.key,
     required this.content,
     required this.onFinished,
+    required this.answerShuffleEnabled,
+    required this.onAnswerShuffleChanged,
   });
 
   final OnboardingContent content;
   final VoidCallback onFinished;
+  final bool answerShuffleEnabled;
+
+  /// Null while the preference can't be changed, as while settings load.
+  final ValueChanged<bool>? onAnswerShuffleChanged;
 
   @override
   State<OnboardingView> createState() => _OnboardingViewState();
@@ -55,10 +67,11 @@ class _OnboardingViewState extends State<OnboardingView> {
   final _pageController = PageController();
   var _currentIndex = 0;
 
-  List<OnboardingStep> get _steps => widget.content.steps;
+  /// The app's steps, then the answer-shuffle choice.
+  int get _pageCount => widget.content.steps.length + 1;
 
   bool get _isFirstPage => _currentIndex == 0;
-  bool get _isLastPage => _currentIndex == _steps.length - 1;
+  bool get _isLastPage => _currentIndex == _pageCount - 1;
 
   /// The fractional page while swiping, for the illustration.
   double get _page {
@@ -108,6 +121,11 @@ class _OnboardingViewState extends State<OnboardingView> {
     final mediaQuery = MediaQuery.of(context);
     final sceneTop = mediaQuery.padding.top + _topBarHeight;
     final hasIllustrations = widget.content.hasIllustrations;
+    final answerShuffleStep = OnboardingStep(
+      title: l10n.onboardingAnswerShuffleTitle,
+      body: l10n.onboardingAnswerShuffleBody,
+      illustration: widget.content.answerShuffleIllustration,
+    );
 
     return PopScope(
       canPop: _isFirstPage,
@@ -164,11 +182,20 @@ class _OnboardingViewState extends State<OnboardingView> {
                           onPageChanged: (index) =>
                               setState(() => _currentIndex = index),
                           children: [
-                            for (final step in _steps)
+                            for (final step in widget.content.steps)
                               OnboardingStepView(
                                 step: step,
                                 illustrationSpace: bandHeight,
                               ),
+                            OnboardingStepView(
+                              step: answerShuffleStep,
+                              illustrationSpace: bandHeight,
+                              child: OnboardingAnswerShuffleSwitch(
+                                answerShuffleEnabled:
+                                    widget.answerShuffleEnabled,
+                                onChanged: widget.onAnswerShuffleChanged,
+                              ),
+                            ),
                           ],
                         ),
                         // One shared band over the pages, so it stays put
@@ -185,8 +212,9 @@ class _OnboardingViewState extends State<OnboardingView> {
                                 animation: _pageController,
                                 builder: (context, _) => OnboardingIllustration(
                                   illustrations: [
-                                    for (final step in _steps)
+                                    for (final step in widget.content.steps)
                                       step.illustration,
+                                    answerShuffleStep.illustration,
                                   ],
                                   page: _page,
                                 ),
@@ -222,7 +250,7 @@ class _OnboardingViewState extends State<OnboardingView> {
                       children: [
                         Center(
                           child: OnboardingPageIndicator(
-                            pageCount: _steps.length,
+                            pageCount: _pageCount,
                             currentIndex: _currentIndex,
                           ),
                         ),

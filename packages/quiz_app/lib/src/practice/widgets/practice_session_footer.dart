@@ -32,13 +32,13 @@ class PracticeSessionFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final previousButton = AppButton(
       key: const ValueKey('previous-question-button'),
       kind: AppButtonKind.secondary,
       style: _compact,
       onPressed: isPreviousActionEnabled ? onPreviousQuestion : null,
-      child: Text(localizations.previousQuestion),
+      child: Text(l10n.previousQuestion),
     );
     final primaryButton = AppButton(
       key: const ValueKey('next-question-button'),
@@ -50,9 +50,9 @@ class PracticeSessionFooter extends StatelessWidget {
         PracticePrimaryAction.next => Icons.arrow_forward,
       }),
       child: Text(switch (primaryAction) {
-        PracticePrimaryAction.finish => localizations.finishPractice,
-        PracticePrimaryAction.restart => localizations.restartPractice,
-        PracticePrimaryAction.next => localizations.nextQuestion,
+        PracticePrimaryAction.finish => l10n.finishPractice,
+        PracticePrimaryAction.restart => l10n.restartPractice,
+        PracticePrimaryAction.next => l10n.nextQuestion,
       }),
     );
 

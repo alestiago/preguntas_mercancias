@@ -5,7 +5,8 @@ Preguntas Mercancías: the mercancías product. The features are in
 
 | Path | Responsibility |
 | --- | --- |
-| `lib/src/pm_configuration.dart` | Title, bank, storage name and onboarding copy |
+| `lib/src/pm_configuration.dart` | Bank, storage name, illustrations, and where each string goes |
+| `lib/l10n/app_es.arb` | The app's own strings: title and onboarding copy (`PmLocalizations`) |
 | `lib/src/theme/` | Brand colors |
 | `assets/`, `android/`, `web/` | Art and platform runners |
 

@@ -87,8 +87,8 @@ void main() {
       ]);
     });
 
-    test('counts a screen by its name, with the app', () async {
-      start().screen('home');
+    test('counts a screen by its id, with the app', () async {
+      start().screen(AnalyticsScreen.home);
       await pumpEventQueue();
 
       expect(posthog.calls, [
@@ -142,7 +142,7 @@ void main() {
         () => analytics.track(const OnboardingCompleted()),
         returnsNormally,
       );
-      analytics.screen('home');
+      analytics.screen(AnalyticsScreen.home);
       await pumpEventQueue();
 
       expect(posthog.calls, [

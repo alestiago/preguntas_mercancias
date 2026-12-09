@@ -3,7 +3,7 @@
 The versioned mercancías questions, their compiled assets, and `transporteMercanciasQuestionBank`,
 the manifest that describes them. Pure Dart: the loader is shared in
 [`quiz_questions`](../../quiz_questions/), and the parser and compiler in
-[`quiz_question_compiler`](../../quiz_question_compiler/).
+[`quiz_question_compiler`](../../question_tooling/quiz_question_compiler/).
 
 ## Current edition and source ownership
 
@@ -17,6 +17,8 @@ opaque corpus version; changing editions is a deliberate data update.
 | `assets/pm_260326/glossary.txt` | Terms of the prompts with their definitions and sources, written by us (ADR 0010). Drafts until a domain expert reviews them |
 | `assets/pm_260326_json/*.json` | Generated, checked-in runtime assets |
 | `tools/compile_question_assets.dart` | Deterministic source-to-JSON compiler |
+| `tools/analyze_questions.dart` | Writes `analysis/pm_260326/report.md`, the patterns of the bank that study tips can rest on ([`quiz_question_analysis`](../../question_tooling/quiz_question_analysis/)) |
+| `analysis/pm_260326/polarity.txt` | Reviewed polarity (asks for the true or the false answer) of the prompts whose wording leaves it in doubt |
 | `upstream/pm_260326/` | Archival copy of the upstream text files. Nothing reads it |
 
 Make corrections in `assets/pm_260326/`, regenerate, and review the JSON diff.

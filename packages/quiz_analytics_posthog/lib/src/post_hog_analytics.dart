@@ -87,10 +87,10 @@ final class PostHogAnalytics implements Analytics {
   }
 
   @override
-  void screen(String name) {
+  void screen(AnalyticsScreen screen) {
     unawaited(
       _enqueue(
-        () => _posthog.screen(screenName: name, properties: {'app': _app}),
+        () => _posthog.screen(screenName: screen.id, properties: {'app': _app}),
       ),
     );
   }

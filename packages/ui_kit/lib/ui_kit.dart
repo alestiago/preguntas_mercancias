@@ -4,6 +4,7 @@ export 'src/button/app_button.dart';
 export 'src/choice_tile/app_choice_tile.dart';
 export 'src/confirm_dialog/app_confirm_dialog.dart';
 export 'src/content_frame/app_content_frame.dart';
+export 'src/field_button/app_field_button.dart';
 export 'src/list_row/app_list_row.dart';
 export 'src/list_section/app_list_section.dart';
 export 'src/loading_indicator/app_loading_indicator.dart';

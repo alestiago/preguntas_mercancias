@@ -95,6 +95,37 @@ abstract final class WidgetbookFixtures {
     return AnswerHistorySection(date: date, entries: entries);
   }
 
+  /// A finished simulacro with [correctCount] correct, [incorrectCount]
+  /// incorrect and [unansweredCount] unanswered questions, in that order.
+  static PracticeSummary summary({
+    required int correctCount,
+    required int incorrectCount,
+    required int unansweredCount,
+    ExamScoring scoring = const PointsExamScoring(),
+  }) {
+    var index = 1;
+    PracticeSummaryQuestion next(QuestionOption? selectedOption) =>
+        PracticeSummaryQuestion.of(
+          question(index: index++),
+          selectedOption: selectedOption,
+        );
+    return PracticeSummary(
+      questions: [
+        for (var count = 0; count < correctCount; count += 1)
+          next(QuestionOption.c),
+        for (var count = 0; count < incorrectCount; count += 1)
+          next(QuestionOption.a),
+        for (var count = 0; count < unansweredCount; count += 1) next(null),
+      ],
+      elapsedTime: const Duration(minutes: 32, seconds: 10),
+      scoreRatio: scoring.scoreRatio(
+        correctCount: correctCount,
+        incorrectCount: incorrectCount,
+        unansweredCount: unansweredCount,
+      ),
+    );
+  }
+
   static QuestionProgress _progress(
     Question question, {
     required bool isCorrect,

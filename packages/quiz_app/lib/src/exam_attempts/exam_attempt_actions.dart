@@ -62,14 +62,14 @@ Future<bool> confirmDiscardExamAttempt(
   BuildContext context,
   ExamAttemptRecord attempt,
 ) async {
-  final localizations = AppLocalizations.of(context);
+  final l10n = AppLocalizations.of(context);
   final confirmed = await AppConfirmDialog.show(
     context,
-    title: Text(localizations.pendingSimulacroDiscardConfirmationTitle),
-    content: Text(localizations.pendingSimulacroDiscardConfirmationMessage),
-    cancelLabel: Text(localizations.cancel),
+    title: Text(l10n.pendingSimulacroDiscardConfirmationTitle),
+    content: Text(l10n.pendingSimulacroDiscardConfirmationMessage),
+    cancelLabel: Text(l10n.cancel),
     confirmLabel: Text(
-      localizations.pendingSimulacroDiscard,
+      l10n.pendingSimulacroDiscard,
       key: const ValueKey('confirm-discard-pending-simulacro-button'),
     ),
   );
@@ -99,19 +99,19 @@ Future<bool> confirmReplacingExamAttempt(BuildContext context) async {
   if (!context.mounted) {
     return false;
   }
-  final localizations = AppLocalizations.of(context);
+  final l10n = AppLocalizations.of(context);
   final confirmed = await AppConfirmDialog.show(
     context,
-    title: Text(localizations.pendingSimulacroDiscardConfirmationTitle),
+    title: Text(l10n.pendingSimulacroDiscardConfirmationTitle),
     content: Text(
-      localizations.pendingSimulacroReplaceConfirmationMessage(
+      l10n.pendingSimulacroReplaceConfirmationMessage(
         attempt.answeredCount,
         attempt.questions.length,
       ),
     ),
-    cancelLabel: Text(localizations.cancel),
+    cancelLabel: Text(l10n.cancel),
     confirmLabel: Text(
-      localizations.pendingSimulacroReplaceConfirm,
+      l10n.pendingSimulacroReplaceConfirm,
       key: const ValueKey('confirm-replace-pending-simulacro-button'),
     ),
   );

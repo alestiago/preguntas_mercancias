@@ -18,7 +18,7 @@ class ExamScoreTrend extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final theme = UiKitTheme.of(context);
     final colors = theme.colors;
     final textScaler = MediaQuery.textScalerOf(context);
@@ -28,7 +28,7 @@ class ExamScoreTrend extends StatelessWidget {
 
     return Semantics(
       container: true,
-      label: localizations.examScoreTrendSemantics(
+      label: l10n.examScoreTrendSemantics(
         percentages.length,
         percentages.map((percentage) => '$percentage %').join(', '),
       ),
@@ -37,7 +37,7 @@ class ExamScoreTrend extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              localizations.examScoreTrendTitle,
+              l10n.examScoreTrendTitle,
               style: theme.typography.body.copyWith(
                 fontSize: 15.5,
                 fontWeight: FontWeight.w600,

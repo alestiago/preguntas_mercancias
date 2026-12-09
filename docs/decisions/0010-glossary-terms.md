@@ -61,7 +61,7 @@ reviewable before it ships.
 
 ## Related code
 
-- [`glossary_matcher.dart`](../../packages/quiz_question_compiler/lib/src/compiler/glossary_matcher.dart)
-- [`question_bank_compiler.dart`](../../packages/quiz_question_compiler/lib/src/compiler/question_bank_compiler.dart)
-- [`glossary_text_parser.dart`](../../packages/quiz_question_compiler/lib/src/parsers/glossary_text_parser.dart)
+- [`glossary_matcher.dart`](../../packages/question_tooling/quiz_question_compiler/lib/src/compiler/glossary_matcher.dart)
+- [`question_bank_compiler.dart`](../../packages/question_tooling/quiz_question_compiler/lib/src/compiler/question_bank_compiler.dart)
+- [`glossary_text_parser.dart`](../../packages/question_tooling/quiz_question_compiler/lib/src/parsers/glossary_text_parser.dart)
 - [`question.dart`](../../packages/quiz_questions/lib/src/models/question.dart)

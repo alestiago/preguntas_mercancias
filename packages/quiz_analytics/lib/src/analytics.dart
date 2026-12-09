@@ -1,4 +1,5 @@
 import 'analytics_event.dart';
+import 'analytics_screen.dart';
 
 /// Counts what users do, without knowing who they are.
 ///
@@ -9,8 +10,8 @@ abstract interface class Analytics {
   /// Counts [event].
   void track(AnalyticsEvent event);
 
-  /// Counts a visit to the screen called [name].
-  void screen(String name);
+  /// Counts a visit to [screen].
+  void screen(AnalyticsScreen screen);
 
   /// Starts or stops sending, following the user's choice. While disabled,
   /// nothing is sent.
@@ -25,7 +26,7 @@ final class NoopAnalytics implements Analytics {
   void track(AnalyticsEvent event) {}
 
   @override
-  void screen(String name) {}
+  void screen(AnalyticsScreen screen) {}
 
   @override
   Future<void> setEnabled(bool enabled) async {}

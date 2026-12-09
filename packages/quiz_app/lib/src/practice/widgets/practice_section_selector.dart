@@ -21,7 +21,7 @@ class PracticeSectionSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = UiKitTheme.of(context).colors;
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -34,7 +34,7 @@ class PracticeSectionSelector extends StatelessWidget {
         child: Row(
           children: [
             ChoiceChip(
-              label: Text(localizations.allSections),
+              label: Text(l10n.allSections),
               selected: selectedSection == null,
               onSelected: (_) => onSectionSelected(null),
             ),

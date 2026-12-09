@@ -4,6 +4,7 @@ library;
 export 'l10n/app_localizations.dart' show AppLocalizations;
 export 'src/history/answer_history.dart'
     show AnswerHistoryEntry, AnswerHistorySection;
+export 'src/history/exam_result_settings_page.dart' show ExamResultSettingsPage;
 export 'src/history/widgets/answer_history_date_header.dart'
     show AnswerHistoryDateHeader;
 export 'src/history/widgets/answer_history_list.dart' show AnswerHistoryList;
@@ -17,6 +18,12 @@ export 'src/practice/session/practice_question_policy.dart'
     show SessionQuestionStatus;
 export 'src/practice/session/question_answer_presentation.dart'
     show QuestionAnswerPresentation;
+export 'src/practice/summary/practice_summary.dart'
+    show PracticeSummary, PracticeSummaryQuestion;
+export 'src/practice/summary/widgets/exam_score_header.dart'
+    show ExamScoreHeader;
+export 'src/practice/summary/widgets/practice_summary_question_tile.dart'
+    show PracticeSummaryQuestionTile;
 export 'src/practice/widgets/answer_feedback.dart'
     show AnswerReferenceNote, AnswerVerdictBanner;
 export 'src/practice/widgets/exit_practice_icon_button.dart'
@@ -33,3 +40,5 @@ export 'src/practice/widgets/practice_session_footer.dart'
     show PracticeSessionFooter;
 export 'src/practice/widgets/session_question_status_badge.dart'
     show SessionQuestionStatusBadge;
+export 'src/tips/study_tip.dart' show StudyTip, StudyTipKind;
+export 'src/tips/view/study_tip_view.dart' show StudyTipView;

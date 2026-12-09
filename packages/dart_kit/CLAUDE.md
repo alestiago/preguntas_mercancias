@@ -9,6 +9,8 @@
   result is data (an empty list), not a fourth case. A state with fields every
   case shares, or with more cases, keeps its own sealed class (see
   `PracticeState`, `SettingsState`).
+- **`ClosedRange`** is the numbers from `min` to `max`, both included, with
+  `contains` and `clamp`. It is generic over `num`, and `const`.
 - **`ListPage`** is the first items of a list and whether more follow. Stores
   return it for bounded, newest-first lists.
 - **`SegmentedText`** is a string with ordered, non-overlapping `StringRange`s

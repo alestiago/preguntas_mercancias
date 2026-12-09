@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
+import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
 
 import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
@@ -23,11 +24,12 @@ import '../shared/widgets/async_state_view.dart';
 import 'cubit/exam_setup_cubit.dart';
 import 'searched_questions.dart';
 import 'exam_option.dart';
+import '../navigation/app_page.dart';
 
 /// Chooses how the next simulacro is: the official exam or one of the user's
 /// presets (ADR 0008). It draws from [catalog], or from [searchedQuestions]
 /// when a search started it.
-class ExamSetupPage extends StatelessWidget {
+class ExamSetupPage extends StatelessWidget implements AppPage {
   const ExamSetupPage({
     super.key,
     required this.catalog,
@@ -42,6 +44,9 @@ class ExamSetupPage extends StatelessWidget {
 
   /// Where the summary of the simulacro goes back to.
   final PracticeSummaryReturnDestination summaryReturnDestination;
+
+  @override
+  AnalyticsScreen get screen => AnalyticsScreen.examSetup;
 
   @override
   Widget build(BuildContext context) {
@@ -63,15 +68,15 @@ class _ExamSetupView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppTopBar(title: Text(localizations.simulacroSetupTitle)),
+      appBar: AppTopBar(title: Text(l10n.simulacroSetupTitle)),
       body: SafeArea(
         child: BlocBuilder<ExamSetupCubit, AsyncState<ExamChoices>>(
           builder: (context, state) => AsyncStateView(
             state: state,
-            failureMessage: Text(localizations.examPresetsLoadFailure),
+            failureMessage: Text(l10n.examPresetsLoadFailure),
             onRetry: context.read<ExamSetupCubit>().watch,
             builder: (context, choices) => _ExamSetupContent(
               state: choices,
@@ -133,7 +138,7 @@ class _ExamSetupContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final selected = state.selectedOption;
     final searched = page.searchedQuestions;
 
@@ -158,7 +163,7 @@ class _ExamSetupContent extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(bottom: AppSpacing.space16),
                     child: Text(
-                      localizations.simulacroSetupSearchSummary(
+                      l10n.simulacroSetupSearchSummary(
                         searched.questions.length,
                         searched.text.trim(),
                       ),
@@ -181,7 +186,7 @@ class _ExamSetupContent extends StatelessWidget {
                     kind: AppButtonKind.quiet,
                     onPressed: () => _createPreset(context),
                     leading: const Icon(Icons.add),
-                    child: Text(localizations.examPresetsNew),
+                    child: Text(l10n.examPresetsNew),
                   ),
                 ),
               ],
@@ -197,7 +202,7 @@ class _ExamSetupContent extends StatelessWidget {
             child: AppButton(
               key: const ValueKey('simulacro-setup-start-button'),
               onPressed: selected == null ? null : () => onStart(selected),
-              child: Text(localizations.simulacroSetupStart),
+              child: Text(l10n.simulacroSetupStart),
             ),
           ),
         ],
@@ -228,15 +233,15 @@ class _ExamOptionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final exam = option.exam;
     final title = switch (option) {
-      OfficialExamOption() => localizations.officialExamName,
+      OfficialExamOption() => l10n.officialExamName,
       PresetOption(:final preset) => preset.name,
-      AllMatchesOption() => localizations.simulacroSetupAllMatches,
+      AllMatchesOption() => l10n.simulacroSetupAllMatches,
     };
     final settings = describeExamSettings(
-      localizations,
+      l10n,
       questionCount: exam.questionCount,
       feedback: exam.feedback,
     );
@@ -253,7 +258,7 @@ class _ExamOptionTile extends StatelessWidget {
           onTap: option.isAvailable ? onSelected : null,
           trailing: option is OfficialExamOption
               ? Tooltip(
-                  message: localizations.officialExamLocked,
+                  message: l10n.officialExamLocked,
                   child: Icon(
                     Icons.lock_outline,
                     size: 18,
@@ -269,7 +274,7 @@ class _ExamOptionTile extends StatelessWidget {
               Text(
                 option.isAvailable
                     ? settings
-                    : '$settings\n${localizations.simulacroSetupNotEnoughQuestions}',
+                    : '$settings\n${l10n.simulacroSetupNotEnoughQuestions}',
                 style: theme.typography.label.copyWith(
                   fontWeight: FontWeight.w400,
                   color: theme.colors.onSurfaceMuted,

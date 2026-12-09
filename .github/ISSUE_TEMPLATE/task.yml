@@ -30,7 +30,8 @@ body:
         - label: packages/dart_kit
         - label: packages/flutter_kit
         - label: packages/quiz_questions
-        - label: packages/quiz_question_compiler
+        - label: packages/question_tooling/quiz_question_compiler
+        - label: packages/question_tooling/quiz_question_analysis
         - label: packages/questions_bank/transporte_mercancias_questions_bank
         - label: packages/questions_bank/scs_enfermero_questions_bank
         - label: packages/quiz_analytics

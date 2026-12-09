@@ -21,8 +21,8 @@ class PracticeQuestionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = UiKitTheme.of(context);
-    final localizations = AppLocalizations.of(context);
-    final progressLabel = localizations.questionProgress(
+    final l10n = AppLocalizations.of(context);
+    final progressLabel = l10n.questionProgress(
       currentQuestionNumber,
       questionCount,
     );
@@ -60,7 +60,7 @@ class _QuestionProgressLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = UiKitTheme.of(context);
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final labelStyle = theme.typography.label.copyWith(
       color: theme.colors.onSurfaceMuted,
       fontWeight: onOpenQuestionNavigator == null
@@ -74,11 +74,11 @@ class _QuestionProgressLabel extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: '$label. ${localizations.questionNavigationOpen}',
+      label: '$label. ${l10n.questionNavigationOpen}',
       excludeSemantics: true,
       onTap: onOpenQuestionNavigator,
       child: Tooltip(
-        message: localizations.questionNavigationOpen,
+        message: l10n.questionNavigationOpen,
         child: InkWell(
           key: const ValueKey('question-navigation-open-button'),
           borderRadius: BorderRadius.circular(AppLayout.pillRadius),

@@ -1,4 +1,6 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quiz_app/quiz_app.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
@@ -63,6 +65,39 @@ void main() {
         ),
         throwsAssertionError,
       );
+    });
+  });
+
+  group('study tips', () {
+    StudyTip tip(String id) => StudyTip(
+      id: id,
+      kind: StudyTipKind.trick,
+      title: 'Título',
+      body: 'Cuerpo',
+      evidence: 'Datos',
+      illustration: const SizedBox(),
+    );
+
+    testWidgets('are none unless the app gives them', (tester) async {
+      final tips = await tester.readLocalized(
+        testConfiguration,
+        testConfiguration.studyTips,
+      );
+
+      expect(tips, isEmpty);
+    });
+
+    testWidgets('are built under the app\'s localizations', (tester) async {
+      final configuration = buildTestConfiguration(
+        studyTips: [tip('one'), tip('two')],
+      );
+
+      final tips = await tester.readLocalized(
+        configuration,
+        configuration.studyTips,
+      );
+
+      expect(tips.map((tip) => tip.id), ['one', 'two']);
     });
   });
 }

@@ -14,11 +14,18 @@ which doesn't exist yet, enables them.
 | Type | What it is |
 | --- | --- |
 | `AnalyticsEvent` | Sealed catalog of every event the apps may send, each with its name and properties. Reading `analytics_event.dart` shows everything collected |
+| `AnalyticsScreen` | Every screen the apps count, each with its `id` in the provider |
 | `Analytics` | What features call: `track` an event, count a `screen`, and `setEnabled` to follow the user's choice |
 | `NoopAnalytics` | Sends nothing: for builds without a provider, tests and screenshots |
 
 A provider (PostHog, for instance) implements `Analytics` in its own package,
 so features depend only on this one and changing provider touches no feature.
+
+## Screens
+
+Screens are counted by `quiz_app`'s navigator observer, not by features:
+each page declares its `AnalyticsScreen`, and the observer counts it when it
+opens and when the user comes back to it.
 
 ## Example
 

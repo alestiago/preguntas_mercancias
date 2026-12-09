@@ -53,7 +53,7 @@ class _AnswerHistoryViewState extends State<AnswerHistoryView>
   @override
   Widget build(BuildContext context) {
     super.build(context);
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final searchCubit = context.read<AnswerHistorySearchCubit>();
     final store = context.read<QuestionProgressStore>();
 
@@ -71,10 +71,10 @@ class _AnswerHistoryViewState extends State<AnswerHistoryView>
               key: const ValueKey('answer-history-search-field'),
               controller: _searchController,
               textInputAction: TextInputAction.search,
-              semanticLabel: localizations.answerHistorySearchLabel,
+              semanticLabel: l10n.answerHistorySearchLabel,
               // One line: the field keeps the hint's height even with text.
               hint: Text(
-                localizations.answerHistorySearchHint,
+                l10n.answerHistorySearchHint,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -85,7 +85,7 @@ class _AnswerHistoryViewState extends State<AnswerHistoryView>
                     ? const SizedBox.shrink()
                     : IconButton(
                         key: const ValueKey('answer-history-search-clear'),
-                        tooltip: localizations.answerHistorySearchClear,
+                        tooltip: l10n.answerHistorySearchClear,
                         onPressed: _clearSearch,
                         icon: const Icon(Icons.close),
                       ),
@@ -103,7 +103,7 @@ class _AnswerHistoryViewState extends State<AnswerHistoryView>
           Expanded(
             child: search.status == AnswerHistorySearchStatus.failure
                 ? LoadFailurePanel(
-                    message: Text(localizations.answerHistorySearchFailure),
+                    message: Text(l10n.answerHistorySearchFailure),
                     onRetry: searchCubit.retry,
                   )
                 : BlocProvider(
@@ -148,7 +148,7 @@ class _AnswerHistoryResults extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final cubit = context.read<AnswerHistoryCubit>();
     final searchedText = this.searchedText;
 
@@ -158,7 +158,7 @@ class _AnswerHistoryResults extends StatelessWidget {
     >(
       builder: (context, state) => AsyncStateView(
         state: state,
-        failureMessage: Text(localizations.answerHistoryLoadFailure),
+        failureMessage: Text(l10n.answerHistoryLoadFailure),
         onRetry: cubit.retry,
         builder: (context, history) => history.items.isEmpty
             ? AppMessagePanel(
@@ -167,10 +167,8 @@ class _AnswerHistoryResults extends StatelessWidget {
                 ),
                 message: Text(
                   searchedText == null
-                      ? localizations.answerHistoryEmpty
-                      : localizations.answerHistorySearchNoResults(
-                          searchedText,
-                        ),
+                      ? l10n.answerHistoryEmpty
+                      : l10n.answerHistorySearchNoResults(searchedText),
                 ),
               )
             : AnswerHistoryList(
@@ -185,11 +183,7 @@ class _AnswerHistoryResults extends StatelessWidget {
                 onOnlyIncorrectChanged: onOnlyIncorrectChanged,
                 emptyMessage: searchedText == null
                     ? null
-                    : Text(
-                        localizations.answerHistorySearchNoIncorrect(
-                          searchedText,
-                        ),
-                      ),
+                    : Text(l10n.answerHistorySearchNoIncorrect(searchedText)),
                 onLoadMore: cubit.loadMore,
                 onQuestionSelected: (question) =>
                     _openQuestionPractice(context, question),

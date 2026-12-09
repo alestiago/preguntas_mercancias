@@ -55,6 +55,25 @@ void main() {
     expect(list.lastUsedId, isNull);
   });
 
+  test('saves the scoring and draw of a preset', () async {
+    final penalized = custom.copyWith(
+      scoring: const PointsExamScoring(
+        correctPoints: 1,
+        incorrectPoints: -0.25,
+        unansweredPoints: -0.1,
+      ),
+      draw: const UnansweredFirstExamDraw(),
+    );
+
+    await store.savePreset(penalized);
+
+    expect(await presets(), [quick, long, penalized]);
+    expect(
+      (await storeOf('bank').loadPresets()).presets.last.draw,
+      const UnansweredFirstExamDraw(),
+    );
+  });
+
   test('adds new presets last and edits them in place', () async {
     await store.savePreset(custom);
     await store.savePreset(quick.copyWith(questionCount: 15));

@@ -27,30 +27,30 @@ class HomeView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<HomeBloc, HomeState>(
       builder: (context, state) {
-        final localizations = AppLocalizations.of(context);
+        final l10n = AppLocalizations.of(context);
 
         return Scaffold(
           appBar: AppTopBar(
-            title: Text(context.read<QuizAppConfiguration>().title),
+            title: Text(context.read<QuizAppConfiguration>().title(context)),
             actions: [
               if (state case AsyncData(value: final home))
                 IconButton(
                   key: const ValueKey('question-search-button'),
-                  tooltip: localizations.questionSearchTitle,
+                  tooltip: l10n.questionSearchTitle,
                   onPressed: () => _openSearch(context, home),
                   icon: const Icon(Icons.search),
                 ),
               if (state case AsyncData(value: final home))
                 IconButton(
                   key: const ValueKey('answer-history-button'),
-                  tooltip: localizations.answerHistoryTitle,
+                  tooltip: l10n.answerHistoryTitle,
                   onPressed: () => _openAnswerHistory(context, home),
                   icon: const Icon(Icons.history),
                 ),
               if (state is AsyncData<HomeData>)
                 IconButton(
                   key: const ValueKey('settings-button'),
-                  tooltip: localizations.settingsTitle,
+                  tooltip: l10n.settingsTitle,
                   onPressed: () => _openSettings(context),
                   icon: const Icon(Icons.settings),
                 ),
@@ -59,7 +59,7 @@ class HomeView extends StatelessWidget {
           body: SafeArea(
             child: AsyncStateView(
               state: state,
-              failureMessage: Text(localizations.homeLoadFailure),
+              failureMessage: Text(l10n.homeLoadFailure),
               onRetry: () => context.read<HomeBloc>().add(const HomeRetried()),
               builder: (context, home) => _HomeContent(
                 state: home,

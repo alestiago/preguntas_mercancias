@@ -45,7 +45,9 @@ A hook in `.claude/settings.json` blocks these; regenerate instead.
 | `packages/quiz_search/lib/src/database/*.g.dart` | `search_tables.drift` and `search_database.dart` | `tool/regen.sh` |
 | `packages/quiz_persistence/drift_schemas/`, `*.steps.dart`, `test/drift/*/generated/` | `quiz_database.dart` and its `schemaVersion` | `tool/regen.sh` |
 | `packages/quiz_app/lib/l10n/app_localizations*.dart` | `packages/quiz_app/lib/l10n/app_es.arb` | `tool/regen.sh` |
+| `apps/*/lib/l10n/app_localizations*.dart` | The app's `lib/l10n/app_es.arb` | `tool/regen.sh` |
 | `apps/*/lib/gen/assets.gen.dart` (flutter_gen) | The app's `assets/` and the `flutter:` and `flutter_gen:` sections of its `pubspec.yaml` | `tool/regen.sh` |
+| `packages/questions_bank/*/analysis/*/report.md` | The compiled bank, `quiz_question_analysis` and the bank's `analysis/<edition>/polarity.txt` | `tool/regen.sh` |
 | `packages/questions_bank/*/upstream/` | Archival upstream copy. Not read by anything. Fix questions in the package assets instead. | — |
 
 Commit generated output in the same change as its source.
@@ -65,6 +67,7 @@ the ADR (or add a new one) and its tests in the same change.
 - A simulacro in progress is saved with each answer and continues exactly where it was; a bank has one at most. See [ADR 0009](docs/decisions/0009-paused-simulacros.md).
 - Bank IDs, section and question codes, preset ids, and `storageName` are stored user data. Don't change them after a release.
 - Reusable components go in `packages/ui_kit`: generic, composed from widgets (even text), with an `AppFooStyle` and a story. Read [its CLAUDE.md](packages/ui_kit/CLAUDE.md) first. See [ADR 0006](docs/decisions/0006-design-system.md).
+- `packages/question_tooling/` (compiler, analysis) is dev-only: only bank packages use it, as dev dependencies. See [its CLAUDE.md](packages/question_tooling/CLAUDE.md).
 - `quiz_questions` is pure Dart. No Flutter imports. See [ADR 0005](docs/decisions/0005-question-domain-boundaries.md).
 
 Smaller choices (the reason for a pattern, a rejected alternative) go in
@@ -74,11 +77,13 @@ Smaller choices (the reason for a pattern, a rejected alternative) go in
 
 - Feature-first layout under `packages/quiz_app/lib/src/<feature>/` with a page, view,
   widgets and `bloc/` side by side.
-- User-facing strings shared by every app go in `app_es.arb`, and those of one app in its configuration. Spanish is the only locale.
+- User-facing strings shared by every app go in `packages/quiz_app/lib/l10n/app_es.arb`, and those of one app in its own `lib/l10n/app_es.arb`. The configuration passes the app's delegate (`localizationsDelegates`) and reads its strings as `Localized` values (`title: (context) => PmLocalizations.of(context).appTitle`). Spanish is the only locale.
+- A variable or parameter holding a localizations class is named `l10n`: `final l10n = AppLocalizations.of(context);` (or `PmLocalizations`, `ScsLocalizations`), never `localizations` or `strings`.
 - New widgets in `ui_kit`, and those exposed through a `component_library.dart`, get a Widgetbook use case. Stories mirror the source path, like Dart tests.
 - No abbreviations in new names: `ExamSpecification`, not `ExamSpec`.
 - Tests share helpers through `packages/quiz_app_test` (fakes, fixtures, `QuizAppRobot`) and `packages/flutter_test_kit` (fonts, viewports, screenshots, `waitUntil`, `firstWithin`). Add helpers there, not in one package's `test/`.
 - Generic utilities that know nothing about quizzes go in `packages/dart_kit` (pure Dart: `AsyncState`, `cacheSuccessfulFuture`, `LoadGeneration`) or `packages/flutter_kit` (Flutter, not widgets). Widgets go in `ui_kit`.
+- Formatted text is markdown (`**bold**` in an ARB), rendered with `MarkdownBody` from `flutter_kit`, which re-exports `flutter_markdown_plus`. Never depend on `flutter_markdown_plus` directly.
 - Behavior changes need tests. Run tests in random order (the gate already does).
 
 ## Working in parallel

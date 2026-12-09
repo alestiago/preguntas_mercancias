@@ -38,13 +38,14 @@ Rules:
 | [ABSTRACTION_REFACTORING_PLAN.md](ABSTRACTION_REFACTORING_PLAN.md) | active |
 | [EXAM_HISTORY_PLAN.md](EXAM_HISTORY_PLAN.md) | active (all but H03 done) |
 | [QUESTION_EXPLANATIONS_PLAN.md](QUESTION_EXPLANATIONS_PLAN.md) | draft |
+| [STUDY_TIPS_PLAN.md](STUDY_TIPS_PLAN.md) | active (page built; when to show it undecided) |
 | [SCS_EXPLANATIONS_PLAN.md](SCS_EXPLANATIONS_PLAN.md) | draft |
 | [GLOSSARY_PLAN.md](GLOSSARY_PLAN.md) | active (compiler, practice UI and Glosario page in; overrides, report, content open) |
 | [QUESTION_SEARCH_PLAN.md](QUESTION_SEARCH_PLAN.md) | active (all done but the Android check) |
 | [ONBOARDING_PLAN.md](ONBOARDING_PLAN.md) | active |
 | [WHITE_LABEL_PLAN.md](WHITE_LABEL_PLAN.md) | active |
-| [SIMULACRO_PRESETS_PLAN.md](SIMULACRO_PRESETS_PLAN.md) | active |
-| [PAUSED_SIMULACROS_PLAN.md](PAUSED_SIMULACROS_PLAN.md) | active |
 | [DESIGN_REFRESH_PLAN.md](DESIGN_REFRESH_PLAN.md) | active (all D items done; P01–P05 open) |
+| [archive/SIMULACRO_PRESETS_PLAN.md](archive/SIMULACRO_PRESETS_PLAN.md) | done |
+| [archive/PAUSED_SIMULACROS_PLAN.md](archive/PAUSED_SIMULACROS_PLAN.md) | done |
 | [archive/WIDGETBOOK_PLAN.md](archive/WIDGETBOOK_PLAN.md) | done |
 | [../docs/REFACTORING_REVIEW.md](../docs/REFACTORING_REVIEW.md) (R01–R27) | mostly done; see backlog |

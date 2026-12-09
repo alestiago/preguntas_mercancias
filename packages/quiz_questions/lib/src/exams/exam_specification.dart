@@ -11,7 +11,7 @@ final class ExamSpecification extends Equatable {
     required this.questionCount,
     this.draw = const BalancedBySectionExamDraw(),
     this.timeLimit = const NoExamTimeLimit(),
-    this.scoring = const CountCorrectExamScoring(),
+    this.scoring = const PointsExamScoring(),
     this.feedback = const EndOfExamFeedback(),
   }) : assert(questionCount > 0, 'An exam needs at least one question.');
 
@@ -48,6 +48,23 @@ final class BalancedBySectionExamDraw extends ExamDraw {
   const BalancedBySectionExamDraw();
 }
 
+/// First the questions the user has never answered, balanced by section as
+/// [BalancedBySectionExamDraw] does. When there aren't enough, the rest are
+/// drawn from the other questions in the same way.
+final class UnansweredFirstExamDraw extends ExamDraw {
+  const UnansweredFirstExamDraw();
+}
+
+/// First the user's mistakes, balanced by section as
+/// [BalancedBySectionExamDraw] does. When there aren't enough, the rest are
+/// drawn from the other questions in the same way.
+///
+/// Which questions are mistakes is the caller's to say: `drawExamQuestions`
+/// takes their codes.
+final class MistakesFirstExamDraw extends ExamDraw {
+  const MistakesFirstExamDraw();
+}
+
 /// How long an exam may take.
 sealed class ExamTimeLimit extends Equatable {
   const ExamTimeLimit();
@@ -65,30 +82,85 @@ final class NoExamTimeLimit extends ExamTimeLimit {
 sealed class ExamScoring extends Equatable {
   const ExamScoring();
 
-  /// The score as a fraction of the best possible one.
-  double scoreRatio({
+  /// The points of an exam with these answers. Negative when its mistakes
+  /// cost more than its correct answers give.
+  double points({
     required int correctCount,
     required int incorrectCount,
     required int unansweredCount,
   });
 
-  @override
-  List<Object?> get props => [runtimeType];
-}
+  /// The points of an exam of [questionCount] questions, all correct.
+  double maxPoints(int questionCount);
 
-/// Correct answers count. Incorrect and unanswered ones don't subtract.
-final class CountCorrectExamScoring extends ExamScoring {
-  const CountCorrectExamScoring();
-
-  @override
+  /// The score as a fraction of the best possible one, from 0 to 1: a
+  /// negative score counts as 0, and an exam without questions scores 0.
   double scoreRatio({
     required int correctCount,
     required int incorrectCount,
     required int unansweredCount,
   }) {
-    final totalCount = correctCount + incorrectCount + unansweredCount;
-    return totalCount == 0 ? 0 : correctCount / totalCount;
+    final maximum = maxPoints(correctCount + incorrectCount + unansweredCount);
+    if (maximum <= 0) {
+      return 0;
+    }
+    final scored = points(
+      correctCount: correctCount,
+      incorrectCount: incorrectCount,
+      unansweredCount: unansweredCount,
+    );
+    return (scored / maximum).clamp(0, 1).toDouble();
   }
+}
+
+/// Each correct, incorrect and unanswered question adds its points, such as
+/// +1, −0.25 and 0.
+///
+/// The defaults count correct answers: incorrect and unanswered ones neither
+/// add nor subtract.
+final class PointsExamScoring extends ExamScoring {
+  const PointsExamScoring({
+    this.correctPoints = 1,
+    this.incorrectPoints = 0,
+    this.unansweredPoints = 0,
+  }) : assert(correctPoints > 0, 'A correct answer must add points.'),
+       assert(incorrectPoints <= 0, 'An incorrect answer cannot add points.'),
+       assert(unansweredPoints <= 0, 'A blank cannot add points.');
+
+  final double correctPoints;
+
+  /// Zero or less.
+  final double incorrectPoints;
+
+  /// Zero or less.
+  final double unansweredPoints;
+
+  @override
+  double points({
+    required int correctCount,
+    required int incorrectCount,
+    required int unansweredCount,
+  }) {
+    return _withoutRoundingError(
+      correctCount * correctPoints +
+          incorrectCount * incorrectPoints +
+          unansweredCount * unansweredPoints,
+    );
+  }
+
+  @override
+  double maxPoints(int questionCount) {
+    return _withoutRoundingError(questionCount * correctPoints);
+  }
+
+  @override
+  List<Object?> get props => [correctPoints, incorrectPoints, unansweredPoints];
+}
+
+/// [value] without the binary rounding error of decimal points: 3 × −0.1 is
+/// −0.3, not −0.30000000000000004.
+double _withoutRoundingError(double value) {
+  return double.parse(value.toStringAsFixed(6));
 }
 
 /// When the person taking an exam learns whether an answer was right.

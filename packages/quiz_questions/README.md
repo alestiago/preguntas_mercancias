@@ -2,7 +2,7 @@
 
 Pure Dart question domain and JSON codecs shared by the Flutter app,
 persistence adapters, the asset loader, and the compiler in
-[`quiz_question_compiler`](../quiz_question_compiler/).
+[`quiz_question_compiler`](../question_tooling/quiz_question_compiler/).
 
 This package intentionally has no Flutter dependency.
 

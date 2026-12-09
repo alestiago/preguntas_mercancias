@@ -710,6 +710,30 @@ abstract class AppLocalizations {
   /// **'Empezar a practicar'**
   String get onboardingStart;
 
+  /// No description provided for @onboardingAnswerShuffleTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Mezclamos las respuestas?'**
+  String get onboardingAnswerShuffleTitle;
+
+  /// No description provided for @onboardingAnswerShuffleBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Así aprendes la respuesta, no su posición. Puedes cambiarlo en Ajustes.'**
+  String get onboardingAnswerShuffleBody;
+
+  /// No description provided for @onboardingAnswerShuffleSwitch.
+  ///
+  /// In es, this message translates to:
+  /// **'Mezclar las respuestas'**
+  String get onboardingAnswerShuffleSwitch;
+
+  /// No description provided for @onboardingAnswerShuffleRecommended.
+  ///
+  /// In es, this message translates to:
+  /// **'Recomendado'**
+  String get onboardingAnswerShuffleRecommended;
+
   /// No description provided for @onboardingPageIndicatorSemantics.
   ///
   /// In es, this message translates to:
@@ -1154,6 +1178,180 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'También: '**
   String get glossaryMatchedAlias;
+
+  /// Label of a study tip that is a pattern of the answers which holds in the bank.
+  ///
+  /// In es, this message translates to:
+  /// **'Truco'**
+  String get studyTipKindTrick;
+
+  /// Label of a study tip that debunks a popular pattern the bank does not support.
+  ///
+  /// In es, this message translates to:
+  /// **'Mito'**
+  String get studyTipKindMyth;
+
+  /// Label of a study tip about the content of the bank, such as the laws most asked about.
+  ///
+  /// In es, this message translates to:
+  /// **'Dato'**
+  String get studyTipKindFact;
+
+  /// The button that closes a study tip page.
+  ///
+  /// In es, this message translates to:
+  /// **'Entendido'**
+  String get studyTipDismiss;
+
+  /// After the points of a simulacro in its result, such as «28,25 de 40 puntos». The points come formatted.
+  ///
+  /// In es, this message translates to:
+  /// **'de {maxPoints} puntos'**
+  String examScoreMaxPoints(String maxPoints);
+
+  /// No description provided for @examScoreDetails.
+  ///
+  /// In es, this message translates to:
+  /// **'{scorePercentage}% · Tiempo empleado: {duration}'**
+  String examScoreDetails(int scorePercentage, String duration);
+
+  /// No description provided for @examScoreCorrectCount.
+  ///
+  /// In es, this message translates to:
+  /// **'Aciertos'**
+  String get examScoreCorrectCount;
+
+  /// No description provided for @examScoreIncorrectCount.
+  ///
+  /// In es, this message translates to:
+  /// **'Fallos'**
+  String get examScoreIncorrectCount;
+
+  /// No description provided for @examScoreUnansweredCount.
+  ///
+  /// In es, this message translates to:
+  /// **'En blanco'**
+  String get examScoreUnansweredCount;
+
+  /// No description provided for @examResultSettingsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustes del simulacro'**
+  String get examResultSettingsTitle;
+
+  /// No description provided for @examResultSettingsPresetNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Así estaba la plantilla cuando hiciste este simulacro, el {date} a las {time}. Si la cambias, esto no cambia.'**
+  String examResultSettingsPresetNote(String date, String time);
+
+  /// No description provided for @examResultSettingsOfficialNote.
+  ///
+  /// In es, this message translates to:
+  /// **'Así era el examen oficial cuando hiciste este simulacro, el {date} a las {time}.'**
+  String examResultSettingsOfficialNote(String date, String time);
+
+  /// No description provided for @examSettingsFeedbackTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Corrección'**
+  String get examSettingsFeedbackTitle;
+
+  /// No description provided for @examSettingsFeedbackImmediate.
+  ///
+  /// In es, this message translates to:
+  /// **'En cada pregunta'**
+  String get examSettingsFeedbackImmediate;
+
+  /// No description provided for @examSettingsFeedbackEndOfExam.
+  ///
+  /// In es, this message translates to:
+  /// **'Al final'**
+  String get examSettingsFeedbackEndOfExam;
+
+  /// No description provided for @examResultSettingsFeedbackImmediateDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Viste si acertabas al responder cada pregunta.'**
+  String get examResultSettingsFeedbackImmediateDescription;
+
+  /// No description provided for @examResultSettingsFeedbackEndOfExamDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Viste los aciertos al terminar, como en el examen.'**
+  String get examResultSettingsFeedbackEndOfExamDescription;
+
+  /// No description provided for @examSettingsDrawTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué preguntas salen'**
+  String get examSettingsDrawTitle;
+
+  /// No description provided for @examSettingsDrawBalanced.
+  ///
+  /// In es, this message translates to:
+  /// **'Todas'**
+  String get examSettingsDrawBalanced;
+
+  /// No description provided for @examSettingsDrawUnansweredFirst.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin responder'**
+  String get examSettingsDrawUnansweredFirst;
+
+  /// No description provided for @examSettingsDrawMistakesFirst.
+  ///
+  /// In es, this message translates to:
+  /// **'Fallos'**
+  String get examSettingsDrawMistakesFirst;
+
+  /// No description provided for @examResultSettingsDrawBalancedDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Al azar y repartidas por temas, como en el examen.'**
+  String get examResultSettingsDrawBalancedDescription;
+
+  /// No description provided for @examResultSettingsDrawUnansweredFirstDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Primero las que aún no habías respondido.'**
+  String get examResultSettingsDrawUnansweredFirstDescription;
+
+  /// No description provided for @examResultSettingsDrawMistakesFirstDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Primero las que habías fallado y aún no habías vuelto a acertar.'**
+  String get examResultSettingsDrawMistakesFirstDescription;
+
+  /// No description provided for @examResultSettingsSearch.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo entre las preguntas de tu búsqueda «{searchText}».'**
+  String examResultSettingsSearch(String searchText);
+
+  /// No description provided for @examSettingsScoringTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Puntuación'**
+  String get examSettingsScoringTitle;
+
+  /// No description provided for @examSettingsScoringCorrect.
+  ///
+  /// In es, this message translates to:
+  /// **'Acierto'**
+  String get examSettingsScoringCorrect;
+
+  /// No description provided for @examSettingsScoringIncorrect.
+  ///
+  /// In es, this message translates to:
+  /// **'Fallo'**
+  String get examSettingsScoringIncorrect;
+
+  /// No description provided for @examSettingsScoringUnanswered.
+  ///
+  /// In es, this message translates to:
+  /// **'En blanco'**
+  String get examSettingsScoringUnanswered;
 }
 
 class _AppLocalizationsDelegate

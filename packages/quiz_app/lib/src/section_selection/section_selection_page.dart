@@ -2,15 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
+import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
 
 import '../app/quiz_app_configuration.dart';
 import '../practice/session/practice_session_configuration.dart';
 import 'cubit/section_selection_cubit.dart';
 import 'view/section_selection_view.dart';
+import '../navigation/app_page.dart';
 
 /// Where the user chooses which section to practice, or all of them, before a
 /// [mode] session starts.
-class SectionSelectionPage extends StatelessWidget {
+class SectionSelectionPage extends StatelessWidget implements AppPage {
   const SectionSelectionPage({
     super.key,
     required this.catalog,
@@ -24,6 +26,9 @@ class SectionSelectionPage extends StatelessWidget {
 
   /// [PracticeMode.pending] or [PracticeMode.review].
   final PracticeMode mode;
+
+  @override
+  AnalyticsScreen get screen => AnalyticsScreen.sectionSelection;
 
   @override
   Widget build(BuildContext context) {

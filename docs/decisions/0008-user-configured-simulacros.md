@@ -41,6 +41,18 @@ edited or deleted after a result is saved.
   (`QuestionSearch.findAllCodes`), with the same draw rules as the bank. In the
   setup screen, presets and the official exam that need more questions than
   the search found are disabled, and "Todas las coincidencias" is offered.
+- **Presets also choose how they score and which questions they favor**
+  (2026-12-09). `PointsExamScoring` gives each correct, incorrect and
+  unanswered question its points (+1, 0 and 0 by default, as the bank's exam;
+  a correct answer adds more than zero and the others zero or less).
+  `ExamDraw` takes any question balanced by section, the unanswered first, or
+  the mistakes first, and fills up from the rest when there are too few.
+  `drawExamQuestions` takes the codes of the answered questions and of the
+  mistakes: which questions count as mistakes is the app's to decide, not the
+  question domain's.
+- **A result's points come from its counts and the scoring it kept**, so no
+  column stores them. They may be negative. `scoreRatio`, frozen as before,
+  goes from 0 to 1: a negative score counts as 0.
 - **One editor.** The preset editor is the same page from settings and from
   the setup screen.
 - The practice session needs no new mode: `PracticeSessionConfiguration.simulacro`
@@ -67,6 +79,11 @@ edited or deleted after a result is saved.
   built-ins were copied, and the last exam started) and the settings columns
   of `ExamResultRecords`. Results saved before it are migrated as official
   exams with feedback at the end, which is what they were.
+- Schema version 5 adds the points of each kind of answer and the draw to
+  `ExamPresetRecords`, `ExamResultRecords` and `ExamAttemptRecords`. Rows
+  saved before get the defaults, which are how they scored and drew. The draw
+  codes (`balancedBySection`, `unansweredFirst`, `mistakesFirst`) are stored
+  user data.
 - Clearing progress keeps presets: they are settings, not study data.
 - Tests: `exam_preset_test.dart` (quiz_questions), the store and migration
   tests in `quiz_persistence`, `exam_setup_page_test.dart`,
@@ -76,6 +93,9 @@ edited or deleted after a result is saved.
 ## Related code
 
 - [`exam_preset.dart`](../../packages/quiz_questions/lib/src/exams/exam_preset.dart)
+- [`exam_specification.dart`](../../packages/quiz_questions/lib/src/exams/exam_specification.dart):
+  `PointsExamScoring` and the draws
+- [`draw_exam_questions.dart`](../../packages/quiz_questions/lib/src/exams/draw_exam_questions.dart)
 - [`question_bank_manifest.dart`](../../packages/quiz_questions/lib/src/banks/question_bank_manifest.dart)
 - [`quiz_database.dart`](../../packages/quiz_persistence/lib/src/database/quiz_database.dart)
 - [`exam_preset_store.dart`](../../packages/quiz_persistence/lib/src/stores/exam_preset_store.dart)

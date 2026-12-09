@@ -34,7 +34,7 @@ class PracticePageAppBar extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     final state = this.state;
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return AppTopBar(
       leading: state is PracticeLoaded && state.configuration.showsExitAction
@@ -74,7 +74,7 @@ class PracticePageAppBar extends StatelessWidget
             padding: const EdgeInsetsDirectional.only(end: 8),
             child: IconButton(
               key: const ValueKey('question-navigation-app-bar-button'),
-              tooltip: localizations.questionNavigationOpen,
+              tooltip: l10n.questionNavigationOpen,
               onPressed: onOpenQuestionNavigator,
               icon: const Icon(Icons.grid_view),
             ),
@@ -215,22 +215,22 @@ class _ScorePill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final scorePercentage = totalAttemptCount == 0
         ? 0
         : ((correctAttemptCount / totalAttemptCount) * 100).round();
     final useCompactLabel =
         MediaQuery.sizeOf(context).width < 400 || context.prefersLargeText;
     final visibleLabel = useCompactLabel
-        ? localizations.scorePillCompact(correctAttemptCount, totalAttemptCount)
-        : localizations.scorePill(
+        ? l10n.scorePillCompact(correctAttemptCount, totalAttemptCount)
+        : l10n.scorePill(
             correctAttemptCount,
             totalAttemptCount,
             scorePercentage,
           );
 
     return Semantics(
-      label: localizations.scoreSemantics(
+      label: l10n.scoreSemantics(
         correctAttemptCount,
         totalAttemptCount,
         scorePercentage,
@@ -269,14 +269,14 @@ extension _PracticeStateTitle on PracticeState {
   }
 
   String title(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     return switch (mode) {
-      PracticeMode.pending => localizations.pendingQuestions,
-      PracticeMode.review => localizations.reviewPracticeTitle,
-      PracticeMode.mistakeReview => localizations.mistakeReviewTitle,
-      PracticeMode.exam => localizations.startSimulacro,
-      PracticeMode.standard ||
-      PracticeMode.singleQuestion => context.read<QuizAppConfiguration>().title,
+      PracticeMode.pending => l10n.pendingQuestions,
+      PracticeMode.review => l10n.reviewPracticeTitle,
+      PracticeMode.mistakeReview => l10n.mistakeReviewTitle,
+      PracticeMode.exam => l10n.startSimulacro,
+      PracticeMode.standard || PracticeMode.singleQuestion =>
+        context.read<QuizAppConfiguration>().title(context),
     };
   }
 }

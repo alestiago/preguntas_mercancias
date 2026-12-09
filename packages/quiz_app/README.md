@@ -23,6 +23,7 @@ question-asset ownership, generation, and the full quality gate.
 | `lib/src/app/` | Composition, dependency lifetime, and loading the bank's assets |
 | `lib/src/shared/` | Helpers several features use: state helpers (`state/`), widgets (`widgets/`), exam settings text and time formatting |
 | `lib/src/onboarding/` | First-launch onboarding pages and the gate that picks onboarding or home |
+| `lib/src/tips/` | The study tip page (`StudyTipView`) and its model. Each app lists its tips in `QuizAppConfiguration.studyTips`. Not reachable in the app yet ([plan](../../plans/STUDY_TIPS_PLAN.md)) |
 | `lib/src/home/` | Catalog summary and practice entry points |
 | `lib/src/section_selection/` | Before pending or review practice in a bank with several sections: every section or one, with each one's progress, followed live |
 | `lib/src/glossary/` | A question's prompt with its glossary terms underlined (`QuestionPrompt`), the sheet with a term's definition and source, and the Glosario page (every term A–Z, and search through `GlossarySearch`), opened from its own section in settings when the bank has terms (ADR 0010) |

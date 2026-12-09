@@ -404,7 +404,7 @@ class _PendingBatchFailurePanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final colors = UiKitTheme.of(context).colors;
 
     return AppBanner(
@@ -423,9 +423,9 @@ class _PendingBatchFailurePanel extends StatelessWidget {
         key: const ValueKey('pending-batch-retry-button'),
         kind: AppButtonKind.quiet,
         onPressed: onRetry,
-        child: Text(localizations.retry),
+        child: Text(l10n.retry),
       ),
-      child: Text(localizations.practiceLoadFailure),
+      child: Text(l10n.practiceLoadFailure),
     );
   }
 }

@@ -24,7 +24,7 @@ class ExamHistoryView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return BlocBuilder<
       ExamHistoryCubit,
@@ -32,7 +32,7 @@ class ExamHistoryView extends StatelessWidget {
     >(
       builder: (context, state) => AsyncStateView(
         state: state,
-        failureMessage: Text(localizations.examHistoryLoadFailure),
+        failureMessage: Text(l10n.examHistoryLoadFailure),
         onRetry: context.read<ExamHistoryCubit>().retry,
         builder: (context, history) => history.items.isEmpty
             ? _empty(context)
@@ -53,7 +53,7 @@ class ExamHistoryView extends StatelessWidget {
   /// "From now on" matters: simulacros taken before they were saved can't be
   /// recovered, and users would think the app lost them.
   Widget _empty(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -62,11 +62,11 @@ class ExamHistoryView extends StatelessWidget {
           child: AppMessagePanel(
             illustration: QuizAppIllustrations.of(context).emptyExamHistory,
             icon: const Icon(Icons.fact_check_outlined),
-            message: Text(localizations.examHistoryEmpty),
+            message: Text(l10n.examHistoryEmpty),
             action: AppButton(
               key: const ValueKey('exam-history-start-exam-button'),
               onPressed: () => _startSimulacro(context),
-              child: Text(localizations.examHistoryStartExam),
+              child: Text(l10n.examHistoryStartExam),
             ),
           ),
         ),

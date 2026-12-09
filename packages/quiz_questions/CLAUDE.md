@@ -6,7 +6,7 @@ See [README.md](README.md). Rules agents most often get wrong:
   Never import `package:flutter`. Use `dart`, not `flutter`, to resolve, analyze
   and test this package.
 - **No `dart:io`.** Parsing text sources and compiling banks live in
-  [`quiz_question_compiler`](../quiz_question_compiler/), which apps never use.
+  [`quiz_question_compiler`](../question_tooling/quiz_question_compiler/), which apps never use.
 - **Two entry points**: `quiz_questions.dart` (domain) for app and persistence
   code, and `question_ingestion.dart` (JSON codecs and their keys) only at
   trusted input boundaries and in the compiler.

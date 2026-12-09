@@ -76,7 +76,8 @@ ship the same copies; the gate checks it.
 | [`packages/quiz_app/`](packages/quiz_app/) | What every app shares: UI, feature state, navigation, localization, and composition |
 | [`widgetbook/`](widgetbook/) | Web component catalog of `ui_kit` components and app widgets |
 | [`packages/quiz_questions/`](packages/quiz_questions/) | Pure Dart question domain, glossary, exam rules, JSON codecs and the bank loader |
-| [`packages/quiz_question_compiler/`](packages/quiz_question_compiler/) | Compiles banks from their text sources into JSON; for bank tools and tests only |
+| [`packages/question_tooling/quiz_question_compiler/`](packages/question_tooling/quiz_question_compiler/) | Compiles banks from their text sources into JSON; for bank tools and tests only |
+| [`packages/question_tooling/quiz_question_analysis/`](packages/question_tooling/quiz_question_analysis/) | Measures patterns in a bank (answer length, meta options, cited laws…) into a report of study tips; for bank tools only |
 | [`packages/questions_bank/transporte_mercancias_questions_bank/`](packages/questions_bank/transporte_mercancias_questions_bank/) | Mercancías questions: sources, compiled assets, and manifest |
 | [`packages/questions_bank/scs_enfermero_questions_bank/`](packages/questions_bank/scs_enfermero_questions_bank/) | SCS nursing questions: sources, compiled assets, and manifest |
 | [`packages/ui_kit/`](packages/ui_kit/) | Design system: theme and generic components |
@@ -134,6 +135,7 @@ must not be edited by hand.
 | Drift database code | `packages/quiz_persistence` | `fvm dart run build_runner build` |
 | Drift schema dumps, migration steps and schema test helpers | `packages/quiz_persistence` | `fvm dart run drift_dev make-migrations`, then `schema generate` (see its [README](packages/quiz_persistence/README.md#schema-dumps-and-migrations)) |
 | Compiled question JSON | `packages/questions_bank/transporte_mercancias_questions_bank` | `fvm dart run tools/compile_question_assets.dart` |
+| Question analysis report (`analysis/<edition>/report.md`) | each bank in `packages/questions_bank/` | `fvm dart run tools/analyze_questions.dart`, after compiling |
 
 `fvm exec ./tool/regen.sh` runs all of these generators (or pass package names
 to run a subset). The repository verification script runs them too and fails if

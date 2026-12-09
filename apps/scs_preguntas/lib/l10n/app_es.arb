@@ -1,0 +1,112 @@
+{
+  "@@locale": "es",
+  "appTitle": "Preguntas SCS Enfermería",
+  "@appTitle": {
+    "description": "The name of the app, shown by the system and on home."
+  },
+  "questionCredits": "Repertorio definitivo de preguntas de Enfermería del Servicio Canario de la Salud (Gobierno de Canarias), certificado el 30/11/2023. Esta app no es oficial ni está vinculada al Servicio Canario de la Salud.",
+  "@questionCredits": {
+    "description": "The SCS allows reuse if the source is cited. See the bank's README."
+  },
+  "onboardingQuestionsTitle": "Aumenta tus opciones de aprobar",
+  "onboardingQuestionsBody": "Prepara el examen de Enfermería con las 500+ preguntas oficiales del **Servicio Canario de la Salud**.",
+  "@onboardingQuestionsBody": {
+    "description": "Markdown. The count is rounded down so it stays true across bank editions."
+  },
+  "onboardingNoAdsTitle": "Sin anuncios",
+  "onboardingNoAdsBody": "Nada interrumpe tu estudio. Sin registro y sin conexión: tus datos se quedan en tu móvil.",
+  "@onboardingNoAdsBody": {
+    "description": "Markdown."
+  },
+  "onboardingExamTitle": "Llega al examen con confianza",
+  "onboardingExamBody": "Haz simulacros de {questionCount} preguntas al azar y mira cómo sube tu nota.",
+  "@onboardingExamBody": {
+    "description": "Markdown.",
+    "placeholders": {
+      "questionCount": {
+        "type": "int"
+      }
+    }
+  },
+  "studyTipReadTheEndingTitle": "Lee el final: 1 de cada 3 pide la incorrecta",
+  "studyTipReadTheEndingBody": "Muchas preguntas terminan con «señale la opción **INCORRECTA**» o «**excepto**». Léelo antes que las opciones: en esas preguntas, la respuesta es la afirmación falsa.",
+  "@studyTipReadTheEndingBody": {
+    "description": "Markdown."
+  },
+  "studyTipReadTheEndingEvidence": "196 de las 540 preguntas oficiales, un 36 %.",
+  "@studyTipReadTheEndingEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipAllCorrectOptionTitle": "«Todas son correctas» suele ser la buena",
+  "studyTipAllCorrectOptionBody": "Cuando aparece entre las opciones, es la respuesta correcta **4 de cada 5 veces**. Si dudas entre ella y otra, apuesta por ella.",
+  "@studyTipAllCorrectOptionBody": {
+    "description": "Markdown."
+  },
+  "studyTipAllCorrectOptionEvidence": "Correcta en el 81 % de las 58 preguntas oficiales que la tienen.",
+  "@studyTipAllCorrectOptionEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipLongestAnswerTitle": "La respuesta más larga suele ser la buena",
+  "studyTipLongestAnswerBody": "Cuando la pregunta pide la opción correcta, la más larga acierta **casi la mitad de las veces**. Si es claramente la más larga, **6 de cada 10**.",
+  "@studyTipLongestAnswerBody": {
+    "description": "Markdown."
+  },
+  "studyTipLongestAnswerEvidence": "Correcta en el 48 % de 130 preguntas, y en el 59 % de 87 cuando es al menos un 30 % más larga que la siguiente.",
+  "@studyTipLongestAnswerEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipShortestAnswerTitle": "Descarta la respuesta más corta",
+  "studyTipShortestAnswerBody": "Cuando la pregunta pide la opción correcta, la más corta solo acierta **1 de cada 7 veces**.",
+  "@studyTipShortestAnswerBody": {
+    "description": "Markdown."
+  },
+  "studyTipShortestAnswerEvidence": "Correcta en el 13 % de 104 preguntas, frente al 25 % por azar.",
+  "@studyTipShortestAnswerEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipFrequentTopicsTitle": "Los temas que más se repiten",
+  "studyTipFrequentTopicsBody": "- **Vacunas**: 18 preguntas.\n- **Continuidad de cuidados**: 13.\n- **Violencia de género** (Ley Orgánica 1/2004): 12.\n- **Plan de Calidad del SNS**: 11.\n- **Sondajes**: 10.",
+  "@studyTipFrequentTopicsBody": {
+    "description": "Markdown."
+  },
+  "studyTipFrequentTopicsEvidence": "Preguntas que mencionan cada tema, de las 540 oficiales.",
+  "@studyTipFrequentTopicsEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipNursingModelsTitle": "Los modelos enfermeros pesan poco",
+  "studyTipNursingModelsBody": "**Marjory Gordon** aparece en 5 preguntas, la **NANDA** y **Virginia Henderson** en 3 y **Dorothea Orem** en 2. Repásalos, pero no les dediques más tiempo que a las vacunas.",
+  "@studyTipNursingModelsBody": {
+    "description": "Markdown."
+  },
+  "studyTipNursingModelsEvidence": "De las 540 preguntas oficiales.",
+  "@studyTipNursingModelsEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipAnswerLetterTitle": "La D no acierta más por ser la D",
+  "studyTipAnswerLetterBody": "La **D** es la correcta algo más a menudo, pero solo porque ahí suele estar «Todas son correctas». Sin esa opción, **ninguna letra destaca**.",
+  "@studyTipAnswerLetterBody": {
+    "description": "Markdown."
+  },
+  "studyTipAnswerLetterEvidence": "Sin «todas» ni «ninguna», la D es la correcta en el 22 % de 454 preguntas.",
+  "@studyTipAnswerLetterEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipAbsoluteWordsTitle": "«Siempre» y «todos» no son siempre falsos",
+  "studyTipAbsoluteWordsBody": "En este banco, las respuestas con palabras absolutas **no fallan más** que las demás. No las descartes solo por eso.",
+  "@studyTipAbsoluteWordsBody": {
+    "description": "Markdown."
+  },
+  "studyTipAbsoluteWordsEvidence": "Correctas el 37 % de 76 respuestas, frente al 25 % por azar.",
+  "@studyTipAbsoluteWordsEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipHedgeWordsTitle": "«Puede» no delata la correcta",
+  "studyTipHedgeWordsBody": "Se dice que las respuestas matizadas suelen ser ciertas. Aquí **no aciertan más** que las demás.",
+  "@studyTipHedgeWordsBody": {
+    "description": "Markdown."
+  },
+  "studyTipHedgeWordsEvidence": "Correctas el 21 % de 62 respuestas, frente al 25 % por azar.",
+  "@studyTipHedgeWordsEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  }
+}

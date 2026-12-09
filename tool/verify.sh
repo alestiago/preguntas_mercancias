@@ -143,6 +143,7 @@ step() {
 check_boundaries() {
   pm_check_package_list
   pm_check_boundaries
+  pm_check_reexported_dependencies
   pm_check_web_runtime
 }
 

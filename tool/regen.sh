@@ -61,4 +61,9 @@ for package in $(pm_canonical_order "$selected"); do
     echo "==> Compiling question assets ($package)"
     (cd "$repository_root/$package" && dart run tools/compile_question_assets.dart)
   fi
+  if pm_has_question_analysis "$package"; then
+    # After compiling: the analysis reads the compiled JSON.
+    echo "==> Analysing questions ($package)"
+    (cd "$repository_root/$package" && dart run tools/analyze_questions.dart)
+  fi
 done

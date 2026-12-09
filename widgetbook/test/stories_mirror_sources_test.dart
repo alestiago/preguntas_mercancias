@@ -10,6 +10,8 @@ import '../src/widgetbook_directories.dart';
 const _packageRoots = {
   'ui_kit': '../packages/ui_kit',
   'quiz_app': '../packages/quiz_app',
+  'pm_app': '../apps/pm_app',
+  'scs_preguntas': '../apps/scs_preguntas',
 };
 
 /// Widgets that set up the design system instead of drawing something.

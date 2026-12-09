@@ -31,6 +31,20 @@ void main() {
     );
   });
 
+  testWidgets('builds the title under its localizations', (tester) async {
+    await tester.pumpWidget(
+      UiKitApp(
+        theme: testTheme,
+        title: 'Ignored',
+        onGenerateTitle: (context) =>
+            'Title in ${Localizations.localeOf(context).languageCode}',
+        home: const SizedBox(),
+      ),
+    );
+
+    expect(tester.widget<Title>(find.byType(Title)).title, 'Title in en');
+  });
+
   testWidgets('lists the font license', (tester) async {
     await tester.pumpUiKit(const SizedBox());
 

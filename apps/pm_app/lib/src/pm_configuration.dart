@@ -3,12 +3,15 @@ import 'package:quiz_app/quiz_app.dart';
 import 'package:transporte_mercancias_questions_bank/transporte_mercancias_questions_bank.dart';
 
 import '../gen/assets.gen.dart';
+import '../l10n/app_localizations.dart';
 import 'illustrations/pm_illustrations.dart';
+import 'pm_study_tips.dart';
 import 'theme/pm_theme.dart';
 
 /// Preguntas Mercancías.
 final pmConfiguration = QuizAppConfiguration(
-  title: 'Preguntas Mercancias',
+  title: (context) => PmLocalizations.of(context).appTitle,
+  localizationsDelegates: const [PmLocalizations.delegate],
   theme: PmTheme.light,
   questionBank: transporteMercanciasQuestionBank,
   storageName: 'preguntas_mercancias',
@@ -18,33 +21,35 @@ final pmConfiguration = QuizAppConfiguration(
     search: PmIllustrations.image(Assets.illustrations.roadMap),
     loadFailure: PmIllustrations.image(Assets.illustrations.trafficCone),
   ),
-  onboarding: OnboardingContent(
-    steps: [
-      OnboardingStep(
-        title: 'Aumenta tus opciones de aprobar',
-        body:
-            'Prepara el examen de mercancías con las 4000+ preguntas '
-            'oficiales del Ministerio de Transportes.',
-        emphasized: ['Ministerio de Transportes'],
-        illustration: PmIllustrations.image(Assets.illustrations.examPaper),
-      ),
-      OnboardingStep(
-        title: 'Sin anuncios',
-        body:
-            'Nada interrumpe tu estudio. Sin registro y sin conexión: tus '
-            'datos se quedan en tu móvil.',
-        illustration: PmIllustrations.image(
-          Assets.illustrations.televisionNoAds,
+  onboarding: (context) {
+    final l10n = PmLocalizations.of(context);
+    return OnboardingContent(
+      steps: [
+        OnboardingStep(
+          title: l10n.onboardingQuestionsTitle,
+          body: l10n.onboardingQuestionsBody,
+          illustration: PmIllustrations.image(Assets.illustrations.examPaper),
         ),
+        OnboardingStep(
+          title: l10n.onboardingNoAdsTitle,
+          body: l10n.onboardingNoAdsBody,
+          illustration: PmIllustrations.image(
+            Assets.illustrations.televisionNoAds,
+          ),
+        ),
+        OnboardingStep(
+          title: l10n.onboardingExamTitle,
+          body: l10n.onboardingExamBody(
+            transporteMercanciasQuestionBank.exams.first.questionCount,
+          ),
+          // TODO(product): replace with the final illustration.
+          illustration: const Placeholder(),
+        ),
+      ],
+      answerShuffleIllustration: PmIllustrations.image(
+        Assets.illustrations.answerShuffle,
       ),
-      OnboardingStep(
-        title: 'Llega al examen con confianza',
-        body:
-            'Haz simulacros de ${transporteMercanciasQuestionBank.exams.first.questionCount} '
-            'preguntas como en el examen y mira cómo sube tu nota.',
-        // TODO(product): replace with the final illustration.
-        illustration: const Placeholder(),
-      ),
-    ],
-  ),
+    );
+  },
+  studyTips: pmStudyTips,
 );

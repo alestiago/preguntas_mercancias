@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:ui_kit/ui_kit.dart';
+import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
 
 import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
@@ -10,11 +11,15 @@ import '../shared/exam_settings.dart';
 import '../shared/widgets/async_state_view.dart';
 import 'cubit/exam_presets_cubit.dart';
 import 'exam_preset_editor_page.dart';
+import '../navigation/app_page.dart';
 
 /// The simulacro presets, from the settings: the official exam, which can't
 /// change, then the user's presets to edit, delete or add to (ADR 0008).
-class ExamPresetsPage extends StatelessWidget {
+class ExamPresetsPage extends StatelessWidget implements AppPage {
   const ExamPresetsPage({super.key});
+
+  @override
+  AnalyticsScreen get screen => AnalyticsScreen.examPresets;
 
   @override
   Widget build(BuildContext context) {
@@ -34,11 +39,11 @@ class _ExamPresetsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
       appBar: AppTopBar(
-        title: Text(localizations.examPresetsTitle),
+        title: Text(l10n.examPresetsTitle),
         actions: [
           PopupMenuButton<_ExamPresetsMenuAction>(
             key: const ValueKey('exam-presets-menu-button'),
@@ -51,7 +56,7 @@ class _ExamPresetsView extends StatelessWidget {
               PopupMenuItem(
                 key: const ValueKey('exam-presets-restore-defaults-item'),
                 value: _ExamPresetsMenuAction.restoreDefaults,
-                child: Text(localizations.examPresetsRestoreDefaults),
+                child: Text(l10n.examPresetsRestoreDefaults),
               ),
             ],
           ),
@@ -73,7 +78,7 @@ class _ExamPresetsView extends StatelessWidget {
             kind: AppButtonKind.secondary,
             onPressed: () => ExamPresetEditorPage.open(context),
             leading: const Icon(Icons.add),
-            child: Text(localizations.examPresetsNew),
+            child: Text(l10n.examPresetsNew),
           ),
         ),
       ),
@@ -81,7 +86,7 @@ class _ExamPresetsView extends StatelessWidget {
         child: BlocBuilder<ExamPresetsCubit, AsyncState<ExamPresetList>>(
           builder: (context, state) => AsyncStateView(
             state: state,
-            failureMessage: Text(localizations.examPresetsLoadFailure),
+            failureMessage: Text(l10n.examPresetsLoadFailure),
             onRetry: context.read<ExamPresetsCubit>().watch,
             builder: (context, list) => _ExamPresetList(list: list),
           ),
@@ -91,16 +96,16 @@ class _ExamPresetsView extends StatelessWidget {
   }
 
   Future<void> _confirmRestore(BuildContext context) async {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final cubit = context.read<ExamPresetsCubit>();
     final messenger = ScaffoldMessenger.of(context);
     final confirmed = await AppConfirmDialog.show(
       context,
-      title: Text(localizations.examPresetsRestoreConfirmationTitle),
-      content: Text(localizations.examPresetsRestoreConfirmationMessage),
-      cancelLabel: Text(localizations.cancel),
+      title: Text(l10n.examPresetsRestoreConfirmationTitle),
+      content: Text(l10n.examPresetsRestoreConfirmationMessage),
+      cancelLabel: Text(l10n.cancel),
       confirmLabel: Text(
-        localizations.examPresetsRestore,
+        l10n.examPresetsRestore,
         key: const ValueKey('confirm-restore-exam-presets-button'),
       ),
     );
@@ -111,9 +116,7 @@ class _ExamPresetsView extends StatelessWidget {
     messenger.showSnackBar(
       SnackBar(
         content: Text(
-          restored
-              ? localizations.examPresetsRestored
-              : localizations.examPresetsWriteFailure,
+          restored ? l10n.examPresetsRestored : l10n.examPresetsWriteFailure,
         ),
       ),
     );
@@ -127,7 +130,7 @@ class _ExamPresetList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final officialExam = context.read<QuizAppConfiguration>().mainExam;
 
     final theme = UiKitTheme.of(context);
@@ -142,7 +145,7 @@ class _ExamPresetList extends StatelessWidget {
         ),
         children: [
           Text(
-            localizations.examPresetsSubtitle,
+            l10n.examPresetsSubtitle,
             style: theme.typography.body.copyWith(
               height: 1.45,
               color: theme.colors.onSurfaceMuted,
@@ -153,10 +156,10 @@ class _ExamPresetList extends StatelessWidget {
             children: [
               AppListRow(
                 key: const ValueKey('exam-preset-official'),
-                title: Text(localizations.officialExamName),
+                title: Text(l10n.officialExamName),
                 subtitle: Text(
-                  '${describeExamSettings(localizations, questionCount: officialExam.questionCount, feedback: officialExam.feedback)}\n'
-                  '${localizations.officialExamLocked}',
+                  '${describeExamSettings(l10n, questionCount: officialExam.questionCount, feedback: officialExam.feedback)}\n'
+                  '${l10n.officialExamLocked}',
                 ),
                 trailing: Icon(
                   Icons.lock_outline,
@@ -170,7 +173,7 @@ class _ExamPresetList extends StatelessWidget {
                   title: Text(preset.name),
                   subtitle: Text(
                     describeExamSettings(
-                      localizations,
+                      l10n,
                       questionCount: preset.questionCount,
                       feedback: preset.feedback,
                     ),
@@ -184,7 +187,7 @@ class _ExamPresetList extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: AppSpacing.space16),
               child: Text(
-                localizations.examPresetsEmpty,
+                l10n.examPresetsEmpty,
                 key: const ValueKey('exam-presets-empty'),
                 style: theme.typography.body.copyWith(
                   color: theme.colors.onSurfaceMuted,

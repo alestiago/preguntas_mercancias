@@ -9,6 +9,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'generated/schema.dart';
 import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
+import 'generated/schema_v4.dart' as v4;
 
 // Schema dumps live in drift_schemas/quiz_database/ and the helpers in
 // generated/ are built from them by tool/regen.sh. See ADR 0004.
@@ -194,5 +195,113 @@ void main() {
     expect((await store.loadPresets()).presets.map((preset) => preset.id), [
       'quick',
     ]);
+  });
+  test('keeps presets, results and simulacros in progress when upgrading from '
+      'version 4, scoring and drawing as the bank\'s exam', () async {
+    final startedAt = DateTime(2026, 12, 8, 18);
+    // Version 4 stores times as seconds since epoch.
+    int seconds(DateTime time) => time.millisecondsSinceEpoch ~/ 1000;
+    final schema = await verifier.schemaAt(4);
+    final oldDatabase = v4.DatabaseAtV4(schema.newConnection());
+    await oldDatabase
+        .into(oldDatabase.examPresetStates)
+        .insert(v4.ExamPresetStatesCompanion.insert(bankId: 'bank'));
+    await oldDatabase
+        .into(oldDatabase.examPresetRecords)
+        .insert(
+          v4.ExamPresetRecordsCompanion.insert(
+            bankId: 'bank',
+            id: 'custom-1',
+            name: 'Mío',
+            questionCount: 20,
+            feedback: 'immediate',
+            position: 0,
+          ),
+        );
+    await oldDatabase
+        .into(oldDatabase.examResultRecords)
+        .insert(
+          v4.ExamResultRecordsCompanion.insert(
+            id: const Value(1),
+            bankId: 'bank',
+            examId: 'custom-1',
+            startedAt: seconds(startedAt),
+            finishedAt: seconds(startedAt.add(const Duration(minutes: 5))),
+            elapsedMilliseconds: 5 * 60 * 1000,
+            correctCount: 1,
+            incorrectCount: 1,
+            unansweredCount: 0,
+            scoreRatio: 0.5,
+            presetName: const Value('Mío'),
+            requestedQuestionCount: 20,
+            feedback: 'immediate',
+          ),
+        );
+    await oldDatabase
+        .into(oldDatabase.examAttemptRecords)
+        .insert(
+          v4.ExamAttemptRecordsCompanion.insert(
+            id: const Value(2),
+            bankId: 'bank',
+            examId: 'simulacro',
+            requestedQuestionCount: 30,
+            feedback: 'endOfExam',
+            startedAt: seconds(startedAt),
+            updatedAt: seconds(startedAt),
+            elapsedMilliseconds: 0,
+            currentPosition: 0,
+          ),
+        );
+    await oldDatabase
+        .into(oldDatabase.examAttemptQuestionRecords)
+        .insert(
+          v4.ExamAttemptQuestionRecordsCompanion.insert(
+            examAttemptId: 2,
+            position: 0,
+            questionCode: '1A01001',
+            section: '1A',
+            answerOrder: 'ABCD',
+          ),
+        );
+    await oldDatabase.close();
+
+    final database = QuizDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(database, latestVersion);
+    final progressStore = DriftQuestionProgressStore(
+      database,
+      bankId: 'bank',
+      closeDatabase: () async {},
+    );
+    final presetStore = DriftExamPresetStore(
+      database,
+      bankId: 'bank',
+      defaultPresets: const [],
+    );
+    addTearDown(presetStore.close);
+
+    expect((await presetStore.loadPresets()).presets, const [
+      ExamPreset(
+        id: 'custom-1',
+        name: 'Mío',
+        questionCount: 20,
+        feedback: ImmediateExamFeedback(),
+      ),
+    ]);
+    final result =
+        (await progressStore.watchExamResults(limit: 10).first).items.single;
+    expect(
+      result.settings,
+      const ExamResultSettings(
+        presetName: 'Mío',
+        questionCount: 20,
+        feedback: ImmediateExamFeedback(),
+      ),
+    );
+    expect(result.settings.scoring, const PointsExamScoring());
+    expect(result.settings.draw, const BalancedBySectionExamDraw());
+    expect((result.points, result.maxPoints), (1.0, 2.0));
+    final attempt = (await progressStore.loadExamAttempt())!;
+    expect(attempt.settings.scoring, const PointsExamScoring());
+    expect(attempt.settings.draw, const BalancedBySectionExamDraw());
   });
 }

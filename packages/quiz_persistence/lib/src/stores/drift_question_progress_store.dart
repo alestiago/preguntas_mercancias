@@ -2,7 +2,9 @@ import 'package:dart_kit/dart_kit.dart';
 import 'package:drift/drift.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
+import '../database/exam_draw_codes.dart';
 import '../database/exam_feedback_codes.dart';
+import '../database/exam_scoring_columns.dart';
 import '../database/quiz_database.dart';
 import '../models/models.dart';
 import 'question_progress_store.dart';
@@ -213,6 +215,12 @@ final class DriftQuestionProgressStore implements QuestionProgressStore {
         questionCount: row.requestedQuestionCount,
         feedback: examFeedbackFromCode(row.feedback),
         searchText: row.searchText,
+        scoring: examScoringFromPoints(
+          correct: row.correctPoints,
+          incorrect: row.incorrectPoints,
+          unanswered: row.unansweredPoints,
+        ),
+        draw: examDrawFromCode(row.draw),
       ),
       startedAt: row.startedAt,
       updatedAt: row.updatedAt,
@@ -379,6 +387,7 @@ ExamResultRecordsCompanion _examResultCompanionFor(
   String bankId,
   ExamResultRecord result,
 ) {
+  final points = examScoringPoints(result.settings.scoring);
   return ExamResultRecordsCompanion.insert(
     id: Value(result.id),
     bankId: bankId,
@@ -395,6 +404,10 @@ ExamResultRecordsCompanion _examResultCompanionFor(
     requestedQuestionCount: result.settings.questionCount,
     feedback: examFeedbackCode(result.settings.feedback),
     searchText: Value(result.settings.searchText),
+    correctPoints: Value(points.correct),
+    incorrectPoints: Value(points.incorrect),
+    unansweredPoints: Value(points.unanswered),
+    draw: Value(examDrawCode(result.settings.draw)),
   );
 }
 
@@ -422,6 +435,12 @@ ExamResultRecord _examResultFromRow(ExamResultRow row) {
       questionCount: row.requestedQuestionCount,
       feedback: examFeedbackFromCode(row.feedback),
       searchText: row.searchText,
+      scoring: examScoringFromPoints(
+        correct: row.correctPoints,
+        incorrect: row.incorrectPoints,
+        unanswered: row.unansweredPoints,
+      ),
+      draw: examDrawFromCode(row.draw),
     ),
     startedAt: row.startedAt,
     finishedAt: row.finishedAt,
@@ -511,6 +530,7 @@ ExamAttemptRecordsCompanion _examAttemptCompanionFor(
   String bankId,
   ExamAttemptRecord attempt,
 ) {
+  final points = examScoringPoints(attempt.settings.scoring);
   return ExamAttemptRecordsCompanion.insert(
     id: Value(attempt.id),
     bankId: bankId,
@@ -519,6 +539,10 @@ ExamAttemptRecordsCompanion _examAttemptCompanionFor(
     requestedQuestionCount: attempt.settings.questionCount,
     feedback: examFeedbackCode(attempt.settings.feedback),
     searchText: Value(attempt.settings.searchText),
+    correctPoints: Value(points.correct),
+    incorrectPoints: Value(points.incorrect),
+    unansweredPoints: Value(points.unanswered),
+    draw: Value(examDrawCode(attempt.settings.draw)),
     startedAt: attempt.startedAt,
     updatedAt: attempt.updatedAt,
     elapsedMilliseconds: attempt.elapsedTime.inMilliseconds,

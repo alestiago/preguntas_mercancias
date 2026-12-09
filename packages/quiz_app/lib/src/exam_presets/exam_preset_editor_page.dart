@@ -4,18 +4,20 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
+import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
 
 import '../../l10n/app_localizations.dart';
 import '../navigation/app_navigator.dart';
 import '../shared/state/action_cubit.dart';
 import 'cubit/exam_preset_editor_cubit.dart';
+import '../navigation/app_page.dart';
 
 /// Creates a simulacro preset, or edits or deletes [preset].
 ///
 /// The same page opens from the settings and from the simulacro setup (ADR
 /// 0008). It pops with the saved preset, or with null when the preset was
 /// deleted or nothing was saved.
-class ExamPresetEditorPage extends StatelessWidget {
+class ExamPresetEditorPage extends StatelessWidget implements AppPage {
   const ExamPresetEditorPage({super.key, this.preset});
 
   /// The preset to edit, or null to create one.
@@ -32,6 +34,9 @@ class ExamPresetEditorPage extends StatelessWidget {
       ExamPresetEditorPage(preset: preset),
     );
   }
+
+  @override
+  AnalyticsScreen get screen => AnalyticsScreen.examPresetEditor;
 
   @override
   Widget build(BuildContext context) {
@@ -89,26 +94,25 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final preset = widget.preset;
 
     return BlocConsumer<ExamPresetEditorCubit, ActionStatus>(
       listenWhen: (_, status) => status == ActionStatus.failure,
-      listener: (context, _) => ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(localizations.examPresetsWriteFailure)),
-      ),
+      listener: (context, _) => ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.examPresetsWriteFailure))),
       builder: (context, status) => Scaffold(
         appBar: AppTopBar(
           title: Text(
             preset == null
-                ? localizations.examPresetsNew
-                : localizations.examPresetEditorEditTitle,
+                ? l10n.examPresetsNew
+                : l10n.examPresetEditorEditTitle,
           ),
           actions: [
             if (preset != null)
               IconButton(
                 key: const ValueKey('exam-preset-delete-button'),
-                tooltip: localizations.examPresetDelete,
+                tooltip: l10n.examPresetDelete,
                 onPressed: status == ActionStatus.inProgress
                     ? null
                     : () => _confirmDelete(context, preset),
@@ -130,8 +134,8 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
                       controller: _nameController,
                       textCapitalization: TextCapitalization.sentences,
                       decoration: InputDecoration(
-                        labelText: localizations.examPresetNameLabel,
-                        hintText: _defaultName(localizations),
+                        labelText: l10n.examPresetNameLabel,
+                        hintText: _defaultName(l10n),
                       ),
                     ),
                   ),
@@ -142,10 +146,10 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
                     keyboardType: TextInputType.number,
                     inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                     decoration: InputDecoration(
-                      labelText: localizations.examPresetQuestionCountLabel,
+                      labelText: l10n.examPresetQuestionCountLabel,
                     ),
                     validator: (_) => _questionCount == null
-                        ? localizations.examPresetQuestionCountError(
+                        ? l10n.examPresetQuestionCountError(
                             ExamPresetEditorPage.maxQuestionCount,
                           )
                         : null,
@@ -153,10 +157,8 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
                   const SizedBox(height: 8),
                   AppListRow(
                     key: const ValueKey('exam-preset-feedback-switch'),
-                    title: Text(localizations.examPresetImmediateFeedbackTitle),
-                    subtitle: Text(
-                      localizations.examPresetImmediateFeedbackSubtitle,
-                    ),
+                    title: Text(l10n.examPresetImmediateFeedbackTitle),
+                    subtitle: Text(l10n.examPresetImmediateFeedbackSubtitle),
                     trailing: AppSwitch(
                       value: _immediateFeedback,
                       onChanged: (value) =>
@@ -173,7 +175,7 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
                     onPressed: status == ActionStatus.inProgress
                         ? null
                         : () => _save(context),
-                    child: Text(localizations.examPresetSave),
+                    child: Text(l10n.examPresetSave),
                   ),
                 ],
               ),
@@ -185,9 +187,9 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
   }
 
   /// The name used when none is typed, such as "45 preguntas".
-  String? _defaultName(AppLocalizations localizations) {
+  String? _defaultName(AppLocalizations l10n) {
     final count = _questionCount;
-    return count == null ? null : localizations.examQuestionCount(count);
+    return count == null ? null : l10n.examQuestionCount(count);
   }
 
   Future<void> _save(BuildContext context) async {
@@ -211,15 +213,15 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
   }
 
   Future<void> _confirmDelete(BuildContext context, ExamPreset preset) async {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final cubit = context.read<ExamPresetEditorCubit>();
     final confirmed = await AppConfirmDialog.show(
       context,
-      title: Text(localizations.examPresetDeleteConfirmationTitle(preset.name)),
-      content: Text(localizations.examPresetDeleteConfirmationMessage),
-      cancelLabel: Text(localizations.cancel),
+      title: Text(l10n.examPresetDeleteConfirmationTitle(preset.name)),
+      content: Text(l10n.examPresetDeleteConfirmationMessage),
+      cancelLabel: Text(l10n.cancel),
       confirmLabel: Text(
-        localizations.examPresetDeleteConfirm,
+        l10n.examPresetDeleteConfirm,
         key: const ValueKey('confirm-delete-exam-preset-button'),
       ),
     );

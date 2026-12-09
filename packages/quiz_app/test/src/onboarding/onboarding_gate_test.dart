@@ -37,10 +37,7 @@ void main() {
     expect(find.text('Bienvenida'), findsOneWidget);
     expect(find.text(_homeTitle), findsNothing);
 
-    await tester.tap(find.byKey(const ValueKey('onboarding-next-button')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('onboarding-start-button')));
-    await tester.pumpAndSettle();
+    await QuizAppRobot(tester).finishOnboarding();
 
     expect(find.byType(OnboardingView), findsNothing);
     expect(find.text(_homeTitle), findsOneWidget);
@@ -66,6 +63,34 @@ void main() {
 
     expect(find.text(_homeTitle), findsOneWidget);
     expect(settingsStore.onboardingCompleted, isTrue);
+  });
+
+  testWidgets('the answer-shuffle choice is saved like the Settings switch', (
+    tester,
+  ) async {
+    await pumpAppWith(tester, FakeSettingsStore(onboardingCompleted: false));
+    final robot = QuizAppRobot(tester);
+
+    await robot.goToLastOnboardingPage();
+    await robot.setOnboardingAnswerShuffle(enabled: false);
+
+    expect(settingsStore.answerShuffleEnabled, isFalse);
+    // Still onboarding: choosing doesn't finish it.
+    expect(find.byType(OnboardingView), findsOneWidget);
+
+    await robot.finishOnboarding();
+
+    expect(find.text(_homeTitle), findsOneWidget);
+    expect(settingsStore.answerShuffleEnabled, isFalse);
+  });
+
+  testWidgets('skipping keeps answer shuffling on', (tester) async {
+    await pumpAppWith(tester, FakeSettingsStore(onboardingCompleted: false));
+
+    await tester.tap(find.byKey(const ValueKey('onboarding-skip-button')));
+    await tester.pumpAndSettle();
+
+    expect(settingsStore.answerShuffleEnabled, isTrue);
   });
 
   testWidgets('a completed flag goes straight home', (tester) async {

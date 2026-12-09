@@ -45,7 +45,7 @@ class _GlossaryViewState extends State<GlossaryView> {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
       appBar: AppTopBar(
@@ -56,7 +56,7 @@ class _GlossaryViewState extends State<GlossaryView> {
           textInputAction: TextInputAction.search,
           style: UiKitTheme.of(context).typography.body,
           decoration: InputDecoration(
-            hintText: localizations.glossarySearchFieldHint,
+            hintText: l10n.glossarySearchFieldHint,
             isDense: true,
             prefixIcon: const Icon(Icons.search, size: 20),
             contentPadding: const EdgeInsets.symmetric(
@@ -74,7 +74,7 @@ class _GlossaryViewState extends State<GlossaryView> {
                 ? const SizedBox.shrink()
                 : IconButton(
                     key: const ValueKey('glossary-search-clear-button'),
-                    tooltip: localizations.glossarySearchClear,
+                    tooltip: l10n.glossarySearchClear,
                     onPressed: _clear,
                     icon: const Icon(Icons.close),
                   ),
@@ -99,14 +99,14 @@ class _GlossaryBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return switch (state) {
       GlossaryState(status: GlossaryStatus.idle) => _Alphabet(
         alphabet: alphabet,
       ),
       GlossaryState(status: GlossaryStatus.failure) => LoadFailurePanel(
-        message: Text(localizations.glossarySearchFailure),
+        message: Text(l10n.glossarySearchFailure),
         onRetry: () =>
             context.read<GlossaryBloc>().add(const GlossaryRetried()),
       ),
@@ -119,7 +119,7 @@ class _GlossaryBody extends StatelessWidget {
           child: AppMessagePanel(
             illustration: QuizAppIllustrations.of(context).search,
             icon: const Icon(Icons.search_off),
-            message: Text(localizations.glossarySearchNoResults(text.trim())),
+            message: Text(l10n.glossarySearchNoResults(text.trim())),
           ),
         ),
       _ => _Results(state: state),
@@ -171,7 +171,7 @@ class _Results extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final matches = state.matches;
 
     return Stack(
@@ -191,7 +191,7 @@ class _Results extends StatelessWidget {
                   onPressed: () => context.read<GlossaryBloc>().add(
                     const GlossaryMoreRequested(),
                   ),
-                  label: Text(localizations.glossarySearchLoadMore),
+                  label: Text(l10n.glossarySearchLoadMore),
                 );
               }
               final match = matches[index];

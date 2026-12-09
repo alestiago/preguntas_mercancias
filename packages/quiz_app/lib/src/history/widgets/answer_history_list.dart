@@ -42,7 +42,7 @@ class AnswerHistoryList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final onOnlyIncorrectChanged = this.onOnlyIncorrectChanged;
 
     return CustomScrollView(
@@ -60,7 +60,7 @@ class AnswerHistoryList extends StatelessWidget {
                 alignment: AlignmentDirectional.centerStart,
                 child: FilterChip(
                   key: const ValueKey('answer-history-only-incorrect-filter'),
-                  label: Text(localizations.answerHistoryOnlyIncorrect),
+                  label: Text(l10n.answerHistoryOnlyIncorrect),
                   selected: onlyIncorrect,
                   onSelected: onOnlyIncorrectChanged,
                 ),
@@ -71,8 +71,7 @@ class AnswerHistoryList extends StatelessWidget {
           SliverToBoxAdapter(
             child: AppMessagePanel(
               icon: const Icon(Icons.check_circle_outline),
-              message:
-                  emptyMessage ?? Text(localizations.answerHistoryNoIncorrect),
+              message: emptyMessage ?? Text(l10n.answerHistoryNoIncorrect),
             ),
           ),
         for (final section in sections)
@@ -89,7 +88,7 @@ class AnswerHistoryList extends StatelessWidget {
               key: const ValueKey('answer-history-load-more'),
               isLoading: isLoadingMore,
               onPressed: onLoadMore,
-              label: Text(localizations.answerHistoryLoadMore),
+              label: Text(l10n.answerHistoryLoadMore),
             ),
           ),
       ],
@@ -149,7 +148,7 @@ class _ExamGroupTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final result = group.result;
 
     return ExpansionTile(
@@ -158,8 +157,8 @@ class _ExamGroupTile extends StatelessWidget {
       shape: const Border(),
       collapsedShape: const Border(),
       title: Text(
-        localizations.answerHistoryExamGroupTitle(
-          localizations.scorePill(
+        l10n.answerHistoryExamGroupTitle(
+          l10n.scorePill(
             result.correctCount,
             result.questionCount,
             (result.scoreRatio * 100).round(),
@@ -169,7 +168,7 @@ class _ExamGroupTile extends StatelessWidget {
       ),
       subtitle: Text(
         '${HistoryDateTimeFormat.time(context, result.finishedAt)} · '
-        '${localizations.answerHistoryExamGroupAnswers(group.entries.length)} · '
+        '${l10n.answerHistoryExamGroupAnswers(group.entries.length)} · '
         '${formatElapsedTime(result.elapsedTime)}',
       ),
       children: [
@@ -195,7 +194,7 @@ class _AnswerHistoryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final colors = UiKitTheme.of(context).colors;
     final selectedAnswerText =
         question?.answerForOrNull(answer.selectedOption)?.text ??
@@ -209,8 +208,8 @@ class _AnswerHistoryTile extends StatelessWidget {
         onTap: onTap,
         leading: AppStatusBadge(
           semanticLabel: answer.isCorrect
-              ? localizations.correctAnswerFeedbackTitle
-              : localizations.incorrectAnswerFeedbackTitle,
+              ? l10n.correctAnswerFeedbackTitle
+              : l10n.incorrectAnswerFeedbackTitle,
           style: AppStatusBadgeStyle(
             color: answer.isCorrect ? colors.correct : colors.incorrect,
             backgroundColor: answer.isCorrect
@@ -222,7 +221,7 @@ class _AnswerHistoryTile extends StatelessWidget {
           child: Icon(answer.isCorrect ? Icons.check : Icons.close),
         ),
         title: Text(
-          question?.prompt ?? localizations.answerHistoryUnknownQuestion,
+          question?.prompt ?? l10n.answerHistoryUnknownQuestion,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: const TextStyle(fontSize: 14.5),
@@ -234,7 +233,7 @@ class _AnswerHistoryTile extends StatelessWidget {
               '${answer.questionCode} · ${HistoryDateTimeFormat.time(context, answer.answeredAt)}',
             ),
             Text(
-              localizations.answerHistorySelection(selectedAnswerText),
+              l10n.answerHistorySelection(selectedAnswerText),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

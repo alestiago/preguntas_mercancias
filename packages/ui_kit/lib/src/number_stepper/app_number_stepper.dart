@@ -1,33 +1,88 @@
+import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter/material.dart' as material;
 import 'package:flutter/widgets.dart';
 
 import '../theme/ui_kit_theme.dart';
 import '../theme/ui_kit_tokens.dart';
 
-/// A whole number between [min] and [max], with buttons to lower and raise it.
+/// The number an [AppNumberStepper] shows, the range it stays in, and how much
+/// each of its buttons moves it.
+@immutable
+final class AppNumberStepperValue {
+  AppNumberStepperValue({
+    required this.value,
+    required this.range,
+    this.step = 1,
+  }) : assert(step > 0, 'step must be above zero.'),
+       assert(range.contains(value), 'value must be within range.');
+
+  final double value;
+  final ClosedRange<double> range;
+
+  /// How much each button adds or takes away, such as 0.25. A press that
+  /// would leave [range] stops at its bound.
+  final double step;
+
+  bool get canDecrement => value > range.min;
+  bool get canIncrement => value < range.max;
+
+  /// [value] less [step], or [range]'s min if that is below it.
+  double get decremented => _offsetBy(-step);
+
+  /// [value] plus [step], or [range]'s max if that is above it.
+  double get incremented => _offsetBy(step);
+
+  /// Without the binary rounding error of decimal steps: 0.2 plus 0.1 is 0.3,
+  /// not 0.30000000000000004.
+  double _offsetBy(double delta) {
+    return double.parse(range.clamp(value + delta).toStringAsFixed(10));
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is AppNumberStepperValue &&
+        other.value == value &&
+        other.range == range &&
+        other.step == step;
+  }
+
+  @override
+  int get hashCode => Object.hash(value, range, step);
+
+  @override
+  String toString() => 'AppNumberStepperValue($value in $range by $step)';
+}
+
+/// A number with buttons that lower and raise it, as its [value] says.
 class AppNumberStepper extends StatelessWidget {
   const AppNumberStepper({
     super.key,
     required this.value,
-    required this.min,
-    required this.max,
     required this.onChanged,
     required this.decrementIcon,
     required this.incrementIcon,
+    this.valueLabel,
     this.semanticLabel,
     this.style,
-  }) : assert(min <= max, 'min cannot be above max.');
+  });
 
-  final int value;
-  final int min;
-  final int max;
-  final ValueChanged<int> onChanged;
+  final AppNumberStepperValue value;
+
+  /// Called with the new number when a button is pressed.
+  final ValueChanged<double> onChanged;
 
   /// Usually an [Icon] with a semantic label, such as "Menos".
   final Widget decrementIcon;
 
   /// Usually an [Icon] with a semantic label, such as "Más".
   final Widget incrementIcon;
+
+  /// Shown in place of the number, usually a [Text] that formats it for the
+  /// reader, such as "−0,25". Screen readers read it after [semanticLabel].
+  ///
+  /// When null, the number is shown with a point before its decimals, and
+  /// without decimals when it is whole.
+  final Widget? valueLabel;
 
   /// Read by screen readers before the value, such as "Número de preguntas".
   final String? semanticLabel;
@@ -39,7 +94,7 @@ class AppNumberStepper extends StatelessWidget {
     final border = BorderSide(color: style.borderColor!);
     final radius = BorderRadius.circular(AppLayout.controlRadius);
 
-    Widget button(Widget icon, int? next) {
+    Widget button(Widget icon, double? next) {
       return Semantics(
         button: true,
         enabled: next != null,
@@ -68,32 +123,44 @@ class AppNumberStepper extends StatelessWidget {
       );
     }
 
+    final valueLabel = this.valueLabel;
+    final box = Container(
+      height: style.height,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: style.backgroundColor,
+        border: Border.fromBorderSide(border),
+        borderRadius: radius,
+      ),
+      child: DefaultTextStyle.merge(
+        style: style.valueTextStyle,
+        maxLines: 1,
+        child: valueLabel ?? Text(_describe(value.value)),
+      ),
+    );
+
     return Row(
       children: [
-        button(decrementIcon, value > min ? value - 1 : null),
+        button(decrementIcon, value.canDecrement ? value.decremented : null),
         const SizedBox(width: AppSpacing.space8),
         Expanded(
           child: Semantics(
+            container: true,
             label: semanticLabel,
-            value: '$value',
-            child: ExcludeSemantics(
-              child: Container(
-                height: style.height,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  color: style.backgroundColor,
-                  border: Border.fromBorderSide(border),
-                  borderRadius: radius,
-                ),
-                child: Text('$value', style: style.valueTextStyle),
-              ),
-            ),
+            value: valueLabel == null ? _describe(value.value) : null,
+            child: valueLabel == null ? ExcludeSemantics(child: box) : box,
           ),
         ),
         const SizedBox(width: AppSpacing.space8),
-        button(incrementIcon, value < max ? value + 1 : null),
+        button(incrementIcon, value.canIncrement ? value.incremented : null),
       ],
     );
+  }
+
+  static String _describe(double number) {
+    return number == number.roundToDouble()
+        ? number.toStringAsFixed(0)
+        : '$number';
   }
 }
 

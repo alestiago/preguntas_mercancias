@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
+import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
 
 import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
@@ -16,15 +17,19 @@ import '../shared/state/action_cubit.dart';
 import 'bloc/settings_bloc.dart';
 import 'cubit/progress_reset_cubit.dart';
 import 'question_credits_page.dart';
+import '../navigation/app_page.dart';
 
 const appVersion = '1.0.0+1';
 
-class SettingsPage extends StatelessWidget {
+class SettingsPage extends StatelessWidget implements AppPage {
   const SettingsPage({super.key, this.showDeveloperOptions = kDebugMode});
 
   /// Shows tools for developers, such as replaying onboarding. Defaults to
   /// debug builds only; tests pass it explicitly.
   final bool showDeveloperOptions;
+
+  @override
+  AnalyticsScreen get screen => AnalyticsScreen.settings;
 
   @override
   Widget build(BuildContext context) {
@@ -44,18 +49,19 @@ class _SettingsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final colors = UiKitTheme.of(context).colors;
     final questionCredits = context
         .read<QuizAppConfiguration>()
-        .questionCredits;
+        .questionCredits
+        ?.call(context);
     final glossary = context.read<WatchedValue<Glossary>>().value;
 
     return BlocConsumer<ProgressResetCubit, ActionStatus>(
       listener: (context, status) {
         final message = switch (status) {
-          ActionStatus.success => localizations.progressReset,
-          ActionStatus.failure => localizations.progressResetFailure,
+          ActionStatus.success => l10n.progressReset,
+          ActionStatus.failure => l10n.progressResetFailure,
           ActionStatus.idle || ActionStatus.inProgress => null,
         };
         if (message != null) {
@@ -67,14 +73,14 @@ class _SettingsView extends StatelessWidget {
         final resetInProgress = resetState == ActionStatus.inProgress;
 
         return Scaffold(
-          appBar: AppTopBar(title: Text(localizations.settingsTitle)),
+          appBar: AppTopBar(title: Text(l10n.settingsTitle)),
           body: SafeArea(
             child: ListView(
               padding: const EdgeInsets.only(bottom: 24),
               children: [
                 _SettingsSection(
                   key: const ValueKey('study-section'),
-                  title: Text(localizations.studySectionTitle),
+                  title: Text(l10n.studySectionTitle),
                   children: [
                     BlocBuilder<SettingsBloc, SettingsState>(
                       builder: (context, state) {
@@ -85,8 +91,8 @@ class _SettingsView extends StatelessWidget {
                             : null;
                         return AppListRow(
                           key: const ValueKey('shuffle-answers-switch'),
-                          title: Text(localizations.shuffleAnswersTitle),
-                          subtitle: Text(localizations.shuffleAnswersSubtitle),
+                          title: Text(l10n.shuffleAnswersTitle),
+                          subtitle: Text(l10n.shuffleAnswersSubtitle),
                           trailing: AppSwitch(
                             value: state.answerShuffleEnabled,
                             onChanged: onChanged,
@@ -101,10 +107,10 @@ class _SettingsView extends StatelessWidget {
                     AppListRow(
                       key: const ValueKey('reset-progress-tile'),
                       title: Text(
-                        localizations.resetProgress,
+                        l10n.resetProgress,
                         style: TextStyle(color: colors.incorrect),
                       ),
-                      subtitle: Text(localizations.resetProgressSubtitle),
+                      subtitle: Text(l10n.resetProgressSubtitle),
                       trailing: resetInProgress
                           ? const SizedBox.square(
                               dimension: 24,
@@ -128,13 +134,13 @@ class _SettingsView extends StatelessWidget {
                 if (glossary.terms case final terms when terms.isNotEmpty)
                   _SettingsSection(
                     key: const ValueKey('glossary-section'),
-                    title: Text(localizations.glossarySectionTitle),
+                    title: Text(l10n.glossarySectionTitle),
                     children: [
                       AppListRow(
                         key: const ValueKey('glossary-tile'),
-                        title: Text(localizations.glossaryTermsTitle),
+                        title: Text(l10n.glossaryTermsTitle),
                         subtitle: Text(
-                          localizations.glossaryTermsSubtitle(terms.length),
+                          l10n.glossaryTermsSubtitle(terms.length),
                         ),
                         onTap: () => AppNavigator.push<void>(
                           context,
@@ -145,12 +151,12 @@ class _SettingsView extends StatelessWidget {
                   ),
                 _SettingsSection(
                   key: const ValueKey('simulacro-section'),
-                  title: Text(localizations.simulacroSectionTitle),
+                  title: Text(l10n.simulacroSectionTitle),
                   children: [
                     AppListRow(
                       key: const ValueKey('exam-presets-tile'),
-                      title: Text(localizations.examPresetsTitle),
-                      subtitle: Text(localizations.examPresetsSubtitle),
+                      title: Text(l10n.examPresetsTitle),
+                      subtitle: Text(l10n.examPresetsSubtitle),
                       onTap: () => AppNavigator.push<void>(
                         context,
                         const ExamPresetsPage(),
@@ -161,19 +167,17 @@ class _SettingsView extends StatelessWidget {
                 if (showDeveloperOptions)
                   _SettingsSection(
                     key: const ValueKey('developer-options-section'),
-                    title: Text(localizations.developerOptionsTitle),
+                    title: Text(l10n.developerOptionsTitle),
                     children: [
                       AppListRow(
                         key: const ValueKey('replay-onboarding-tile'),
-                        title: Text(localizations.replayOnboarding),
-                        subtitle: Text(localizations.replayOnboardingSubtitle),
+                        title: Text(l10n.replayOnboarding),
+                        subtitle: Text(l10n.replayOnboardingSubtitle),
+                        // Settings' context pops the top route: onboarding.
                         onTap: () => AppNavigator.push<void>(
                           context,
-                          Builder(
-                            builder: (onboardingContext) => OnboardingPage(
-                              onFinished: () =>
-                                  AppNavigator.pop(onboardingContext),
-                            ),
+                          OnboardingPage(
+                            onFinished: () => AppNavigator.pop(context),
                           ),
                         ),
                       ),
@@ -181,11 +185,11 @@ class _SettingsView extends StatelessWidget {
                   ),
                 _SettingsSection(
                   key: const ValueKey('information-section'),
-                  title: Text(localizations.informationSectionTitle),
+                  title: Text(l10n.informationSectionTitle),
                   children: [
                     AppListRow(
                       key: const ValueKey('app-version-tile'),
-                      title: Text(localizations.appVersion),
+                      title: Text(l10n.appVersion),
                       trailing: Text(
                         appVersion,
                         style: TextStyle(
@@ -197,7 +201,7 @@ class _SettingsView extends StatelessWidget {
                     if (questionCredits case final credits?)
                       AppListRow(
                         key: const ValueKey('question-credits-tile'),
-                        title: Text(localizations.questionCredits),
+                        title: Text(l10n.questionCredits),
                         onTap: () => AppNavigator.push<void>(
                           context,
                           QuestionCreditsPage(credits: credits),
@@ -214,14 +218,14 @@ class _SettingsView extends StatelessWidget {
   }
 
   Future<void> _confirmResetProgress(BuildContext context) async {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final confirmed = await AppConfirmDialog.show(
       context,
-      title: Text(localizations.resetProgressConfirmationTitle),
-      content: Text(localizations.resetProgressConfirmationMessage),
-      cancelLabel: Text(localizations.cancel),
+      title: Text(l10n.resetProgressConfirmationTitle),
+      content: Text(l10n.resetProgressConfirmationMessage),
+      cancelLabel: Text(l10n.cancel),
       confirmLabel: Text(
-        localizations.resetProgress,
+        l10n.resetProgress,
         key: const ValueKey('confirm-reset-progress-button'),
       ),
     );

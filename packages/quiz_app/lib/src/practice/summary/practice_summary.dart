@@ -26,7 +26,7 @@ final class PracticeSummary extends Equatable {
   factory PracticeSummary.fromSession({
     required PracticeSession session,
     required Duration elapsedTime,
-    ExamScoring scoring = const CountCorrectExamScoring(),
+    ExamScoring scoring = const PointsExamScoring(),
   }) {
     final answers = session.answers;
     final questions = [

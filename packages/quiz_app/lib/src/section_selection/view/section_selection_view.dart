@@ -26,20 +26,20 @@ class SectionSelectionView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
       appBar: AppTopBar(
         title: Text(switch (mode) {
-          PracticeMode.review => localizations.reviewPracticeTitle,
-          _ => localizations.pendingQuestions,
+          PracticeMode.review => l10n.reviewPracticeTitle,
+          _ => l10n.pendingQuestions,
         }),
       ),
       body: SafeArea(
         child: BlocBuilder<SectionSelectionCubit, SectionSelectionState>(
           builder: (context, state) => AsyncStateView(
             state: state,
-            failureMessage: Text(localizations.homeLoadFailure),
+            failureMessage: Text(l10n.homeLoadFailure),
             onRetry: () => context.read<SectionSelectionCubit>().watch(),
             builder: (context, data) => _SectionSelectionContent(
               data: data,
@@ -102,7 +102,7 @@ class _SectionSelectionContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final theme = UiKitTheme.of(context);
     final allCount = _countFor(data.all);
 
@@ -116,7 +116,7 @@ class _SectionSelectionContent extends StatelessWidget {
         ),
         children: [
           Text(
-            localizations.sectionSelectionHeading,
+            l10n.sectionSelectionHeading,
             style: theme.typography.heading.copyWith(
               color: theme.colors.onSurface,
             ),
@@ -131,8 +131,8 @@ class _SectionSelectionContent extends StatelessWidget {
                   style: AppStatusBadgeStyle(color: theme.colors.accent),
                   child: const Icon(Icons.layers_outlined),
                 ),
-                title: localizations.sectionSelectionAllTitle,
-                subtitle: Text(localizations.sectionSelectionAllSubtitle),
+                title: l10n.sectionSelectionAllTitle,
+                subtitle: Text(l10n.sectionSelectionAllSubtitle),
                 count: allCount,
                 onTap: allCount > 0 ? () => onSectionChosen(null) : null,
               ),
@@ -140,7 +140,7 @@ class _SectionSelectionContent extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.space28),
           AppListSection(
-            label: Text(localizations.sectionSelectionListTitle),
+            label: Text(l10n.sectionSelectionListTitle),
             dividerIndent: 52,
             children: [
               for (final progress in data.sections)

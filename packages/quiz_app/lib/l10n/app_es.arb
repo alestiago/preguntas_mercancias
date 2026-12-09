@@ -293,6 +293,10 @@
   "onboardingNext": "Siguiente",
   "onboardingBack": "Atrás",
   "onboardingStart": "Empezar a practicar",
+  "onboardingAnswerShuffleTitle": "¿Mezclamos las respuestas?",
+  "onboardingAnswerShuffleBody": "Así aprendes la respuesta, no su posición. Puedes cambiarlo en Ajustes.",
+  "onboardingAnswerShuffleSwitch": "Mezclar las respuestas",
+  "onboardingAnswerShuffleRecommended": "Recomendado",
   "onboardingPageIndicatorSemantics": "Página {current} de {total}",
   "@onboardingPageIndicatorSemantics": {
     "placeholders": {
@@ -482,5 +486,75 @@
   "glossaryMatchedAlias": "También: ",
   "@glossaryMatchedAlias": {
     "description": "Before the alias of a term that the search matched, such as «También: enfermedad pulmonar obstructiva crónica»."
-  }
+  },
+  "studyTipKindTrick": "Truco",
+  "@studyTipKindTrick": {
+    "description": "Label of a study tip that is a pattern of the answers which holds in the bank."
+  },
+  "studyTipKindMyth": "Mito",
+  "@studyTipKindMyth": {
+    "description": "Label of a study tip that debunks a popular pattern the bank does not support."
+  },
+  "studyTipKindFact": "Dato",
+  "@studyTipKindFact": {
+    "description": "Label of a study tip about the content of the bank, such as the laws most asked about."
+  },
+  "studyTipDismiss": "Entendido",
+  "@studyTipDismiss": {
+    "description": "The button that closes a study tip page."
+  },
+  "examScoreMaxPoints": "de {maxPoints} puntos",
+  "@examScoreMaxPoints": {
+    "description": "After the points of a simulacro in its result, such as «28,25 de 40 puntos». The points come formatted.",
+    "placeholders": {
+      "maxPoints": {"type": "String"}
+    }
+  },
+  "examScoreDetails": "{scorePercentage}% · Tiempo empleado: {duration}",
+  "@examScoreDetails": {
+    "placeholders": {
+      "scorePercentage": {"type": "int"},
+      "duration": {"type": "String"}
+    }
+  },
+  "examScoreCorrectCount": "Aciertos",
+  "examScoreIncorrectCount": "Fallos",
+  "examScoreUnansweredCount": "En blanco",
+  "examResultSettingsTitle": "Ajustes del simulacro",
+  "examResultSettingsPresetNote": "Así estaba la plantilla cuando hiciste este simulacro, el {date} a las {time}. Si la cambias, esto no cambia.",
+  "@examResultSettingsPresetNote": {
+    "placeholders": {
+      "date": {"type": "String"},
+      "time": {"type": "String"}
+    }
+  },
+  "examResultSettingsOfficialNote": "Así era el examen oficial cuando hiciste este simulacro, el {date} a las {time}.",
+  "@examResultSettingsOfficialNote": {
+    "placeholders": {
+      "date": {"type": "String"},
+      "time": {"type": "String"}
+    }
+  },
+  "examSettingsFeedbackTitle": "Corrección",
+  "examSettingsFeedbackImmediate": "En cada pregunta",
+  "examSettingsFeedbackEndOfExam": "Al final",
+  "examResultSettingsFeedbackImmediateDescription": "Viste si acertabas al responder cada pregunta.",
+  "examResultSettingsFeedbackEndOfExamDescription": "Viste los aciertos al terminar, como en el examen.",
+  "examSettingsDrawTitle": "Qué preguntas salen",
+  "examSettingsDrawBalanced": "Todas",
+  "examSettingsDrawUnansweredFirst": "Sin responder",
+  "examSettingsDrawMistakesFirst": "Fallos",
+  "examResultSettingsDrawBalancedDescription": "Al azar y repartidas por temas, como en el examen.",
+  "examResultSettingsDrawUnansweredFirstDescription": "Primero las que aún no habías respondido.",
+  "examResultSettingsDrawMistakesFirstDescription": "Primero las que habías fallado y aún no habías vuelto a acertar.",
+  "examResultSettingsSearch": "Solo entre las preguntas de tu búsqueda «{searchText}».",
+  "@examResultSettingsSearch": {
+    "placeholders": {
+      "searchText": {"type": "String"}
+    }
+  },
+  "examSettingsScoringTitle": "Puntuación",
+  "examSettingsScoringCorrect": "Acierto",
+  "examSettingsScoringIncorrect": "Fallo",
+  "examSettingsScoringUnanswered": "En blanco"
 }

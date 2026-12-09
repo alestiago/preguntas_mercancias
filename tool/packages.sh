@@ -4,8 +4,8 @@
 #
 # To add a package or app, add it to `workspace:` in the root pubspec.yaml.
 # Everything else is read from its files: pubspec.yaml (Flutter or Dart,
-# dependents), l10n.yaml, build_runner, drift_schemas/ and
-# tools/compile_question_assets.dart.
+# dependents), l10n.yaml, build_runner, drift_schemas/,
+# tools/compile_question_assets.dart and tools/analyze_questions.dart.
 
 # The repository root: set by the scripts in tool/, else the working directory.
 pm_root() {
@@ -63,6 +63,11 @@ pm_has_question_compiler() {
   [[ -f "$(pm_root)/$1/tools/compile_question_assets.dart" ]]
 }
 
+# Banks whose analysis report (quiz_question_analysis) is checked in.
+pm_has_question_analysis() {
+  [[ -f "$(pm_root)/$1/tools/analyze_questions.dart" ]]
+}
+
 # Packages whose Drift databases keep one schema dump per version (ADR 0004).
 pm_has_drift_schemas() {
   [[ -d "$(pm_root)/$1/drift_schemas" ]]
@@ -84,6 +89,9 @@ pm_generated_paths() {
   fi
   if pm_has_question_compiler "$1"; then
     echo ":(glob)$1/assets/*_json/**"
+  fi
+  if pm_has_question_analysis "$1"; then
+    echo ":(glob)$1/analysis/*/report.md"
   fi
 }
 
@@ -107,7 +115,8 @@ pm_check_package_list() {
 #   - shared packages (quiz_*, ui_kit) may not use a product's (see pm_product_of);
 #   - one product's packages may not use another product's;
 #   - generic packages (ui_kit, dart_kit, flutter_kit, *_test_kit) may not use
-#     any package of this repository.
+#     any package of this repository, except that ui_kit may build on the
+#     utility kits (see pm_is_allowed_generic_dependency).
 # Imports need no check of their own: the depend_on_referenced_packages lint
 # rejects an import that pubspec.yaml does not declare.
 pm_check_boundaries() {
@@ -118,6 +127,7 @@ pm_check_boundaries() {
     product="$(pm_product_of "$name")"
     for dependency in $(pm_direct_dependencies "$package"); do
       if pm_is_generic_package "$name"; then
+        pm_is_allowed_generic_dependency "$name" "${dependency##*/}" && continue
         echo "$name must not depend on $dependency (see ADR 0006)." >&2
         failed=1
         continue
@@ -135,6 +145,31 @@ pm_check_boundaries() {
 # The product a package belongs to (pm or scs), or nothing for a shared one.
 # Product packages carry the product's prefix, except question banks, which are
 # named after their exam.
+# Third-party packages that one workspace package re-exports, so no other
+# package lists them: "dependency:the only package that may".
+readonly PM_REEXPORTED_DEPENDENCIES=(
+  flutter_markdown_plus:packages/flutter_kit
+)
+
+# Fails when a package other than the re-exporting one lists a re-exported
+# dependency in its pubspec.yaml.
+pm_check_reexported_dependencies() {
+  local root entry dependency owner package failed=0
+  root="$(pm_root)"
+  for entry in "${PM_REEXPORTED_DEPENDENCIES[@]}"; do
+    dependency="${entry%%:*}"
+    owner="${entry#*:}"
+    for package in "${PM_ALL_PACKAGES[@]}"; do
+      [[ "$package" == "$owner" ]] && continue
+      if grep -qE "^[[:space:]]+$dependency:" "$root/$package/pubspec.yaml"; then
+        echo "$package must not depend on $dependency; import it through ${owner##*/}." >&2
+        failed=1
+      fi
+    done
+  done
+  return "$failed"
+}
+
 pm_product_of() {
   case "$1" in
     pm_* | transporte_mercancias_questions_bank) echo pm ;;
@@ -169,6 +204,15 @@ pm_check_web_runtime() {
 pm_is_generic_package() {
   case "$1" in
     ui_kit | dart_kit | flutter_kit | *_test_kit) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+# True if generic package $1 may depend on package $2 of this repository: ui_kit
+# may use the utility kits, which know nothing about quizzes either (ADR 0006).
+pm_is_allowed_generic_dependency() {
+  case "$1:$2" in
+    ui_kit:dart_kit | ui_kit:flutter_kit) return 0 ;;
     *) return 1 ;;
   esac
 }

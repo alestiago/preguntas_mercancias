@@ -11,14 +11,36 @@ final onboardingViewComponent = WidgetbookComponent(
   useCases: [
     WidgetbookUseCase(
       name: 'First launch',
-      builder: (_) => PmAppAssets(
-        child: Builder(
-          builder: (context) => OnboardingView(
-            content: pmConfiguration.onboarding,
-            onFinished: () => showCallbackNotification(context, 'onFinished'),
-          ),
-        ),
-      ),
+      builder: (_) => PmAppAssets(child: _OnboardingStory()),
     ),
   ],
 );
+
+/// Keeps the answer-shuffle choice of the last page, as SettingsBloc does in
+/// the app.
+class _OnboardingStory extends StatefulWidget {
+  @override
+  State<_OnboardingStory> createState() => _OnboardingStoryState();
+}
+
+class _OnboardingStoryState extends State<_OnboardingStory> {
+  var _answerShuffleEnabled = true;
+
+  @override
+  Widget build(BuildContext context) {
+    // Widgetbook has only the shared localizations: add the app's own.
+    return Localizations.override(
+      context: context,
+      delegates: pmConfiguration.localizationsDelegates,
+      child: Builder(
+        builder: (context) => OnboardingView(
+          content: pmConfiguration.onboarding(context),
+          onFinished: () => showCallbackNotification(context, 'onFinished'),
+          answerShuffleEnabled: _answerShuffleEnabled,
+          onAnswerShuffleChanged: (enabled) =>
+              setState(() => _answerShuffleEnabled = enabled),
+        ),
+      ),
+    );
+  }
+}

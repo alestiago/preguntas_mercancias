@@ -55,6 +55,18 @@ final class ExamResultRecord extends Equatable {
 
   int get questionCount => correctCount + incorrectCount + unansweredCount;
 
+  /// The points it scored under the scoring its [settings] kept. Negative
+  /// when its mistakes cost more than its correct answers gave, while
+  /// [scoreRatio] stops at 0.
+  double get points => settings.scoring.points(
+    correctCount: correctCount,
+    incorrectCount: incorrectCount,
+    unansweredCount: unansweredCount,
+  );
+
+  /// The points it would have scored with every question correct.
+  double get maxPoints => settings.scoring.maxPoints(questionCount);
+
   /// Throws an [ArgumentError] unless [questions] add up to this result's
   /// counts. Stores call it before saving.
   void checkQuestions(List<ExamResultQuestionRecord> questions) {

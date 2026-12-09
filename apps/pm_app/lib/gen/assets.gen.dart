@@ -14,6 +14,10 @@ import 'package:flutter/widgets.dart';
 class $AssetsIllustrationsGen {
   const $AssetsIllustrationsGen();
 
+  /// File path: assets/illustrations/answer_shuffle.png
+  AssetGenImage get answerShuffle =>
+      const AssetGenImage('assets/illustrations/answer_shuffle.png');
+
   /// File path: assets/illustrations/exam_paper.png
   AssetGenImage get examPaper =>
       const AssetGenImage('assets/illustrations/exam_paper.png');
@@ -40,6 +44,7 @@ class $AssetsIllustrationsGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [
+    answerShuffle,
     examPaper,
     pallet,
     roadMap,

@@ -49,7 +49,7 @@ class _QuestionSearchViewState extends State<QuestionSearchView> {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final sections = context.read<QuizAppConfiguration>().questionBank.sections;
 
     return Scaffold(
@@ -62,7 +62,7 @@ class _QuestionSearchViewState extends State<QuestionSearchView> {
           textInputAction: TextInputAction.search,
           style: UiKitTheme.of(context).typography.body,
           decoration: InputDecoration(
-            hintText: localizations.questionSearchFieldHint,
+            hintText: l10n.questionSearchFieldHint,
             isDense: true,
             prefixIcon: const Icon(Icons.search, size: 20),
             contentPadding: const EdgeInsets.symmetric(
@@ -81,7 +81,7 @@ class _QuestionSearchViewState extends State<QuestionSearchView> {
                 ? const SizedBox.shrink()
                 : IconButton(
                     key: const ValueKey('question-search-clear-button'),
-                    tooltip: localizations.questionSearchClear,
+                    tooltip: l10n.questionSearchClear,
                     onPressed: _clear,
                     icon: const Icon(Icons.close),
                   ),
@@ -126,7 +126,7 @@ class _QuestionSearchBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final bloc = context.read<QuestionSearchBloc>();
 
     return switch (state) {
@@ -137,26 +137,26 @@ class _QuestionSearchBody extends StatelessWidget {
             const AppLoadingIndicator(),
             const SizedBox(height: 16),
             Text(
-              localizations.questionSearchPreparing,
+              l10n.questionSearchPreparing,
               key: const ValueKey('question-search-preparing'),
             ),
           ],
         ),
       ),
       QuestionSearchPreparationFailure() => LoadFailurePanel(
-        message: Text(localizations.questionSearchPreparationFailure),
+        message: Text(l10n.questionSearchPreparationFailure),
         onRetry: () => bloc.add(const QuestionSearchRetried()),
       ),
       QuestionSearchReady(status: QuestionSearchStatus.idle) => _Centered(
         child: AppMessagePanel(
           illustration: QuizAppIllustrations.of(context).search,
           icon: const Icon(Icons.search),
-          message: Text(localizations.questionSearchIdle),
+          message: Text(l10n.questionSearchIdle),
         ),
       ),
       QuestionSearchReady(status: QuestionSearchStatus.failure) =>
         LoadFailurePanel(
-          message: Text(localizations.questionSearchFailure),
+          message: Text(l10n.questionSearchFailure),
           onRetry: () => bloc.add(const QuestionSearchRetried()),
         ),
       QuestionSearchReady(
@@ -175,7 +175,7 @@ class _QuestionSearchBody extends StatelessWidget {
           child: AppMessagePanel(
             illustration: QuizAppIllustrations.of(context).search,
             icon: const Icon(Icons.search_off),
-            message: Text(localizations.questionSearchNoResults(text.trim())),
+            message: Text(l10n.questionSearchNoResults(text.trim())),
           ),
         ),
       final QuestionSearchReady ready => _QuestionSearchResults(
@@ -194,7 +194,7 @@ class _QuestionSearchResults extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final matches = state.matches;
 
     return Stack(
@@ -221,7 +221,7 @@ class _QuestionSearchResults extends StatelessWidget {
                         ? () => _startSimulacro(context)
                         : null,
                     leading: const Icon(Icons.timer_outlined),
-                    child: Text(localizations.questionSearchStartSimulacro),
+                    child: Text(l10n.questionSearchStartSimulacro),
                   ),
                 ),
               ),
@@ -250,7 +250,7 @@ class _QuestionSearchResults extends StatelessWidget {
                         onPressed: () => context.read<QuestionSearchBloc>().add(
                           const QuestionSearchMoreRequested(),
                         ),
-                        label: Text(localizations.questionSearchLoadMore),
+                        label: Text(l10n.questionSearchLoadMore),
                       );
                     }
                     final match = matches[index];
@@ -287,7 +287,7 @@ class _QuestionSearchResults extends StatelessWidget {
   /// only the loaded ones (ADR 0008).
   Future<void> _startSimulacro(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final List<String> codes;
     try {
       codes = await context.read<QuestionSearch>().findAllCodes(
@@ -295,7 +295,7 @@ class _QuestionSearchResults extends StatelessWidget {
       );
     } catch (_) {
       messenger.showSnackBar(
-        SnackBar(content: Text(localizations.questionSearchFailure)),
+        SnackBar(content: Text(l10n.questionSearchFailure)),
       );
       return;
     }

@@ -11,7 +11,8 @@ workspace:
   - packages/dart_kit
   - packages/flutter_kit
   - packages/quiz_questions
-  - packages/quiz_question_compiler
+  - packages/question_tooling/quiz_question_compiler
+  - packages/question_tooling/quiz_question_analysis
   - packages/quiz_entitlements
   - packages/quiz_persistence
   - packages/quiz_search

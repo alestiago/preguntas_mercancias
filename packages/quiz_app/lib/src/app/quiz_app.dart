@@ -10,6 +10,7 @@ import 'package:quiz_search/quiz_search.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../navigation/analytics_navigator_observer.dart';
 import 'app_dependencies.dart';
 import 'quiz_app_configuration.dart';
 import '../home/home_page.dart';
@@ -34,6 +35,9 @@ final class QuizApp extends StatelessWidget {
         RepositoryProvider<QuizAppConfiguration>.value(value: configuration),
         RepositoryProvider<Random>.value(value: dependencies.random),
         RepositoryProvider<Analytics>.value(value: dependencies.analytics),
+        RepositoryProvider<AnalyticsNavigatorObserver>.value(
+          value: dependencies.analyticsNavigatorObserver,
+        ),
         RepositoryProvider<QuestionProgressStore>.value(
           value: dependencies.questionProgressStore,
         ),
@@ -58,10 +62,14 @@ final class QuizApp extends StatelessWidget {
         create: (context) =>
             SettingsBloc(settingsStore: context.read<SettingsStore>()),
         child: UiKitApp(
-          title: configuration.title,
+          onGenerateTitle: configuration.title,
           theme: configuration.theme,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: [
+            ...AppLocalizations.localizationsDelegates,
+            ...configuration.localizationsDelegates,
+          ],
           supportedLocales: AppLocalizations.supportedLocales,
+          navigatorObservers: [dependencies.analyticsNavigatorObserver],
           home: OnboardingGate(
             home: HomePage(
               loadQuestionCatalog: dependencies.loadQuestionCatalog,

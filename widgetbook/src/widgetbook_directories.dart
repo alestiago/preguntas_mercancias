@@ -2,10 +2,14 @@
 // this application's `src` directory. Those files are not package libraries.
 // ignore_for_file: avoid_relative_lib_imports
 
+import 'pm_app/lib/src/pm_study_tips.widgetbook.dart';
+import 'quiz_app/lib/src/history/exam_result_settings_page.widgetbook.dart';
 import 'quiz_app/lib/src/history/widgets/answer_history_date_header.widgetbook.dart';
 import 'quiz_app/lib/src/history/widgets/answer_history_list.widgetbook.dart';
 import 'quiz_app/lib/src/home/widgets/home_progress_summary.widgetbook.dart';
 import 'quiz_app/lib/src/onboarding/view/onboarding_view.widgetbook.dart';
+import 'quiz_app/lib/src/practice/summary/widgets/exam_score_header.widgetbook.dart';
+import 'quiz_app/lib/src/practice/summary/widgets/practice_summary_question_tile.widgetbook.dart';
 import 'quiz_app/lib/src/practice/widgets/answer_feedback.widgetbook.dart';
 import 'quiz_app/lib/src/practice/widgets/exit_practice_icon_button.widgetbook.dart';
 import 'quiz_app/lib/src/practice/widgets/practice_progress_divider.widgetbook.dart';
@@ -14,12 +18,15 @@ import 'quiz_app/lib/src/practice/widgets/practice_question_panel.widgetbook.dar
 import 'quiz_app/lib/src/practice/widgets/practice_section_selector.widgetbook.dart';
 import 'quiz_app/lib/src/practice/widgets/practice_session_footer.widgetbook.dart';
 import 'quiz_app/lib/src/practice/widgets/session_question_status_badge.widgetbook.dart';
+import 'quiz_app/lib/src/tips/view/study_tip_view.widgetbook.dart';
+import 'scs_preguntas/lib/src/scs_study_tips.widgetbook.dart';
 import 'support/directory_tree.dart';
 import 'ui_kit/lib/src/banner/app_banner.widgetbook.dart';
 import 'ui_kit/lib/src/button/app_button.widgetbook.dart';
 import 'ui_kit/lib/src/choice_tile/app_choice_tile.widgetbook.dart';
 import 'ui_kit/lib/src/confirm_dialog/app_confirm_dialog.widgetbook.dart';
 import 'ui_kit/lib/src/content_frame/app_content_frame.widgetbook.dart';
+import 'ui_kit/lib/src/field_button/app_field_button.widgetbook.dart';
 import 'ui_kit/lib/src/list_row/app_list_row.widgetbook.dart';
 import 'ui_kit/lib/src/list_section/app_list_section.widgetbook.dart';
 import 'ui_kit/lib/src/loading_indicator/app_loading_indicator.widgetbook.dart';
@@ -45,6 +52,7 @@ final widgetbookDirectories = directoryTree({
   'ui_kit/lib/src/choice_tile': [appChoiceTileComponent],
   'ui_kit/lib/src/confirm_dialog': [appConfirmDialogComponent],
   'ui_kit/lib/src/content_frame': [appContentFrameComponent],
+  'ui_kit/lib/src/field_button': [appFieldButtonComponent],
   'ui_kit/lib/src/list_row': [appListRowComponent],
   'ui_kit/lib/src/list_section': [appListSectionComponent],
   'ui_kit/lib/src/loading_indicator': [appLoadingIndicatorComponent],
@@ -64,9 +72,17 @@ final widgetbookDirectories = directoryTree({
   'ui_kit/lib/src/top_bar': [appTopBarComponent],
   'quiz_app/lib/src/home/widgets': [homeProgressSummaryComponent],
   'quiz_app/lib/src/onboarding/view': [onboardingViewComponent],
+  'quiz_app/lib/src/tips/view': [studyTipViewComponent],
+  'pm_app/lib/src': [pmStudyTipsComponent],
+  'scs_preguntas/lib/src': [scsStudyTipsComponent],
+  'quiz_app/lib/src/history': [examResultSettingsPageComponent],
   'quiz_app/lib/src/history/widgets': [
     answerHistoryDateHeaderComponent,
     answerHistoryListComponent,
+  ],
+  'quiz_app/lib/src/practice/summary/widgets': [
+    examScoreHeaderComponent,
+    practiceSummaryQuestionTileComponent,
   ],
   'quiz_app/lib/src/practice/widgets': [
     answerReferenceNoteComponent,

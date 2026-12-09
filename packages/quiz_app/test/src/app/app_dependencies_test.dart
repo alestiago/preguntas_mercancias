@@ -195,7 +195,7 @@ void main() {
   });
 
   testWidgets('the app provides the analytics it was given', (tester) async {
-    const analytics = _Analytics();
+    final analytics = FakeAnalytics();
 
     await tester.pumpWidget(
       QuizApp(
@@ -262,17 +262,4 @@ final class _FailingQuestionProgressStore extends FakeQuestionProgressStore {
     closeCallCount += 1;
     throw StateError('Could not close progress storage.');
   }
-}
-
-final class _Analytics implements Analytics {
-  const _Analytics();
-
-  @override
-  void track(AnalyticsEvent event) {}
-
-  @override
-  void screen(String name) {}
-
-  @override
-  Future<void> setEnabled(bool enabled) async {}
 }

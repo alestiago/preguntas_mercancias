@@ -10,11 +10,11 @@ class ExitPracticeIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return IconButton(
       key: const ValueKey('exit-practice-button'),
-      tooltip: localizations.exitSimulacro,
+      tooltip: l10n.exitSimulacro,
       onPressed: onPressed,
       icon: const Icon(Icons.close),
     );
@@ -33,7 +33,7 @@ enum ExamExitChoice {
 /// Asks whether to pause or discard the simulacro being left. Completes with
 /// null when the user cancels.
 Future<ExamExitChoice?> showExitExamDialog(BuildContext context) {
-  final localizations = AppLocalizations.of(context);
+  final l10n = AppLocalizations.of(context);
 
   return showDialog<ExamExitChoice>(
     context: context,
@@ -56,7 +56,7 @@ Future<ExamExitChoice?> showExitExamDialog(BuildContext context) {
                 Semantics(
                   header: true,
                   child: Text(
-                    localizations.exitSimulacroDialogTitle,
+                    l10n.exitSimulacroDialogTitle,
                     style: theme.typography.heading.copyWith(
                       color: theme.colors.onSurface,
                     ),
@@ -64,7 +64,7 @@ Future<ExamExitChoice?> showExitExamDialog(BuildContext context) {
                 ),
                 const SizedBox(height: AppSpacing.space8),
                 Text(
-                  localizations.exitSimulacroDialogMessage,
+                  l10n.exitSimulacroDialogMessage,
                   style: theme.typography.body.copyWith(
                     fontSize: 14.5,
                     height: 1.45,
@@ -76,7 +76,7 @@ Future<ExamExitChoice?> showExitExamDialog(BuildContext context) {
                   key: const ValueKey('exit-simulacro-pause-button'),
                   onPressed: () =>
                       Navigator.of(dialogContext).pop(ExamExitChoice.pause),
-                  child: Text(localizations.exitSimulacroPause),
+                  child: Text(l10n.exitSimulacroPause),
                 ),
                 const SizedBox(height: AppSpacing.space4),
                 AppButton(
@@ -84,13 +84,13 @@ Future<ExamExitChoice?> showExitExamDialog(BuildContext context) {
                   kind: AppButtonKind.danger,
                   onPressed: () =>
                       Navigator.of(dialogContext).pop(ExamExitChoice.discard),
-                  child: Text(localizations.exitSimulacroDiscard),
+                  child: Text(l10n.exitSimulacroDiscard),
                 ),
                 AppButton(
                   key: const ValueKey('exit-simulacro-cancel-button'),
                   kind: AppButtonKind.quiet,
                   onPressed: () => Navigator.of(dialogContext).pop(),
-                  child: Text(localizations.cancel),
+                  child: Text(l10n.cancel),
                 ),
               ],
             ),

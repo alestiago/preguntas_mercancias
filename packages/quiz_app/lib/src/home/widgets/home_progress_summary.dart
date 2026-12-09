@@ -67,7 +67,7 @@ class _Progress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final theme = UiKitTheme.of(context);
     final colors = theme.colors;
     final type = theme.typography;
@@ -85,7 +85,7 @@ class _Progress extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      localizations.homeProgressTitle,
+                      l10n.homeProgressTitle,
                       style: type.label.copyWith(
                         fontSize: 14,
                         color: colors.onSurfaceMuted,
@@ -98,7 +98,7 @@ class _Progress extends StatelessWidget {
                       style: type.display.copyWith(color: colors.onSurface),
                     ),
                     Text(
-                      localizations.homeCorrectOfTotal(
+                      l10n.homeCorrectOfTotal(
                         state.correctQuestionCount,
                         state.totalQuestionCount,
                       ),
@@ -137,7 +137,7 @@ class _Progress extends StatelessWidget {
               color: colors.review,
             ),
           ],
-          semanticLabel: localizations.homeProgressSemantics(
+          semanticLabel: l10n.homeProgressSemantics(
             state.correctQuestionCount,
             state.incorrectQuestionCount,
             state.unansweredQuestionCount,
@@ -149,17 +149,11 @@ class _Progress extends StatelessWidget {
             spacing: AppSpacing.space16,
             runSpacing: AppSpacing.space4,
             children: [
-              _LegendEntry(
-                color: colors.correct,
-                label: localizations.correctQuestions,
-              ),
-              _LegendEntry(
-                color: colors.review,
-                label: localizations.questionsToReview,
-              ),
+              _LegendEntry(color: colors.correct, label: l10n.correctQuestions),
+              _LegendEntry(color: colors.review, label: l10n.questionsToReview),
               _LegendEntry(
                 color: colors.outlineStrong,
-                label: localizations.pendingQuestions,
+                label: l10n.pendingQuestions,
               ),
             ],
           ),
@@ -216,19 +210,19 @@ class _PracticeActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final colors = UiKitTheme.of(context).colors;
 
     return AppListSection(
-      label: Text(localizations.homePracticeSectionTitle),
+      label: Text(l10n.homePracticeSectionTitle),
       dividerIndent: 52,
       children: [
         _ActionRow(
           key: const ValueKey('home-incorrect-stat'),
           icon: Icons.replay,
           iconColor: colors.review,
-          title: localizations.questionsToReview,
-          subtitle: localizations.homeReviewSubtitle,
+          title: l10n.questionsToReview,
+          subtitle: l10n.homeReviewSubtitle,
           count: state.incorrectQuestionCount,
           onTap: state.incorrectQuestionCount > 0
               ? onStartReviewPractice
@@ -239,8 +233,8 @@ class _PracticeActions extends StatelessWidget {
           countKey: const ValueKey('home-unanswered-count'),
           icon: Icons.add,
           iconColor: colors.onSurface,
-          title: localizations.pendingQuestions,
-          subtitle: localizations.homePendingSubtitle,
+          title: l10n.pendingQuestions,
+          subtitle: l10n.homePendingSubtitle,
           count: state.unansweredQuestionCount,
           onTap: state.unansweredQuestionCount > 0
               ? onStartPendingPractice
@@ -251,8 +245,8 @@ class _PracticeActions extends StatelessWidget {
           countKey: const ValueKey('home-simulacro-count'),
           icon: Icons.timer_outlined,
           iconColor: colors.accent,
-          title: localizations.startSimulacro,
-          subtitle: localizations.homeSimulacroSubtitle,
+          title: l10n.startSimulacro,
+          subtitle: l10n.homeSimulacroSubtitle,
           count: examQuestionCount,
           onTap: onStartSimulacroPractice,
         ),

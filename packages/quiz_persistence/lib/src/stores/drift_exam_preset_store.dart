@@ -1,7 +1,9 @@
 import 'package:drift/drift.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
+import '../database/exam_draw_codes.dart';
 import '../database/exam_feedback_codes.dart';
+import '../database/exam_scoring_columns.dart';
 import '../database/quiz_database.dart';
 import '../models/models.dart';
 import 'exam_preset_store.dart';
@@ -179,12 +181,17 @@ final class DriftExamPresetStore implements ExamPresetStore {
     ExamPreset preset, {
     required int position,
   }) {
+    final points = examScoringPoints(preset.scoring);
     return ExamPresetRecordsCompanion.insert(
       bankId: bankId,
       id: preset.id,
       name: preset.name,
       questionCount: preset.questionCount,
       feedback: examFeedbackCode(preset.feedback),
+      correctPoints: Value(points.correct),
+      incorrectPoints: Value(points.incorrect),
+      unansweredPoints: Value(points.unanswered),
+      draw: Value(examDrawCode(preset.draw)),
       position: position,
     );
   }
@@ -196,5 +203,11 @@ ExamPreset _presetFromRow(ExamPresetRow row) {
     name: row.name,
     questionCount: row.questionCount,
     feedback: examFeedbackFromCode(row.feedback),
+    scoring: examScoringFromPoints(
+      correct: row.correctPoints,
+      incorrect: row.incorrectPoints,
+      unanswered: row.unansweredPoints,
+    ),
+    draw: examDrawFromCode(row.draw),
   );
 }

@@ -6,7 +6,9 @@ See [README.md](README.md) and [the original plan](../plans/archive/WIDGETBOOK_P
   `packages/ui_kit/lib/src/pill/app_pill.dart` maps to
   `src/ui_kit/lib/src/pill/app_pill.widgetbook.dart`, and
   `packages/quiz_app/lib/src/home/widgets/foo.dart` to
-  `src/quiz_app/lib/src/home/widgets/foo.widgetbook.dart`. The folders in
+  `src/quiz_app/lib/src/home/widgets/foo.widgetbook.dart`, and an app's
+  `apps/pm_app/lib/src/pm_study_tips.dart` to
+  `src/pm_app/lib/src/pm_study_tips.widgetbook.dart`. The folders in
   `src/widgetbook_directories.dart` follow the same path.
   `test/stories_mirror_sources_test.dart` checks this, and that every `ui_kit`
   widget has a story.

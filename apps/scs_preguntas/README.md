@@ -8,7 +8,8 @@ This package adds what is specific to it:
 
 | Path | Responsibility |
 | --- | --- |
-| `lib/src/scs_configuration.dart` | Title, bank, storage name, credits and onboarding copy |
+| `lib/src/scs_configuration.dart` | Bank, storage name, illustrations, and where each string goes |
+| `lib/l10n/app_es.arb` | The app's own strings: title, credits and onboarding copy (`ScsLocalizations`) |
 | `lib/src/theme/` | Brand colors |
 | `android/`, `ios/`, `web/` | Platform runners |
 

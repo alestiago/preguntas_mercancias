@@ -8,6 +8,11 @@ nursing bank. Rules:
 - **Assets go through `Assets`** (`lib/gen/assets.gen.dart`, flutter_gen), never
   a path string. After adding or renaming a file in `assets/`, run
   `fvm exec ../../tool/regen.sh scs_preguntas` and commit the generated file with it.
+- **Strings go in `lib/l10n/app_es.arb`** (`ScsLocalizations`), not in Dart: the
+  configuration reads them as `Localized` values. Run
+  `fvm exec ../../tool/regen.sh scs_preguntas` after editing it and commit the
+  generated `app_localizations*.dart` with it. Text that needs formatting is
+  markdown (`**bold**`).
 - **`storageName` is user data** after a release: changing it loses progress.
 - **Not official.** Don't use the logo or colors of the Servicio Canario de la
   Salud, and keep `questionCredits`: the SCS allows reuse only if the source is

@@ -6,6 +6,7 @@ import '../button/app_button.dart';
 import '../choice_tile/app_choice_tile.dart';
 import '../confirm_dialog/app_confirm_dialog.dart';
 import '../content_frame/app_content_frame.dart';
+import '../field_button/app_field_button.dart';
 import '../internal/material_theme.dart';
 import '../list_row/app_list_row.dart';
 import '../list_section/app_list_section.dart';
@@ -77,6 +78,7 @@ class UiKitThemeData {
     this.choiceTileStyle,
     this.confirmDialogStyle,
     this.contentFrameStyle,
+    this.fieldButtonStyle,
     this.listRowStyle,
     this.listSectionStyle,
     this.loadingIndicatorStyle,
@@ -103,6 +105,7 @@ class UiKitThemeData {
   final AppChoiceTileStyle? choiceTileStyle;
   final AppConfirmDialogStyle? confirmDialogStyle;
   final AppContentFrameStyle? contentFrameStyle;
+  final AppFieldButtonStyle? fieldButtonStyle;
   final AppListRowStyle? listRowStyle;
   final AppListSectionStyle? listSectionStyle;
   final AppLoadingIndicatorStyle? loadingIndicatorStyle;

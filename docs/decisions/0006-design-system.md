@@ -14,7 +14,9 @@ parameter, and styling was repeated at call sites.
 ## Decision
 
 - `packages/ui_kit` holds the theme and the generic components. It depends on
-  Flutter and on no other package in this repository.
+  Flutter and, of the packages in this repository, only on the utility kits
+  `dart_kit` and `flutter_kit` (2026-12-09), which know nothing about quizzes
+  either. `tool/packages.sh` checks it.
 - A component enters when it has two real uses or both apps need it.
 - Content slots are `Widget`s, including text and icons. A component styles its
   slots with `DefaultTextStyle` and `IconTheme`. The only text parameter is

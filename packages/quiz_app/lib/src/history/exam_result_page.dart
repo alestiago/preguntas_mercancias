@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
+import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
 
 import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
@@ -13,9 +14,10 @@ import '../practice/summary/practice_summary_page.dart';
 import '../shared/exam_settings.dart';
 import '../shared/widgets/load_failure_panel.dart';
 import 'cubit/exam_result_cubit.dart';
+import '../navigation/app_page.dart';
 
 /// A saved simulacro, shown on the same page as when it finished.
-class ExamResultPage extends StatelessWidget {
+class ExamResultPage extends StatelessWidget implements AppPage {
   const ExamResultPage({
     super.key,
     required this.result,
@@ -24,6 +26,9 @@ class ExamResultPage extends StatelessWidget {
 
   final ExamResultRecord result;
   final QuestionCatalog catalog;
+
+  @override
+  AnalyticsScreen get screen => AnalyticsScreen.examResult;
 
   @override
   Widget build(BuildContext context) {

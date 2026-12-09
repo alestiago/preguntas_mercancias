@@ -41,7 +41,7 @@ class _QuestionPromptState extends State<QuestionPrompt> {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final prompt = widget.question.prompt;
 
     return AppAnnotatedText(
@@ -56,7 +56,7 @@ class _QuestionPromptState extends State<QuestionPrompt> {
                 end: questionTerm.end,
               ),
               selected: term.id == _openTermId,
-              semanticLabel: localizations.glossaryTermSemanticLabel(
+              semanticLabel: l10n.glossaryTermSemanticLabel(
                 prompt.substring(questionTerm.start, questionTerm.end),
               ),
               onTap: () => _open(term),

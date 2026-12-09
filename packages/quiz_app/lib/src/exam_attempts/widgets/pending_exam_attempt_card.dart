@@ -105,7 +105,7 @@ class PendingExamAttemptCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final theme = UiKitTheme.of(context);
     final colors = theme.colors;
     final type = theme.typography;
@@ -137,7 +137,7 @@ class PendingExamAttemptCard extends StatelessWidget {
                   spacing: AppSpacing.space2,
                   children: [
                     Text(
-                      localizations.pendingSimulacroTitle,
+                      l10n.pendingSimulacroTitle,
                       style: type.body.copyWith(
                         fontSize: 15.5,
                         fontWeight: FontWeight.w600,
@@ -145,17 +145,14 @@ class PendingExamAttemptCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      describeExamResultSettings(
-                        localizations,
-                        attempt.settings,
-                      ),
+                      describeExamResultSettings(l10n, attempt.settings),
                       style: type.label.copyWith(
                         fontWeight: FontWeight.w400,
                         color: colors.onSurfaceMuted,
                       ),
                     ),
                     Text(
-                      localizations.pendingSimulacroProgress(
+                      l10n.pendingSimulacroProgress(
                         attempt.answeredCount,
                         attempt.questions.length,
                         formatElapsedTime(attempt.elapsedTime),
@@ -188,7 +185,7 @@ class PendingExamAttemptCard extends StatelessWidget {
                 key: const ValueKey('pending-simulacro-discard-button'),
                 kind: AppButtonKind.quiet,
                 onPressed: onDiscard,
-                child: Text(localizations.pendingSimulacroDiscard),
+                child: Text(l10n.pendingSimulacroDiscard),
               ),
               const SizedBox(width: AppSpacing.space8),
               Expanded(
@@ -196,7 +193,7 @@ class PendingExamAttemptCard extends StatelessWidget {
                   key: const ValueKey('pending-simulacro-resume-button'),
                   onPressed: onResume,
                   style: const AppButtonStyle(height: 44),
-                  child: Text(localizations.pendingSimulacroResume),
+                  child: Text(l10n.pendingSimulacroResume),
                 ),
               ),
             ],

@@ -25,7 +25,7 @@ void main() {
 
     expect(exam.draw, const BalancedBySectionExamDraw());
     expect(exam.timeLimit, const NoExamTimeLimit());
-    expect(exam.scoring, const CountCorrectExamScoring());
+    expect(exam.scoring, const PointsExamScoring());
   });
 
   test('shows the results at the end by default', () {
@@ -46,5 +46,19 @@ void main() {
       const ExamPreset(id: 'quick', name: 'Rápido', questionCount: 15),
     );
     expect(preset.copyWith(), preset);
+  });
+
+  test('passes its scoring and draw to its exam', () {
+    const scoring = PointsExamScoring(incorrectPoints: -0.25);
+    final edited = preset.copyWith(
+      scoring: scoring,
+      draw: const MistakesFirstExamDraw(),
+    );
+
+    final exam = edited.toExamSpecification();
+
+    expect(exam.scoring, scoring);
+    expect(exam.draw, const MistakesFirstExamDraw());
+    expect(edited, isNot(preset));
   });
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quiz_analytics/quiz_analytics.dart';
 import 'package:quiz_app/quiz_app.dart';
 import 'package:quiz_app/component_library.dart' show AppLocalizations;
 import 'package:quiz_persistence/quiz_persistence.dart';
@@ -23,6 +24,7 @@ extension PumpApp on WidgetTester {
     GlossarySearch? glossarySearch,
     QuizAppConfiguration? configuration,
     LoadGlossary? loadGlossary,
+    Analytics? analytics,
   }) async {
     // Settings default to an onboarded user so feature journeys start on
     // home. Tests for onboarding pass their own store.
@@ -38,6 +40,7 @@ extension PumpApp on WidgetTester {
           loadQuestionCatalog: () async =>
               QuestionCatalog(await loadQuestions(null)),
           loadGlossary: loadGlossary,
+          analytics: analytics,
         ),
       ),
     );
@@ -57,5 +60,31 @@ extension PumpApp on WidgetTester {
       ),
     );
     await pumpAndSettle();
+  }
+
+  /// Reads [value] of [configuration] under the localizations the app has,
+  /// such as `configuration.onboarding`, to test an app's text.
+  Future<T> readLocalized<T>(
+    QuizAppConfiguration configuration,
+    T Function(BuildContext context) value,
+  ) async {
+    late T result;
+    await pumpWidget(
+      Localizations(
+        locale: AppLocalizations.supportedLocales.first,
+        delegates: [
+          ...AppLocalizations.localizationsDelegates,
+          ...configuration.localizationsDelegates,
+        ],
+        child: Builder(
+          builder: (context) {
+            result = value(context);
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+    await pump();
+    return result;
   }
 }

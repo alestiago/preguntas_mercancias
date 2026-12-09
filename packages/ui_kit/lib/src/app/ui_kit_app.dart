@@ -16,8 +16,10 @@ class UiKitApp extends StatelessWidget {
     required this.theme,
     required this.home,
     this.title = '',
+    this.onGenerateTitle,
     this.localizationsDelegates,
     this.supportedLocales = const [Locale('en', 'US')],
+    this.navigatorObservers = const [],
   });
 
   final UiKitThemeData theme;
@@ -25,8 +27,16 @@ class UiKitApp extends StatelessWidget {
 
   /// The name that the operating system shows for the app.
   final String title;
+
+  /// Builds [title] under the app's localizations, so it can be localized.
+  /// When set, it replaces [title].
+  final GenerateAppTitle? onGenerateTitle;
   final Iterable<LocalizationsDelegate<Object?>>? localizationsDelegates;
   final Iterable<Locale> supportedLocales;
+
+  /// Told about every route the app's navigator opens and closes, for
+  /// instance to count screens.
+  final List<NavigatorObserver> navigatorObservers;
 
   static var _fontLicenseRegistered = false;
 
@@ -49,10 +59,12 @@ class UiKitApp extends StatelessWidget {
     registerFontLicense();
     return material.MaterialApp(
       title: title,
+      onGenerateTitle: onGenerateTitle,
       debugShowCheckedModeBanner: false,
       theme: materialThemeFor(theme),
       localizationsDelegates: localizationsDelegates,
       supportedLocales: supportedLocales,
+      navigatorObservers: navigatorObservers,
       builder: (context, child) => UiKitTheme(data: theme, child: child!),
       home: home,
     );

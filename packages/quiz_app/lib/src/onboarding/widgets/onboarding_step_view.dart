@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_kit/flutter_kit.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../onboarding_content.dart';
@@ -14,10 +15,14 @@ class OnboardingStepView extends StatelessWidget {
     super.key,
     required this.step,
     required this.illustrationSpace,
+    this.child,
   });
 
   final OnboardingStep step;
   final double illustrationSpace;
+
+  /// Shown below the body, such as the choices of a setting.
+  final Widget? child;
 
   /// Keeps the title and body to a similar measure. A body that runs the full
   /// width of the screen looks unbalanced under a shorter title.
@@ -50,22 +55,25 @@ class OnboardingStepView extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: AppSpacing.space12),
-                    Text.rich(
-                      TextSpan(
-                        children: emphasizedSpans(
-                          step.body,
-                          step.emphasized,
-                          emphasisStyle: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            color: theme.colors.onSurface,
-                          ),
+                    MarkdownBody(
+                      key: const ValueKey('onboarding-step-body'),
+                      data: step.body,
+                      styleSheet: MarkdownStyleSheet(
+                        p: theme.typography.bodyLarge.copyWith(
+                          color: theme.colors.onSurfaceMuted,
+                        ),
+                        pPadding: EdgeInsets.zero,
+                        // Merged onto `p`, so it only sets what changes.
+                        strong: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          color: theme.colors.onSurface,
                         ),
                       ),
-                      key: const ValueKey('onboarding-step-body'),
-                      style: theme.typography.bodyLarge.copyWith(
-                        color: theme.colors.onSurfaceMuted,
-                      ),
                     ),
+                    if (child case final child?) ...[
+                      const SizedBox(height: AppSpacing.space8),
+                      child,
+                    ],
                   ],
                 ),
               ),
@@ -75,42 +83,4 @@ class OnboardingStepView extends StatelessWidget {
       ],
     );
   }
-}
-
-/// [text] split into spans, with each part in [emphasized] in
-/// [emphasisStyle]. Parts that don't appear in [text] are ignored.
-@visibleForTesting
-List<TextSpan> emphasizedSpans(
-  String text,
-  List<String> emphasized, {
-  required TextStyle emphasisStyle,
-}) {
-  assert(
-    emphasized.every(text.contains),
-    'Every emphasized part must appear in the text.',
-  );
-  final spans = <TextSpan>[];
-  var start = 0;
-  while (start < text.length) {
-    String? match;
-    var matchStart = text.length;
-    for (final part in emphasized) {
-      if (part.isEmpty) continue;
-      final index = text.indexOf(part, start);
-      if (index >= 0 && index < matchStart) {
-        matchStart = index;
-        match = part;
-      }
-    }
-    if (match == null) {
-      spans.add(TextSpan(text: text.substring(start)));
-      break;
-    }
-    if (matchStart > start) {
-      spans.add(TextSpan(text: text.substring(start, matchStart)));
-    }
-    spans.add(TextSpan(text: match, style: emphasisStyle));
-    start = matchStart + match.length;
-  }
-  return spans;
 }

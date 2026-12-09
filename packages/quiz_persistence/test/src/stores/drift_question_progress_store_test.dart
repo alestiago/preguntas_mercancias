@@ -297,16 +297,17 @@ void main() {
         int id = 1,
         int currentPosition = 0,
         QuestionOption? firstSelection,
+        ExamResultSettings settings = const ExamResultSettings(
+          presetName: 'Repaso rápido',
+          questionCount: 2,
+          feedback: ImmediateExamFeedback(),
+          searchText: 'frenos',
+        ),
       }) {
         return ExamAttemptRecord(
           id: id,
           examId: 'quick',
-          settings: const ExamResultSettings(
-            presetName: 'Repaso rápido',
-            questionCount: 2,
-            feedback: ImmediateExamFeedback(),
-            searchText: 'frenos',
-          ),
+          settings: settings,
           // Whole seconds: Drift stores times in seconds.
           startedAt: DateTime(2026, 12, 3, 9),
           updatedAt: DateTime(2026, 12, 3, 9, 5),
@@ -355,6 +356,26 @@ void main() {
         expect((await store.watchAnswerHistory(limit: 10).first).items, [
           answer(),
         ]);
+      });
+
+      test('saves the scoring and draw it follows', () async {
+        final saved = attempt(
+          settings: const ExamResultSettings(
+            presetName: 'Fallos',
+            questionCount: 2,
+            feedback: EndOfExamFeedback(),
+            scoring: PointsExamScoring(
+              correctPoints: 2,
+              incorrectPoints: -0.5,
+              unansweredPoints: -0.25,
+            ),
+            draw: MistakesFirstExamDraw(),
+          ),
+        );
+
+        await store.recordAnswer(answer(), examAttempt: saved);
+
+        expect((await store.loadExamAttempt())!.settings, saved.settings);
       });
 
       test('saving replaces the attempt and any other of the bank', () async {
@@ -516,6 +537,25 @@ void main() {
             (await store.watchExamResults(limit: 10).first).items.single;
         expect(saved.settings, settings);
         expect(saved.settings.isOfficialExam, isFalse);
+      });
+
+      test('keeps its scoring and draw, and scores with them', () async {
+        const settings = ExamResultSettings(
+          presetName: 'Con penalización',
+          questionCount: 3,
+          feedback: EndOfExamFeedback(),
+          scoring: PointsExamScoring(correctPoints: 1, incorrectPoints: -0.33),
+          draw: UnansweredFirstExamDraw(),
+        );
+        await store.recordExamResult(
+          result(settings: settings),
+          questions: questions,
+        );
+
+        final saved =
+            (await store.watchExamResults(limit: 10).first).items.single;
+        expect(saved.settings, settings);
+        expect((saved.points, saved.maxPoints), (0.67, 3.0));
       });
 
       test('lists results newest finished first, bounded', () async {

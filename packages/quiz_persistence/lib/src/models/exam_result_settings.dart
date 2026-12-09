@@ -11,11 +11,18 @@ final class ExamResultSettings extends Equatable {
     required this.feedback,
     this.presetName,
     this.searchText,
+    this.scoring = const PointsExamScoring(),
+    this.draw = const BalancedBySectionExamDraw(),
   });
 
   /// The settings of the bank's own [exam], drawn from the whole bank.
   ExamResultSettings.officialExam(ExamSpecification exam)
-    : this(questionCount: exam.questionCount, feedback: exam.feedback);
+    : this(
+        questionCount: exam.questionCount,
+        feedback: exam.feedback,
+        scoring: exam.scoring,
+        draw: exam.draw,
+      );
 
   /// The preset's name, or null for the bank's own exam.
   final String? presetName;
@@ -29,10 +36,24 @@ final class ExamResultSettings extends Equatable {
   /// they were drawn from the whole bank.
   final String? searchText;
 
+  /// How its answers became a score. The result's points come from it and
+  /// its counts.
+  final ExamScoring scoring;
+
+  /// Which questions it favored when they were drawn.
+  final ExamDraw draw;
+
   /// Whether the exam was the bank's own, drawn from the whole bank. Only
   /// these scores are comparable with each other.
   bool get isOfficialExam => presetName == null && searchText == null;
 
   @override
-  List<Object?> get props => [presetName, questionCount, feedback, searchText];
+  List<Object?> get props => [
+    presetName,
+    questionCount,
+    feedback,
+    searchText,
+    scoring,
+    draw,
+  ];
 }

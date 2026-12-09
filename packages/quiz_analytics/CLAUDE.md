@@ -9,6 +9,10 @@ See [README.md](README.md). Rules agents most often get wrong:
   provider's dashboards and funnels; renaming one splits its history in two.
   Never change them after a release. `analytics_event_test.dart` pins them:
   add every new event there.
+- **Screen ids are too.** Every screen counted is an `AnalyticsScreen`
+  (`analytics_screen.dart`), with an `id` pinned by `analytics_screen_test.dart`.
+  A new page needs a new screen there; dialogs and sheets are events, not
+  screens.
 - **Change events by adding, not renaming.** Events already sent keep their old
   shape in the provider, and old app versions (offline, not updated) keep
   sending it for months. Adding a property or ceasing to send one is safe. To

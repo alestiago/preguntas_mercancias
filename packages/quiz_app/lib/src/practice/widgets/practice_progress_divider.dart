@@ -66,11 +66,11 @@ class _PracticeProgressSegment extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final resultColors = UiKitTheme.of(context).colors;
-    final localizations = AppLocalizations.of(context);
-    final semanticsLabel = localizations.questionProgressStatus(
+    final l10n = AppLocalizations.of(context);
+    final semanticsLabel = l10n.questionProgressStatus(
       questionNumber,
       questionCount,
-      status.localizedLabel(localizations, showsResult: showsResult),
+      status.localizedLabel(l10n, showsResult: showsResult),
     );
 
     if (isCurrent) {

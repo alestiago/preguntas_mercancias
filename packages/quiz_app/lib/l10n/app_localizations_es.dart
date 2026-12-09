@@ -390,6 +390,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get onboardingStart => 'Empezar a practicar';
 
   @override
+  String get onboardingAnswerShuffleTitle => '¿Mezclamos las respuestas?';
+
+  @override
+  String get onboardingAnswerShuffleBody =>
+      'Así aprendes la respuesta, no su posición. Puedes cambiarlo en Ajustes.';
+
+  @override
+  String get onboardingAnswerShuffleSwitch => 'Mezclar las respuestas';
+
+  @override
+  String get onboardingAnswerShuffleRecommended => 'Recomendado';
+
+  @override
   String onboardingPageIndicatorSemantics(int current, int total) {
     return 'Página $current de $total';
   }
@@ -673,4 +686,106 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get glossaryMatchedAlias => 'También: ';
+
+  @override
+  String get studyTipKindTrick => 'Truco';
+
+  @override
+  String get studyTipKindMyth => 'Mito';
+
+  @override
+  String get studyTipKindFact => 'Dato';
+
+  @override
+  String get studyTipDismiss => 'Entendido';
+
+  @override
+  String examScoreMaxPoints(String maxPoints) {
+    return 'de $maxPoints puntos';
+  }
+
+  @override
+  String examScoreDetails(int scorePercentage, String duration) {
+    return '$scorePercentage% · Tiempo empleado: $duration';
+  }
+
+  @override
+  String get examScoreCorrectCount => 'Aciertos';
+
+  @override
+  String get examScoreIncorrectCount => 'Fallos';
+
+  @override
+  String get examScoreUnansweredCount => 'En blanco';
+
+  @override
+  String get examResultSettingsTitle => 'Ajustes del simulacro';
+
+  @override
+  String examResultSettingsPresetNote(String date, String time) {
+    return 'Así estaba la plantilla cuando hiciste este simulacro, el $date a las $time. Si la cambias, esto no cambia.';
+  }
+
+  @override
+  String examResultSettingsOfficialNote(String date, String time) {
+    return 'Así era el examen oficial cuando hiciste este simulacro, el $date a las $time.';
+  }
+
+  @override
+  String get examSettingsFeedbackTitle => 'Corrección';
+
+  @override
+  String get examSettingsFeedbackImmediate => 'En cada pregunta';
+
+  @override
+  String get examSettingsFeedbackEndOfExam => 'Al final';
+
+  @override
+  String get examResultSettingsFeedbackImmediateDescription =>
+      'Viste si acertabas al responder cada pregunta.';
+
+  @override
+  String get examResultSettingsFeedbackEndOfExamDescription =>
+      'Viste los aciertos al terminar, como en el examen.';
+
+  @override
+  String get examSettingsDrawTitle => 'Qué preguntas salen';
+
+  @override
+  String get examSettingsDrawBalanced => 'Todas';
+
+  @override
+  String get examSettingsDrawUnansweredFirst => 'Sin responder';
+
+  @override
+  String get examSettingsDrawMistakesFirst => 'Fallos';
+
+  @override
+  String get examResultSettingsDrawBalancedDescription =>
+      'Al azar y repartidas por temas, como en el examen.';
+
+  @override
+  String get examResultSettingsDrawUnansweredFirstDescription =>
+      'Primero las que aún no habías respondido.';
+
+  @override
+  String get examResultSettingsDrawMistakesFirstDescription =>
+      'Primero las que habías fallado y aún no habías vuelto a acertar.';
+
+  @override
+  String examResultSettingsSearch(String searchText) {
+    return 'Solo entre las preguntas de tu búsqueda «$searchText».';
+  }
+
+  @override
+  String get examSettingsScoringTitle => 'Puntuación';
+
+  @override
+  String get examSettingsScoringCorrect => 'Acierto';
+
+  @override
+  String get examSettingsScoringIncorrect => 'Fallo';
+
+  @override
+  String get examSettingsScoringUnanswered => 'En blanco';
 }

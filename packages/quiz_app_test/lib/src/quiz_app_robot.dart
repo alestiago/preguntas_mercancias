@@ -12,11 +12,35 @@ final class QuizAppRobot {
 
   final WidgetTester tester;
 
-  Future<void> finishOnboarding() async {
+  /// Goes through every onboarding page and starts. On the last page, it
+  /// picks [answerShuffleEnabled] when given, and otherwise leaves the
+  /// answer-shuffle choice as it is.
+  Future<void> finishOnboarding({bool? answerShuffleEnabled}) async {
+    await goToLastOnboardingPage();
+    if (answerShuffleEnabled != null) {
+      await setOnboardingAnswerShuffle(enabled: answerShuffleEnabled);
+    }
+    await _tapKey('onboarding-start-button');
+  }
+
+  /// Taps next until the last onboarding page, the answer-shuffle choice.
+  Future<void> goToLastOnboardingPage() async {
     while (_exists('onboarding-next-button')) {
       await _tapKey('onboarding-next-button');
     }
-    await _tapKey('onboarding-start-button');
+  }
+
+  /// On the last onboarding page, turns answer shuffling on or off.
+  Future<void> setOnboardingAnswerShuffle({required bool enabled}) async {
+    final row = find.byKey(const ValueKey('onboarding-answer-shuffle-switch'));
+    final value = tester
+        .widget<AppSwitch>(
+          find.descendant(of: row, matching: find.byType(AppSwitch)),
+        )
+        .value;
+    if (value != enabled) {
+      await _tap(row);
+    }
   }
 
   Future<void> skipOnboarding() => _tapKey('onboarding-skip-button');

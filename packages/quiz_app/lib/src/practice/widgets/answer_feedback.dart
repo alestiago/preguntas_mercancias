@@ -24,7 +24,7 @@ class AnswerVerdictBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final localizations = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context);
     final colors = UiKitTheme.of(context).colors;
     final isCorrect = question.isCorrect(selectedOption);
     final correctOptionCode = answerPresentation
@@ -32,15 +32,12 @@ class AnswerVerdictBanner extends StatelessWidget {
         .code;
     final semanticLabel = [
       if (isCorrect)
-        localizations.correctAnswerFeedbackTitle
+        l10n.correctAnswerFeedbackTitle
       else
-        localizations.incorrectAnswerFeedbackTitle,
-      localizations.correctAnswer(
-        correctOptionCode,
-        question.correctAnswer.text,
-      ),
+        l10n.incorrectAnswerFeedbackTitle,
+      l10n.correctAnswer(correctOptionCode, question.correctAnswer.text),
       if (question.reference case final reference?)
-        localizations.questionReference(reference),
+        l10n.questionReference(reference),
     ].join('. ');
 
     return AppBanner(
@@ -55,8 +52,8 @@ class AnswerVerdictBanner extends StatelessWidget {
       ),
       child: Text(
         isCorrect
-            ? localizations.correctAnswerFeedbackTitle
-            : localizations.incorrectAnswerVerdict(correctOptionCode),
+            ? l10n.correctAnswerFeedbackTitle
+            : l10n.incorrectAnswerVerdict(correctOptionCode),
       ),
     );
   }

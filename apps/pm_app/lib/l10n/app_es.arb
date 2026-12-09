@@ -1,0 +1,180 @@
+{
+  "@@locale": "es",
+  "appTitle": "Preguntas Mercancias",
+  "@appTitle": {
+    "description": "The name of the app, shown by the system and on home."
+  },
+  "onboardingQuestionsTitle": "Aumenta tus opciones de aprobar",
+  "onboardingQuestionsBody": "Prepara el examen de mercancías con las 4000+ preguntas oficiales del **Ministerio de Transportes**.",
+  "@onboardingQuestionsBody": {
+    "description": "Markdown. The count is rounded down so it stays true across bank editions."
+  },
+  "onboardingNoAdsTitle": "Sin anuncios",
+  "onboardingNoAdsBody": "Nada interrumpe tu estudio. Sin registro y sin conexión: tus datos se quedan en tu móvil.",
+  "@onboardingNoAdsBody": {
+    "description": "Markdown."
+  },
+  "onboardingExamTitle": "Llega al examen con confianza",
+  "onboardingExamBody": "Haz simulacros de {questionCount} preguntas como en el examen y mira cómo sube tu nota.",
+  "@onboardingExamBody": {
+    "description": "Markdown.",
+    "placeholders": {
+      "questionCount": {
+        "type": "int"
+      }
+    }
+  },
+  "studyTipAllCorrectOptionTitle": "«Todas son correctas» suele ser la buena",
+  "studyTipAllCorrectOptionBody": "Cuando aparece entre las opciones, es la respuesta correcta **casi 2 de cada 3 veces**. Si dudas entre ella y otra, apuesta por ella.",
+  "@studyTipAllCorrectOptionBody": {
+    "description": "Markdown."
+  },
+  "studyTipAllCorrectOptionEvidence": "Correcta en el 64 % de las 401 preguntas oficiales que la tienen.",
+  "@studyTipAllCorrectOptionEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipNoneCorrectOptionTitle": "Desconfía de «Ninguna es correcta»",
+  "studyTipNoneCorrectOptionBody": "Solo es la respuesta correcta **1 de cada 9 veces**. Antes de marcarla, asegúrate de que fallan de verdad las otras tres.",
+  "@studyTipNoneCorrectOptionBody": {
+    "description": "Markdown."
+  },
+  "studyTipNoneCorrectOptionEvidence": "Correcta en el 11 % de las 119 preguntas oficiales que la tienen.",
+  "@studyTipNoneCorrectOptionEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipCombinedOptionTitle": "«A y B son correctas» acierta más de la mitad",
+  "studyTipCombinedOptionBody": "Las opciones que juntan dos respuestas son la correcta **más de la mitad de las veces**. Si las dos que nombra te parecen ciertas, márcala.",
+  "@studyTipCombinedOptionBody": {
+    "description": "Markdown."
+  },
+  "studyTipCombinedOptionEvidence": "Correcta en el 55 % de las 248 preguntas oficiales que la tienen.",
+  "@studyTipCombinedOptionEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipAbsoluteWordsTitle": "Cuidado con «solo» y «únicamente»",
+  "studyTipAbsoluteWordsBody": "Las respuestas con **solo**, **únicamente**, **exclusivamente**, **siempre** o **nunca** rara vez son las correctas. Las normas suelen tener excepciones.",
+  "@studyTipAbsoluteWordsBody": {
+    "description": "Markdown."
+  },
+  "studyTipAbsoluteWordsEvidence": "«Solo» está en la correcta en el 6 % de 770 respuestas y «siempre» en el 14 % de 490, frente al 25 % por azar.",
+  "@studyTipAbsoluteWordsEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipLongestAnswerTitle": "La respuesta más larga acierta algo más",
+  "studyTipLongestAnswerBody": "Si no tienes ni idea, la opción más larga es la correcta **algo más a menudo**: 3 de cada 10 veces, frente a 1 de cada 4 por azar. Es una pista débil: úsala solo como último recurso.",
+  "@studyTipLongestAnswerBody": {
+    "description": "Markdown."
+  },
+  "studyTipLongestAnswerEvidence": "Correcta en el 30 % de 2.648 preguntas, frente al 25 % por azar.",
+  "@studyTipLongestAnswerEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipRecurringOptionsTitle": "Las opciones que se repiten suelen ser trampa",
+  "studyTipRecurringOptionsBody": "Algunas preguntas aparecen varias veces con opciones distintas. Si una opción ya te salió en otra versión de la misma pregunta, **probablemente sea incorrecta**. La que solo aparece una vez es la correcta mucho más a menudo.",
+  "@studyTipRecurringOptionsBody": {
+    "description": "Markdown."
+  },
+  "studyTipRecurringOptionsEvidence": "En 109 grupos de preguntas repetidas, las opciones que se repiten son correctas el 19 % de las veces y las que no, el 42 %.",
+  "@studyTipRecurringOptionsEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipTrapFiguresTitle": "50 %, 24 horas y 10 %: cifras trampa",
+  "studyTipTrapFiguresBody": "Estas cifras aparecen en las respuestas incorrectas mucho más de lo esperable. Si dudas y una opción dice **50 %**, **24 horas** o **10 %**, sospecha de ella.",
+  "@studyTipTrapFiguresBody": {
+    "description": "Markdown."
+  },
+  "studyTipTrapFiguresEvidence": "«50 %» está en 50 respuestas incorrectas y en 5 correctas; «24 horas», en 33 y 5; «10 %», en 32 y 6.",
+  "@studyTipTrapFiguresEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipTwinQuestionsTitle": "Preguntas gemelas: lee el detalle",
+  "studyTipTwinQuestionsBody": "Hay preguntas casi idénticas, con las mismas cuatro opciones, en las que cambia **un solo dato**: el tipo de vehículo, su antigüedad o el permiso. Si cambia el dato, cambia la respuesta.",
+  "@studyTipTwinQuestionsBody": {
+    "description": "Markdown."
+  },
+  "studyTipTwinQuestionsEvidence": "28 parejas en el banco, como la frecuencia de la ITV según el vehículo.",
+  "@studyTipTwinQuestionsEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipKeyFiguresTitle": "Cifras que el examen repite",
+  "studyTipKeyFiguresBody": "- **2,5 t**: por debajo, ni tacógrafo ni licencia comunitaria.\n- **750 kg**: el límite del remolque ligero.\n- **400 €**: la factura simplificada y la multa máxima por una infracción leve.\n- **9 h**: la jornada ordinaria máxima y el descanso diario reducido.\n- **21 %**: el IVA del transporte de mercancías.",
+  "@studyTipKeyFiguresBody": {
+    "description": "Markdown."
+  },
+  "studyTipKeyFiguresEvidence": "Las cantidades que más se repiten en las respuestas correctas de las 4.475 preguntas oficiales.",
+  "@studyTipKeyFiguresEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipKeyLawsTitle": "Seis normas, un cuarto del banco",
+  "studyTipKeyLawsBody": "Una de cada cuatro preguntas se basa en una de estas: la **Ley 15/2009** del contrato de transporte, la **LOTT** y su reglamento, el **ROTT**, la **Ley de Sociedades de Capital**, el **Plan General de Contabilidad** y el **Código de Comercio**.",
+  "@studyTipKeyLawsBody": {
+    "description": "Markdown."
+  },
+  "studyTipKeyLawsEvidence": "Según la norma que cita cada una de las 4.475 preguntas oficiales.",
+  "@studyTipKeyLawsEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipBiggestSectionTitle": "Gestión comercial y financiera: 1 de cada 4",
+  "studyTipBiggestSectionBody": "Es el bloque con más preguntas del banco, **un 25 %**. Tiene más que derecho civil y derecho fiscal juntos.",
+  "@studyTipBiggestSectionBody": {
+    "description": "Markdown."
+  },
+  "studyTipBiggestSectionEvidence": "1.118 de las 4.475 preguntas oficiales.",
+  "@studyTipBiggestSectionEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipMiddleValuesTitle": "Las cifras del medio no son más probables",
+  "studyTipMiddleValuesBody": "Se dice que, cuando las cuatro opciones son cifras, la correcta suele estar en medio. En este banco **no es así**: acierta casi igual que al azar. Mejor apréndete la cifra.",
+  "@studyTipMiddleValuesBody": {
+    "description": "Markdown."
+  },
+  "studyTipMiddleValuesEvidence": "Correcta en el 57 % de 121 preguntas, frente al 50 % por azar: la diferencia no es significativa.",
+  "@studyTipMiddleValuesEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipShortestAnswerTitle": "La respuesta más corta no dice nada",
+  "studyTipShortestAnswerBody": "No es la correcta **ni más ni menos** que las demás. Su longitud no te ayuda a decidir.",
+  "@studyTipShortestAnswerBody": {
+    "description": "Markdown."
+  },
+  "studyTipShortestAnswerEvidence": "Correcta en el 23 % de 2.256 preguntas, frente al 25 % por azar.",
+  "@studyTipShortestAnswerEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipHedgeWordsTitle": "«Puede» o «salvo» no delatan la correcta",
+  "studyTipHedgeWordsBody": "Se dice que las respuestas matizadas suelen ser ciertas. Aquí **aciertan como cualquier otra**.",
+  "@studyTipHedgeWordsBody": {
+    "description": "Markdown."
+  },
+  "studyTipHedgeWordsEvidence": "Correctas el 27 % de 976 respuestas, frente al 25 % por azar.",
+  "@studyTipHedgeWordsEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipSimilarOptionsTitle": "Dos opciones casi iguales no esconden la buena",
+  "studyTipSimilarOptionsBody": "Cuando dos opciones se diferencian en una o dos palabras, la correcta **no está entre ellas** más que por azar.",
+  "@studyTipSimilarOptionsBody": {
+    "description": "Markdown."
+  },
+  "studyTipSimilarOptionsEvidence": "Una de las dos es correcta en el 47 % de 463 preguntas, frente al 50 % por azar.",
+  "@studyTipSimilarOptionsEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipAnswerLetterTitle": "Ninguna letra acierta más",
+  "studyTipAnswerLetterBody": "En el examen, la **A**, la **B**, la **C** y la **D** son la respuesta correcta casi por igual. No elijas por la letra.",
+  "@studyTipAnswerLetterBody": {
+    "description": "Markdown."
+  },
+  "studyTipAnswerLetterEvidence": "Cada letra es la correcta entre el 24 % y el 26 % de las 4.475 preguntas oficiales.",
+  "@studyTipAnswerLetterEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  },
+  "studyTipPromptWordsTitle": "Repetir palabras del enunciado no la delata",
+  "studyTipPromptWordsBody": "La opción que repite más palabras de la pregunta **no acierta más** que las demás.",
+  "@studyTipPromptWordsBody": {
+    "description": "Markdown."
+  },
+  "studyTipPromptWordsEvidence": "Correcta en el 24 % de 1.158 preguntas, frente al 25 % por azar.",
+  "@studyTipPromptWordsEvidence": {
+    "description": "Markdown. What the tip rests on: keep the figures in step with the bank's analysis report."
+  }
+}
