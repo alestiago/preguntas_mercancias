@@ -8,7 +8,8 @@ import 'question_fixtures.dart';
 /// wrongly, and the rest left unanswered.
 ///
 /// Its id is [startedAt] in microseconds since epoch, like the app's. Without
-/// [settings], it was the bank's own exam, with results at the end.
+/// [settings], it was the bank's own exam, with results at the end. Its score
+/// follows the scoring of its settings.
 Future<ExamResultRecord> saveExamResult(
   QuestionProgressStore store, {
   required List<Question> questions,
@@ -32,22 +33,28 @@ Future<ExamResultRecord> saveExamResult(
   ];
   final correctCount = records.where((record) => record.isCorrect).length;
   final unansweredCount = records.where((record) => !record.isAnswered).length;
+  final incorrectCount = records.length - correctCount - unansweredCount;
+  final resultSettings =
+      settings ??
+      ExamResultSettings(
+        questionCount: questions.length,
+        feedback: const EndOfExamFeedback(),
+      );
   final result = ExamResultRecord(
     id: startedAt.microsecondsSinceEpoch,
     examId: examId,
-    settings:
-        settings ??
-        ExamResultSettings(
-          questionCount: questions.length,
-          feedback: const EndOfExamFeedback(),
-        ),
+    settings: resultSettings,
     startedAt: startedAt,
     finishedAt: startedAt.add(elapsedTime),
     elapsedTime: elapsedTime,
     correctCount: correctCount,
-    incorrectCount: records.length - correctCount - unansweredCount,
+    incorrectCount: incorrectCount,
     unansweredCount: unansweredCount,
-    scoreRatio: records.isEmpty ? 0 : correctCount / records.length,
+    scoreRatio: resultSettings.scoring.scoreRatio(
+      correctCount: correctCount,
+      incorrectCount: incorrectCount,
+      unansweredCount: unansweredCount,
+    ),
   );
   await store.recordExamResult(result, questions: records);
   return result;

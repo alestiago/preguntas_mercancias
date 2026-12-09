@@ -365,7 +365,7 @@
   "simulacroSetupNotEnoughQuestions": "No hay suficientes preguntas",
   "simulacroSectionTitle": "Simulacros",
   "examPresetsTitle": "Plantillas de simulacro",
-  "examPresetsSubtitle": "Elige cuántas preguntas tiene cada simulacro y cuándo ves si aciertas.",
+  "examPresetsSubtitle": "Elige cuántas preguntas tiene cada simulacro, cuándo ves si aciertas, qué preguntas salen y cuánto puntúa cada respuesta.",
   "examPresetsNew": "Nueva plantilla",
   "examPresetsRestoreDefaults": "Restaurar predeterminadas",
   "examPresetsRestoreConfirmationTitle": "¿Restaurar las plantillas predeterminadas?",
@@ -389,6 +389,16 @@
   "examPresetImmediateFeedbackTitle": "Ver si aciertas en cada pregunta",
   "examPresetImmediateFeedbackSubtitle": "Si no, lo ves al final, como en el examen.",
   "examPresetSave": "Guardar",
+  "examPresetDrawBalancedDescription": "Al azar entre todo el banco, repartidas por temas, como en el examen.",
+  "examPresetDrawUnansweredFirstDescription": "Primero las que aún no has respondido. Si no hay bastantes, se completa con otras.",
+  "examPresetDrawMistakesFirstDescription": "Primero las que fallaste y aún no has vuelto a acertar. Si no hay bastantes, se completa con otras.",
+  "examPresetResetToOfficial": "Como el examen oficial",
+  "@examPresetResetToOfficial": {
+    "description": "Brings every rule of the preset back to the official exam's, keeping its name."
+  },
+  "examPresetScoringDone": "Listo",
+  "examPresetPointsDecrease": "Menos",
+  "examPresetPointsIncrease": "Más",
   "examPresetDelete": "Borrar plantilla",
   "examPresetDeleteConfirm": "Borrar",
   "examPresetDeleteConfirmationTitle": "¿Borrar «{name}»?",
@@ -517,10 +527,80 @@
       "duration": {"type": "String"}
     }
   },
+  "examScoreResultPoints": "{points} de {maxPoints} puntos ({scorePercentage}%)",
+  "@examScoreResultPoints": {
+    "description": "The score of a saved simulacro whose preset scores in points. The points come formatted.",
+    "placeholders": {
+      "points": {"type": "String"},
+      "maxPoints": {"type": "String"},
+      "scorePercentage": {"type": "int"}
+    }
+  },
+  "examScoringCorrectShort": "acierto {points}",
+  "@examScoringCorrectShort": {
+    "placeholders": {
+      "points": {"type": "String"}
+    }
+  },
+  "examScoringIncorrectShort": "fallo {points}",
+  "@examScoringIncorrectShort": {
+    "placeholders": {
+      "points": {"type": "String"}
+    }
+  },
+  "examScoringUnansweredShort": "en blanco {points}",
+  "@examScoringUnansweredShort": {
+    "placeholders": {
+      "points": {"type": "String"}
+    }
+  },
+  "examDrawUnansweredFirstShort": "primero sin responder",
+  "examDrawMistakesFirstShort": "primero tus fallos",
+  "scorePillPoints": "{points} puntos",
+  "@scorePillPoints": {
+    "description": "The score of a simulacro in progress whose preset scores in points. The points come formatted.",
+    "placeholders": {
+      "points": {"type": "String"}
+    }
+  },
+  "scorePointsSemantics": "{points} puntos en {answeredCount, plural, =1{1 respuesta} other{{answeredCount} respuestas}}",
+  "@scorePointsSemantics": {
+    "placeholders": {
+      "points": {"type": "String"},
+      "answeredCount": {"type": "int"}
+    }
+  },
+  "answerPointsSemantics": "{points} puntos",
+  "@answerPointsSemantics": {
+    "description": "What an answer added or took away, such as «−0,25 puntos».",
+    "placeholders": {
+      "points": {"type": "String"}
+    }
+  },
+  "examPenaltyIncorrect": "Cada fallo resta {incorrectPoints}. En blanco no resta.",
+  "@examPenaltyIncorrect": {
+    "placeholders": {
+      "incorrectPoints": {"type": "String"}
+    }
+  },
+  "examPenaltyUnanswered": "Cada pregunta en blanco resta {unansweredPoints}. Los fallos no restan.",
+  "@examPenaltyUnanswered": {
+    "placeholders": {
+      "unansweredPoints": {"type": "String"}
+    }
+  },
+  "examPenaltyBoth": "Cada fallo resta {incorrectPoints} y cada pregunta en blanco, {unansweredPoints}.",
+  "@examPenaltyBoth": {
+    "placeholders": {
+      "incorrectPoints": {"type": "String"},
+      "unansweredPoints": {"type": "String"}
+    }
+  },
   "examScoreCorrectCount": "Aciertos",
   "examScoreIncorrectCount": "Fallos",
   "examScoreUnansweredCount": "En blanco",
   "examResultSettingsTitle": "Ajustes del simulacro",
+  "examResultSettingsOpen": "Ajustes de este simulacro",
   "examResultSettingsPresetNote": "Así estaba la plantilla cuando hiciste este simulacro, el {date} a las {time}. Si la cambias, esto no cambia.",
   "@examResultSettingsPresetNote": {
     "placeholders": {

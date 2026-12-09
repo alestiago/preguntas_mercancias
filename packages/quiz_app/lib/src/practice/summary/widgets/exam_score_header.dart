@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../../l10n/app_localizations.dart';
@@ -11,17 +10,11 @@ import '../practice_summary.dart';
 /// could, and what its correct, incorrect and unanswered questions added or
 /// took away.
 class ExamScoreHeader extends StatelessWidget {
-  const ExamScoreHeader({
-    super.key,
-    required this.summary,
-    required this.scoring,
-  });
+  const ExamScoreHeader({super.key, required this.summary});
 
+  /// The result, scored with the copy of the rules kept with it, so a later
+  /// change to the preset doesn't change it (ADR 0008).
   final PracticeSummary summary;
-
-  /// How the answers of [summary] became points: the copy kept with the
-  /// result, so a later change to the preset doesn't change it (ADR 0008).
-  final ExamScoring scoring;
 
   @override
   Widget build(BuildContext context) {
@@ -31,12 +24,9 @@ class ExamScoreHeader extends StatelessWidget {
     final correctCount = summary.correctQuestionCount;
     final incorrectCount = summary.incorrectQuestionCount;
     final unansweredCount = summary.unansweredQuestionCount;
-    final points = scoring.points(
-      correctCount: correctCount,
-      incorrectCount: incorrectCount,
-      unansweredCount: unansweredCount,
-    );
-    final maxPoints = scoring.maxPoints(summary.totalQuestionCount);
+    final scoring = summary.scoring;
+    final points = summary.points;
+    final maxPoints = summary.maxPoints;
     final titleStyle = theme.typography.title.copyWith(
       color: colors.onSurface,
       fontFeatures: const [FontFeature.tabularFigures()],

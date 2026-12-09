@@ -3,6 +3,7 @@ import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../shared/exam_points_format.dart';
 import '../../shared/exam_settings.dart';
 import '../../shared/format_elapsed_time.dart';
 import '../../shared/widgets/load_more_button.dart';
@@ -143,12 +144,11 @@ class ExamHistoryTile extends StatelessWidget {
         ' · ${formatElapsedTime(result.elapsedTime)}',
       ),
       trailing: Text(
-        '${result.correctCount}/${result.questionCount}',
-        semanticsLabel: l10n.scorePill(
-          result.correctCount,
-          result.questionCount,
-          percentage,
-        ),
+        scoresInPoints(result.settings.scoring)
+            ? '${ExamPointsFormat.total(l10n, result.points)}/'
+                  '${ExamPointsFormat.total(l10n, result.maxPoints)}'
+            : '${result.correctCount}/${result.questionCount}',
+        semanticsLabel: describeExamResultScore(l10n, result),
       ),
     );
   }

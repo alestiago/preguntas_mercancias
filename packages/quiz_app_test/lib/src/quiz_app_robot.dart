@@ -125,21 +125,22 @@ final class QuizAppRobot {
     bool? immediateFeedback,
   }) async {
     if (name != null) {
-      await tester.enterText(
-        find.byKey(const ValueKey('exam-preset-name-field')),
-        name,
-      );
+      final field = find.byKey(const ValueKey('exam-preset-name-field'));
+      await _showAboveInEditor(field);
+      await tester.enterText(field, name);
     }
     if (questionCount != null) {
-      await tester.enterText(
-        find.byKey(const ValueKey('exam-preset-question-count-field')),
-        '$questionCount',
+      final field = find.byKey(
+        const ValueKey('exam-preset-question-count-field'),
       );
+      await _showAboveInEditor(field);
+      await tester.enterText(field, '$questionCount');
     }
     if (immediateFeedback != null) {
       final feedbackSwitch = find.byKey(
         const ValueKey('exam-preset-feedback-switch'),
       );
+      await _showAboveInEditor(feedbackSwitch);
       final feedbackValue = tester
           .widget<AppSwitch>(
             find.descendant(
@@ -153,7 +154,57 @@ final class QuizAppRobot {
       }
     }
     await tester.pumpAndSettle();
-    await _tapKey('exam-preset-save-button');
+    await _tapInEditor(const ValueKey('exam-preset-save-button'));
+  }
+
+  /// In the open preset editor, chooses which questions come out, by the
+  /// label of its segment, such as "Fallos".
+  Future<void> choosePresetDraw(String label) => _tapInEditor(
+    find.descendant(
+      of: find.byKey(const ValueKey('exam-preset-draw-control')),
+      matching: find.text(label),
+    ),
+  );
+
+  /// In the open preset editor, opens the points sheet from the box of
+  /// [field] ("correct", "incorrect" or "unanswered") and taps its stepper
+  /// [taps] times: up when positive, down when negative. Then closes it.
+  Future<void> changePresetPoints(String field, int taps) async {
+    await _tapInEditor(ValueKey('exam-preset-$field-points'));
+    final row = find.byKey(ValueKey('exam-scoring-sheet-$field'));
+    final button = find.descendant(
+      of: row,
+      matching: find.byIcon(taps > 0 ? Icons.add : Icons.remove),
+    );
+    for (var tap = 0; tap < taps.abs(); tap += 1) {
+      await tester.tap(button);
+      await tester.pump();
+    }
+    await _tapKey('exam-scoring-sheet-done');
+  }
+
+  /// Scrolls the editor back up to [finder], when it scrolled away.
+  Future<void> _showAboveInEditor(Finder finder) async {
+    await tester.scrollUntilVisible(
+      finder,
+      -200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+  }
+
+  /// Taps [target], a key or a finder, in the editor's list, which builds
+  /// only what is on screen and holds text fields, scrollable themselves.
+  Future<void> _tapInEditor(Object target) async {
+    final finder = target is Key ? find.byKey(target) : target as Finder;
+    await tester.scrollUntilVisible(
+      finder,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(finder);
+    await tester.pumpAndSettle();
   }
 
   Future<void> openHistory() => _tapKey('answer-history-button');
@@ -261,6 +312,10 @@ final class QuizAppRobot {
   /// Opens the saved simulacro [examResultId] from the simulacros tab.
   Future<void> openExamResult(int examResultId) =>
       _tapKey('exam-history-result-$examResultId');
+
+  /// From an open simulacro result, opens the settings it followed.
+  Future<void> openExamResultSettings() =>
+      _tapKey('exam-result-settings-button');
 
   Future<void> openSettings() => _tapKey('settings-button');
 

@@ -22,6 +22,7 @@ PracticeSummary _summary(ExamScoring scoring) {
       PracticeSummaryQuestion.of(unanswered, selectedOption: null),
     ],
     elapsedTime: const Duration(minutes: 2, seconds: 5),
+    scoring: scoring,
     scoreRatio: scoring.scoreRatio(
       correctCount: 1,
       incorrectCount: 1,
@@ -32,9 +33,7 @@ PracticeSummary _summary(ExamScoring scoring) {
 
 Future<void> _pump(WidgetTester tester, ExamScoring scoring) {
   return tester.pumpLocalizedPage(
-    Scaffold(
-      body: ExamScoreHeader(summary: _summary(scoring), scoring: scoring),
-    ),
+    Scaffold(body: ExamScoreHeader(summary: _summary(scoring))),
   );
 }
 

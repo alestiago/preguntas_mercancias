@@ -566,6 +566,37 @@ void main() {
           ]);
           expect(bloc.state, isA<PracticeLoaded>());
           expect((bloc.state as PracticeLoaded).examResultSaveFailed, isFalse);
+          expect((bloc.state as PracticeLoaded).examResult, result);
+        },
+      );
+
+      blocTest<PracticeBloc, PracticeState>(
+        'scores and saves a simulacro with the rules of its preset',
+        build: () => build(
+          configuration: const PracticeSessionConfiguration.exam(
+            exam: ExamSpecification(
+              id: 'penalty',
+              questionCount: 2,
+              scoring: PointsExamScoring(unansweredPoints: -0.5),
+              draw: MistakesFirstExamDraw(),
+            ),
+            origin: ExamOrigin(presetName: 'Con penalización'),
+          ),
+        ),
+        seed: _answeredLastQuestionState,
+        act: (bloc) => bloc.add(const PracticeFinishRequested()),
+        verify: (bloc) {
+          final (result, _) = noOpProgressStore.recordedExamResults.single;
+          expect(
+            result.settings.scoring,
+            const PointsExamScoring(unansweredPoints: -0.5),
+          );
+          expect(result.settings.draw, const MistakesFirstExamDraw());
+          // One correct and one unanswered: 1 − 0.5 of 2 points.
+          expect(result.scoreRatio, 0.25);
+          final summary = (bloc.state as PracticeLoaded).summary!;
+          expect(summary.points, 0.5);
+          expect(summary.scoresInPoints, isTrue);
         },
       );
 

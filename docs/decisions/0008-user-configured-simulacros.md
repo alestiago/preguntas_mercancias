@@ -32,7 +32,8 @@ edited or deleted after a result is saved.
   equals an exam id of its bank (`QuizAppConfiguration` asserts it).
 - **A result stores a copy of its settings** (`ExamResultSettings`): the
   preset name (null for the official exam), the question count asked for, the
-  feedback, and the search text (null when drawn from the whole bank). The
+  feedback, the scoring, the draw, and the search text (null when drawn from
+  the whole bank). The
   history shows and retakes a result from that copy, never from the current
   preset. A result counts as **official** when it has neither a preset name nor
   a search text. Only official results feed the score trend, because scores of
@@ -52,7 +53,23 @@ edited or deleted after a result is saved.
   question domain's.
 - **A result's points come from its counts and the scoring it kept**, so no
   column stores them. They may be negative. `scoreRatio`, frozen as before,
-  goes from 0 to 1: a negative score counts as 0.
+  goes from 0 to 1: a negative score counts as 0. A simulacro passes with at
+  least half of its most points, which is `scoreRatio >= 0.5`.
+- **A mistake is a question whose last answer was wrong**: failed and not
+  answered correctly since (`QuestionDrawHistory`). The setup reads the
+  progress only for a draw that needs it, and draws as if nothing was
+  answered when it fails to load.
+- **Points show only when they say more than the count.** With +1, 0 and 0 a
+  result reads "24/30 (80%)" as before. Otherwise the result, the history and
+  a simulacro in progress with results show points ("28,25 de 40 puntos"),
+  each question shows what it added or took away, and a simulacro that keeps
+  its results for the end reminds what a mistake or a blank takes away.
+  Points that change nothing are left out ("+0").
+- **A result opens the settings it followed**, read-only and in the order of
+  the editor (`ExamResultSettingsPage`), from the top bar of its summary.
+- **An answer stays final.** Leaving a question blank means moving on without
+  answering; a chosen answer can't be taken back, because it is recorded in
+  the progress at once, like any other answer.
 - **One editor.** The preset editor is the same page from settings and from
   the setup screen.
 - The practice session needs no new mode: `PracticeSessionConfiguration.simulacro`
@@ -87,7 +104,9 @@ edited or deleted after a result is saved.
 - Clearing progress keeps presets: they are settings, not study data.
 - Tests: `exam_preset_test.dart` (quiz_questions), the store and migration
   tests in `quiz_persistence`, `exam_setup_page_test.dart`,
-  `exam_presets_page_test.dart` and `exam_history_list_test.dart` in
+  `exam_presets_page_test.dart`, `exam_preset_editor_page_test.dart`,
+  `exam_result_settings_page_test.dart`, `exam_history_list_test.dart`,
+  `practice_summary_page_test.dart` and `exam_settings_test.dart` in
   `quiz_app`.
 
 ## Related code
@@ -102,4 +121,9 @@ edited or deleted after a result is saved.
 - [`exam_result_record.dart`](../../packages/quiz_persistence/lib/src/models/exam_result_record.dart)
 - [`exam_setup/`](../../packages/quiz_app/lib/src/exam_setup/)
 - [`exam_presets/`](../../packages/quiz_app/lib/src/exam_presets/)
+- [`exam_settings.dart`](../../packages/quiz_app/lib/src/shared/exam_settings.dart):
+  rebuilding and describing a result's settings, `scoresInPoints`
+- [`question_draw_history.dart`](../../packages/quiz_app/lib/src/shared/question_draw_history.dart)
+- [`exam_result_settings_page.dart`](../../packages/quiz_app/lib/src/history/exam_result_settings_page.dart)
+- [`summary/`](../../packages/quiz_app/lib/src/practice/summary/)
 - [`question_search.dart`](../../packages/quiz_search/lib/src/question/question_search.dart)

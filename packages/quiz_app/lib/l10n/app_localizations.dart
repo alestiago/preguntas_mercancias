@@ -881,7 +881,7 @@ abstract class AppLocalizations {
   /// No description provided for @examPresetsSubtitle.
   ///
   /// In es, this message translates to:
-  /// **'Elige cuántas preguntas tiene cada simulacro y cuándo ves si aciertas.'**
+  /// **'Elige cuántas preguntas tiene cada simulacro, cuándo ves si aciertas, qué preguntas salen y cuánto puntúa cada respuesta.'**
   String get examPresetsSubtitle;
 
   /// No description provided for @examPresetsNew.
@@ -979,6 +979,48 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Guardar'**
   String get examPresetSave;
+
+  /// No description provided for @examPresetDrawBalancedDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Al azar entre todo el banco, repartidas por temas, como en el examen.'**
+  String get examPresetDrawBalancedDescription;
+
+  /// No description provided for @examPresetDrawUnansweredFirstDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Primero las que aún no has respondido. Si no hay bastantes, se completa con otras.'**
+  String get examPresetDrawUnansweredFirstDescription;
+
+  /// No description provided for @examPresetDrawMistakesFirstDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Primero las que fallaste y aún no has vuelto a acertar. Si no hay bastantes, se completa con otras.'**
+  String get examPresetDrawMistakesFirstDescription;
+
+  /// Brings every rule of the preset back to the official exam's, keeping its name.
+  ///
+  /// In es, this message translates to:
+  /// **'Como el examen oficial'**
+  String get examPresetResetToOfficial;
+
+  /// No description provided for @examPresetScoringDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Listo'**
+  String get examPresetScoringDone;
+
+  /// No description provided for @examPresetPointsDecrease.
+  ///
+  /// In es, this message translates to:
+  /// **'Menos'**
+  String get examPresetPointsDecrease;
+
+  /// No description provided for @examPresetPointsIncrease.
+  ///
+  /// In es, this message translates to:
+  /// **'Más'**
+  String get examPresetPointsIncrease;
 
   /// No description provided for @examPresetDelete.
   ///
@@ -1215,6 +1257,82 @@ abstract class AppLocalizations {
   /// **'{scorePercentage}% · Tiempo empleado: {duration}'**
   String examScoreDetails(int scorePercentage, String duration);
 
+  /// The score of a saved simulacro whose preset scores in points. The points come formatted.
+  ///
+  /// In es, this message translates to:
+  /// **'{points} de {maxPoints} puntos ({scorePercentage}%)'**
+  String examScoreResultPoints(
+    String points,
+    String maxPoints,
+    int scorePercentage,
+  );
+
+  /// No description provided for @examScoringCorrectShort.
+  ///
+  /// In es, this message translates to:
+  /// **'acierto {points}'**
+  String examScoringCorrectShort(String points);
+
+  /// No description provided for @examScoringIncorrectShort.
+  ///
+  /// In es, this message translates to:
+  /// **'fallo {points}'**
+  String examScoringIncorrectShort(String points);
+
+  /// No description provided for @examScoringUnansweredShort.
+  ///
+  /// In es, this message translates to:
+  /// **'en blanco {points}'**
+  String examScoringUnansweredShort(String points);
+
+  /// No description provided for @examDrawUnansweredFirstShort.
+  ///
+  /// In es, this message translates to:
+  /// **'primero sin responder'**
+  String get examDrawUnansweredFirstShort;
+
+  /// No description provided for @examDrawMistakesFirstShort.
+  ///
+  /// In es, this message translates to:
+  /// **'primero tus fallos'**
+  String get examDrawMistakesFirstShort;
+
+  /// The score of a simulacro in progress whose preset scores in points. The points come formatted.
+  ///
+  /// In es, this message translates to:
+  /// **'{points} puntos'**
+  String scorePillPoints(String points);
+
+  /// No description provided for @scorePointsSemantics.
+  ///
+  /// In es, this message translates to:
+  /// **'{points} puntos en {answeredCount, plural, =1{1 respuesta} other{{answeredCount} respuestas}}'**
+  String scorePointsSemantics(String points, int answeredCount);
+
+  /// What an answer added or took away, such as «−0,25 puntos».
+  ///
+  /// In es, this message translates to:
+  /// **'{points} puntos'**
+  String answerPointsSemantics(String points);
+
+  /// No description provided for @examPenaltyIncorrect.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada fallo resta {incorrectPoints}. En blanco no resta.'**
+  String examPenaltyIncorrect(String incorrectPoints);
+
+  /// No description provided for @examPenaltyUnanswered.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada pregunta en blanco resta {unansweredPoints}. Los fallos no restan.'**
+  String examPenaltyUnanswered(String unansweredPoints);
+
+  /// No description provided for @examPenaltyBoth.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada fallo resta {incorrectPoints} y cada pregunta en blanco, {unansweredPoints}.'**
+  String examPenaltyBoth(String incorrectPoints, String unansweredPoints);
+
   /// No description provided for @examScoreCorrectCount.
   ///
   /// In es, this message translates to:
@@ -1238,6 +1356,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Ajustes del simulacro'**
   String get examResultSettingsTitle;
+
+  /// No description provided for @examResultSettingsOpen.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustes de este simulacro'**
+  String get examResultSettingsOpen;
 
   /// No description provided for @examResultSettingsPresetNote.
   ///

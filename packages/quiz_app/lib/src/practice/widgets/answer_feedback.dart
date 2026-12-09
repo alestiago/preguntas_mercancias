@@ -3,6 +3,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../shared/exam_points_format.dart';
 import '../session/question_answer_presentation.dart';
 
 /// Whether the chosen option was right and, when it wasn't, which one was.
@@ -16,11 +17,17 @@ class AnswerVerdictBanner extends StatelessWidget {
     required this.question,
     required this.answerPresentation,
     required this.selectedOption,
+    this.points,
   });
 
   final Question question;
   final QuestionAnswerPresentation answerPresentation;
   final QuestionOption selectedOption;
+
+  /// What the answer added or took away, shown at the end when it changed
+  /// something. Null to show no points, as when every correct answer is one
+  /// point.
+  final double? points;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +45,14 @@ class AnswerVerdictBanner extends StatelessWidget {
       l10n.correctAnswer(correctOptionCode, question.correctAnswer.text),
       if (question.reference case final reference?)
         l10n.questionReference(reference),
+      if (_shownPoints case final points?)
+        l10n.answerPointsSemantics(ExamPointsFormat.signed(l10n, points)),
     ].join('. ');
+    final verdict = Text(
+      isCorrect
+          ? l10n.correctAnswerFeedbackTitle
+          : l10n.incorrectAnswerVerdict(correctOptionCode),
+    );
 
     return AppBanner(
       semanticLabel: semanticLabel,
@@ -50,13 +64,27 @@ class AnswerVerdictBanner extends StatelessWidget {
           fontWeight: FontWeight.w600,
         ),
       ),
-      child: Text(
-        isCorrect
-            ? l10n.correctAnswerFeedbackTitle
-            : l10n.incorrectAnswerVerdict(correctOptionCode),
-      ),
+      child: switch (_shownPoints) {
+        final points? => Row(
+          children: [
+            Expanded(child: verdict),
+            const SizedBox(width: AppSpacing.space12),
+            Text(
+              key: const ValueKey('answer-verdict-points'),
+              ExamPointsFormat.signed(l10n, points),
+              style: const TextStyle(
+                fontWeight: FontWeight.w700,
+                fontFeatures: [FontFeature.tabularFigures()],
+              ),
+            ),
+          ],
+        ),
+        null => verdict,
+      },
     );
   }
+
+  double? get _shownPoints => points == 0 ? null : points;
 }
 
 /// The rule an answered question comes from.

@@ -45,6 +45,7 @@ class ExamResultPage extends StatelessWidget implements AppPage {
             returnDestination: PracticeSummaryReturnDestination.answerHistory,
             exam: examOfResult(context.read<QuizAppConfiguration>(), result),
             origin: ExamOrigin.ofResult(result.settings),
+            result: result,
           ),
           AsyncLoading() => const _ExamResultScaffold(
             child: AppLoadingIndicator(),

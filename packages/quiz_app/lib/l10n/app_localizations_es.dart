@@ -500,7 +500,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get examPresetsSubtitle =>
-      'Elige cuántas preguntas tiene cada simulacro y cuándo ves si aciertas.';
+      'Elige cuántas preguntas tiene cada simulacro, cuándo ves si aciertas, qué preguntas salen y cuánto puntúa cada respuesta.';
 
   @override
   String get examPresetsNew => 'Nueva plantilla';
@@ -556,6 +556,30 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get examPresetSave => 'Guardar';
+
+  @override
+  String get examPresetDrawBalancedDescription =>
+      'Al azar entre todo el banco, repartidas por temas, como en el examen.';
+
+  @override
+  String get examPresetDrawUnansweredFirstDescription =>
+      'Primero las que aún no has respondido. Si no hay bastantes, se completa con otras.';
+
+  @override
+  String get examPresetDrawMistakesFirstDescription =>
+      'Primero las que fallaste y aún no has vuelto a acertar. Si no hay bastantes, se completa con otras.';
+
+  @override
+  String get examPresetResetToOfficial => 'Como el examen oficial';
+
+  @override
+  String get examPresetScoringDone => 'Listo';
+
+  @override
+  String get examPresetPointsDecrease => 'Menos';
+
+  @override
+  String get examPresetPointsIncrease => 'Más';
 
   @override
   String get examPresetDelete => 'Borrar plantilla';
@@ -710,6 +734,72 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String examScoreResultPoints(
+    String points,
+    String maxPoints,
+    int scorePercentage,
+  ) {
+    return '$points de $maxPoints puntos ($scorePercentage%)';
+  }
+
+  @override
+  String examScoringCorrectShort(String points) {
+    return 'acierto $points';
+  }
+
+  @override
+  String examScoringIncorrectShort(String points) {
+    return 'fallo $points';
+  }
+
+  @override
+  String examScoringUnansweredShort(String points) {
+    return 'en blanco $points';
+  }
+
+  @override
+  String get examDrawUnansweredFirstShort => 'primero sin responder';
+
+  @override
+  String get examDrawMistakesFirstShort => 'primero tus fallos';
+
+  @override
+  String scorePillPoints(String points) {
+    return '$points puntos';
+  }
+
+  @override
+  String scorePointsSemantics(String points, int answeredCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      answeredCount,
+      locale: localeName,
+      other: '$answeredCount respuestas',
+      one: '1 respuesta',
+    );
+    return '$points puntos en $_temp0';
+  }
+
+  @override
+  String answerPointsSemantics(String points) {
+    return '$points puntos';
+  }
+
+  @override
+  String examPenaltyIncorrect(String incorrectPoints) {
+    return 'Cada fallo resta $incorrectPoints. En blanco no resta.';
+  }
+
+  @override
+  String examPenaltyUnanswered(String unansweredPoints) {
+    return 'Cada pregunta en blanco resta $unansweredPoints. Los fallos no restan.';
+  }
+
+  @override
+  String examPenaltyBoth(String incorrectPoints, String unansweredPoints) {
+    return 'Cada fallo resta $incorrectPoints y cada pregunta en blanco, $unansweredPoints.';
+  }
+
+  @override
   String get examScoreCorrectCount => 'Aciertos';
 
   @override
@@ -720,6 +810,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get examResultSettingsTitle => 'Ajustes del simulacro';
+
+  @override
+  String get examResultSettingsOpen => 'Ajustes de este simulacro';
 
   @override
   String examResultSettingsPresetNote(String date, String time) {

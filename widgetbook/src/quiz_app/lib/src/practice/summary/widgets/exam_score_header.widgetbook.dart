@@ -34,7 +34,7 @@ final examScoreHeaderComponent = WidgetbookComponent(
 
         return UseCaseFrame(
           padding: EdgeInsets.zero,
-          builder: (_) => ExamScoreHeader(summary: summary, scoring: scoring),
+          builder: (_) => ExamScoreHeader(summary: summary),
         );
       },
     ),

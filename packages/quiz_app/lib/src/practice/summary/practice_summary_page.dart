@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
 
 import '../../../l10n/app_localizations.dart';
 import '../../exam_attempts/exam_attempt_actions.dart';
+import '../../history/exam_result_settings_page.dart';
 import '../../navigation/app_navigator.dart';
 import '../../settings/bloc/settings_bloc.dart';
 import '../../shared/format_elapsed_time.dart';
@@ -13,6 +15,7 @@ import '../launch/practice_launch.dart';
 import '../launch/exam_origin.dart';
 import '../practice_page.dart';
 import 'practice_summary.dart';
+import 'widgets/exam_score_header.dart';
 import 'widgets/practice_summary_question_tile.dart';
 import '../../navigation/app_page.dart';
 
@@ -25,6 +28,7 @@ class PracticeSummaryPage extends StatelessWidget implements AppPage {
     required this.returnDestination,
     this.exam,
     this.origin = const ExamOrigin.officialExam(),
+    this.result,
   });
 
   final PracticeSummary summary;
@@ -37,6 +41,10 @@ class PracticeSummaryPage extends StatelessWidget implements AppPage {
 
   /// Where [exam]'s rules and questions came from. A retake keeps it.
   final ExamOrigin origin;
+
+  /// The saved simulacro this summary shows, whose settings open from the
+  /// top bar. Null for other sessions.
+  final ExamResultRecord? result;
 
   /// The questions still in the bank, in the order they were asked.
   List<Question> get _questionsInBank => [
@@ -57,11 +65,37 @@ class PracticeSummaryPage extends StatelessWidget implements AppPage {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppTopBar(title: Text(l10n.practiceSummaryTitle)),
+      appBar: AppTopBar(
+        title: Text(l10n.practiceSummaryTitle),
+        actions: [
+          if (result case final result?)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: AppSpacing.space8),
+              child: IconButton(
+                key: const ValueKey('exam-result-settings-button'),
+                tooltip: l10n.examResultSettingsOpen,
+                onPressed: () => AppNavigator.push<void>(
+                  context,
+                  ExamResultSettingsPage(
+                    settings: result.settings,
+                    finishedAt: result.finishedAt,
+                  ),
+                ),
+                icon: const Icon(Icons.info_outline),
+              ),
+            ),
+        ],
+      ),
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
-            SliverToBoxAdapter(child: _SummaryHeader(summary: summary)),
+            SliverToBoxAdapter(
+              // Points say more than the count of correct answers only when
+              // the rules are not one point per correct answer.
+              child: summary.scoresInPoints
+                  ? ExamScoreHeader(summary: summary)
+                  : _SummaryHeader(summary: summary),
+            ),
             SliverPadding(
               padding: const EdgeInsets.symmetric(
                 horizontal: AppLayout.pageHorizontalInset,
@@ -72,7 +106,12 @@ class PracticeSummaryPage extends StatelessWidget implements AppPage {
                   dividerIndent: 52,
                   children: [
                     for (final question in summary.questions)
-                      PracticeSummaryQuestionTile(question: question),
+                      PracticeSummaryQuestionTile(
+                        question: question,
+                        scoring: summary.scoresInPoints
+                            ? summary.scoring
+                            : null,
+                      ),
                   ],
                 ),
               ),

@@ -3,10 +3,13 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_kit/flutter_kit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../app/quiz_app_configuration.dart';
+import '../../shared/exam_points_format.dart';
+import '../../shared/exam_settings.dart';
 import '../../shared/format_elapsed_time.dart';
 import '../bloc/practice_bloc.dart';
 import '../session/practice_session_clock.dart';
@@ -67,6 +70,7 @@ class PracticePageAppBar extends StatelessWidget
             child: _ScorePill(
               correctAttemptCount: state.correctAttemptCount,
               totalAttemptCount: state.totalAttemptCount,
+              scoring: state.configuration.scoring,
             ),
           ),
         if (state.isQuestionDrawerNavigationEnabled)
@@ -208,14 +212,44 @@ class _ScorePill extends StatelessWidget {
   const _ScorePill({
     required this.correctAttemptCount,
     required this.totalAttemptCount,
+    required this.scoring,
   });
 
   final int correctAttemptCount;
   final int totalAttemptCount;
 
+  /// How the answers score. When it isn't one point per correct answer, the
+  /// pill shows the points so far instead of the correct answers.
+  final ExamScoring scoring;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    if (scoresInPoints(scoring)) {
+      final points = ExamPointsFormat.total(
+        l10n,
+        scoring.points(
+          correctCount: correctAttemptCount,
+          incorrectCount: totalAttemptCount - correctAttemptCount,
+          unansweredCount: 0,
+        ),
+      );
+      return Semantics(
+        label: l10n.scorePointsSemantics(points, totalAttemptCount),
+        excludeSemantics: true,
+        child: AppPill(
+          key: const ValueKey('score-pill'),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.check_circle_outline),
+              const SizedBox(width: 4),
+              Flexible(child: Text(l10n.scorePillPoints(points))),
+            ],
+          ),
+        ),
+      );
+    }
     final scorePercentage = totalAttemptCount == 0
         ? 0
         : ((correctAttemptCount / totalAttemptCount) * 100).round();

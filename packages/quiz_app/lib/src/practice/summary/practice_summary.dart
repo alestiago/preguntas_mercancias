@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
+import '../../shared/exam_settings.dart' as shared show scoresInPoints;
 import '../session/practice_session.dart';
 
 /// A frozen result from a completed practice session.
@@ -14,11 +15,13 @@ final class PracticeSummary extends Equatable {
     required Iterable<PracticeSummaryQuestion> questions,
     required Duration elapsedTime,
     required double scoreRatio,
+    ExamScoring scoring = const PointsExamScoring(),
   }) {
     return PracticeSummary._(
       questions: List.unmodifiable(questions),
       elapsedTime: elapsedTime,
       scoreRatio: scoreRatio,
+      scoring: scoring,
     );
   }
 
@@ -57,6 +60,7 @@ final class PracticeSummary extends Equatable {
     return PracticeSummary(
       questions: questions,
       elapsedTime: elapsedTime,
+      scoring: scoring,
       scoreRatio: scoring.scoreRatio(
         correctCount: correctCount,
         incorrectCount: incorrectCount,
@@ -69,6 +73,7 @@ final class PracticeSummary extends Equatable {
     required this.questions,
     required this.elapsedTime,
     required this.scoreRatio,
+    required this.scoring,
   });
 
   /// The questions in the order they were asked.
@@ -77,6 +82,24 @@ final class PracticeSummary extends Equatable {
 
   /// The score as a fraction of the best possible one.
   final double scoreRatio;
+
+  /// How its answers became [points]: counting correct answers, unless a
+  /// simulacro's preset scores otherwise.
+  final ExamScoring scoring;
+
+  /// The points its answers add up to, which may be below zero.
+  double get points => scoring.points(
+    correctCount: correctQuestionCount,
+    incorrectCount: incorrectQuestionCount,
+    unansweredCount: unansweredQuestionCount,
+  );
+
+  /// The points of answering every question correctly.
+  double get maxPoints => scoring.maxPoints(totalQuestionCount);
+
+  /// Whether it scores other than one point per correct answer, so its
+  /// points say more than its count of correct answers.
+  bool get scoresInPoints => shared.scoresInPoints(scoring);
 
   int get totalQuestionCount => questions.length;
 
@@ -90,7 +113,7 @@ final class PracticeSummary extends Equatable {
   int get unansweredQuestionCount => totalQuestionCount - answeredQuestionCount;
 
   @override
-  List<Object?> get props => [questions, elapsedTime, scoreRatio];
+  List<Object?> get props => [questions, elapsedTime, scoreRatio, scoring];
 }
 
 /// One question of a [PracticeSummary] and its frozen result.

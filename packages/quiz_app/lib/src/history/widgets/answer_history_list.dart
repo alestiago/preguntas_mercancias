@@ -5,6 +5,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
+import '../../shared/exam_settings.dart';
 import '../../shared/format_elapsed_time.dart';
 import '../../shared/widgets/load_more_button.dart';
 import '../answer_history.dart';
@@ -157,13 +158,7 @@ class _ExamGroupTile extends StatelessWidget {
       shape: const Border(),
       collapsedShape: const Border(),
       title: Text(
-        l10n.answerHistoryExamGroupTitle(
-          l10n.scorePill(
-            result.correctCount,
-            result.questionCount,
-            (result.scoreRatio * 100).round(),
-          ),
-        ),
+        l10n.answerHistoryExamGroupTitle(describeExamResultScore(l10n, result)),
         style: const TextStyle(fontWeight: FontWeight.w600),
       ),
       subtitle: Text(

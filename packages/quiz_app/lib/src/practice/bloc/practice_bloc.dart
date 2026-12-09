@@ -335,20 +335,22 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
       scoring: configuration.scoring,
     );
     var examResultSaveFailed = false;
+    ExamResultRecord? examResult;
     final exam = configuration.exam;
     final examSessionId = this.examSessionId;
     if (exam != null && examSessionId != null) {
+      examResult = summary.toExamResultRecord(
+        examSessionId: examSessionId,
+        examId: exam.id,
+        settings: (configuration.origin ?? const ExamOrigin.officialExam())
+            .settingsFor(exam),
+        startedAt: _startedAt,
+        finishedAt: _now(),
+      );
       // A failed save still shows the result: the person earned it.
       try {
         await questionProgressStore.recordExamResult(
-          summary.toExamResultRecord(
-            examSessionId: examSessionId,
-            examId: exam.id,
-            settings: (configuration.origin ?? const ExamOrigin.officialExam())
-                .settingsFor(exam),
-            startedAt: _startedAt,
-            finishedAt: _now(),
-          ),
+          examResult,
           questions: summary.toExamResultQuestionRecords(),
         );
       } catch (error, stackTrace) {
@@ -361,6 +363,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
       emit(
         latest.copyWith(
           summary: summary,
+          examResult: examResult,
           examResultSaveFailed: examResultSaveFailed,
         ),
       );

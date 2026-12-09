@@ -158,7 +158,7 @@ class _ExamPresetList extends StatelessWidget {
                 key: const ValueKey('exam-preset-official'),
                 title: Text(l10n.officialExamName),
                 subtitle: Text(
-                  '${describeExamSettings(l10n, questionCount: officialExam.questionCount, feedback: officialExam.feedback)}\n'
+                  '${describeExamSettings(l10n, officialExam)}\n'
                   '${l10n.officialExamLocked}',
                 ),
                 trailing: Icon(
@@ -172,11 +172,7 @@ class _ExamPresetList extends StatelessWidget {
                   key: ValueKey('exam-preset-${preset.id}'),
                   title: Text(preset.name),
                   subtitle: Text(
-                    describeExamSettings(
-                      l10n,
-                      questionCount: preset.questionCount,
-                      feedback: preset.feedback,
-                    ),
+                    describeExamSettings(l10n, preset.toExamSpecification()),
                   ),
                   onTap: () =>
                       ExamPresetEditorPage.open(context, preset: preset),

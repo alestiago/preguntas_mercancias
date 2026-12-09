@@ -107,6 +107,125 @@ void main() {
     expect(presetStore.lastUsedId, 'quick');
   });
 
+  testWidgets('a preset of mistakes draws the questions still failed', (
+    tester,
+  ) async {
+    presetStore = FakeExamPresetStore.closedAfterTest(
+      defaultPresets: const [
+        ExamPreset(
+          id: 'mistakes',
+          name: 'Mis fallos',
+          questionCount: 1,
+          draw: MistakesFirstExamDraw(),
+        ),
+      ],
+    );
+    final questions = buildSimulacroQuestions();
+    final failed = questions[9];
+    final fixed = questions[20];
+    Future<void> answer(Question question, QuestionOption option) {
+      return progressStore.recordAnswer(
+        QuestionAnswerRecord(
+          questionCode: question.code,
+          section: question.section,
+          selectedOption: option,
+          correctOption: question.correctOption,
+          answeredAt: DateTime(2026, 12, 9),
+        ),
+      );
+    }
+
+    await answer(failed, QuestionOption.b);
+    await answer(fixed, QuestionOption.b);
+    await answer(fixed, QuestionOption.a);
+    final robot = await pumpApp(tester);
+
+    await robot.openSimulacroSetup();
+    await robot.chooseSimulacroOption('mistakes');
+    await robot.startSimulacro();
+
+    expect(find.text('Pregunta 1 de 1'), findsOneWidget);
+    expect(find.text(failed.code), findsOneWidget);
+  });
+
+  group('a preset that penalizes', () {
+    Future<QuizAppRobot> start(
+      WidgetTester tester, {
+      required ExamFeedback feedback,
+    }) async {
+      presetStore = FakeExamPresetStore.closedAfterTest(
+        defaultPresets: [
+          ExamPreset(
+            id: 'penalty',
+            name: 'Con penalización',
+            questionCount: 2,
+            feedback: feedback,
+            scoring: const PointsExamScoring(incorrectPoints: -0.25),
+          ),
+        ],
+      );
+      final robot = await pumpApp(tester);
+      await robot.openSimulacroSetup();
+      await robot.chooseSimulacroOption('penalty');
+      await robot.startSimulacro();
+      return robot;
+    }
+
+    testWidgets('reminds what a mistake takes away when results wait', (
+      tester,
+    ) async {
+      await start(tester, feedback: const EndOfExamFeedback());
+
+      expect(
+        find.text('Cada fallo resta 0,25. En blanco no resta.'),
+        findsOneWidget,
+      );
+      expect(find.byKey(const ValueKey('score-pill')), findsNothing);
+    });
+
+    testWidgets('scores each answer in points when results show', (
+      tester,
+    ) async {
+      final robot = await start(
+        tester,
+        feedback: const ImmediateExamFeedback(),
+      );
+
+      await robot.answer(QuestionOption.b);
+
+      expect(find.text('−0,25 puntos'), findsOneWidget);
+      expect(
+        tester
+            .widget<Text>(find.byKey(const ValueKey('answer-verdict-points')))
+            .data,
+        '−0,25',
+      );
+
+      await robot.continueSession();
+      await robot.answer(QuestionOption.a);
+
+      expect(find.text('0,75 puntos'), findsOneWidget);
+    });
+
+    testWidgets('finishes with the points and the settings it followed', (
+      tester,
+    ) async {
+      final robot = await start(
+        tester,
+        feedback: const ImmediateExamFeedback(),
+      );
+
+      await robot.answer(QuestionOption.b);
+      await robot.continueSession();
+      await robot.answer(QuestionOption.a);
+      await robot.continueSession();
+
+      expect(find.text('0,75 de 2 puntos', findRichText: true), findsOneWidget);
+      await robot.openExamResultSettings();
+      expect(find.text('Con penalización'), findsOneWidget);
+    });
+  });
+
   testWidgets('selects the preset started last', (tester) async {
     presetStore.lastUsedId = 'long';
     final robot = await pumpApp(tester);

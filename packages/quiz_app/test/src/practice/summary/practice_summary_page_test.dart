@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/practice/summary/practice_summary.dart';
 import 'package:quiz_app/src/practice/summary/practice_summary_page.dart';
+import 'package:quiz_app/src/practice/summary/widgets/exam_score_header.dart';
+import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
@@ -128,6 +130,111 @@ void main() {
     expect(find.text('Pregunta no disponible'), findsOneWidget);
     expect(find.text('1Z99999'), findsOneWidget);
     expect(find.text('0/1 (0%)'), findsOneWidget);
+  });
+
+  group('points', () {
+    PracticeSummary summaryScoredWith(ExamScoring scoring) {
+      final [correct, incorrect, ...] = buildQuestions();
+      return PracticeSummary(
+        questions: [
+          PracticeSummaryQuestion.of(
+            correct,
+            selectedOption: correct.correctOption,
+          ),
+          PracticeSummaryQuestion.of(
+            incorrect,
+            selectedOption: wrongOptionFor(incorrect),
+          ),
+        ],
+        elapsedTime: Duration.zero,
+        scoring: scoring,
+        scoreRatio: scoring.scoreRatio(
+          correctCount: 1,
+          incorrectCount: 1,
+          unansweredCount: 0,
+        ),
+      );
+    }
+
+    testWidgets('a result that scores in points shows them', (tester) async {
+      await tester.pumpLocalizedPage(
+        PracticeSummaryPage(
+          summary: summaryScoredWith(
+            const PointsExamScoring(incorrectPoints: -0.25),
+          ),
+          returnDestination: PracticeSummaryReturnDestination.home,
+        ),
+      );
+
+      expect(find.text('0,75 de 2 puntos', findRichText: true), findsOneWidget);
+      expect(find.text('−0,25'), findsNWidgets(2));
+      expect(find.text('1/2 (38%)'), findsNothing);
+    });
+
+    testWidgets('one point per correct answer keeps the count', (tester) async {
+      await tester.pumpLocalizedPage(
+        PracticeSummaryPage(
+          summary: summaryScoredWith(const PointsExamScoring()),
+          returnDestination: PracticeSummaryReturnDestination.home,
+        ),
+      );
+
+      expect(find.text('1/2 (50%)'), findsOneWidget);
+      expect(find.byType(ExamScoreHeader), findsNothing);
+      expect(find.text('+1'), findsNothing);
+    });
+  });
+
+  group('settings of the result', () {
+    testWidgets('open from the top bar of a saved simulacro', (tester) async {
+      final progressStore = FakeQuestionProgressStore.closedAfterTest();
+      final questions = buildQuestions();
+      final result = await saveExamResult(
+        progressStore,
+        questions: questions,
+        examId: testExam.id,
+        startedAt: DateTime(2026, 12, 2, 18),
+        settings: ExamResultSettings(
+          presetName: 'Con penalización',
+          questionCount: questions.length,
+          feedback: const EndOfExamFeedback(),
+          scoring: const PointsExamScoring(incorrectPoints: -0.25),
+          draw: const MistakesFirstExamDraw(),
+        ),
+      );
+      await tester.pumpApp(
+        loadQuestions: (_) async => questions,
+        questionProgressStore: progressStore,
+      );
+      final robot = QuizAppRobot(tester);
+
+      await robot.openHistory();
+      await robot.openExamResult(result.id);
+      await robot.openExamResultSettings();
+
+      expect(find.text('Ajustes del simulacro'), findsOneWidget);
+      expect(find.text('Con penalización'), findsOneWidget);
+      expect(find.text('Fallos'), findsOneWidget);
+      expect(find.text('−0,25'), findsOneWidget);
+    });
+
+    testWidgets('are not offered outside a simulacro', (tester) async {
+      await tester.pumpLocalizedPage(
+        PracticeSummaryPage(
+          summary: _summaryOf(
+            buildQuestions(),
+            const {},
+            elapsedTime: Duration.zero,
+          ),
+          returnDestination: PracticeSummaryReturnDestination.home,
+        ),
+      );
+
+      expect(
+        find.byKey(const ValueKey('exam-result-settings-button')),
+        findsNothing,
+      );
+    });
   });
 
   group('studying from a result', () {

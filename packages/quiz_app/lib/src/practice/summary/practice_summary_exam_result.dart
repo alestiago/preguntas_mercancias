@@ -64,5 +64,6 @@ PracticeSummary practiceSummaryFromExamResult(
     ],
     elapsedTime: result.elapsedTime,
     scoreRatio: result.scoreRatio,
+    scoring: result.settings.scoring,
   );
 }

@@ -30,8 +30,8 @@ question-asset ownership, generation, and the full quality gate.
 | `lib/src/practice/` | Practice and simulacro sessions: the model (`session/`), how a session starts (`launch/`), its result and summary page (`summary/`), the BLoC and the UI |
 | `lib/src/exam_setup/` | Chooses the next simulacro: the official exam (locked), a preset or, from a search, all its matches (ADR 0008) |
 | `lib/src/exam_attempts/` | The simulacro in progress: its card (home, setup, history), continuing and discarding it, and asking before another replaces it (ADR 0009) |
-| `lib/src/exam_presets/` | Simulacro presets: the list in settings and the editor shared with the setup screen |
-| `lib/src/history/` | History in two tabs: saved simulacros (reopen a result, with the settings it had) and the bounded, incrementally expanded attempt history (one-question launch) |
+| `lib/src/exam_presets/` | Simulacro presets: the list in settings and the editor shared with the setup screen (size, feedback, which questions come out and the points of each answer) |
+| `lib/src/history/` | History in two tabs: saved simulacros (reopen a result, and read the settings it followed in `ExamResultSettingsPage`) and the bounded, incrementally expanded attempt history (one-question launch) |
 | `lib/src/search/` | Question search as you type (by code, prompt, answers or law), with a section filter; opens a result on its own, or starts a simulacro of every match. Backed by `QuestionSearch` from `quiz_search` |
 | `lib/src/settings/` | Answer-shuffle preference, simulacro presets entry and progress reset |
 | `lib/src/navigation/` | Central page-route construction |

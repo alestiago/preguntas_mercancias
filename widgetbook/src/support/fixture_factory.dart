@@ -118,6 +118,7 @@ abstract final class WidgetbookFixtures {
         for (var count = 0; count < unansweredCount; count += 1) next(null),
       ],
       elapsedTime: const Duration(minutes: 32, seconds: 10),
+      scoring: scoring,
       scoreRatio: scoring.scoreRatio(
         correctCount: correctCount,
         incorrectCount: incorrectCount,

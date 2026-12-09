@@ -20,6 +20,7 @@ import '../practice/practice_page.dart';
 import '../practice/summary/practice_summary_page.dart';
 import '../settings/bloc/settings_bloc.dart';
 import '../shared/exam_settings.dart';
+import '../shared/question_draw_history.dart';
 import '../shared/widgets/async_state_view.dart';
 import 'cubit/exam_setup_cubit.dart';
 import 'searched_questions.dart';
@@ -98,10 +99,14 @@ class _ExamSetupView extends StatelessWidget {
     }
     final searched = page.searchedQuestions;
     final exam = option.exam;
+    final history = await _drawHistory(context, exam.draw);
+    if (!context.mounted) return;
     final questions = drawExamQuestions(
       exam,
       searched == null ? page.catalog : QuestionCatalog(searched.questions),
       random: context.read<Random>(),
+      answeredCodes: history.answeredCodes,
+      mistakeCodes: history.mistakeCodes,
     );
     context.read<ExamSetupCubit>().recordStarted(option);
     AppNavigator.replace<void, void>(
@@ -122,6 +127,23 @@ class _ExamSetupView extends StatelessWidget {
         summaryReturnDestination: page.summaryReturnDestination,
       ),
     );
+  }
+}
+
+/// The progress that [draw] favors questions by, read only when it needs it.
+/// Favoring is a preference: when the progress fails to load, the exam is
+/// drawn as if nothing had been answered.
+Future<QuestionProgressSnapshot> _drawHistory(
+  BuildContext context,
+  ExamDraw draw,
+) async {
+  if (draw is BalancedBySectionExamDraw) {
+    return const QuestionProgressSnapshot.empty();
+  }
+  try {
+    return await context.read<QuestionProgressStore>().loadSnapshot();
+  } on Exception {
+    return const QuestionProgressSnapshot.empty();
   }
 }
 
@@ -240,11 +262,7 @@ class _ExamOptionTile extends StatelessWidget {
       PresetOption(:final preset) => preset.name,
       AllMatchesOption() => l10n.simulacroSetupAllMatches,
     };
-    final settings = describeExamSettings(
-      l10n,
-      questionCount: exam.questionCount,
-      feedback: exam.feedback,
-    );
+    final settings = describeExamSettings(l10n, exam);
 
     final theme = UiKitTheme.of(context);
     return Semantics(

@@ -26,6 +26,7 @@ export 'src/practice/summary/widgets/practice_summary_question_tile.dart'
     show PracticeSummaryQuestionTile;
 export 'src/practice/widgets/answer_feedback.dart'
     show AnswerReferenceNote, AnswerVerdictBanner;
+export 'src/practice/widgets/exam_penalty_notice.dart' show ExamPenaltyNotice;
 export 'src/practice/widgets/exit_practice_icon_button.dart'
     show ExitPracticeIconButton, ExamExitChoice, showExitExamDialog;
 export 'src/practice/widgets/practice_progress_divider.dart'

@@ -1,11 +1,13 @@
 import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../navigation/app_navigator.dart';
+import '../../shared/exam_settings.dart';
 import '../../shared/widgets/load_failure_panel.dart';
 import '../bloc/practice_bloc.dart';
 import '../launch/exam_origin.dart';
@@ -14,6 +16,7 @@ import '../session/practice_session_configuration.dart';
 import '../summary/practice_summary.dart';
 import '../summary/practice_summary_page.dart';
 import '../widgets/answer_feedback.dart';
+import '../widgets/exam_penalty_notice.dart';
 import '../widgets/exit_practice_icon_button.dart';
 import '../widgets/practice_page_app_bar.dart';
 import '../widgets/practice_progress_divider.dart';
@@ -63,6 +66,7 @@ class _PracticeViewState extends State<PracticeView> {
       listener: (context, state) => _showSummary(
         context,
         _summaryOf(state)!,
+        examResult: state is PracticeLoaded ? state.examResult : null,
         examResultSaveFailed:
             state is PracticeLoaded && state.examResultSaveFailed,
       ),
@@ -202,6 +206,7 @@ class _PracticeViewState extends State<PracticeView> {
   void _showSummary(
     BuildContext context,
     PracticeSummary summary, {
+    required ExamResultRecord? examResult,
     required bool examResultSaveFailed,
   }) {
     // The messenger outlives this route, so the message shows on the summary.
@@ -216,6 +221,7 @@ class _PracticeViewState extends State<PracticeView> {
         returnDestination: widget.summaryReturnDestination,
         exam: session.exam,
         origin: session.origin ?? const ExamOrigin.officialExam(),
+        result: examResult,
       ),
     );
     if (examResultSaveFailed) {
@@ -443,18 +449,38 @@ class _EmptyState extends StatelessWidget {
 }
 
 /// The verdict for the footer, once the current question is answered in a
-/// session that shows results.
+/// session that shows results. A simulacro that keeps its results for the
+/// end and penalizes reminds what an answer may take away instead.
 Widget? _answerVerdictBannerFor(PracticeLoaded state) {
+  final configuration = state.configuration;
+  final scoring = configuration.scoring;
+  if (configuration.exam != null &&
+      !configuration.showsAnswerResults &&
+      ExamPenaltyNotice.penalizes(scoring)) {
+    return ExamPenaltyNotice(
+      key: const ValueKey('exam-penalty-notice'),
+      scoring: scoring,
+    );
+  }
   final selectedOption = state.selectedOption;
   if (selectedOption == null || !state.showsCurrentAnswerResult) {
     return null;
   }
+  final question = state.currentQuestion;
+  final isCorrect = question.isCorrect(selectedOption);
 
   return AnswerVerdictBanner(
-    key: ValueKey(state.currentQuestion.code),
-    question: state.currentQuestion,
+    key: ValueKey(question.code),
+    question: question,
     answerPresentation: state.currentAnswerPresentation,
     selectedOption: selectedOption,
+    points: scoresInPoints(scoring)
+        ? scoring.points(
+            correctCount: isCorrect ? 1 : 0,
+            incorrectCount: isCorrect ? 0 : 1,
+            unansweredCount: 0,
+          )
+        : null,
   );
 }
 

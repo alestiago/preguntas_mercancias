@@ -1,0 +1,144 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:quiz_questions/quiz_questions.dart';
+
+import 'package:quiz_app_test/quiz_app_test.dart';
+
+const _penalty = ExamPreset(
+  id: 'penalty',
+  name: 'Con penalización',
+  questionCount: 40,
+  feedback: ImmediateExamFeedback(),
+  scoring: PointsExamScoring(incorrectPoints: -0.25),
+  draw: MistakesFirstExamDraw(),
+);
+
+void main() {
+  late FakeExamPresetStore presetStore;
+
+  setUp(() {
+    presetStore = FakeExamPresetStore.closedAfterTest(
+      defaultPresets: const [_penalty],
+    );
+  });
+
+  Future<QuizAppRobot> openPresets(WidgetTester tester) async {
+    await tester.pumpApp(
+      loadQuestions: (_) async => buildQuestions(),
+      questionProgressStore: FakeQuestionProgressStore.closedAfterTest(),
+      examPresetStore: presetStore,
+    );
+    final robot = QuizAppRobot(tester);
+    await robot.openSettings();
+    await robot.openExamPresets();
+    return robot;
+  }
+
+  Finder resetButton() =>
+      find.byKey(const ValueKey('exam-preset-reset-button'));
+
+  bool isEnabled(WidgetTester tester, Finder button) =>
+      tester.widget<TextButton>(button).onPressed != null;
+
+  testWidgets('shows the rules of a preset', (tester) async {
+    final robot = await openPresets(tester);
+
+    await robot.openExamPreset('penalty');
+    await robot.scroll(400);
+
+    expect(find.text('Qué preguntas salen'), findsOneWidget);
+    expect(
+      find.textContaining('Primero las que fallaste y aún no has vuelto'),
+      findsOneWidget,
+    );
+    expect(find.text('Puntuación'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('exam-preset-incorrect-points')),
+        matching: find.text('−0,25'),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('saves which questions come out and their points', (
+    tester,
+  ) async {
+    final robot = await openPresets(tester);
+
+    await robot.createExamPreset();
+    await robot.choosePresetDraw('Sin responder');
+    await robot.changePresetPoints('correct', 2);
+    await robot.changePresetPoints('incorrect', -2);
+    await robot.changePresetPoints('unanswered', -1);
+    await robot.savePreset(name: 'Exigente');
+
+    final created = presetStore.presets.last;
+    expect(created.draw, const UnansweredFirstExamDraw());
+    expect(
+      created.scoring,
+      const PointsExamScoring(
+        correctPoints: 1.5,
+        incorrectPoints: -0.5,
+        unansweredPoints: -0.25,
+      ),
+    );
+    expect(
+      find.textContaining(
+        'primero sin responder · acierto +1,5 · fallo −0,5 · en blanco −0,25',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('the points sheet stops at the limits of each answer', (
+    tester,
+  ) async {
+    final robot = await openPresets(tester);
+
+    await robot.createExamPreset();
+    await robot.changePresetPoints('incorrect', 3);
+
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('exam-preset-incorrect-points')),
+        matching: find.text('0'),
+      ),
+      findsOneWidget,
+      reason: 'An incorrect answer cannot add points.',
+    );
+  });
+
+  testWidgets('brings back the official rules and keeps the name', (
+    tester,
+  ) async {
+    final robot = await openPresets(tester);
+
+    await robot.openExamPreset('penalty');
+    await robot.scroll(400);
+    expect(isEnabled(tester, resetButton()), isTrue);
+    await tester.tap(resetButton());
+    await tester.pumpAndSettle();
+
+    expect(isEnabled(tester, resetButton()), isFalse);
+    await robot.savePreset();
+
+    expect(
+      presetStore.presets.last,
+      const ExamPreset(
+        id: 'penalty',
+        name: 'Con penalización',
+        questionCount: 30,
+      ),
+    );
+  });
+
+  testWidgets('a new preset starts with the official rules', (tester) async {
+    final robot = await openPresets(tester);
+
+    await robot.createExamPreset();
+    await robot.scroll(400);
+
+    expect(isEnabled(tester, resetButton()), isFalse);
+  });
+}

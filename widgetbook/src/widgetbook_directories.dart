@@ -11,6 +11,7 @@ import 'quiz_app/lib/src/onboarding/view/onboarding_view.widgetbook.dart';
 import 'quiz_app/lib/src/practice/summary/widgets/exam_score_header.widgetbook.dart';
 import 'quiz_app/lib/src/practice/summary/widgets/practice_summary_question_tile.widgetbook.dart';
 import 'quiz_app/lib/src/practice/widgets/answer_feedback.widgetbook.dart';
+import 'quiz_app/lib/src/practice/widgets/exam_penalty_notice.widgetbook.dart';
 import 'quiz_app/lib/src/practice/widgets/exit_practice_icon_button.widgetbook.dart';
 import 'quiz_app/lib/src/practice/widgets/practice_progress_divider.widgetbook.dart';
 import 'quiz_app/lib/src/practice/widgets/practice_question_header.widgetbook.dart';
@@ -87,6 +88,7 @@ final widgetbookDirectories = directoryTree({
   'quiz_app/lib/src/practice/widgets': [
     answerReferenceNoteComponent,
     answerVerdictBannerComponent,
+    examPenaltyNoticeComponent,
     exitPracticeIconButtonComponent,
     practiceProgressDividerComponent,
     practiceQuestionHeaderComponent,

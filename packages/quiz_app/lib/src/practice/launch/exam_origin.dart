@@ -31,6 +31,8 @@ final class ExamOrigin extends Equatable {
       questionCount: exam.questionCount,
       feedback: exam.feedback,
       searchText: searchText,
+      scoring: exam.scoring,
+      draw: exam.draw,
     );
   }
 
