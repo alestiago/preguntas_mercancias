@@ -4,7 +4,7 @@ import 'package:quiz_app/component_library.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 import '../../../../../support/callback_notification.dart';
-import '../../../../../support/fixture_factory.dart';
+import '../../../../../fixtures/widgetbook_fixtures.dart';
 import '../../../../../support/use_case_frame.dart';
 
 final practiceQuestionHeaderComponent = WidgetbookComponent(
@@ -49,7 +49,7 @@ final practiceQuestionHeaderComponent = WidgetbookComponent(
       name: 'Long question code',
       builder: (_) => UseCaseFrame(
         builder: (context) => PracticeQuestionHeader(
-          question: WidgetbookFixtures.question(section: 'SECCION-MUY-LARGA'),
+          question: WidgetbookFixtures.longCodeQuestion(),
           currentQuestionNumber: 12,
           questionCount: 30,
           onOpenQuestionNavigator: () =>

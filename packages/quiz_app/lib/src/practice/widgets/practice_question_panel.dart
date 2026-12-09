@@ -7,6 +7,10 @@ import '../../glossary/widgets/question_prompt.dart';
 import '../session/question_answer_presentation.dart';
 
 class PracticeQuestionPanel extends StatelessWidget {
+  /// Finds the answer [option] in tests, wherever shuffling put it.
+  static ValueKey<String> answerKey(QuestionOption option) =>
+      ValueKey('answer-${option.code}');
+
   const PracticeQuestionPanel({
     super.key,
     required this.question,
@@ -106,7 +110,7 @@ class _AnswerOption extends StatelessWidget {
       excludeSemantics: true,
       onTap: answered ? null : onPressed,
       child: AppChoiceTile(
-        key: ValueKey('answer-${answer.option.code}'),
+        key: PracticeQuestionPanel.answerKey(answer.option),
         marker: Text(displayOption.code),
         state: state,
         onTap: answered ? null : onPressed,

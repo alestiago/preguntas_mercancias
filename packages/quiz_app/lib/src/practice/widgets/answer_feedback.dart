@@ -12,6 +12,10 @@ import '../session/question_answer_presentation.dart';
 /// view however long the question is. Screen readers also hear the correct
 /// answer and its rule.
 class AnswerVerdictBanner extends StatelessWidget {
+  /// Finds the points the answer scored in tests.
+  @visibleForTesting
+  static const pointsKey = ValueKey('answer-verdict-points');
+
   const AnswerVerdictBanner({
     super.key,
     required this.question,
@@ -70,7 +74,7 @@ class AnswerVerdictBanner extends StatelessWidget {
             Expanded(child: verdict),
             const SizedBox(width: AppSpacing.space12),
             Text(
-              key: const ValueKey('answer-verdict-points'),
+              key: AnswerVerdictBanner.pointsKey,
               ExamPointsFormat.signed(l10n, points),
               style: const TextStyle(
                 fontWeight: FontWeight.w700,

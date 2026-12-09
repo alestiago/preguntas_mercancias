@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:quiz_app/component_library.dart';
 import 'package:widgetbook/widgetbook.dart';
 
+import '../../../../../fixtures/widgetbook_fixtures.dart';
 import '../../../../../support/callback_notification.dart';
 
 /// The page with sample text. Each app's own tips are under its folder
@@ -19,19 +19,7 @@ final studyTipViewComponent = WidgetbookComponent(
           labelBuilder: (kind) => kind.name,
         );
         return StudyTipView(
-          tip: StudyTip(
-            id: 'sample',
-            kind: kind,
-            title: '«Todas son correctas» suele ser la buena',
-            body:
-                'Cuando aparece entre las opciones, es la respuesta correcta '
-                '**casi 2 de cada 3 veces**. Si dudas entre ella y otra, '
-                'apuesta por ella.',
-            evidence:
-                'Correcta en el 64 % de las 401 preguntas oficiales que la '
-                'tienen.',
-            illustration: const Placeholder(),
-          ),
+          tip: WidgetbookFixtures.studyTip(kind),
           onDismissed: () => showCallbackNotification(context, 'onDismissed'),
         );
       },

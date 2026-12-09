@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quiz_app/testing.dart';
 import 'package:ui_kit/ui_kit.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
@@ -26,9 +27,12 @@ final class QuizAppRobot {
   /// Taps next until the last onboarding page, the answer-shuffle choice.
   Future<void> goToLastOnboardingPage() async {
     while (_exists('onboarding-next-button')) {
-      await _tapKey('onboarding-next-button');
+      await nextOnboardingPage();
     }
   }
+
+  /// Goes to the next onboarding page.
+  Future<void> nextOnboardingPage() => _tapKey('onboarding-next-button');
 
   /// On the last onboarding page, turns answer shuffling on or off.
   Future<void> setOnboardingAnswerShuffle({required bool enabled}) async {
@@ -270,20 +274,24 @@ final class QuizAppRobot {
   Future<void> clearAnswerHistorySearch() =>
       _tapKey('answer-history-search-clear');
 
+  /// Shows only the wrong answers in the answers tab, or all of them again.
+  Future<void> toggleOnlyIncorrectAnswers() =>
+      _tapKey('answer-history-only-incorrect-filter');
+
   /// Shows the simulacros tab of the open history, where it opens.
   Future<void> showExamHistory() => _tapKey('history-exams-tab');
 
   /// Leaves a simulacro summary with its bottom button ("Volver al inicio" or
   /// "Volver al historial"), scrolling down to it first.
+  ///
+  /// The summary builds lazily, so the button may not exist until it scrolls
+  /// into view: it looks for any of them.
   Future<void> leaveSummary() async {
-    final button = find.byKey(
-      ValueKey(
-        _exists('back-to-home-button')
-            ? 'back-to-home-button'
-            : _exists('back-to-search-button')
-            ? 'back-to-search-button'
-            : 'back-to-answer-history-button',
-      ),
+    final keys = PracticeSummaryReturnDestination.values
+        .map(PracticeSummaryPage.returnButtonKey)
+        .toSet();
+    final button = find.byWidgetPredicate(
+      (widget) => keys.contains(widget.key),
     );
     await tester.scrollUntilVisible(
       button,
@@ -294,13 +302,15 @@ final class QuizAppRobot {
   }
 
   /// Reviews the missed questions from a simulacro summary.
-  Future<void> reviewMistakes() => _tapSummaryAction('review-mistakes-button');
+  Future<void> reviewMistakes() =>
+      _tapSummaryAction(PracticeSummaryPage.reviewMistakesButtonKey);
 
   /// Retakes the exam from a simulacro summary.
-  Future<void> retakeExam() => _tapSummaryAction('retake-exam-button');
+  Future<void> retakeExam() =>
+      _tapSummaryAction(PracticeSummaryPage.retakeExamButtonKey);
 
-  Future<void> _tapSummaryAction(String key) async {
-    final button = find.byKey(ValueKey(key));
+  Future<void> _tapSummaryAction(Key key) async {
+    final button = find.byKey(key);
     await tester.scrollUntilVisible(
       button,
       300,
@@ -315,7 +325,7 @@ final class QuizAppRobot {
 
   /// From an open simulacro result, opens the settings it followed.
   Future<void> openExamResultSettings() =>
-      _tapKey('exam-result-settings-button');
+      _tap(find.byKey(PracticeSummaryPage.settingsButtonKey));
 
   Future<void> openSettings() => _tapKey('settings-button');
 
@@ -325,42 +335,46 @@ final class QuizAppRobot {
   /// Answers the current question with [option], identified by its canonical
   /// letter, not by where it is shown.
   Future<void> answer(QuestionOption option) =>
-      _tapKey('answer-${option.code}');
+      _tap(find.byKey(PracticeQuestionPanel.answerKey(option)));
 
   /// Next, finish or restart, whichever the footer offers.
-  Future<void> continueSession() => _tapKey('next-question-button');
+  Future<void> continueSession() =>
+      _tap(find.byKey(PracticeSessionFooter.nextKey));
 
-  Future<void> previousQuestion() => _tapKey('previous-question-button');
+  Future<void> previousQuestion() =>
+      _tap(find.byKey(PracticeSessionFooter.previousKey));
 
   /// Opens the question list of an exam, from the header or the app bar.
   Future<void> openQuestionNavigator() async {
-    await _tapKey(
-      _exists('question-navigation-open-button')
-          ? 'question-navigation-open-button'
-          : 'question-navigation-app-bar-button',
+    final header = find.byKey(PracticeQuestionHeader.navigatorButtonKey);
+    await _tap(
+      header.evaluate().isNotEmpty
+          ? header
+          : find.byKey(PracticePageAppBar.navigatorButtonKey),
     );
   }
 
   /// Jumps to question [number] (from 1) from the open question list.
   Future<void> openQuestion(int number) =>
-      _tapKey('question-navigation-tile-$number');
+      _tap(find.byKey(QuestionNavigationDrawer.tileKey(number)));
 
   Future<void> closeQuestionNavigator() => _tap(find.byTooltip('Cancelar'));
 
   /// Asks to leave an exam. A dialog asks to pause or discard it once a
   /// question has an answer.
-  Future<void> requestExit() => _tapKey('exit-practice-button');
+  Future<void> requestExit() =>
+      _tap(find.byKey(ExitPracticeIconButton.exitButtonKey));
 
   /// Leaves the simulacro, keeping it to continue later.
   Future<void> pauseSimulacro() async {
     await requestExit();
-    await _tapKey('exit-simulacro-pause-button');
+    await _tap(find.byKey(ExitPracticeIconButton.pauseButtonKey));
   }
 
   /// Leaves the simulacro for good.
   Future<void> discardSimulacroOnExit() async {
     await requestExit();
-    await _tapKey('exit-simulacro-discard-button');
+    await _tap(find.byKey(ExitPracticeIconButton.discardButtonKey));
   }
 
   /// Continues the simulacro in progress from its card (home, setup or
@@ -380,6 +394,9 @@ final class QuizAppRobot {
 
   Future<void> cancelDialog() => _tap(find.text('Cancelar'));
 
+  /// Tries again after a page failed to load.
+  Future<void> retry() => _tap(find.text('Reintentar'));
+
   /// Taps [words] in the question's prompt, a glossary term, to open its
   /// definition.
   Future<void> openGlossaryTerm(String words) async {
@@ -388,6 +405,13 @@ final class QuizAppRobot {
   }
 
   Future<void> requestProgressReset() => _tapKey('reset-progress-tile');
+
+  /// Confirms the progress reset that [requestProgressReset] asked about.
+  Future<void> confirmProgressReset() =>
+      _tapKey('confirm-reset-progress-button');
+
+  /// From the open settings, shows the onboarding again.
+  Future<void> replayOnboarding() => _tapKey('replay-onboarding-tile');
 
   /// Leaves the current page with its back button.
   Future<void> back() => _tap(find.byType(BackButton));

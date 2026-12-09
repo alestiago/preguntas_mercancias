@@ -68,13 +68,11 @@ void main() {
     expect(find.text('Opciones de desarrollador'), findsOneWidget);
 
     await tester.ensureVisible(find.byKey(_replayTile));
-    await tester.tap(find.byKey(_replayTile));
-    await tester.pumpAndSettle();
+    await robot.replayOnboarding();
 
     expect(find.byType(OnboardingView), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey('onboarding-skip-button')));
-    await tester.pumpAndSettle();
+    await robot.skipOnboarding();
 
     expect(find.byType(OnboardingView), findsNothing);
     expect(find.byKey(_replayTile), findsOneWidget);
@@ -90,8 +88,7 @@ void main() {
     final robot = QuizAppRobot(tester);
     await robot.openSettings();
     await tester.ensureVisible(find.byKey(_replayTile));
-    await tester.tap(find.byKey(_replayTile));
-    await tester.pumpAndSettle();
+    await robot.replayOnboarding();
 
     await robot.finishOnboarding(answerShuffleEnabled: false);
 

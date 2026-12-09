@@ -56,13 +56,6 @@ void main() {
       );
     }
 
-    Future<void> goToLastPage(WidgetTester tester) async {
-      for (var i = 0; i < _steps.length; i++) {
-        await tester.tap(find.byKey(_next));
-        await tester.pumpAndSettle();
-      }
-    }
-
     AppSwitch shuffleSwitch(WidgetTester tester) => tester.widget<AppSwitch>(
       find.descendant(
         of: find.byKey(_shuffleRow),
@@ -134,8 +127,8 @@ void main() {
       tester,
     ) async {
       await pumpView(tester);
-      await tester.tap(find.byKey(_next));
-      await tester.pumpAndSettle();
+      final robot = QuizAppRobot(tester);
+      await robot.nextOnboardingPage();
 
       final screen = tester.getSize(find.byType(OnboardingView));
       final back = tester.getRect(find.byKey(_back));
@@ -154,8 +147,8 @@ void main() {
     testWidgets('back returns to the previous step', (tester) async {
       await pumpView(tester);
 
-      await tester.tap(find.byKey(_next));
-      await tester.pumpAndSettle();
+      final robot = QuizAppRobot(tester);
+      await robot.nextOnboardingPage();
       await tester.tap(find.byKey(_back));
       await tester.pumpAndSettle();
 
@@ -166,8 +159,8 @@ void main() {
     testWidgets('swiping right returns to the previous step', (tester) async {
       await pumpView(tester);
 
-      await tester.tap(find.byKey(_next));
-      await tester.pumpAndSettle();
+      final robot = QuizAppRobot(tester);
+      await robot.nextOnboardingPage();
       await tester.fling(find.byKey(_pageView), const Offset(400, 0), 1000);
       await tester.pumpAndSettle();
 
@@ -190,8 +183,8 @@ void main() {
     testWidgets('system back goes to the previous step', (tester) async {
       await pumpView(tester);
 
-      await tester.tap(find.byKey(_next));
-      await tester.pumpAndSettle();
+      final robot = QuizAppRobot(tester);
+      await robot.nextOnboardingPage();
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
 
@@ -232,8 +225,8 @@ void main() {
     testWidgets('next advances one step at a time', (tester) async {
       await pumpView(tester);
 
-      await tester.tap(find.byKey(_next));
-      await tester.pumpAndSettle();
+      final robot = QuizAppRobot(tester);
+      await robot.nextOnboardingPage();
 
       expect(find.text('Dos'), findsOneWidget);
       expect(find.bySemanticsLabel('Página 2 de 4'), findsOneWidget);
@@ -266,18 +259,17 @@ void main() {
       tester,
     ) async {
       await pumpView(tester);
+      final robot = QuizAppRobot(tester);
 
       for (var i = 0; i < _steps.length - 1; i++) {
-        await tester.tap(find.byKey(_next));
-        await tester.pumpAndSettle();
+        await robot.nextOnboardingPage();
       }
 
       expect(find.text('Tres'), findsOneWidget);
       expect(find.byKey(_next), findsOneWidget);
       expect(find.byKey(_start), findsNothing);
 
-      await tester.tap(find.byKey(_next));
-      await tester.pumpAndSettle();
+      await robot.nextOnboardingPage();
 
       expect(find.text('¿Mezclamos las respuestas?'), findsOneWidget);
       expect(find.text('Mezclar las respuestas'), findsOneWidget);
@@ -288,7 +280,8 @@ void main() {
       tester,
     ) async {
       await pumpView(tester);
-      await goToLastPage(tester);
+      final robot = QuizAppRobot(tester);
+      await robot.goToLastOnboardingPage();
 
       expect(find.text('¿Mezclamos las respuestas?'), findsOneWidget);
       expect(find.byKey(_next), findsNothing);
@@ -304,7 +297,8 @@ void main() {
 
     testWidgets('shows the saved answer-shuffle preference', (tester) async {
       await pumpView(tester, answerShuffleEnabled: false);
-      await goToLastPage(tester);
+      final robot = QuizAppRobot(tester);
+      await robot.goToLastOnboardingPage();
 
       expect(shuffleSwitch(tester).value, isFalse);
     });
@@ -313,7 +307,8 @@ void main() {
       tester,
     ) async {
       await pumpView(tester);
-      await goToLastPage(tester);
+      final robot = QuizAppRobot(tester);
+      await robot.goToLastOnboardingPage();
       await tester.ensureVisible(find.byKey(_shuffleRow));
       await tester.pumpAndSettle();
 
@@ -331,7 +326,8 @@ void main() {
       tester,
     ) async {
       await pumpView(tester, canChangeAnswerShuffle: false);
-      await goToLastPage(tester);
+      final robot = QuizAppRobot(tester);
+      await robot.goToLastOnboardingPage();
       await tester.ensureVisible(find.byKey(_shuffleRow));
       await tester.pumpAndSettle();
 
@@ -352,8 +348,8 @@ void main() {
         findsNothing,
       );
 
-      await tester.tap(find.byKey(_next));
-      await tester.pumpAndSettle();
+      final robot = QuizAppRobot(tester);
+      await robot.nextOnboardingPage();
 
       expect(find.text('Dos'), findsOneWidget);
     });

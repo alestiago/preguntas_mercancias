@@ -4,6 +4,7 @@ import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_app/testing.dart';
 
 void main() {
   final configuration = QuizAppFixtures.buildConfiguration(
@@ -53,7 +54,8 @@ void main() {
   ) async {
     await pumpWithMissedQuestion(tester, '1A01001');
 
-    await QuizAppRobot(tester).openPendingSectionSelection();
+    final robot = QuizAppRobot(tester);
+    await robot.openPendingSectionSelection();
 
     expect(find.text('¿Qué quieres practicar?'), findsOneWidget);
     expect(find.text('Todas las materias'), findsOneWidget);
@@ -84,9 +86,10 @@ void main() {
   testWidgets('practices every section from all of them', (tester) async {
     await pumpWithMissedQuestion(tester, '1A01001');
 
-    await QuizAppRobot(tester).openPendingPractice();
+    final robot = QuizAppRobot(tester);
+    await robot.openPendingPractice();
 
-    expect(find.byKey(const ValueKey('practice-section-title')), findsNothing);
+    expect(find.byKey(PracticePageAppBar.sectionTitleKey), findsNothing);
     expect(find.text('Pregunta 1B'), findsOneWidget);
   });
 
@@ -116,8 +119,7 @@ void main() {
     final robot = QuizAppRobot(tester);
     await robot.openPendingSectionSelection();
 
-    await tester.tap(find.byKey(const ValueKey('section-selection-1A')));
-    await tester.pumpAndSettle();
+    await robot.chooseSection('1A');
 
     expect(find.text('¿Qué quieres practicar?'), findsOneWidget);
     expect(find.text('Pregunta 1A'), findsNothing);
@@ -141,8 +143,8 @@ void main() {
       questionProgressStore: progressStore,
     );
 
-    await tester.tap(find.byKey(const ValueKey('home-unanswered-stat')));
-    await tester.pumpAndSettle();
+    final robot = QuizAppRobot(tester);
+    await robot.openPendingSectionSelection();
 
     expect(find.text('¿Qué quieres practicar?'), findsNothing);
     expect(find.text('Pregunta 1A'), findsOneWidget);

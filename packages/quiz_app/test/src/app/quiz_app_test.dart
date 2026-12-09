@@ -55,7 +55,8 @@ void main() {
           .data,
       '2',
     );
-    await QuizAppRobot(tester).openExam();
+    final robot = QuizAppRobot(tester);
+    await robot.openExam();
 
     expect(find.text('Pregunta 1 de 2'), findsOneWidget);
   });
@@ -64,15 +65,12 @@ void main() {
     tester,
   ) async {
     await pumpSmallBank(tester);
-    await tester.tap(find.byKey(const ValueKey('home-unanswered-stat')));
-    await tester.pumpAndSettle();
+    final robot = QuizAppRobot(tester);
+    await robot.openPendingSectionSelection();
 
     expect(find.byType(ChoiceChip), findsNothing);
 
-    final answer = find.byKey(const ValueKey('answer-A'));
-    await tester.ensureVisible(answer);
-    await tester.tap(answer);
-    await tester.pumpAndSettle();
+    await robot.answer(QuestionOption.a);
 
     expect(find.text('Correcta'), findsOneWidget);
     expect(find.textContaining('Norma'), findsNothing);

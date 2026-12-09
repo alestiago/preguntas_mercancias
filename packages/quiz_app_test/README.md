@@ -1,6 +1,8 @@
 # quiz_app_test
 
-Test helpers for the quiz apps. Use it in `dev_dependencies` only.
+Test helpers for the quiz apps. Use it in `dev_dependencies` only. The one
+exception is `package:quiz_app_test/fixtures.dart`, `QuizAppFixtures` without
+the test framework: the Widgetbook catalog depends on it to show the same data.
 
 | API | Use |
 | --- | --- |

@@ -22,6 +22,20 @@ import '../../navigation/app_page.dart';
 enum PracticeSummaryReturnDestination { home, answerHistory, search }
 
 class PracticeSummaryPage extends StatelessWidget implements AppPage {
+  /// Finds the button that shows the settings the exam followed in tests.
+  static const settingsButtonKey = ValueKey('exam-result-settings-button');
+
+  /// Finds the button that reviews the mistakes in tests.
+  static const reviewMistakesButtonKey = ValueKey('review-mistakes-button');
+
+  /// Finds the button that retakes the exam in tests.
+  static const retakeExamButtonKey = ValueKey('retake-exam-button');
+
+  /// Finds the button that goes back to [destination] in tests.
+  static ValueKey<String> returnButtonKey(
+    PracticeSummaryReturnDestination destination,
+  ) => ValueKey(destination.buttonKey);
+
   const PracticeSummaryPage({
     super.key,
     required this.summary,
@@ -72,7 +86,7 @@ class PracticeSummaryPage extends StatelessWidget implements AppPage {
             Padding(
               padding: const EdgeInsetsDirectional.only(end: AppSpacing.space8),
               child: IconButton(
-                key: const ValueKey('exam-result-settings-button'),
+                key: PracticeSummaryPage.settingsButtonKey,
                 tooltip: l10n.examResultSettingsOpen,
                 onPressed: () => AppNavigator.push<void>(
                   context,
@@ -132,19 +146,21 @@ class PracticeSummaryPage extends StatelessWidget implements AppPage {
                     // without mistakes, going back is.
                     if (_showsReviewMistakes)
                       AppButton(
-                        key: const ValueKey('review-mistakes-button'),
+                        key: PracticeSummaryPage.reviewMistakesButtonKey,
                         onPressed: () => _reviewMistakes(context),
                         child: Text(l10n.practiceSummaryReviewMistakes),
                       ),
                     if (exam case final exam? when _questionsInBank.isNotEmpty)
                       AppButton(
-                        key: const ValueKey('retake-exam-button'),
+                        key: PracticeSummaryPage.retakeExamButtonKey,
                         kind: AppButtonKind.secondary,
                         onPressed: () => _retakeExam(context, exam),
                         child: Text(l10n.practiceSummaryRetakeExam),
                       ),
                     AppButton(
-                      key: ValueKey(returnDestination.buttonKey),
+                      key: PracticeSummaryPage.returnButtonKey(
+                        returnDestination,
+                      ),
                       kind: _showsReviewMistakes
                           ? AppButtonKind.secondary
                           : AppButtonKind.primary,

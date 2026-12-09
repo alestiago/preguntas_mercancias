@@ -134,8 +134,7 @@ void main() {
     expect(find.text('No se pudo preparar la búsqueda.'), findsOneWidget);
 
     search.indexError = null;
-    await tester.tap(find.text('Reintentar'));
-    await tester.pumpAndSettle();
+    await robot.retry();
     await robot.searchFor('segunda');
 
     expect(find.text('Segunda pregunta'), findsOneWidget);
@@ -149,8 +148,7 @@ void main() {
     expect(find.text('No se pudo completar la búsqueda.'), findsOneWidget);
 
     search.searchError = null;
-    await tester.tap(find.text('Reintentar'));
-    await tester.pumpAndSettle();
+    await robot.retry();
 
     expect(find.text('Segunda pregunta'), findsOneWidget);
   });

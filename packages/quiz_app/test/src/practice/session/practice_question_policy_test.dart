@@ -15,17 +15,17 @@ void main() {
       final questions = QuizAppFixtures.homeQuestions();
       final snapshot = QuestionProgressSnapshot(
         byQuestionCode: {
-          questions[0].code: _progress(
+          questions[0].code: QuizAppFixtures.progress(
             questions[0],
+            correct: false,
             correctAttempts: 1,
             incorrectAttempts: 1,
-            lastAnswerWasCorrect: false,
           ),
-          questions[1].code: _progress(
+          questions[1].code: QuizAppFixtures.progress(
             questions[1],
+            correct: false,
             correctAttempts: 0,
             incorrectAttempts: 2,
-            lastAnswerWasCorrect: false,
           ),
         },
       );
@@ -56,23 +56,19 @@ void main() {
       );
       final snapshot = QuestionProgressSnapshot(
         byQuestionCode: {
-          questions[0].code: _progress(
+          questions[0].code: QuizAppFixtures.progress(
             questions[0],
+            correct: false,
             correctAttempts: 1,
             incorrectAttempts: 1,
-            lastAnswerWasCorrect: false,
           ),
-          questions[1].code: _progress(
+          questions[1].code: QuizAppFixtures.progress(
             questions[1],
-            correctAttempts: 0,
-            incorrectAttempts: 1,
-            lastAnswerWasCorrect: false,
+            correct: false,
           ),
-          unknownQuestion.code: _progress(
+          unknownQuestion.code: QuizAppFixtures.progress(
             unknownQuestion,
-            correctAttempts: 0,
-            incorrectAttempts: 1,
-            lastAnswerWasCorrect: false,
+            correct: false,
           ),
         },
       );
@@ -129,12 +125,7 @@ void main() {
       final snapshot = QuestionProgressSnapshot(
         byQuestionCode: {
           for (final index in [0, 2, 3])
-            questions[index].code: _progress(
-              questions[index],
-              correctAttempts: 1,
-              incorrectAttempts: 0,
-              lastAnswerWasCorrect: true,
-            ),
+            questions[index].code: QuizAppFixtures.progress(questions[index]),
         },
       );
 
@@ -152,12 +143,7 @@ void main() {
       final question = QuizAppFixtures.questions().first;
       final snapshot = QuestionProgressSnapshot(
         byQuestionCode: {
-          question.code: _progress(
-            question,
-            correctAttempts: 0,
-            incorrectAttempts: 1,
-            lastAnswerWasCorrect: false,
-          ),
+          question.code: QuizAppFixtures.progress(question, correct: false),
         },
       );
 
@@ -193,20 +179,7 @@ void main() {
       final [question, other] = QuizAppFixtures.questions();
       // Lifetime mastery doesn't matter: the question was right once before.
       final mastered = QuestionProgressSnapshot(
-        byQuestionCode: {
-          question.code: QuestionProgress(
-            questionCode: question.code,
-            section: question.section,
-            lastSelectedOption: question.correctOption,
-            correctOption: question.correctOption,
-            lastAnswerWasCorrect: true,
-            attempts: 1,
-            correctAttempts: 1,
-            incorrectAttempts: 0,
-            firstAnsweredAt: DateTime(2026),
-            lastAnsweredAt: DateTime(2026),
-          ),
-        },
+        byQuestionCode: {question.code: QuizAppFixtures.progress(question)},
       );
       bool eligible(SessionAnswers answers) => policy.isEligible(
         question: question,
@@ -276,27 +249,4 @@ void main() {
       expect(summary.hashCode, equalSummary.hashCode);
     });
   });
-}
-
-QuestionProgress _progress(
-  Question question, {
-  required int correctAttempts,
-  required int incorrectAttempts,
-  required bool lastAnswerWasCorrect,
-}) {
-  final answeredAt = DateTime(2026);
-  return QuestionProgress(
-    questionCode: question.code,
-    section: question.section,
-    lastSelectedOption: lastAnswerWasCorrect
-        ? question.correctOption
-        : QuizAppFixtures.wrongOptionFor(question),
-    correctOption: question.correctOption,
-    lastAnswerWasCorrect: lastAnswerWasCorrect,
-    attempts: correctAttempts + incorrectAttempts,
-    correctAttempts: correctAttempts,
-    incorrectAttempts: incorrectAttempts,
-    firstAnsweredAt: answeredAt,
-    lastAnsweredAt: answeredAt,
-  );
 }

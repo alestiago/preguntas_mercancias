@@ -3,7 +3,6 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_test_kit/flutter_test_kit.dart';
 import 'package:quiz_app/quiz_app.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'fakes/fake_exam_preset_store.dart';
@@ -48,13 +47,9 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
       // The first question answered correctly, the second one not.
       for (final (index, question) in catalog.questions.take(2).indexed) {
         await progressStore.recordAnswer(
-          QuestionAnswerRecord(
-            questionCode: question.code,
-            section: question.section,
-            selectedOption: index == 0
-                ? question.correctOption
-                : QuizAppFixtures.wrongOptionFor(question),
-            correctOption: question.correctOption,
+          QuizAppFixtures.answerRecord(
+            question,
+            correct: index == 0,
             answeredAt: DateTime(2026, 5, 1, 10 + index),
           ),
         );
@@ -72,13 +67,9 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
       // They repeat the outcomes above, so home doesn't change.
       for (final (index, question) in catalog.questions.take(2).indexed) {
         await progressStore.recordAnswer(
-          QuestionAnswerRecord(
-            questionCode: question.code,
-            section: question.section,
-            selectedOption: index == 0
-                ? question.correctOption
-                : QuizAppFixtures.wrongOptionFor(question),
-            correctOption: question.correctOption,
+          QuizAppFixtures.answerRecord(
+            question,
+            correct: index == 0,
             answeredAt: savedExamStartedAt.add(Duration(minutes: 5 + index)),
             examSessionId: savedExamStartedAt.microsecondsSinceEpoch,
           ),

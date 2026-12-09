@@ -5,7 +5,7 @@ import 'package:ui_kit/ui_kit.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 import '../../../../../../support/exam_scoring_knobs.dart';
-import '../../../../../../support/fixture_factory.dart';
+import '../../../../../../fixtures/widgetbook_fixtures.dart';
 import '../../../../../../support/use_case_frame.dart';
 
 final practiceSummaryQuestionTileComponent = WidgetbookComponent(

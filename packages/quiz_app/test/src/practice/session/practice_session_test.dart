@@ -108,7 +108,9 @@ void main() {
       final moved = session.moveToNextEligible(
         configuration: const PracticeSessionConfiguration.review(),
         progressSnapshot: QuestionProgressSnapshot(
-          byQuestionCode: {question.code: _incorrectProgress(question)},
+          byQuestionCode: {
+            question.code: QuizAppFixtures.progress(question, correct: false),
+          },
         ),
       );
 
@@ -137,20 +139,4 @@ void main() {
       expect(identical(restarted.questions, session.questions), isTrue);
     });
   });
-}
-
-QuestionProgress _incorrectProgress(Question question) {
-  final answeredAt = DateTime.utc(2026);
-  return QuestionProgress(
-    questionCode: question.code,
-    section: question.section,
-    lastSelectedOption: QuestionOption.a,
-    correctOption: question.correctOption,
-    lastAnswerWasCorrect: false,
-    attempts: 1,
-    correctAttempts: 0,
-    incorrectAttempts: 1,
-    firstAnsweredAt: answeredAt,
-    lastAnsweredAt: answeredAt,
-  );
 }

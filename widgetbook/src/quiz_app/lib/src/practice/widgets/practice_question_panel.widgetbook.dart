@@ -1,12 +1,10 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:quiz_app/component_library.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 import '../../../../../support/callback_notification.dart';
-import '../../../../../support/fixture_factory.dart';
+import '../../../../../fixtures/widgetbook_fixtures.dart';
 import '../../../../../support/use_case_frame.dart';
 
 final practiceQuestionPanelComponent = WidgetbookComponent(
@@ -43,23 +41,6 @@ final practiceQuestionPanelComponent = WidgetbookComponent(
   ],
 );
 
-const _glossaryPrompt =
-    'En los pacientes diagnosticados de EPOC con bajo riesgo de agudizaciones '
-    'se recomienda vacunación: señale la opción INCORRECTA';
-
-final _glossary = Glossary([
-  GlossaryTerm(
-    id: 'epoc',
-    term: 'EPOC',
-    definition:
-        'Enfermedad pulmonar obstructiva crónica. Enfermedad del pulmón con '
-        'síntomas respiratorios crónicos que obstruyen el flujo de aire de '
-        'forma persistente. Su principal factor de riesgo es el tabaco.',
-    source: 'GOLD, informe 2023',
-    sourceUrl: Uri.parse('https://goldcopd.org'),
-  ),
-]);
-
 class _InteractiveQuestionPanel extends StatefulWidget {
   const _InteractiveQuestionPanel({
     super.key,
@@ -86,20 +67,14 @@ class _InteractiveQuestionPanelState extends State<_InteractiveQuestionPanel> {
 
   @override
   Widget build(BuildContext context) {
-    final fixture = WidgetbookFixtures.question(
-      prompt: widget.glossaryTerm
-          ? _glossaryPrompt
-          : widget.longContent
-          ? 'En un supuesto de transporte nacional con varias operaciones de carga, descarga y tránsito, ¿qué documentación debe conservar el conductor para acreditar el cumplimiento de todas las obligaciones aplicables durante el trayecto completo?'
-          : null,
-    );
     final question = widget.glossaryTerm
-        ? _withTerm(fixture, 'epoc', 'EPOC')
-        : fixture;
-    final presentation = QuestionAnswerPresentation.forSession(
+        ? WidgetbookFixtures.questionWithGlossaryTerm()
+        : widget.longContent
+        ? WidgetbookFixtures.longQuestion()
+        : WidgetbookFixtures.question();
+    final presentation = WidgetbookFixtures.presentation(
       question,
-      shuffleAnswers: widget.shuffled,
-      random: Random(7),
+      shuffled: widget.shuffled,
     );
 
     return UseCaseFrame(
@@ -107,7 +82,9 @@ class _InteractiveQuestionPanelState extends State<_InteractiveQuestionPanel> {
         question: question,
         answerPresentation: presentation,
         selectedOption: _selectedOption,
-        glossary: widget.glossaryTerm ? _glossary : Glossary.empty,
+        glossary: widget.glossaryTerm
+            ? WidgetbookFixtures.glossary
+            : Glossary.empty,
         onAnswer: (option) {
           setState(() => _selectedOption = option);
           showCallbackNotification(
@@ -119,19 +96,4 @@ class _InteractiveQuestionPanelState extends State<_InteractiveQuestionPanel> {
       ),
     );
   }
-}
-
-/// [question] with [words] of its prompt linked to the term [termId].
-Question _withTerm(Question question, String termId, String words) {
-  final start = question.prompt.indexOf(words);
-  return Question(
-    code: question.code,
-    section: question.section,
-    prompt: question.prompt,
-    answers: question.answers,
-    correctOption: question.correctOption,
-    promptTerms: [
-      QuestionTerm(termId: termId, start: start, end: start + words.length),
-    ],
-  );
 }

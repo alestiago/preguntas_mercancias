@@ -7,6 +7,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_app/testing.dart';
 
 void main() {
   testWidgets('reports the canonical option selected from the panel', (
@@ -33,7 +34,9 @@ void main() {
       ),
     );
 
-    await tester.tap(find.byKey(const ValueKey('answer-B')));
+    await tester.tap(
+      find.byKey(PracticeQuestionPanel.answerKey(QuestionOption.b)),
+    );
 
     expect(selectedOption, QuestionOption.b);
   });
@@ -61,17 +64,17 @@ void main() {
 
     final theme = QuizAppFixtures.theme;
     final resultColors = theme.colors;
-    Color? fillOf(String key) => tester
+    Color? fillOf(QuestionOption option) => tester
         .widget<Material>(
           find.descendant(
-            of: find.byKey(ValueKey(key)),
+            of: find.byKey(PracticeQuestionPanel.answerKey(option)),
             matching: find.byType(Material),
           ),
         )
         .color;
 
-    expect(fillOf('answer-B'), resultColors.correctContainer);
-    expect(fillOf('answer-A'), theme.colors.incorrectContainer);
+    expect(fillOf(QuestionOption.b), resultColors.correctContainer);
+    expect(fillOf(QuestionOption.a), theme.colors.incorrectContainer);
   });
 
   testWidgets('announces canonical selection and result status', (

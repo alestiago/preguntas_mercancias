@@ -37,7 +37,8 @@ void main() {
     expect(find.text('Bienvenida'), findsOneWidget);
     expect(find.text(_homeTitle), findsNothing);
 
-    await QuizAppRobot(tester).finishOnboarding();
+    final robot = QuizAppRobot(tester);
+    await robot.finishOnboarding();
 
     expect(find.byType(OnboardingView), findsNothing);
     expect(find.text(_homeTitle), findsOneWidget);
@@ -58,8 +59,8 @@ void main() {
   testWidgets('skip goes home and persists completion', (tester) async {
     await pumpAppWith(tester, FakeSettingsStore(onboardingCompleted: false));
 
-    await tester.tap(find.byKey(const ValueKey('onboarding-skip-button')));
-    await tester.pumpAndSettle();
+    final robot = QuizAppRobot(tester);
+    await robot.skipOnboarding();
 
     expect(find.text(_homeTitle), findsOneWidget);
     expect(settingsStore.onboardingCompleted, isTrue);
@@ -87,8 +88,8 @@ void main() {
   testWidgets('skipping keeps answer shuffling on', (tester) async {
     await pumpAppWith(tester, FakeSettingsStore(onboardingCompleted: false));
 
-    await tester.tap(find.byKey(const ValueKey('onboarding-skip-button')));
-    await tester.pumpAndSettle();
+    final robot = QuizAppRobot(tester);
+    await robot.skipOnboarding();
 
     expect(settingsStore.answerShuffleEnabled, isTrue);
   });
@@ -118,8 +119,8 @@ void main() {
         ..onboardingWriteError = StateError('write failed'),
     );
 
-    await tester.tap(find.byKey(const ValueKey('onboarding-skip-button')));
-    await tester.pumpAndSettle();
+    final robot = QuizAppRobot(tester);
+    await robot.skipOnboarding();
 
     expect(find.text(_homeTitle), findsOneWidget);
     expect(settingsStore.onboardingCompleted, isFalse);

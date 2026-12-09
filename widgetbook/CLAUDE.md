@@ -16,6 +16,13 @@ See [README.md](README.md) and [the original plan](../plans/archive/WIDGETBOOK_P
   the `component_library.dart` of `quiz_app` or an app. Never copy widget code here.
 - Callbacks show a SnackBar naming the callback and its value. Reuse the
   helpers in `src/support/`.
+- Story data comes from `WidgetbookFixtures` (`src/fixtures/`), built like
+  `QuizAppFixtures`: a private function per fixture in a part file of
+  `widgetbook_fixtures.dart`, published as a static member. Use
+  `QuizAppFixtures` (`package:quiz_app_test/fixtures.dart`) for what stories
+  share with tests, such as `QuizAppFixtures.wrongOptionFor`; never assume
+  which option is correct. Import only `fixtures.dart` from `quiz_app_test`:
+  its main library brings the test framework.
 - Add knobs only for inputs that change how the widget looks or behaves.
 - Widgets that load `pm_app` assets (images) need `PmAppAssets`
   (`src/support/pm_app_assets.dart`) around them, or the assets fail to load

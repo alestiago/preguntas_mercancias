@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/history/answer_history.dart';
 import 'package:quiz_app/src/history/widgets/answer_history_list.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
@@ -14,11 +13,9 @@ void main() {
     final semantics = tester.ensureSemantics();
     final question = QuizAppFixtures.questions().first;
     Question? selectedQuestion;
-    final answer = QuestionAnswerRecord(
-      questionCode: question.code,
-      section: question.section,
+    final answer = QuizAppFixtures.answerRecord(
+      question,
       selectedOption: QuestionOption.a,
-      correctOption: question.correctOption,
       answeredAt: DateTime(2026, 8, 2, 10),
     );
 

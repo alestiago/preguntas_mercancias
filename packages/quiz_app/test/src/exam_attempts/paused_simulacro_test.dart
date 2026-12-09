@@ -4,6 +4,7 @@ import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_app/testing.dart';
 
 void main() {
   late FakeQuestionProgressStore progressStore;
@@ -105,8 +106,18 @@ void main() {
 
     expect(find.text('Pregunta 2 de 3'), findsOneWidget);
     expect(
-      tester.getTopLeft(find.byKey(const ValueKey('answer-D'))).dy,
-      lessThan(tester.getTopLeft(find.byKey(const ValueKey('answer-A'))).dy),
+      tester
+          .getTopLeft(
+            find.byKey(PracticeQuestionPanel.answerKey(QuestionOption.d)),
+          )
+          .dy,
+      lessThan(
+        tester
+            .getTopLeft(
+              find.byKey(PracticeQuestionPanel.answerKey(QuestionOption.a)),
+            )
+            .dy,
+      ),
     );
 
     // The first question stays answered and locked.

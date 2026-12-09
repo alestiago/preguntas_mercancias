@@ -4,7 +4,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 import '../../../../../support/exam_scoring_knobs.dart';
-import '../../../../../support/fixture_factory.dart';
+import '../../../../../fixtures/widgetbook_fixtures.dart';
 import '../../../../../support/use_case_frame.dart';
 
 final answerVerdictBannerComponent = WidgetbookComponent(
@@ -39,11 +39,15 @@ final answerVerdictBannerComponent = WidgetbookComponent(
     ),
     WidgetbookUseCase(
       name: 'Correct',
-      builder: (_) => _verdictUseCase(QuestionOption.c),
+      builder: (_) => UseCaseFrame(
+        builder: (_) => WidgetbookFixtures.verdictBanner(correct: true),
+      ),
     ),
     WidgetbookUseCase(
       name: 'Incorrect',
-      builder: (_) => _verdictUseCase(QuestionOption.a),
+      builder: (_) => UseCaseFrame(
+        builder: (_) => WidgetbookFixtures.verdictBanner(correct: false),
+      ),
     ),
   ],
 );

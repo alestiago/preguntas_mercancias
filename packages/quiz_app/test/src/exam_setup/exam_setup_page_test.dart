@@ -5,6 +5,7 @@ import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_app/testing.dart';
 
 const _quick = ExamPreset(
   id: 'quick',
@@ -125,11 +126,9 @@ void main() {
     final fixed = questions[20];
     Future<void> answer(Question question, QuestionOption option) {
       return progressStore.recordAnswer(
-        QuestionAnswerRecord(
-          questionCode: question.code,
-          section: question.section,
+        QuizAppFixtures.answerRecord(
+          question,
           selectedOption: option,
-          correctOption: question.correctOption,
           answeredAt: DateTime(2026, 12, 9),
         ),
       );
@@ -180,7 +179,7 @@ void main() {
         find.text('Cada fallo resta 0,25. En blanco no resta.'),
         findsOneWidget,
       );
-      expect(find.byKey(const ValueKey('score-pill')), findsNothing);
+      expect(find.byKey(PracticePageAppBar.scorePillKey), findsNothing);
     });
 
     testWidgets('scores each answer in points when results show', (
@@ -195,9 +194,7 @@ void main() {
 
       expect(find.text('−0,25 puntos'), findsOneWidget);
       expect(
-        tester
-            .widget<Text>(find.byKey(const ValueKey('answer-verdict-points')))
-            .data,
+        tester.widget<Text>(find.byKey(AnswerVerdictBanner.pointsKey)).data,
         '−0,25',
       );
 

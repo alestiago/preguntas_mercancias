@@ -18,6 +18,23 @@ import 'exit_practice_icon_button.dart';
 
 class PracticePageAppBar extends StatelessWidget
     implements PreferredSizeWidget {
+  /// Finds the button that opens the question list in tests.
+  static const navigatorButtonKey = ValueKey(
+    'question-navigation-app-bar-button',
+  );
+
+  /// Finds the title naming the section in tests.
+  @visibleForTesting
+  static const sectionTitleKey = ValueKey('practice-section-title');
+
+  /// Finds the simulacro timer in tests.
+  @visibleForTesting
+  static const elapsedTimeKey = ValueKey('simulacro-elapsed-time');
+
+  /// Finds the score in tests.
+  @visibleForTesting
+  static const scorePillKey = ValueKey('score-pill');
+
   const PracticePageAppBar({
     super.key,
     required this.state,
@@ -77,7 +94,7 @@ class PracticePageAppBar extends StatelessWidget
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
             child: IconButton(
-              key: const ValueKey('question-navigation-app-bar-button'),
+              key: PracticePageAppBar.navigatorButtonKey,
               tooltip: l10n.questionNavigationOpen,
               onPressed: onOpenQuestionNavigator,
               icon: const Icon(Icons.grid_view),
@@ -101,7 +118,7 @@ class _SectionTitle extends StatelessWidget {
     final theme = UiKitTheme.of(context);
     final sectionText = Text(
       section,
-      key: const ValueKey('practice-section-title'),
+      key: PracticePageAppBar.sectionTitleKey,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
     );
@@ -193,7 +210,7 @@ class _ExamElapsedTimerState extends State<_ExamElapsedTimer> {
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
           child: Text(
-            key: const ValueKey('simulacro-elapsed-time'),
+            key: PracticePageAppBar.elapsedTimeKey,
             elapsedTime,
             maxLines: 1,
             style: theme.typography.label.copyWith(
@@ -238,7 +255,7 @@ class _ScorePill extends StatelessWidget {
         label: l10n.scorePointsSemantics(points, totalAttemptCount),
         excludeSemantics: true,
         child: AppPill(
-          key: const ValueKey('score-pill'),
+          key: PracticePageAppBar.scorePillKey,
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -272,7 +289,7 @@ class _ScorePill extends StatelessWidget {
       excludeSemantics: true,
       // The icon says that the numbers are correct answers, not progress.
       child: AppPill(
-        key: const ValueKey('score-pill'),
+        key: PracticePageAppBar.scorePillKey,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [

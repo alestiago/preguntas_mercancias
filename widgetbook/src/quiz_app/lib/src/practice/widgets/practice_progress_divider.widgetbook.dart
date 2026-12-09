@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:quiz_app/component_library.dart';
 import 'package:widgetbook/widgetbook.dart';
 
+import '../../../../../fixtures/widgetbook_fixtures.dart';
 import '../../../../../support/use_case_frame.dart';
 
 final practiceProgressDividerComponent = WidgetbookComponent(
@@ -36,11 +37,11 @@ final practiceProgressDividerComponent = WidgetbookComponent(
           min: 0,
           max: 29,
         );
-        final segments = [
-          ...List.filled(correctCount, SessionQuestionStatus.correct),
-          ...List.filled(incorrectCount, SessionQuestionStatus.incorrect),
-          ...List.filled(unansweredCount, SessionQuestionStatus.unanswered),
-        ];
+        final segments = WidgetbookFixtures.sessionSegments(
+          correctCount: correctCount,
+          incorrectCount: incorrectCount,
+          unansweredCount: unansweredCount,
+        );
         final currentIndex = segments.isEmpty
             ? 0
             : min(requestedIndex, segments.length - 1);

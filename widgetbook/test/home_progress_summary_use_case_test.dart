@@ -5,7 +5,7 @@ import 'package:quiz_app/component_library.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../src/support/callback_notification.dart';
-import '../src/support/fixture_factory.dart';
+import '../src/fixtures/widgetbook_fixtures.dart';
 import '../src/support/use_case_frame.dart';
 
 void main() {

@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/practice/summary/practice_summary.dart';
-import 'package:quiz_app/src/practice/summary/practice_summary_page.dart';
-import 'package:quiz_app/src/practice/summary/widgets/exam_score_header.dart';
 import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_app/testing.dart';
 
 void main() {
   testWidgets('renders score, elapsed time, and question results', (
@@ -230,10 +229,7 @@ void main() {
         ),
       );
 
-      expect(
-        find.byKey(const ValueKey('exam-result-settings-button')),
-        findsNothing,
-      );
+      expect(find.byKey(PracticeSummaryPage.settingsButtonKey), findsNothing);
     });
   });
 
@@ -296,7 +292,7 @@ void main() {
 
       expect(find.text('2/2 (100%)'), findsOneWidget);
       expect(
-        find.byKey(const ValueKey('review-mistakes-button')),
+        find.byKey(PracticeSummaryPage.reviewMistakesButtonKey),
         findsNothing,
       );
 
@@ -319,10 +315,10 @@ void main() {
       );
 
       expect(
-        find.byKey(const ValueKey('review-mistakes-button')),
+        find.byKey(PracticeSummaryPage.reviewMistakesButtonKey),
         findsNothing,
       );
-      expect(find.byKey(const ValueKey('retake-exam-button')), findsNothing);
+      expect(find.byKey(PracticeSummaryPage.retakeExamButtonKey), findsNothing);
     });
   });
 }

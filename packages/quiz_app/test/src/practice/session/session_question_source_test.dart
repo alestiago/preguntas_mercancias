@@ -48,7 +48,7 @@ void main() {
         );
         final progress = QuestionProgressSnapshot(
           byQuestionCode: {
-            questions.first.code: _answeredProgress(questions.first),
+            questions.first.code: QuizAppFixtures.progress(questions.first),
           },
         );
 
@@ -218,20 +218,4 @@ void main() {
       );
     });
   });
-}
-
-QuestionProgress _answeredProgress(Question question) {
-  final answeredAt = DateTime.utc(2026);
-  return QuestionProgress(
-    questionCode: question.code,
-    section: question.section,
-    lastSelectedOption: question.correctOption,
-    correctOption: question.correctOption,
-    lastAnswerWasCorrect: true,
-    attempts: 1,
-    correctAttempts: 1,
-    incorrectAttempts: 0,
-    firstAnsweredAt: answeredAt,
-    lastAnsweredAt: answeredAt,
-  );
 }

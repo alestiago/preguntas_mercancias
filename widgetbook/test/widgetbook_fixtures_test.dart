@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import '../src/support/fixture_factory.dart';
+import '../src/fixtures/widgetbook_fixtures.dart';
 
 void main() {
   test('builds home progress through the real HomeData policy', () {
@@ -35,5 +35,37 @@ void main() {
 
     expect(section.entries, hasLength(2));
     expect(section.entries.last.question, isNull);
+  });
+
+  test('counts a summary by its real answers', () {
+    final summary = WidgetbookFixtures.summary(
+      correctCount: 3,
+      incorrectCount: 2,
+      unansweredCount: 1,
+    );
+
+    expect(summary.correctQuestionCount, 3);
+    expect(summary.incorrectQuestionCount, 2);
+    expect(summary.unansweredQuestionCount, 1);
+  });
+
+  test('alternates wrong and right answers in a history day', () {
+    final section = WidgetbookFixtures.historySection(
+      date: WidgetbookFixtures.historyDate,
+      entryCount: 2,
+    );
+
+    expect(section.entries.map((entry) => entry.answer.isCorrect), [
+      false,
+      true,
+    ]);
+  });
+
+  test('links the glossary term in the question prompt', () {
+    final question = WidgetbookFixtures.questionWithGlossaryTerm();
+    final term = question.promptTerms.single;
+
+    expect(question.prompt.substring(term.start, term.end), 'EPOC');
+    expect(WidgetbookFixtures.glossary.termOf(term.termId), isNotNull);
   });
 }

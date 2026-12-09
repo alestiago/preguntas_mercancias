@@ -17,6 +17,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_app/testing.dart';
 
 void main() {
   testWidgets('supports a narrow viewport with large text', (tester) async {
@@ -43,12 +44,7 @@ void main() {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
     final questions = QuizAppFixtures.simulacroQuestions();
     await progressStore.recordAnswer(
-      QuestionAnswerRecord(
-        questionCode: questions.first.code,
-        section: questions.first.section,
-        selectedOption: QuestionOption.a,
-        correctOption: QuestionOption.a,
-      ),
+      QuizAppFixtures.answerRecord(questions.first),
     );
 
     await tester.pumpApp(
@@ -73,7 +69,7 @@ void main() {
     expect(find.text('Simulacro'), findsOneWidget);
     expect(find.text('Pregunta 1 de 30'), findsOneWidget);
     // The score would give away the results that the exam keeps for the end.
-    expect(find.byKey(const ValueKey('score-pill')), findsNothing);
+    expect(find.byKey(PracticePageAppBar.scorePillKey), findsNothing);
     expect(find.text('00:00'), findsOneWidget);
     expect(find.text('Todas'), findsNothing);
   });
@@ -90,26 +86,21 @@ void main() {
       sessionClock: _FakePracticeSessionClock(Duration.zero),
       loadQuestions: (_) async => [question],
     );
-    await tester.tap(find.byKey(ValueKey('answer-${wrongOption.code}')));
-    await tester.pumpAndSettle();
+    final robot = QuizAppRobot(tester);
+    await robot.answer(wrongOption);
 
     expect(find.textContaining('Incorrecta'), findsNothing);
     expect(find.textContaining('Respuesta correcta'), findsNothing);
     expect(find.bySemanticsLabel(RegExp('Incorrecta')), findsNothing);
     expect(find.byIcon(Icons.cancel), findsNothing);
     expect(find.byIcon(Icons.check_circle), findsNothing);
-    expect(find.byKey(const ValueKey('score-pill')), findsNothing);
+    expect(find.byKey(PracticePageAppBar.scorePillKey), findsNothing);
 
-    await tester.tap(
-      find.byKey(const ValueKey('question-navigation-app-bar-button')),
-    );
-    await tester.pumpAndSettle();
+    await robot.openQuestionNavigator();
     expect(find.bySemanticsLabel('Respondida'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('question-navigation-tile-1')));
-    await tester.pumpAndSettle();
+    await robot.openQuestion(1);
 
-    await tester.tap(find.byKey(const ValueKey('next-question-button')));
-    await tester.pumpAndSettle();
+    await robot.continueSession();
 
     expect(find.text('0/1 (0%)'), findsOneWidget);
     expect(
@@ -137,8 +128,7 @@ void main() {
         feedback: ImmediateExamFeedback(),
       ),
     );
-    await tester.tap(find.byKey(ValueKey('answer-${wrongOption.code}')));
-    await tester.pumpAndSettle();
+    await QuizAppRobot(tester).answer(wrongOption);
 
     expect(find.textContaining('Incorrecta · Era la'), findsOneWidget);
     expect(find.text('0/1 (0%)'), findsOneWidget);
@@ -163,10 +153,9 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     expect(find.text('01:01'), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey('answer-A')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('next-question-button')));
-    await tester.pumpAndSettle();
+    final robot = QuizAppRobot(tester);
+    await robot.answer(QuestionOption.a);
+    await robot.continueSession();
 
     expect(find.text('Tiempo empleado: 01:01'), findsOneWidget);
   });
@@ -186,9 +175,9 @@ void main() {
         sessionClock: _FakePracticeSessionClock(Duration.zero),
         loadQuestions: (_) async => [QuizAppFixtures.questions().first],
       );
-      await tester.tap(find.byKey(const ValueKey('answer-A')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('next-question-button')));
+      await QuizAppRobot(tester).answer(QuestionOption.a);
+      // Two frames, not settling: the result is saved in the background.
+      await tester.tap(find.byKey(PracticeSessionFooter.nextKey));
       await tester.pump();
       await tester.pump();
 
@@ -225,8 +214,7 @@ void main() {
     expect(find.textContaining('Initial load failed'), findsNothing);
 
     sessionClock.elapsed = const Duration(seconds: 12);
-    await tester.tap(find.text('Reintentar'));
-    await tester.pumpAndSettle();
+    await QuizAppRobot(tester).retry();
 
     expect(find.text('00:12'), findsOneWidget);
     expect(find.text('Pregunta 1 de 1'), findsOneWidget);
@@ -242,20 +230,14 @@ void main() {
       questionProgressStore: progressStore,
     );
 
-    await _startSimulacro(tester);
-    await tester.tap(
-      find.byKey(const ValueKey('question-navigation-open-button')),
-    );
-    await tester.pumpAndSettle();
+    final robot = QuizAppRobot(tester);
+    await robot.openExam();
+    await robot.openQuestionNavigator();
 
     expect(find.text('Preguntas'), findsOneWidget);
-    expect(
-      find.byKey(const ValueKey('question-navigation-tile-2')),
-      findsOneWidget,
-    );
+    expect(find.byKey(QuestionNavigationDrawer.tileKey(2)), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey('question-navigation-tile-2')));
-    await tester.pumpAndSettle();
+    await robot.openQuestion(2);
 
     expect(find.text('Preguntas'), findsNothing);
     expect(find.text('Pregunta 2 de 30'), findsOneWidget);
@@ -271,9 +253,9 @@ void main() {
       questionProgressStore: progressStore,
     );
 
-    await _startSimulacro(tester);
-    await tester.tap(find.byKey(const ValueKey('exit-practice-button')));
-    await tester.pumpAndSettle();
+    final robot = QuizAppRobot(tester);
+    await robot.openExam();
+    await robot.requestExit();
 
     expect(find.text('Tu progreso'), findsOneWidget);
     expect(find.text('¿Qué quieres hacer con el simulacro?'), findsNothing);
@@ -287,18 +269,16 @@ void main() {
       questionProgressStore: progressStore,
     );
 
-    await _startSimulacro(tester);
-    await tester.tap(find.byKey(const ValueKey('answer-A')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('exit-practice-button')));
-    await tester.pumpAndSettle();
+    final robot = QuizAppRobot(tester);
+    await robot.openExam();
+    await robot.answer(QuestionOption.a);
+    await robot.requestExit();
 
     expect(find.text('¿Qué quieres hacer con el simulacro?'), findsOneWidget);
     expect(find.text('Pausar y salir'), findsOneWidget);
     expect(find.text('Descartar intento'), findsOneWidget);
 
-    await tester.tap(find.text('Cancelar'));
-    await tester.pumpAndSettle();
+    await robot.cancelDialog();
 
     expect(find.text('Simulacro'), findsOneWidget);
     expect(find.text('Pregunta 1 de 30'), findsOneWidget);
@@ -314,16 +294,13 @@ void main() {
       questionProgressStore: progressStore,
     );
 
-    await _startSimulacro(tester);
-    await tester.tap(find.byKey(const ValueKey('answer-A')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('exit-practice-button')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Pausar y salir'));
-    await tester.pumpAndSettle();
+    final robot = QuizAppRobot(tester);
+    await robot.openExam();
+    await robot.answer(QuestionOption.a);
+    await robot.pauseSimulacro();
 
     expect(find.text('Tu progreso'), findsOneWidget);
-    expect(find.byKey(const ValueKey('exit-practice-button')), findsNothing);
+    expect(find.byKey(ExitPracticeIconButton.exitButtonKey), findsNothing);
     expect(progressStore.examAttempt!.answeredCount, 1);
     expect(find.text('Simulacro sin terminar'), findsOneWidget);
   });
@@ -338,13 +315,10 @@ void main() {
       questionProgressStore: progressStore,
     );
 
-    await _startSimulacro(tester);
-    await tester.tap(find.byKey(const ValueKey('answer-A')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('exit-practice-button')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Descartar intento'));
-    await tester.pumpAndSettle();
+    final robot = QuizAppRobot(tester);
+    await robot.openExam();
+    await robot.answer(QuestionOption.a);
+    await robot.discardSimulacroOnExit();
 
     expect(find.text('Tu progreso'), findsOneWidget);
     expect(progressStore.examAttempt, isNull);
@@ -363,16 +337,15 @@ void main() {
       questionProgressStore: progressStore,
     );
 
-    await _startSimulacro(tester);
-    await tester.tap(find.byKey(const ValueKey('answer-A')));
-    await tester.pumpAndSettle();
+    final robot = QuizAppRobot(tester);
+    await robot.openExam();
+    await robot.answer(QuestionOption.a);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
 
     expect(find.text('¿Qué quieres hacer con el simulacro?'), findsOneWidget);
 
-    await tester.tap(find.text('Cancelar'));
-    await tester.pumpAndSettle();
+    await robot.cancelDialog();
 
     expect(find.text('Pregunta 1 de 30'), findsOneWidget);
   });
@@ -386,13 +359,16 @@ void main() {
       questionProgressStore: progressStore,
     );
 
-    await _startSimulacro(tester);
-    await tester.tap(find.byKey(const ValueKey('answer-A')));
+    await QuizAppRobot(tester).openExam();
+    // Frames only, not settling: the answer is still being saved.
+    await tester.tap(
+      find.byKey(PracticeQuestionPanel.answerKey(QuestionOption.a)),
+    );
     await tester.pump();
 
     await tester.binding.handlePopRoute();
     await tester.pump();
-    await tester.tap(find.byKey(const ValueKey('exit-practice-button')));
+    await tester.tap(find.byKey(ExitPracticeIconButton.exitButtonKey));
     await tester.pump();
 
     expect(find.text('Pregunta 1 de 30'), findsOneWidget);
@@ -412,46 +388,22 @@ void main() {
       questionProgressStore: progressStore,
     );
 
-    await _startSimulacro(tester);
-    await tester.tap(
-      find.byKey(const ValueKey('question-navigation-open-button')),
-    );
-    await tester.pumpAndSettle();
-    final lastQuestion = find.byKey(
-      const ValueKey('question-navigation-tile-30'),
-    );
-    await tester.ensureVisible(lastQuestion);
-    await tester.pumpAndSettle();
-    await tester.tap(lastQuestion);
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('answer-A')));
-    await tester.pumpAndSettle();
+    final robot = QuizAppRobot(tester);
+    await robot.openExam();
+    await robot.openQuestionNavigator();
+    await robot.openQuestion(30);
+    await robot.answer(QuestionOption.a);
 
     expect(find.text('Finalizar'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('next-question-button')));
-    await tester.pumpAndSettle();
+    await robot.continueSession();
 
     expect(find.text('Resultado del simulacro'), findsOneWidget);
     expect(find.text('1/30 (3%)'), findsOneWidget);
     expect(find.textContaining('Sin responder'), findsWidgets);
 
-    final backToHome = find.byKey(const ValueKey('back-to-home-button'));
-    await tester.scrollUntilVisible(
-      backToHome,
-      500,
-      scrollable: find.descendant(
-        of: find.byType(CustomScrollView),
-        matching: find.byType(Scrollable),
-      ),
-    );
-    await tester.tap(backToHome);
-    await tester.pumpAndSettle();
+    await robot.leaveSummary();
     expect(find.text('Tu progreso'), findsOneWidget);
   });
-}
-
-Future<void> _startSimulacro(WidgetTester tester) async {
-  await QuizAppRobot(tester).openExam();
 }
 
 final class _SlowQuestionProgressStore extends FakeQuestionProgressStore {

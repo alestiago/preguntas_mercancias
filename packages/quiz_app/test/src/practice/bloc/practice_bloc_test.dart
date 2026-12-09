@@ -841,22 +841,11 @@ void main() {
       'review mode loops remaining questions until all are correct',
       () async {
         final progressStore = FakeQuestionProgressStore.closedAfterTest();
-        await progressStore.recordAnswer(
-          QuestionAnswerRecord(
-            questionCode: '1A01001',
-            section: '1A',
-            selectedOption: QuestionOption.a,
-            correctOption: QuestionOption.b,
-          ),
-        );
-        await progressStore.recordAnswer(
-          QuestionAnswerRecord(
-            questionCode: '1A01002',
-            section: '1A',
-            selectedOption: QuestionOption.b,
-            correctOption: QuestionOption.a,
-          ),
-        );
+        for (final question in QuizAppFixtures.questions()) {
+          await progressStore.recordAnswer(
+            QuizAppFixtures.answerRecord(question, correct: false),
+          );
+        }
         final bloc = _buildPracticeBloc(
           loadQuestions: (_) async => QuizAppFixtures.questions(),
           questionProgressStore: progressStore,
@@ -940,11 +929,9 @@ void main() {
       () async {
         final progressStore = FakeQuestionProgressStore.closedAfterTest();
         await progressStore.recordAnswer(
-          QuestionAnswerRecord(
-            questionCode: '1A01001',
-            section: '1A',
-            selectedOption: QuestionOption.a,
-            correctOption: QuestionOption.b,
+          QuizAppFixtures.answerRecord(
+            QuizAppFixtures.questions().first,
+            correct: false,
           ),
         );
         final bloc = _buildPracticeBloc(
@@ -1247,12 +1234,7 @@ void main() {
       bloc.add(const PracticeStarted());
       await waitUntil(() => loadStarted);
       await progressStore.recordAnswer(
-        QuestionAnswerRecord(
-          questionCode: questions.first.code,
-          section: questions.first.section,
-          selectedOption: questions.first.correctOption,
-          correctOption: questions.first.correctOption,
-        ),
+        QuizAppFixtures.answerRecord(questions.first),
       );
       final loadedFuture = _waitForPracticeState(
         bloc,

@@ -10,6 +10,18 @@ import '../practice_summary.dart';
 /// could, and what its correct, incorrect and unanswered questions added or
 /// took away.
 class ExamScoreHeader extends StatelessWidget {
+  /// Finds the count of correct answers in tests.
+  @visibleForTesting
+  static const correctKey = ValueKey('exam-score-correct');
+
+  /// Finds the count of incorrect answers in tests.
+  @visibleForTesting
+  static const incorrectKey = ValueKey('exam-score-incorrect');
+
+  /// Finds the count of unanswered questions in tests.
+  @visibleForTesting
+  static const unansweredKey = ValueKey('exam-score-unanswered');
+
   const ExamScoreHeader({super.key, required this.summary});
 
   /// The result, scored with the copy of the rules kept with it, so a later
@@ -94,7 +106,7 @@ class ExamScoreHeader extends StatelessWidget {
               children: [
                 Expanded(
                   child: _CountStat(
-                    key: const ValueKey('exam-score-correct'),
+                    key: ExamScoreHeader.correctKey,
                     label: l10n.examScoreCorrectCount,
                     count: correctCount,
                     points: scoring.points(
@@ -106,7 +118,7 @@ class ExamScoreHeader extends StatelessWidget {
                 ),
                 Expanded(
                   child: _CountStat(
-                    key: const ValueKey('exam-score-incorrect'),
+                    key: ExamScoreHeader.incorrectKey,
                     label: l10n.examScoreIncorrectCount,
                     count: incorrectCount,
                     points: scoring.points(
@@ -118,7 +130,7 @@ class ExamScoreHeader extends StatelessWidget {
                 ),
                 Expanded(
                   child: _CountStat(
-                    key: const ValueKey('exam-score-unanswered'),
+                    key: ExamScoreHeader.unansweredKey,
                     label: l10n.examScoreUnansweredCount,
                     count: unansweredCount,
                     points: scoring.points(

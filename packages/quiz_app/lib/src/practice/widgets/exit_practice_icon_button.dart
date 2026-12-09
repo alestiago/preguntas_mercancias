@@ -4,6 +4,15 @@ import 'package:ui_kit/ui_kit.dart';
 import '../../../l10n/app_localizations.dart';
 
 class ExitPracticeIconButton extends StatelessWidget {
+  /// Finds this button in tests.
+  static const exitButtonKey = ValueKey('exit-practice-button');
+
+  /// Finds the pause button of the exit dialog in tests.
+  static const pauseButtonKey = ValueKey('exit-simulacro-pause-button');
+
+  /// Finds the discard button of the exit dialog in tests.
+  static const discardButtonKey = ValueKey('exit-simulacro-discard-button');
+
   const ExitPracticeIconButton({super.key, required this.onPressed});
 
   final VoidCallback onPressed;
@@ -13,7 +22,7 @@ class ExitPracticeIconButton extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
 
     return IconButton(
-      key: const ValueKey('exit-practice-button'),
+      key: ExitPracticeIconButton.exitButtonKey,
       tooltip: l10n.exitSimulacro,
       onPressed: onPressed,
       icon: const Icon(Icons.close),
@@ -73,14 +82,14 @@ Future<ExamExitChoice?> showExitExamDialog(BuildContext context) {
                 ),
                 const SizedBox(height: AppSpacing.space24),
                 AppButton(
-                  key: const ValueKey('exit-simulacro-pause-button'),
+                  key: ExitPracticeIconButton.pauseButtonKey,
                   onPressed: () =>
                       Navigator.of(dialogContext).pop(ExamExitChoice.pause),
                   child: Text(l10n.exitSimulacroPause),
                 ),
                 const SizedBox(height: AppSpacing.space4),
                 AppButton(
-                  key: const ValueKey('exit-simulacro-discard-button'),
+                  key: ExitPracticeIconButton.discardButtonKey,
                   kind: AppButtonKind.danger,
                   onPressed: () =>
                       Navigator.of(dialogContext).pop(ExamExitChoice.discard),

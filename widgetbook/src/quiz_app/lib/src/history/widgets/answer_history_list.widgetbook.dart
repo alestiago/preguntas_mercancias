@@ -3,7 +3,7 @@ import 'package:quiz_app/component_library.dart';
 import 'package:widgetbook/widgetbook.dart';
 
 import '../../../../../support/callback_notification.dart';
-import '../../../../../support/fixture_factory.dart';
+import '../../../../../fixtures/widgetbook_fixtures.dart';
 import '../../../../../support/use_case_frame.dart';
 
 final answerHistoryListComponent = WidgetbookComponent(
@@ -34,7 +34,7 @@ final answerHistoryListComponent = WidgetbookComponent(
             ? <AnswerHistorySection>[]
             : [
                 WidgetbookFixtures.historySection(
-                  date: DateTime.now(),
+                  date: WidgetbookFixtures.historyDate,
                   entryCount: rowCount,
                   includeMissingQuestion: includeMissingQuestion,
                 ),

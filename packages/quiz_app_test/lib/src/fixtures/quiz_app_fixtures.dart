@@ -7,6 +7,7 @@ import 'package:ui_kit/ui_kit.dart';
 part 'exam_attempt_fixtures.dart';
 part 'exam_result_fixtures.dart';
 part 'glossary_fixtures.dart';
+part 'progress_fixtures.dart';
 part 'question_fixtures.dart';
 part 'test_configuration.dart';
 
@@ -72,6 +73,19 @@ abstract final class QuizAppFixtures {
 
   /// A question whose prompt mentions EPOC, the term of [glossary].
   static const questionWithGlossaryTerm = _questionWithGlossaryTerm;
+
+  // Progress (progress_fixtures.dart).
+
+  /// An answer to a question, right unless `correct` is false, when it picks
+  /// [wrongOptionFor] it. `selectedOption` picks the answer instead. Without
+  /// `answeredAt`, it was answered now.
+  static const answerRecord = _answerRecord;
+
+  /// The progress of a question answered once, right unless `correct` is
+  /// false, when its last answer was [wrongOptionFor] it. `correctAttempts`
+  /// and `incorrectAttempts` give a longer history, and `answeredAt` when
+  /// (2026 by default).
+  static const progress = _progress;
 
   // Exam records (exam_attempt_fixtures.dart, exam_result_fixtures.dart).
 

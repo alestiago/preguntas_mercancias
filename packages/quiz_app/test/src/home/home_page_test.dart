@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
@@ -24,8 +23,8 @@ void main() {
     expect(find.text('No se pudo cargar el progreso.'), findsOneWidget);
     expect(find.textContaining('private loading details'), findsNothing);
 
-    await tester.tap(find.text('Reintentar'));
-    await tester.pumpAndSettle();
+    final robot = QuizAppRobot(tester);
+    await robot.retry();
 
     expect(find.text('Tu progreso'), findsOneWidget);
     expect(loadCount, 2);
@@ -35,11 +34,9 @@ void main() {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
     final loadCalls = <String?>[];
     await progressStore.recordAnswer(
-      QuestionAnswerRecord(
-        questionCode: '1B01001',
-        section: '1B',
-        selectedOption: QuestionOption.a,
-        correctOption: QuestionOption.b,
+      QuizAppFixtures.answerRecord(
+        QuizAppFixtures.reviewQuestions().last,
+        correct: false,
       ),
     );
 
@@ -59,7 +56,8 @@ void main() {
       findsOneWidget,
     );
 
-    await QuizAppRobot(tester).openReviewPractice();
+    final robot = QuizAppRobot(tester);
+    await robot.openReviewPractice();
 
     expect(find.text('Por repasar'), findsOneWidget);
     expect(find.text('Pregunta 1B'), findsOneWidget);
@@ -67,18 +65,13 @@ void main() {
     expect(find.text('Pregunta 1 de 1'), findsOneWidget);
     expect(loadCalls, [null]);
 
-    await tester.tap(find.byKey(const ValueKey('answer-B')));
-    await tester.pumpAndSettle();
+    await robot.answer(QuestionOption.b);
 
     expect(find.text('Finalizar'), findsOneWidget);
 
-    final nextButton = find.byKey(const ValueKey('next-question-button'));
-    await tester.ensureVisible(nextButton);
-    await tester.pumpAndSettle();
-    await tester.tap(nextButton);
-    await tester.pumpAndSettle();
+    await robot.continueSession();
     // A finished session goes back to the section choice.
-    await QuizAppRobot(tester).back();
+    await robot.back();
 
     expect(find.text('Tu progreso'), findsOneWidget);
     expect(
@@ -96,12 +89,7 @@ void main() {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
     final loadCalls = <String?>[];
     await progressStore.recordAnswer(
-      QuestionAnswerRecord(
-        questionCode: '1A01001',
-        section: '1A',
-        selectedOption: QuestionOption.b,
-        correctOption: QuestionOption.b,
-      ),
+      QuizAppFixtures.answerRecord(QuizAppFixtures.reviewQuestions().first),
     );
 
     await tester.pumpApp(
@@ -120,7 +108,8 @@ void main() {
       findsOneWidget,
     );
 
-    await QuizAppRobot(tester).openPendingPractice();
+    final robot = QuizAppRobot(tester);
+    await robot.openPendingPractice();
 
     expect(find.text('Pendientes'), findsOneWidget);
     expect(find.text('Pregunta 1B'), findsOneWidget);
@@ -128,18 +117,13 @@ void main() {
     expect(find.text('Pregunta 1 de 1'), findsOneWidget);
     expect(loadCalls, [null]);
 
-    await tester.tap(find.byKey(const ValueKey('answer-B')));
-    await tester.pumpAndSettle();
+    await robot.answer(QuestionOption.b);
 
     expect(find.text('Finalizar'), findsOneWidget);
 
-    final nextButton = find.byKey(const ValueKey('next-question-button'));
-    await tester.ensureVisible(nextButton);
-    await tester.pumpAndSettle();
-    await tester.tap(nextButton);
-    await tester.pumpAndSettle();
+    await robot.continueSession();
     // A finished session goes back to the section choice.
-    await QuizAppRobot(tester).back();
+    await robot.back();
 
     expect(find.text('Tu progreso'), findsOneWidget);
     expect(
@@ -180,21 +164,17 @@ void main() {
       findsOneWidget,
     );
 
-    await QuizAppRobot(tester).openPendingPractice();
+    final robot = QuizAppRobot(tester);
+    await robot.openPendingPractice();
 
     expect(find.text('Pregunta 1'), findsOneWidget);
     expect(find.text('Pregunta 1 de 15'), findsOneWidget);
     expect(loadCalls, [null]);
 
     for (var questionNumber = 1; questionNumber <= 5; questionNumber += 1) {
-      await tester.tap(find.byKey(const ValueKey('answer-A')));
-      await tester.pumpAndSettle();
+      await robot.answer(QuestionOption.a);
 
-      final nextButton = find.byKey(const ValueKey('next-question-button'));
-      await tester.ensureVisible(nextButton);
-      await tester.pumpAndSettle();
-      await tester.tap(nextButton);
-      await tester.pumpAndSettle();
+      await robot.continueSession();
     }
 
     expect(find.text('Pregunta 6'), findsOneWidget);

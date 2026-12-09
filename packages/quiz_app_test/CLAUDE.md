@@ -14,10 +14,14 @@
   the class publishes it as a `static const` tear-off (`static final` for
   values that can't be const). Part files can't import: add imports to
   `quiz_app_fixtures.dart`. Document the fixture on its class member, which
-  is what callers see.
+  is what callers see. Widgetbook imports them through `lib/fixtures.dart`,
+  so the fixtures library never imports `flutter_test` or anything that does.
 - **Build `AppDependencies` with `testAppDependencies`**: it fakes every
   dependency a test doesn't pass, so a new dependency changes one place.
 - **Journeys go through `QuizAppRobot`**, so a renamed key breaks one place.
+  It finds widgets by the keys they declare (`PracticeSessionFooter.nextKey`,
+  from `package:quiz_app/testing.dart`); string keys remain only for features
+  not moved yet.
 - **Screenshot journeys** (`quiz_app_screenshots.dart`) use fixed data: fixed
   answers and times, `Random(0)`, shuffling off. Keep it that way, or two runs
   stop being comparable. When you add a screen, add a journey.

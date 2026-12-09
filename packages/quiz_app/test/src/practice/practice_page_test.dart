@@ -14,6 +14,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_app/testing.dart';
 
 void main() {
   testWidgets('no session offers to change its section', (tester) async {
@@ -140,10 +141,7 @@ void main() {
         const PracticeSessionConfiguration.review(section: '1B'),
       );
 
-      expect(
-        find.byKey(const ValueKey('practice-section-title')),
-        findsOneWidget,
-      );
+      expect(find.byKey(PracticePageAppBar.sectionTitleKey), findsOneWidget);
       expect(find.text('1B'), findsOneWidget);
       expect(find.text('Por repasar'), findsOneWidget);
     });
@@ -167,10 +165,7 @@ void main() {
     ) async {
       await pumpSession(tester, PracticeSessionConfiguration.pending());
 
-      expect(
-        find.byKey(const ValueKey('practice-section-title')),
-        findsNothing,
-      );
+      expect(find.byKey(PracticePageAppBar.sectionTitleKey), findsNothing);
       expect(find.text('Pendientes'), findsOneWidget);
     });
   });
@@ -184,13 +179,16 @@ void main() {
       questionProgressStore: progressStore,
     );
 
-    await QuizAppRobot(tester).openPendingPractice();
+    final robot = QuizAppRobot(tester);
+    await robot.openPendingPractice();
 
-    final footer = find.byKey(const ValueKey('practice-session-footer'));
+    final footer = find.byKey(PracticeView.footerKey);
     final footerTopBeforeScroll = tester.getTopLeft(footer).dy;
     final footerBottomBeforeScroll = tester.getBottomLeft(footer).dy;
 
-    final lastAnswer = find.byKey(const ValueKey('answer-D'));
+    final lastAnswer = find.byKey(
+      PracticeQuestionPanel.answerKey(QuestionOption.d),
+    );
     for (var i = 0; i < 12; i += 1) {
       final lastAnswerBottom = tester.getBottomLeft(lastAnswer).dy;
       final footerTop = tester.getTopLeft(footer).dy;
@@ -219,9 +217,12 @@ void main() {
       loadQuestions: (_) async => [question],
       questionProgressStore: progressStore,
     );
-    await QuizAppRobot(tester).openPendingPractice();
+    final robot = QuizAppRobot(tester);
+    await robot.openPendingPractice();
 
-    final correctButton = find.byKey(const ValueKey('answer-B'));
+    final correctButton = find.byKey(
+      PracticeQuestionPanel.answerKey(QuestionOption.b),
+    );
     expect(
       find.descendant(
         of: correctButton,
@@ -237,8 +238,7 @@ void main() {
         .whereType<String>()
         .firstWhere((text) => const {'A', 'B', 'C', 'D'}.contains(text));
 
-    await tester.tap(find.byKey(const ValueKey('answer-A')));
-    await tester.pumpAndSettle();
+    await robot.answer(QuestionOption.a);
 
     expect(find.text('Incorrecta · Era la $displayedOption'), findsOneWidget);
   });
@@ -253,16 +253,13 @@ void main() {
       loadQuestions: (_) async => [QuizAppFixtures.longQuestion()],
       questionProgressStore: progressStore,
     );
-    await QuizAppRobot(tester).openPendingPractice();
+    final robot = QuizAppRobot(tester);
+    await robot.openPendingPractice();
 
-    final wrongAnswer = find.byKey(const ValueKey('answer-B'));
-    await tester.ensureVisible(wrongAnswer);
-    await tester.pumpAndSettle();
-    await tester.tap(wrongAnswer);
-    await tester.pumpAndSettle();
+    await robot.answer(QuestionOption.b);
 
     final verdict = find.descendant(
-      of: find.byKey(const ValueKey('practice-session-footer')),
+      of: find.byKey(PracticeView.footerKey),
       matching: find.textContaining('Incorrecta · Era la'),
     );
     expect(verdict, findsOneWidget);

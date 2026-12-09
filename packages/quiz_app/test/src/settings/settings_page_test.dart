@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ui_kit/ui_kit.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
-import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
 
@@ -10,25 +8,14 @@ void main() {
   testWidgets(
     'shows shuffle under its header, version in about, and resets progress',
     (tester) async {
+      final [first, second] = QuizAppFixtures.questions();
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final settingsStore = FakeSettingsStore.closedAfterTest(
         onboardingCompleted: true,
       );
+      await progressStore.recordAnswer(QuizAppFixtures.answerRecord(first));
       await progressStore.recordAnswer(
-        QuestionAnswerRecord(
-          questionCode: '1A01001',
-          section: '1A',
-          selectedOption: QuestionOption.b,
-          correctOption: QuestionOption.b,
-        ),
-      );
-      await progressStore.recordAnswer(
-        QuestionAnswerRecord(
-          questionCode: '1A01002',
-          section: '1A',
-          selectedOption: QuestionOption.b,
-          correctOption: QuestionOption.a,
-        ),
+        QuizAppFixtures.answerRecord(second, correct: false),
       );
 
       await tester.pumpApp(
@@ -116,8 +103,7 @@ void main() {
       );
       expect(settingsStore.answerShuffleEnabled, isTrue);
 
-      await tester.tap(find.byKey(const ValueKey('reset-progress-tile')));
-      await tester.pumpAndSettle();
+      await robot.requestProgressReset();
 
       expect(
         find.text(
@@ -126,10 +112,7 @@ void main() {
         findsOneWidget,
       );
 
-      await tester.tap(
-        find.byKey(const ValueKey('confirm-reset-progress-button')),
-      );
-      await tester.pumpAndSettle();
+      await robot.confirmProgressReset();
 
       expect(find.text('Progreso reiniciado'), findsOneWidget);
       expect(progressStore.recordedAnswers, isEmpty);
@@ -171,14 +154,10 @@ void main() {
       loadQuestions: (_) async => QuizAppFixtures.questions(),
       questionProgressStore: progressStore,
     );
-    await tester.tap(find.byKey(const ValueKey('settings-button')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('reset-progress-tile')));
-    await tester.pumpAndSettle();
-    await tester.tap(
-      find.byKey(const ValueKey('confirm-reset-progress-button')),
-    );
-    await tester.pumpAndSettle();
+    final robot = QuizAppRobot(tester);
+    await robot.openSettings();
+    await robot.requestProgressReset();
+    await robot.confirmProgressReset();
 
     expect(find.text('No se pudo reiniciar el progreso.'), findsOneWidget);
     expect(progressStore.clearCallCount, 1);

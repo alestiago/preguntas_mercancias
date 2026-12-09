@@ -26,6 +26,10 @@ import '../widgets/practice_session_footer.dart';
 import '../widgets/question_navigation_drawer.dart';
 
 class PracticeView extends StatefulWidget {
+  /// Finds the session footer in tests.
+  @visibleForTesting
+  static const footerKey = ValueKey('practice-session-footer');
+
   const PracticeView({
     super.key,
     this.summaryReturnDestination = PracticeSummaryReturnDestination.home,
@@ -384,7 +388,7 @@ class _PracticeSessionFooterBar extends StatelessWidget {
     final colors = UiKitTheme.of(context).colors;
 
     return DecoratedBox(
-      key: const ValueKey('practice-session-footer'),
+      key: PracticeView.footerKey,
       decoration: BoxDecoration(
         color: colors.background,
         border: Border(top: BorderSide(color: colors.outline)),

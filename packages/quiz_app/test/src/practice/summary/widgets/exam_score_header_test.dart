@@ -5,6 +5,7 @@ import 'package:quiz_app/src/practice/summary/widgets/exam_score_header.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_app/testing.dart';
 
 /// One correct, one incorrect and one unanswered question.
 PracticeSummary _summary(ExamScoring scoring) {
@@ -37,8 +38,8 @@ Future<void> _pump(WidgetTester tester, ExamScoring scoring) {
   );
 }
 
-Finder _within(String key, String text) =>
-    find.descendant(of: find.byKey(ValueKey(key)), matching: find.text(text));
+Finder _within(Key key, String text) =>
+    find.descendant(of: find.byKey(key), matching: find.text(text));
 
 void main() {
   const penalty = PointsExamScoring(incorrectPoints: -0.25);
@@ -57,12 +58,12 @@ void main() {
   ) async {
     await _pump(tester, penalty);
 
-    expect(_within('exam-score-correct', 'Aciertos'), findsOneWidget);
-    expect(_within('exam-score-correct', '1'), findsOneWidget);
-    expect(_within('exam-score-correct', '+1'), findsOneWidget);
-    expect(_within('exam-score-incorrect', 'Fallos'), findsOneWidget);
-    expect(_within('exam-score-incorrect', '−0,25'), findsOneWidget);
-    expect(_within('exam-score-unanswered', 'En blanco'), findsOneWidget);
+    expect(_within(ExamScoreHeader.correctKey, 'Aciertos'), findsOneWidget);
+    expect(_within(ExamScoreHeader.correctKey, '1'), findsOneWidget);
+    expect(_within(ExamScoreHeader.correctKey, '+1'), findsOneWidget);
+    expect(_within(ExamScoreHeader.incorrectKey, 'Fallos'), findsOneWidget);
+    expect(_within(ExamScoreHeader.incorrectKey, '−0,25'), findsOneWidget);
+    expect(_within(ExamScoreHeader.unansweredKey, 'En blanco'), findsOneWidget);
   });
 
   testWidgets('leaves out points that change nothing', (tester) async {
@@ -70,7 +71,7 @@ void main() {
 
     expect(
       find.descendant(
-        of: find.byKey(const ValueKey('exam-score-unanswered')),
+        of: find.byKey(ExamScoreHeader.unansweredKey),
         matching: find.byType(Text),
       ),
       findsNWidgets(2),
@@ -81,9 +82,11 @@ void main() {
   testWidgets('colors what adds green and what takes away red', (tester) async {
     await _pump(tester, penalty);
 
-    final added = tester.widget<Text>(_within('exam-score-correct', '+1'));
+    final added = tester.widget<Text>(
+      _within(ExamScoreHeader.correctKey, '+1'),
+    );
     final takenAway = tester.widget<Text>(
-      _within('exam-score-incorrect', '−0,25'),
+      _within(ExamScoreHeader.incorrectKey, '−0,25'),
     );
     expect(added.style?.color, QuizAppFixtures.theme.colors.onCorrectContainer);
     expect(

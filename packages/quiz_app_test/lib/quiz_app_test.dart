@@ -1,5 +1,6 @@
 /// Test helpers for the quiz apps: fakes, fixtures, pumping, journeys and
-/// screenshots. For `dev_dependencies` only.
+/// screenshots. For `dev_dependencies` only: an app that shows fixtures
+/// imports `fixtures.dart` instead.
 library;
 
 export 'src/fakes/fake_analytics.dart';

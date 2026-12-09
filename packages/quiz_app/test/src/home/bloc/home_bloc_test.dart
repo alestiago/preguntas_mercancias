@@ -14,6 +14,8 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'package:quiz_app_test/quiz_app_test.dart';
 
 void main() {
+  final [first, second, _] = QuizAppFixtures.homeQuestions();
+
   group('HomeBloc', () {
     late FakeQuestionProgressStore progressStore;
 
@@ -24,21 +26,9 @@ void main() {
     blocTest<HomeBloc, HomeState>(
       'loads overall progress counts from the question bank and store',
       setUp: () async {
+        await progressStore.recordAnswer(QuizAppFixtures.answerRecord(first));
         await progressStore.recordAnswer(
-          QuestionAnswerRecord(
-            questionCode: '1A01001',
-            section: '1A',
-            selectedOption: QuestionOption.b,
-            correctOption: QuestionOption.b,
-          ),
-        );
-        await progressStore.recordAnswer(
-          QuestionAnswerRecord(
-            questionCode: '1A01002',
-            section: '1A',
-            selectedOption: QuestionOption.c,
-            correctOption: QuestionOption.a,
-          ),
+          QuizAppFixtures.answerRecord(second, correct: false),
         );
       },
       build: () => HomeBloc(
@@ -94,21 +84,9 @@ void main() {
         bloc,
         (state) => state.progressSnapshot.totalAttempts == 2,
       );
+      await progressStore.recordAnswer(QuizAppFixtures.answerRecord(first));
       await progressStore.recordAnswer(
-        QuestionAnswerRecord(
-          questionCode: '1A01001',
-          section: '1A',
-          selectedOption: QuestionOption.b,
-          correctOption: QuestionOption.b,
-        ),
-      );
-      await progressStore.recordAnswer(
-        QuestionAnswerRecord(
-          questionCode: '1A01002',
-          section: '1A',
-          selectedOption: QuestionOption.c,
-          correctOption: QuestionOption.a,
-        ),
+        QuizAppFixtures.answerRecord(second, correct: false),
       );
 
       final refreshed = await refreshedFuture;
@@ -140,21 +118,9 @@ void main() {
     });
 
     test('keeps dashboard counts aligned with session selections', () async {
+      await progressStore.recordAnswer(QuizAppFixtures.answerRecord(first));
       await progressStore.recordAnswer(
-        QuestionAnswerRecord(
-          questionCode: '1A01001',
-          section: '1A',
-          selectedOption: QuestionOption.b,
-          correctOption: QuestionOption.b,
-        ),
-      );
-      await progressStore.recordAnswer(
-        QuestionAnswerRecord(
-          questionCode: '1A01002',
-          section: '1A',
-          selectedOption: QuestionOption.c,
-          correctOption: QuestionOption.a,
-        ),
+        QuizAppFixtures.answerRecord(second, correct: false),
       );
       await progressStore.recordAnswer(
         QuestionAnswerRecord(
@@ -243,14 +209,7 @@ void main() {
         bloc,
         (state) => state.progressSnapshot.totalAttempts == 1,
       );
-      await progressStore.recordAnswer(
-        QuestionAnswerRecord(
-          questionCode: '1A01001',
-          section: '1A',
-          selectedOption: QuestionOption.b,
-          correctOption: QuestionOption.b,
-        ),
-      );
+      await progressStore.recordAnswer(QuizAppFixtures.answerRecord(first));
       final updated = await updatedFuture;
 
       expect(updated.correctQuestionCount, 1);
@@ -261,21 +220,9 @@ void main() {
     blocTest<HomeBloc, HomeState>(
       'keeps a question correct after a later incorrect attempt',
       setUp: () async {
+        await progressStore.recordAnswer(QuizAppFixtures.answerRecord(first));
         await progressStore.recordAnswer(
-          QuestionAnswerRecord(
-            questionCode: '1A01001',
-            section: '1A',
-            selectedOption: QuestionOption.b,
-            correctOption: QuestionOption.b,
-          ),
-        );
-        await progressStore.recordAnswer(
-          QuestionAnswerRecord(
-            questionCode: '1A01001',
-            section: '1A',
-            selectedOption: QuestionOption.a,
-            correctOption: QuestionOption.b,
-          ),
+          QuizAppFixtures.answerRecord(first, correct: false),
         );
       },
       build: () => HomeBloc(
@@ -395,14 +342,7 @@ void main() {
       final loaded = await loadedFuture;
 
       await bloc.close();
-      await progressStore.recordAnswer(
-        QuestionAnswerRecord(
-          questionCode: '1A01001',
-          section: '1A',
-          selectedOption: QuestionOption.b,
-          correctOption: QuestionOption.b,
-        ),
-      );
+      await progressStore.recordAnswer(QuizAppFixtures.answerRecord(first));
       await Future<void>.delayed(Duration.zero);
 
       expect(bloc.state, AsyncData(loaded));

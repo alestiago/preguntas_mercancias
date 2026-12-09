@@ -8,6 +8,10 @@ import '../session/practice_question_policy.dart';
 import 'session_question_status_badge.dart';
 
 class QuestionNavigationDrawer extends StatefulWidget {
+  /// Finds the tile of question [number] (from 1) in tests.
+  static ValueKey<String> tileKey(int number) =>
+      ValueKey('question-navigation-tile-$number');
+
   const QuestionNavigationDrawer({
     super.key,
     required this.state,
@@ -171,7 +175,7 @@ class _QuestionNavigationTile extends StatelessWidget {
     return Material(
       color: isCurrent ? colors.accentContainer : Colors.transparent,
       child: InkWell(
-        key: ValueKey('question-navigation-tile-$number'),
+        key: QuestionNavigationDrawer.tileKey(number),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.symmetric(

@@ -29,11 +29,9 @@ void main() {
   test('summarizes every section together and each one', () async {
     final store = FakeQuestionProgressStore.closedAfterTest();
     await store.recordAnswer(
-      QuestionAnswerRecord(
-        questionCode: '1A01001',
-        section: '1A',
-        selectedOption: QuestionOption.a,
-        correctOption: QuestionOption.b,
+      QuizAppFixtures.answerRecord(
+        QuizAppFixtures.reviewQuestions().first,
+        correct: false,
       ),
     );
     final cubit = buildCubit(store)..watch();
@@ -57,12 +55,7 @@ void main() {
     await waitUntil(() => cubit.state is AsyncData);
 
     await store.recordAnswer(
-      QuestionAnswerRecord(
-        questionCode: '1B01001',
-        section: '1B',
-        selectedOption: QuestionOption.b,
-        correctOption: QuestionOption.b,
-      ),
+      QuizAppFixtures.answerRecord(QuizAppFixtures.reviewQuestions().last),
     );
 
     await waitUntil(

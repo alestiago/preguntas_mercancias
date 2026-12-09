@@ -5,6 +5,9 @@ import 'package:ui_kit/ui_kit.dart';
 import '../../../l10n/app_localizations.dart';
 
 class PracticeQuestionHeader extends StatelessWidget {
+  /// Finds the button that opens the question list in tests.
+  static const navigatorButtonKey = ValueKey('question-navigation-open-button');
+
   const PracticeQuestionHeader({
     super.key,
     required this.question,
@@ -80,7 +83,7 @@ class _QuestionProgressLabel extends StatelessWidget {
       child: Tooltip(
         message: l10n.questionNavigationOpen,
         child: InkWell(
-          key: const ValueKey('question-navigation-open-button'),
+          key: PracticeQuestionHeader.navigatorButtonKey,
           borderRadius: BorderRadius.circular(AppLayout.pillRadius),
           onTap: onOpenQuestionNavigator,
           child: Padding(

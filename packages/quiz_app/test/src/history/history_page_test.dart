@@ -4,6 +4,7 @@ import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_app/testing.dart';
 
 void main() {
   testWidgets('shows recent answers and opens one-question practice', (
@@ -14,21 +15,17 @@ void main() {
       answerShuffleEnabled: false,
       onboardingCompleted: true,
     );
+    final [first, second] = QuizAppFixtures.questions();
     await progressStore.recordAnswer(
-      QuestionAnswerRecord(
-        questionCode: '1A01001',
-        section: '1A',
-        selectedOption: QuestionOption.a,
-        correctOption: QuestionOption.b,
+      QuizAppFixtures.answerRecord(
+        first,
+        correct: false,
         answeredAt: DateTime(2026, 8, 2, 10),
       ),
     );
     await progressStore.recordAnswer(
-      QuestionAnswerRecord(
-        questionCode: '1A01002',
-        section: '1A',
-        selectedOption: QuestionOption.a,
-        correctOption: QuestionOption.a,
+      QuizAppFixtures.answerRecord(
+        second,
         answeredAt: DateTime(2026, 8, 2, 11),
       ),
     );
@@ -39,12 +36,9 @@ void main() {
       settingsStore: settingsStore,
     );
 
-    await tester.tap(find.byKey(const ValueKey('answer-history-button')));
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.byKey(const ValueKey('history-answers-tab')));
-
-    await tester.pumpAndSettle();
+    final robot = QuizAppRobot(tester);
+    await robot.openHistory();
+    await robot.showAnswerHistory();
 
     expect(find.text('Historial'), findsOneWidget);
     expect(find.text('dom, 2 ago 2026'), findsOneWidget);
@@ -83,30 +77,55 @@ void main() {
     expect(find.text('Pregunta 1 de 1'), findsOneWidget);
     expect(find.text('Todas'), findsNothing);
     expect(find.text('Simulacro'), findsNothing);
-    expect(find.byKey(const ValueKey('simulacro-elapsed-time')), findsNothing);
+    expect(find.byKey(PracticePageAppBar.elapsedTimeKey), findsNothing);
+    expect(find.byKey(PracticePageAppBar.navigatorButtonKey), findsNothing);
     expect(
-      find.byKey(const ValueKey('question-navigation-app-bar-button')),
-      findsNothing,
+      tester
+          .getTopLeft(
+            find.byKey(PracticeQuestionPanel.answerKey(QuestionOption.a)),
+          )
+          .dy,
+      lessThan(
+        tester
+            .getTopLeft(
+              find.byKey(PracticeQuestionPanel.answerKey(QuestionOption.b)),
+            )
+            .dy,
+      ),
     );
     expect(
-      tester.getTopLeft(find.byKey(const ValueKey('answer-A'))).dy,
-      lessThan(tester.getTopLeft(find.byKey(const ValueKey('answer-B'))).dy),
+      tester
+          .getTopLeft(
+            find.byKey(PracticeQuestionPanel.answerKey(QuestionOption.b)),
+          )
+          .dy,
+      lessThan(
+        tester
+            .getTopLeft(
+              find.byKey(PracticeQuestionPanel.answerKey(QuestionOption.c)),
+            )
+            .dy,
+      ),
     );
     expect(
-      tester.getTopLeft(find.byKey(const ValueKey('answer-B'))).dy,
-      lessThan(tester.getTopLeft(find.byKey(const ValueKey('answer-C'))).dy),
-    );
-    expect(
-      tester.getTopLeft(find.byKey(const ValueKey('answer-C'))).dy,
-      lessThan(tester.getTopLeft(find.byKey(const ValueKey('answer-D'))).dy),
+      tester
+          .getTopLeft(
+            find.byKey(PracticeQuestionPanel.answerKey(QuestionOption.c)),
+          )
+          .dy,
+      lessThan(
+        tester
+            .getTopLeft(
+              find.byKey(PracticeQuestionPanel.answerKey(QuestionOption.d)),
+            )
+            .dy,
+      ),
     );
 
-    await tester.tap(find.byKey(const ValueKey('answer-A')));
-    await tester.pumpAndSettle();
+    await robot.answer(QuestionOption.a);
     expect(find.text('Finalizar'), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey('next-question-button')));
-    await tester.pumpAndSettle();
+    await robot.continueSession();
 
     expect(find.text('Historial'), findsOneWidget);
     expect(find.text('Resumen'), findsNothing);
@@ -121,24 +140,24 @@ void main() {
       loadQuestions: (_) async => [QuizAppFixtures.questions().first],
       questionProgressStore: progressStore,
     );
-    await QuizAppRobot(tester).openPendingPractice();
+    final robot = QuizAppRobot(tester);
+    await robot.openPendingPractice();
 
-    final canonicalAnswer = find.byKey(const ValueKey('answer-A'));
+    final canonicalAnswer = find.byKey(
+      PracticeQuestionPanel.answerKey(QuestionOption.a),
+    );
     expect(
       find.descendant(of: canonicalAnswer, matching: find.text('Respuesta A')),
       findsOneWidget,
     );
-    await tester.tap(canonicalAnswer);
-    await tester.pumpAndSettle();
+    await robot.answer(QuestionOption.a);
 
     Navigator.of(tester.element(find.text('Primera pregunta'))).pop();
     await tester.pumpAndSettle();
     // Back from the section choice to home.
-    await QuizAppRobot(tester).back();
-    await tester.tap(find.byKey(const ValueKey('answer-history-button')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('history-answers-tab')));
-    await tester.pumpAndSettle();
+    await robot.back();
+    await robot.openHistory();
+    await robot.showAnswerHistory();
 
     expect(find.text('Elegida: Respuesta A'), findsOneWidget);
   });
@@ -161,10 +180,9 @@ void main() {
       loadQuestions: (_) async => QuizAppFixtures.questions(),
       questionProgressStore: progressStore,
     );
-    await tester.tap(find.byKey(const ValueKey('answer-history-button')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('history-answers-tab')));
-    await tester.pumpAndSettle();
+    final robot = QuizAppRobot(tester);
+    await robot.openHistory();
+    await robot.showAnswerHistory();
 
     expect(find.text('Pregunta no disponible'), findsOneWidget);
     expect(find.text('Elegida: C'), findsOneWidget);
@@ -178,10 +196,9 @@ void main() {
       loadQuestions: (_) async => QuizAppFixtures.questions(),
       questionProgressStore: progressStore,
     );
-    await tester.tap(find.byKey(const ValueKey('answer-history-button')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('history-answers-tab')));
-    await tester.pumpAndSettle();
+    final robot = QuizAppRobot(tester);
+    await robot.openHistory();
+    await robot.showAnswerHistory();
 
     progressStore.emitSnapshotError(StateError('private storage details'));
     await tester.pumpAndSettle();
@@ -189,8 +206,7 @@ void main() {
     expect(find.text('No se pudo cargar el historial.'), findsOneWidget);
     expect(find.textContaining('private storage details'), findsNothing);
 
-    await tester.tap(find.text('Reintentar'));
-    await tester.pumpAndSettle();
+    await robot.retry();
 
     expect(
       find.text('Todavía no has respondido ninguna pregunta.'),
@@ -211,13 +227,9 @@ void main() {
     );
     for (final (index, question) in [first, second].indexed) {
       await progressStore.recordAnswer(
-        QuestionAnswerRecord(
-          questionCode: question.code,
-          section: question.section,
-          selectedOption: index == 0
-              ? question.correctOption
-              : QuizAppFixtures.wrongOptionFor(question),
-          correctOption: question.correctOption,
+        QuizAppFixtures.answerRecord(
+          question,
+          correct: index == 0,
           answeredAt: DateTime(2026, 12, 2, 18, index + 1),
           examSessionId: result.id,
         ),
@@ -241,10 +253,7 @@ void main() {
     expect(find.text(first.prompt), findsOneWidget);
     expect(find.text(second.prompt), findsOneWidget);
 
-    await tester.tap(
-      find.byKey(const ValueKey('answer-history-only-incorrect-filter')),
-    );
-    await tester.pumpAndSettle();
+    await robot.toggleOnlyIncorrectAnswers();
 
     // The simulacro stays open, now with its incorrect answer only.
     expect(find.text(first.prompt), findsNothing);
@@ -266,13 +275,9 @@ void main() {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
       for (final (index, (question, isCorrect)) in answers.indexed) {
         await progressStore.recordAnswer(
-          QuestionAnswerRecord(
-            questionCode: question.code,
-            section: question.section,
-            selectedOption: isCorrect
-                ? question.correctOption
-                : QuizAppFixtures.wrongOptionFor(question),
-            correctOption: question.correctOption,
+          QuizAppFixtures.answerRecord(
+            question,
+            correct: isCorrect,
             answeredAt: DateTime(2026, 12, 2, 10 + index),
           ),
         );
@@ -308,15 +313,11 @@ void main() {
       expect(find.text(third.prompt), findsNothing);
 
       // "Solo falladas" still applies to the answers found.
-      await tester.tap(
-        find.byKey(const ValueKey('answer-history-only-incorrect-filter')),
-      );
-      await tester.pumpAndSettle();
+      await robot.toggleOnlyIncorrectAnswers();
 
       expect(find.text(first.prompt), findsOneWidget);
 
       await robot.clearAnswerHistorySearch();
-      await tester.pumpAndSettle();
 
       expect(find.text(first.prompt), findsOneWidget);
       expect(find.text(second.prompt), findsOneWidget);
@@ -338,10 +339,7 @@ void main() {
       );
 
       await robot.searchAnswerHistory('primera');
-      await tester.tap(
-        find.byKey(const ValueKey('answer-history-only-incorrect-filter')),
-      );
-      await tester.pumpAndSettle();
+      await robot.toggleOnlyIncorrectAnswers();
 
       expect(
         find.text(

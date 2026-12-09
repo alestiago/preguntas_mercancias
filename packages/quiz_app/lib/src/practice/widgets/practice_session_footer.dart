@@ -10,6 +10,12 @@ const _compact = AppButtonStyle(
 );
 
 class PracticeSessionFooter extends StatelessWidget {
+  /// Finds the primary button (next, finish or restart) in tests.
+  static const nextKey = ValueKey('next-question-button');
+
+  /// Finds the previous-question button in tests.
+  static const previousKey = ValueKey('previous-question-button');
+
   const PracticeSessionFooter({
     super.key,
     required this.primaryAction,
@@ -34,14 +40,14 @@ class PracticeSessionFooter extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final previousButton = AppButton(
-      key: const ValueKey('previous-question-button'),
+      key: PracticeSessionFooter.previousKey,
       kind: AppButtonKind.secondary,
       style: _compact,
       onPressed: isPreviousActionEnabled ? onPreviousQuestion : null,
       child: Text(l10n.previousQuestion),
     );
     final primaryButton = AppButton(
-      key: const ValueKey('next-question-button'),
+      key: PracticeSessionFooter.nextKey,
       style: _compact,
       onPressed: isPrimaryActionEnabled ? onPrimaryAction : null,
       trailing: Icon(switch (primaryAction) {

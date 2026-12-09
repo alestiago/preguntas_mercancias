@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:quiz_app/component_library.dart';
 import 'package:widgetbook/widgetbook.dart';
 
-import '../../../../../support/fixture_factory.dart';
+import '../../../../../fixtures/widgetbook_fixtures.dart';
 import '../../../../../support/use_case_frame.dart';
 
 enum _DatePreset { today, yesterday, older }
@@ -24,10 +24,10 @@ final answerHistoryDateHeaderComponent = WidgetbookComponent(
           min: 0,
           max: 20,
         );
-        final now = DateTime.now();
+        final day = WidgetbookFixtures.historyDate;
         final date = switch (preset) {
-          _DatePreset.today => now,
-          _DatePreset.yesterday => now.subtract(const Duration(days: 1)),
+          _DatePreset.today => day,
+          _DatePreset.yesterday => day.subtract(const Duration(days: 1)),
           _DatePreset.older => DateTime(2026, 1, 15),
         };
 
