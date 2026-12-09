@@ -47,7 +47,7 @@ void main() {
         ),
         (
           configuration: const PracticeSessionConfiguration.exam(
-            exam: testExam,
+            exam: QuizAppFixtures.exam,
           ),
           mode: PracticeMode.exam,
           reopensIncorrectAnswers: false,
@@ -121,7 +121,9 @@ void main() {
       const standard = PracticeSessionConfiguration.standard();
       const review = PracticeSessionConfiguration.review();
       final pending = PracticeSessionConfiguration.pending();
-      const simulacro = PracticeSessionConfiguration.exam(exam: testExam);
+      const simulacro = PracticeSessionConfiguration.exam(
+        exam: QuizAppFixtures.exam,
+      );
       const singleQuestion = PracticeSessionConfiguration.singleQuestion();
 
       expect(standard.section, isNull);

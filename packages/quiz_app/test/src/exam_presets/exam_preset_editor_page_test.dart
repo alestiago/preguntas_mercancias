@@ -24,7 +24,7 @@ void main() {
 
   Future<QuizAppRobot> openPresets(WidgetTester tester) async {
     await tester.pumpApp(
-      loadQuestions: (_) async => buildQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.questions(),
       questionProgressStore: FakeQuestionProgressStore.closedAfterTest(),
       examPresetStore: presetStore,
     );

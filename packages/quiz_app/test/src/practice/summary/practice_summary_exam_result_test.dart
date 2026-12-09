@@ -7,13 +7,13 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'package:quiz_app_test/quiz_app_test.dart';
 
 void main() {
-  final [first, second, third, ...] = buildSimulacroQuestions();
+  final [first, second, third, ...] = QuizAppFixtures.simulacroQuestions();
   final summary = PracticeSummary(
     questions: [
       PracticeSummaryQuestion.of(first, selectedOption: first.correctOption),
       PracticeSummaryQuestion.of(
         second,
-        selectedOption: wrongOptionFor(second),
+        selectedOption: QuizAppFixtures.wrongOptionFor(second),
       ),
       PracticeSummaryQuestion.of(third, selectedOption: null),
     ],
@@ -24,8 +24,8 @@ void main() {
   test('a saved summary rebuilds into the same summary', () {
     final result = summary.toExamResultRecord(
       examSessionId: 7,
-      examId: testExam.id,
-      settings: ExamResultSettings.officialExam(testExam),
+      examId: QuizAppFixtures.exam.id,
+      settings: ExamResultSettings.officialExam(QuizAppFixtures.exam),
       startedAt: DateTime(2026, 12, 2, 18),
       finishedAt: DateTime(2026, 12, 2, 18, 3),
     );
@@ -46,8 +46,8 @@ void main() {
   test('a question no longer in the bank keeps its saved result', () {
     final result = summary.toExamResultRecord(
       examSessionId: 7,
-      examId: testExam.id,
-      settings: ExamResultSettings.officialExam(testExam),
+      examId: QuizAppFixtures.exam.id,
+      settings: ExamResultSettings.officialExam(QuizAppFixtures.exam),
       startedAt: DateTime(2026, 12, 2, 18),
       finishedAt: DateTime(2026, 12, 2, 18, 3),
     );

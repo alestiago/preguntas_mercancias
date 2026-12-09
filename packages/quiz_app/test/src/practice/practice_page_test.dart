@@ -22,7 +22,7 @@ void main() {
       const PracticeSessionConfiguration.standard(),
       const PracticeSessionConfiguration.review(),
       PracticeSessionConfiguration.pending(),
-      const PracticeSessionConfiguration.exam(exam: testExam),
+      const PracticeSessionConfiguration.exam(exam: QuizAppFixtures.exam),
       const PracticeSessionConfiguration.singleQuestion(),
     ];
 
@@ -31,7 +31,7 @@ void main() {
         MultiRepositoryProvider(
           providers: [
             RepositoryProvider<QuizAppConfiguration>.value(
-              value: testConfiguration,
+              value: QuizAppFixtures.configuration,
             ),
             RepositoryProvider<QuestionProgressStore>.value(
               value: progressStore,
@@ -41,7 +41,7 @@ void main() {
             ),
           ],
           child: UiKitApp(
-            theme: testTheme,
+            theme: QuizAppFixtures.theme,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: PracticePage(
@@ -65,7 +65,7 @@ void main() {
   });
 
   group('title', () {
-    final configuration = buildTestConfiguration(
+    final configuration = QuizAppFixtures.buildConfiguration(
       questionBank: const QuestionBankManifest(
         id: 'test',
         packageName: 'test',
@@ -74,7 +74,7 @@ void main() {
           QuestionSection(code: '1A', title: 'Derecho civil'),
           QuestionSection(code: '1B'),
         ],
-        exams: [testExam],
+        exams: [QuizAppFixtures.exam],
       ),
     );
 
@@ -97,7 +97,7 @@ void main() {
             ),
           ],
           child: UiKitApp(
-            theme: testTheme,
+            theme: QuizAppFixtures.theme,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: PracticePage(
@@ -180,7 +180,7 @@ void main() {
     tester.useViewport(const TestViewport('short', Size(390, 520)));
 
     await tester.pumpApp(
-      loadQuestions: (_) async => [buildLongQuestion()],
+      loadQuestions: (_) async => [QuizAppFixtures.longQuestion()],
       questionProgressStore: progressStore,
     );
 
@@ -213,7 +213,7 @@ void main() {
     tester,
   ) async {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
-    final question = buildQuestions().first;
+    final question = QuizAppFixtures.questions().first;
 
     await tester.pumpApp(
       loadQuestions: (_) async => [question],
@@ -250,7 +250,7 @@ void main() {
     tester.useViewport(const TestViewport('short', Size(390, 520)));
 
     await tester.pumpApp(
-      loadQuestions: (_) async => [buildLongQuestion()],
+      loadQuestions: (_) async => [QuizAppFixtures.longQuestion()],
       questionProgressStore: progressStore,
     );
     await QuizAppRobot(tester).openPendingPractice();

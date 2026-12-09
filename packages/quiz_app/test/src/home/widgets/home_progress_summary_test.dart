@@ -14,7 +14,7 @@ void main() {
     final semantics = tester.ensureSemantics();
     var pendingStarted = false;
     final state = HomeData(
-      catalog: QuestionCatalog(buildQuestions()),
+      catalog: QuestionCatalog(QuizAppFixtures.questions()),
       progressSnapshot: const QuestionProgressSnapshot.empty(),
     );
 

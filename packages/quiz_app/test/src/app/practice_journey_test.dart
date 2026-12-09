@@ -9,7 +9,7 @@ void main() {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
 
     await tester.pumpApp(
-      loadQuestions: (_) async => buildQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.questions(),
       questionProgressStore: progressStore,
     );
 

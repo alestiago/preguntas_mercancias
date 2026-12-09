@@ -9,7 +9,7 @@ import 'package:quiz_app_test/quiz_app_test.dart';
 ExamResultRecord _result(ExamScoring scoring) {
   return ExamResultRecord(
     id: 1,
-    examId: testExam.id,
+    examId: QuizAppFixtures.exam.id,
     settings: ExamResultSettings(
       presetName: 'Repaso',
       questionCount: 4,

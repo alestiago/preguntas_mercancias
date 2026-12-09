@@ -8,7 +8,7 @@ import 'package:quiz_app_test/quiz_app_test.dart';
 
 /// One correct, one incorrect and one unanswered question.
 PracticeSummary _summary(ExamScoring scoring) {
-  final [correct, incorrect, unanswered] = buildManyQuestions(3);
+  final [correct, incorrect, unanswered] = QuizAppFixtures.manyQuestions(3);
   return PracticeSummary(
     questions: [
       PracticeSummaryQuestion.of(
@@ -17,7 +17,7 @@ PracticeSummary _summary(ExamScoring scoring) {
       ),
       PracticeSummaryQuestion.of(
         incorrect,
-        selectedOption: wrongOptionFor(incorrect),
+        selectedOption: QuizAppFixtures.wrongOptionFor(incorrect),
       ),
       PracticeSummaryQuestion.of(unanswered, selectedOption: null),
     ],
@@ -85,8 +85,11 @@ void main() {
     final takenAway = tester.widget<Text>(
       _within('exam-score-incorrect', '−0,25'),
     );
-    expect(added.style?.color, testTheme.colors.onCorrectContainer);
-    expect(takenAway.style?.color, testTheme.colors.onIncorrectContainer);
+    expect(added.style?.color, QuizAppFixtures.theme.colors.onCorrectContainer);
+    expect(
+      takenAway.style?.color,
+      QuizAppFixtures.theme.colors.onIncorrectContainer,
+    );
   });
 
   testWidgets('shows a total below zero with a minus sign', (tester) async {

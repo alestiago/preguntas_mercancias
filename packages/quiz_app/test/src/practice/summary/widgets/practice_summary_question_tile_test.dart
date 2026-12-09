@@ -6,7 +6,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
 
-final _question = buildQuestions().first;
+final _question = QuizAppFixtures.questions().first;
 
 final _correct = PracticeSummaryQuestion.of(
   _question,
@@ -14,7 +14,7 @@ final _correct = PracticeSummaryQuestion.of(
 );
 final _incorrect = PracticeSummaryQuestion.of(
   _question,
-  selectedOption: wrongOptionFor(_question),
+  selectedOption: QuizAppFixtures.wrongOptionFor(_question),
 );
 final _unanswered = PracticeSummaryQuestion.of(_question, selectedOption: null);
 
@@ -58,11 +58,14 @@ void main() {
   testWidgets('shows what a question added or took away', (tester) async {
     await _pump(tester, _correct, scoring: _penalty);
     final added = tester.widget<Text>(find.text('+1'));
-    expect(added.style?.color, testTheme.colors.onCorrectContainer);
+    expect(added.style?.color, QuizAppFixtures.theme.colors.onCorrectContainer);
 
     await _pump(tester, _incorrect, scoring: _penalty);
     final takenAway = tester.widget<Text>(find.text('−0,25'));
-    expect(takenAway.style?.color, testTheme.colors.onIncorrectContainer);
+    expect(
+      takenAway.style?.color,
+      QuizAppFixtures.theme.colors.onIncorrectContainer,
+    );
   });
 
   testWidgets('leaves out points that change nothing', (tester) async {

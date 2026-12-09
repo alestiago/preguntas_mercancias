@@ -139,7 +139,10 @@ void main() {
     final takenAway = tester.widget<Text>(
       _within('exam-result-settings-incorrect-points', '−0,25'),
     );
-    expect(added.style?.color, testTheme.colors.onCorrectContainer);
-    expect(takenAway.style?.color, testTheme.colors.onIncorrectContainer);
+    expect(added.style?.color, QuizAppFixtures.theme.colors.onCorrectContainer);
+    expect(
+      takenAway.style?.color,
+      QuizAppFixtures.theme.colors.onIncorrectContainer,
+    );
   });
 }

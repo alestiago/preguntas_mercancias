@@ -9,9 +9,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'fakes/fake_exam_preset_store.dart';
 import 'fakes/fake_question_progress_store.dart';
 import 'fakes/fake_settings_store.dart';
-import 'fixtures/exam_attempt_fixtures.dart';
-import 'fixtures/exam_result_fixtures.dart';
-import 'fixtures/question_fixtures.dart';
+import 'fixtures/quiz_app_fixtures.dart';
 import 'quiz_app_robot.dart';
 import 'test_app_dependencies.dart';
 
@@ -55,7 +53,7 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
             section: question.section,
             selectedOption: index == 0
                 ? question.correctOption
-                : wrongOptionFor(question),
+                : QuizAppFixtures.wrongOptionFor(question),
             correctOption: question.correctOption,
             answeredAt: DateTime(2026, 5, 1, 10 + index),
           ),
@@ -63,7 +61,7 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
       }
       // Three simulacros, so the history shows a trend: 25 %, 50 %, 33 %.
       for (final (daysBefore, questionCount) in [(2, 4), (1, 2), (0, 3)]) {
-        await saveExamResult(
+        await QuizAppFixtures.saveExamResult(
           progressStore,
           questions: catalog.questions.take(questionCount).toList(),
           examId: configuration.mainExam.id,
@@ -79,7 +77,7 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
             section: question.section,
             selectedOption: index == 0
                 ? question.correctOption
-                : wrongOptionFor(question),
+                : QuizAppFixtures.wrongOptionFor(question),
             correctOption: question.correctOption,
             answeredAt: savedExamStartedAt.add(Duration(minutes: 5 + index)),
             examSessionId: savedExamStartedAt.microsecondsSinceEpoch,
@@ -90,7 +88,7 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
 
     if (paused) {
       // A simulacro of the main exam paused at its thirteenth question.
-      progressStore.examAttempt = buildExamAttempt(
+      progressStore.examAttempt = QuizAppFixtures.examAttempt(
         catalog.questions.take(configuration.mainExam.questionCount).toList(),
         examId: configuration.mainExam.id,
         answeredCount: 12,
@@ -270,7 +268,9 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
         await robot.chooseSection(firstPendingQuestion().section);
       }
       await takeScreenshot(tester, name('practice'));
-      await robot.answer(wrongOptionFor(firstPendingQuestion()));
+      await robot.answer(
+        QuizAppFixtures.wrongOptionFor(firstPendingQuestion()),
+      );
       await takeScreenshot(tester, name('practice_wrong'));
       await robot.scroll(600);
       await takeScreenshot(tester, name('practice_wrong_feedback'));

@@ -18,7 +18,7 @@ void main() {
   }) {
     return ExamResultRecord(
       id: 1,
-      examId: testExam.id,
+      examId: QuizAppFixtures.exam.id,
       settings: ExamResultSettings(
         presetName: presetName,
         questionCount: 4,
@@ -43,7 +43,7 @@ void main() {
   group('examOfResult', () {
     test('follows the scoring and draw saved with the result', () {
       final exam = examOfResult(
-        testConfiguration,
+        QuizAppFixtures.configuration,
         result(scoring: penalty, draw: const MistakesFirstExamDraw()),
       );
 

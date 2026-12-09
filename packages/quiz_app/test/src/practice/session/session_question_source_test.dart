@@ -41,7 +41,7 @@ void main() {
     test(
       'uses current progress, section, exclusions, and requested size',
       () async {
-        final questions = buildManyQuestions(5);
+        final questions = QuizAppFixtures.manyQuestions(5);
         final source = CatalogSessionQuestionSource(
           catalog: QuestionCatalog(questions),
           mode: PracticeMode.pending,
@@ -70,7 +70,7 @@ void main() {
     );
 
     test('reports initial pending exhaustion accurately', () async {
-      final questions = buildManyQuestions(2);
+      final questions = QuizAppFixtures.manyQuestions(2);
       final source = CatalogSessionQuestionSource(
         catalog: QuestionCatalog(questions),
         mode: PracticeMode.pending,
@@ -90,7 +90,7 @@ void main() {
     });
 
     test('returns a complete non-pending selection', () async {
-      final questions = buildQuestions();
+      final questions = QuizAppFixtures.questions();
       final source = CatalogSessionQuestionSource(
         catalog: QuestionCatalog(questions),
         mode: PracticeMode.standard,
@@ -111,7 +111,7 @@ void main() {
 
     test('accepts known sections and rejects unknown sections', () async {
       final source = CatalogSessionQuestionSource(
-        catalog: QuestionCatalog(buildQuestions()),
+        catalog: QuestionCatalog(QuizAppFixtures.questions()),
         mode: PracticeMode.standard,
       );
 
@@ -142,7 +142,7 @@ void main() {
   test(
     'fixed sources freeze their questions and are always complete',
     () async {
-      final questions = buildQuestions();
+      final questions = QuizAppFixtures.questions();
       final source = FixedSessionQuestionSource(
         questions: questions,
         mode: PracticeMode.exam,
@@ -166,7 +166,7 @@ void main() {
 
   group('PracticeLaunchFactory', () {
     test('builds matching sources for every mode', () {
-      final catalog = QuestionCatalog(buildQuestions());
+      final catalog = QuestionCatalog(QuizAppFixtures.questions());
       final question = catalog.questions.first;
       final launches = [
         practiceLaunchFactory.standard(catalog: catalog, shuffleAnswers: false),
@@ -180,7 +180,7 @@ void main() {
           ),
         ),
         practiceLaunchFactory.exam(
-          exam: testExam,
+          exam: QuizAppFixtures.exam,
           questions: catalog.questions,
           shuffleAnswers: false,
         ),
@@ -205,7 +205,7 @@ void main() {
 
     test('rejects a mismatched configuration and source', () {
       final fixedSource = FixedSessionQuestionSource(
-        questions: buildQuestions(),
+        questions: QuizAppFixtures.questions(),
         mode: PracticeMode.exam,
       );
 

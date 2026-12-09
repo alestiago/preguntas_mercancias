@@ -13,7 +13,7 @@ void main() {
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
-    final questions = buildQuestions();
+    final questions = QuizAppFixtures.questions();
     final summary = _summaryOf(questions, {
       questions.first.code: QuestionOption.b,
       questions.last.code: QuestionOption.b,
@@ -47,13 +47,13 @@ void main() {
   testWidgets('shows the right answer of every question missed', (
     tester,
   ) async {
-    final questions = buildQuestions();
+    final questions = QuizAppFixtures.questions();
     final [correct, incorrect, ...] = questions;
     final summary = _summaryOf(
       [correct, incorrect],
       {
         correct.code: correct.correctOption,
-        incorrect.code: wrongOptionFor(incorrect),
+        incorrect.code: QuizAppFixtures.wrongOptionFor(incorrect),
       },
       elapsedTime: Duration.zero,
     );
@@ -76,7 +76,7 @@ void main() {
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
-    final question = buildQuestions().first;
+    final question = QuizAppFixtures.questions().first;
     final summary = _summaryOf(
       [question],
       const {},
@@ -134,7 +134,7 @@ void main() {
 
   group('points', () {
     PracticeSummary summaryScoredWith(ExamScoring scoring) {
-      final [correct, incorrect, ...] = buildQuestions();
+      final [correct, incorrect, ...] = QuizAppFixtures.questions();
       return PracticeSummary(
         questions: [
           PracticeSummaryQuestion.of(
@@ -143,7 +143,7 @@ void main() {
           ),
           PracticeSummaryQuestion.of(
             incorrect,
-            selectedOption: wrongOptionFor(incorrect),
+            selectedOption: QuizAppFixtures.wrongOptionFor(incorrect),
           ),
         ],
         elapsedTime: Duration.zero,
@@ -188,11 +188,11 @@ void main() {
   group('settings of the result', () {
     testWidgets('open from the top bar of a saved simulacro', (tester) async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
-      final questions = buildQuestions();
-      final result = await saveExamResult(
+      final questions = QuizAppFixtures.questions();
+      final result = await QuizAppFixtures.saveExamResult(
         progressStore,
         questions: questions,
-        examId: testExam.id,
+        examId: QuizAppFixtures.exam.id,
         startedAt: DateTime(2026, 12, 2, 18),
         settings: ExamResultSettings(
           presetName: 'Con penalización',
@@ -222,7 +222,7 @@ void main() {
       await tester.pumpLocalizedPage(
         PracticeSummaryPage(
           summary: _summaryOf(
-            buildQuestions(),
+            QuizAppFixtures.questions(),
             const {},
             elapsedTime: Duration.zero,
           ),
@@ -243,7 +243,7 @@ void main() {
     ) async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
       await tester.pumpApp(
-        loadQuestions: (_) async => buildQuestions(),
+        loadQuestions: (_) async => QuizAppFixtures.questions(),
         questionProgressStore: progressStore,
       );
       final robot = QuizAppRobot(tester);
@@ -269,11 +269,11 @@ void main() {
       tester,
     ) async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
-      final questions = buildQuestions();
-      final result = await saveExamResult(
+      final questions = QuizAppFixtures.questions();
+      final result = await QuizAppFixtures.saveExamResult(
         progressStore,
         questions: questions,
-        examId: testExam.id,
+        examId: QuizAppFixtures.exam.id,
         startedAt: DateTime(2026, 12, 2, 18),
       );
       await tester.pumpApp(
@@ -310,7 +310,7 @@ void main() {
       await tester.pumpLocalizedPage(
         PracticeSummaryPage(
           summary: _summaryOf(
-            buildQuestions(),
+            QuizAppFixtures.questions(),
             const {},
             elapsedTime: Duration.zero,
           ),

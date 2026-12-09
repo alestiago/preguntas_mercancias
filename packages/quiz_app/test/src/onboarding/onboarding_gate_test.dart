@@ -22,7 +22,7 @@ void main() {
     settingsStore = store;
     addTearDown(store.close);
     return tester.pumpApp(
-      loadQuestions: (_) async => buildQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.questions(),
       questionProgressStore: progressStore,
       settingsStore: store,
     );
@@ -46,7 +46,7 @@ void main() {
     // Relaunch with the same persisted store.
     await tester.pumpWidget(const SizedBox());
     await tester.pumpApp(
-      loadQuestions: (_) async => buildQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.questions(),
       questionProgressStore: progressStore,
       settingsStore: settingsStore,
     );
@@ -131,11 +131,12 @@ void main() {
 
     await tester.pumpWidget(
       QuizApp(
-        configuration: testConfiguration,
+        configuration: QuizAppFixtures.configuration,
         dependencies: testAppDependencies(
           questionProgressStore: progressStore,
           settingsStore: store,
-          loadQuestionCatalog: () async => QuestionCatalog(buildQuestions()),
+          loadQuestionCatalog: () async =>
+              QuestionCatalog(QuizAppFixtures.questions()),
         ),
       ),
     );

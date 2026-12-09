@@ -9,7 +9,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'package:quiz_search/quiz_search.dart';
 import 'package:ui_kit/ui_kit.dart';
 
-import 'fixtures/test_configuration.dart';
+import 'fixtures/quiz_app_fixtures.dart';
 import 'test_app_dependencies.dart';
 
 typedef TestQuestionLoader = Future<List<Question>> Function(String? section);
@@ -30,7 +30,7 @@ extension PumpApp on WidgetTester {
     // home. Tests for onboarding pass their own store.
     await pumpWidget(
       QuizApp(
-        configuration: configuration ?? testConfiguration,
+        configuration: configuration ?? QuizAppFixtures.configuration,
         dependencies: testAppDependencies(
           questionProgressStore: questionProgressStore,
           examPresetStore: examPresetStore,
@@ -50,11 +50,11 @@ extension PumpApp on WidgetTester {
   Future<void> pumpLocalizedPage(Widget page) async {
     await pumpWidget(
       RepositoryProvider<QuizAppConfiguration>.value(
-        value: testConfiguration,
+        value: QuizAppFixtures.configuration,
         child: UiKitApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          theme: testTheme,
+          theme: QuizAppFixtures.theme,
           home: page,
         ),
       ),

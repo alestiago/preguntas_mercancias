@@ -9,7 +9,7 @@ void main() {
       answerShuffleEnabled: false,
     );
     await tester.pumpApp(
-      loadQuestions: (_) async => buildHomeQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.homeQuestions(),
       questionProgressStore: progressStore,
       settingsStore: settingsStore,
     );

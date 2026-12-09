@@ -27,7 +27,7 @@ void main() {
 
   Future<QuizAppRobot> pumpApp(WidgetTester tester) async {
     await tester.pumpApp(
-      loadQuestions: (_) async => buildSimulacroQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.simulacroQuestions(),
       questionProgressStore: progressStore,
       examPresetStore: presetStore,
     );
@@ -120,7 +120,7 @@ void main() {
         ),
       ],
     );
-    final questions = buildSimulacroQuestions();
+    final questions = QuizAppFixtures.simulacroQuestions();
     final failed = questions[9];
     final fixed = questions[20];
     Future<void> answer(Question question, QuestionOption option) {

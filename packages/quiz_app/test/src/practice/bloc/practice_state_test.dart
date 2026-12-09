@@ -10,7 +10,7 @@ import 'package:quiz_app_test/quiz_app_test.dart';
 void main() {
   group('PracticeLoaded', () {
     test('exposes immutable session collections', () {
-      final questions = buildQuestions();
+      final questions = QuizAppFixtures.questions();
       final selections = <String, QuestionOption>{
         questions.first.code: QuestionOption.b,
       };
@@ -57,7 +57,7 @@ void main() {
     test('keeps attempt totals when a review selection is reopened', () {
       final state = _state(
         configuration: const PracticeSessionConfiguration.review(),
-        questions: [buildQuestions().first],
+        questions: [QuizAppFixtures.questions().first],
         selections: const {'1A01001': QuestionOption.a},
         correctAttempts: 1,
         incorrectAttempts: 2,
@@ -76,9 +76,11 @@ void main() {
     });
 
     test('exposes a finish action that permits earlier skipped questions', () {
-      final questions = buildQuestions();
+      final questions = QuizAppFixtures.questions();
       final state = _state(
-        configuration: const PracticeSessionConfiguration.exam(exam: testExam),
+        configuration: const PracticeSessionConfiguration.exam(
+          exam: QuizAppFixtures.exam,
+        ),
         questions: questions,
         currentIndex: 1,
         selections: {questions.last.code: QuestionOption.a},
@@ -94,14 +96,18 @@ void main() {
     });
 
     test('disables a terminal action until the current answer is saved', () {
-      final questions = buildQuestions();
+      final questions = QuizAppFixtures.questions();
       final unanswered = _state(
-        configuration: const PracticeSessionConfiguration.exam(exam: testExam),
+        configuration: const PracticeSessionConfiguration.exam(
+          exam: QuizAppFixtures.exam,
+        ),
         questions: questions,
         currentIndex: 1,
       );
       final saving = _state(
-        configuration: const PracticeSessionConfiguration.exam(exam: testExam),
+        configuration: const PracticeSessionConfiguration.exam(
+          exam: QuizAppFixtures.exam,
+        ),
         questions: questions,
         currentIndex: 1,
         selections: {questions.last.code: QuestionOption.a},
@@ -118,7 +124,10 @@ void main() {
     test('keeps moving between questions enabled while an answer is saved, '
         'so the footer does not flicker', () {
       // The current question is in the middle, so both ways are open.
-      final questions = [...buildQuestions(), buildLongQuestion()];
+      final questions = [
+        ...QuizAppFixtures.questions(),
+        QuizAppFixtures.longQuestion(),
+      ];
       final saving = _state(
         questions: questions,
         currentIndex: 1,
@@ -134,9 +143,11 @@ void main() {
     });
 
     test('uses the same confirmation policy for every simulacro exit', () {
-      final question = buildQuestions().first;
+      final question = QuizAppFixtures.questions().first;
       final state = _state(
-        configuration: const PracticeSessionConfiguration.exam(exam: testExam),
+        configuration: const PracticeSessionConfiguration.exam(
+          exam: QuizAppFixtures.exam,
+        ),
         questions: [question],
         selections: {question.code: QuestionOption.b},
         correctAttempts: 1,
@@ -160,7 +171,7 @@ PracticeLoaded _state({
   return PracticeLoaded(
     configuration: configuration,
     practiceSession: PracticeSession.fromQuestions(
-      questions: questions ?? buildQuestions(),
+      questions: questions ?? QuizAppFixtures.questions(),
       currentIndex: currentIndex,
       answers: SessionAnswers(
         selectedOptionsByQuestionCode: selections,

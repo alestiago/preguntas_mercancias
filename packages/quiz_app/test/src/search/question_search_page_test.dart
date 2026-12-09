@@ -12,7 +12,7 @@ void main() {
 
   Future<QuizAppRobot> openSearch(WidgetTester tester) async {
     await tester.pumpApp(
-      loadQuestions: (_) async => buildHomeQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.homeQuestions(),
       questionProgressStore: FakeQuestionProgressStore.closedAfterTest(),
       settingsStore: FakeSettingsStore.closedAfterTest(
         answerShuffleEnabled: false,

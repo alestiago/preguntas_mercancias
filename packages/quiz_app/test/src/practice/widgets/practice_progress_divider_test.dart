@@ -70,7 +70,7 @@ void main() {
       ),
     );
     final decoration = currentSegment.decoration! as BoxDecoration;
-    final theme = testTheme;
+    final theme = QuizAppFixtures.theme;
     final resultColors = theme.colors;
 
     expect(stripSegmentBoxes.map((segment) => segment.color), [
@@ -112,7 +112,7 @@ void main() {
       ),
     );
     final decoration = currentSegment.decoration! as BoxDecoration;
-    final theme = testTheme;
+    final theme = QuizAppFixtures.theme;
     final resultColors = theme.colors;
 
     expect(stripSegmentBoxes.map((segment) => segment.color), [
@@ -156,7 +156,7 @@ Widget _buildDivider({
   required List<SessionQuestionStatus> segments,
 }) {
   return UiKitApp(
-    theme: testTheme,
+    theme: QuizAppFixtures.theme,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Center(

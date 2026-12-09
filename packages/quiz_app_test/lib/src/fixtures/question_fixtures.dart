@@ -1,15 +1,12 @@
-import 'package:quiz_questions/quiz_questions.dart';
+part of 'quiz_app_fixtures.dart';
 
-import 'test_configuration.dart';
-
-/// An option of [question] that is not its correct one, to answer it wrongly.
-QuestionOption wrongOptionFor(Question question) {
+QuestionOption _wrongOptionFor(Question question) {
   return QuestionOption.values.firstWhere(
     (option) => option != question.correctOption,
   );
 }
 
-List<Question> buildQuestions() {
+List<Question> _questions() {
   return [
     Question(
       code: '1A01001',
@@ -30,9 +27,9 @@ List<Question> buildQuestions() {
   ];
 }
 
-List<Question> buildHomeQuestions() {
+List<Question> _homeQuestions() {
   return [
-    ...buildQuestions(),
+    ..._questions(),
     Question(
       code: '1A01003',
       section: '1A',
@@ -44,7 +41,7 @@ List<Question> buildHomeQuestions() {
   ];
 }
 
-Question buildLongQuestion() {
+Question _longQuestion() {
   return Question(
     code: '1A01999',
     section: '1A',
@@ -75,7 +72,7 @@ Question buildLongQuestion() {
   );
 }
 
-List<Question> buildReviewQuestions() {
+List<Question> _reviewQuestions() {
   return [
     Question(
       code: '1A01001',
@@ -96,8 +93,8 @@ List<Question> buildReviewQuestions() {
   ];
 }
 
-Future<List<Question>> loadReviewQuestions(String? section) async {
-  final questions = buildReviewQuestions();
+Future<List<Question>> _loadReviewQuestions(String? section) async {
+  final questions = _reviewQuestions();
   return section == null
       ? questions
       : questions
@@ -105,7 +102,7 @@ Future<List<Question>> loadReviewQuestions(String? section) async {
             .toList(growable: false);
 }
 
-List<Question> buildManyQuestions(int count) {
+List<Question> _manyQuestions(int count) {
   return List<Question>.generate(count, (index) {
     final questionNumber = index + 1;
     return Question(
@@ -119,9 +116,9 @@ List<Question> buildManyQuestions(int count) {
   });
 }
 
-List<Question> buildSimulacroQuestions() {
+List<Question> _simulacroQuestions() {
   return [
-    for (final section in testQuestionBank.sections.map((item) => item.code))
+    for (final section in _questionBank.sections.map((item) => item.code))
       for (var questionNumber = 1; questionNumber <= 8; questionNumber += 1)
         Question(
           code: '$section${questionNumber.toString().padLeft(5, '0')}',

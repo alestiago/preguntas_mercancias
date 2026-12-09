@@ -15,10 +15,10 @@ void main() {
 
     setUp(() async {
       store = FakeQuestionProgressStore();
-      result = await saveExamResult(
+      result = await QuizAppFixtures.saveExamResult(
         store,
         questions: _questions.take(3).toList(),
-        examId: testExam.id,
+        examId: QuizAppFixtures.exam.id,
         startedAt: DateTime(2026, 12, 2, 18),
       );
     });
@@ -64,7 +64,7 @@ void main() {
   });
 }
 
-final _questions = buildSimulacroQuestions();
+final _questions = QuizAppFixtures.simulacroQuestions();
 
 final class _FailingStore extends FakeQuestionProgressStore {
   @override

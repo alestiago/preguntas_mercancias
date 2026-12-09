@@ -7,7 +7,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 void main() {
-  final question = buildQuestionWithGlossaryTerm();
+  final question = QuizAppFixtures.questionWithGlossaryTerm();
 
   List<AppTextAnnotation> annotationsOf(WidgetTester tester) => tester
       .widget<AppAnnotatedText>(find.byType(AppAnnotatedText))
@@ -16,7 +16,10 @@ void main() {
   testWidgets('links the terms the glossary knows', (tester) async {
     await tester.pumpLocalizedPage(
       Scaffold(
-        body: QuestionPrompt(question: question, glossary: buildGlossary()),
+        body: QuestionPrompt(
+          question: question,
+          glossary: QuizAppFixtures.glossary(),
+        ),
       ),
     );
 
@@ -31,7 +34,10 @@ void main() {
   ) async {
     await tester.pumpLocalizedPage(
       Scaffold(
-        body: QuestionPrompt(question: question, glossary: buildGlossary()),
+        body: QuestionPrompt(
+          question: question,
+          glossary: QuizAppFixtures.glossary(),
+        ),
       ),
     );
 
@@ -83,7 +89,7 @@ void main() {
   ) async {
     await tester.pumpApp(
       loadQuestions: (_) async => [question],
-      loadGlossary: () async => buildGlossary(),
+      loadGlossary: () async => QuizAppFixtures.glossary(),
       questionProgressStore: FakeQuestionProgressStore.closedAfterTest(),
     );
     final robot = QuizAppRobot(tester);

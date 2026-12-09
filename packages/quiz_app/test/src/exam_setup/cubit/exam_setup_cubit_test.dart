@@ -21,7 +21,7 @@ void main() {
   Future<ExamSetupCubit> watching({int? matchCount}) async {
     final cubit = ExamSetupCubit(
       examPresetStore: store,
-      officialExam: testExam,
+      officialExam: QuizAppFixtures.exam,
       matchCount: matchCount,
     )..watch();
     addTearDown(cubit.close);
@@ -35,11 +35,11 @@ void main() {
     final cubit = await watching();
 
     expect(readyOf(cubit).options, const [
-      OfficialExamOption(testExam, isAvailable: true),
+      OfficialExamOption(QuizAppFixtures.exam, isAvailable: true),
       PresetOption(_quick, isAvailable: true),
       PresetOption(_long, isAvailable: true),
     ]);
-    expect(readyOf(cubit).selectedId, testExam.id);
+    expect(readyOf(cubit).selectedId, QuizAppFixtures.exam.id);
   });
 
   test('selects the one started last, if it still exists', () async {
@@ -47,7 +47,7 @@ void main() {
     expect(readyOf(await watching()).selectedId, 'long');
 
     store.lastUsedId = 'deleted';
-    expect(readyOf(await watching()).selectedId, testExam.id);
+    expect(readyOf(await watching()).selectedId, QuizAppFixtures.exam.id);
   });
 
   test('keeps a choice of a preset that is listed later', () async {
@@ -55,7 +55,7 @@ void main() {
     const created = ExamPreset(id: 'custom-1', name: 'Nueva', questionCount: 5);
 
     cubit.select(created.id);
-    expect(readyOf(cubit).selectedId, testExam.id);
+    expect(readyOf(cubit).selectedId, QuizAppFixtures.exam.id);
     await store.savePreset(created);
     await pumpEventQueue();
 
@@ -76,7 +76,7 @@ void main() {
     expect(options.last.exam.questionCount, 20);
     expect(readyOf(cubit).selectedId, AllMatchesOption.optionId);
 
-    cubit.select(testExam.id);
+    cubit.select(QuizAppFixtures.exam.id);
     expect(readyOf(cubit).selectedId, AllMatchesOption.optionId);
     cubit.select('quick');
     expect(readyOf(cubit).selectedId, 'quick');

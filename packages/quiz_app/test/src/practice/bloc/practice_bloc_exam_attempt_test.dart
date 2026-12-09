@@ -15,7 +15,7 @@ final class _Clock implements PracticeSessionClock {
 void main() {
   late FakeQuestionProgressStore store;
   late _Clock clock;
-  final questions = buildSimulacroQuestions().take(3).toList();
+  final questions = QuizAppFixtures.simulacroQuestions().take(3).toList();
   final startedAt = DateTime(2026, 12, 3, 9);
 
   setUp(() {
@@ -36,7 +36,7 @@ void main() {
   }
 
   PracticeLaunch newSimulacro() => practiceLaunchFactory.exam(
-    exam: testExam,
+    exam: QuizAppFixtures.exam,
     questions: questions,
     shuffleAnswers: false,
   );
@@ -56,8 +56,11 @@ void main() {
 
     final saved = store.examAttempt!;
     expect(saved.id, startedAt.microsecondsSinceEpoch);
-    expect(saved.examId, testExam.id);
-    expect(saved.settings, ExamResultSettings.officialExam(testExam));
+    expect(saved.examId, QuizAppFixtures.exam.id);
+    expect(
+      saved.settings,
+      ExamResultSettings.officialExam(QuizAppFixtures.exam),
+    );
     expect(saved.elapsedTime, const Duration(minutes: 3));
     expect(saved.questions.map((question) => question.selectedOption), [
       QuestionOption.a,
@@ -119,7 +122,7 @@ void main() {
   });
 
   test('continues a paused simulacro with its id, answers and place', () async {
-    final attempt = buildExamAttempt(
+    final attempt = QuizAppFixtures.examAttempt(
       questions,
       answeredCount: 2,
       currentPosition: 2,
@@ -127,7 +130,7 @@ void main() {
     final bloc = await started(
       practiceLaunchFactory.resumedExam(
         attempt: attempt,
-        exam: testExam,
+        exam: QuizAppFixtures.exam,
         catalog: QuestionCatalog(questions),
         shuffleAnswers: true,
       )!,
@@ -148,12 +151,12 @@ void main() {
   });
 
   test('a resumed launch keeps only the questions still in the bank', () {
-    final attempt = buildExamAttempt(questions);
+    final attempt = QuizAppFixtures.examAttempt(questions);
 
     expect(
       practiceLaunchFactory.resumedExam(
         attempt: attempt,
-        exam: testExam,
+        exam: QuizAppFixtures.exam,
         catalog: QuestionCatalog(questions.skip(1)),
         shuffleAnswers: false,
       ),
@@ -162,7 +165,7 @@ void main() {
     expect(
       practiceLaunchFactory.resumedExam(
         attempt: attempt,
-        exam: testExam,
+        exam: QuizAppFixtures.exam,
         catalog: QuestionCatalog(const []),
         shuffleAnswers: false,
       ),

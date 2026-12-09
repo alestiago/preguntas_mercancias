@@ -17,7 +17,7 @@ void main() {
   Future<void> pumpSmallBank(WidgetTester tester) async {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
     await tester.pumpApp(
-      configuration: buildTestConfiguration(
+      configuration: QuizAppFixtures.buildConfiguration(
         questionBank: _bank,
         questionCredits: 'Fuente de prueba',
       ),

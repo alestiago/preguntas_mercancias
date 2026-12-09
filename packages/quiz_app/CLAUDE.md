@@ -31,8 +31,8 @@ agents most often get wrong:
   consumers and must never close injected stores.
 - **Strings**: edit `lib/l10n/app_es.arb`, then run `fvm flutter gen-l10n`.
   Never edit `app_localizations*.dart`, and commit them with the `.arb`.
-- **Tests**: use `package:quiz_app_test` (`pumpApp`, fakes, builders and
-  `QuizAppRobot`). Use the bank in `test_configuration.dart`,
+- **Tests**: use `package:quiz_app_test` (`pumpApp`, fakes, `QuizAppFixtures`
+  and `QuizAppRobot`). Use the bank `QuizAppFixtures.questionBank`,
   which belongs to no product. Mirror `lib/` paths under `test/src/`.
 - **Onboarding in app tests**: `pumpApp` defaults to an onboarded user. If you
   pass your own `FakeSettingsStore`, set `onboardingCompleted: true` unless the

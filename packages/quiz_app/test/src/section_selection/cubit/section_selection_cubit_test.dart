@@ -10,7 +10,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'package:quiz_app_test/quiz_app_test.dart';
 
 void main() {
-  final catalog = QuestionCatalog(buildReviewQuestions());
+  final catalog = QuestionCatalog(QuizAppFixtures.reviewQuestions());
   const sections = [
     QuestionSection(code: '1A', title: 'Derecho civil'),
     QuestionSection(code: '1B'),

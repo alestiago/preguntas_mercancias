@@ -7,22 +7,22 @@ import 'package:quiz_app_test/quiz_app_test.dart';
 
 QuestionBankManifest _bankWith(List<ExamPreset> presets) {
   return QuestionBankManifest(
-    id: testQuestionBank.id,
-    packageName: testQuestionBank.packageName,
-    edition: testQuestionBank.edition,
-    sections: testQuestionBank.sections,
-    exams: testQuestionBank.exams,
+    id: QuizAppFixtures.questionBank.id,
+    packageName: QuizAppFixtures.questionBank.packageName,
+    edition: QuizAppFixtures.questionBank.edition,
+    sections: QuizAppFixtures.questionBank.sections,
+    exams: QuizAppFixtures.questionBank.exams,
     defaultExamPresets: presets,
   );
 }
 
 void main() {
   test('offers the first exam of the bank', () {
-    expect(testConfiguration.mainExam, testExam);
+    expect(QuizAppFixtures.configuration.mainExam, QuizAppFixtures.exam);
   });
 
   test('accepts built-in presets with their own ids', () {
-    final configuration = buildTestConfiguration(
+    final configuration = QuizAppFixtures.buildConfiguration(
       questionBank: _bankWith(const [
         ExamPreset(id: 'quick', name: 'Rápido', questionCount: 10),
         ExamPreset(id: 'long', name: 'Largo', questionCount: 60),
@@ -35,7 +35,7 @@ void main() {
   group('rejects built-in presets whose ids', () {
     test('repeat', () {
       expect(
-        () => buildTestConfiguration(
+        () => QuizAppFixtures.buildConfiguration(
           questionBank: _bankWith(const [
             ExamPreset(id: 'quick', name: 'Rápido', questionCount: 10),
             ExamPreset(id: 'quick', name: 'Otro', questionCount: 20),
@@ -47,9 +47,13 @@ void main() {
 
     test('equal an exam id', () {
       expect(
-        () => buildTestConfiguration(
+        () => QuizAppFixtures.buildConfiguration(
           questionBank: _bankWith([
-            ExamPreset(id: testExam.id, name: 'Igual', questionCount: 10),
+            ExamPreset(
+              id: QuizAppFixtures.exam.id,
+              name: 'Igual',
+              questionCount: 10,
+            ),
           ]),
         ),
         throwsAssertionError,
@@ -58,7 +62,7 @@ void main() {
 
     test('look like a preset of the user', () {
       expect(
-        () => buildTestConfiguration(
+        () => QuizAppFixtures.buildConfiguration(
           questionBank: _bankWith(const [
             ExamPreset(id: 'custom-1', name: 'Mía', questionCount: 10),
           ]),
@@ -80,15 +84,15 @@ void main() {
 
     testWidgets('are none unless the app gives them', (tester) async {
       final tips = await tester.readLocalized(
-        testConfiguration,
-        testConfiguration.studyTips,
+        QuizAppFixtures.configuration,
+        QuizAppFixtures.configuration.studyTips,
       );
 
       expect(tips, isEmpty);
     });
 
     testWidgets('are built under the app\'s localizations', (tester) async {
-      final configuration = buildTestConfiguration(
+      final configuration = QuizAppFixtures.buildConfiguration(
         studyTips: [tip('one'), tip('two')],
       );
 

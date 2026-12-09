@@ -14,7 +14,7 @@ import 'package:quiz_app_test/quiz_app_test.dart';
 void main() {
   group('SessionAnswers', () {
     test('records attempts and defensively freezes retained selections', () {
-      final question = buildQuestions().first;
+      final question = QuizAppFixtures.questions().first;
       final selections = <String, QuestionOption>{};
       final empty = SessionAnswers(selectedOptionsByQuestionCode: selections);
       selections[question.code] = QuestionOption.a;
@@ -37,7 +37,7 @@ void main() {
     });
 
     test('reopens review selection without changing attempt totals', () {
-      final question = buildQuestions().first;
+      final question = QuizAppFixtures.questions().first;
       final answered = SessionAnswers(
         selectedOptionsByQuestionCode: {question.code: QuestionOption.a},
         correctAttemptCount: 1,
@@ -54,7 +54,7 @@ void main() {
 
   group('SessionQuestions', () {
     test('freezes questions and keeps presentations stable when appending', () {
-      final questions = buildQuestions();
+      final questions = QuizAppFixtures.questions();
       final firstPresentation = QuestionAnswerPresentation.forSession(
         questions.first,
         shuffleAnswers: true,
@@ -83,7 +83,7 @@ void main() {
   group('PracticeSession', () {
     test('navigation reuses immutable questions and presentations', () {
       final session = PracticeSession.fromQuestions(
-        questions: buildQuestions(),
+        questions: QuizAppFixtures.questions(),
       );
 
       final moved = session.moveToNext();
@@ -96,7 +96,7 @@ void main() {
     });
 
     test('review navigation reopens retries but retains attempt totals', () {
-      final question = buildQuestions().first;
+      final question = QuizAppFixtures.questions().first;
       final session = PracticeSession.fromQuestions(
         questions: [question],
         answers: SessionAnswers(
@@ -118,9 +118,9 @@ void main() {
     });
 
     test('restart clears answers and retains the frozen question set', () {
-      final question = buildQuestions().first;
+      final question = QuizAppFixtures.questions().first;
       final session = PracticeSession.fromQuestions(
-        questions: buildQuestions(),
+        questions: QuizAppFixtures.questions(),
         currentIndex: 1,
         answers: SessionAnswers(
           selectedOptionsByQuestionCode: {

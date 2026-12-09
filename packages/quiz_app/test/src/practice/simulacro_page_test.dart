@@ -30,7 +30,7 @@ void main() {
       tester,
       progressStore: progressStore,
       sessionClock: _FakePracticeSessionClock(Duration.zero),
-      loadQuestions: (_) async => [buildLongQuestion()],
+      loadQuestions: (_) async => [QuizAppFixtures.longQuestion()],
     );
 
     expect(find.text('Anterior'), findsOneWidget);
@@ -41,7 +41,7 @@ void main() {
 
   testWidgets('starts a thirty-question simulacro', (tester) async {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
-    final questions = buildSimulacroQuestions();
+    final questions = QuizAppFixtures.simulacroQuestions();
     await progressStore.recordAnswer(
       QuestionAnswerRecord(
         questionCode: questions.first.code,
@@ -81,8 +81,8 @@ void main() {
   testWidgets('keeps the results for the summary by default', (tester) async {
     final semantics = tester.ensureSemantics();
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
-    final question = buildQuestions().first;
-    final wrongOption = wrongOptionFor(question);
+    final question = QuizAppFixtures.questions().first;
+    final wrongOption = QuizAppFixtures.wrongOptionFor(question);
 
     await _pumpSimulacroPage(
       tester,
@@ -123,8 +123,8 @@ void main() {
     tester,
   ) async {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
-    final question = buildQuestions().first;
-    final wrongOption = wrongOptionFor(question);
+    final question = QuizAppFixtures.questions().first;
+    final wrongOption = QuizAppFixtures.wrongOptionFor(question);
 
     await _pumpSimulacroPage(
       tester,
@@ -154,7 +154,7 @@ void main() {
       tester,
       progressStore: progressStore,
       sessionClock: sessionClock,
-      loadQuestions: (_) async => [buildQuestions().first],
+      loadQuestions: (_) async => [QuizAppFixtures.questions().first],
     );
 
     expect(find.text('00:59'), findsOneWidget);
@@ -184,7 +184,7 @@ void main() {
         tester,
         progressStore: progressStore,
         sessionClock: _FakePracticeSessionClock(Duration.zero),
-        loadQuestions: (_) async => [buildQuestions().first],
+        loadQuestions: (_) async => [QuizAppFixtures.questions().first],
       );
       await tester.tap(find.byKey(const ValueKey('answer-A')));
       await tester.pumpAndSettle();
@@ -216,7 +216,7 @@ void main() {
         if (loadCount == 1) {
           throw StateError('Initial load failed.');
         }
-        return [buildQuestions().first];
+        return [QuizAppFixtures.questions().first];
       },
     );
 
@@ -238,7 +238,7 @@ void main() {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
 
     await tester.pumpApp(
-      loadQuestions: (_) async => buildSimulacroQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.simulacroQuestions(),
       questionProgressStore: progressStore,
     );
 
@@ -267,7 +267,7 @@ void main() {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
 
     await tester.pumpApp(
-      loadQuestions: (_) async => buildSimulacroQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.simulacroQuestions(),
       questionProgressStore: progressStore,
     );
 
@@ -283,7 +283,7 @@ void main() {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
 
     await tester.pumpApp(
-      loadQuestions: (_) async => buildSimulacroQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.simulacroQuestions(),
       questionProgressStore: progressStore,
     );
 
@@ -310,7 +310,7 @@ void main() {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
 
     await tester.pumpApp(
-      loadQuestions: (_) async => buildSimulacroQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.simulacroQuestions(),
       questionProgressStore: progressStore,
     );
 
@@ -334,7 +334,7 @@ void main() {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
 
     await tester.pumpApp(
-      loadQuestions: (_) async => buildSimulacroQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.simulacroQuestions(),
       questionProgressStore: progressStore,
     );
 
@@ -359,7 +359,7 @@ void main() {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
 
     await tester.pumpApp(
-      loadQuestions: (_) async => buildSimulacroQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.simulacroQuestions(),
       questionProgressStore: progressStore,
     );
 
@@ -382,7 +382,7 @@ void main() {
     addTearDown(progressStore.close);
 
     await tester.pumpApp(
-      loadQuestions: (_) async => buildSimulacroQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.simulacroQuestions(),
       questionProgressStore: progressStore,
     );
 
@@ -408,7 +408,7 @@ void main() {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
 
     await tester.pumpApp(
-      loadQuestions: (_) async => buildSimulacroQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.simulacroQuestions(),
       questionProgressStore: progressStore,
     );
 
@@ -489,13 +489,13 @@ Future<void> _pumpSimulacroPage(
   required QuestionProgressStore progressStore,
   required PracticeSessionClock sessionClock,
   required Future<List<Question>> Function(String? section) loadQuestions,
-  ExamSpecification exam = testExam,
+  ExamSpecification exam = QuizAppFixtures.exam,
 }) async {
   await tester.pumpWidget(
     MultiRepositoryProvider(
       providers: [
         RepositoryProvider<QuizAppConfiguration>.value(
-          value: testConfiguration,
+          value: QuizAppFixtures.configuration,
         ),
         RepositoryProvider<QuestionProgressStore>.value(value: progressStore),
         RepositoryProvider<WatchedValue<Glossary>>.value(
@@ -503,7 +503,7 @@ Future<void> _pumpSimulacroPage(
         ),
       ],
       child: UiKitApp(
-        theme: testTheme,
+        theme: QuizAppFixtures.theme,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: PracticePage(

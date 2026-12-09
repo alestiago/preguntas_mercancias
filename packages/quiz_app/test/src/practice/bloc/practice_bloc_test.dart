@@ -24,7 +24,7 @@ void main() {
     test('loads questions and records an answer', () async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final bloc = _buildPracticeBloc(
-        loadQuestions: (_) async => buildQuestions(),
+        loadQuestions: (_) async => QuizAppFixtures.questions(),
         questionProgressStore: progressStore,
       );
       addTearDown(bloc.close);
@@ -60,7 +60,7 @@ void main() {
 
     test('shuffles answer presentation for loaded questions', () async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
-      final question = buildQuestions().first;
+      final question = QuizAppFixtures.questions().first;
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) async => [question],
         questionProgressStore: progressStore,
@@ -103,7 +103,7 @@ void main() {
     test('keeps original answer order when shuffling is disabled', () async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final bloc = _buildPracticeBloc(
-        loadQuestions: (_) async => [buildQuestions().first],
+        loadQuestions: (_) async => [QuizAppFixtures.questions().first],
         questionProgressStore: progressStore,
         answerShuffleRandom: Random(1),
         configuration: const PracticeSessionConfiguration.standard(
@@ -172,7 +172,7 @@ void main() {
     test('advances after answering', () async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final bloc = _buildPracticeBloc(
-        loadQuestions: (_) async => buildQuestions(),
+        loadQuestions: (_) async => QuizAppFixtures.questions(),
         questionProgressStore: progressStore,
       );
       addTearDown(bloc.close);
@@ -213,7 +213,7 @@ void main() {
       final progressStore = _SlowQuestionProgressStore();
       addTearDown(progressStore.close);
       final bloc = _buildPracticeBloc(
-        loadQuestions: (_) async => buildQuestions(),
+        loadQuestions: (_) async => QuizAppFixtures.questions(),
         questionProgressStore: progressStore,
       );
       addTearDown(bloc.close);
@@ -265,7 +265,7 @@ void main() {
       final progressStore = _SlowQuestionProgressStore();
       addTearDown(progressStore.close);
       final bloc = _buildPracticeBloc(
-        loadQuestions: (_) async => buildQuestions(),
+        loadQuestions: (_) async => QuizAppFixtures.questions(),
         questionProgressStore: progressStore,
       );
       addTearDown(bloc.close);
@@ -301,7 +301,7 @@ void main() {
     test('skips ahead without answering', () async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final bloc = _buildPracticeBloc(
-        loadQuestions: (_) async => buildQuestions(),
+        loadQuestions: (_) async => QuizAppFixtures.questions(),
         questionProgressStore: progressStore,
       );
       addTearDown(bloc.close);
@@ -332,7 +332,7 @@ void main() {
     test('goes back to a skipped question and can still answer it', () async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final bloc = _buildPracticeBloc(
-        loadQuestions: (_) async => buildQuestions(),
+        loadQuestions: (_) async => QuizAppFixtures.questions(),
         questionProgressStore: progressStore,
       );
       addTearDown(bloc.close);
@@ -380,7 +380,7 @@ void main() {
       () async {
         final progressStore = FakeQuestionProgressStore.closedAfterTest();
         final bloc = _buildPracticeBloc(
-          loadQuestions: (_) async => buildQuestions(),
+          loadQuestions: (_) async => QuizAppFixtures.questions(),
           questionProgressStore: progressStore,
         );
         addTearDown(bloc.close);
@@ -430,7 +430,7 @@ void main() {
       () async {
         final progressStore = FakeQuestionProgressStore.closedAfterTest();
         final bloc = _buildPracticeBloc(
-          loadQuestions: (_) async => [buildQuestions().first],
+          loadQuestions: (_) async => [QuizAppFixtures.questions().first],
           questionProgressStore: progressStore,
           configuration: const PracticeSessionConfiguration.mistakeReview(),
         );
@@ -485,7 +485,7 @@ void main() {
         FakeQuestionProgressStore? store,
       }) {
         return _buildPracticeBloc(
-          loadQuestions: (_) async => buildQuestions(),
+          loadQuestions: (_) async => QuizAppFixtures.questions(),
           questionProgressStore: store ?? noOpProgressStore,
           configuration: configuration,
           sessionClock: sessionClock,
@@ -538,8 +538,8 @@ void main() {
             result,
             ExamResultRecord(
               id: _simulacroStartedAt.microsecondsSinceEpoch,
-              examId: testExam.id,
-              settings: ExamResultSettings.officialExam(testExam),
+              examId: QuizAppFixtures.exam.id,
+              settings: ExamResultSettings.officialExam(QuizAppFixtures.exam),
               startedAt: _simulacroStartedAt,
               finishedAt: _simulacroStartedAt,
               elapsedTime: const Duration(minutes: 1, seconds: 1),
@@ -549,7 +549,7 @@ void main() {
               scoreRatio: 0.5,
             ),
           );
-          final [first, second] = buildQuestions();
+          final [first, second] = QuizAppFixtures.questions();
           expect(questions, [
             ExamResultQuestionRecord(
               questionCode: first.code,
@@ -718,7 +718,7 @@ void main() {
         noOpProgressStore = FakeQuestionProgressStore();
       },
       build: () => _buildPracticeBloc(
-        loadQuestions: (_) async => buildQuestions(),
+        loadQuestions: (_) async => QuizAppFixtures.questions(),
         questionProgressStore: noOpProgressStore,
       ),
       seed: _unansweredPracticeState,
@@ -730,9 +730,11 @@ void main() {
     test('jumps directly to a selected question', () async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final bloc = _buildPracticeBloc(
-        loadQuestions: (_) async => buildQuestions(),
+        loadQuestions: (_) async => QuizAppFixtures.questions(),
         questionProgressStore: progressStore,
-        configuration: const PracticeSessionConfiguration.exam(exam: testExam),
+        configuration: const PracticeSessionConfiguration.exam(
+          exam: QuizAppFixtures.exam,
+        ),
       );
       addTearDown(bloc.close);
 
@@ -761,7 +763,7 @@ void main() {
         noOpProgressStore = FakeQuestionProgressStore();
       },
       build: () => _buildPracticeBloc(
-        loadQuestions: (_) async => buildQuestions(),
+        loadQuestions: (_) async => QuizAppFixtures.questions(),
         questionProgressStore: noOpProgressStore,
       ),
       seed: _unansweredPracticeState,
@@ -776,7 +778,7 @@ void main() {
         final progressStore = _SlowQuestionProgressStore();
         addTearDown(progressStore.close);
         final bloc = _buildPracticeBloc(
-          loadQuestions: (_) async => buildQuestions(),
+          loadQuestions: (_) async => QuizAppFixtures.questions(),
           questionProgressStore: progressStore,
         );
         addTearDown(bloc.close);
@@ -818,13 +820,17 @@ void main() {
         noOpProgressStore = FakeQuestionProgressStore();
       },
       build: () => _buildPracticeBloc(
-        loadQuestions: (_) async => buildQuestions(),
+        loadQuestions: (_) async => QuizAppFixtures.questions(),
         questionProgressStore: noOpProgressStore,
-        configuration: const PracticeSessionConfiguration.exam(exam: testExam),
+        configuration: const PracticeSessionConfiguration.exam(
+          exam: QuizAppFixtures.exam,
+        ),
       ),
       seed: () => _unansweredPracticeState(
         currentIndex: 1,
-        configuration: const PracticeSessionConfiguration.exam(exam: testExam),
+        configuration: const PracticeSessionConfiguration.exam(
+          exam: QuizAppFixtures.exam,
+        ),
       ),
       act: (bloc) => bloc.add(const NextQuestionPressed()),
       expect: () => <PracticeState>[],
@@ -852,7 +858,7 @@ void main() {
           ),
         );
         final bloc = _buildPracticeBloc(
-          loadQuestions: (_) async => buildQuestions(),
+          loadQuestions: (_) async => QuizAppFixtures.questions(),
           questionProgressStore: progressStore,
           configuration: const PracticeSessionConfiguration.review(),
         );
@@ -942,7 +948,7 @@ void main() {
           ),
         );
         final bloc = _buildPracticeBloc(
-          loadQuestions: (_) async => [buildQuestions().first],
+          loadQuestions: (_) async => [QuizAppFixtures.questions().first],
           questionProgressStore: progressStore,
           configuration: const PracticeSessionConfiguration.review(),
         );
@@ -1007,7 +1013,7 @@ void main() {
     test('pending mode loops remaining unanswered questions until all are answered', () async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final bloc = _buildPracticeBloc(
-        loadQuestions: (_) async => buildQuestions(),
+        loadQuestions: (_) async => QuizAppFixtures.questions(),
         questionProgressStore: progressStore,
         configuration: PracticeSessionConfiguration.pending(),
       );
@@ -1062,7 +1068,7 @@ void main() {
 
     test('pending mode loads more questions when five remain', () async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
-      final questions = buildManyQuestions(15);
+      final questions = QuizAppFixtures.manyQuestions(15);
       final loadMoreCalls = <Set<String>>[];
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) async => questions.take(10).toList(growable: false),
@@ -1142,7 +1148,7 @@ void main() {
 
     test('uses hasMore for an exact-size final pending batch', () async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
-      final questions = buildManyQuestions(11);
+      final questions = QuizAppFixtures.manyQuestions(11);
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) async => [questions.first],
         loadMoreQuestions: (_, _, _) async =>
@@ -1199,7 +1205,7 @@ void main() {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
       final bloc = PracticeBloc(
         launch: practiceLaunchFactory.pending(
-          catalog: QuestionCatalog(buildManyQuestions(2)),
+          catalog: QuestionCatalog(QuizAppFixtures.manyQuestions(2)),
           shuffleAnswers: false,
           options: PendingPracticeOptions(
             initialQuestionCount: 2,
@@ -1223,7 +1229,7 @@ void main() {
 
     test('revalidates an initial batch against newer progress', () async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
-      final questions = buildManyQuestions(2);
+      final questions = QuizAppFixtures.manyQuestions(2);
       final initialBatch = Completer<List<Question>>();
       var loadStarted = false;
       final bloc = _buildPracticeBloc(
@@ -1262,7 +1268,7 @@ void main() {
 
     test('filters duplicate questions from a pending batch', () async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
-      final questions = buildManyQuestions(2);
+      final questions = QuizAppFixtures.manyQuestions(2);
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) async => [questions.first],
         loadMoreQuestions: (_, _, _) async =>
@@ -1292,7 +1298,7 @@ void main() {
 
     test('rejects a non-advancing pending source', () async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
-      final question = buildManyQuestions(1).single;
+      final question = QuizAppFixtures.manyQuestions(1).single;
       final bloc = _buildPracticeBloc(
         loadQuestions: (_) async => [question],
         loadMoreQuestions: (_, _, _) async =>
@@ -1333,7 +1339,7 @@ void main() {
               throw StateError('Temporary batch failure.');
             }
             return PendingQuestionBatch(
-              questions: [buildManyQuestions(1).single],
+              questions: [QuizAppFixtures.manyQuestions(1).single],
               hasMore: false,
             );
           },
@@ -1379,7 +1385,7 @@ void main() {
         loadQuestions: (section) async {
           loadedSections.add(section);
           return [
-            buildReviewQuestions().firstWhere(
+            QuizAppFixtures.reviewQuestions().firstWhere(
               (question) => question.section == section,
             ),
           ];
@@ -1418,7 +1424,7 @@ void main() {
         final refill = Completer<PendingQuestionBatch>();
         final refillStarted = Completer<void>();
         final bloc = _buildPracticeBloc(
-          loadQuestions: (_) async => buildManyQuestions(6),
+          loadQuestions: (_) async => QuizAppFixtures.manyQuestions(6),
           loadMoreQuestions: (_, _, _) {
             refillStarted.complete();
             return refill.future;
@@ -1472,7 +1478,7 @@ void main() {
         );
         refill.complete(
           PendingQuestionBatch(
-            questions: buildManyQuestions(8).skip(6),
+            questions: QuizAppFixtures.manyQuestions(8).skip(6),
             hasMore: false,
           ),
         );
@@ -1503,7 +1509,7 @@ void main() {
       await waitUntil(() => loadStarted);
 
       final closeFuture = bloc.close();
-      loadCompleter.complete(buildQuestions());
+      loadCompleter.complete(QuizAppFixtures.questions());
       await closeFuture;
 
       expect(bloc.state, isA<PracticeLoading>());
@@ -1595,13 +1601,15 @@ PracticeLoaded _unansweredPracticeState({
   return PracticeLoaded(
     configuration: configuration,
     practiceSession: PracticeSession.fromQuestions(
-      questions: buildQuestions(),
+      questions: QuizAppFixtures.questions(),
       currentIndex: currentIndex,
     ),
   );
 }
 
-const _simulacro = PracticeSessionConfiguration.exam(exam: testExam);
+const _simulacro = PracticeSessionConfiguration.exam(
+  exam: QuizAppFixtures.exam,
+);
 
 final _simulacroStartedAt = DateTime(2026, 12, 2, 18);
 

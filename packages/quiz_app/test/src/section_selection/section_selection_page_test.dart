@@ -6,7 +6,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'package:quiz_app_test/quiz_app_test.dart';
 
 void main() {
-  final configuration = buildTestConfiguration(
+  final configuration = QuizAppFixtures.buildConfiguration(
     questionBank: const QuestionBankManifest(
       id: 'test',
       packageName: 'test',
@@ -15,7 +15,7 @@ void main() {
         QuestionSection(code: '1A', title: 'Derecho civil'),
         QuestionSection(code: '1B', title: 'Derecho mercantil'),
       ],
-      exams: [testExam],
+      exams: [QuizAppFixtures.exam],
     ),
   );
 
@@ -42,7 +42,7 @@ void main() {
     );
     await tester.pumpApp(
       configuration: configuration,
-      loadQuestions: loadReviewQuestions,
+      loadQuestions: QuizAppFixtures.loadReviewQuestions,
       questionProgressStore: progressStore,
     );
     return progressStore;
@@ -128,16 +128,16 @@ void main() {
   ) async {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
     await tester.pumpApp(
-      configuration: buildTestConfiguration(
+      configuration: QuizAppFixtures.buildConfiguration(
         questionBank: const QuestionBankManifest(
           id: 'test',
           packageName: 'test',
           edition: 'test',
           sections: [QuestionSection(code: '1A', title: 'Derecho civil')],
-          exams: [testExam],
+          exams: [QuizAppFixtures.exam],
         ),
       ),
-      loadQuestions: (_) async => [buildReviewQuestions().first],
+      loadQuestions: (_) async => [QuizAppFixtures.reviewQuestions().first],
       questionProgressStore: progressStore,
     );
 

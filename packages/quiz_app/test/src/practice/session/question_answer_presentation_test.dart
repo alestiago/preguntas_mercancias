@@ -8,7 +8,7 @@ import 'package:quiz_app_test/quiz_app_test.dart';
 
 void main() {
   test('seeded shuffle preserves canonical identities and answer texts', () {
-    final question = buildQuestions().first;
+    final question = QuizAppFixtures.questions().first;
     final presentation = QuestionAnswerPresentation.forSession(
       question,
       shuffleAnswers: true,
@@ -33,7 +33,7 @@ void main() {
       code: '1A01003',
       section: '1A',
       prompt: 'Pregunta posicional',
-      answers: buildQuestions().first.answers,
+      answers: QuizAppFixtures.questions().first.answers,
       correctOption: QuestionOption.d,
       reference: 'Norma',
       shuffleable: false,
@@ -51,7 +51,7 @@ void main() {
   });
 
   test('rebuilds the order a paused simulacro showed', () {
-    final question = buildQuestions().first;
+    final question = QuizAppFixtures.questions().first;
     const savedOrder = [
       QuestionOption.d,
       QuestionOption.b,
@@ -68,7 +68,7 @@ void main() {
   });
 
   test('ignores a saved order that no longer fits the question', () {
-    final question = buildQuestions().first;
+    final question = QuizAppFixtures.questions().first;
 
     expect(
       QuestionAnswerPresentation.inSavedOrder(question, const [

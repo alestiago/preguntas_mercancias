@@ -7,7 +7,7 @@ import 'package:quiz_app_test/quiz_app_test.dart';
 
 void main() {
   late FakeQuestionProgressStore store;
-  final questions = buildQuestions();
+  final questions = QuizAppFixtures.questions();
   final [first, second] = questions;
 
   setUp(() => store = FakeQuestionProgressStore.closedAfterTest());
@@ -50,10 +50,10 @@ void main() {
     });
 
     test('gives an answer its simulacro only when it was finished', () async {
-      final result = await saveExamResult(
+      final result = await QuizAppFixtures.saveExamResult(
         store,
         questions: questions,
-        examId: testExam.id,
+        examId: QuizAppFixtures.exam.id,
         startedAt: DateTime.fromMicrosecondsSinceEpoch(1),
       );
       final at = DateTime(2026, 12, 2, 18);
@@ -107,10 +107,10 @@ void main() {
 
   test('a finished simulacro folds into one row', () async {
     // A finished simulacro (id 1), an abandoned one (id 2), and practice.
-    await saveExamResult(
+    await QuizAppFixtures.saveExamResult(
       store,
       questions: questions,
-      examId: testExam.id,
+      examId: QuizAppFixtures.exam.id,
       startedAt: DateTime.fromMicrosecondsSinceEpoch(1),
     );
     final at = DateTime(2026, 12, 2, 18);
@@ -126,8 +126,8 @@ void main() {
       examSessionId: examSessionId,
     );
     await answerAt(1, first, first.correctOption, 1);
-    await answerAt(2, second, wrongOptionFor(second), 1);
-    await answerAt(3, first, wrongOptionFor(first), 2);
+    await answerAt(2, second, QuizAppFixtures.wrongOptionFor(second), 1);
+    await answerAt(3, first, QuizAppFixtures.wrongOptionFor(first), 2);
     await answerAt(4, second, second.correctOption);
 
     final section = groupAnswerHistoryByDay(await firstPage()).single;

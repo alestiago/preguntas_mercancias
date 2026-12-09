@@ -10,7 +10,7 @@ void main() {
 
   Future<void> pumpApp(WidgetTester tester, {bool onboarded = true}) {
     return tester.pumpApp(
-      loadQuestions: (_) async => buildQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.questions(),
       questionProgressStore: FakeQuestionProgressStore.closedAfterTest(),
       settingsStore: FakeSettingsStore.closedAfterTest(
         onboardingCompleted: onboarded,

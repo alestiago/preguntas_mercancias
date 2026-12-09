@@ -18,7 +18,7 @@ void main() {
 
   testWidgets('shows the term, its definition and its source', (tester) async {
     await tester.pumpLocalizedPage(
-      GlossaryTermSheet(term: buildGlossary().termOf('epoc')!),
+      GlossaryTermSheet(term: QuizAppFixtures.glossary().termOf('epoc')!),
     );
 
     expect(find.text('EPOC'), findsOneWidget);
@@ -31,7 +31,7 @@ void main() {
 
   testWidgets('opens the source in the browser', (tester) async {
     await tester.pumpLocalizedPage(
-      GlossaryTermSheet(term: buildGlossary().termOf('epoc')!),
+      GlossaryTermSheet(term: QuizAppFixtures.glossary().termOf('epoc')!),
     );
 
     await tester.tap(find.text('Fuente: GOLD 2023 ↗'));
@@ -43,7 +43,7 @@ void main() {
   testWidgets('does nothing when the source cannot open', (tester) async {
     launcher.fails = true;
     await tester.pumpLocalizedPage(
-      GlossaryTermSheet(term: buildGlossary().termOf('epoc')!),
+      GlossaryTermSheet(term: QuizAppFixtures.glossary().termOf('epoc')!),
     );
 
     await tester.tap(find.text('Fuente: GOLD 2023 ↗'));

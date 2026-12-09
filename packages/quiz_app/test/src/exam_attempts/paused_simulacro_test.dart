@@ -11,7 +11,7 @@ void main() {
 
   setUp(() {
     progressStore = FakeQuestionProgressStore.closedAfterTest();
-    questions = buildSimulacroQuestions();
+    questions = QuizAppFixtures.simulacroQuestions();
   });
 
   Future<QuizAppRobot> pumpApp(
@@ -86,7 +86,7 @@ void main() {
     tester,
   ) async {
     final drawn = questions.take(3).toList();
-    progressStore.examAttempt = buildExamAttempt(
+    progressStore.examAttempt = QuizAppFixtures.examAttempt(
       drawn,
       answeredCount: 1,
       currentPosition: 1,
@@ -147,7 +147,7 @@ void main() {
   });
 
   testWidgets('discards the simulacro in progress from home', (tester) async {
-    progressStore.examAttempt = buildExamAttempt(
+    progressStore.examAttempt = QuizAppFixtures.examAttempt(
       questions.take(3).toList(),
       answeredCount: 1,
     );
@@ -160,7 +160,7 @@ void main() {
   });
 
   testWidgets('continues from the history, under "En curso"', (tester) async {
-    progressStore.examAttempt = buildExamAttempt(
+    progressStore.examAttempt = QuizAppFixtures.examAttempt(
       questions.take(3).toList(),
       answeredCount: 1,
       settings: const ExamResultSettings(
@@ -184,7 +184,7 @@ void main() {
 
   group('starting another simulacro', () {
     setUp(() {
-      progressStore.examAttempt = buildExamAttempt(
+      progressStore.examAttempt = QuizAppFixtures.examAttempt(
         questions.take(3).toList(),
         answeredCount: 2,
       );
@@ -223,10 +223,10 @@ void main() {
     });
 
     testWidgets('retaking a result asks to discard it too', (tester) async {
-      final result = await saveExamResult(
+      final result = await QuizAppFixtures.saveExamResult(
         progressStore,
         questions: questions.take(3).toList(),
-        examId: testExam.id,
+        examId: QuizAppFixtures.exam.id,
         startedAt: DateTime(2026, 12, 1, 18),
       );
       final robot = await pumpApp(tester);
@@ -265,7 +265,7 @@ void main() {
         answers: questions.first.answers,
         correctOption: QuestionOption.a,
       );
-      progressStore.examAttempt = buildExamAttempt([
+      progressStore.examAttempt = QuizAppFixtures.examAttempt([
         removed,
         ...questions.take(2),
       ]);
@@ -278,7 +278,9 @@ void main() {
     });
 
     testWidgets('discard it when none is left', (tester) async {
-      progressStore.examAttempt = buildExamAttempt(questions.take(2).toList());
+      progressStore.examAttempt = QuizAppFixtures.examAttempt(
+        questions.take(2).toList(),
+      );
       final robot = await pumpApp(tester, bank: questions.skip(2).toList());
 
       await robot.resumePendingSimulacro();

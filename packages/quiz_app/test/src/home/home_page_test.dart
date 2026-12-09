@@ -16,7 +16,7 @@ void main() {
         if (loadCount == 1) {
           throw StateError('private loading details');
         }
-        return buildQuestions();
+        return QuizAppFixtures.questions();
       },
       questionProgressStore: progressStore,
     );
@@ -46,7 +46,7 @@ void main() {
     await tester.pumpApp(
       loadQuestions: (section) {
         loadCalls.add(section);
-        return loadReviewQuestions(section);
+        return QuizAppFixtures.loadReviewQuestions(section);
       },
       questionProgressStore: progressStore,
     );
@@ -107,7 +107,7 @@ void main() {
     await tester.pumpApp(
       loadQuestions: (section) {
         loadCalls.add(section);
-        return loadReviewQuestions(section);
+        return QuizAppFixtures.loadReviewQuestions(section);
       },
       questionProgressStore: progressStore,
     );
@@ -156,7 +156,7 @@ void main() {
   ) async {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
     final loadCalls = <String?>[];
-    final questions = buildManyQuestions(15);
+    final questions = QuizAppFixtures.manyQuestions(15);
 
     await tester.pumpApp(
       loadQuestions: (section) {

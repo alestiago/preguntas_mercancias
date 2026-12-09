@@ -1,8 +1,6 @@
-import 'package:quiz_questions/quiz_questions.dart';
+part of 'quiz_app_fixtures.dart';
 
-/// A glossary with one term, EPOC, which [buildQuestionWithGlossaryTerm]
-/// links to.
-Glossary buildGlossary() {
+Glossary _glossary() {
   return Glossary([
     GlossaryTerm(
       id: 'epoc',
@@ -14,8 +12,7 @@ Glossary buildGlossary() {
   ]);
 }
 
-/// A question whose prompt mentions EPOC, the term of [buildGlossary].
-Question buildQuestionWithGlossaryTerm() {
+Question _questionWithGlossaryTerm() {
   const prompt = 'Paciente con EPOC: ¿qué vacuna no se recomienda?';
   final start = prompt.indexOf('EPOC');
   return Question(

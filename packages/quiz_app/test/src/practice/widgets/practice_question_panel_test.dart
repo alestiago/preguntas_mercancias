@@ -12,12 +12,12 @@ void main() {
   testWidgets('reports the canonical option selected from the panel', (
     tester,
   ) async {
-    final question = buildQuestions().first;
+    final question = QuizAppFixtures.questions().first;
     QuestionOption? selectedOption;
 
     await tester.pumpWidget(
       UiKitApp(
-        theme: testTheme,
+        theme: QuizAppFixtures.theme,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -39,11 +39,11 @@ void main() {
   });
 
   testWidgets('uses semantic theme colors for answer results', (tester) async {
-    final question = buildQuestions().first;
+    final question = QuizAppFixtures.questions().first;
 
     await tester.pumpWidget(
       UiKitApp(
-        theme: testTheme,
+        theme: QuizAppFixtures.theme,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -59,7 +59,7 @@ void main() {
       ),
     );
 
-    final theme = testTheme;
+    final theme = QuizAppFixtures.theme;
     final resultColors = theme.colors;
     Color? fillOf(String key) => tester
         .widget<Material>(
@@ -78,11 +78,11 @@ void main() {
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
-    final question = buildQuestions().first;
+    final question = QuizAppFixtures.questions().first;
 
     await tester.pumpWidget(
       UiKitApp(
-        theme: testTheme,
+        theme: QuizAppFixtures.theme,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -113,12 +113,12 @@ void main() {
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
-    final question = buildQuestions().first;
-    final wrongOption = wrongOptionFor(question);
+    final question = QuizAppFixtures.questions().first;
+    final wrongOption = QuizAppFixtures.wrongOptionFor(question);
 
     await tester.pumpWidget(
       UiKitApp(
-        theme: testTheme,
+        theme: QuizAppFixtures.theme,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(

@@ -8,6 +8,13 @@
 - **Never await a fake's watch in a widget test**: in fake time it never
   completes. Read the fake's getter instead (`answerShuffleEnabled`,
   `examAttempt`, `presets`).
+- **Fixtures go through `QuizAppFixtures`** (`QuizAppFixtures.examAttempt(...)`,
+  `QuizAppFixtures.exam`). Each fixture is a private function or value in a
+  part file of `src/fixtures/quiz_app_fixtures.dart`, one file per kind, and
+  the class publishes it as a `static const` tear-off (`static final` for
+  values that can't be const). Part files can't import: add imports to
+  `quiz_app_fixtures.dart`. Document the fixture on its class member, which
+  is what callers see.
 - **Build `AppDependencies` with `testAppDependencies`**: it fakes every
   dependency a test doesn't pass, so a new dependency changes one place.
 - **Journeys go through `QuizAppRobot`**, so a renamed key breaks one place.

@@ -25,7 +25,7 @@ void main() {
     Glossary? glossary,
   }) async {
     await tester.pumpApp(
-      loadQuestions: (_) async => buildQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.questions(),
       loadGlossary: () async => glossary ?? _glossary,
       questionProgressStore: FakeQuestionProgressStore.closedAfterTest(),
     );

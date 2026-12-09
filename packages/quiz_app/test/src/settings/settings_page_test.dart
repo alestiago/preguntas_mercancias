@@ -32,7 +32,7 @@ void main() {
       );
 
       await tester.pumpApp(
-        loadQuestions: (_) async => buildQuestions(),
+        loadQuestions: (_) async => QuizAppFixtures.questions(),
         questionProgressStore: progressStore,
         settingsStore: settingsStore,
       );
@@ -168,7 +168,7 @@ void main() {
     addTearDown(progressStore.close);
 
     await tester.pumpApp(
-      loadQuestions: (_) async => buildQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.questions(),
       questionProgressStore: progressStore,
     );
     await tester.tap(find.byKey(const ValueKey('settings-button')));

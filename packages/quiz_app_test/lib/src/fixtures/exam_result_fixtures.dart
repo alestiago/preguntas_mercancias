@@ -1,16 +1,6 @@
-import 'package:quiz_persistence/quiz_persistence.dart';
-import 'package:quiz_questions/quiz_questions.dart';
+part of 'quiz_app_fixtures.dart';
 
-import 'question_fixtures.dart';
-
-/// Saves a finished exam of [questions] in [store], as the app does when a
-/// simulacro finishes: the first question answered correctly, the second one
-/// wrongly, and the rest left unanswered.
-///
-/// Its id is [startedAt] in microseconds since epoch, like the app's. Without
-/// [settings], it was the bank's own exam, with results at the end. Its score
-/// follows the scoring of its settings.
-Future<ExamResultRecord> saveExamResult(
+Future<ExamResultRecord> _saveExamResult(
   QuestionProgressStore store, {
   required List<Question> questions,
   required String examId,
@@ -25,7 +15,7 @@ Future<ExamResultRecord> saveExamResult(
         section: question.section,
         selectedOption: switch (index) {
           0 => question.correctOption,
-          1 => wrongOptionFor(question),
+          1 => _wrongOptionFor(question),
           _ => null,
         },
         correctOption: question.correctOption,

@@ -1,12 +1,6 @@
-import 'package:quiz_persistence/quiz_persistence.dart';
-import 'package:quiz_questions/quiz_questions.dart';
+part of 'quiz_app_fixtures.dart';
 
-/// A simulacro of [questions] in progress, as the app saves it (ADR 0009).
-///
-/// The first [answeredCount] questions are answered with their correct
-/// option, and each question shows its answers in source order unless
-/// [answerOrders] gives another, by question code.
-ExamAttemptRecord buildExamAttempt(
+ExamAttemptRecord _examAttempt(
   List<Question> questions, {
   int id = 1764751200000000,
   String examId = 'simulacro',

@@ -42,7 +42,8 @@ void main() {
         );
       },
       build: () => HomeBloc(
-        loadQuestionCatalog: () async => QuestionCatalog(buildHomeQuestions()),
+        loadQuestionCatalog: () async =>
+            QuestionCatalog(QuizAppFixtures.homeQuestions()),
         questionProgressStore: progressStore,
       ),
       act: (bloc) => bloc.add(const HomeStarted()),
@@ -79,7 +80,7 @@ void main() {
       final bloc = HomeBloc(
         loadQuestionCatalog: () async {
           loadCount += 1;
-          return QuestionCatalog(buildHomeQuestions());
+          return QuestionCatalog(QuizAppFixtures.homeQuestions());
         },
         questionProgressStore: progressStore,
       );
@@ -120,13 +121,13 @@ void main() {
     });
 
     test('HomeData is defensively immutable and value comparable', () {
-      final questions = buildHomeQuestions();
+      final questions = QuizAppFixtures.homeQuestions();
       final state = HomeData(
         catalog: QuestionCatalog(questions),
         progressSnapshot: const QuestionProgressSnapshot.empty(),
       );
       final equalState = HomeData(
-        catalog: QuestionCatalog(buildHomeQuestions()),
+        catalog: QuestionCatalog(QuizAppFixtures.homeQuestions()),
         progressSnapshot: const QuestionProgressSnapshot.empty(),
       );
 
@@ -164,7 +165,8 @@ void main() {
         ),
       );
       final bloc = HomeBloc(
-        loadQuestionCatalog: () async => QuestionCatalog(buildHomeQuestions()),
+        loadQuestionCatalog: () async =>
+            QuestionCatalog(QuizAppFixtures.homeQuestions()),
         questionProgressStore: progressStore,
       );
       addTearDown(bloc.close);
@@ -227,7 +229,8 @@ void main() {
 
     test('updates when progress changes without a manual refresh', () async {
       final bloc = HomeBloc(
-        loadQuestionCatalog: () async => QuestionCatalog(buildHomeQuestions()),
+        loadQuestionCatalog: () async =>
+            QuestionCatalog(QuizAppFixtures.homeQuestions()),
         questionProgressStore: progressStore,
       );
       addTearDown(bloc.close);
@@ -276,7 +279,8 @@ void main() {
         );
       },
       build: () => HomeBloc(
-        loadQuestionCatalog: () async => QuestionCatalog(buildHomeQuestions()),
+        loadQuestionCatalog: () async =>
+            QuestionCatalog(QuizAppFixtures.homeQuestions()),
         questionProgressStore: progressStore,
       ),
       act: (bloc) => bloc.add(const HomeStarted()),
@@ -324,10 +328,14 @@ void main() {
         bloc,
         (state) => state.questions.length == 1,
       );
-      pendingLoads[1].complete(QuestionCatalog([buildHomeQuestions().last]));
+      pendingLoads[1].complete(
+        QuestionCatalog([QuizAppFixtures.homeQuestions().last]),
+      );
       final latestLoaded = await latestLoadedFuture;
 
-      pendingLoads[0].complete(QuestionCatalog(buildHomeQuestions()));
+      pendingLoads[0].complete(
+        QuestionCatalog(QuizAppFixtures.homeQuestions()),
+      );
       await Future<void>.delayed(Duration.zero);
 
       expect(latestLoaded.questions.single.prompt, 'Tercera pregunta');
@@ -342,7 +350,8 @@ void main() {
       final watchOnlyStore = _WatchOnlyQuestionProgressStore();
       addTearDown(watchOnlyStore.close);
       final bloc = HomeBloc(
-        loadQuestionCatalog: () async => QuestionCatalog(buildHomeQuestions()),
+        loadQuestionCatalog: () async =>
+            QuestionCatalog(QuizAppFixtures.homeQuestions()),
         questionProgressStore: watchOnlyStore,
       );
       addTearDown(bloc.close);
@@ -356,7 +365,8 @@ void main() {
 
     test('surfaces progress observation errors', () async {
       final bloc = HomeBloc(
-        loadQuestionCatalog: () async => QuestionCatalog(buildHomeQuestions()),
+        loadQuestionCatalog: () async =>
+            QuestionCatalog(QuizAppFixtures.homeQuestions()),
         questionProgressStore: progressStore,
       );
       addTearDown(bloc.close);
@@ -376,7 +386,8 @@ void main() {
 
     test('cancels progress observation when closed', () async {
       final bloc = HomeBloc(
-        loadQuestionCatalog: () async => QuestionCatalog(buildHomeQuestions()),
+        loadQuestionCatalog: () async =>
+            QuestionCatalog(QuizAppFixtures.homeQuestions()),
         questionProgressStore: progressStore,
       );
       final loadedFuture = _waitForLoaded(bloc);

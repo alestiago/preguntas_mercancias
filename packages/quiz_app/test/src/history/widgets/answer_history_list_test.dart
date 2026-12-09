@@ -12,7 +12,7 @@ void main() {
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
-    final question = buildQuestions().first;
+    final question = QuizAppFixtures.questions().first;
     Question? selectedQuestion;
     final answer = QuestionAnswerRecord(
       questionCode: question.code,

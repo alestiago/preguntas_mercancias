@@ -58,7 +58,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpApp(
-      loadQuestions: (_) async => buildQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.questions(),
       questionProgressStore: progressStore,
       settingsStore: settingsStore,
     );
@@ -83,7 +83,7 @@ void main() {
 
   testWidgets('a choice in the replay shows in Settings', (tester) async {
     await tester.pumpApp(
-      loadQuestions: (_) async => buildQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.questions(),
       questionProgressStore: progressStore,
       settingsStore: settingsStore,
     );

@@ -33,22 +33,24 @@ void main() {
   group('glossary', () {
     test('is empty until the catalog loads, then holds the terms', () async {
       final dependencies = testAppDependencies(
-        loadQuestionCatalog: () async => QuestionCatalog(buildQuestions()),
-        loadGlossary: () async => buildGlossary(),
+        loadQuestionCatalog: () async =>
+            QuestionCatalog(QuizAppFixtures.questions()),
+        loadGlossary: () async => QuizAppFixtures.glossary(),
       );
       expect(dependencies.glossary.value, Glossary.empty);
 
       await dependencies.loadQuestionCatalog();
 
-      expect(dependencies.glossary.value, buildGlossary());
+      expect(dependencies.glossary.value, QuizAppFixtures.glossary());
     });
 
     test('starts indexing the glossary for search once it loads', () async {
       final search = FakeGlossarySearch.closedAfterTest();
       final dependencies = testAppDependencies(
         glossarySearch: search,
-        loadQuestionCatalog: () async => QuestionCatalog(buildQuestions()),
-        loadGlossary: () async => buildGlossary(),
+        loadQuestionCatalog: () async =>
+            QuestionCatalog(QuizAppFixtures.questions()),
+        loadGlossary: () async => QuizAppFixtures.glossary(),
       );
 
       await dependencies.loadQuestionCatalog();
@@ -60,20 +62,20 @@ void main() {
     test('a failed glossary indexing does not fail the load', () async {
       final search = FakeGlossarySearch.closedAfterTest()
         ..indexError = StateError('Index failed.');
-      final catalog = QuestionCatalog(buildQuestions());
+      final catalog = QuestionCatalog(QuizAppFixtures.questions());
       final dependencies = testAppDependencies(
         glossarySearch: search,
         loadQuestionCatalog: () async => catalog,
-        loadGlossary: () async => buildGlossary(),
+        loadGlossary: () async => QuizAppFixtures.glossary(),
       );
 
       expect(await dependencies.loadQuestionCatalog(), same(catalog));
       await pumpEventQueue();
-      expect(dependencies.glossary.value, buildGlossary());
+      expect(dependencies.glossary.value, QuizAppFixtures.glossary());
     });
 
     test('a glossary that fails to load leaves prompts plain', () async {
-      final catalog = QuestionCatalog(buildQuestions());
+      final catalog = QuestionCatalog(QuizAppFixtures.questions());
       var glossaryLoads = 0;
       final dependencies = testAppDependencies(
         loadQuestionCatalog: () async => catalog,
@@ -82,7 +84,7 @@ void main() {
           if (glossaryLoads == 1) {
             throw StateError('Missing asset.');
           }
-          return buildGlossary();
+          return QuizAppFixtures.glossary();
         },
       );
 
@@ -100,21 +102,21 @@ void main() {
           if (catalogLoads == 1) {
             throw StateError('Catalog failed.');
           }
-          return QuestionCatalog(buildQuestions());
+          return QuestionCatalog(QuizAppFixtures.questions());
         },
         loadGlossary: () async {
           glossaryLoads++;
           if (glossaryLoads == 1) {
             throw StateError('Glossary failed.');
           }
-          return buildGlossary();
+          return QuizAppFixtures.glossary();
         },
       );
 
       await expectLater(dependencies.loadQuestionCatalog(), throwsStateError);
       await dependencies.loadQuestionCatalog();
 
-      expect(dependencies.glossary.value, buildGlossary());
+      expect(dependencies.glossary.value, QuizAppFixtures.glossary());
     });
   });
 
@@ -147,7 +149,8 @@ void main() {
     final search = FakeQuestionSearch.closedAfterTest();
     final dependencies = testAppDependencies(
       questionSearch: search,
-      loadQuestionCatalog: () async => QuestionCatalog(buildQuestions()),
+      loadQuestionCatalog: () async =>
+          QuestionCatalog(QuizAppFixtures.questions()),
     );
     expect(search.ensureIndexedCallCount, 0);
 
@@ -160,7 +163,7 @@ void main() {
   test('a failed background indexing does not fail the load', () async {
     final search = FakeQuestionSearch.closedAfterTest()
       ..indexError = StateError('Index failed.');
-    final catalog = QuestionCatalog(buildQuestions());
+    final catalog = QuestionCatalog(QuizAppFixtures.questions());
     final dependencies = testAppDependencies(
       questionSearch: search,
       loadQuestionCatalog: () async => catalog,
@@ -175,7 +178,7 @@ void main() {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
     final settingsStore = FakeSettingsStore.closedAfterTest();
     var loadCount = 0;
-    final catalog = QuestionCatalog(buildQuestions());
+    final catalog = QuestionCatalog(QuizAppFixtures.questions());
     final dependencies = testAppDependencies(
       questionProgressStore: progressStore,
       settingsStore: settingsStore,
@@ -199,7 +202,7 @@ void main() {
 
     await tester.pumpWidget(
       QuizApp(
-        configuration: testConfiguration,
+        configuration: QuizAppFixtures.configuration,
         dependencies: testAppDependencies(analytics: analytics),
       ),
     );
@@ -217,7 +220,7 @@ void main() {
 
     await tester.pumpWidget(
       QuizApp(
-        configuration: testConfiguration,
+        configuration: QuizAppFixtures.configuration,
         dependencies: testAppDependencies(
           questionProgressStore: progressStore,
           settingsStore: settingsStore,

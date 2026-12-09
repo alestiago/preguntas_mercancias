@@ -16,7 +16,7 @@ void main() {
       required QuestionOption selectedOption,
       QuestionAnswerPresentation? answerPresentation,
     }) {
-      final question = buildLongQuestion();
+      final question = QuizAppFixtures.longQuestion();
       return tester.pumpLocalizedPage(
         Scaffold(
           body: AnswerVerdictBanner(
@@ -40,7 +40,7 @@ void main() {
     testWidgets('names the correct option by its displayed label', (
       tester,
     ) async {
-      final question = buildLongQuestion();
+      final question = QuizAppFixtures.longQuestion();
       // Smart shuffling never leaves the correct answer, A, where it was.
       final presentation = QuestionAnswerPresentation.forSession(
         question,

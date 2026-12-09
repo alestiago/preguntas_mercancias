@@ -34,7 +34,7 @@ void main() {
     );
 
     await tester.pumpApp(
-      loadQuestions: (_) async => buildQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.questions(),
       questionProgressStore: progressStore,
       settingsStore: settingsStore,
     );
@@ -118,7 +118,7 @@ void main() {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
 
     await tester.pumpApp(
-      loadQuestions: (_) async => [buildQuestions().first],
+      loadQuestions: (_) async => [QuizAppFixtures.questions().first],
       questionProgressStore: progressStore,
     );
     await QuizAppRobot(tester).openPendingPractice();
@@ -158,7 +158,7 @@ void main() {
     );
 
     await tester.pumpApp(
-      loadQuestions: (_) async => buildQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.questions(),
       questionProgressStore: progressStore,
     );
     await tester.tap(find.byKey(const ValueKey('answer-history-button')));
@@ -175,7 +175,7 @@ void main() {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
 
     await tester.pumpApp(
-      loadQuestions: (_) async => buildQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.questions(),
       questionProgressStore: progressStore,
     );
     await tester.tap(find.byKey(const ValueKey('answer-history-button')));
@@ -202,11 +202,11 @@ void main() {
     tester,
   ) async {
     final progressStore = FakeQuestionProgressStore.closedAfterTest();
-    final [first, second] = buildQuestions();
-    final result = await saveExamResult(
+    final [first, second] = QuizAppFixtures.questions();
+    final result = await QuizAppFixtures.saveExamResult(
       progressStore,
       questions: [first, second],
-      examId: testExam.id,
+      examId: QuizAppFixtures.exam.id,
       startedAt: DateTime(2026, 12, 2, 18),
     );
     for (final (index, question) in [first, second].indexed) {
@@ -216,7 +216,7 @@ void main() {
           section: question.section,
           selectedOption: index == 0
               ? question.correctOption
-              : wrongOptionFor(question),
+              : QuizAppFixtures.wrongOptionFor(question),
           correctOption: question.correctOption,
           answeredAt: DateTime(2026, 12, 2, 18, index + 1),
           examSessionId: result.id,
@@ -224,7 +224,7 @@ void main() {
       );
     }
     await tester.pumpApp(
-      loadQuestions: (_) async => buildQuestions(),
+      loadQuestions: (_) async => QuizAppFixtures.questions(),
       questionProgressStore: progressStore,
     );
     final robot = QuizAppRobot(tester);
@@ -271,14 +271,14 @@ void main() {
             section: question.section,
             selectedOption: isCorrect
                 ? question.correctOption
-                : wrongOptionFor(question),
+                : QuizAppFixtures.wrongOptionFor(question),
             correctOption: question.correctOption,
             answeredAt: DateTime(2026, 12, 2, 10 + index),
           ),
         );
       }
       await tester.pumpApp(
-        loadQuestions: (_) async => buildHomeQuestions(),
+        loadQuestions: (_) async => QuizAppFixtures.homeQuestions(),
         questionProgressStore: progressStore,
       );
       final robot = QuizAppRobot(tester);
@@ -290,7 +290,7 @@ void main() {
     testWidgets('shows only the answers to the questions it matches', (
       tester,
     ) async {
-      final [first, second, third] = buildHomeQuestions();
+      final [first, second, third] = QuizAppFixtures.homeQuestions();
       final robot = await pumpHistoryWithAnswers(
         tester,
         answers: [
@@ -324,7 +324,7 @@ void main() {
     });
 
     testWidgets('says when no answer matches', (tester) async {
-      final [first, second, _] = buildHomeQuestions();
+      final [first, second, _] = QuizAppFixtures.homeQuestions();
       final robot = await pumpHistoryWithAnswers(
         tester,
         answers: [(first, true), (second, false)],
@@ -352,7 +352,7 @@ void main() {
     });
 
     testWidgets('keeps the search when switching tabs', (tester) async {
-      final [first, second, _] = buildHomeQuestions();
+      final [first, second, _] = QuizAppFixtures.homeQuestions();
       final robot = await pumpHistoryWithAnswers(
         tester,
         answers: [(first, true), (second, false)],
@@ -373,11 +373,11 @@ void main() {
       tester,
     ) async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
-      final questions = buildSimulacroQuestions();
-      final result = await saveExamResult(
+      final questions = QuizAppFixtures.simulacroQuestions();
+      final result = await QuizAppFixtures.saveExamResult(
         progressStore,
         questions: questions.take(3).toList(),
-        examId: testExam.id,
+        examId: QuizAppFixtures.exam.id,
         startedAt: DateTime(2026, 12, 2, 18),
       );
       await tester.pumpApp(
@@ -408,11 +408,11 @@ void main() {
 
     testWidgets('shows the score trend from two simulacros on', (tester) async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
-      final questions = buildSimulacroQuestions();
-      await saveExamResult(
+      final questions = QuizAppFixtures.simulacroQuestions();
+      await QuizAppFixtures.saveExamResult(
         progressStore,
         questions: questions.take(4).toList(),
-        examId: testExam.id,
+        examId: QuizAppFixtures.exam.id,
         startedAt: DateTime(2026, 12, 1),
       );
       await tester.pumpApp(
@@ -426,10 +426,10 @@ void main() {
 
       expect(find.text('Evolución de la nota'), findsNothing);
 
-      await saveExamResult(
+      await QuizAppFixtures.saveExamResult(
         progressStore,
         questions: questions.take(2).toList(),
-        examId: testExam.id,
+        examId: QuizAppFixtures.exam.id,
         startedAt: DateTime(2026, 12, 2),
       );
       await tester.pumpAndSettle();
@@ -447,14 +447,14 @@ void main() {
 
     testWidgets('leaves other settings out of the score trend', (tester) async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
-      final questions = buildSimulacroQuestions();
-      await saveExamResult(
+      final questions = QuizAppFixtures.simulacroQuestions();
+      await QuizAppFixtures.saveExamResult(
         progressStore,
         questions: questions.take(4).toList(),
-        examId: testExam.id,
+        examId: QuizAppFixtures.exam.id,
         startedAt: DateTime(2026, 12, 1),
       );
-      await saveExamResult(
+      await QuizAppFixtures.saveExamResult(
         progressStore,
         questions: questions.take(10).toList(),
         examId: 'quick',
@@ -466,10 +466,10 @@ void main() {
           searchText: 'frenos',
         ),
       );
-      await saveExamResult(
+      await QuizAppFixtures.saveExamResult(
         progressStore,
         questions: questions.take(2).toList(),
-        examId: testExam.id,
+        examId: QuizAppFixtures.exam.id,
         startedAt: DateTime(2026, 12, 3),
       );
       await tester.pumpApp(
@@ -499,9 +499,9 @@ void main() {
       tester,
     ) async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
-      final questions = buildSimulacroQuestions();
+      final questions = QuizAppFixtures.simulacroQuestions();
       // The preset no longer exists: the result keeps a copy of it.
-      final result = await saveExamResult(
+      final result = await QuizAppFixtures.saveExamResult(
         progressStore,
         questions: questions.take(3).toList(),
         examId: 'custom-1',
@@ -535,7 +535,7 @@ void main() {
 
     testWidgets('starts a simulacro from the empty tab', (tester) async {
       await tester.pumpApp(
-        loadQuestions: (_) async => buildSimulacroQuestions(),
+        loadQuestions: (_) async => QuizAppFixtures.simulacroQuestions(),
         questionProgressStore: FakeQuestionProgressStore.closedAfterTest(),
       );
       final robot = QuizAppRobot(tester);
@@ -571,7 +571,7 @@ void main() {
     testWidgets('shows a simulacro once it is finished', (tester) async {
       final progressStore = FakeQuestionProgressStore.closedAfterTest();
       await tester.pumpApp(
-        loadQuestions: (_) async => buildQuestions(),
+        loadQuestions: (_) async => QuizAppFixtures.questions(),
         questionProgressStore: progressStore,
       );
       final robot = QuizAppRobot(tester);

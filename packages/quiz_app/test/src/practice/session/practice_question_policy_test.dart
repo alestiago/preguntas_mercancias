@@ -12,7 +12,7 @@ void main() {
 
   group('PracticeQuestionPolicy', () {
     test('classifies lifetime progress using the ever-correct rule', () {
-      final questions = buildHomeQuestions();
+      final questions = QuizAppFixtures.homeQuestions();
       final snapshot = QuestionProgressSnapshot(
         byQuestionCode: {
           questions[0].code: _progress(
@@ -45,7 +45,7 @@ void main() {
     });
 
     test('summary and mode selections use the same eligibility rules', () {
-      final questions = buildHomeQuestions();
+      final questions = QuizAppFixtures.homeQuestions();
       final unknownQuestion = Question(
         code: '9Z99999',
         section: '9Z',
@@ -107,7 +107,7 @@ void main() {
     });
 
     test('selection applies section, exclusion, and batch constraints', () {
-      final questions = buildManyQuestions(5);
+      final questions = QuizAppFixtures.manyQuestions(5);
 
       final selected = policy.selectEligible(
         questions: questions,
@@ -125,7 +125,7 @@ void main() {
     });
 
     test('next eligible index wraps with one circular scan', () {
-      final questions = buildManyQuestions(4);
+      final questions = QuizAppFixtures.manyQuestions(4);
       final snapshot = QuestionProgressSnapshot(
         byQuestionCode: {
           for (final index in [0, 2, 3])
@@ -149,7 +149,7 @@ void main() {
     });
 
     test('next eligible index can return the current review question', () {
-      final question = buildQuestions().first;
+      final question = QuizAppFixtures.questions().first;
       final snapshot = QuestionProgressSnapshot(
         byQuestionCode: {
           question.code: _progress(
@@ -173,7 +173,7 @@ void main() {
     });
 
     test('classifies current-session answers separately', () {
-      final question = buildQuestions().first;
+      final question = QuizAppFixtures.questions().first;
 
       expect(
         policy.sessionStatusFor(question, null),
@@ -190,7 +190,7 @@ void main() {
     });
 
     test('mistake review keeps a question until it is right in session', () {
-      final [question, other] = buildQuestions();
+      final [question, other] = QuizAppFixtures.questions();
       // Lifetime mastery doesn't matter: the question was right once before.
       final mastered = QuestionProgressSnapshot(
         byQuestionCode: {
@@ -290,7 +290,7 @@ QuestionProgress _progress(
     section: question.section,
     lastSelectedOption: lastAnswerWasCorrect
         ? question.correctOption
-        : wrongOptionFor(question),
+        : QuizAppFixtures.wrongOptionFor(question),
     correctOption: question.correctOption,
     lastAnswerWasCorrect: lastAnswerWasCorrect,
     attempts: correctAttempts + incorrectAttempts,
