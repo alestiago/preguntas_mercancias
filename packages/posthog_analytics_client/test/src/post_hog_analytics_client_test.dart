@@ -2,28 +2,27 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:posthog_flutter/posthog_flutter.dart';
-import 'package:quiz_analytics/quiz_analytics.dart';
-import 'package:quiz_analytics_posthog/quiz_analytics_posthog.dart';
+import 'package:analytics_repository/analytics_repository.dart';
+import 'package:posthog_analytics_client/posthog_analytics_client.dart';
 
 void main() {
-  group(PostHogAnalytics, () {
+  group(PostHogAnalyticsClient, () {
     late _FakePosthog posthog;
 
     setUp(() => posthog = _FakePosthog());
 
-    PostHogAnalytics start() {
-      return PostHogAnalytics.start(
+    PostHogAnalyticsClient start() {
+      return PostHogAnalyticsClient.start(
         projectToken: 'token',
-        app: 'scs_preguntas',
         posthog: posthog,
       );
     }
 
     group('configuration', () {
       PostHogConfig configuration() {
-        return PostHogAnalytics.configuration(
+        return PostHogAnalyticsClient.configuration(
           projectToken: 'token',
-          host: PostHogAnalytics.europeanHost,
+          host: PostHogAnalyticsClient.europeanHost,
         );
       }
 
@@ -65,30 +64,22 @@ void main() {
       expect(posthog.setupConfiguration?.optOut, isTrue);
     });
 
-    test('tracks an event with its name, properties and app', () async {
+    test('captures an event with its name and properties', () async {
       start()
         ..setEnabled(true)
-        ..track(
-          const ExamFinished(
-            examId: 'official',
-            questionCount: 40,
-            correctAnswers: 30,
-            passed: true,
-          ),
-        );
+        ..capture('exam_finished', {'question_count': 40, 'app': 'scs'});
       await pumpEventQueue();
 
       expect(posthog.calls, [
         'setup',
         'optOut',
         'optIn',
-        'capture exam_finished {exam_id: official, question_count: 40, '
-            'correct_answers: 30, passed: true, app: scs_preguntas}',
+        'capture exam_finished {question_count: 40, app: scs}',
       ]);
     });
 
-    test('counts a screen by its id, with the app', () async {
-      start().screen(AnalyticsScreen.home);
+    test('counts a screen by its name, with its properties', () async {
+      start().screen('home', {'app': 'scs_preguntas'});
       await pumpEventQueue();
 
       expect(posthog.calls, [
@@ -113,9 +104,9 @@ void main() {
 
       final analytics = start();
       unawaited(analytics.setEnabled(true));
-      analytics.track(const OnboardingCompleted());
+      analytics.capture('onboarding_completed', {'app': 'scs_preguntas'});
       unawaited(analytics.setEnabled(false));
-      analytics.track(const OnboardingCompleted());
+      analytics.capture('onboarding_completed', {'app': 'scs_preguntas'});
       await pumpEventQueue();
 
       expect(posthog.calls, ['setup']);
@@ -139,10 +130,11 @@ void main() {
       final analytics = start();
 
       expect(
-        () => analytics.track(const OnboardingCompleted()),
+        () =>
+            analytics.capture('onboarding_completed', {'app': 'scs_preguntas'}),
         returnsNormally,
       );
-      analytics.screen(AnalyticsScreen.home);
+      analytics.screen('home', {'app': 'scs_preguntas'});
       await pumpEventQueue();
 
       expect(posthog.calls, [
@@ -165,15 +157,15 @@ void main() {
   group(PostHogProject, () {
     test('none sends nothing', () {
       expect(
-        const PostHogProject.none().startAnalytics(app: 'scs_preguntas'),
-        isA<NoopAnalytics>(),
+        const PostHogProject.none().startClient(),
+        isA<NoopAnalyticsClient>(),
       );
     });
 
     test('is none in a build without a token, like this test', () {
       expect(
-        PostHogProject.fromEnvironment().startAnalytics(app: 'scs_preguntas'),
-        isA<NoopAnalytics>(),
+        PostHogProject.fromEnvironment().startClient(),
+        isA<NoopAnalyticsClient>(),
       );
     });
 

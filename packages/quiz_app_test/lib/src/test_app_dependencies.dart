@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:exam_preset_repository/exam_preset_repository.dart';
 import 'package:question_bank_repository/question_bank_repository.dart';
-import 'package:quiz_analytics/quiz_analytics.dart';
+import 'package:analytics_repository/analytics_repository.dart';
 import 'package:quiz_app/quiz_app.dart';
 import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
@@ -21,7 +21,7 @@ import 'fakes/fake_settings_repository.dart';
 /// Default fakes are closed after the test, and the default settings belong to
 /// an onboarded user, so the app opens on home. Without
 /// [loadQuestionCatalog], the catalog is empty, and without [loadGlossary],
-/// so is the glossary, and without [analytics], nothing is counted. Pass the dependencies a test
+/// so is the glossary, and without [analyticsRepository], nothing is counted. Pass the dependencies a test
 /// checks; let the rest default, so adding a dependency changes one place.
 AppDependencies testAppDependencies({
   ExamRepository? examRepository,
@@ -32,7 +32,7 @@ AppDependencies testAppDependencies({
   GlossarySearch? glossarySearch,
   Future<QuestionCatalog> Function()? loadQuestionCatalog,
   Future<Glossary> Function()? loadGlossary,
-  Analytics? analytics,
+  AnalyticsRepository? analyticsRepository,
   Random? random,
 }) {
   return AppDependencies(
@@ -57,7 +57,7 @@ AppDependencies testAppDependencies({
       loadCatalog: loadQuestionCatalog ?? () async => QuestionCatalog(const []),
       loadGlossary: loadGlossary ?? () async => Glossary.empty,
     ),
-    analytics: analytics ?? const NoopAnalytics(),
+    analyticsRepository: analyticsRepository,
     random: random,
   );
 }

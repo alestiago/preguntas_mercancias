@@ -9,6 +9,8 @@ environment:
   sdk: ^3.13.3
 
 dependencies:
+  analytics_repository:
+    path: ../repositories/analytics_repository
   dart_kit:
     path: ../dart_kit
   exam_preset_repository:
@@ -22,8 +24,6 @@ dependencies:
     path: ../flutter_test_kit
   question_bank_repository:
     path: ../repositories/question_bank_repository
-  quiz_analytics:
-    path: ../quiz_analytics
   quiz_app:
     path: ../quiz_app
   exam_repository:

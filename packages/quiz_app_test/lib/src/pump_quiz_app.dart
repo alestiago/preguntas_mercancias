@@ -2,7 +2,7 @@ import 'package:exam_preset_repository/exam_preset_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quiz_analytics/quiz_analytics.dart';
+import 'package:analytics_repository/analytics_repository.dart';
 import 'package:quiz_app/quiz_app.dart';
 import 'package:quiz_app/component_library.dart' show AppLocalizations;
 import 'package:quiz_app/testing.dart';
@@ -32,7 +32,7 @@ extension PumpApp on WidgetTester {
     GlossarySearch? glossarySearch,
     QuizAppConfiguration? configuration,
     Future<Glossary> Function()? loadGlossary,
-    Analytics? analytics,
+    AnalyticsRepository? analyticsRepository,
   }) async {
     // Settings default to an onboarded user so feature journeys start on
     // home. Tests for onboarding pass their own store.
@@ -49,7 +49,7 @@ extension PumpApp on WidgetTester {
           loadQuestionCatalog: () async =>
               QuestionCatalog(await loadQuestions(null)),
           loadGlossary: loadGlossary,
-          analytics: analytics,
+          analyticsRepository: analyticsRepository,
         ),
       ),
     );

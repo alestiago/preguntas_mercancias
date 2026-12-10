@@ -1,22 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quiz_analytics/quiz_analytics.dart';
+import 'package:analytics_repository/analytics_repository.dart';
 import 'package:quiz_app/src/navigation/analytics_navigator_observer.dart';
 import 'package:quiz_app/src/navigation/app_navigator.dart';
 import 'package:quiz_app/src/navigation/app_page.dart';
 import 'package:quiz_app_test/quiz_app_test.dart';
 
 void main() {
-  late FakeAnalytics analytics;
+  late FakeAnalyticsClient client;
 
-  setUp(() => analytics = FakeAnalytics());
+  setUp(() => client = FakeAnalyticsClient());
 
   /// An app whose first route is not an [AppPage], as in the real app.
   Future<BuildContext> pumpNavigator(WidgetTester tester) async {
     late BuildContext context;
     await tester.pumpWidget(
       MaterialApp(
-        navigatorObservers: [AnalyticsNavigatorObserver(analytics)],
+        navigatorObservers: [
+          AnalyticsNavigatorObserver(enabledTestAnalytics(client)),
+        ],
         home: Builder(
           builder: (builderContext) {
             context = builderContext;
@@ -34,7 +36,7 @@ void main() {
     AppNavigator.push<void>(context, const _Page(AnalyticsScreen.settings));
     await tester.pumpAndSettle();
 
-    expect(analytics.screens, [AnalyticsScreen.settings]);
+    expect(client.screens, [AnalyticsScreen.settings.id]);
   });
 
   testWidgets('counts a page again when the user comes back to it', (
@@ -52,10 +54,10 @@ void main() {
     AppNavigator.pop(tester.element(find.byType(_Page).last));
     await tester.pumpAndSettle();
 
-    expect(analytics.screens, [
-      AnalyticsScreen.settings,
-      AnalyticsScreen.glossary,
-      AnalyticsScreen.settings,
+    expect(client.screens, [
+      AnalyticsScreen.settings.id,
+      AnalyticsScreen.glossary.id,
+      AnalyticsScreen.settings.id,
     ]);
   });
 
@@ -70,9 +72,9 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(analytics.screens, [
-      AnalyticsScreen.practice,
-      AnalyticsScreen.practiceSummary,
+    expect(client.screens, [
+      AnalyticsScreen.practice.id,
+      AnalyticsScreen.practiceSummary.id,
     ]);
   });
 
@@ -91,7 +93,7 @@ void main() {
     Navigator.of(tester.element(find.text('dialog'))).pop();
     await tester.pumpAndSettle();
 
-    expect(analytics.screens, [AnalyticsScreen.settings]);
+    expect(client.screens, [AnalyticsScreen.settings.id]);
   });
 
   testWidgets('counts nothing for a route that is not an app page', (
@@ -103,7 +105,7 @@ void main() {
         .push<void>(MaterialPageRoute(builder: (_) => const SizedBox.shrink()));
     await tester.pumpAndSettle();
 
-    expect(analytics.screens, isEmpty);
+    expect(client.screens, isEmpty);
   });
 }
 

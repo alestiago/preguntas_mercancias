@@ -25,7 +25,7 @@ agents most often get wrong:
   `AnalyticsNavigatorObserver` counts. Never push a page with a bare
   `MaterialPageRoute`: it wouldn't be counted. Content that changes without
   navigation, like the onboarding gate's, wraps each screen in
-  `AnalyticsScreenScope`. Import `quiz_analytics` with `show`: its
+  `AnalyticsScreenScope`. Import `analytics_repository` with `show`: its
   `OnboardingCompleted` event clashes with `SettingsBloc`'s.
 - **Layers** (ADR 0011): BLoCs and Cubits receive repositories
   (`packages/repositories/`) and combine them; a page or widget reads a

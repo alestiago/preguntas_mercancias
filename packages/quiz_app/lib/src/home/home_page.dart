@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:question_bank_repository/question_bank_repository.dart';
-import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
+import 'package:analytics_repository/analytics_repository.dart'
+    show AnalyticsScreen;
 import 'package:study_progress_repository/study_progress_repository.dart';
 import 'package:search_repository/search_repository.dart';
 

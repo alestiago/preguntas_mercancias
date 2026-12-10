@@ -1,9 +1,10 @@
 import 'package:flutter/widgets.dart';
-import 'package:quiz_analytics/quiz_analytics.dart';
+import 'package:analytics_repository/analytics_repository.dart';
 
 import 'app_navigator.dart';
 
-/// Counts each screen the user sees, with any [Analytics]: when its page
+/// Counts each screen the user sees, with an [AnalyticsRepository]: when its
+/// page
 /// opens, and when the user comes back to it.
 ///
 /// It counts [AppPageRoute]s. Dialogs and sheets are not screens, and closing
@@ -14,7 +15,7 @@ final class AnalyticsNavigatorObserver
     extends RouteObserver<PageRoute<Object?>> {
   AnalyticsNavigatorObserver(this._analytics);
 
-  final Analytics _analytics;
+  final AnalyticsRepository _analytics;
 
   /// Counts [screen]. For `AnalyticsScreenScope`.
   void count(AnalyticsScreen screen) => _analytics.screen(screen);

@@ -1,5 +1,5 @@
-name: quiz_analytics
-description: What the apps count about how they are used, independent of the analytics provider.
+name: analytics_repository
+description: What the apps count about how they are used, independent of the provider (ADR 0011).
 version: 0.1.0
 publish_to: none
 

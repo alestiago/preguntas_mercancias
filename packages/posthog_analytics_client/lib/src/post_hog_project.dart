@@ -1,6 +1,6 @@
-import 'package:quiz_analytics/quiz_analytics.dart';
+import 'package:analytics_repository/analytics_repository.dart';
 
-import 'post_hog_analytics.dart';
+import 'post_hog_analytics_client.dart';
 
 /// Where an app's events go: a PostHog project, or none.
 ///
@@ -28,31 +28,27 @@ sealed class PostHogProject {
   /// The build-time define that holds the project token.
   static const environmentKey = 'POSTHOG_PROJECT_TOKEN';
 
-  /// Starts counting [app]'s events in this project, opted out until
-  /// `setEnabled(true)`.
-  ///
-  /// [app] goes with every event as its `app` property. Like event names, it
-  /// feeds the provider's insights: never change it after a release.
-  Analytics startAnalytics({required String app});
+  /// Starts sending to this project, opted out until `setEnabled(true)`.
+  AnalyticsClient startClient();
 }
 
 final class _PostHogProject extends PostHogProject {
   const _PostHogProject({
     required this.token,
-    this.host = PostHogAnalytics.europeanHost,
+    this.host = PostHogAnalyticsClient.europeanHost,
   }) : super._();
 
   final String token;
   final String host;
 
   @override
-  Analytics startAnalytics({required String app}) =>
-      PostHogAnalytics.start(projectToken: token, host: host, app: app);
+  AnalyticsClient startClient() =>
+      PostHogAnalyticsClient.start(projectToken: token, host: host);
 }
 
 final class _NoPostHogProject extends PostHogProject {
   const _NoPostHogProject() : super._();
 
   @override
-  Analytics startAnalytics({required String app}) => const NoopAnalytics();
+  AnalyticsClient startClient() => const NoopAnalyticsClient();
 }

@@ -1,10 +1,14 @@
-# quiz_analytics: agent notes
+# analytics_repository: agent notes
 
 See [README.md](README.md). Rules agents most often get wrong:
 
-- **Pure Dart only, no provider.** No Flutter, no PostHog or other SDK. A
-  provider implements `Analytics` in its own package, which depends on this one
-  and not the other way round. Features depend only on this package.
+- **Repository layer** (ADR 0011), pure Dart, no provider. No Flutter, no
+  PostHog or other SDK. A provider implements `AnalyticsClient` in its own
+  package (`posthog_analytics_client`), which knows names and properties but
+  not the events. Features depend only on this package.
+- **The rules live in `AnalyticsRepository`, not in clients**: nothing before
+  consent (it starts disabled), the `app` tag on every call, and never
+  failing or waiting. `analytics_repository_test.dart` pins them.
 - **Event names and property keys are like stored data.** They feed the
   provider's dashboards and funnels; renaming one splits its history in two.
   Never change them after a release. `analytics_event_test.dart` pins them:
@@ -26,7 +30,7 @@ See [README.md](README.md). Rules agents most often get wrong:
 - **Property values are `String`, `num` or `bool`.** Leave out a fact that
   doesn't apply (`'key': ?value`) instead of sending null.
 - **Sending never fails and never waits.** `track` and `screen` return `void`;
-  implementations swallow their own errors and queue events while offline.
-  Don't make features await analytics.
+  the repository swallows a client's errors, and clients queue events while
+  offline. Don't make features await analytics.
 
-Check: `fvm exec ../../tool/verify.sh --only quiz_analytics` (dart analyze, dart test).
+Check: `fvm exec ../../../tool/verify.sh --only analytics_repository` (dart analyze, dart test).

@@ -41,8 +41,11 @@ The repositories, one per domain:
 | `ExamPresetRepository` | Presets and the last one used |
 | `SettingsRepository` | Device preferences |
 | `SearchRepository` | Finding questions and glossary terms, and indexing them |
+| `AnalyticsRepository` | What the apps count: the event catalog, the screens, consent and the `app` tag, over an `AnalyticsClient` (PostHog) |
 
-`Analytics` stays a cross-cutting service.
+Analytics is a repository too (2026-12-10): `AnalyticsRepository` holds the
+rules every provider must follow, so the provider is a data client
+(`posthog_analytics_client`) that knows names and properties, not events.
 
 Rules for how they are built:
 
@@ -136,6 +139,7 @@ Rules for how they are built:
 - [`study_progress_repository/`](../../packages/repositories/study_progress_repository/)
 - [`exam_repository/`](../../packages/repositories/exam_repository/)
 - [`search_repository/`](../../packages/repositories/search_repository/)
+- [`analytics_repository/`](../../packages/repositories/analytics_repository/)
 - [`layers_test.dart`](../../packages/quiz_app/test/src/app/layers_test.dart)
 - [`quiz_database/`](../../packages/quiz_database/)
 - [`tool/packages.sh`](../../tool/packages.sh): `pm_may_use_database`,

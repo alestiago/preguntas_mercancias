@@ -3,7 +3,7 @@ import 'dart:math';
 
 import 'package:exam_preset_repository/exam_preset_repository.dart';
 import 'package:question_bank_repository/question_bank_repository.dart';
-import 'package:quiz_analytics/quiz_analytics.dart';
+import 'package:analytics_repository/analytics_repository.dart';
 import 'package:quiz_database/quiz_database.dart';
 import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_search/quiz_search.dart';
@@ -25,15 +25,16 @@ final class AppDependencies {
     required this.questionBank,
     this._closeDatabase,
     this._closeSearchIndexes,
-    this.analytics = const NoopAnalytics(),
+    AnalyticsRepository? analyticsRepository,
     Random? random,
-  }) : random = random ?? Random();
+  }) : analyticsRepository = analyticsRepository ?? AnalyticsRepository.none(),
+       random = random ?? Random();
 
-  /// Opens the stores and the question bank of [configuration]. Events go to
-  /// [analytics], which the app chose.
+  /// Opens the repositories and data clients of [configuration]. Events go
+  /// to [analyticsRepository], which the app chose, or nowhere.
   factory AppDependencies.open(
     QuizAppConfiguration configuration, {
-    Analytics analytics = const NoopAnalytics(),
+    AnalyticsRepository? analyticsRepository,
   }) {
     final bankId = configuration.questionBank.id;
     // One database file for the user's data, shared by the stores and
@@ -67,7 +68,7 @@ final class AppDependencies {
       ),
       closeSearchIndexes: searchIndexes.close,
       questionBank: bundledQuestionBank(configuration.questionBank),
-      analytics: analytics,
+      analyticsRepository: analyticsRepository,
     );
   }
 
@@ -85,12 +86,12 @@ final class AppDependencies {
 
   /// Counts what users do. Sends nothing until the user's choice enables it,
   /// and nothing at all in builds without a provider, tests and screenshots.
-  final Analytics analytics;
+  final AnalyticsRepository analyticsRepository;
 
-  /// Counts the screens the user sees with [analytics]. One for the app's
-  /// navigator, made once.
+  /// Counts the screens the user sees with [analyticsRepository]. One for the
+  /// app's navigator, made once.
   late final AnalyticsNavigatorObserver analyticsNavigatorObserver =
-      AnalyticsNavigatorObserver(analytics);
+      AnalyticsNavigatorObserver(analyticsRepository);
 
   /// Closes the database of the user's data, after the stores and
   /// repositories that use it. Null when they own their storage, as fakes do.

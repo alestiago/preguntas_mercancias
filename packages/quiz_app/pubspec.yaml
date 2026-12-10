@@ -9,6 +9,8 @@ environment:
   sdk: ^3.13.3
 
 dependencies:
+  analytics_repository:
+    path: ../repositories/analytics_repository
   bloc: ^9.2.1
   bloc_concurrency: ^0.3.0
   dart_kit:
@@ -28,8 +30,6 @@ dependencies:
   meta: ^1.19.0
   question_bank_repository:
     path: ../repositories/question_bank_repository
-  quiz_analytics:
-    path: ../quiz_analytics
   quiz_database:
     path: ../quiz_database
   exam_repository:

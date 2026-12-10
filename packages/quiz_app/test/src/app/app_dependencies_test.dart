@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:question_bank_repository/question_bank_repository.dart';
-import 'package:quiz_analytics/quiz_analytics.dart';
+import 'package:analytics_repository/analytics_repository.dart';
 import 'package:quiz_app/quiz_app.dart';
 import 'package:quiz_app/src/app/app_dependencies_owner.dart';
 import 'package:quiz_questions/quiz_questions.dart';
@@ -112,18 +112,18 @@ void main() {
   });
 
   testWidgets('the app provides the analytics it was given', (tester) async {
-    final analytics = FakeAnalytics();
+    final analytics = enabledTestAnalytics(FakeAnalyticsClient());
 
     await tester.pumpWidget(
       QuizApp(
         configuration: QuizAppFixtures.configuration,
-        dependencies: testAppDependencies(analytics: analytics),
+        dependencies: testAppDependencies(analyticsRepository: analytics),
       ),
     );
     await tester.pumpAndSettle();
 
     expect(
-      tester.element(find.byType(Navigator).first).read<Analytics>(),
+      tester.element(find.byType(Navigator).first).read<AnalyticsRepository>(),
       same(analytics),
     );
   });

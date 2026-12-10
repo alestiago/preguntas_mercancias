@@ -3,7 +3,7 @@
 /// imports `fixtures.dart` instead.
 library;
 
-export 'src/fakes/fake_analytics.dart';
+export 'src/fakes/fake_analytics_client.dart';
 export 'src/fakes/fake_exam_preset_repository.dart';
 export 'src/fakes/fake_glossary_search.dart';
 export 'src/fakes/fake_exam_repository.dart';

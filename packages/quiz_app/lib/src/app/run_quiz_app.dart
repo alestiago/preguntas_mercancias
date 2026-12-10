@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:quiz_analytics/quiz_analytics.dart';
+import 'package:analytics_repository/analytics_repository.dart';
 
 import 'app_dependencies.dart';
 import 'app_dependencies_owner.dart';
@@ -10,13 +10,13 @@ import 'quiz_app_configuration.dart';
 /// [analytics] (by default, nothing).
 void runQuizApp(
   QuizAppConfiguration configuration, {
-  Analytics analytics = const NoopAnalytics(),
+  AnalyticsRepository? analytics,
 }) {
   WidgetsFlutterBinding.ensureInitialized();
 
   final dependencies = AppDependencies.open(
     configuration,
-    analytics: analytics,
+    analyticsRepository: analytics,
   );
 
   runApp(

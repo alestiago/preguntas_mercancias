@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ui_kit/ui_kit.dart';
-import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
+import 'package:analytics_repository/analytics_repository.dart'
+    show AnalyticsScreen;
 
 import '../../l10n/app_localizations.dart';
 import '../navigation/app_page.dart';

@@ -1,9 +1,10 @@
-# quiz_analytics_posthog
+# posthog_analytics_client
 
-The PostHog provider of [`quiz_analytics`](../quiz_analytics/). An app picks its
-`PostHogProject`, which starts a `PostHogAnalytics` that sends the app's events
+The PostHog `AnalyticsClient` of [`analytics_repository`](../repositories/analytics_repository/),
+a data client (ADR 0011). An app picks its `PostHogProject`, which starts a
+`PostHogAnalyticsClient` that sends the repository's calls
 there, anonymously. Only apps depend on this package; features depend on
-`quiz_analytics` alone and receive an `Analytics`.
+`analytics_repository` alone and receive an `AnalyticsRepository`.
 
 ## The project
 
@@ -23,7 +24,7 @@ fvm flutter build ipa --release --dart-define-from-file=../../config/posthog.jso
 ```
 
 `flutter run`, tests and screenshots get no token, so `PostHogProject.fromEnvironment()`
-is `PostHogProject.none()` and they use `NoopAnalytics`. A staging project later
+is `PostHogProject.none()` and they use `NoopAnalyticsClient`. A staging project later
 is another file with another token: no code changes.
 
 ## Usage
@@ -31,7 +32,8 @@ is another file with another token: no code changes.
 ```dart
 void main() => runQuizApp(
   scsConfiguration,
-  analytics: PostHogProject.fromEnvironment().startAnalytics(
+  analytics: AnalyticsRepository(
+    client: PostHogProject.fromEnvironment().startClient(),
     app: 'scs_preguntas',
   ),
 );
@@ -43,10 +45,11 @@ project in a profile build.
 ## What it sends
 
 Nothing until `setEnabled(true)`: it starts opted out, and the user's choice
-enables it. Then, only the events in `quiz_analytics`' catalog and the screens
-counted through `Analytics.screen`, each with its `app`, plus the device and app
+enables it (and `AnalyticsRepository` drops every call until then). Then, only
+the events in `analytics_repository`'s catalog and the screens counted through
+`AnalyticsRepository.screen`, each with its `app`, plus the device and app
 properties PostHog adds to every event (OS, app version, screen size).
-`PostHogAnalytics.configuration` turns off everything else:
+`PostHogAnalyticsClient.configuration` turns off everything else:
 
 | Off | Why |
 | --- | --- |
@@ -59,12 +62,12 @@ in its settings.
 
 ## Behavior
 
-- `startAnalytics` sets up the SDK without waiting for it. Calls made
+- `startClient` sets up the SDK without waiting for it. Calls made
   meanwhile wait for setup.
 - Calls reach the SDK in the order they were made, so `setEnabled(false)`
   takes effect before any event tracked after it.
-- A failing call is logged (`dart:developer`, name `quiz_analytics_posthog`)
-  and skipped. `track`, `screen` and `setEnabled` never throw.
+- A failing call is logged (`dart:developer`, name `posthog_analytics_client`)
+  and skipped. `capture`, `screen` and `setEnabled` never throw.
 - After setup it opts out again, because the SDK remembers an opt-in across
   launches: the app's setting decides.
 - While offline, the native SDKs keep events on disk and send them later.

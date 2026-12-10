@@ -9,13 +9,15 @@ environment:
   sdk: ^3.13.3
 
 dependencies:
+  analytics_repository:
+    path: ../../packages/repositories/analytics_repository
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
   intl: ^0.20.2
-  quiz_analytics_posthog:
-    path: ../../packages/quiz_analytics_posthog
+  posthog_analytics_client:
+    path: ../../packages/posthog_analytics_client
   quiz_app:
     path: ../../packages/quiz_app
   scs_enfermero_questions_bank:

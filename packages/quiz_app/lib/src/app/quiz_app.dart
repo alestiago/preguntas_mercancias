@@ -4,7 +4,7 @@ import 'package:exam_preset_repository/exam_preset_repository.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:question_bank_repository/question_bank_repository.dart';
-import 'package:quiz_analytics/quiz_analytics.dart';
+import 'package:analytics_repository/analytics_repository.dart';
 import 'package:exam_repository/exam_repository.dart';
 import 'package:ui_kit/ui_kit.dart';
 import 'package:settings_repository/settings_repository.dart';
@@ -38,7 +38,9 @@ final class QuizApp extends StatelessWidget {
       providers: [
         RepositoryProvider<QuizAppConfiguration>.value(value: configuration),
         RepositoryProvider<Random>.value(value: dependencies.random),
-        RepositoryProvider<Analytics>.value(value: dependencies.analytics),
+        RepositoryProvider<AnalyticsRepository>.value(
+          value: dependencies.analyticsRepository,
+        ),
         RepositoryProvider<AnalyticsNavigatorObserver>.value(
           value: dependencies.analyticsNavigatorObserver,
         ),

@@ -3,37 +3,36 @@ import 'dart:developer' as developer;
 
 import 'package:flutter/foundation.dart';
 import 'package:posthog_flutter/posthog_flutter.dart';
-import 'package:quiz_analytics/quiz_analytics.dart';
+import 'package:analytics_repository/analytics_repository.dart';
 
-/// Sends the apps' [AnalyticsEvent]s to PostHog, anonymously.
+/// Sends analytics calls to PostHog, anonymously: the [AnalyticsClient] that
+/// `AnalyticsRepository` uses in the apps (ADR 0011). It knows names and
+/// properties, not the apps' events, and the repository adds the `app` tag.
 ///
 /// Apps start it through a `PostHogProject`. It starts opted out: nothing is
-/// sent until `setEnabled(true)`, which follows the user's choice.
+/// sent until `setEnabled(true)`, which follows the user's choice (the
+/// repository also drops every call until then).
 ///
 /// Calls reach the SDK one after another, in the order they were made: setup
 /// first, then each event, so `setEnabled(false)` takes effect before any
 /// event tracked after it. A call that fails is logged and skipped; the next
 /// ones still go out. The SDK keeps events on disk while offline (Android,
 /// iOS) and sends them later.
-final class PostHogAnalytics implements Analytics {
+final class PostHogAnalyticsClient implements AnalyticsClient {
   /// Sets up the SDK without waiting for it. Calls made meanwhile wait for
   /// setup.
   ///
   /// Setup runs in a later microtask, so `main` may start this before
   /// `runQuizApp` initializes the Flutter binding, which the SDK needs.
   ///
-  /// Every event and screen carries [app] as its `app` property, so apps that
-  /// share a project can be told apart.
-  ///
   /// On web the SDK ignores setup: posthog-js would read its settings from the
   /// app's `web/index.html` (see this package's README).
-  PostHogAnalytics.start({
+  PostHogAnalyticsClient.start({
     required String projectToken,
-    required this._app,
     String host = europeanHost,
     @visibleForTesting Posthog? posthog,
   }) : _posthog = posthog ?? Posthog() {
-    final configuration = PostHogAnalytics.configuration(
+    final configuration = PostHogAnalyticsClient.configuration(
       projectToken: projectToken,
       host: host,
     );
@@ -70,28 +69,20 @@ final class PostHogAnalytics implements Analytics {
       ..sendFeatureFlagEvent = false;
   }
 
-  final String _app;
   final Posthog _posthog;
   Future<void> _previous = Future<void>.value();
 
   @override
-  void track(AnalyticsEvent event) {
+  void capture(String name, Map<String, Object> properties) {
     unawaited(
-      _enqueue(
-        () => _posthog.capture(
-          eventName: event.name,
-          properties: {...event.properties, 'app': _app},
-        ),
-      ),
+      _enqueue(() => _posthog.capture(eventName: name, properties: properties)),
     );
   }
 
   @override
-  void screen(AnalyticsScreen screen) {
+  void screen(String name, Map<String, Object> properties) {
     unawaited(
-      _enqueue(
-        () => _posthog.screen(screenName: screen.id, properties: {'app': _app}),
-      ),
+      _enqueue(() => _posthog.screen(screenName: name, properties: properties)),
     );
   }
 
@@ -109,7 +100,7 @@ final class PostHogAnalytics implements Analytics {
   void _report(Object error, StackTrace stackTrace) {
     developer.log(
       'A PostHog call failed and was skipped.',
-      name: 'quiz_analytics_posthog',
+      name: 'posthog_analytics_client',
       error: error,
       stackTrace: stackTrace,
     );

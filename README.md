@@ -61,7 +61,7 @@ fvm flutter run
 
 These runs send no analytics. Release builds pass the PostHog project token
 with `--dart-define-from-file=../../config/posthog.json` (see
-[`quiz_analytics_posthog`](packages/quiz_analytics_posthog/README.md)).
+[`posthog_analytics_client`](packages/posthog_analytics_client/README.md)).
 
 Each web runner depends on `web/sqlite3.wasm` and `web/drift_worker.js`. Keep
 both files available when changing web hosting or build output. Every app must
@@ -82,13 +82,12 @@ ship the same copies; the gate checks it.
 | [`packages/questions_bank/scs_enfermero_questions_bank/`](packages/questions_bank/scs_enfermero_questions_bank/) | SCS nursing questions: sources, compiled assets, and manifest |
 | [`packages/ui_kit/`](packages/ui_kit/) | Design system: theme and generic components |
 | [`packages/dart_kit/`](packages/dart_kit/), [`packages/flutter_kit/`](packages/flutter_kit/) | Generic utilities that know nothing about quizzes: pure Dart (`AsyncState`, future cache, load generations) and Flutter (`BuildContext` helpers) |
-| [`packages/quiz_analytics/`](packages/quiz_analytics/) | Pure Dart analytics contract: every event the apps may send and the `Analytics` interface each provider implements |
-| [`packages/quiz_analytics_posthog/`](packages/quiz_analytics_posthog/) | The PostHog provider of `quiz_analytics`, anonymous; only apps depend on it |
+| [`packages/posthog_analytics_client/`](packages/posthog_analytics_client/) | The PostHog `AnalyticsClient`, anonymous; a data client only apps depend on |
 | [`config/`](config/) | Build-time settings passed with `--dart-define-from-file`, such as the PostHog project token |
 | [`packages/quiz_entitlements/`](packages/quiz_entitlements/) | Pure Dart rules for paid features: what each app limits, what the user owns, and whether they may use a feature |
 | [`packages/quiz_database/`](packages/quiz_database/) | The Drift database of the user's data: tables, migrations and schema dumps (a data client, ADR 0011) |
 | [`packages/quiz_search/`](packages/quiz_search/) | Question search: its contract and a disposable index rebuilt from the bundled questions |
-| [`packages/repositories/`](packages/repositories/) | The repository layer, one package per domain ([ADR 0011](docs/decisions/0011-layers-and-repositories.md)): `question_bank_repository` (questions and glossary, loaded once), `settings_repository` (device preferences), `exam_preset_repository` (simulacro presets), `study_progress_repository` (answers and progress), `exam_repository` (simulacros in progress and finished), `search_repository` (question and glossary search) |
+| [`packages/repositories/`](packages/repositories/) | The repository layer, one package per domain ([ADR 0011](docs/decisions/0011-layers-and-repositories.md)): `question_bank_repository` (questions and glossary, loaded once), `settings_repository` (device preferences), `exam_preset_repository` (simulacro presets), `study_progress_repository` (answers and progress), `exam_repository` (simulacros in progress and finished), `search_repository` (question and glossary search), `analytics_repository` (what the apps count, before any provider) |
 | [`docs/decisions/`](docs/decisions/) | ADRs (behavioral and persistence decisions) and the decision log |
 | [`docs/performance/`](docs/performance/) | Reproducible measurements supporting scaling changes |
 | [`docs/workflow.md`](docs/workflow.md) | Parallel work: issues, worktrees, conflicts, commit conventions |

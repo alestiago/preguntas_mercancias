@@ -41,7 +41,7 @@ To upload a build:
    under Runner → Signing & Capabilities. Leave automatic signing on.
 3. Run `fvm flutter build ipa --release --dart-define-from-file=../../config/posthog.json`.
    The file holds the analytics project token; without it, the build sends
-   nothing (see [quiz_analytics_posthog](../../packages/quiz_analytics_posthog/README.md)).
+   nothing (see [posthog_analytics_client](../../packages/posthog_analytics_client/README.md)).
 4. Upload `build/ios/ipa/*.ipa` with Apple's Transporter app, or open the
    archive in Xcode → Organizer → Distribute App.
 

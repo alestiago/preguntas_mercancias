@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
+import 'package:analytics_repository/analytics_repository.dart'
+    show AnalyticsScreen;
 import 'package:quiz_app/src/history/exam_result_settings_page.dart';
 import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';

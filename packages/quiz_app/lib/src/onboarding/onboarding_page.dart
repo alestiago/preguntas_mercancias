@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
+import 'package:analytics_repository/analytics_repository.dart'
+    show AnalyticsScreen;
 
 import '../app/quiz_app_configuration.dart';
 import '../settings/bloc/settings_bloc.dart';

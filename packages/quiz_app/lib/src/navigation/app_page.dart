@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:quiz_analytics/quiz_analytics.dart';
+import 'package:analytics_repository/analytics_repository.dart';
 
 /// A page that `AppNavigator` opens, and the screen that analytics counts
 /// when it shows.

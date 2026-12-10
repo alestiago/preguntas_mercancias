@@ -1,5 +1,5 @@
-name: quiz_analytics_posthog
-description: Sends the apps' analytics events to PostHog, anonymously.
+name: posthog_analytics_client
+description: Sends analytics calls to PostHog, anonymously; the AnalyticsClient of the apps (ADR 0011).
 version: 0.1.0
 publish_to: none
 
@@ -12,8 +12,8 @@ dependencies:
   flutter:
     sdk: flutter
   posthog_flutter: ^6.4.0
-  quiz_analytics:
-    path: ../quiz_analytics
+  analytics_repository:
+    path: ../repositories/analytics_repository
 
 dev_dependencies:
   flutter_lints: ^6.0.0

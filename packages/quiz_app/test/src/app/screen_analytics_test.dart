@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quiz_analytics/quiz_analytics.dart';
+import 'package:analytics_repository/analytics_repository.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
 
 void main() {
-  late FakeAnalytics analytics;
+  late FakeAnalyticsClient client;
 
-  setUp(() => analytics = FakeAnalytics());
+  setUp(() => client = FakeAnalyticsClient());
 
   Future<void> pumpApp(WidgetTester tester, {bool onboarded = true}) {
     return tester.pumpApp(
@@ -15,14 +15,14 @@ void main() {
       settingsRepository: FakeSettingsRepository.closedAfterTest(
         onboardingCompleted: onboarded,
       ),
-      analytics: analytics,
+      analyticsRepository: enabledTestAnalytics(client),
     );
   }
 
   testWidgets('counts home when the app opens', (tester) async {
     await pumpApp(tester);
 
-    expect(analytics.screens, [AnalyticsScreen.home]);
+    expect(client.screens, [AnalyticsScreen.home.id]);
   });
 
   testWidgets('counts each page opened, and home on coming back', (
@@ -36,12 +36,12 @@ void main() {
     await robot.back();
     await robot.back();
 
-    expect(analytics.screens, [
-      AnalyticsScreen.home,
-      AnalyticsScreen.settings,
-      AnalyticsScreen.examPresets,
-      AnalyticsScreen.settings,
-      AnalyticsScreen.home,
+    expect(client.screens, [
+      AnalyticsScreen.home.id,
+      AnalyticsScreen.settings.id,
+      AnalyticsScreen.examPresets.id,
+      AnalyticsScreen.settings.id,
+      AnalyticsScreen.home.id,
     ]);
   });
 
@@ -50,9 +50,9 @@ void main() {
 
     await QuizAppRobot(tester).finishOnboarding();
 
-    expect(analytics.screens, [
-      AnalyticsScreen.onboarding,
-      AnalyticsScreen.home,
+    expect(client.screens, [
+      AnalyticsScreen.onboarding.id,
+      AnalyticsScreen.home.id,
     ]);
   });
 }

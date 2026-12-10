@@ -1,4 +1,4 @@
-import 'package:quiz_analytics/quiz_analytics.dart';
+import 'package:analytics_repository/analytics_repository.dart';
 import 'package:test/test.dart';
 
 void main() {
