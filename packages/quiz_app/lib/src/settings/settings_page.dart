@@ -1,11 +1,12 @@
-import 'package:dart_kit/dart_kit.dart';
+import '../glossary/cubit/glossary_terms_cubit.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
-import 'package:quiz_questions/quiz_questions.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:ui_kit/ui_kit.dart';
 import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
@@ -22,6 +23,34 @@ import '../navigation/app_page.dart';
 const appVersion = '1.0.0+1';
 
 class SettingsPage extends StatelessWidget implements AppPage {
+  /// Finds the answer-shuffle switch in tests.
+  @visibleForTesting
+  static const shuffleAnswersSwitchKey = ValueKey('shuffle-answers-switch');
+
+  /// Finds the tile that resets the progress in tests.
+  static const resetProgressTileKey = ValueKey('reset-progress-tile');
+
+  /// Finds the glossary section in tests.
+  @visibleForTesting
+  static const glossarySectionKey = ValueKey('glossary-section');
+
+  /// Finds the tile that opens the glossary in tests.
+  static const glossaryTileKey = ValueKey('glossary-tile');
+
+  /// Finds the tile that opens the simulacro presets in tests.
+  static const examPresetsTileKey = ValueKey('exam-presets-tile');
+
+  /// Finds the tile that shows the onboarding again in tests.
+  static const replayOnboardingTileKey = ValueKey('replay-onboarding-tile');
+
+  /// Finds the tile that opens the question credits in tests.
+  static const questionCreditsTileKey = ValueKey('question-credits-tile');
+
+  /// Finds the button that confirms resetting the progress in tests.
+  static const confirmResetProgressButtonKey = ValueKey(
+    'confirm-reset-progress-button',
+  );
+
   const SettingsPage({super.key, this.showDeveloperOptions = kDebugMode});
 
   /// Shows tools for developers, such as replaying onboarding. Defaults to
@@ -35,7 +64,8 @@ class SettingsPage extends StatelessWidget implements AppPage {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => ProgressResetCubit(
-        questionProgressStore: context.read<QuestionProgressStore>(),
+        studyProgressRepository: context.read<StudyProgressRepository>(),
+        examRepository: context.read<ExamRepository>(),
       ),
       child: _SettingsView(showDeveloperOptions: showDeveloperOptions),
     );
@@ -55,7 +85,7 @@ class _SettingsView extends StatelessWidget {
         .read<QuizAppConfiguration>()
         .questionCredits
         ?.call(context);
-    final glossary = context.read<WatchedValue<Glossary>>().value;
+    final glossary = context.read<GlossaryTermsCubit>().state;
 
     return BlocConsumer<ProgressResetCubit, ActionStatus>(
       listener: (context, status) {
@@ -90,7 +120,7 @@ class _SettingsView extends StatelessWidget {
                                   .add(AnswerShuffleToggled(enabled))
                             : null;
                         return AppListRow(
-                          key: const ValueKey('shuffle-answers-switch'),
+                          key: SettingsPage.shuffleAnswersSwitchKey,
                           title: Text(l10n.shuffleAnswersTitle),
                           subtitle: Text(l10n.shuffleAnswersSubtitle),
                           trailing: AppSwitch(
@@ -105,7 +135,7 @@ class _SettingsView extends StatelessWidget {
                       },
                     ),
                     AppListRow(
-                      key: const ValueKey('reset-progress-tile'),
+                      key: SettingsPage.resetProgressTileKey,
                       title: Text(
                         l10n.resetProgress,
                         style: TextStyle(color: colors.incorrect),
@@ -133,11 +163,11 @@ class _SettingsView extends StatelessWidget {
                 // catalog before settings can open.
                 if (glossary.terms case final terms when terms.isNotEmpty)
                   _SettingsSection(
-                    key: const ValueKey('glossary-section'),
+                    key: SettingsPage.glossarySectionKey,
                     title: Text(l10n.glossarySectionTitle),
                     children: [
                       AppListRow(
-                        key: const ValueKey('glossary-tile'),
+                        key: SettingsPage.glossaryTileKey,
                         title: Text(l10n.glossaryTermsTitle),
                         subtitle: Text(
                           l10n.glossaryTermsSubtitle(terms.length),
@@ -154,7 +184,7 @@ class _SettingsView extends StatelessWidget {
                   title: Text(l10n.simulacroSectionTitle),
                   children: [
                     AppListRow(
-                      key: const ValueKey('exam-presets-tile'),
+                      key: SettingsPage.examPresetsTileKey,
                       title: Text(l10n.examPresetsTitle),
                       subtitle: Text(l10n.examPresetsSubtitle),
                       onTap: () => AppNavigator.push<void>(
@@ -170,7 +200,7 @@ class _SettingsView extends StatelessWidget {
                     title: Text(l10n.developerOptionsTitle),
                     children: [
                       AppListRow(
-                        key: const ValueKey('replay-onboarding-tile'),
+                        key: SettingsPage.replayOnboardingTileKey,
                         title: Text(l10n.replayOnboarding),
                         subtitle: Text(l10n.replayOnboardingSubtitle),
                         // Settings' context pops the top route: onboarding.
@@ -200,7 +230,7 @@ class _SettingsView extends StatelessWidget {
                     ),
                     if (questionCredits case final credits?)
                       AppListRow(
-                        key: const ValueKey('question-credits-tile'),
+                        key: SettingsPage.questionCreditsTileKey,
                         title: Text(l10n.questionCredits),
                         onTap: () => AppNavigator.push<void>(
                           context,
@@ -226,7 +256,7 @@ class _SettingsView extends StatelessWidget {
       cancelLabel: Text(l10n.cancel),
       confirmLabel: Text(
         l10n.resetProgress,
-        key: const ValueKey('confirm-reset-progress-button'),
+        key: SettingsPage.confirmResetProgressButtonKey,
       ),
     );
 

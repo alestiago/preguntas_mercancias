@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
@@ -39,59 +39,70 @@ class PendingExamAttemptSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => PendingExamAttemptCubit(
-        questionProgressStore: context.read<QuestionProgressStore>(),
-      ),
-      child: BlocBuilder<PendingExamAttemptCubit, ExamAttemptRecord?>(
-        builder: (context, attempt) {
-          if (attempt == null) {
-            return const SizedBox.shrink();
-          }
-          final title = this.title;
-          return Padding(
-            padding: padding,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (title != null)
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(
-                      start: 4,
-                      bottom: 8,
-                    ),
-                    child: Semantics(
-                      header: true,
-                      child: DefaultTextStyle.merge(
-                        style: UiKitTheme.of(context).typography.label.copyWith(
-                          color: UiKitTheme.of(context).colors.onSurfaceMuted,
-                        ),
-                        child: title,
+    return BlocBuilder<PendingExamAttemptCubit, ExamAttemptRecord?>(
+      builder: (context, attempt) {
+        if (attempt == null) {
+          return const SizedBox.shrink();
+        }
+        final title = this.title;
+        return Padding(
+          padding: padding,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (title != null)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                    start: 4,
+                    bottom: 8,
+                  ),
+                  child: Semantics(
+                    header: true,
+                    child: DefaultTextStyle.merge(
+                      style: UiKitTheme.of(context).typography.label.copyWith(
+                        color: UiKitTheme.of(context).colors.onSurfaceMuted,
                       ),
+                      child: title,
                     ),
                   ),
-                PendingExamAttemptCard(
-                  attempt: attempt,
-                  onResume: () => resumeExamAttempt(
-                    context,
-                    catalog: catalog,
-                    attempt: attempt,
-                    replace: replacesRoute,
-                    summaryReturnDestination: summaryReturnDestination,
-                  ),
-                  onDiscard: () => confirmDiscardExamAttempt(context, attempt),
                 ),
-              ],
-            ),
-          );
-        },
-      ),
+              PendingExamAttemptCard(
+                attempt: attempt,
+                onResume: () => resumeExamAttempt(
+                  context,
+                  catalog: catalog,
+                  attempt: attempt,
+                  replace: replacesRoute,
+                  summaryReturnDestination: summaryReturnDestination,
+                ),
+                onDiscard: () => confirmDiscardExamAttempt(context, attempt),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
 
 /// A simulacro in progress: what it is, how far it got and its time.
 class PendingExamAttemptCard extends StatelessWidget {
+  /// Finds the button that confirms discarding the simulacro in progress in tests.
+  static const confirmDiscardButtonKey = ValueKey(
+    'confirm-discard-pending-simulacro-button',
+  );
+
+  /// Finds the button that confirms replacing the simulacro in progress in tests.
+  static const confirmReplaceButtonKey = ValueKey(
+    'confirm-replace-pending-simulacro-button',
+  );
+
+  /// Finds the button that discards the simulacro in progress in tests.
+  static const discardButtonKey = ValueKey('pending-simulacro-discard-button');
+
+  /// Finds the button that continues the simulacro in progress in tests.
+  static const resumeButtonKey = ValueKey('pending-simulacro-resume-button');
+
   const PendingExamAttemptCard({
     super.key,
     required this.attempt,
@@ -182,7 +193,7 @@ class PendingExamAttemptCard extends StatelessWidget {
           Row(
             children: [
               AppButton(
-                key: const ValueKey('pending-simulacro-discard-button'),
+                key: PendingExamAttemptCard.discardButtonKey,
                 kind: AppButtonKind.quiet,
                 onPressed: onDiscard,
                 child: Text(l10n.pendingSimulacroDiscard),
@@ -190,7 +201,7 @@ class PendingExamAttemptCard extends StatelessWidget {
               const SizedBox(width: AppSpacing.space8),
               Expanded(
                 child: AppButton(
-                  key: const ValueKey('pending-simulacro-resume-button'),
+                  key: PendingExamAttemptCard.resumeButtonKey,
                   onPressed: onResume,
                   style: const AppButtonStyle(height: 44),
                   child: Text(l10n.pendingSimulacroResume),

@@ -8,19 +8,21 @@ import 'package:quiz_app/src/home/bloc/home_bloc.dart';
 import 'package:quiz_app/src/practice/launch/practice_launch.dart';
 import 'package:quiz_app/src/practice/session/practice_session_configuration.dart';
 import 'package:quiz_app/src/practice/session/session_question_source.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:question_bank_repository/question_bank_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
+import 'package:quiz_search/quiz_search.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 void main() {
   final [first, second, _] = QuizAppFixtures.homeQuestions();
 
   group('HomeBloc', () {
-    late FakeQuestionProgressStore progressStore;
+    late FakeStudyProgressRepository progressStore;
 
     setUp(() {
-      progressStore = FakeQuestionProgressStore.closedAfterTest();
+      progressStore = FakeStudyProgressRepository.closedAfterTest();
     });
 
     blocTest<HomeBloc, HomeState>(
@@ -31,10 +33,10 @@ void main() {
           QuizAppFixtures.answerRecord(second, correct: false),
         );
       },
-      build: () => HomeBloc(
+      build: () => _homeBloc(
         loadQuestionCatalog: () async =>
             QuestionCatalog(QuizAppFixtures.homeQuestions()),
-        questionProgressStore: progressStore,
+        studyProgressRepository: progressStore,
       ),
       act: (bloc) => bloc.add(const HomeStarted()),
       expect: () => [
@@ -67,12 +69,12 @@ void main() {
 
     test('refreshes progress without reloading questions', () async {
       var loadCount = 0;
-      final bloc = HomeBloc(
+      final bloc = _homeBloc(
         loadQuestionCatalog: () async {
           loadCount += 1;
           return QuestionCatalog(QuizAppFixtures.homeQuestions());
         },
-        questionProgressStore: progressStore,
+        studyProgressRepository: progressStore,
       );
       addTearDown(bloc.close);
 
@@ -130,10 +132,10 @@ void main() {
           correctOption: QuestionOption.b,
         ),
       );
-      final bloc = HomeBloc(
+      final bloc = _homeBloc(
         loadQuestionCatalog: () async =>
             QuestionCatalog(QuizAppFixtures.homeQuestions()),
-        questionProgressStore: progressStore,
+        studyProgressRepository: progressStore,
       );
       addTearDown(bloc.close);
 
@@ -194,10 +196,10 @@ void main() {
     });
 
     test('updates when progress changes without a manual refresh', () async {
-      final bloc = HomeBloc(
+      final bloc = _homeBloc(
         loadQuestionCatalog: () async =>
             QuestionCatalog(QuizAppFixtures.homeQuestions()),
-        questionProgressStore: progressStore,
+        studyProgressRepository: progressStore,
       );
       addTearDown(bloc.close);
 
@@ -225,10 +227,10 @@ void main() {
           QuizAppFixtures.answerRecord(first, correct: false),
         );
       },
-      build: () => HomeBloc(
+      build: () => _homeBloc(
         loadQuestionCatalog: () async =>
             QuestionCatalog(QuizAppFixtures.homeQuestions()),
-        questionProgressStore: progressStore,
+        studyProgressRepository: progressStore,
       ),
       act: (bloc) => bloc.add(const HomeStarted()),
       expect: () => [
@@ -254,52 +256,41 @@ void main() {
       ],
     );
 
-    test('keeps the latest result when reads finish out of order', () async {
+    test('a retry while the bank loads shares that load', () async {
       final pendingLoads = <Completer<QuestionCatalog>>[];
-      final bloc = HomeBloc(
+      final bloc = _homeBloc(
         loadQuestionCatalog: () {
           final completer = Completer<QuestionCatalog>();
           pendingLoads.add(completer);
           return completer.future;
         },
-        questionProgressStore: progressStore,
+        studyProgressRepository: progressStore,
       );
       addTearDown(bloc.close);
 
       bloc.add(const HomeStarted());
       await waitUntil(() => pendingLoads.length == 1);
       bloc.add(const HomeRetried());
-      await waitUntil(() => pendingLoads.length == 2);
-
-      final latestLoadedFuture = _waitForLoaded(
+      await pumpEventQueue();
+      final loaded = _waitForLoaded(
         bloc,
-        (state) => state.questions.length == 1,
+        (state) => state.questions.isNotEmpty,
       );
-      pendingLoads[1].complete(
-        QuestionCatalog([QuizAppFixtures.homeQuestions().last]),
-      );
-      final latestLoaded = await latestLoadedFuture;
-
-      pendingLoads[0].complete(
+      pendingLoads.single.complete(
         QuestionCatalog(QuizAppFixtures.homeQuestions()),
       );
-      await Future<void>.delayed(Duration.zero);
 
-      expect(latestLoaded.questions.single.prompt, 'Tercera pregunta');
-      expect(bloc.state.valueOrNull!.questions, hasLength(1));
-      expect(
-        bloc.state.valueOrNull!.questions.single.prompt,
-        'Tercera pregunta',
-      );
+      expect((await loaded).questions, hasLength(3));
+      expect(pendingLoads, hasLength(1));
     });
 
     test('initializes progress from the watch stream only', () async {
       final watchOnlyStore = _WatchOnlyQuestionProgressStore();
       addTearDown(watchOnlyStore.close);
-      final bloc = HomeBloc(
+      final bloc = _homeBloc(
         loadQuestionCatalog: () async =>
             QuestionCatalog(QuizAppFixtures.homeQuestions()),
-        questionProgressStore: watchOnlyStore,
+        studyProgressRepository: watchOnlyStore,
       );
       addTearDown(bloc.close);
 
@@ -311,10 +302,10 @@ void main() {
     });
 
     test('surfaces progress observation errors', () async {
-      final bloc = HomeBloc(
+      final bloc = _homeBloc(
         loadQuestionCatalog: () async =>
             QuestionCatalog(QuizAppFixtures.homeQuestions()),
-        questionProgressStore: progressStore,
+        studyProgressRepository: progressStore,
       );
       addTearDown(bloc.close);
       final loadedFuture = _waitForLoaded(bloc);
@@ -332,10 +323,10 @@ void main() {
     });
 
     test('cancels progress observation when closed', () async {
-      final bloc = HomeBloc(
+      final bloc = _homeBloc(
         loadQuestionCatalog: () async =>
             QuestionCatalog(QuizAppFixtures.homeQuestions()),
-        questionProgressStore: progressStore,
+        studyProgressRepository: progressStore,
       );
       final loadedFuture = _waitForLoaded(bloc);
       bloc.add(const HomeStarted());
@@ -346,6 +337,66 @@ void main() {
       await Future<void>.delayed(Duration.zero);
 
       expect(bloc.state, AsyncData(loaded));
+    });
+  });
+
+  group('indexing for search', () {
+    test('starts once the bank loads, in the background', () async {
+      final questionSearch = FakeQuestionSearch.closedAfterTest();
+      final glossarySearch = FakeGlossarySearch.closedAfterTest();
+      final bloc = _homeBloc(
+        loadQuestionCatalog: () async =>
+            QuestionCatalog(QuizAppFixtures.homeQuestions()),
+        loadGlossary: () async => QuizAppFixtures.glossary(),
+        studyProgressRepository: FakeStudyProgressRepository.closedAfterTest(),
+        questionSearch: questionSearch,
+        glossarySearch: glossarySearch,
+      );
+      addTearDown(bloc.close);
+      expect(questionSearch.ensureIndexedCallCount, 0);
+
+      bloc.add(const HomeStarted());
+      await bloc.stream.firstWhere((state) => state is AsyncData);
+
+      expect(questionSearch.ensureIndexedCallCount, 1);
+      expect(glossarySearch.ensureIndexedCallCount, 1);
+    });
+
+    test('skips an empty glossary', () async {
+      final glossarySearch = FakeGlossarySearch.closedAfterTest();
+      final bloc = _homeBloc(
+        loadQuestionCatalog: () async =>
+            QuestionCatalog(QuizAppFixtures.homeQuestions()),
+        studyProgressRepository: FakeStudyProgressRepository.closedAfterTest(),
+        glossarySearch: glossarySearch,
+      );
+      addTearDown(bloc.close);
+
+      bloc.add(const HomeStarted());
+      await bloc.stream.firstWhere((state) => state is AsyncData);
+
+      expect(glossarySearch.ensureIndexedCallCount, 0);
+    });
+
+    test('a failed indexing does not fail home', () async {
+      final questionSearch = FakeQuestionSearch.closedAfterTest()
+        ..indexError = StateError('Index failed.');
+      final bloc = _homeBloc(
+        loadQuestionCatalog: () async =>
+            QuestionCatalog(QuizAppFixtures.homeQuestions()),
+        studyProgressRepository: FakeStudyProgressRepository.closedAfterTest(),
+        questionSearch: questionSearch,
+      );
+      addTearDown(bloc.close);
+
+      bloc.add(const HomeStarted());
+      final loaded = await bloc.stream.firstWhere(
+        (state) => state is! AsyncLoading,
+      );
+      await pumpEventQueue();
+
+      expect(loaded, isA<AsyncData<HomeData>>());
+      expect(bloc.state, isA<AsyncData<HomeData>>());
     });
   });
 }
@@ -371,9 +422,34 @@ Future<HomeData> _waitForLoaded(
   return state.valueOrNull!;
 }
 
-final class _WatchOnlyQuestionProgressStore extends FakeQuestionProgressStore {
+final class _WatchOnlyQuestionProgressStore
+    extends FakeStudyProgressRepository {
   @override
   Future<QuestionProgressSnapshot> loadSnapshot() {
     throw StateError('HomeBloc must initialize from watchSnapshot().');
   }
+}
+
+/// A [HomeBloc] over a bank that loads with [loadQuestionCatalog], and fake
+/// searches closed after the test.
+HomeBloc _homeBloc({
+  required Future<QuestionCatalog> Function() loadQuestionCatalog,
+  required StudyProgressRepository studyProgressRepository,
+  Future<Glossary> Function()? loadGlossary,
+  QuestionSearch? questionSearch,
+  GlossarySearch? glossarySearch,
+}) {
+  final bank = QuestionBankRepository(
+    loadCatalog: loadQuestionCatalog,
+    loadGlossary: loadGlossary ?? () async => Glossary.empty,
+  );
+  addTearDown(bank.close);
+  return HomeBloc(
+    questionBank: bank,
+    studyProgressRepository: studyProgressRepository,
+    searchRepository: testSearchRepository(
+      questions: questionSearch,
+      glossary: glossarySearch,
+    ),
+  );
 }

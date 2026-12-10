@@ -1,8 +1,9 @@
 import 'package:flutter/widgets.dart';
 import 'package:quiz_app/quiz_app.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 part 'exam_attempt_fixtures.dart';
 part 'exam_result_fixtures.dart';

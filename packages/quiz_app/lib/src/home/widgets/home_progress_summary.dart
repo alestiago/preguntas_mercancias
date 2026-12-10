@@ -10,6 +10,31 @@ import '../bloc/home_bloc.dart';
 ///
 /// On wide screens the progress and the ways to practice sit side by side.
 class HomeProgressSummary extends StatelessWidget {
+  /// Finds the count of mastered questions in tests.
+  @visibleForTesting
+  static const correctStatKey = ValueKey('home-correct-stat');
+
+  /// Finds the progress bar in tests.
+  @visibleForTesting
+  static const progressBarKey = ValueKey('home-progress-bar');
+
+  /// Finds the action that reviews the mistakes in tests.
+  static const incorrectStatKey = ValueKey('home-incorrect-stat');
+
+  /// Finds the action that practices the pending questions in tests.
+  static const unansweredStatKey = ValueKey('home-unanswered-stat');
+
+  /// Finds the count of pending questions in tests.
+  @visibleForTesting
+  static const unansweredCountKey = ValueKey('home-unanswered-count');
+
+  /// Finds the action that opens the simulacro setup in tests.
+  static const startSimulacroButtonKey = ValueKey('start-simulacro-button');
+
+  /// Finds the question count of a simulacro in tests.
+  @visibleForTesting
+  static const simulacroCountKey = ValueKey('home-simulacro-count');
+
   const HomeProgressSummary({
     super.key,
     required this.state,
@@ -80,7 +105,7 @@ class _Progress extends StatelessWidget {
           children: [
             Expanded(
               child: MergeSemantics(
-                key: const ValueKey('home-correct-stat'),
+                key: HomeProgressSummary.correctStatKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -125,7 +150,7 @@ class _Progress extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.space20),
         AppProgressBar(
-          key: const ValueKey('home-progress-bar'),
+          key: HomeProgressSummary.progressBarKey,
           total: state.totalQuestionCount,
           segments: [
             AppProgressSegment(
@@ -218,7 +243,7 @@ class _PracticeActions extends StatelessWidget {
       dividerIndent: 52,
       children: [
         _ActionRow(
-          key: const ValueKey('home-incorrect-stat'),
+          key: HomeProgressSummary.incorrectStatKey,
           icon: Icons.replay,
           iconColor: colors.review,
           title: l10n.questionsToReview,
@@ -229,8 +254,8 @@ class _PracticeActions extends StatelessWidget {
               : null,
         ),
         _ActionRow(
-          key: const ValueKey('home-unanswered-stat'),
-          countKey: const ValueKey('home-unanswered-count'),
+          key: HomeProgressSummary.unansweredStatKey,
+          countKey: HomeProgressSummary.unansweredCountKey,
           icon: Icons.add,
           iconColor: colors.onSurface,
           title: l10n.pendingQuestions,
@@ -241,8 +266,8 @@ class _PracticeActions extends StatelessWidget {
               : null,
         ),
         _ActionRow(
-          key: const ValueKey('start-simulacro-button'),
-          countKey: const ValueKey('home-simulacro-count'),
+          key: HomeProgressSummary.startSimulacroButtonKey,
+          countKey: HomeProgressSummary.simulacroCountKey,
           icon: Icons.timer_outlined,
           iconColor: colors.accent,
           title: l10n.startSimulacro,

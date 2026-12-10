@@ -1,0 +1,19 @@
+name: question_bank_repository
+description: The content of one question bank, its questions and glossary, loaded once (ADR 0011).
+version: 0.1.0
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  dart_kit:
+    path: ../../dart_kit
+  quiz_questions:
+    path: ../../quiz_questions
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  test: ^1.31.1

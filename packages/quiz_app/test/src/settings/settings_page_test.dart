@@ -3,38 +3,41 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_app/testing.dart';
 
 void main() {
   testWidgets(
     'shows shuffle under its header, version in about, and resets progress',
     (tester) async {
       final [first, second] = QuizAppFixtures.questions();
-      final progressStore = FakeQuestionProgressStore.closedAfterTest();
-      final settingsStore = FakeSettingsStore.closedAfterTest(
+      final progressStore = FakeExamRepository.closedAfterTest();
+      final studyProgress = FakeStudyProgressRepository.closedAfterTest();
+      final settingsRepository = FakeSettingsRepository.closedAfterTest(
         onboardingCompleted: true,
       );
-      await progressStore.recordAnswer(QuizAppFixtures.answerRecord(first));
-      await progressStore.recordAnswer(
+      await studyProgress.recordAnswer(QuizAppFixtures.answerRecord(first));
+      await studyProgress.recordAnswer(
         QuizAppFixtures.answerRecord(second, correct: false),
       );
 
       await tester.pumpApp(
         loadQuestions: (_) async => QuizAppFixtures.questions(),
-        questionProgressStore: progressStore,
-        settingsStore: settingsStore,
+        examRepository: progressStore,
+        studyProgressRepository: studyProgress,
+        settingsRepository: settingsRepository,
       );
 
-      expect(find.byKey(const ValueKey('settings-button')), findsOneWidget);
+      expect(find.byKey(HomeView.settingsButtonKey), findsOneWidget);
       expect(
         find.descendant(
-          of: find.byKey(const ValueKey('home-correct-stat')),
+          of: find.byKey(HomeProgressSummary.correctStatKey),
           matching: find.text('1'),
         ),
         findsOneWidget,
       );
       expect(
         find.descendant(
-          of: find.byKey(const ValueKey('home-incorrect-stat')),
+          of: find.byKey(HomeProgressSummary.incorrectStatKey),
           matching: find.text('1'),
         ),
         findsOneWidget,
@@ -50,13 +53,13 @@ void main() {
         find.text('Borra tus respuestas, estadísticas y simulacros.'),
         findsOneWidget,
       );
-      expect(find.byKey(const ValueKey('reset-progress-tile')), findsOneWidget);
+      expect(find.byKey(SettingsPage.resetProgressTileKey), findsOneWidget);
       expect(find.text('Versión'), findsOneWidget);
       expect(find.text('1.0.0+1'), findsOneWidget);
-      expect(find.byKey(const ValueKey('question-credits-tile')), findsNothing);
+      expect(find.byKey(SettingsPage.questionCreditsTileKey), findsNothing);
 
       final shuffleSwitchFinder = find.byKey(
-        const ValueKey('shuffle-answers-switch'),
+        SettingsPage.shuffleAnswersSwitchKey,
       );
       expect(shuffleSwitchFinder, findsOneWidget);
       expect(
@@ -85,7 +88,7 @@ void main() {
             .value,
         isFalse,
       );
-      expect(settingsStore.answerShuffleEnabled, isFalse);
+      expect(settingsRepository.answerShuffleEnabled, isFalse);
 
       await tester.tap(find.text('Aleatorización inteligente de respuestas'));
       await tester.pumpAndSettle();
@@ -101,7 +104,7 @@ void main() {
             .value,
         isTrue,
       );
-      expect(settingsStore.answerShuffleEnabled, isTrue);
+      expect(settingsRepository.answerShuffleEnabled, isTrue);
 
       await robot.requestProgressReset();
 
@@ -115,7 +118,7 @@ void main() {
       await robot.confirmProgressReset();
 
       expect(find.text('Progreso reiniciado'), findsOneWidget);
-      expect(progressStore.recordedAnswers, isEmpty);
+      expect(studyProgress.recordedAnswers, isEmpty);
 
       Navigator.of(tester.element(find.text('Ajustes'))).pop();
       await tester.pumpAndSettle();
@@ -123,21 +126,21 @@ void main() {
       expect(find.text('Tu progreso'), findsOneWidget);
       expect(
         find.descendant(
-          of: find.byKey(const ValueKey('home-correct-stat')),
+          of: find.byKey(HomeProgressSummary.correctStatKey),
           matching: find.text('0'),
         ),
         findsOneWidget,
       );
       expect(
         find.descendant(
-          of: find.byKey(const ValueKey('home-incorrect-stat')),
+          of: find.byKey(HomeProgressSummary.incorrectStatKey),
           matching: find.text('0'),
         ),
         findsOneWidget,
       );
       expect(
         find.descendant(
-          of: find.byKey(const ValueKey('home-unanswered-stat')),
+          of: find.byKey(HomeProgressSummary.unansweredStatKey),
           matching: find.text('2'),
         ),
         findsOneWidget,
@@ -152,7 +155,7 @@ void main() {
 
     await tester.pumpApp(
       loadQuestions: (_) async => QuizAppFixtures.questions(),
-      questionProgressStore: progressStore,
+      examRepository: progressStore,
     );
     final robot = QuizAppRobot(tester);
     await robot.openSettings();
@@ -164,7 +167,7 @@ void main() {
   });
 }
 
-final class _FailingClearProgressStore extends FakeQuestionProgressStore {
+final class _FailingClearProgressStore extends FakeExamRepository {
   _FailingClearProgressStore(this.error);
 
   final Object error;

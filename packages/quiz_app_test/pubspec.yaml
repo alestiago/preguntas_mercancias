@@ -11,6 +11,8 @@ environment:
 dependencies:
   dart_kit:
     path: ../dart_kit
+  exam_preset_repository:
+    path: ../repositories/exam_preset_repository
   flutter:
     sdk: flutter
   flutter_bloc: ^9.1.1
@@ -18,16 +20,24 @@ dependencies:
     sdk: flutter
   flutter_test_kit:
     path: ../flutter_test_kit
+  question_bank_repository:
+    path: ../repositories/question_bank_repository
   quiz_analytics:
     path: ../quiz_analytics
   quiz_app:
     path: ../quiz_app
-  quiz_persistence:
-    path: ../quiz_persistence
+  exam_repository:
+    path: ../repositories/exam_repository
   quiz_questions:
     path: ../quiz_questions
   quiz_search:
     path: ../quiz_search
+  search_repository:
+    path: ../repositories/search_repository
+  settings_repository:
+    path: ../repositories/settings_repository
+  study_progress_repository:
+    path: ../repositories/study_progress_repository
   ui_kit:
     path: ../ui_kit
 

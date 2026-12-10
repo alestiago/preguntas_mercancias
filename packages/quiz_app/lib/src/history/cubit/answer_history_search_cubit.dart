@@ -5,7 +5,7 @@ import 'package:dart_kit/dart_kit.dart';
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
 import 'package:quiz_questions/quiz_questions.dart';
-import 'package:quiz_search/quiz_search.dart';
+import 'package:search_repository/search_repository.dart';
 
 /// Where a search of the answer history is.
 enum AnswerHistorySearchStatus {
@@ -47,12 +47,12 @@ final class AnswerHistorySearchState extends Equatable {
 /// stay whole.
 final class AnswerHistorySearchCubit extends Cubit<AnswerHistorySearchState> {
   AnswerHistorySearchCubit({
-    required this._questionSearch,
+    required this._searchRepository,
     required this._catalog,
     this.typingPause = const Duration(milliseconds: 250),
   }) : super(AnswerHistorySearchState());
 
-  final QuestionSearch _questionSearch;
+  final SearchRepository _searchRepository;
   final QuestionCatalog _catalog;
 
   /// How long typing must pause before a search runs.
@@ -103,8 +103,8 @@ final class AnswerHistorySearchCubit extends Cubit<AnswerHistorySearchState> {
     final text = state.text;
     try {
       // Cheap when home already indexed the catalog.
-      await _questionSearch.ensureIndexed(_catalog);
-      final codes = await _questionSearch.findAllCodes(
+      final codes = await _searchRepository.findAllQuestionCodes(
+        _catalog,
         QuestionSearchQuery(text: text),
       );
       if (isClosed || !_searches.isCurrent(generation)) {

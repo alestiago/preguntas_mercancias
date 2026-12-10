@@ -4,9 +4,13 @@ See [README.md](README.md) and
 [plans/QUESTION_SEARCH_PLAN.md](../../plans/QUESTION_SEARCH_PLAN.md). Rules
 agents most often get wrong:
 
+- **A data client** (ADR 0011): features reach search through
+  `SearchRepository` (`packages/repositories/search_repository`), which owns
+  these indexes and indexes before every search. Only `quiz_app`'s `app/`
+  opens them (`DriftSearchIndexes`).
 - **Never user data here.** The index is rebuilt from the bundled questions
   and may be dropped at any time (ADR 0004). Progress, attempts and settings
-  belong in `quiz_persistence`.
+  belong in `quiz_database`.
 - **No migrations or schema dumps.** Don't add a `drift_schemas/` directory or
   list the index database in a `databases:` option: `tool/regen.sh` would
   start dumping its schema. On a schema change, drop and rebuild.
@@ -22,7 +26,7 @@ agents most often get wrong:
 - **Generated code**: `search_database.g.dart` comes from `tool/regen.sh`.
   Never edit it by hand.
 - **Open the database with `openDatabaseFile()`** from
-  `package:quiz_persistence/database_file.dart`, never with `driftDatabase()`
+  `package:quiz_database/database_file.dart`, never with `driftDatabase()`
   directly, so the web runtime stays shared.
 - **Never pass typed text to `MATCH` as is.** FTS5 treats `"`, `-`, `:`, `*`,
   `(` and `NEAR` as operators. Bind `query.fts5Match`

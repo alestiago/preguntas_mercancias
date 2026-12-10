@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_questions/quiz_questions.dart';
-import 'package:quiz_search/quiz_search.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
@@ -20,6 +19,21 @@ import '../bloc/question_search_bloc.dart';
 import '../widgets/question_search_result_tile.dart';
 
 class QuestionSearchView extends StatefulWidget {
+  /// Finds the search field in tests.
+  static const searchFieldKey = ValueKey('question-search-field');
+
+  /// Finds the button that empties the search in tests.
+  @visibleForTesting
+  static const clearButtonKey = ValueKey('question-search-clear-button');
+
+  /// Finds the button that starts a simulacro with the matches in tests.
+  static const simulacroButtonKey = ValueKey(
+    'question-search-simulacro-button',
+  );
+
+  /// Finds the list of results in tests.
+  static const resultsKey = ValueKey('question-search-results');
+
   const QuestionSearchView({super.key, required this.catalog});
 
   /// The questions searched, to start a simulacro of the matches.
@@ -55,7 +69,7 @@ class _QuestionSearchViewState extends State<QuestionSearchView> {
     return Scaffold(
       appBar: AppTopBar(
         title: TextField(
-          key: const ValueKey('question-search-field'),
+          key: QuestionSearchView.searchFieldKey,
           controller: _controller,
           focusNode: _focusNode,
           autofocus: true,
@@ -80,7 +94,7 @@ class _QuestionSearchViewState extends State<QuestionSearchView> {
             builder: (context, _) => _controller.text.isEmpty
                 ? const SizedBox.shrink()
                 : IconButton(
-                    key: const ValueKey('question-search-clear-button'),
+                    key: QuestionSearchView.clearButtonKey,
                     tooltip: l10n.questionSearchClear,
                     onPressed: _clear,
                     icon: const Icon(Icons.close),
@@ -214,7 +228,7 @@ class _QuestionSearchResults extends StatelessWidget {
                 child: Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: AppButton(
-                    key: const ValueKey('question-search-simulacro-button'),
+                    key: QuestionSearchView.simulacroButtonKey,
                     kind: AppButtonKind.quiet,
                     // The results are stale while a new search runs.
                     onPressed: state.status == QuestionSearchStatus.done
@@ -227,7 +241,7 @@ class _QuestionSearchResults extends StatelessWidget {
               ),
               Expanded(
                 child: ListView.separated(
-                  key: const ValueKey('question-search-results'),
+                  key: QuestionSearchView.resultsKey,
                   keyboardDismissBehavior:
                       ScrollViewKeyboardDismissBehavior.onDrag,
                   itemCount: matches.length + (state.hasMore ? 1 : 0),
@@ -290,9 +304,7 @@ class _QuestionSearchResults extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final List<String> codes;
     try {
-      codes = await context.read<QuestionSearch>().findAllCodes(
-        QuestionSearchQuery(text: state.text, sections: {?state.section}),
-      );
+      codes = await context.read<QuestionSearchBloc>().findAllMatchingCodes();
     } catch (_) {
       messenger.showSnackBar(
         SnackBar(content: Text(l10n.questionSearchFailure)),

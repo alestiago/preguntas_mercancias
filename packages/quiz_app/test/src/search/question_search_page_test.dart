@@ -4,6 +4,7 @@ import 'package:ui_kit/ui_kit.dart';
 import 'package:quiz_app/src/shared/widgets/highlighted_text_view.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_app/testing.dart';
 
 void main() {
   late FakeQuestionSearch search;
@@ -13,8 +14,8 @@ void main() {
   Future<QuizAppRobot> openSearch(WidgetTester tester) async {
     await tester.pumpApp(
       loadQuestions: (_) async => QuizAppFixtures.homeQuestions(),
-      questionProgressStore: FakeQuestionProgressStore.closedAfterTest(),
-      settingsStore: FakeSettingsStore.closedAfterTest(
+      examRepository: FakeExamRepository.closedAfterTest(),
+      settingsRepository: FakeSettingsRepository.closedAfterTest(
         answerShuffleEnabled: false,
         onboardingCompleted: true,
       ),
@@ -54,7 +55,7 @@ void main() {
     // The search is still there, with its text and results.
     expect(find.text('segunda'), findsOneWidget);
     expect(
-      find.byKey(const ValueKey('question-search-result-1A01002')),
+      find.byKey(QuestionSearchResultTile.resultKey('1A01002')),
       findsOneWidget,
     );
   });
@@ -92,7 +93,7 @@ void main() {
     final robot = await openSearch(tester);
     await robot.searchFor('pregunta');
     expect(
-      find.byKey(const ValueKey('question-search-result-1A01001')),
+      find.byKey(QuestionSearchResultTile.resultKey('1A01001')),
       findsOneWidget,
     );
 
@@ -107,15 +108,13 @@ void main() {
     final robot = await openSearch(tester);
     await robot.searchFor('segunda');
 
-    await tester.tap(
-      find.byKey(const ValueKey('question-search-clear-button')),
-    );
+    await tester.tap(find.byKey(QuestionSearchView.clearButtonKey));
     await tester.pumpAndSettle();
 
     expect(find.text('segunda'), findsNothing);
     expect(find.text('Segunda pregunta'), findsNothing);
     final field = tester.widget<TextField>(
-      find.byKey(const ValueKey('question-search-field')),
+      find.byKey(QuestionSearchView.searchFieldKey),
     );
     expect(field.focusNode!.hasFocus, isTrue);
     expect(

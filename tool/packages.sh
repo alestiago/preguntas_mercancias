@@ -116,7 +116,9 @@ pm_check_package_list() {
 #   - one product's packages may not use another product's;
 #   - generic packages (ui_kit, dart_kit, flutter_kit, *_test_kit) may not use
 #     any package of this repository, except that ui_kit may build on the
-#     utility kits (see pm_is_allowed_generic_dependency).
+#     utility kits (see pm_is_allowed_generic_dependency);
+#   - only repositories use the quiz database client, and the composition
+#     root that opens it for them (see pm_may_use_database).
 # Imports need no check of their own: the depend_on_referenced_packages lint
 # rejects an import that pubspec.yaml does not declare.
 pm_check_boundaries() {
@@ -132,6 +134,11 @@ pm_check_boundaries() {
         failed=1
         continue
       fi
+      if [[ "${dependency##*/}" == quiz_database ]] &&
+        ! pm_may_use_database "$package"; then
+        echo "$package must not depend on quiz_database: only repositories do (see ADR 0011)." >&2
+        failed=1
+      fi
       dependency_product="$(pm_product_of "${dependency##*/}")"
       if [[ -n "$dependency_product" && "$dependency_product" != "$product" ]]; then
         echo "$package must not depend on $dependency (see ADR 0005)." >&2
@@ -139,6 +146,31 @@ pm_check_boundaries() {
       fi
     done
   done
+  return "$failed"
+}
+
+# Whether a package may depend on quiz_database, the data client of the
+# user's data: the repositories, quiz_search, which only opens its own file
+# with openDatabaseFile(), and quiz_app, whose composition root opens the
+# database for them (ADR 0011). In quiz_app only lib/src/app/ may import it
+# (see pm_check_database_imports).
+pm_may_use_database() {
+  case "$1" in
+    packages/repositories/* | packages/quiz_search | packages/quiz_app) return 0 ;;
+  esac
+  return 1
+}
+
+# Fails when a file of quiz_app outside its composition root imports the quiz
+# database: features reach the user's data through repositories (ADR 0011).
+pm_check_database_imports() {
+  local root file failed=0
+  root="$(pm_root)"
+  while IFS= read -r file; do
+    [[ -n "$file" ]] || continue
+    echo "$file must not import quiz_database: only lib/src/app/ opens it (see ADR 0011)." >&2
+    failed=1
+  done < <(cd "$root" && grep -rl "package:quiz_database/" packages/quiz_app/lib packages/quiz_app/test 2>/dev/null | grep -v '^packages/quiz_app/lib/src/app/')
   return "$failed"
 }
 

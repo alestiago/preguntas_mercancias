@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 import 'bloc/practice_bloc.dart';
 import 'launch/practice_launch.dart';
@@ -50,7 +51,8 @@ class _PracticePageState extends State<PracticePage> {
     return BlocProvider(
       create: (_) => PracticeBloc(
         launch: widget.launch,
-        questionProgressStore: context.read<QuestionProgressStore>(),
+        studyProgressRepository: context.read<StudyProgressRepository>(),
+        examRepository: context.read<ExamRepository>(),
         sessionClock: _sessionClock,
       )..add(const PracticeStarted()),
       child: PracticeView(

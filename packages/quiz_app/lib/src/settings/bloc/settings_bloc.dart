@@ -2,13 +2,14 @@ import 'package:bloc/bloc.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:settings_repository/settings_repository.dart';
 
 part 'settings_event.dart';
 part 'settings_state.dart';
 
 final class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
-  SettingsBloc({required this.settingsStore}) : super(const SettingsLoading()) {
+  SettingsBloc({required this.settingsRepository})
+    : super(const SettingsLoading()) {
     on<AnswerShuffleToggled>(
       _onAnswerShuffleToggled,
       transformer: sequential(),
@@ -19,7 +20,7 @@ final class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     add(const _SettingsObservationRequested());
   }
 
-  final SettingsStore settingsStore;
+  final SettingsRepository settingsRepository;
 
   /// Read once at startup, then only changed by [OnboardingCompleted].
   bool _onboardingCompleted = true;
@@ -28,7 +29,7 @@ final class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     AnswerShuffleToggled event,
     Emitter<SettingsState> emit,
   ) {
-    return settingsStore.setAnswerShuffleEnabled(event.enabled);
+    return settingsRepository.setAnswerShuffleEnabled(event.enabled);
   }
 
   /// Emits the completed state before persisting it, so the app moves on even
@@ -45,7 +46,7 @@ final class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     }
 
     try {
-      await settingsStore.setOnboardingCompleted(true);
+      await settingsRepository.setOnboardingCompleted(true);
     } on Object catch (error, stackTrace) {
       addError(error, stackTrace);
     }
@@ -56,7 +57,7 @@ final class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     Emitter<SettingsState> emit,
   ) async {
     try {
-      _onboardingCompleted = await settingsStore.loadOnboardingCompleted();
+      _onboardingCompleted = await settingsRepository.loadOnboardingCompleted();
     } on Object catch (error, stackTrace) {
       // Never block the app on a preferences error: treat it as completed.
       addError(error, stackTrace);
@@ -64,7 +65,7 @@ final class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     }
 
     return emit.forEach<bool>(
-      settingsStore.watchAnswerShuffleEnabled(),
+      settingsRepository.watchAnswerShuffleEnabled(),
       onData: _stateForAnswerShuffle,
       onError: (error, stackTrace) {
         addError(error, stackTrace);

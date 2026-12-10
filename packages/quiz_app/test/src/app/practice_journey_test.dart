@@ -8,16 +8,16 @@ import 'package:quiz_app/testing.dart';
 
 void main() {
   testWidgets('answers questions and updates home progress', (tester) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
 
     await tester.pumpApp(
       loadQuestions: (_) async => QuizAppFixtures.questions(),
-      questionProgressStore: progressStore,
+      examRepository: progressStore,
     );
 
     expect(find.text('Tu progreso'), findsOneWidget);
     expect(find.text('correctas de 2'), findsOneWidget);
-    expect(find.byKey(const ValueKey('home-unanswered-count')), findsOneWidget);
+    expect(find.byKey(HomeProgressSummary.unansweredCountKey), findsOneWidget);
     expect(find.byKey(const ValueKey('start-practice-button')), findsNothing);
 
     final robot = QuizAppRobot(tester);
@@ -47,7 +47,7 @@ void main() {
     // The section choice counts the answer at once.
     expect(
       find.descendant(
-        of: find.byKey(const ValueKey('section-selection-all')),
+        of: find.byKey(SectionSelectionView.rowKey(null)),
         matching: find.text('1'),
       ),
       findsOneWidget,
@@ -57,14 +57,14 @@ void main() {
     expect(find.text('Tu progreso'), findsOneWidget);
     expect(
       find.descendant(
-        of: find.byKey(const ValueKey('home-incorrect-stat')),
+        of: find.byKey(HomeProgressSummary.incorrectStatKey),
         matching: find.text('1'),
       ),
       findsOneWidget,
     );
     expect(
       find.descendant(
-        of: find.byKey(const ValueKey('home-unanswered-stat')),
+        of: find.byKey(HomeProgressSummary.unansweredStatKey),
         matching: find.text('1'),
       ),
       findsOneWidget,
@@ -89,7 +89,7 @@ void main() {
     // A finished session goes back to the section choice, with nothing left.
     expect(
       find.descendant(
-        of: find.byKey(const ValueKey('section-selection-all')),
+        of: find.byKey(SectionSelectionView.rowKey(null)),
         matching: find.text('0'),
       ),
       findsOneWidget,
@@ -99,21 +99,21 @@ void main() {
     expect(find.text('Tu progreso'), findsOneWidget);
     expect(
       find.descendant(
-        of: find.byKey(const ValueKey('home-correct-stat')),
+        of: find.byKey(HomeProgressSummary.correctStatKey),
         matching: find.text('1'),
       ),
       findsOneWidget,
     );
     expect(
       find.descendant(
-        of: find.byKey(const ValueKey('home-incorrect-stat')),
+        of: find.byKey(HomeProgressSummary.incorrectStatKey),
         matching: find.text('1'),
       ),
       findsOneWidget,
     );
     expect(
       find.descendant(
-        of: find.byKey(const ValueKey('home-unanswered-stat')),
+        of: find.byKey(HomeProgressSummary.unansweredStatKey),
         matching: find.text('0'),
       ),
       findsOneWidget,

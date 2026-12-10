@@ -1,7 +1,8 @@
 import 'package:dart_kit/dart_kit.dart';
 import 'package:equatable/equatable.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 import '../shared/state/paged_list_cubit.dart';
 
@@ -14,16 +15,20 @@ typedef AnswerHistoryCubit = PagedListCubit<AnswerHistoryEntry>;
 /// The first [limit] answers, newest first, each with its question and the
 /// finished simulacro it was given in. With [questionCodes], only the answers
 /// to those questions.
+///
+/// Combines the answers of [studyProgress] with the simulacros of
+/// [exams], which is a BLoC's job (ADR 0011).
 Stream<ListPage<AnswerHistoryEntry>> watchAnswerHistory(
-  QuestionProgressStore store,
+  StudyProgressRepository studyProgress,
+  ExamRepository exams,
   QuestionCatalog catalog, {
   required int limit,
   Set<String>? questionCodes,
 }) {
-  return store
+  return studyProgress
       .watchAnswerHistory(limit: limit, questionCodes: questionCodes)
       .asyncMap((page) async {
-        final examResults = await store.loadExamResultsByIds({
+        final examResults = await exams.loadExamResultsByIds({
           for (final answer in page.items) ?answer.examSessionId,
         });
         return ListPage(

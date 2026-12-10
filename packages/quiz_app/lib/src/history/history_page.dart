@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
-import 'package:quiz_search/quiz_search.dart';
 import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
+import 'package:search_repository/search_repository.dart';
 
 import 'answer_history.dart';
 import 'cubit/answer_history_search_cubit.dart';
@@ -21,17 +21,17 @@ class HistoryPage extends StatelessWidget implements AppPage {
 
   @override
   Widget build(BuildContext context) {
-    final store = context.read<QuestionProgressStore>();
+    final exams = context.read<ExamRepository>();
     return MultiBlocProvider(
       providers: [
         BlocProvider(
           create: (_) => ExamHistoryCubit(
-            watch: (limit) => store.watchExamResults(limit: limit),
+            watch: (limit) => exams.watchExamResults(limit: limit),
           ),
         ),
         BlocProvider(
           create: (context) => AnswerHistorySearchCubit(
-            questionSearch: context.read<QuestionSearch>(),
+            searchRepository: context.read<SearchRepository>(),
             catalog: catalog,
           ),
         ),

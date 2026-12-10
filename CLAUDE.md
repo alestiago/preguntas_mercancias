@@ -15,12 +15,12 @@ All Flutter/Dart commands go through FVM (Flutter pinned in `.fvmrc`).
 | Check machine dependencies (macOS) | `nido doctor profiles/preguntas-mercancias.yaml` |
 | Set up a fresh checkout or worktree | `./tool/bootstrap.sh` (leaves tracked files untouched) |
 | Fast check of what you changed | `fvm exec ./tool/verify.sh --changed` |
-| Check specific packages | `fvm exec ./tool/verify.sh --only quiz_app --only quiz_persistence` |
+| Check specific packages | `fvm exec ./tool/verify.sh --only quiz_app --only quiz_database` |
 | Full quality gate (same as CI) | `fvm exec ./tool/verify.sh` |
 | Regenerate all checked-in generated code | `fvm exec ./tool/regen.sh` |
 | Compare app screenshots before and after a change | `fvm exec ./tool/agent/screenshots.sh capture before`, then `compare before` |
 | See the real app in Chrome | `fvm exec ./tool/agent/web_screenshot.sh pm_app` |
-| Create a package | `fvm exec ./tool/agent/new_package.sh <name> [--flutter]` |
+| Create a package | `fvm exec ./tool/agent/new_package.sh <name> [--flutter] [--in repositories]` |
 | One test file | `cd packages/quiz_app && fvm flutter test test/src/practice/bloc/practice_bloc_test.dart` |
 
 Run at least `--changed` before saying a task is done. CI runs the full gate.
@@ -41,9 +41,9 @@ A hook in `.claude/settings.json` blocks these; regenerate instead.
 | Path | Source of truth | Regenerate with |
 | --- | --- | --- |
 | `packages/questions_bank/*/assets/*_json/` | The `.txt` files of the same edition | `tool/regen.sh` |
-| `packages/quiz_persistence/lib/src/database/*.g.dart` | `quiz_database.dart` | `tool/regen.sh` |
+| `packages/quiz_database/lib/src/*.g.dart` | `quiz_database.dart` | `tool/regen.sh` |
 | `packages/quiz_search/lib/src/database/*.g.dart` | `search_tables.drift` and `search_database.dart` | `tool/regen.sh` |
-| `packages/quiz_persistence/drift_schemas/`, `*.steps.dart`, `test/drift/*/generated/` | `quiz_database.dart` and its `schemaVersion` | `tool/regen.sh` |
+| `packages/quiz_database/drift_schemas/`, `*.steps.dart`, `test/drift/*/generated/` | `quiz_database.dart` and its `schemaVersion` | `tool/regen.sh` |
 | `packages/quiz_app/lib/l10n/app_localizations*.dart` | `packages/quiz_app/lib/l10n/app_es.arb` | `tool/regen.sh` |
 | `apps/*/lib/l10n/app_localizations*.dart` | The app's `lib/l10n/app_es.arb` | `tool/regen.sh` |
 | `apps/*/lib/gen/assets.gen.dart` (flutter_gen) | The app's `assets/` and the `flutter:` and `flutter_gen:` sections of its `pubspec.yaml` | `tool/regen.sh` |
@@ -65,6 +65,7 @@ the ADR (or add a new one) and its tests in the same change.
 - Features never ask which app they are in. What differs goes in `QuizAppConfiguration`, and exam rules in `ExamSpecification`. See [ADR 0007](docs/decisions/0007-one-app-many-products.md).
 - The official exam is fixed; users configure simulacros through presets, and a result keeps a copy of its settings. See [ADR 0008](docs/decisions/0008-user-configured-simulacros.md).
 - A simulacro in progress is saved with each answer and continues exactly where it was; a bank has one at most. See [ADR 0009](docs/decisions/0009-paused-simulacros.md).
+- Features reach data through one repository per domain (`packages/repositories/`), composed by BLoCs. Pages hand repositories to BLoCs and never call them; only `quiz_app`'s `app/` opens data clients (`quiz_database`, `quiz_search`). See [ADR 0011](docs/decisions/0011-layers-and-repositories.md).
 - Bank IDs, section and question codes, preset ids, and `storageName` are stored user data. Don't change them after a release.
 - Reusable components go in `packages/ui_kit`: generic, composed from widgets (even text), with an `AppFooStyle` and a story. Read [its CLAUDE.md](packages/ui_kit/CLAUDE.md) first. See [ADR 0006](docs/decisions/0006-design-system.md).
 - `packages/question_tooling/` (compiler, analysis) is dev-only: only bank packages use it, as dev dependencies. See [its CLAUDE.md](packages/question_tooling/CLAUDE.md).

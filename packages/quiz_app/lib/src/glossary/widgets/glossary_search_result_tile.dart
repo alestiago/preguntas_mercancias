@@ -9,6 +9,11 @@ import '../bloc/glossary_bloc.dart';
 /// A glossary term the search found, with the matching words marked in its
 /// name, the alias that matched and its definition.
 class GlossarySearchResultTile extends StatelessWidget {
+  /// Finds the result for the term [termId] in tests.
+  @visibleForTesting
+  static ValueKey<String> resultKey(String termId) =>
+      ValueKey('glossary-search-result-$termId');
+
   const GlossarySearchResultTile({
     super.key,
     required this.match,
@@ -27,7 +32,7 @@ class GlossarySearchResultTile extends StatelessWidget {
         horizontal: AppLayout.pageHorizontalInset,
       ),
       child: AppListRow(
-        key: ValueKey('glossary-search-result-${match.term.id}'),
+        key: GlossarySearchResultTile.resultKey(match.term.id),
         onTap: onTap,
         title: HighlightedTextView(match.name),
         subtitle: Column(

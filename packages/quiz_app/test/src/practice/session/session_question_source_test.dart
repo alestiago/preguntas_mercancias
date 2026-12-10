@@ -2,10 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/practice/launch/practice_launch.dart';
 import 'package:quiz_app/src/practice/session/practice_session_configuration.dart';
 import 'package:quiz_app/src/practice/session/session_question_source.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 void main() {
   group('SessionQuestionRequest', () {

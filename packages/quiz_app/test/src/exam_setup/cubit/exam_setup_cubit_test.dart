@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/exam_setup/cubit/exam_setup_cubit.dart';
@@ -5,22 +7,24 @@ import 'package:quiz_app/src/exam_setup/exam_option.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 const _quick = ExamPreset(id: 'quick', name: 'Rápido', questionCount: 10);
 const _long = ExamPreset(id: 'long', name: 'Largo', questionCount: 60);
 
 void main() {
-  late FakeExamPresetStore store;
+  late FakeExamPresetRepository store;
 
   setUp(() {
-    store = FakeExamPresetStore.closedAfterTest(
+    store = FakeExamPresetRepository.closedAfterTest(
       defaultPresets: const [_quick, _long],
     );
   });
 
   Future<ExamSetupCubit> watching({int? matchCount}) async {
     final cubit = ExamSetupCubit(
-      examPresetStore: store,
+      examPresetRepository: store,
+      studyProgressRepository: FakeStudyProgressRepository.closedAfterTest(),
       officialExam: QuizAppFixtures.exam,
       matchCount: matchCount,
     )..watch();
@@ -111,4 +115,72 @@ void main() {
     await pumpEventQueue();
     expect(cubit.state, isA<AsyncData<ExamChoices>>());
   });
+
+  group('drawQuestions', () {
+    final questions = QuizAppFixtures.simulacroQuestions();
+    final catalog = QuestionCatalog(questions);
+    const mistakes = PresetOption(
+      ExamPreset(
+        id: 'mistakes',
+        name: 'Fallos',
+        questionCount: 1,
+        draw: MistakesFirstExamDraw(),
+      ),
+      isAvailable: true,
+    );
+
+    ExamSetupCubit drawing(StudyProgressRepository progressStore) {
+      final cubit = ExamSetupCubit(
+        examPresetRepository: store,
+        studyProgressRepository: progressStore,
+        officialExam: QuizAppFixtures.exam,
+      );
+      addTearDown(cubit.close);
+      return cubit;
+    }
+
+    test('favors the mistakes the progress holds', () async {
+      final progressStore = FakeStudyProgressRepository.closedAfterTest();
+      final failed = questions[9];
+      await progressStore.recordAnswer(
+        QuizAppFixtures.answerRecord(failed, correct: false),
+      );
+
+      final drawn = await drawing(progressStore)
+          .drawQuestions(mistakes, catalog, random: Random(0));
+
+      expect(drawn, [failed]);
+    });
+
+    test('draws from every question when the progress fails', () async {
+      final drawn = await drawing(_failingStore())
+          .drawQuestions(mistakes, catalog, random: Random(0));
+
+      expect(drawn, hasLength(1));
+    });
+
+    test('a draw of every question does not read the progress', () async {
+      final drawn = await drawing(_failingStore()).drawQuestions(
+        const OfficialExamOption(QuizAppFixtures.exam, isAvailable: true),
+        catalog,
+        random: Random(0),
+      );
+
+      expect(drawn, hasLength(QuizAppFixtures.exam.questionCount));
+    });
+  });
+}
+
+/// A progress store that fails to load, as a broken database would. Closed
+/// after the test.
+_FailingSnapshotStore _failingStore() {
+  final store = _FailingSnapshotStore();
+  addTearDown(store.close);
+  return store;
+}
+
+final class _FailingSnapshotStore extends FakeStudyProgressRepository {
+  @override
+  Future<QuestionProgressSnapshot> loadSnapshot() =>
+      Future.error(StateError('No database.'));
 }

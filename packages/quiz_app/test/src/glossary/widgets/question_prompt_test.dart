@@ -90,7 +90,7 @@ void main() {
     await tester.pumpApp(
       loadQuestions: (_) async => [question],
       loadGlossary: () async => QuizAppFixtures.glossary(),
-      questionProgressStore: FakeQuestionProgressStore.closedAfterTest(),
+      examRepository: FakeExamRepository.closedAfterTest(),
     );
     final robot = QuizAppRobot(tester);
 

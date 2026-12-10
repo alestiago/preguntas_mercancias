@@ -27,7 +27,7 @@ void main() {
 
   GlossaryBloc buildBloc({int pageSize = 30}) {
     final bloc = GlossaryBloc(
-      glossarySearch: search,
+      searchRepository: testSearchRepository(glossary: search),
       glossary: glossary,
       typingPause: Duration.zero,
       pageSize: pageSize,

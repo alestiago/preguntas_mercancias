@@ -5,6 +5,11 @@ import '../answer_history.dart';
 import '../history_date_time_format.dart';
 
 class AnswerHistoryDateHeader extends StatelessWidget {
+  /// Finds the header of the day written as [formattedDate] in tests.
+  @visibleForTesting
+  static ValueKey<String> headerKey(String formattedDate) =>
+      ValueKey('answer-history-date-header-$formattedDate');
+
   const AnswerHistoryDateHeader({super.key, required this.section});
 
   final AnswerHistorySection section;
@@ -17,7 +22,7 @@ class AnswerHistoryDateHeader extends StatelessWidget {
     final style = theme.typography.label.copyWith(color: colors.onSurfaceMuted);
 
     return DecoratedBox(
-      key: ValueKey('answer-history-date-header-$formattedDate'),
+      key: AnswerHistoryDateHeader.headerKey(formattedDate),
       decoration: BoxDecoration(color: colors.background),
       child: SafeArea(
         top: false,

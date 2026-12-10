@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quiz_questions/quiz_questions.dart';
-import 'package:quiz_search/quiz_search.dart';
 import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
+import 'package:search_repository/search_repository.dart';
 
 import 'bloc/question_search_bloc.dart';
 import 'view/question_search_view.dart';
@@ -21,7 +21,7 @@ class QuestionSearchPage extends StatelessWidget implements AppPage {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => QuestionSearchBloc(
-        questionSearch: context.read<QuestionSearch>(),
+        searchRepository: context.read<SearchRepository>(),
         catalog: catalog,
       ),
       child: QuestionSearchView(catalog: catalog),

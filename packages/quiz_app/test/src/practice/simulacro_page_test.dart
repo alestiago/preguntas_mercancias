@@ -1,28 +1,20 @@
 import 'dart:async';
 
-import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_test_kit/flutter_test_kit.dart';
-import 'package:quiz_app/l10n/app_localizations.dart';
-import 'package:quiz_app/src/app/quiz_app_configuration.dart';
-import 'package:quiz_app/src/practice/launch/practice_launch.dart';
-import 'package:quiz_app/src/practice/practice_page.dart';
-import 'package:quiz_app/src/practice/session/practice_session_clock.dart';
-import 'package:quiz_app/src/practice/session/practice_session_configuration.dart';
-import 'package:quiz_app/src/practice/session/session_question_source.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
-import 'package:ui_kit/ui_kit.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
 import 'package:quiz_app/testing.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 void main() {
   testWidgets('supports a narrow viewport with large text', (tester) async {
     final semantics = tester.ensureSemantics();
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
     tester.useViewport(
       const TestViewport('narrow_large_text', Size(320, 760), textScale: 2),
     );
@@ -30,6 +22,7 @@ void main() {
     await _pumpSimulacroPage(
       tester,
       progressStore: progressStore,
+      studyProgress: studyProgress,
       sessionClock: _FakePracticeSessionClock(Duration.zero),
       loadQuestions: (_) async => [QuizAppFixtures.longQuestion()],
     );
@@ -41,24 +34,26 @@ void main() {
   });
 
   testWidgets('starts a thirty-question simulacro', (tester) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
     final questions = QuizAppFixtures.simulacroQuestions();
-    await progressStore.recordAnswer(
+    await studyProgress.recordAnswer(
       QuizAppFixtures.answerRecord(questions.first),
     );
 
     await tester.pumpApp(
       loadQuestions: (_) async => questions,
-      questionProgressStore: progressStore,
+      examRepository: progressStore,
+      studyProgressRepository: studyProgress,
     );
 
     expect(
-      find.byKey(const ValueKey('start-simulacro-button')),
+      find.byKey(HomeProgressSummary.startSimulacroButtonKey),
       findsOneWidget,
     );
     expect(
       find.descendant(
-        of: find.byKey(const ValueKey('start-simulacro-button')),
+        of: find.byKey(HomeProgressSummary.startSimulacroButtonKey),
         matching: find.text('30'),
       ),
       findsOneWidget,
@@ -76,13 +71,15 @@ void main() {
 
   testWidgets('keeps the results for the summary by default', (tester) async {
     final semantics = tester.ensureSemantics();
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
     final question = QuizAppFixtures.questions().first;
     final wrongOption = QuizAppFixtures.wrongOptionFor(question);
 
     await _pumpSimulacroPage(
       tester,
       progressStore: progressStore,
+      studyProgress: studyProgress,
       sessionClock: _FakePracticeSessionClock(Duration.zero),
       loadQuestions: (_) async => [question],
     );
@@ -113,13 +110,15 @@ void main() {
   testWidgets('shows each result right away when the exam says so', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
     final question = QuizAppFixtures.questions().first;
     final wrongOption = QuizAppFixtures.wrongOptionFor(question);
 
     await _pumpSimulacroPage(
       tester,
       progressStore: progressStore,
+      studyProgress: studyProgress,
       sessionClock: _FakePracticeSessionClock(Duration.zero),
       loadQuestions: (_) async => [question],
       exam: const ExamSpecification(
@@ -137,12 +136,14 @@ void main() {
   testWidgets('uses the same elapsed time for the live timer and summary', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
     final sessionClock = _FakePracticeSessionClock(const Duration(seconds: 59));
 
     await _pumpSimulacroPage(
       tester,
       progressStore: progressStore,
+      studyProgress: studyProgress,
       sessionClock: sessionClock,
       loadQuestions: (_) async => [QuizAppFixtures.questions().first],
     );
@@ -166,7 +167,7 @@ void main() {
     for (final failing in [false, true]) {
       final progressStore = failing
           ? _FailingExamResultStore()
-          : FakeQuestionProgressStore();
+          : FakeExamRepository();
       addTearDown(progressStore.close);
 
       await _pumpSimulacroPage(
@@ -192,13 +193,15 @@ void main() {
   });
 
   testWidgets('retry keeps the original session clock', (tester) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
     final sessionClock = _FakePracticeSessionClock(const Duration(seconds: 5));
     var loadCount = 0;
 
     await _pumpSimulacroPage(
       tester,
       progressStore: progressStore,
+      studyProgress: studyProgress,
       sessionClock: sessionClock,
       loadQuestions: (_) async {
         loadCount += 1;
@@ -223,11 +226,13 @@ void main() {
   testWidgets('opens navigation drawer and jumps to a question', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
 
     await tester.pumpApp(
       loadQuestions: (_) async => QuizAppFixtures.simulacroQuestions(),
-      questionProgressStore: progressStore,
+      examRepository: progressStore,
+      studyProgressRepository: studyProgress,
     );
 
     final robot = QuizAppRobot(tester);
@@ -246,11 +251,13 @@ void main() {
   testWidgets('exits an unanswered simulacro without confirmation', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
 
     await tester.pumpApp(
       loadQuestions: (_) async => QuizAppFixtures.simulacroQuestions(),
-      questionProgressStore: progressStore,
+      examRepository: progressStore,
+      studyProgressRepository: studyProgress,
     );
 
     final robot = QuizAppRobot(tester);
@@ -262,11 +269,13 @@ void main() {
   });
 
   testWidgets('cancels exiting an answered simulacro', (tester) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
 
     await tester.pumpApp(
       loadQuestions: (_) async => QuizAppFixtures.simulacroQuestions(),
-      questionProgressStore: progressStore,
+      examRepository: progressStore,
+      studyProgressRepository: studyProgress,
     );
 
     final robot = QuizAppRobot(tester);
@@ -287,11 +296,13 @@ void main() {
   testWidgets('pausing leaves an answered simulacro and keeps it', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
 
     await tester.pumpApp(
       loadQuestions: (_) async => QuizAppFixtures.simulacroQuestions(),
-      questionProgressStore: progressStore,
+      examRepository: progressStore,
+      studyProgressRepository: studyProgress,
     );
 
     final robot = QuizAppRobot(tester);
@@ -308,11 +319,13 @@ void main() {
   testWidgets('discarding leaves an answered simulacro and deletes it', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
 
     await tester.pumpApp(
       loadQuestions: (_) async => QuizAppFixtures.simulacroQuestions(),
-      questionProgressStore: progressStore,
+      examRepository: progressStore,
+      studyProgressRepository: studyProgress,
     );
 
     final robot = QuizAppRobot(tester);
@@ -323,18 +336,20 @@ void main() {
     expect(find.text('Tu progreso'), findsOneWidget);
     expect(progressStore.examAttempt, isNull);
     // Its answer still counts for progress.
-    expect(progressStore.recordedAnswers, hasLength(1));
+    expect(studyProgress.recordedAnswers, hasLength(1));
     expect(find.text('Simulacro sin terminar'), findsNothing);
   });
 
   testWidgets('system back uses the same answered-exit confirmation', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
 
     await tester.pumpApp(
       loadQuestions: (_) async => QuizAppFixtures.simulacroQuestions(),
-      questionProgressStore: progressStore,
+      examRepository: progressStore,
+      studyProgressRepository: studyProgress,
     );
 
     final robot = QuizAppRobot(tester);
@@ -351,12 +366,14 @@ void main() {
   });
 
   testWidgets('cannot exit while an answer is being saved', (tester) async {
-    final progressStore = _SlowQuestionProgressStore();
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final progressStoreProgress = _SlowStudyProgressRepository();
     addTearDown(progressStore.close);
 
     await tester.pumpApp(
       loadQuestions: (_) async => QuizAppFixtures.simulacroQuestions(),
-      questionProgressStore: progressStore,
+      examRepository: progressStore,
+      studyProgressRepository: progressStoreProgress,
     );
 
     await QuizAppRobot(tester).openExam();
@@ -374,18 +391,20 @@ void main() {
     expect(find.text('Pregunta 1 de 30'), findsOneWidget);
     expect(find.text('¿Qué quieres hacer con el simulacro?'), findsNothing);
 
-    progressStore.completePendingRecords();
+    progressStoreProgress.completePendingRecords();
     await tester.pumpAndSettle();
   });
 
   testWidgets('finishes with skipped questions represented as unanswered', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
 
     await tester.pumpApp(
       loadQuestions: (_) async => QuizAppFixtures.simulacroQuestions(),
-      questionProgressStore: progressStore,
+      examRepository: progressStore,
+      studyProgressRepository: studyProgress,
     );
 
     final robot = QuizAppRobot(tester);
@@ -406,18 +425,15 @@ void main() {
   });
 }
 
-final class _SlowQuestionProgressStore extends FakeQuestionProgressStore {
+final class _SlowStudyProgressRepository extends FakeStudyProgressRepository {
   final List<Completer<void>> _pendingRecords = [];
 
   @override
-  Future<void> recordAnswer(
-    QuestionAnswerRecord answer, {
-    ExamAttemptRecord? examAttempt,
-  }) async {
+  Future<void> recordAnswer(QuestionAnswerRecord answer) async {
     final completer = Completer<void>();
     _pendingRecords.add(completer);
     await completer.future;
-    await super.recordAnswer(answer, examAttempt: examAttempt);
+    await super.recordAnswer(answer);
   }
 
   void completePendingRecords() {
@@ -436,62 +452,25 @@ final class _FakePracticeSessionClock implements PracticeSessionClock {
   Duration elapsed;
 }
 
+/// A simulacro of [exam] on its own page, answers in source order.
 Future<void> _pumpSimulacroPage(
   WidgetTester tester, {
-  required QuestionProgressStore progressStore,
+  required ExamRepository progressStore,
+  StudyProgressRepository? studyProgress,
   required PracticeSessionClock sessionClock,
-  required Future<List<Question>> Function(String? section) loadQuestions,
+  required TestQuestionLoader loadQuestions,
   ExamSpecification exam = QuizAppFixtures.exam,
-}) async {
-  await tester.pumpWidget(
-    MultiRepositoryProvider(
-      providers: [
-        RepositoryProvider<QuizAppConfiguration>.value(
-          value: QuizAppFixtures.configuration,
-        ),
-        RepositoryProvider<QuestionProgressStore>.value(value: progressStore),
-        RepositoryProvider<WatchedValue<Glossary>>.value(
-          value: WatchedValue(Glossary.empty),
-        ),
-      ],
-      child: UiKitApp(
-        theme: QuizAppFixtures.theme,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: PracticePage(
-          launch: PracticeLaunch(
-            configuration: PracticeSessionConfiguration.exam(
-              exam: exam,
-              shuffleAnswers: false,
-            ),
-            source: _TestSessionQuestionSource(loadQuestions),
-          ),
-          sessionClock: sessionClock,
-        ),
-      ),
-    ),
+}) {
+  return tester.pumpPracticePage(
+    PracticeSessionConfiguration.exam(exam: exam, shuffleAnswers: false),
+    loadQuestions: loadQuestions,
+    progressStore: progressStore,
+    studyProgress: studyProgress,
+    sessionClock: sessionClock,
   );
-  await tester.pumpAndSettle();
 }
 
-final class _TestSessionQuestionSource implements SessionQuestionSource {
-  const _TestSessionQuestionSource(this.loadQuestions);
-
-  final Future<List<Question>> Function(String? section) loadQuestions;
-
-  @override
-  PracticeMode get mode => PracticeMode.exam;
-
-  @override
-  Future<SessionQuestionBatch> load(SessionQuestionRequest request) async {
-    return SessionQuestionBatch(
-      questions: await loadQuestions(request.section),
-      hasMore: false,
-    );
-  }
-}
-
-final class _FailingExamResultStore extends FakeQuestionProgressStore {
+final class _FailingExamResultStore extends FakeExamRepository {
   @override
   Future<void> recordExamResult(
     ExamResultRecord result, {

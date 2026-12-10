@@ -21,22 +21,22 @@ final class QuizAppRobot {
     if (answerShuffleEnabled != null) {
       await setOnboardingAnswerShuffle(enabled: answerShuffleEnabled);
     }
-    await _tapKey('onboarding-start-button');
+    await _tapKey(OnboardingView.startButtonKey);
   }
 
   /// Taps next until the last onboarding page, the answer-shuffle choice.
   Future<void> goToLastOnboardingPage() async {
-    while (_exists('onboarding-next-button')) {
+    while (_exists(OnboardingView.nextButtonKey)) {
       await nextOnboardingPage();
     }
   }
 
   /// Goes to the next onboarding page.
-  Future<void> nextOnboardingPage() => _tapKey('onboarding-next-button');
+  Future<void> nextOnboardingPage() => _tapKey(OnboardingView.nextButtonKey);
 
   /// On the last onboarding page, turns answer shuffling on or off.
   Future<void> setOnboardingAnswerShuffle({required bool enabled}) async {
-    final row = find.byKey(const ValueKey('onboarding-answer-shuffle-switch'));
+    final row = find.byKey(OnboardingAnswerShuffleSwitch.switchKey);
     final value = tester
         .widget<AppSwitch>(
           find.descendant(of: row, matching: find.byType(AppSwitch)),
@@ -47,7 +47,7 @@ final class QuizAppRobot {
     }
   }
 
-  Future<void> skipOnboarding() => _tapKey('onboarding-skip-button');
+  Future<void> skipOnboarding() => _tapKey(OnboardingView.skipButtonKey);
 
   /// Starts pending practice from home. When the bank has several sections,
   /// it chooses [section], or every section when null.
@@ -65,19 +65,20 @@ final class QuizAppRobot {
 
   /// Taps pending practice on home, which asks for a section when the bank
   /// has several.
-  Future<void> openPendingSectionSelection() => _tapKey('home-unanswered-stat');
+  Future<void> openPendingSectionSelection() =>
+      _tapKey(HomeProgressSummary.unansweredStatKey);
 
   /// Taps review practice on home, which asks for a section when the bank
   /// has several.
-  Future<void> openReviewSectionSelection() => _tapKey('home-incorrect-stat');
+  Future<void> openReviewSectionSelection() =>
+      _tapKey(HomeProgressSummary.incorrectStatKey);
 
   /// Whether the page on top asks which section to practice.
-  bool get isChoosingSection => _exists('section-selection-all');
+  bool get isChoosingSection => _exists(SectionSelectionView.rowKey(null));
 
   /// Chooses [section] to practice, or every section when null.
-  Future<void> chooseSection(String? section) => _tapKey(
-    section == null ? 'section-selection-all' : 'section-selection-$section',
-  );
+  Future<void> chooseSection(String? section) =>
+      _tapKey(SectionSelectionView.rowKey(section));
 
   Future<void> _chooseSectionWhenAsked(String? section) async {
     if (isChoosingSection) {
@@ -93,33 +94,34 @@ final class QuizAppRobot {
   }
 
   /// Opens the simulacro setup from home.
-  Future<void> openSimulacroSetup() => _tapKey('start-simulacro-button');
+  Future<void> openSimulacroSetup() =>
+      _tapKey(HomeProgressSummary.startSimulacroButtonKey);
 
   /// Chooses the option [optionId] (an exam or preset id, or
   /// `all-matches`) in the open simulacro setup.
   Future<void> chooseSimulacroOption(String optionId) =>
-      _tapKey('simulacro-option-$optionId');
+      _tapKey(ExamSetupPage.optionKey(optionId));
 
   /// Starts the simulacro chosen in the open setup.
-  Future<void> startSimulacro() => _tapKey('simulacro-setup-start-button');
+  Future<void> startSimulacro() => _tapKey(ExamSetupPage.startButtonKey);
 
   /// Opens the preset editor from the open simulacro setup.
   Future<void> createPresetFromSimulacroSetup() =>
-      _tapKey('simulacro-setup-new-preset-button');
+      _tapKey(ExamSetupPage.newPresetButtonKey);
 
   /// Opens the simulacro setup with every match of the open search.
   Future<void> startSimulacroFromSearch() =>
-      _tapKey('question-search-simulacro-button');
+      _tapKey(QuestionSearchView.simulacroButtonKey);
 
   /// Opens the simulacro presets from the open settings.
-  Future<void> openExamPresets() => _tapKey('exam-presets-tile');
+  Future<void> openExamPresets() => _tapKey(SettingsPage.examPresetsTileKey);
 
   /// Opens the preset [presetId] from the open presets list.
   Future<void> openExamPreset(String presetId) =>
-      _tapKey('exam-preset-$presetId');
+      _tapKey(ExamPresetsPage.presetKey(presetId));
 
   /// Opens the editor for a new preset from the open presets list.
-  Future<void> createExamPreset() => _tapKey('exam-presets-new-button');
+  Future<void> createExamPreset() => _tapKey(ExamPresetsPage.newButtonKey);
 
   /// Fills the open preset editor and saves it. Fields left null keep their
   /// value.
@@ -129,21 +131,17 @@ final class QuizAppRobot {
     bool? immediateFeedback,
   }) async {
     if (name != null) {
-      final field = find.byKey(const ValueKey('exam-preset-name-field'));
+      final field = find.byKey(ExamPresetEditorPage.nameFieldKey);
       await _showAboveInEditor(field);
       await tester.enterText(field, name);
     }
     if (questionCount != null) {
-      final field = find.byKey(
-        const ValueKey('exam-preset-question-count-field'),
-      );
+      final field = find.byKey(ExamPresetEditorPage.questionCountFieldKey);
       await _showAboveInEditor(field);
       await tester.enterText(field, '$questionCount');
     }
     if (immediateFeedback != null) {
-      final feedbackSwitch = find.byKey(
-        const ValueKey('exam-preset-feedback-switch'),
-      );
+      final feedbackSwitch = find.byKey(ExamPresetEditorPage.feedbackSwitchKey);
       await _showAboveInEditor(feedbackSwitch);
       final feedbackValue = tester
           .widget<AppSwitch>(
@@ -158,24 +156,24 @@ final class QuizAppRobot {
       }
     }
     await tester.pumpAndSettle();
-    await _tapInEditor(const ValueKey('exam-preset-save-button'));
+    await _tapInEditor(ExamPresetEditorPage.saveButtonKey);
   }
 
   /// In the open preset editor, chooses which questions come out, by the
   /// label of its segment, such as "Fallos".
   Future<void> choosePresetDraw(String label) => _tapInEditor(
     find.descendant(
-      of: find.byKey(const ValueKey('exam-preset-draw-control')),
+      of: find.byKey(ExamPresetEditorPage.drawControlKey),
       matching: find.text(label),
     ),
   );
 
   /// In the open preset editor, opens the points sheet from the box of
-  /// [field] ("correct", "incorrect" or "unanswered") and taps its stepper
-  /// [taps] times: up when positive, down when negative. Then closes it.
-  Future<void> changePresetPoints(String field, int taps) async {
-    await _tapInEditor(ValueKey('exam-preset-$field-points'));
-    final row = find.byKey(ValueKey('exam-scoring-sheet-$field'));
+  /// [field] and taps its stepper [taps] times: up when positive, down when
+  /// negative. Then closes it.
+  Future<void> changePresetPoints(ExamScoringField field, int taps) async {
+    await _tapInEditor(ExamPresetEditorPage.pointsKey(field));
+    final row = find.byKey(ExamScoringSheet.rowKey(field));
     final button = find.descendant(
       of: row,
       matching: find.byIcon(taps > 0 ? Icons.add : Icons.remove),
@@ -184,7 +182,7 @@ final class QuizAppRobot {
       await tester.tap(button);
       await tester.pump();
     }
-    await _tapKey('exam-scoring-sheet-done');
+    await _tapKey(ExamScoringSheet.doneButtonKey);
   }
 
   /// Scrolls the editor back up to [finder], when it scrolled away.
@@ -211,44 +209,38 @@ final class QuizAppRobot {
     await tester.pumpAndSettle();
   }
 
-  Future<void> openHistory() => _tapKey('answer-history-button');
+  Future<void> openHistory() => _tapKey(HomeView.historyButtonKey);
 
-  Future<void> openSearch() => _tapKey('question-search-button');
+  Future<void> openSearch() => _tapKey(HomeView.searchButtonKey);
 
   /// Types [text] in the open search and waits for its results, past the
   /// pause the search waits for while typing.
   Future<void> searchFor(String text) async {
-    await tester.enterText(
-      find.byKey(const ValueKey('question-search-field')),
-      text,
-    );
+    await tester.enterText(find.byKey(QuestionSearchView.searchFieldKey), text);
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
   }
 
   /// From settings, opens the glossary, shown when the bank has terms.
-  Future<void> openGlossary() => _tapKey('glossary-tile');
+  Future<void> openGlossary() => _tapKey(SettingsPage.glossaryTileKey);
 
   /// Types [text] in the glossary's search field and waits for its results,
   /// past the pause the search waits for while typing.
   Future<void> searchGlossary(String text) async {
-    await tester.enterText(
-      find.byKey(const ValueKey('glossary-search-field')),
-      text,
-    );
+    await tester.enterText(find.byKey(GlossaryView.searchFieldKey), text);
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
   }
 
   /// Opens the search result for the question with [questionCode].
   Future<void> openSearchResult(String questionCode) async {
-    final result = find.byKey(ValueKey('question-search-result-$questionCode'));
+    final result = find.byKey(QuestionSearchResultTile.resultKey(questionCode));
     if (result.evaluate().isEmpty) {
       await tester.scrollUntilVisible(
         result,
         200,
         scrollable: find.descendant(
-          of: find.byKey(const ValueKey('question-search-results')),
+          of: find.byKey(QuestionSearchView.resultsKey),
           matching: find.byType(Scrollable),
         ),
       );
@@ -257,29 +249,26 @@ final class QuizAppRobot {
   }
 
   /// Shows the answers tab of the open history.
-  Future<void> showAnswerHistory() => _tapKey('history-answers-tab');
+  Future<void> showAnswerHistory() => _tapKey(HistoryView.answersTabKey);
 
   /// Types [text] in the search of the answers tab and waits for its answers,
   /// past the pause the search waits for while typing.
   Future<void> searchAnswerHistory(String text) async {
-    await tester.enterText(
-      find.byKey(const ValueKey('answer-history-search-field')),
-      text,
-    );
+    await tester.enterText(find.byKey(AnswerHistoryView.searchFieldKey), text);
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
   }
 
   /// Empties the search of the answers tab with its clear button.
   Future<void> clearAnswerHistorySearch() =>
-      _tapKey('answer-history-search-clear');
+      _tapKey(AnswerHistoryView.searchClearButtonKey);
 
   /// Shows only the wrong answers in the answers tab, or all of them again.
   Future<void> toggleOnlyIncorrectAnswers() =>
-      _tapKey('answer-history-only-incorrect-filter');
+      _tapKey(AnswerHistoryList.onlyIncorrectFilterKey);
 
   /// Shows the simulacros tab of the open history, where it opens.
-  Future<void> showExamHistory() => _tapKey('history-exams-tab');
+  Future<void> showExamHistory() => _tapKey(HistoryView.examsTabKey);
 
   /// Leaves a simulacro summary with its bottom button ("Volver al inicio" or
   /// "Volver al historial"), scrolling down to it first.
@@ -321,28 +310,27 @@ final class QuizAppRobot {
 
   /// Opens the saved simulacro [examResultId] from the simulacros tab.
   Future<void> openExamResult(int examResultId) =>
-      _tapKey('exam-history-result-$examResultId');
+      _tapKey(ExamHistoryTile.resultKey(examResultId));
 
   /// From an open simulacro result, opens the settings it followed.
   Future<void> openExamResultSettings() =>
-      _tap(find.byKey(PracticeSummaryPage.settingsButtonKey));
+      _tapKey(PracticeSummaryPage.settingsButtonKey);
 
-  Future<void> openSettings() => _tapKey('settings-button');
+  Future<void> openSettings() => _tapKey(HomeView.settingsButtonKey);
 
   /// Opens the question credits from the open settings.
-  Future<void> openQuestionCredits() => _tapKey('question-credits-tile');
+  Future<void> openQuestionCredits() =>
+      _tapKey(SettingsPage.questionCreditsTileKey);
 
   /// Answers the current question with [option], identified by its canonical
   /// letter, not by where it is shown.
   Future<void> answer(QuestionOption option) =>
-      _tap(find.byKey(PracticeQuestionPanel.answerKey(option)));
+      _tapKey(PracticeQuestionPanel.answerKey(option));
 
   /// Next, finish or restart, whichever the footer offers.
-  Future<void> continueSession() =>
-      _tap(find.byKey(PracticeSessionFooter.nextKey));
+  Future<void> continueSession() => _tapKey(PracticeSessionFooter.nextKey);
 
-  Future<void> previousQuestion() =>
-      _tap(find.byKey(PracticeSessionFooter.previousKey));
+  Future<void> previousQuestion() => _tapKey(PracticeSessionFooter.previousKey);
 
   /// Opens the question list of an exam, from the header or the app bar.
   Future<void> openQuestionNavigator() async {
@@ -356,41 +344,40 @@ final class QuizAppRobot {
 
   /// Jumps to question [number] (from 1) from the open question list.
   Future<void> openQuestion(int number) =>
-      _tap(find.byKey(QuestionNavigationDrawer.tileKey(number)));
+      _tapKey(QuestionNavigationDrawer.tileKey(number));
 
   Future<void> closeQuestionNavigator() => _tap(find.byTooltip('Cancelar'));
 
   /// Asks to leave an exam. A dialog asks to pause or discard it once a
   /// question has an answer.
-  Future<void> requestExit() =>
-      _tap(find.byKey(ExitPracticeIconButton.exitButtonKey));
+  Future<void> requestExit() => _tapKey(ExitPracticeIconButton.exitButtonKey);
 
   /// Leaves the simulacro, keeping it to continue later.
   Future<void> pauseSimulacro() async {
     await requestExit();
-    await _tap(find.byKey(ExitPracticeIconButton.pauseButtonKey));
+    await _tapKey(ExitPracticeIconButton.pauseButtonKey);
   }
 
   /// Leaves the simulacro for good.
   Future<void> discardSimulacroOnExit() async {
     await requestExit();
-    await _tap(find.byKey(ExitPracticeIconButton.discardButtonKey));
+    await _tapKey(ExitPracticeIconButton.discardButtonKey);
   }
 
   /// Continues the simulacro in progress from its card (home, setup or
   /// history).
   Future<void> resumePendingSimulacro() =>
-      _tapOnTopPage('pending-simulacro-resume-button');
+      _tapOnTopPage(PendingExamAttemptCard.resumeButtonKey);
 
   /// Discards the simulacro in progress from its card, confirming it.
   Future<void> discardPendingSimulacro() async {
-    await _tapOnTopPage('pending-simulacro-discard-button');
-    await _tapKey('confirm-discard-pending-simulacro-button');
+    await _tapOnTopPage(PendingExamAttemptCard.discardButtonKey);
+    await _tapKey(PendingExamAttemptCard.confirmDiscardButtonKey);
   }
 
   /// Confirms discarding the simulacro in progress to start another.
   Future<void> confirmReplacingPendingSimulacro() =>
-      _tapKey('confirm-replace-pending-simulacro-button');
+      _tapKey(PendingExamAttemptCard.confirmReplaceButtonKey);
 
   Future<void> cancelDialog() => _tap(find.text('Cancelar'));
 
@@ -404,14 +391,16 @@ final class QuizAppRobot {
     await tester.pumpAndSettle();
   }
 
-  Future<void> requestProgressReset() => _tapKey('reset-progress-tile');
+  Future<void> requestProgressReset() =>
+      _tapKey(SettingsPage.resetProgressTileKey);
 
   /// Confirms the progress reset that [requestProgressReset] asked about.
   Future<void> confirmProgressReset() =>
-      _tapKey('confirm-reset-progress-button');
+      _tapKey(SettingsPage.confirmResetProgressButtonKey);
 
   /// From the open settings, shows the onboarding again.
-  Future<void> replayOnboarding() => _tapKey('replay-onboarding-tile');
+  Future<void> replayOnboarding() =>
+      _tapKey(SettingsPage.replayOnboardingTileKey);
 
   /// Leaves the current page with its back button.
   Future<void> back() => _tap(find.byType(BackButton));
@@ -422,16 +411,16 @@ final class QuizAppRobot {
     await tester.pumpAndSettle();
   }
 
-  bool _exists(String key) => find.byKey(ValueKey(key)).evaluate().isNotEmpty;
+  bool _exists(Key key) => find.byKey(key).evaluate().isNotEmpty;
 
-  Future<void> _tapKey(String key) => _tap(find.byKey(ValueKey(key)));
+  Future<void> _tapKey(Key key) => _tap(find.byKey(key));
 
   /// Taps [key] on the page on top: home, below it, may show the same card.
   ///
   /// The card is always at the top of its page, so it skips
   /// `ensureVisible`, which would also scroll the history's tabs sideways.
-  Future<void> _tapOnTopPage(String key) async {
-    await tester.tap(find.byKey(ValueKey(key)).hitTestable().first);
+  Future<void> _tapOnTopPage(Key key) async {
+    await tester.tap(find.byKey(key).hitTestable().first);
     await tester.pumpAndSettle();
   }
 

@@ -5,8 +5,9 @@ import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:dart_kit/dart_kit.dart';
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 import '../launch/practice_launch.dart';
 import '../launch/exam_origin.dart';
@@ -27,7 +28,8 @@ part 'practice_state.dart';
 class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
   PracticeBloc({
     required this.launch,
-    required this.questionProgressStore,
+    required this.studyProgressRepository,
+    required this.examRepository,
     PracticeSessionClock? sessionClock,
     DateTime Function()? now,
     Random? answerShuffleRandom,
@@ -49,7 +51,12 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
   }
 
   final PracticeLaunch launch;
-  final QuestionProgressStore questionProgressStore;
+
+  /// Records the answers, and gives the progress after each.
+  final StudyProgressRepository studyProgressRepository;
+
+  /// Saves the simulacro in progress and its result.
+  final ExamRepository examRepository;
 
   /// Measures the session. The live timer and the summary both read it, so
   /// they always agree.
@@ -105,22 +112,28 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
     emit(answeredState);
 
     try {
-      await questionProgressStore.recordAnswer(
-        QuestionAnswerRecord(
-          questionCode: question.code,
-          section: question.section,
-          selectedOption: event.option,
-          correctOption: question.correctOption,
-          examSessionId: examSessionId,
-        ),
-        // A simulacro is saved with each answer, so it can continue later.
-        examAttempt: _examAttemptOf(answeredState),
+      final answer = QuestionAnswerRecord(
+        questionCode: question.code,
+        section: question.section,
+        selectedOption: event.option,
+        correctOption: question.correctOption,
+        examSessionId: examSessionId,
       );
+      // A simulacro is saved with each answer, in one transaction, so it can
+      // continue later (ADR 0009).
+      if (_examAttemptOf(answeredState) case final examAttempt?) {
+        await examRepository.recordExamAnswer(
+          examAttempt,
+          recordAnswer: () => studyProgressRepository.recordAnswer(answer),
+        );
+      } else {
+        await studyProgressRepository.recordAnswer(answer);
+      }
       if (!_isCurrentSession(generation, emit)) {
         return;
       }
 
-      final progressSnapshot = await questionProgressStore.loadSnapshot();
+      final progressSnapshot = await studyProgressRepository.loadSnapshot();
       final recorded = _updateLoaded(
         generation,
         emit,
@@ -349,7 +362,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
       );
       // A failed save still shows the result: the person earned it.
       try {
-        await questionProgressStore.recordExamResult(
+        await examRepository.recordExamResult(
           examResult,
           questions: summary.toExamResultQuestionRecords(),
         );
@@ -386,7 +399,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
       return;
     }
     try {
-      await questionProgressStore.saveExamAttempt(attempt);
+      await examRepository.saveExamAttempt(attempt);
     } catch (error, stackTrace) {
       addError(error, stackTrace);
     }
@@ -401,7 +414,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
     }
     _examAttemptDiscarded = true;
     try {
-      await questionProgressStore.discardExamAttempt(id);
+      await examRepository.discardExamAttempt(id);
     } catch (error, stackTrace) {
       addError(error, stackTrace);
     }
@@ -499,7 +512,8 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
     emit(PracticeLoading(configuration: configuration));
 
     try {
-      final sourceProgressSnapshot = await questionProgressStore.loadSnapshot();
+      final sourceProgressSnapshot = await studyProgressRepository
+          .loadSnapshot();
       if (!_isCurrentSession(generation, emit)) {
         return;
       }
@@ -517,7 +531,7 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
       }
       // The source may complete after progress changes. Re-read and validate
       // its candidates before committing them to the active session.
-      final progressSnapshot = await questionProgressStore.loadSnapshot();
+      final progressSnapshot = await studyProgressRepository.loadSnapshot();
       if (!_isCurrentSession(generation, emit)) {
         return;
       }

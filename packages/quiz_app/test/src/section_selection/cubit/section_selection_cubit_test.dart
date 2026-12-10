@@ -4,10 +4,10 @@ import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_test_kit/flutter_test_kit.dart';
 import 'package:quiz_app/src/section_selection/cubit/section_selection_cubit.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 void main() {
   final catalog = QuestionCatalog(QuizAppFixtures.reviewQuestions());
@@ -16,18 +16,18 @@ void main() {
     QuestionSection(code: '1B'),
   ];
 
-  SectionSelectionCubit buildCubit(QuestionProgressStore store) {
+  SectionSelectionCubit buildCubit(StudyProgressRepository store) {
     final cubit = SectionSelectionCubit(
       catalog: catalog,
       sections: sections,
-      questionProgressStore: store,
+      studyProgressRepository: store,
     );
     addTearDown(cubit.close);
     return cubit;
   }
 
   test('summarizes every section together and each one', () async {
-    final store = FakeQuestionProgressStore.closedAfterTest();
+    final store = FakeStudyProgressRepository.closedAfterTest();
     await store.recordAnswer(
       QuizAppFixtures.answerRecord(
         QuizAppFixtures.reviewQuestions().first,
@@ -50,7 +50,7 @@ void main() {
   });
 
   test('follows the progress as answers are recorded', () async {
-    final store = FakeQuestionProgressStore.closedAfterTest();
+    final store = FakeStudyProgressRepository.closedAfterTest();
     final cubit = buildCubit(store)..watch();
     await waitUntil(() => cubit.state is AsyncData);
 
@@ -88,7 +88,7 @@ void main() {
 }
 
 /// A store whose first watch of the progress fails.
-final class _FailingOnceProgressStore extends FakeQuestionProgressStore {
+final class _FailingOnceProgressStore extends FakeStudyProgressRepository {
   var watchCount = 0;
 
   @override

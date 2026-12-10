@@ -1,16 +1,16 @@
+import 'package:exam_preset_repository/exam_preset_repository.dart';
 import 'package:bloc/bloc.dart';
 import 'package:dart_kit/dart_kit.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
 
 import '../../shared/state/stream_watching.dart';
 
 /// Watches the simulacro presets, and restores the default ones.
 final class ExamPresetsCubit extends Cubit<AsyncState<ExamPresetList>>
     with StreamWatching {
-  ExamPresetsCubit({required this.examPresetStore})
+  ExamPresetsCubit({required this.examPresetRepository})
     : super(const AsyncState.loading());
 
-  final ExamPresetStore examPresetStore;
+  final ExamPresetRepository examPresetRepository;
 
   /// Starts watching the presets, again after a failure.
   void watch() {
@@ -18,7 +18,7 @@ final class ExamPresetsCubit extends Cubit<AsyncState<ExamPresetList>>
       emit(const AsyncState.loading());
     }
     listenTo(
-      examPresetStore.watchPresets(),
+      examPresetRepository.watchPresets(),
       onData: (list) => emit(AsyncState.data(list)),
       onError: (error) => emit(AsyncState.failure(error)),
     );
@@ -27,7 +27,7 @@ final class ExamPresetsCubit extends Cubit<AsyncState<ExamPresetList>>
   /// Puts the default presets back. Returns whether it worked.
   Future<bool> restoreDefaults() async {
     try {
-      await examPresetStore.restoreDefaultPresets();
+      await examPresetRepository.restoreDefaultPresets();
       return true;
     } catch (error, stackTrace) {
       addError(error, stackTrace);

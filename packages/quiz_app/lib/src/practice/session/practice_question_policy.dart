@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 import 'practice_session_configuration.dart';
 import 'session_answers.dart';

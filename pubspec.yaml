@@ -14,8 +14,14 @@ workspace:
   - packages/question_tooling/quiz_question_compiler
   - packages/question_tooling/quiz_question_analysis
   - packages/quiz_entitlements
-  - packages/quiz_persistence
+  - packages/quiz_database
   - packages/quiz_search
+  - packages/repositories/exam_preset_repository
+  - packages/repositories/exam_repository
+  - packages/repositories/question_bank_repository
+  - packages/repositories/search_repository
+  - packages/repositories/settings_repository
+  - packages/repositories/study_progress_repository
   - packages/questions_bank/transporte_mercancias_questions_bank
   - packages/questions_bank/scs_enfermero_questions_bank
   - packages/quiz_analytics

@@ -1,12 +1,13 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_app/testing.dart';
 
 void main() {
   testWidgets('shows a localized load failure and retries', (tester) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
     var loadCount = 0;
 
     await tester.pumpApp(
@@ -17,7 +18,8 @@ void main() {
         }
         return QuizAppFixtures.questions();
       },
-      questionProgressStore: progressStore,
+      examRepository: progressStore,
+      studyProgressRepository: studyProgress,
     );
 
     expect(find.text('No se pudo cargar el progreso.'), findsOneWidget);
@@ -31,9 +33,10 @@ void main() {
   });
 
   testWidgets('starts review practice from the review count', (tester) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
     final loadCalls = <String?>[];
-    await progressStore.recordAnswer(
+    await studyProgress.recordAnswer(
       QuizAppFixtures.answerRecord(
         QuizAppFixtures.reviewQuestions().last,
         correct: false,
@@ -45,12 +48,13 @@ void main() {
         loadCalls.add(section);
         return QuizAppFixtures.loadReviewQuestions(section);
       },
-      questionProgressStore: progressStore,
+      examRepository: progressStore,
+      studyProgressRepository: studyProgress,
     );
 
     expect(
       find.descendant(
-        of: find.byKey(const ValueKey('home-incorrect-stat')),
+        of: find.byKey(HomeProgressSummary.incorrectStatKey),
         matching: find.text('1'),
       ),
       findsOneWidget,
@@ -76,7 +80,7 @@ void main() {
     expect(find.text('Tu progreso'), findsOneWidget);
     expect(
       find.descendant(
-        of: find.byKey(const ValueKey('home-incorrect-stat')),
+        of: find.byKey(HomeProgressSummary.incorrectStatKey),
         matching: find.text('0'),
       ),
       findsOneWidget,
@@ -86,9 +90,10 @@ void main() {
   testWidgets('starts pending practice from the unanswered count', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
     final loadCalls = <String?>[];
-    await progressStore.recordAnswer(
+    await studyProgress.recordAnswer(
       QuizAppFixtures.answerRecord(QuizAppFixtures.reviewQuestions().first),
     );
 
@@ -97,12 +102,13 @@ void main() {
         loadCalls.add(section);
         return QuizAppFixtures.loadReviewQuestions(section);
       },
-      questionProgressStore: progressStore,
+      examRepository: progressStore,
+      studyProgressRepository: studyProgress,
     );
 
     expect(
       find.descendant(
-        of: find.byKey(const ValueKey('home-unanswered-stat')),
+        of: find.byKey(HomeProgressSummary.unansweredStatKey),
         matching: find.text('1'),
       ),
       findsOneWidget,
@@ -128,7 +134,7 @@ void main() {
     expect(find.text('Tu progreso'), findsOneWidget);
     expect(
       find.descendant(
-        of: find.byKey(const ValueKey('home-unanswered-stat')),
+        of: find.byKey(HomeProgressSummary.unansweredStatKey),
         matching: find.text('0'),
       ),
       findsOneWidget,
@@ -138,7 +144,8 @@ void main() {
   testWidgets('starts pending practice with a ten-question batch', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
     final loadCalls = <String?>[];
     final questions = QuizAppFixtures.manyQuestions(15);
 
@@ -153,12 +160,13 @@ void main() {
                     .toList(growable: false),
         );
       },
-      questionProgressStore: progressStore,
+      examRepository: progressStore,
+      studyProgressRepository: studyProgress,
     );
 
     expect(
       find.descendant(
-        of: find.byKey(const ValueKey('home-unanswered-stat')),
+        of: find.byKey(HomeProgressSummary.unansweredStatKey),
         matching: find.text('15'),
       ),
       findsOneWidget,

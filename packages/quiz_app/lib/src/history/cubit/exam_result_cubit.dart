@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:dart_kit/dart_kit.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import '../../practice/summary/practice_summary_exam_result.dart';
@@ -9,12 +9,12 @@ import '../../practice/summary/practice_summary.dart';
 /// Loads the questions of one saved simulacro and rebuilds its summary.
 final class ExamResultCubit extends Cubit<AsyncState<PracticeSummary>> {
   ExamResultCubit({
-    required this.questionProgressStore,
+    required this.examRepository,
     required this.catalog,
     required this.result,
   }) : super(const AsyncState.loading());
 
-  final QuestionProgressStore questionProgressStore;
+  final ExamRepository examRepository;
   final QuestionCatalog catalog;
   final ExamResultRecord result;
 
@@ -24,9 +24,7 @@ final class ExamResultCubit extends Cubit<AsyncState<PracticeSummary>> {
       emit(const AsyncState.loading());
     }
     try {
-      final questions = await questionProgressStore.loadExamResultQuestions(
-        result.id,
-      );
+      final questions = await examRepository.loadExamResultQuestions(result.id);
       emit(
         AsyncState.data(
           practiceSummaryFromExamResult(

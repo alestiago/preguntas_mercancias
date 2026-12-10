@@ -3,8 +3,8 @@ import 'dart:math';
 import 'package:flutter/widgets.dart';
 import 'package:quiz_app/component_library.dart';
 import 'package:quiz_app_test/fixtures.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 part 'glossary_fixtures.dart';
 part 'history_fixtures.dart';

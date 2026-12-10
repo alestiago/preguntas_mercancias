@@ -1,16 +1,20 @@
 import 'dart:math';
 
+import 'package:exam_preset_repository/exam_preset_repository.dart';
+import 'package:question_bank_repository/question_bank_repository.dart';
 import 'package:quiz_analytics/quiz_analytics.dart';
 import 'package:quiz_app/quiz_app.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:quiz_search/quiz_search.dart';
+import 'package:settings_repository/settings_repository.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
 
-import 'fakes/fake_exam_preset_store.dart';
-import 'fakes/fake_glossary_search.dart';
-import 'fakes/fake_question_progress_store.dart';
-import 'fakes/fake_question_search.dart';
-import 'fakes/fake_settings_store.dart';
+import 'fakes/fake_exam_preset_repository.dart';
+import 'fakes/fake_exam_repository.dart';
+import 'fakes/fake_study_progress_repository.dart';
+import 'test_search_repository.dart';
+import 'fakes/fake_settings_repository.dart';
 
 /// [AppDependencies] for a test, with a fake for every store not passed.
 ///
@@ -20,28 +24,39 @@ import 'fakes/fake_settings_store.dart';
 /// so is the glossary, and without [analytics], nothing is counted. Pass the dependencies a test
 /// checks; let the rest default, so adding a dependency changes one place.
 AppDependencies testAppDependencies({
-  QuestionProgressStore? questionProgressStore,
-  ExamPresetStore? examPresetStore,
-  SettingsStore? settingsStore,
+  ExamRepository? examRepository,
+  StudyProgressRepository? studyProgressRepository,
+  ExamPresetRepository? examPresetRepository,
+  SettingsRepository? settingsRepository,
   QuestionSearch? questionSearch,
   GlossarySearch? glossarySearch,
-  LoadQuestionCatalog? loadQuestionCatalog,
-  LoadGlossary? loadGlossary,
+  Future<QuestionCatalog> Function()? loadQuestionCatalog,
+  Future<Glossary> Function()? loadGlossary,
   Analytics? analytics,
   Random? random,
 }) {
   return AppDependencies(
-    questionProgressStore:
-        questionProgressStore ?? FakeQuestionProgressStore.closedAfterTest(),
-    examPresetStore: examPresetStore ?? FakeExamPresetStore.closedAfterTest(),
-    settingsStore:
-        settingsStore ??
-        FakeSettingsStore.closedAfterTest(onboardingCompleted: true),
-    questionSearch: questionSearch ?? FakeQuestionSearch.closedAfterTest(),
-    glossarySearch: glossarySearch ?? FakeGlossarySearch.closedAfterTest(),
-    loadQuestionCatalog:
-        loadQuestionCatalog ?? () async => QuestionCatalog(const []),
-    loadGlossary: loadGlossary ?? () async => Glossary.empty,
+    examRepository: examRepository ?? FakeExamRepository.closedAfterTest(),
+    studyProgressRepository:
+        studyProgressRepository ??
+        FakeStudyProgressRepository.closedAfterTest(),
+    examPresetRepository:
+        examPresetRepository ?? FakeExamPresetRepository.closedAfterTest(),
+    settingsRepository:
+        settingsRepository ??
+        FakeSettingsRepository.closedAfterTest(onboardingCompleted: true),
+    // The real repository over fake indexes: it has no fake of its own (ADR
+    // 0011). AppDependencies closes it, and it closes them.
+    searchRepository: testSearchRepository(
+      questions: questionSearch,
+      glossary: glossarySearch,
+    ),
+    // The real repository over fake loads: it has no fake of its own (ADR
+    // 0011). AppDependencies closes it.
+    questionBank: QuestionBankRepository(
+      loadCatalog: loadQuestionCatalog ?? () async => QuestionCatalog(const []),
+      loadGlossary: loadGlossary ?? () async => Glossary.empty,
+    ),
     analytics: analytics ?? const NoopAnalytics(),
     random: random,
   );

@@ -4,8 +4,8 @@ import 'package:bloc/bloc.dart';
 import 'package:dart_kit/dart_kit.dart';
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 import '../../practice/session/practice_question_policy.dart';
 
@@ -66,12 +66,12 @@ final class SectionSelectionCubit extends Cubit<SectionSelectionState> {
   SectionSelectionCubit({
     required this.catalog,
     required this.sections,
-    required this.questionProgressStore,
+    required this.studyProgressRepository,
   }) : super(const AsyncLoading());
 
   final QuestionCatalog catalog;
   final List<QuestionSection> sections;
-  final QuestionProgressStore questionProgressStore;
+  final StudyProgressRepository studyProgressRepository;
 
   StreamSubscription<QuestionProgressSnapshot>? _subscription;
 
@@ -80,7 +80,7 @@ final class SectionSelectionCubit extends Cubit<SectionSelectionState> {
     unawaited(_subscription?.cancel());
     emit(const AsyncLoading());
     // The watch emits the current progress first, then every change.
-    _subscription = questionProgressStore.watchSnapshot().listen(
+    _subscription = studyProgressRepository.watchSnapshot().listen(
       (progressSnapshot) => emit(
         AsyncData(
           SectionSelectionData(

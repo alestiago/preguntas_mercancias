@@ -1,5 +1,5 @@
 import 'package:drift/drift.dart';
-import 'package:quiz_persistence/database_file.dart';
+import 'package:quiz_database/database_file.dart';
 
 part 'search_database.g.dart';
 

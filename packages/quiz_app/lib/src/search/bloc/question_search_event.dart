@@ -33,7 +33,14 @@ final class _QuestionSearchPreparationRequested extends QuestionSearchEvent {
 }
 
 final class _QuestionSearchRequested extends QuestionSearchEvent {
-  const _QuestionSearchRequested({this.afterPause = false, this.more = false});
+  const _QuestionSearchRequested({
+    required this.number,
+    this.afterPause = false,
+    this.more = false,
+  });
+
+  /// Which request this is, counted by the bloc. Only the latest searches.
+  final int number;
 
   /// Whether to wait [QuestionSearchBloc.typingPause] first, so that typing
   /// a word searches once.

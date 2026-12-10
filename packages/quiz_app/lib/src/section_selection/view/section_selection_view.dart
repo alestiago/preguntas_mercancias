@@ -15,6 +15,15 @@ import '../../shared/widgets/async_state_view.dart';
 import '../cubit/section_selection_cubit.dart';
 
 class SectionSelectionView extends StatelessWidget {
+  /// Finds the row of [section], or of every section when null in tests.
+  static ValueKey<String> rowKey(String? section) =>
+      ValueKey('section-selection-${section ?? 'all'}');
+
+  /// Finds the count of the row of [section], or of every section when null in tests.
+  @visibleForTesting
+  static ValueKey<String> countKey(String? section) =>
+      ValueKey('section-selection-${section ?? 'all'}-count');
+
   const SectionSelectionView({
     super.key,
     required this.catalog,
@@ -125,8 +134,8 @@ class _SectionSelectionContent extends StatelessWidget {
           AppListSection(
             children: [
               _ChoiceRow(
-                key: const ValueKey('section-selection-all'),
-                countKey: const ValueKey('section-selection-all-count'),
+                key: SectionSelectionView.rowKey(null),
+                countKey: SectionSelectionView.countKey(null),
                 leading: AppStatusBadge(
                   style: AppStatusBadgeStyle(color: theme.colors.accent),
                   child: const Icon(Icons.layers_outlined),
@@ -145,9 +154,9 @@ class _SectionSelectionContent extends StatelessWidget {
             children: [
               for (final progress in data.sections)
                 _ChoiceRow(
-                  key: ValueKey('section-selection-${progress.section.code}'),
-                  countKey: ValueKey(
-                    'section-selection-${progress.section.code}-count',
+                  key: SectionSelectionView.rowKey(progress.section.code),
+                  countKey: SectionSelectionView.countKey(
+                    progress.section.code,
                   ),
                   leading: AppStatusBadge(
                     style: AppStatusBadgeStyle(color: theme.colors.onSurface),

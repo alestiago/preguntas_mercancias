@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
@@ -101,6 +101,10 @@ class ExamHistoryList extends StatelessWidget {
 /// One finished simulacro: when it ended, what it was, its score and the
 /// time it took.
 class ExamHistoryTile extends StatelessWidget {
+  /// Finds the tile of the saved simulacro [id] in tests.
+  static ValueKey<String> resultKey(int id) =>
+      ValueKey('exam-history-result-$id');
+
   const ExamHistoryTile({super.key, required this.result, required this.onTap});
 
   final ExamResultRecord result;
@@ -117,7 +121,7 @@ class ExamHistoryTile extends StatelessWidget {
     final passed = result.scoreRatio >= 0.5;
 
     return AppListRow(
-      key: ValueKey('exam-history-result-${result.id}'),
+      key: ExamHistoryTile.resultKey(result.id),
       onTap: onTap,
       leading: Container(
         width: 46,

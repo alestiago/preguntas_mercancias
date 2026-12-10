@@ -202,7 +202,7 @@ Add a small history Cubit/BLoC that owns one subscription and exposes grouped hi
 
 ### R10 — Make initialization and observation contracts consistent
 
-**Evidence:** [HomeBloc](../packages/quiz_app/lib/src/home/bloc/home_bloc.dart), subscription plus `_loadAll`/refresh; [SettingsBloc](../packages/quiz_app/lib/src/settings/bloc/settings_bloc.dart), subscription plus `_onStarted`; [SharedPreferencesSettingsStore](../packages/quiz_persistence/lib/src/stores/shared_preferences_settings_store.dart), line 19; [fake progress store](../packages/quiz_app_test/lib/src/fakes/fake_question_progress_store.dart).
+**Evidence:** [HomeBloc](../packages/quiz_app/lib/src/home/bloc/home_bloc.dart), subscription plus `_loadAll`/refresh; [SettingsBloc](../packages/quiz_app/lib/src/settings/bloc/settings_bloc.dart), subscription plus `_onStarted`; [SharedPreferencesSettingsStore](../packages/repositories/settings_repository/lib/src/shared_preferences_settings_repository.dart), line 19; [fake progress store](../packages/quiz_app_test/lib/src/fakes/fake_exam_repository.dart).
 
 Settings is initialized through both an initial stream value and a separate load. Home similarly mixes a watched snapshot, explicit loads, and route-return refreshes. The fake's `watchSnapshot()` emits only future updates, unlike Drift's initial query result. These differences make ordering assumptions hard to see and test. The preferences adapter's initial async read followed by a broadcast subscription also needs an explicit contract for writes during subscription setup.
 
@@ -254,7 +254,7 @@ Create an app theme module with typography, layout constants, and semantic resul
 
 ### R15 — Make state snapshots immutable and equality consistent
 
-**Evidence:** [PracticeLoaded](../packages/quiz_app/lib/src/practice/bloc/practice_state.dart), line 48; [PracticeSummary](../packages/quiz_app/lib/src/practice/summary/practice_summary.dart); [HomeState](../packages/quiz_app/lib/src/home/bloc/home_state.dart); [progress model equality](../packages/quiz_persistence/lib/src/models/question_progress.dart).
+**Evidence:** [PracticeLoaded](../packages/quiz_app/lib/src/practice/bloc/practice_state.dart), line 48; [PracticeSummary](../packages/quiz_app/lib/src/practice/summary/practice_summary.dart); [HomeState](../packages/quiz_app/lib/src/home/bloc/home_state.dart); [progress model equality](../packages/repositories/study_progress_repository/lib/src/question_progress.dart).
 
 `PracticeLoaded` and `PracticeSummary` accept mutable lists/maps without defensive copying, unlike `Question` and `QuestionProgressSnapshot`. BLoC states have identity equality, while domain models maintain manual equality/hash implementations. Separate supplied counts can disagree with selected answers; review attempts also mean that attempt totals cannot always be derived from the latest-selection map.
 
@@ -274,7 +274,7 @@ Extract a small immutable answer presentation/order model or a named question tr
 
 ### R17 — Add a reusable catalog and validated section metadata
 
-**Evidence:** [loadQuestionsFromBank](../packages/quiz_app/lib/src/app/load_question_catalog.dart); [QuestionBankLoader](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart), sections/path map and `loadSection`; [home state getters](../packages/quiz_app/lib/src/home/bloc/home_state.dart); [simulacro sampling](../packages/quiz_questions/lib/src/exams/draw_exam_questions.dart); [compiler section list](../packages/questions_bank/transporte_mercancias_questions_bank/tools/compile_question_assets.dart), line 8.
+**Evidence:** [loadQuestionsFromBank](../packages/quiz_app/lib/src/app/bundled_question_bank.dart); [QuestionBankLoader](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart), sections/path map and `loadSection`; [home state getters](../packages/quiz_app/lib/src/home/bloc/home_state.dart); [simulacro sampling](../packages/quiz_questions/lib/src/exams/draw_exam_questions.dart); [compiler section list](../packages/questions_bank/transporte_mercancias_questions_bank/tools/compile_question_assets.dart), line 8.
 
 The loader recreates decoded/validated models on each load; a new loader is constructed by the default callback. Flutter's string caching does not cache these domain objects. Home/history also recreate indices. Sections are independently listed in the loader, asset-path map, and compiler, and sampling derives supported sections from the Flutter loader.
 
@@ -284,7 +284,7 @@ Introduce a small immutable question catalog with ordered questions, code lookup
 
 ### R18 — Separate pure domain APIs from Flutter and serialization
 
-**Evidence:** [question-bank README](../packages/questions_bank/transporte_mercancias_questions_bank/README.md) calls it Dart-only; [pubspec](../packages/questions_bank/transporte_mercancias_questions_bank/pubspec.yaml) and [loader](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart) depend on Flutter; [primary barrel](../packages/questions_bank/transporte_mercancias_questions_bank/lib/transporte_mercancias_questions_bank.dart) exports models, loader, and parser together; [persistence barrel](../packages/quiz_persistence/lib/quiz_persistence.dart) exposes the database; [summary model](../packages/quiz_app/lib/src/practice/summary/practice_summary.dart) belongs to practice results.
+**Evidence:** [question-bank README](../packages/questions_bank/transporte_mercancias_questions_bank/README.md) calls it Dart-only; [pubspec](../packages/questions_bank/transporte_mercancias_questions_bank/pubspec.yaml) and [loader](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart) depend on Flutter; [primary barrel](../packages/questions_bank/transporte_mercancias_questions_bank/lib/transporte_mercancias_questions_bank.dart) exports models, loader, and parser together; [persistence barrel](../packages/repositories/exam_repository/lib/exam_repository.dart) exposes the database; [summary model](../packages/quiz_app/lib/src/practice/summary/practice_summary.dart) belongs to practice results.
 
 Start with accurate documentation and narrow entry points for pure models/parser versus Flutter asset loading. Move `PracticeSummary` to the practice/domain owner. If non-Flutter reuse is needed, split the pure domain from asset and persistence adapters at package level, not just by selective imports. BLoCs can use `package:meta` for annotations instead of importing Flutter foundation once their dependency graph is pure.
 
@@ -304,7 +304,7 @@ Choose one canonical TXT location; document or remove the duplicate only after c
 
 ### R20 — Specify persistence invariants and migration workflow
 
-**Evidence:** [database schema](../packages/quiz_persistence/lib/src/database/quiz_database.dart), schema version 1; [Drift store](../packages/quiz_persistence/lib/src/stores/drift_question_progress_store.dart); [store tests](../packages/quiz_persistence/test/src/stores/drift_question_progress_store_test.dart); [web runtime assets](../apps/pm_app/web/).
+**Evidence:** [database schema](../packages/quiz_database/lib/src/quiz_database.dart), schema version 1; [Drift store](../packages/repositories/exam_repository/lib/src/drift_exam_repository.dart); [store tests](../packages/repositories/exam_repository/test/src/drift_exam_repository_test.dart); [web runtime assets](../apps/pm_app/web/).
 
 Keep the existing transaction and separate attempt/aggregate tables. They serve different queries. Document that attempts equal correct plus incorrect attempts, what first/last timestamps mean, and how a changed question-bank edition affects progress keyed only by code. History renders answer text from the current bank, so edited questions can change the apparent text of an old attempt.
 
@@ -314,7 +314,7 @@ Before changing the schema, adopt Drift's schema snapshot and migration-testing 
 
 ### R21 — Refactor test organization and asynchronous assertions
 
-**Evidence:** app widget tests, 845 lines; [practice BLoC tests](../packages/quiz_app/test/src/practice/bloc/practice_bloc_test.dart), repeated `stream.firstWhere` setup; [fake progress store](../packages/quiz_app_test/lib/src/fakes/fake_question_progress_store.dart), duplicated aggregation logic and differing watch behavior.
+**Evidence:** app widget tests, 845 lines; [practice BLoC tests](../packages/quiz_app/test/src/practice/bloc/practice_bloc_test.dart), repeated `stream.firstWhere` setup; [fake progress store](../packages/quiz_app_test/lib/src/fakes/fake_exam_repository.dart), duplicated aggregation logic and differing watch behavior.
 
 Split widget scenarios into home, practice, history, settings, and summary suites, retaining a small set of full-app journeys. Provide a `pumpApp` harness for localization/theme/providers. Use fresh fixture builders and explicit seeded randomness when order matters. Use `bloc_test` for ordinary emission assertions and private controlled fakes for races and failures. Retain `Completer` where exact ordering is the subject of the test. [bloc_test](https://pub.dev/packages/bloc_test).
 
@@ -364,7 +364,7 @@ Replace template branding and establish the real Android identifier/signing conf
 
 ### R26 — Bound work on large histories and long practice sessions
 
-**Evidence:** [Drift history query](../packages/quiz_persistence/lib/src/stores/drift_question_progress_store.dart), `_answerHistorySelect`; [history grouping](../packages/quiz_app/lib/src/history/history_page.dart); [filtered navigation](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart), `_nextFilteredState`; [home getters](../packages/quiz_app/lib/src/home/bloc/home_state.dart); [question drawer](../packages/quiz_app/lib/src/practice/widgets/question_navigation_drawer.dart).
+**Evidence:** [Drift history query](../packages/repositories/exam_repository/lib/src/drift_exam_repository.dart), `_answerHistorySelect`; [history grouping](../packages/quiz_app/lib/src/history/history_page.dart); [filtered navigation](../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart), `_nextFilteredState`; [home getters](../packages/quiz_app/lib/src/home/bloc/home_state.dart); [question drawer](../packages/quiz_app/lib/src/practice/widgets/question_navigation_drawer.dart).
 
 History loads every attempt and regroups them on updates. Home counts repeatedly reconstruct code sets. Filtered navigation performs repeated `indexOf` searches, which can become quadratic. The drawer eagerly builds every tile with a `GlobalKey`; it is currently limited to simulacro mode, typically only 30 questions, so this is low priority.
 
@@ -374,7 +374,7 @@ First measure representative large datasets. Reuse catalog indices and prepared 
 
 ### R27 — Remove tracked build caches and standardize ignore rules
 
-**Evidence:** `git ls-files '*/build/*' '*/.dart_tool/*'` lists 25 generated cache/build files inside `packages/questions_bank/transporte_mercancias_questions_bank`, including package resolution files, compiled test snapshots, and copied unit-test assets. The [root ignore file](../.gitignore) only excludes `.DS_Store`, while [persistence's ignore file](../packages/quiz_persistence/.gitignore) excludes Dart tooling and build directories. The question-bank package has no equivalent ignore file.
+**Evidence:** `git ls-files '*/build/*' '*/.dart_tool/*'` lists 25 generated cache/build files inside `packages/questions_bank/transporte_mercancias_questions_bank`, including package resolution files, compiled test snapshots, and copied unit-test assets. The [root ignore file](../.gitignore) only excludes `.DS_Store`, while [persistence's ignore file](../packages/quiz_database/.gitignore) excludes Dart tooling and build directories. The question-bank package has no equivalent ignore file.
 
 The baseline test run modified a tracked `.dill` cache; that incidental modification was restored after verification. This is direct evidence that normal development produces unrelated source-control changes.
 

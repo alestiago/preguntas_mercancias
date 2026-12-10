@@ -8,7 +8,7 @@ to people too. They are not part of the quality gate: CI never runs them.
 | `screenshots.sh` | Screenshot sets of every app; compare before and after a change |
 | `web_screenshot.sh` | Builds an app for the web and captures it in Chrome, optionally after clicks and typing (`--step`), printing page console errors |
 | `capture_page.dart` | Drives Chrome through its DevTools protocol (used by `web_screenshot.sh`) |
-| `new_package.sh` | Creates a workspace package with the repository's conventions |
+| `new_package.sh` | Creates a workspace package with the repository's conventions; `--in repositories` puts it in `packages/repositories/` (ADR 0011) |
 | `prepare_illustration.py` | Turns a drawing on paper into an asset: removes the paper and its shadows, crops the empty space and scales it (to `build/illustrations/`) |
 
 The skill in `.claude/skills/run-app/` explains when to use which.

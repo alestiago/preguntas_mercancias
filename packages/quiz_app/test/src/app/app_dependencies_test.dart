@@ -1,22 +1,26 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:question_bank_repository/question_bank_repository.dart';
 import 'package:quiz_analytics/quiz_analytics.dart';
 import 'package:quiz_app/quiz_app.dart';
 import 'package:quiz_app/src/app/app_dependencies_owner.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:search_repository/search_repository.dart';
 
 void main() {
   test('closes every owned dependency exactly once', () async {
-    final progressStore = FakeQuestionProgressStore();
-    final settingsStore = FakeSettingsStore();
+    final progressStore = FakeExamRepository();
+    final studyProgress = FakeStudyProgressRepository();
+    final settingsRepository = FakeSettingsRepository();
     final search = FakeQuestionSearch();
     final glossarySearch = FakeGlossarySearch();
     final dependencies = testAppDependencies(
-      questionProgressStore: progressStore,
-      settingsStore: settingsStore,
+      examRepository: progressStore,
+      studyProgressRepository: studyProgress,
+      settingsRepository: settingsRepository,
       questionSearch: search,
       glossarySearch: glossarySearch,
     );
@@ -25,99 +29,36 @@ void main() {
     await dependencies.close();
 
     expect(progressStore.closeCallCount, 1);
-    expect(settingsStore.closeCallCount, 1);
+    expect(studyProgress.closeCallCount, 1);
+    expect(settingsRepository.closeCallCount, 1);
     expect(search.closeCallCount, 1);
     expect(glossarySearch.closeCallCount, 1);
   });
 
-  group('glossary', () {
-    test('is empty until the catalog loads, then holds the terms', () async {
-      final dependencies = testAppDependencies(
-        loadQuestionCatalog: () async =>
-            QuestionCatalog(QuizAppFixtures.questions()),
-        loadGlossary: () async => QuizAppFixtures.glossary(),
-      );
-      expect(dependencies.glossary.value, Glossary.empty);
+  test('closes the user database once, after the stores using it', () async {
+    final closed = <String>[];
+    final studyProgress = FakeStudyProgressRepository();
+    final progressStore = FakeExamRepository();
+    final presetRepository = FakeExamPresetRepository();
+    final dependencies = AppDependencies(
+      studyProgressRepository: studyProgress,
+      examRepository: progressStore,
+      examPresetRepository: presetRepository,
+      settingsRepository: FakeSettingsRepository.closedAfterTest(),
+      searchRepository: testSearchRepository(),
+      questionBank: testQuestionBank(),
+      closeDatabase: () async {
+        closed.add('database');
+        expect(studyProgress.closeCallCount, 1);
+        expect(progressStore.closeCallCount, 1);
+        expect(presetRepository.closeCallCount, 1);
+      },
+    );
 
-      await dependencies.loadQuestionCatalog();
+    await dependencies.close();
+    await dependencies.close();
 
-      expect(dependencies.glossary.value, QuizAppFixtures.glossary());
-    });
-
-    test('starts indexing the glossary for search once it loads', () async {
-      final search = FakeGlossarySearch.closedAfterTest();
-      final dependencies = testAppDependencies(
-        glossarySearch: search,
-        loadQuestionCatalog: () async =>
-            QuestionCatalog(QuizAppFixtures.questions()),
-        loadGlossary: () async => QuizAppFixtures.glossary(),
-      );
-
-      await dependencies.loadQuestionCatalog();
-      await pumpEventQueue();
-
-      expect(search.ensureIndexedCallCount, 1);
-    });
-
-    test('a failed glossary indexing does not fail the load', () async {
-      final search = FakeGlossarySearch.closedAfterTest()
-        ..indexError = StateError('Index failed.');
-      final catalog = QuestionCatalog(QuizAppFixtures.questions());
-      final dependencies = testAppDependencies(
-        glossarySearch: search,
-        loadQuestionCatalog: () async => catalog,
-        loadGlossary: () async => QuizAppFixtures.glossary(),
-      );
-
-      expect(await dependencies.loadQuestionCatalog(), same(catalog));
-      await pumpEventQueue();
-      expect(dependencies.glossary.value, QuizAppFixtures.glossary());
-    });
-
-    test('a glossary that fails to load leaves prompts plain', () async {
-      final catalog = QuestionCatalog(QuizAppFixtures.questions());
-      var glossaryLoads = 0;
-      final dependencies = testAppDependencies(
-        loadQuestionCatalog: () async => catalog,
-        loadGlossary: () async {
-          glossaryLoads++;
-          if (glossaryLoads == 1) {
-            throw StateError('Missing asset.');
-          }
-          return QuizAppFixtures.glossary();
-        },
-      );
-
-      expect(await dependencies.loadQuestionCatalog(), same(catalog));
-      expect(dependencies.glossary.value, Glossary.empty);
-      expect(glossaryLoads, 1);
-    });
-
-    test('loads again when the catalog loads again after a failure', () async {
-      var catalogLoads = 0;
-      var glossaryLoads = 0;
-      final dependencies = testAppDependencies(
-        loadQuestionCatalog: () async {
-          catalogLoads++;
-          if (catalogLoads == 1) {
-            throw StateError('Catalog failed.');
-          }
-          return QuestionCatalog(QuizAppFixtures.questions());
-        },
-        loadGlossary: () async {
-          glossaryLoads++;
-          if (glossaryLoads == 1) {
-            throw StateError('Glossary failed.');
-          }
-          return QuizAppFixtures.glossary();
-        },
-      );
-
-      await expectLater(dependencies.loadQuestionCatalog(), throwsStateError);
-      await dependencies.loadQuestionCatalog();
-
-      expect(dependencies.glossary.value, QuizAppFixtures.glossary());
-    });
+    expect(closed, ['database']);
   });
 
   test('closes the search database once, after the searches', () async {
@@ -125,13 +66,18 @@ void main() {
     final questionSearch = FakeQuestionSearch();
     final glossarySearch = FakeGlossarySearch();
     final dependencies = AppDependencies(
-      questionProgressStore: FakeQuestionProgressStore.closedAfterTest(),
-      examPresetStore: FakeExamPresetStore.closedAfterTest(),
-      settingsStore: FakeSettingsStore.closedAfterTest(),
-      questionSearch: questionSearch,
-      glossarySearch: glossarySearch,
-      loadQuestionCatalog: () async => QuestionCatalog(const []),
-      loadGlossary: () async => Glossary.empty,
+      studyProgressRepository: FakeStudyProgressRepository.closedAfterTest(),
+      examRepository: FakeExamRepository.closedAfterTest(),
+      examPresetRepository: FakeExamPresetRepository.closedAfterTest(),
+      settingsRepository: FakeSettingsRepository.closedAfterTest(),
+      searchRepository: SearchRepository(
+        questions: questionSearch,
+        glossary: glossarySearch,
+      ),
+      questionBank: QuestionBankRepository(
+        loadCatalog: () async => QuestionCatalog(const []),
+        loadGlossary: () async => Glossary.empty,
+      ),
       closeSearchIndexes: () async {
         closed.add('database');
         expect(questionSearch.closeCallCount, 1);
@@ -145,56 +91,24 @@ void main() {
     expect(closed, ['database']);
   });
 
-  test('starts indexing the catalog for search once it loads', () async {
-    final search = FakeQuestionSearch.closedAfterTest();
-    final dependencies = testAppDependencies(
-      questionSearch: search,
-      loadQuestionCatalog: () async =>
-          QuestionCatalog(QuizAppFixtures.questions()),
+  testWidgets('the app provides the question bank it owns', (tester) async {
+    final dependencies = testAppDependencies();
+    addTearDown(dependencies.close);
+
+    await tester.pumpWidget(
+      QuizApp(
+        configuration: QuizAppFixtures.configuration,
+        dependencies: dependencies,
+      ),
     );
-    expect(search.ensureIndexedCallCount, 0);
+    await tester.pumpAndSettle();
 
-    await dependencies.loadQuestionCatalog();
-    await dependencies.loadQuestionCatalog();
-
-    expect(search.ensureIndexedCallCount, 1);
-  });
-
-  test('a failed background indexing does not fail the load', () async {
-    final search = FakeQuestionSearch.closedAfterTest()
-      ..indexError = StateError('Index failed.');
-    final catalog = QuestionCatalog(QuizAppFixtures.questions());
-    final dependencies = testAppDependencies(
-      questionSearch: search,
-      loadQuestionCatalog: () async => catalog,
+    expect(
+      tester
+          .element(find.byType(Navigator).first)
+          .read<QuestionBankRepository>(),
+      same(dependencies.questionBank),
     );
-
-    expect(await dependencies.loadQuestionCatalog(), same(catalog));
-    await pumpEventQueue();
-    expect(search.ensureIndexedCallCount, 1);
-  });
-
-  test('loads the catalog once, and again after a failure', () async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
-    final settingsStore = FakeSettingsStore.closedAfterTest();
-    var loadCount = 0;
-    final catalog = QuestionCatalog(QuizAppFixtures.questions());
-    final dependencies = testAppDependencies(
-      questionProgressStore: progressStore,
-      settingsStore: settingsStore,
-      loadQuestionCatalog: () async {
-        loadCount += 1;
-        if (loadCount == 1) {
-          throw StateError('First load failed.');
-        }
-        return catalog;
-      },
-    );
-
-    await expectLater(dependencies.loadQuestionCatalog(), throwsStateError);
-    expect(await dependencies.loadQuestionCatalog(), same(catalog));
-    expect(await dependencies.loadQuestionCatalog(), same(catalog));
-    expect(loadCount, 2);
   });
 
   testWidgets('the app provides the analytics it was given', (tester) async {
@@ -215,15 +129,17 @@ void main() {
   });
 
   testWidgets('the app does not close injected dependencies', (tester) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
-    final settingsStore = FakeSettingsStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final progressStoreProgress = FakeStudyProgressRepository.closedAfterTest();
+    final settingsRepository = FakeSettingsRepository.closedAfterTest();
 
     await tester.pumpWidget(
       QuizApp(
         configuration: QuizAppFixtures.configuration,
         dependencies: testAppDependencies(
-          questionProgressStore: progressStore,
-          settingsStore: settingsStore,
+          examRepository: progressStore,
+          studyProgressRepository: progressStoreProgress,
+          settingsRepository: settingsRepository,
         ),
       ),
     );
@@ -232,19 +148,22 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(progressStore.closeCallCount, 0);
-    expect(settingsStore.closeCallCount, 0);
+    expect(settingsRepository.closeCallCount, 0);
   });
 
   testWidgets('reports asynchronous dependency close failures', (tester) async {
     final progressStore = _FailingQuestionProgressStore();
-    final settingsStore = FakeSettingsStore();
+    // Closed by the dependencies, which the test checks.
+    final progressStoreProgress = FakeStudyProgressRepository();
+    final settingsRepository = FakeSettingsRepository();
     final errors = <Object>[];
 
     await tester.pumpWidget(
       AppDependenciesOwner(
         dependencies: testAppDependencies(
-          questionProgressStore: progressStore,
-          settingsStore: settingsStore,
+          examRepository: progressStore,
+          studyProgressRepository: progressStoreProgress,
+          settingsRepository: settingsRepository,
         ),
         onCloseError: (error, _) => errors.add(error),
         child: const SizedBox.shrink(),
@@ -255,11 +174,11 @@ void main() {
 
     expect(errors, [isA<StateError>()]);
     expect(progressStore.closeCallCount, 1);
-    expect(settingsStore.closeCallCount, 1);
+    expect(settingsRepository.closeCallCount, 1);
   });
 }
 
-final class _FailingQuestionProgressStore extends FakeQuestionProgressStore {
+final class _FailingQuestionProgressStore extends FakeExamRepository {
   @override
   Future<void> close() async {
     closeCallCount += 1;

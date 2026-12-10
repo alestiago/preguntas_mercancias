@@ -2,12 +2,11 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/onboarding/onboarding_content.dart';
-import 'package:quiz_app/src/onboarding/view/onboarding_view.dart';
 import 'package:quiz_app/src/onboarding/widgets/onboarding_illustration.dart';
-import 'package:quiz_app/src/onboarding/widgets/onboarding_step_view.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
 import 'package:ui_kit/ui_kit.dart';
+import 'package:quiz_app/testing.dart';
 
 const _steps = [
   OnboardingStep(title: 'Uno', body: 'Primero', illustration: _Illustration()),
@@ -19,12 +18,12 @@ final _textOnlySteps = [
   for (final step in _steps) OnboardingStep(title: step.title, body: step.body),
 ];
 
-const _skip = ValueKey('onboarding-skip-button');
-const _next = ValueKey('onboarding-next-button');
-const _start = ValueKey('onboarding-start-button');
-const _back = ValueKey('onboarding-back-button');
-const _pageView = ValueKey('onboarding-page-view');
-const _shuffleRow = ValueKey('onboarding-answer-shuffle-switch');
+const _skip = OnboardingView.skipButtonKey;
+const _next = OnboardingView.nextButtonKey;
+const _start = OnboardingView.startButtonKey;
+const _back = OnboardingView.backButtonKey;
+const _pageView = OnboardingView.pageViewKey;
+const _shuffleRow = OnboardingAnswerShuffleSwitch.switchKey;
 
 void main() {
   group('OnboardingView', () {
@@ -87,7 +86,7 @@ void main() {
 
       final screen = tester.getSize(find.byType(OnboardingView));
       final band = tester.getRect(
-        find.byKey(const ValueKey('onboarding-illustration-band')),
+        find.byKey(OnboardingView.illustrationBandKey),
       );
 
       expect(band.left, 0);
@@ -105,7 +104,7 @@ void main() {
 
       final screen = tester.getSize(find.byType(OnboardingView));
       final band = tester.getRect(
-        find.byKey(const ValueKey('onboarding-illustration-band')),
+        find.byKey(OnboardingView.illustrationBandKey),
       );
       final next = tester.getRect(find.byKey(_next));
 
@@ -116,9 +115,7 @@ void main() {
     testWidgets('keeps the body text to the title measure', (tester) async {
       await pumpView(tester);
 
-      final body = tester.getRect(
-        find.byKey(const ValueKey('onboarding-step-body')).first,
-      );
+      final body = tester.getRect(find.byKey(OnboardingStepView.bodyKey).first);
 
       expect(body.width, lessThanOrEqualTo(OnboardingStepView.textMaxWidth));
     });
@@ -237,7 +234,7 @@ void main() {
       await pumpView(tester);
 
       await tester.fling(
-        find.byKey(const ValueKey('onboarding-page-view')),
+        find.byKey(OnboardingView.pageViewKey),
         const Offset(-400, 0),
         1000,
       );
@@ -343,10 +340,7 @@ void main() {
 
       expect(find.text('Uno'), findsOneWidget);
       expect(find.byType(_Illustration), findsNothing);
-      expect(
-        find.byKey(const ValueKey('onboarding-illustration-band')),
-        findsNothing,
-      );
+      expect(find.byKey(OnboardingView.illustrationBandKey), findsNothing);
 
       final robot = QuizAppRobot(tester);
       await robot.nextOnboardingPage();

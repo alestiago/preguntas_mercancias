@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/home/bloc/home_bloc.dart';
 import 'package:quiz_app/src/home/widgets/home_progress_summary.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_app/testing.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 void main() {
   testWidgets('starts pending practice from the extracted summary', (
@@ -30,14 +31,14 @@ void main() {
       ),
     );
 
-    expect(find.byKey(const ValueKey('home-progress-bar')), findsOneWidget);
+    expect(find.byKey(HomeProgressSummary.progressBarKey), findsOneWidget);
     expect(
       find.bySemanticsLabel(
         'Progreso: 0 correctas, 0 por repasar y 2 pendientes.',
       ),
       findsOneWidget,
     );
-    await tester.tap(find.byKey(const ValueKey('home-unanswered-stat')));
+    await tester.tap(find.byKey(HomeProgressSummary.unansweredStatKey));
 
     expect(pendingStarted, isTrue);
     semantics.dispose();

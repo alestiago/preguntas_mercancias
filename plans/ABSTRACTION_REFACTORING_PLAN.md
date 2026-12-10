@@ -63,7 +63,7 @@ Priorities: **P1** = strongest next candidates; **P2** = useful focused follow-u
 
 ### A01 — Share an immutable question catalog
 
-**Evidence:** [question loading](../packages/quiz_app/lib/src/app/load_question_catalog.dart), [home state](../packages/quiz_app/lib/src/home/bloc/home_state.dart), [history BLoC](../packages/quiz_app/lib/src/history/answer_history.dart), and [simulacro selection](../packages/quiz_questions/lib/src/exams/draw_exam_questions.dart).
+**Evidence:** [question loading](../packages/quiz_app/lib/src/app/bundled_question_bank.dart), [home state](../packages/quiz_app/lib/src/home/bloc/home_state.dart), [history BLoC](../packages/quiz_app/lib/src/history/answer_history.dart), and [simulacro selection](../packages/quiz_questions/lib/src/exams/draw_exam_questions.dart).
 
 `loadQuestionsFromBank` constructs a loader on every call; the loader decodes and validates section JSON each time. Home owns a full question list, history builds `_questionsByCode`, and simulacro selection repeatedly filters that list by section. These are different views of the same catalog.
 
@@ -158,13 +158,13 @@ Then simplify settings observation. Home is less mechanical because it joins cat
 
 ### A08 — Replace manual preference replay only if it earns its dependency
 
-**Evidence:** [SharedPreferencesSettingsStore](../packages/quiz_persistence/lib/src/stores/shared_preferences_settings_store.dart) is 111 lines for one boolean, including a broadcast controller, cached initialization, a current value, revision tracking, cancellation, and `Stream.multi` replay.
+**Evidence:** [SharedPreferencesSettingsStore](../packages/repositories/settings_repository/lib/src/shared_preferences_settings_repository.dart) is 111 lines for one boolean, including a broadcast controller, cached initialization, a current value, revision tracking, cancellation, and `Stream.multi` replay.
 
 **Proposed concept:** an observable persisted preference: initialize once, publish successful writes, replay the latest persisted value, and close once. RxDart's `BehaviorSubject` supplies latest-value replay to new subscribers. Use an unseeded subject until the stored value is known. [RxDart](https://pub.dev/packages/rxdart), [BehaviorSubject API](https://pub.dev/documentation/rxdart/latest/rx/BehaviorSubject-class.html).
 
 **Reduction:** can remove manual subscription replay and some cached-value bookkeeping. It does not solve initialization/write ordering or persistence failures; keep explicit coordination and publish only after successful writes. Start locally inside the adapter. Extract a generic `PersistedPreference<T>` only when another setting actually needs it.
 
-**Acceptance:** preserve the [existing store tests](../packages/quiz_persistence/test/src/stores/shared_preferences_settings_store_test.dart) for writes during subscription startup, late subscribers, failed writes, and disposal; add a controlled initialization/write overlap case. Keep this P3 while there is only one setting, unless the implementation is clearly smaller after error handling is included.
+**Acceptance:** preserve the [existing store tests](../packages/repositories/settings_repository/test/src/shared_preferences_settings_repository_test.dart) for writes during subscription startup, late subscribers, failed writes, and disposal; add a controlled initialization/write overlap case. Keep this P3 while there is only one setting, unless the implementation is clearly smaller after error handling is included.
 
 ### A09 — Model the answer commit boundary explicitly
 

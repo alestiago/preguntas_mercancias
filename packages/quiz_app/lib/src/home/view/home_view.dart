@@ -21,6 +21,15 @@ import '../bloc/home_bloc.dart';
 import '../widgets/home_progress_summary.dart';
 
 class HomeView extends StatelessWidget {
+  /// Finds the button that opens the search in tests.
+  static const searchButtonKey = ValueKey('question-search-button');
+
+  /// Finds the button that opens the history in tests.
+  static const historyButtonKey = ValueKey('answer-history-button');
+
+  /// Finds the button that opens the settings in tests.
+  static const settingsButtonKey = ValueKey('settings-button');
+
   const HomeView({super.key});
 
   @override
@@ -35,21 +44,21 @@ class HomeView extends StatelessWidget {
             actions: [
               if (state case AsyncData(value: final home))
                 IconButton(
-                  key: const ValueKey('question-search-button'),
+                  key: HomeView.searchButtonKey,
                   tooltip: l10n.questionSearchTitle,
                   onPressed: () => _openSearch(context, home),
                   icon: const Icon(Icons.search),
                 ),
               if (state case AsyncData(value: final home))
                 IconButton(
-                  key: const ValueKey('answer-history-button'),
+                  key: HomeView.historyButtonKey,
                   tooltip: l10n.answerHistoryTitle,
                   onPressed: () => _openAnswerHistory(context, home),
                   icon: const Icon(Icons.history),
                 ),
               if (state is AsyncData<HomeData>)
                 IconButton(
-                  key: const ValueKey('settings-button'),
+                  key: HomeView.settingsButtonKey,
                   tooltip: l10n.settingsTitle,
                   onPressed: () => _openSettings(context),
                   icon: const Icon(Icons.settings),

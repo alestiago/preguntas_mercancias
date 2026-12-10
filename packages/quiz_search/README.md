@@ -6,6 +6,11 @@ name, aliases or definition. The design is in
 [plans/QUESTION_SEARCH_PLAN.md](../../plans/QUESTION_SEARCH_PLAN.md) and, for
 the glossary, [plans/GLOSSARY_PLAN.md](../../plans/GLOSSARY_PLAN.md).
 
+It is a data client ([ADR 0011](../../docs/decisions/0011-layers-and-repositories.md)):
+the features use [`search_repository`](../repositories/search_repository/),
+which owns the two indexes and makes them match the content before every
+search.
+
 ## Where things are
 
 | Folder | Holds |
@@ -41,11 +46,11 @@ The index is derived entirely from the bundled question assets. It can be
 dropped and rebuilt at any time, so it follows the exception in
 [ADR 0004](../../docs/decisions/0004-persistence-versioning.md): its own
 database file, no migrations, no schema dumps, and a rebuild on any schema
-change. That is why it lives here and not in `quiz_persistence`, which holds
+change. That is why it lives here and not in `quiz_database`, which holds
 the user's data and must never lose it.
 
 The index database opens its file with `openDatabaseFile()` from
-`package:quiz_persistence/database_file.dart`, so it shares the web runtime
+`package:quiz_database/database_file.dart`, so it shares the web runtime
 (`sqlite3.wasm`, `drift_worker.js`) with the user's database.
 
 ## Keeping the index fresh

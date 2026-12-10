@@ -86,8 +86,9 @@ ship the same copies; the gate checks it.
 | [`packages/quiz_analytics_posthog/`](packages/quiz_analytics_posthog/) | The PostHog provider of `quiz_analytics`, anonymous; only apps depend on it |
 | [`config/`](config/) | Build-time settings passed with `--dart-define-from-file`, such as the PostHog project token |
 | [`packages/quiz_entitlements/`](packages/quiz_entitlements/) | Pure Dart rules for paid features: what each app limits, what the user owns, and whether they may use a feature |
-| [`packages/quiz_persistence/`](packages/quiz_persistence/) | Drift-backed attempts/progress and shared-preferences settings |
+| [`packages/quiz_database/`](packages/quiz_database/) | The Drift database of the user's data: tables, migrations and schema dumps (a data client, ADR 0011) |
 | [`packages/quiz_search/`](packages/quiz_search/) | Question search: its contract and a disposable index rebuilt from the bundled questions |
+| [`packages/repositories/`](packages/repositories/) | The repository layer, one package per domain ([ADR 0011](docs/decisions/0011-layers-and-repositories.md)): `question_bank_repository` (questions and glossary, loaded once), `settings_repository` (device preferences), `exam_preset_repository` (simulacro presets), `study_progress_repository` (answers and progress), `exam_repository` (simulacros in progress and finished), `search_repository` (question and glossary search) |
 | [`docs/decisions/`](docs/decisions/) | ADRs (behavioral and persistence decisions) and the decision log |
 | [`docs/performance/`](docs/performance/) | Reproducible measurements supporting scaling changes |
 | [`docs/workflow.md`](docs/workflow.md) | Parallel work: issues, worktrees, conflicts, commit conventions |
@@ -132,8 +133,8 @@ must not be edited by hand.
 | Output | Working directory | Command |
 | --- | --- | --- |
 | Flutter localization classes | `packages/quiz_app` | `fvm flutter gen-l10n` |
-| Drift database code | `packages/quiz_persistence` | `fvm dart run build_runner build` |
-| Drift schema dumps, migration steps and schema test helpers | `packages/quiz_persistence` | `fvm dart run drift_dev make-migrations`, then `schema generate` (see its [README](packages/quiz_persistence/README.md#schema-dumps-and-migrations)) |
+| Drift database code | `packages/quiz_database` | `fvm dart run build_runner build` |
+| Drift schema dumps, migration steps and schema test helpers | `packages/quiz_database` | `fvm dart run drift_dev make-migrations`, then `schema generate` (see its [README](packages/quiz_database/README.md#schema-dumps-and-migrations)) |
 | Compiled question JSON | `packages/questions_bank/transporte_mercancias_questions_bank` | `fvm dart run tools/compile_question_assets.dart` |
 | Question analysis report (`analysis/<edition>/report.md`) | each bank in `packages/questions_bank/` | `fvm dart run tools/analyze_questions.dart`, after compiling |
 

@@ -1,0 +1,24 @@
+name: quiz_database
+description: The Drift database of the apps' user data, its migrations and schema dumps, a data client (ADR 0011).
+version: 0.1.0
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  drift: ^2.34.3
+  drift_flutter: ^0.3.1
+  flutter:
+    sdk: flutter
+  quiz_questions:
+    path: ../quiz_questions
+
+dev_dependencies:
+  build_runner: ^2.10.4
+  drift_dev: ^2.34.3
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter

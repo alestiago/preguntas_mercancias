@@ -1,15 +1,19 @@
+import 'package:exam_preset_repository/exam_preset_repository.dart';
+import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:question_bank_repository/question_bank_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
 import '../navigation/app_navigator.dart';
 import '../shared/state/action_cubit.dart';
+import 'cubit/exam_draw_counts_cubit.dart';
 import 'cubit/exam_preset_editor_cubit.dart';
 import '../navigation/app_page.dart';
 import 'widgets/exam_scoring_sheet.dart';
@@ -20,6 +24,41 @@ import 'widgets/exam_scoring_sheet.dart';
 /// 0008). It pops with the saved preset, or with null when the preset was
 /// deleted or nothing was saved.
 class ExamPresetEditorPage extends StatelessWidget implements AppPage {
+  /// Finds the button that deletes the preset in tests.
+  @visibleForTesting
+  static const deleteButtonKey = ValueKey('exam-preset-delete-button');
+
+  /// Finds the name field in tests.
+  static const nameFieldKey = ValueKey('exam-preset-name-field');
+
+  /// Finds the question count field in tests.
+  static const questionCountFieldKey = ValueKey(
+    'exam-preset-question-count-field',
+  );
+
+  /// Finds the switch for immediate feedback in tests.
+  static const feedbackSwitchKey = ValueKey('exam-preset-feedback-switch');
+
+  /// Finds the control that chooses which questions come out in tests.
+  static const drawControlKey = ValueKey('exam-preset-draw-control');
+
+  /// Finds the button that restores a built-in preset in tests.
+  @visibleForTesting
+  static const resetButtonKey = ValueKey('exam-preset-reset-button');
+
+  /// Finds the save button in tests.
+  static const saveButtonKey = ValueKey('exam-preset-save-button');
+
+  /// Finds the button that confirms deleting the preset in tests.
+  @visibleForTesting
+  static const confirmDeleteButtonKey = ValueKey(
+    'confirm-delete-exam-preset-button',
+  );
+
+  /// Finds the box with the points of [field] in tests.
+  static ValueKey<String> pointsKey(ExamScoringField field) =>
+      ValueKey('exam-preset-${field.name}-points');
+
   const ExamPresetEditorPage({super.key, this.preset});
 
   /// The preset to edit, or null to create one.
@@ -45,11 +84,21 @@ class ExamPresetEditorPage extends StatelessWidget implements AppPage {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => ExamPresetEditorCubit(
-        examPresetStore: context.read<ExamPresetStore>(),
-        preset: preset,
-      ),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) => ExamPresetEditorCubit(
+            examPresetRepository: context.read<ExamPresetRepository>(),
+            preset: preset,
+          ),
+        ),
+        BlocProvider(
+          create: (context) => ExamDrawCountsCubit(
+            questionBank: context.read<QuestionBankRepository>(),
+            studyProgressRepository: context.read<StudyProgressRepository>(),
+          )..load(),
+        ),
+      ],
       child: _ExamPresetEditorView(
         preset: preset,
         officialExam: context.read<QuizAppConfiguration>().mainExam,
@@ -74,12 +123,15 @@ class _ExamPresetEditorView extends StatefulWidget {
 }
 
 class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
-  final _formKey = GlobalKey<FormState>();
   late final TextEditingController _nameController;
   late final TextEditingController _questionCountController;
   late bool _immediateFeedback;
   late ExamDraw _draw;
   late PointsExamScoring _scoring;
+
+  /// Whether saving found the question count out of range. Its error shows
+  /// from then until the count is fixed.
+  var _questionCountChecked = false;
 
   /// The choices of «Qué preguntas salen», in the order of the control.
   static const _draws = [
@@ -177,7 +229,7 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
           actions: [
             if (preset != null)
               IconButton(
-                key: const ValueKey('exam-preset-delete-button'),
+                key: ExamPresetEditorPage.deleteButtonKey,
                 tooltip: l10n.examPresetDelete,
                 onPressed: status == ActionStatus.inProgress
                     ? null
@@ -187,107 +239,103 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
           ],
         ),
         body: SafeArea(
-          child: Form(
-            key: _formKey,
-            child: AppContentFrame(
-              child: ListView(
-                padding: const EdgeInsets.all(AppLayout.pageHorizontalInset),
-                children: [
-                  ListenableBuilder(
-                    listenable: _questionCountController,
-                    builder: (context, _) => TextFormField(
-                      key: const ValueKey('exam-preset-name-field'),
-                      controller: _nameController,
-                      textCapitalization: TextCapitalization.sentences,
-                      decoration: InputDecoration(
-                        labelText: l10n.examPresetNameLabel,
-                        hintText: _defaultName(l10n),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.space20),
-                  TextFormField(
-                    key: const ValueKey('exam-preset-question-count-field'),
-                    controller: _questionCountController,
-                    keyboardType: TextInputType.number,
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                    decoration: InputDecoration(
-                      labelText: l10n.examPresetQuestionCountLabel,
-                    ),
-                    // The reset button follows the count as it is typed.
-                    onChanged: (_) => setState(() {}),
-                    validator: (_) => _questionCount == null
-                        ? l10n.examPresetQuestionCountError(
+          child: AppContentFrame(
+            child: ListView(
+              padding: const EdgeInsets.all(AppLayout.pageHorizontalInset),
+              children: [
+                AppTextField(
+                  key: ExamPresetEditorPage.nameFieldKey,
+                  label: Text(l10n.examPresetNameLabel),
+                  controller: _nameController,
+                  textCapitalization: TextCapitalization.sentences,
+                  hint: switch (_defaultName(l10n)) {
+                    final name? => Text(name),
+                    null => null,
+                  },
+                ),
+                const SizedBox(height: AppSpacing.space16),
+                AppTextField(
+                  key: ExamPresetEditorPage.questionCountFieldKey,
+                  label: Text(l10n.examPresetQuestionCountLabel),
+                  controller: _questionCountController,
+                  keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                  // The name's hint and the reset button follow the count
+                  // as it is typed.
+                  onChanged: (_) => setState(() {}),
+                  error: _questionCountChecked && _questionCount == null
+                      ? Text(
+                          l10n.examPresetQuestionCountError(
                             ExamPresetEditorPage.maxQuestionCount,
-                          )
-                        : null,
+                          ),
+                        )
+                      : null,
+                ),
+                sectionSpacing,
+                _SectionLabel(child: Text(l10n.examSettingsFeedbackTitle)),
+                AppListRow(
+                  key: ExamPresetEditorPage.feedbackSwitchKey,
+                  title: Text(l10n.examPresetImmediateFeedbackTitle),
+                  subtitle: Text(l10n.examPresetImmediateFeedbackSubtitle),
+                  trailing: AppSwitch(
+                    value: _immediateFeedback,
+                    onChanged: (value) =>
+                        setState(() => _immediateFeedback = value),
                   ),
-                  sectionSpacing,
-                  _SectionLabel(child: Text(l10n.examSettingsFeedbackTitle)),
-                  AppListRow(
-                    key: const ValueKey('exam-preset-feedback-switch'),
-                    title: Text(l10n.examPresetImmediateFeedbackTitle),
-                    subtitle: Text(l10n.examPresetImmediateFeedbackSubtitle),
-                    trailing: AppSwitch(
-                      value: _immediateFeedback,
-                      onChanged: (value) =>
-                          setState(() => _immediateFeedback = value),
-                    ),
-                    onTap: () => setState(
-                      () => _immediateFeedback = !_immediateFeedback,
-                    ),
-                    showsChevron: false,
-                  ),
-                  sectionSpacing,
-                  _SectionLabel(child: Text(l10n.examSettingsDrawTitle)),
-                  const SizedBox(height: AppSpacing.space8),
-                  AppSegmentedControl(
-                    key: const ValueKey('exam-preset-draw-control'),
+                  onTap: () =>
+                      setState(() => _immediateFeedback = !_immediateFeedback),
+                  showsChevron: false,
+                ),
+                sectionSpacing,
+                _SectionLabel(child: Text(l10n.examSettingsDrawTitle)),
+                const SizedBox(height: AppSpacing.space8),
+                BlocBuilder<ExamDrawCountsCubit, AsyncState<ExamDrawCounts>>(
+                  builder: (context, counts) => AppSegmentedControl(
+                    key: ExamPresetEditorPage.drawControlKey,
                     segments: [
-                      Text(l10n.examSettingsDrawBalanced),
-                      Text(l10n.examSettingsDrawUnansweredFirst),
-                      Text(l10n.examSettingsDrawMistakesFirst),
+                      for (final draw in _draws)
+                        _DrawSegment(draw: draw, counts: counts),
                     ],
                     selectedIndex: _draws.indexOf(_draw).clamp(0, 2),
                     onChanged: (index) => setState(() => _draw = _draws[index]),
                   ),
-                  const SizedBox(height: AppSpacing.space8),
-                  _Caption(
-                    child: Text(switch (_draw) {
-                      BalancedBySectionExamDraw() =>
-                        l10n.examPresetDrawBalancedDescription,
-                      UnansweredFirstExamDraw() =>
-                        l10n.examPresetDrawUnansweredFirstDescription,
-                      MistakesFirstExamDraw() =>
-                        l10n.examPresetDrawMistakesFirstDescription,
-                    }),
-                  ),
-                  sectionSpacing,
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _SectionLabel(
-                          child: Text(l10n.examSettingsScoringTitle),
-                        ),
+                ),
+                const SizedBox(height: AppSpacing.space8),
+                _Caption(
+                  child: Text(switch (_draw) {
+                    BalancedBySectionExamDraw() =>
+                      l10n.examPresetDrawBalancedDescription,
+                    UnansweredFirstExamDraw() =>
+                      l10n.examPresetDrawUnansweredFirstDescription,
+                    MistakesFirstExamDraw() =>
+                      l10n.examPresetDrawMistakesFirstDescription,
+                  }),
+                ),
+                sectionSpacing,
+                Row(
+                  children: [
+                    Expanded(
+                      child: _SectionLabel(
+                        child: Text(l10n.examSettingsScoringTitle),
                       ),
-                      TextButton(
-                        key: const ValueKey('exam-preset-reset-button'),
-                        onPressed: _isOfficial ? null : _resetToOfficial,
-                        child: Text(l10n.examPresetResetToOfficial),
-                      ),
-                    ],
-                  ),
-                  _ScoringFields(scoring: _scoring, onTap: _editScoring),
-                  sectionSpacing,
-                  AppButton(
-                    key: const ValueKey('exam-preset-save-button'),
-                    onPressed: status == ActionStatus.inProgress
-                        ? null
-                        : () => _save(context),
-                    child: Text(l10n.examPresetSave),
-                  ),
-                ],
-              ),
+                    ),
+                    TextButton(
+                      key: ExamPresetEditorPage.resetButtonKey,
+                      onPressed: _isOfficial ? null : _resetToOfficial,
+                      child: Text(l10n.examPresetResetToOfficial),
+                    ),
+                  ],
+                ),
+                _ScoringFields(scoring: _scoring, onTap: _editScoring),
+                sectionSpacing,
+                AppButton(
+                  key: ExamPresetEditorPage.saveButtonKey,
+                  onPressed: status == ActionStatus.inProgress
+                      ? null
+                      : () => _save(context),
+                  child: Text(l10n.examPresetSave),
+                ),
+              ],
             ),
           ),
         ),
@@ -303,7 +351,8 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
 
   Future<void> _save(BuildContext context) async {
     final count = _questionCount;
-    if (!_formKey.currentState!.validate() || count == null) {
+    if (count == null) {
+      setState(() => _questionCountChecked = true);
       return;
     }
     final typedName = _nameController.text.trim();
@@ -331,7 +380,7 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
       cancelLabel: Text(l10n.cancel),
       confirmLabel: Text(
         l10n.examPresetDeleteConfirm,
-        key: const ValueKey('confirm-delete-exam-preset-button'),
+        key: ExamPresetEditorPage.confirmDeleteButtonKey,
       ),
     );
     if (confirmed && await cubit.delete() && context.mounted) {
@@ -394,10 +443,46 @@ class _ScoringFields extends StatelessWidget {
         for (final field in ExamScoringField.values)
           Expanded(
             child: AppFieldButton(
-              key: ValueKey('exam-preset-${field.name}-points'),
+              key: ExamPresetEditorPage.pointsKey(field),
               label: Text(field.label(l10n)),
               value: ExamScoringPointsText(points: field.pointsOf(scoring)),
               onTap: () => onTap(field),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// A choice of «Qué preguntas salen», with how many of the bank's questions
+/// it favors below. While they are counted, an empty line keeps the control
+/// from jumping; when counting fails, no count shows.
+class _DrawSegment extends StatelessWidget {
+  const _DrawSegment({required this.draw, required this.counts});
+
+  final ExamDraw draw;
+  final AsyncState<ExamDrawCounts> counts;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = UiKitTheme.of(context);
+    final count = counts.valueOrNull?.of(draw);
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(switch (draw) {
+          BalancedBySectionExamDraw() => l10n.examSettingsDrawBalanced,
+          UnansweredFirstExamDraw() => l10n.examSettingsDrawUnansweredFirst,
+          MistakesFirstExamDraw() => l10n.examSettingsDrawMistakesFirst,
+        }),
+        if (count != null || counts is AsyncLoading)
+          Text(
+            count == null ? ' ' : l10n.examQuestionCount(count),
+            style: theme.typography.label.copyWith(
+              fontWeight: FontWeight.w400,
+              color: theme.colors.onSurfaceMuted,
             ),
           ),
       ],

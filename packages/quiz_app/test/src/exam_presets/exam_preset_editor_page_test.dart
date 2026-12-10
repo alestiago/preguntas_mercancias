@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_app/testing.dart';
 
 const _penalty = ExamPreset(
   id: 'penalty',
@@ -14,19 +15,23 @@ const _penalty = ExamPreset(
 );
 
 void main() {
-  late FakeExamPresetStore presetStore;
+  late FakeExamPresetRepository presetStore;
 
   setUp(() {
-    presetStore = FakeExamPresetStore.closedAfterTest(
+    presetStore = FakeExamPresetRepository.closedAfterTest(
       defaultPresets: const [_penalty],
     );
   });
 
-  Future<QuizAppRobot> openPresets(WidgetTester tester) async {
+  Future<QuizAppRobot> openPresets(
+    WidgetTester tester, {
+    FakeStudyProgressRepository? studyProgress,
+  }) async {
     await tester.pumpApp(
       loadQuestions: (_) async => QuizAppFixtures.questions(),
-      questionProgressStore: FakeQuestionProgressStore.closedAfterTest(),
-      examPresetStore: presetStore,
+      examRepository: FakeExamRepository.closedAfterTest(),
+      studyProgressRepository: studyProgress,
+      examPresetRepository: presetStore,
     );
     final robot = QuizAppRobot(tester);
     await robot.openSettings();
@@ -34,8 +39,7 @@ void main() {
     return robot;
   }
 
-  Finder resetButton() =>
-      find.byKey(const ValueKey('exam-preset-reset-button'));
+  Finder resetButton() => find.byKey(ExamPresetEditorPage.resetButtonKey);
 
   bool isEnabled(WidgetTester tester, Finder button) =>
       tester.widget<TextButton>(button).onPressed != null;
@@ -54,11 +58,32 @@ void main() {
     expect(find.text('Puntuación'), findsOneWidget);
     expect(
       find.descendant(
-        of: find.byKey(const ValueKey('exam-preset-incorrect-points')),
+        of: find.byKey(
+          ExamPresetEditorPage.pointsKey(ExamScoringField.incorrect),
+        ),
         matching: find.text('−0,25'),
       ),
       findsOneWidget,
     );
+  });
+
+  testWidgets('counts the questions each draw favors', (tester) async {
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
+    final [first, _] = QuizAppFixtures.questions();
+    await studyProgress.recordAnswer(
+      QuizAppFixtures.answerRecord(first, correct: false),
+    );
+    final robot = await openPresets(tester, studyProgress: studyProgress);
+
+    await robot.openExamPreset('penalty');
+    await robot.scroll(300);
+
+    Finder inControl(String text) => find.descendant(
+      of: find.byKey(ExamPresetEditorPage.drawControlKey),
+      matching: find.text(text),
+    );
+    expect(inControl('2 preguntas'), findsOneWidget);
+    expect(inControl('1 pregunta'), findsNWidgets(2));
   });
 
   testWidgets('saves which questions come out and their points', (
@@ -68,9 +93,9 @@ void main() {
 
     await robot.createExamPreset();
     await robot.choosePresetDraw('Sin responder');
-    await robot.changePresetPoints('correct', 2);
-    await robot.changePresetPoints('incorrect', -2);
-    await robot.changePresetPoints('unanswered', -1);
+    await robot.changePresetPoints(ExamScoringField.correct, 2);
+    await robot.changePresetPoints(ExamScoringField.incorrect, -2);
+    await robot.changePresetPoints(ExamScoringField.unanswered, -1);
     await robot.savePreset(name: 'Exigente');
 
     final created = presetStore.presets.last;
@@ -97,11 +122,13 @@ void main() {
     final robot = await openPresets(tester);
 
     await robot.createExamPreset();
-    await robot.changePresetPoints('incorrect', 3);
+    await robot.changePresetPoints(ExamScoringField.incorrect, 3);
 
     expect(
       find.descendant(
-        of: find.byKey(const ValueKey('exam-preset-incorrect-points')),
+        of: find.byKey(
+          ExamPresetEditorPage.pointsKey(ExamScoringField.incorrect),
+        ),
         matching: find.text('0'),
       ),
       findsOneWidget,

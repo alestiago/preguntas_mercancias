@@ -4,6 +4,11 @@ import 'package:ui_kit/ui_kit.dart';
 
 /// A glossary term in the A–Z list: its name and the start of its definition.
 class GlossaryTermTile extends StatelessWidget {
+  /// Finds the tile of the term [termId] in tests.
+  @visibleForTesting
+  static ValueKey<String> termKey(String termId) =>
+      ValueKey('glossary-term-$termId');
+
   const GlossaryTermTile({super.key, required this.term, required this.onTap});
 
   final GlossaryTerm term;
@@ -16,7 +21,7 @@ class GlossaryTermTile extends StatelessWidget {
         horizontal: AppLayout.pageHorizontalInset,
       ),
       child: AppListRow(
-        key: ValueKey('glossary-term-${term.id}'),
+        key: GlossaryTermTile.termKey(term.id),
         onTap: onTap,
         title: Text(term.term),
         subtitle: Text(

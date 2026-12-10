@@ -1,7 +1,7 @@
 import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
@@ -18,6 +18,10 @@ import '../widgets/exam_history_list.dart';
 
 /// The simulacros tab of the history: every finished simulacro, newest first.
 class ExamHistoryView extends StatelessWidget {
+  /// Finds the button that starts a simulacro when there is none yet in tests.
+  @visibleForTesting
+  static const startExamButtonKey = ValueKey('exam-history-start-exam-button');
+
   const ExamHistoryView({super.key, required this.catalog});
 
   final QuestionCatalog catalog;
@@ -64,7 +68,7 @@ class ExamHistoryView extends StatelessWidget {
             icon: const Icon(Icons.fact_check_outlined),
             message: Text(l10n.examHistoryEmpty),
             action: AppButton(
-              key: const ValueKey('exam-history-start-exam-button'),
+              key: ExamHistoryView.startExamButtonKey,
               onPressed: () => _startSimulacro(context),
               child: Text(l10n.examHistoryStartExam),
             ),

@@ -6,10 +6,10 @@ import 'package:quiz_app/src/practice/session/practice_session_configuration.dar
 import 'package:quiz_app/src/practice/session/question_answer_presentation.dart';
 import 'package:quiz_app/src/practice/session/session_answers.dart';
 import 'package:quiz_app/src/practice/session/session_questions.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 void main() {
   group('SessionAnswers', () {

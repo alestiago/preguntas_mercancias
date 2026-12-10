@@ -31,6 +31,27 @@ import '../widgets/onboarding_step_view.dart';
 /// [onFinished] runs when the user skips or starts. The caller decides what
 /// finishing means (persist the flag, or just pop).
 class OnboardingView extends StatefulWidget {
+  /// Finds the band behind the illustrations in tests.
+  @visibleForTesting
+  static const illustrationBandKey = ValueKey('onboarding-illustration-band');
+
+  /// Finds the pages in tests.
+  @visibleForTesting
+  static const pageViewKey = ValueKey('onboarding-page-view');
+
+  /// Finds the button that finishes the onboarding in tests.
+  static const startButtonKey = ValueKey('onboarding-start-button');
+
+  /// Finds the button that goes to the next page in tests.
+  static const nextButtonKey = ValueKey('onboarding-next-button');
+
+  /// Finds the button that goes back a page in tests.
+  @visibleForTesting
+  static const backButtonKey = ValueKey('onboarding-back-button');
+
+  /// Finds the button that skips the onboarding in tests.
+  static const skipButtonKey = ValueKey('onboarding-skip-button');
+
   const OnboardingView({
     super.key,
     required this.content,
@@ -160,9 +181,7 @@ class _OnboardingViewState extends State<OnboardingView> {
                             right: 0,
                             height: bandHeight,
                             child: ColoredBox(
-                              key: const ValueKey(
-                                'onboarding-illustration-band',
-                              ),
+                              key: OnboardingView.illustrationBandKey,
                               color: UiKitTheme.of(context).colors.background,
                             ),
                           ),
@@ -170,7 +189,7 @@ class _OnboardingViewState extends State<OnboardingView> {
                         // illustration changes the page. Each page leaves the
                         // band's height empty at the top.
                         PageView(
-                          key: const ValueKey('onboarding-page-view'),
+                          key: OnboardingView.pageViewKey,
                           controller: _pageController,
                           // Flutter only drags scrollables with touch by
                           // default. Allow mouse and trackpad too, so swiping
@@ -259,13 +278,13 @@ class _OnboardingViewState extends State<OnboardingView> {
                         // bottom, within thumb reach.
                         if (_isLastPage)
                           AppButton(
-                            key: const ValueKey('onboarding-start-button'),
+                            key: OnboardingView.startButtonKey,
                             onPressed: widget.onFinished,
                             child: Text(l10n.onboardingStart),
                           )
                         else
                           AppButton(
-                            key: const ValueKey('onboarding-next-button'),
+                            key: OnboardingView.nextButtonKey,
                             onPressed: _goToNextPage,
                             trailing: const Icon(Icons.arrow_forward),
                             child: Text(l10n.onboardingNext),
@@ -299,7 +318,7 @@ class _OnboardingViewState extends State<OnboardingView> {
                 maintainAnimation: true,
                 maintainState: true,
                 child: IconButton(
-                  key: const ValueKey('onboarding-back-button'),
+                  key: OnboardingView.backButtonKey,
                   onPressed: _isFirstPage ? null : _goToPreviousPage,
                   tooltip: l10n.onboardingBack,
                   icon: const BackButtonIcon(),
@@ -311,7 +330,7 @@ class _OnboardingViewState extends State<OnboardingView> {
                 maintainAnimation: true,
                 maintainState: true,
                 child: AppButton(
-                  key: const ValueKey('onboarding-skip-button'),
+                  key: OnboardingView.skipButtonKey,
                   kind: AppButtonKind.quiet,
                   style: AppButtonStyle(
                     foregroundColor: UiKitTheme.of(context)

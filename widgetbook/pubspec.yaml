@@ -19,8 +19,10 @@ dependencies:
     path: ../apps/pm_app
   scs_preguntas:
     path: ../apps/scs_preguntas
-  quiz_persistence:
-    path: ../packages/quiz_persistence
+  exam_repository:
+    path: ../packages/repositories/exam_repository
+  study_progress_repository:
+    path: ../packages/repositories/study_progress_repository
   quiz_questions:
     path: ../packages/quiz_questions
   quiz_app:

@@ -51,11 +51,11 @@ index; see the decision log).
 
 ## Related code
 
-- [`packages/quiz_persistence/lib/src/database/quiz_database.dart`](../../packages/quiz_persistence/lib/src/database/quiz_database.dart)
-- [`packages/quiz_persistence/test/`](../../packages/quiz_persistence/test/)
-- [`packages/quiz_persistence/drift_schemas/`](../../packages/quiz_persistence/drift_schemas/):
+- [`packages/quiz_database/lib/src/quiz_database.dart`](../../packages/quiz_database/lib/src/quiz_database.dart)
+- [`packages/quiz_database/test/`](../../packages/quiz_database/test/)
+- [`packages/quiz_database/drift_schemas/`](../../packages/quiz_database/drift_schemas/):
   one schema dump per version, kept by `tool/regen.sh`
-- [`packages/quiz_persistence/test/drift/quiz_database/migration_test.dart`](../../packages/quiz_persistence/test/drift/quiz_database/migration_test.dart):
+- [`packages/quiz_database/test/drift/quiz_database/migration_test.dart`](../../packages/quiz_database/test/drift/quiz_database/migration_test.dart):
   point 5 above
 - [`packages/quiz_search/lib/src/database/search_database.dart`](../../packages/quiz_search/lib/src/database/search_database.dart):
   the derived database, which drops and recreates its tables instead

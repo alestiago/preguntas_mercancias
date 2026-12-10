@@ -5,9 +5,10 @@ import 'package:flutter_test_kit/flutter_test_kit.dart';
 import 'package:quiz_app/quiz_app.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
-import 'fakes/fake_exam_preset_store.dart';
-import 'fakes/fake_question_progress_store.dart';
-import 'fakes/fake_settings_store.dart';
+import 'fakes/fake_exam_preset_repository.dart';
+import 'fakes/fake_exam_repository.dart';
+import 'fakes/fake_study_progress_repository.dart';
+import 'fakes/fake_settings_repository.dart';
 import 'fixtures/quiz_app_fixtures.dart';
 import 'quiz_app_robot.dart';
 import 'test_app_dependencies.dart';
@@ -25,8 +26,10 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
 
   setUpAll(() async {
     await loadAppFonts();
-    catalog = await loadQuestionCatalogFrom(configuration.questionBank)();
-    glossary = await loadGlossaryFrom(configuration.questionBank)();
+    final bank = bundledQuestionBank(configuration.questionBank);
+    catalog = await bank.loadCatalog();
+    glossary = bank.glossary;
+    await bank.close();
   });
 
   Future<QuizAppRobot> start(
@@ -38,15 +41,16 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
     bool paused = false,
   }) async {
     tester.useViewport(viewport);
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
-    final settingsStore = FakeSettingsStore.closedAfterTest(
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
+    final settingsRepository = FakeSettingsRepository.closedAfterTest(
       answerShuffleEnabled: false,
       onboardingCompleted: onboarded,
     );
     if (answered) {
       // The first question answered correctly, the second one not.
       for (final (index, question) in catalog.questions.take(2).indexed) {
-        await progressStore.recordAnswer(
+        await studyProgress.recordAnswer(
           QuizAppFixtures.answerRecord(
             question,
             correct: index == 0,
@@ -66,7 +70,7 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
       // The latest simulacro's answers, which fold into one history row.
       // They repeat the outcomes above, so home doesn't change.
       for (final (index, question) in catalog.questions.take(2).indexed) {
-        await progressStore.recordAnswer(
+        await studyProgress.recordAnswer(
           QuizAppFixtures.answerRecord(
             question,
             correct: index == 0,
@@ -91,11 +95,12 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
       QuizApp(
         configuration: configuration,
         dependencies: testAppDependencies(
-          questionProgressStore: progressStore,
-          examPresetStore: FakeExamPresetStore.closedAfterTest(
+          examRepository: progressStore,
+          studyProgressRepository: studyProgress,
+          examPresetRepository: FakeExamPresetRepository.closedAfterTest(
             defaultPresets: configuration.questionBank.defaultExamPresets,
           ),
-          settingsStore: settingsStore,
+          settingsRepository: settingsRepository,
           loadQuestionCatalog: () async =>
               loadFails ? throw StateError('Load failed.') : catalog,
           loadGlossary: () async => glossary,

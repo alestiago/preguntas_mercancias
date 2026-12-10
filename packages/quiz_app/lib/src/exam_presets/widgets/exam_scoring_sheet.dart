@@ -70,6 +70,13 @@ class ExamScoringPointsText extends StatelessWidget {
 /// The sheet that sets the points of every kind of answer, with the one the
 /// person tapped highlighted. Each change reaches [onChanged] at once.
 class ExamScoringSheet extends StatefulWidget {
+  /// Finds the button that closes the sheet in tests.
+  static const doneButtonKey = ValueKey('exam-scoring-sheet-done');
+
+  /// Finds the row with the stepper of [field] in tests.
+  static ValueKey<String> rowKey(ExamScoringField field) =>
+      ValueKey('exam-scoring-sheet-${field.name}');
+
   const ExamScoringSheet({
     super.key,
     required this.scoring,
@@ -130,7 +137,7 @@ class _ExamScoringSheetState extends State<ExamScoringSheet> {
           const SizedBox(height: AppSpacing.space12),
           for (final field in ExamScoringField.values)
             Container(
-              key: ValueKey('exam-scoring-sheet-${field.name}'),
+              key: ExamScoringSheet.rowKey(field),
               constraints: const BoxConstraints(minHeight: 60),
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.space8 + 2,
@@ -178,7 +185,7 @@ class _ExamScoringSheetState extends State<ExamScoringSheet> {
             ),
           const SizedBox(height: AppSpacing.space16),
           AppButton(
-            key: const ValueKey('exam-scoring-sheet-done'),
+            key: ExamScoringSheet.doneButtonKey,
             onPressed: () => Navigator.of(context).pop(),
             child: Text(l10n.examPresetScoringDone),
           ),

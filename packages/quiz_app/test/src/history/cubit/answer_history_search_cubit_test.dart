@@ -34,7 +34,7 @@ void main() {
     Duration typingPause = Duration.zero,
   }) {
     final cubit = AnswerHistorySearchCubit(
-      questionSearch: search,
+      searchRepository: testSearchRepository(questions: search),
       catalog: catalog,
       typingPause: typingPause,
     );

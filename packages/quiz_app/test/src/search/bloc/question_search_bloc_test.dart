@@ -33,7 +33,7 @@ void main() {
 
   QuestionSearchBloc buildBloc({int pageSize = 30, Duration? typingPause}) {
     final bloc = QuestionSearchBloc(
-      questionSearch: search,
+      searchRepository: testSearchRepository(questions: search),
       catalog: catalog,
       typingPause: typingPause ?? Duration.zero,
       pageSize: pageSize,
@@ -87,7 +87,7 @@ void main() {
     final slowSearch = _SlowIndexingSearch(indexing.future);
     addTearDown(slowSearch.close);
     final bloc = QuestionSearchBloc(
-      questionSearch: slowSearch,
+      searchRepository: testSearchRepository(questions: slowSearch),
       catalog: catalog,
       typingPause: Duration.zero,
     );
@@ -196,7 +196,7 @@ void main() {
     final slowSearch = _ControlledSearch(catalog);
     addTearDown(slowSearch.close);
     final bloc = QuestionSearchBloc(
-      questionSearch: slowSearch,
+      searchRepository: testSearchRepository(questions: slowSearch),
       catalog: catalog,
       typingPause: Duration.zero,
     );

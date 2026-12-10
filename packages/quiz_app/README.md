@@ -37,9 +37,11 @@ question-asset ownership, generation, and the full quality gate.
 | `lib/src/navigation/` | Central page-route construction |
 | `lib/l10n/` | Spanish ARB source and generated localization classes |
 
-Pages create feature-specific BLoCs or Cubits. Application-scoped stores are
-injected and remain owned by `AppDependenciesOwner`; feature state objects must
-not close them. Tests replace those dependencies with `testAppDependencies`
+Pages create feature-specific BLoCs or Cubits. Application-scoped repositories
+and stores are injected and remain owned by `AppDependenciesOwner`; feature
+state objects must not close them. Repositories replace the stores in phases
+([ADR 0011](../../docs/decisions/0011-layers-and-repositories.md)): the
+question bank is `QuestionBankRepository`. Tests replace those dependencies with `testAppDependencies`
 and the fakes of `quiz_app_test`.
 
 ## State and event conventions

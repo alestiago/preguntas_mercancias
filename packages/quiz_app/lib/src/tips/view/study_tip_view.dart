@@ -13,6 +13,22 @@ import '../study_tip.dart';
 /// [onDismissed] runs when the user taps the button at the bottom. The caller
 /// decides what that means (remember the tip as seen, or just pop).
 class StudyTipView extends StatelessWidget {
+  /// Finds the button that closes the tip in tests.
+  @visibleForTesting
+  static const dismissButtonKey = ValueKey('study-tip-dismiss-button');
+
+  /// Finds the body text in tests.
+  @visibleForTesting
+  static const bodyKey = ValueKey('study-tip-body');
+
+  /// Finds the evidence behind the tip in tests.
+  @visibleForTesting
+  static const evidenceKey = ValueKey('study-tip-evidence');
+
+  /// Finds the label naming the kind of tip in tests.
+  @visibleForTesting
+  static const kindKey = ValueKey('study-tip-kind');
+
   const StudyTipView({super.key, required this.tip, required this.onDismissed});
 
   final StudyTip tip;
@@ -91,7 +107,7 @@ class StudyTipView extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     AppButton(
-                      key: const ValueKey('study-tip-dismiss-button'),
+                      key: StudyTipView.dismissButtonKey,
                       onPressed: onDismissed,
                       child: Text(l10n.studyTipDismiss),
                     ),
@@ -138,7 +154,7 @@ class _StudyTipText extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.space12),
               MarkdownBody(
-                key: const ValueKey('study-tip-body'),
+                key: StudyTipView.bodyKey,
                 data: tip.body,
                 styleSheet: MarkdownStyleSheet(
                   p: theme.typography.bodyLarge.copyWith(
@@ -170,7 +186,7 @@ class _StudyTipText extends StatelessWidget {
                   const SizedBox(width: AppSpacing.space8),
                   Expanded(
                     child: MarkdownBody(
-                      key: const ValueKey('study-tip-evidence'),
+                      key: StudyTipView.evidenceKey,
                       data: tip.evidence,
                       styleSheet: MarkdownStyleSheet(
                         p: theme.typography.label.copyWith(
@@ -223,7 +239,7 @@ class _StudyTipKindPill extends StatelessWidget {
     };
 
     return AppPill(
-      key: const ValueKey('study-tip-kind'),
+      key: StudyTipView.kindKey,
       style: AppPillStyle(
         backgroundColor: background,
         iconColor: foreground,

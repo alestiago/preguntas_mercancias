@@ -8,15 +8,17 @@ import 'package:quiz_app_test/quiz_app_test.dart';
 const _long = ExamPreset(id: 'long', name: 'Largo', questionCount: 60);
 
 void main() {
-  late FakeExamPresetStore store;
+  late FakeExamPresetRepository store;
 
   setUp(() {
-    store = FakeExamPresetStore.closedAfterTest(defaultPresets: const [_long]);
+    store = FakeExamPresetRepository.closedAfterTest(
+      defaultPresets: const [_long],
+    );
   });
 
   ExamPresetEditorCubit build({ExamPreset? preset}) {
     final cubit = ExamPresetEditorCubit(
-      examPresetStore: store,
+      examPresetRepository: store,
       preset: preset,
       now: () => DateTime.fromMicrosecondsSinceEpoch(42),
     );

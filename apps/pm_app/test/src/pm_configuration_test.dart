@@ -13,9 +13,9 @@ void main() {
   });
 
   test('its bank is bundled with the app', () async {
-    final catalog = await loadQuestionCatalogFrom(
-      pmConfiguration.questionBank,
-    )();
+    final bank = bundledQuestionBank(pmConfiguration.questionBank);
+    addTearDown(bank.close);
+    final catalog = await bank.loadCatalog();
 
     expect(catalog.questions, hasLength(4475));
     // The first onboarding page states a lower bound.

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_sticky_header/flutter_sticky_header.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../shared/exam_settings.dart';
@@ -13,6 +13,15 @@ import '../history_date_time_format.dart';
 import 'answer_history_date_header.dart';
 
 class AnswerHistoryList extends StatelessWidget {
+  /// Finds the filter that shows only wrong answers in tests.
+  static const onlyIncorrectFilterKey = ValueKey(
+    'answer-history-only-incorrect-filter',
+  );
+
+  /// Finds the button that loads older answers in tests.
+  @visibleForTesting
+  static const loadMoreKey = ValueKey('answer-history-load-more');
+
   const AnswerHistoryList({
     super.key,
     required this.sections,
@@ -60,7 +69,7 @@ class AnswerHistoryList extends StatelessWidget {
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: FilterChip(
-                  key: const ValueKey('answer-history-only-incorrect-filter'),
+                  key: AnswerHistoryList.onlyIncorrectFilterKey,
                   label: Text(l10n.answerHistoryOnlyIncorrect),
                   selected: onlyIncorrect,
                   onSelected: onOnlyIncorrectChanged,
@@ -86,7 +95,7 @@ class AnswerHistoryList extends StatelessWidget {
         if (hasMore)
           SliverToBoxAdapter(
             child: LoadMoreButton(
-              key: const ValueKey('answer-history-load-more'),
+              key: AnswerHistoryList.loadMoreKey,
               isLoading: isLoadingMore,
               onPressed: onLoadMore,
               label: Text(l10n.answerHistoryLoadMore),

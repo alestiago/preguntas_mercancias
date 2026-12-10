@@ -16,6 +16,17 @@ import '../widgets/glossary_term_sheet.dart';
 import '../widgets/glossary_term_tile.dart';
 
 class GlossaryView extends StatefulWidget {
+  /// Finds the search field in tests.
+  static const searchFieldKey = ValueKey('glossary-search-field');
+
+  /// Finds the button that empties the search in tests.
+  @visibleForTesting
+  static const searchClearButtonKey = ValueKey('glossary-search-clear-button');
+
+  /// Finds the alphabet that jumps to a letter in tests.
+  @visibleForTesting
+  static const alphabetKey = ValueKey('glossary-alphabet');
+
   const GlossaryView({super.key, required this.glossary});
 
   final Glossary glossary;
@@ -50,7 +61,7 @@ class _GlossaryViewState extends State<GlossaryView> {
     return Scaffold(
       appBar: AppTopBar(
         title: TextField(
-          key: const ValueKey('glossary-search-field'),
+          key: GlossaryView.searchFieldKey,
           controller: _controller,
           focusNode: _focusNode,
           textInputAction: TextInputAction.search,
@@ -73,7 +84,7 @@ class _GlossaryViewState extends State<GlossaryView> {
             builder: (context, _) => _controller.text.isEmpty
                 ? const SizedBox.shrink()
                 : IconButton(
-                    key: const ValueKey('glossary-search-clear-button'),
+                    key: GlossaryView.searchClearButtonKey,
                     tooltip: l10n.glossarySearchClear,
                     onPressed: _clear,
                     icon: const Icon(Icons.close),
@@ -139,7 +150,7 @@ class _Alphabet extends StatelessWidget {
     return AppContentFrame(
       heightFactor: 1,
       child: CustomScrollView(
-        key: const ValueKey('glossary-alphabet'),
+        key: GlossaryView.alphabetKey,
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         slivers: [
           for (final letter in alphabet)

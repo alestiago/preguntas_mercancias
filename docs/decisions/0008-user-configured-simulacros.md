@@ -102,8 +102,9 @@ edited or deleted after a result is saved.
   codes (`balancedBySection`, `unansweredFirst`, `mistakesFirst`) are stored
   user data.
 - Clearing progress keeps presets: they are settings, not study data.
-- Tests: `exam_preset_test.dart` (quiz_questions), the store and migration
-  tests in `quiz_persistence`, `exam_setup_page_test.dart`,
+- Tests: `exam_preset_test.dart` (quiz_questions), the migration tests in
+  `quiz_database`, the tests of `exam_preset_repository` and
+  `exam_repository`, `exam_setup_page_test.dart`,
   `exam_presets_page_test.dart`, `exam_preset_editor_page_test.dart`,
   `exam_result_settings_page_test.dart`, `exam_history_list_test.dart`,
   `practice_summary_page_test.dart` and `exam_settings_test.dart` in
@@ -116,14 +117,14 @@ edited or deleted after a result is saved.
   `PointsExamScoring` and the draws
 - [`draw_exam_questions.dart`](../../packages/quiz_questions/lib/src/exams/draw_exam_questions.dart)
 - [`question_bank_manifest.dart`](../../packages/quiz_questions/lib/src/banks/question_bank_manifest.dart)
-- [`quiz_database.dart`](../../packages/quiz_persistence/lib/src/database/quiz_database.dart)
-- [`exam_preset_store.dart`](../../packages/quiz_persistence/lib/src/stores/exam_preset_store.dart)
-- [`exam_result_record.dart`](../../packages/quiz_persistence/lib/src/models/exam_result_record.dart)
+- [`quiz_database.dart`](../../packages/quiz_database/lib/src/quiz_database.dart)
+- [`exam_preset_repository/`](../../packages/repositories/exam_preset_repository/)
+- [`exam_result_record.dart`](../../packages/repositories/exam_repository/lib/src/exam_result_record.dart)
 - [`exam_setup/`](../../packages/quiz_app/lib/src/exam_setup/)
 - [`exam_presets/`](../../packages/quiz_app/lib/src/exam_presets/)
 - [`exam_settings.dart`](../../packages/quiz_app/lib/src/shared/exam_settings.dart):
   rebuilding and describing a result's settings, `scoresInPoints`
-- [`question_draw_history.dart`](../../packages/quiz_app/lib/src/shared/question_draw_history.dart)
+- [`question_draw_history.dart`](../../packages/repositories/study_progress_repository/lib/src/question_draw_history.dart)
 - [`exam_result_settings_page.dart`](../../packages/quiz_app/lib/src/history/exam_result_settings_page.dart)
 - [`summary/`](../../packages/quiz_app/lib/src/practice/summary/)
 - [`question_search.dart`](../../packages/quiz_search/lib/src/question/question_search.dart)

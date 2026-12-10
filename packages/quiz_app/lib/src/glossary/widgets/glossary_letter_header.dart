@@ -3,6 +3,11 @@ import 'package:ui_kit/ui_kit.dart';
 
 /// The letter above the glossary terms that start with it.
 class GlossaryLetterHeader extends StatelessWidget {
+  /// Finds the header of [letter] in tests.
+  @visibleForTesting
+  static ValueKey<String> letterKey(String letter) =>
+      ValueKey('glossary-letter-$letter');
+
   const GlossaryLetterHeader({super.key, required this.letter});
 
   final String letter;
@@ -13,7 +18,7 @@ class GlossaryLetterHeader extends StatelessWidget {
     final colors = theme.colors;
 
     return DecoratedBox(
-      key: ValueKey('glossary-letter-$letter'),
+      key: GlossaryLetterHeader.letterKey(letter),
       decoration: BoxDecoration(color: colors.background),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(

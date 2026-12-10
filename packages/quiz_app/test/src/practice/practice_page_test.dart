@@ -1,15 +1,6 @@
-import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_test_kit/flutter_test_kit.dart';
-import 'package:quiz_app/l10n/app_localizations.dart';
-import 'package:quiz_app/src/app/quiz_app_configuration.dart';
-import 'package:quiz_app/src/practice/launch/practice_launch.dart';
-import 'package:quiz_app/src/practice/practice_page.dart';
-import 'package:quiz_app/src/practice/session/practice_session_configuration.dart';
-import 'package:quiz_app/src/practice/session/session_question_source.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
@@ -18,7 +9,7 @@ import 'package:quiz_app/testing.dart';
 
 void main() {
   testWidgets('no session offers to change its section', (tester) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
     final configurations = <PracticeSessionConfiguration>[
       const PracticeSessionConfiguration.standard(),
       const PracticeSessionConfiguration.review(),
@@ -28,34 +19,11 @@ void main() {
     ];
 
     for (final configuration in configurations) {
-      await tester.pumpWidget(
-        MultiRepositoryProvider(
-          providers: [
-            RepositoryProvider<QuizAppConfiguration>.value(
-              value: QuizAppFixtures.configuration,
-            ),
-            RepositoryProvider<QuestionProgressStore>.value(
-              value: progressStore,
-            ),
-            RepositoryProvider<WatchedValue<Glossary>>.value(
-              value: WatchedValue(Glossary.empty),
-            ),
-          ],
-          child: UiKitApp(
-            theme: QuizAppFixtures.theme,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: PracticePage(
-              key: ValueKey(configuration.mode),
-              launch: PracticeLaunch(
-                configuration: configuration,
-                source: _EmptyQuestionSource(configuration.mode),
-              ),
-            ),
-          ),
-        ),
+      await tester.pumpPracticePage(
+        configuration,
+        progressStore: progressStore,
+        key: ValueKey(configuration.mode),
       );
-      await tester.pumpAndSettle();
 
       expect(
         find.byType(ChoiceChip),
@@ -83,34 +51,7 @@ void main() {
       WidgetTester tester,
       PracticeSessionConfiguration session,
     ) async {
-      final progressStore = FakeQuestionProgressStore.closedAfterTest();
-      await tester.pumpWidget(
-        MultiRepositoryProvider(
-          providers: [
-            RepositoryProvider<QuizAppConfiguration>.value(
-              value: configuration,
-            ),
-            RepositoryProvider<QuestionProgressStore>.value(
-              value: progressStore,
-            ),
-            RepositoryProvider<WatchedValue<Glossary>>.value(
-              value: WatchedValue(Glossary.empty),
-            ),
-          ],
-          child: UiKitApp(
-            theme: QuizAppFixtures.theme,
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
-            home: PracticePage(
-              launch: PracticeLaunch(
-                configuration: session,
-                source: _EmptyQuestionSource(session.mode),
-              ),
-            ),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
+      await tester.pumpPracticePage(session, configuration: configuration);
     }
 
     testWidgets('names the section over the kind of practice', (tester) async {
@@ -171,12 +112,12 @@ void main() {
   });
 
   testWidgets('keeps footer pinned above scrollable content', (tester) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
     tester.useViewport(const TestViewport('short', Size(390, 520)));
 
     await tester.pumpApp(
       loadQuestions: (_) async => [QuizAppFixtures.longQuestion()],
-      questionProgressStore: progressStore,
+      examRepository: progressStore,
     );
 
     final robot = QuizAppRobot(tester);
@@ -210,12 +151,12 @@ void main() {
   testWidgets('uses the displayed answer label in correctness feedback', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
     final question = QuizAppFixtures.questions().first;
 
     await tester.pumpApp(
       loadQuestions: (_) async => [question],
-      questionProgressStore: progressStore,
+      examRepository: progressStore,
     );
     final robot = QuizAppRobot(tester);
     await robot.openPendingPractice();
@@ -246,12 +187,12 @@ void main() {
   testWidgets('shows the verdict in the footer, in view of a long question', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
     tester.useViewport(const TestViewport('short', Size(390, 520)));
 
     await tester.pumpApp(
       loadQuestions: (_) async => [QuizAppFixtures.longQuestion()],
-      questionProgressStore: progressStore,
+      examRepository: progressStore,
     );
     final robot = QuizAppRobot(tester);
     await robot.openPendingPractice();
@@ -267,16 +208,4 @@ void main() {
     expect(tester.getBottomLeft(verdict).dy, lessThanOrEqualTo(520));
     expect(find.text('Norma: Norma larga'), findsOneWidget);
   });
-}
-
-final class _EmptyQuestionSource implements SessionQuestionSource {
-  const _EmptyQuestionSource(this.mode);
-
-  @override
-  final PracticeMode mode;
-
-  @override
-  Future<SessionQuestionBatch> load(SessionQuestionRequest request) async {
-    return SessionQuestionBatch(questions: const [], hasMore: false);
-  }
 }

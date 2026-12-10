@@ -1,7 +1,7 @@
 part of 'quiz_app_fixtures.dart';
 
 Future<ExamResultRecord> _saveExamResult(
-  QuestionProgressStore store, {
+  ExamRepository store, {
   required List<Question> questions,
   required String examId,
   required DateTime startedAt,

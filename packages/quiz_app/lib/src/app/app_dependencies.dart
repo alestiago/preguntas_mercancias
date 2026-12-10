@@ -1,30 +1,33 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:dart_kit/dart_kit.dart';
+import 'package:exam_preset_repository/exam_preset_repository.dart';
+import 'package:question_bank_repository/question_bank_repository.dart';
 import 'package:quiz_analytics/quiz_analytics.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
-import 'package:quiz_questions/quiz_questions.dart';
+import 'package:quiz_database/quiz_database.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_search/quiz_search.dart';
+import 'package:settings_repository/settings_repository.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
+import 'package:search_repository/search_repository.dart';
 
 import '../navigation/analytics_navigator_observer.dart';
-import 'load_question_catalog.dart';
+import 'bundled_question_bank.dart';
 import 'quiz_app_configuration.dart';
 
 final class AppDependencies {
   AppDependencies({
-    required this.questionProgressStore,
-    required this.examPresetStore,
-    required this.settingsStore,
-    required this.questionSearch,
-    required this.glossarySearch,
-    required this._loadQuestionCatalog,
-    required LoadGlossary loadGlossary,
+    required this.studyProgressRepository,
+    required this.examRepository,
+    required this.examPresetRepository,
+    required this.settingsRepository,
+    required this.searchRepository,
+    required this.questionBank,
+    this._closeDatabase,
     this._closeSearchIndexes,
     this.analytics = const NoopAnalytics(),
     Random? random,
-  }) : _loadGlossary = cacheSuccessfulFuture(loadGlossary),
-       random = random ?? Random();
+  }) : random = random ?? Random();
 
   /// Opens the stores and the question bank of [configuration]. Events go to
   /// [analytics], which the app chose.
@@ -32,35 +35,53 @@ final class AppDependencies {
     QuizAppConfiguration configuration, {
     Analytics analytics = const NoopAnalytics(),
   }) {
-    final stores = openDriftStores(
-      databaseName: configuration.storageName,
-      bankId: configuration.questionBank.id,
-      defaultExamPresets: configuration.questionBank.defaultExamPresets,
+    final bankId = configuration.questionBank.id;
+    // One database file for the user's data, shared by the stores and
+    // repositories that keep it, so their watchers see each other's writes.
+    // They don't own it: it closes after them (ADR 0011).
+    final database = QuizDatabase.named(configuration.storageName);
+    final studyProgress = DriftStudyProgressRepository(
+      database,
+      bankId: bankId,
     );
     // One index database for every search (ADR 0004).
     final searchIndexes = DriftSearchIndexes.open(
       databaseName: '${configuration.storageName}_search',
-      bankId: configuration.questionBank.id,
+      bankId: bankId,
     );
     return AppDependencies(
-      questionProgressStore: stores.questionProgressStore,
-      examPresetStore: stores.examPresetStore,
-      settingsStore: SharedPreferencesSettingsStore(
+      studyProgressRepository: studyProgress,
+      examRepository: DriftExamRepository(database, bankId: bankId),
+      examPresetRepository: DriftExamPresetRepository(
+        database,
+        bankId: bankId,
+        defaultPresets: configuration.questionBank.defaultExamPresets,
+      ),
+      closeDatabase: database.close,
+      settingsRepository: SharedPreferencesSettingsRepository(
         keyPrefix: configuration.storageName,
       ),
-      questionSearch: searchIndexes.questions,
-      glossarySearch: searchIndexes.glossary,
+      searchRepository: SearchRepository(
+        questions: searchIndexes.questions,
+        glossary: searchIndexes.glossary,
+      ),
       closeSearchIndexes: searchIndexes.close,
-      loadQuestionCatalog: loadQuestionCatalogFrom(configuration.questionBank),
-      loadGlossary: loadGlossaryFrom(configuration.questionBank),
+      questionBank: bundledQuestionBank(configuration.questionBank),
       analytics: analytics,
     );
   }
 
-  final QuestionProgressStore questionProgressStore;
-  final ExamPresetStore examPresetStore;
-  final SettingsStore settingsStore;
-  final QuestionSearch questionSearch;
+  /// Every answer and the progress they add up to (ADR 0011).
+  final StudyProgressRepository studyProgressRepository;
+
+  /// The simulacros: the one in progress and the saved results.
+  final ExamRepository examRepository;
+  final ExamPresetRepository examPresetRepository;
+  final SettingsRepository settingsRepository;
+
+  /// Finds questions and glossary terms. `HomeBloc` indexes the bank in the
+  /// background once it loads.
+  final SearchRepository searchRepository;
 
   /// Counts what users do. Sends nothing until the user's choice enables it,
   /// and nothing at all in builds without a provider, tests and screenshots.
@@ -71,39 +92,16 @@ final class AppDependencies {
   late final AnalyticsNavigatorObserver analyticsNavigatorObserver =
       AnalyticsNavigatorObserver(analytics);
 
-  /// Finds glossary terms. Indexed in the background once the glossary loads.
-  final GlossarySearch glossarySearch;
+  /// Closes the database of the user's data, after the stores and
+  /// repositories that use it. Null when they own their storage, as fakes do.
+  final Future<void> Function()? _closeDatabase;
 
   /// Closes the database the searches share, after them. Null when the
   /// searches own their storage, as fakes do.
   final Future<void> Function()? _closeSearchIndexes;
-  final LoadQuestionCatalog _loadQuestionCatalog;
-  final LoadGlossary _loadGlossary;
 
-  /// Loads the catalog, and the glossary with it, so that every screen after
-  /// home finds the glossary loaded. Then it starts indexing the catalog for
-  /// search in the background, so the search screen is usually ready when the
-  /// user opens it.
-  ///
-  /// An indexing failure is ignored here: the search screen indexes again and
-  /// shows the failure with a retry.
-  late final LoadQuestionCatalog loadQuestionCatalog = cacheSuccessfulFuture(
-    () async {
-      final glossaryLoad = _loadGlossaryOnce();
-      final catalog = await _loadQuestionCatalog();
-      unawaited(
-        questionSearch
-            .ensureIndexed(catalog)
-            .then<void>((_) {}, onError: (Object _) {}),
-      );
-      await glossaryLoad;
-      return catalog;
-    },
-  );
-
-  /// The terms that question prompts link to (ADR 0010). Empty until the
-  /// catalog loads, and for a bank without a glossary.
-  final WatchedValue<Glossary> glossary = WatchedValue(Glossary.empty);
+  /// The bank's questions and glossary, loaded once (ADR 0011).
+  final QuestionBankRepository questionBank;
 
   /// Draws exam questions. Tests and screenshots pass a seeded one.
   final Random random;
@@ -112,42 +110,24 @@ final class AppDependencies {
 
   Future<void> close() {
     return _closeFuture ??= Future.wait<void>([
-      Future<void>.sync(questionProgressStore.close),
-      Future<void>.sync(examPresetStore.close),
-      Future<void>.sync(settingsStore.close),
+      _closeUserData(),
+      Future<void>.sync(settingsRepository.close),
       _closeSearches(),
-      glossary.close(),
+      questionBank.close(),
     ]);
+  }
+
+  Future<void> _closeUserData() async {
+    await Future.wait<void>([
+      Future<void>.sync(studyProgressRepository.close),
+      Future<void>.sync(examRepository.close),
+      Future<void>.sync(examPresetRepository.close),
+    ]);
+    await _closeDatabase?.call();
   }
 
   Future<void> _closeSearches() async {
-    await Future.wait<void>([
-      Future<void>.sync(questionSearch.close),
-      Future<void>.sync(glossarySearch.close),
-    ]);
+    await searchRepository.close();
     await _closeSearchIndexes?.call();
-  }
-
-  /// Never fails: without its glossary, the app still works, with prompts in
-  /// plain text, and the next catalog load tries again. The bank tests check
-  /// that the bundled glossary loads.
-  ///
-  /// Once loaded, it starts indexing the glossary for search in the
-  /// background. An indexing failure is ignored here: the glossary page
-  /// indexes again when it searches, and shows the failure with a retry.
-  Future<void> _loadGlossaryOnce() async {
-    final Glossary loaded;
-    try {
-      loaded = await _loadGlossary();
-    } on Object {
-      // Plain prompts until the next load.
-      return;
-    }
-    glossary.value = loaded;
-    unawaited(
-      glossarySearch
-          .ensureIndexed(loaded)
-          .then<void>((_) {}, onError: (Object _) {}),
-    );
   }
 }

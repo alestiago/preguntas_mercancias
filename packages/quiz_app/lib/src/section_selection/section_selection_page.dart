@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 import '../app/quiz_app_configuration.dart';
 import '../practice/session/practice_session_configuration.dart';
@@ -36,7 +36,7 @@ class SectionSelectionPage extends StatelessWidget implements AppPage {
       create: (_) => SectionSelectionCubit(
         catalog: catalog,
         sections: context.read<QuizAppConfiguration>().questionBank.sections,
-        questionProgressStore: context.read<QuestionProgressStore>(),
+        studyProgressRepository: context.read<StudyProgressRepository>(),
       )..watch(),
       child: SectionSelectionView(catalog: catalog, mode: mode),
     );

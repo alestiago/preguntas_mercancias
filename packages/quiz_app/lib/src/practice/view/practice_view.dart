@@ -1,7 +1,8 @@
-import 'package:dart_kit/dart_kit.dart';
+import '../../glossary/cubit/glossary_terms_cubit.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
@@ -352,7 +353,7 @@ class _PracticeContentLayout extends StatelessWidget {
             onAnswer: onAnswer,
             showsResult: state.configuration.showsAnswerResults,
             // Loaded with the catalog, before any practice opens.
-            glossary: context.read<WatchedValue<Glossary>>().value,
+            glossary: context.read<GlossaryTermsCubit>().state,
           ),
           if (question.reference case final reference?
               when state.showsCurrentAnswerResult) ...[

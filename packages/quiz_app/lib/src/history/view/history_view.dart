@@ -7,6 +7,12 @@ import 'answer_history_view.dart';
 import 'exam_history_view.dart';
 
 class HistoryView extends StatelessWidget {
+  /// Finds the simulacros tab in tests.
+  static const examsTabKey = ValueKey('history-exams-tab');
+
+  /// Finds the answers tab in tests.
+  static const answersTabKey = ValueKey('history-answers-tab');
+
   const HistoryView({super.key, required this.catalog});
 
   final QuestionCatalog catalog;
@@ -45,11 +51,11 @@ class HistoryView extends StatelessWidget {
                         segments: [
                           Text(
                             l10n.historyExamsTab,
-                            key: const ValueKey('history-exams-tab'),
+                            key: HistoryView.examsTabKey,
                           ),
                           Text(
                             l10n.historyAnswersTab,
-                            key: const ValueKey('history-answers-tab'),
+                            key: HistoryView.answersTabKey,
                           ),
                         ],
                       ),

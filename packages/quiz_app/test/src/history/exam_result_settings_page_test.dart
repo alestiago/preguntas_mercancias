@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
 import 'package:quiz_app/src/history/exam_result_settings_page.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_app/testing.dart';
 
 final _finishedAt = DateTime(2026, 12, 9, 18, 40);
 
@@ -15,8 +16,8 @@ Future<void> _pump(WidgetTester tester, ExamResultSettings settings) {
   );
 }
 
-Finder _within(String key, String text) =>
-    find.descendant(of: find.byKey(ValueKey(key)), matching: find.text(text));
+Finder _within(Key key, String text) =>
+    find.descendant(of: find.byKey(key), matching: find.text(text));
 
 void main() {
   const preset = ExamResultSettings(
@@ -41,28 +42,28 @@ void main() {
 
     expect(find.text('Ajustes del simulacro'), findsOneWidget);
     expect(
-      _within('exam-result-settings-name', 'Con penalización'),
+      _within(ExamResultSettingsPage.nameKey, 'Con penalización'),
       findsOneWidget,
     );
     expect(
-      _within('exam-result-settings-question-count', '40'),
+      _within(ExamResultSettingsPage.questionCountKey, '40'),
       findsOneWidget,
     );
     expect(
-      _within('exam-result-settings-feedback', 'Al final'),
+      _within(ExamResultSettingsPage.feedbackKey, 'Al final'),
       findsOneWidget,
     );
-    expect(_within('exam-result-settings-draw', 'Fallos'), findsOneWidget);
+    expect(_within(ExamResultSettingsPage.drawKey, 'Fallos'), findsOneWidget);
     expect(
-      _within('exam-result-settings-correct-points', '+1'),
-      findsOneWidget,
-    );
-    expect(
-      _within('exam-result-settings-incorrect-points', '−0,25'),
+      _within(ExamResultSettingsPage.correctPointsKey, '+1'),
       findsOneWidget,
     );
     expect(
-      _within('exam-result-settings-unanswered-points', '0'),
+      _within(ExamResultSettingsPage.incorrectPointsKey, '−0,25'),
+      findsOneWidget,
+    );
+    expect(
+      _within(ExamResultSettingsPage.unansweredPointsKey, '0'),
       findsOneWidget,
     );
 
@@ -101,11 +102,11 @@ void main() {
     );
 
     expect(
-      _within('exam-result-settings-name', 'Examen oficial'),
+      _within(ExamResultSettingsPage.nameKey, 'Examen oficial'),
       findsOneWidget,
     );
     expect(find.textContaining('Así era el examen oficial'), findsOneWidget);
-    expect(_within('exam-result-settings-draw', 'Todas'), findsOneWidget);
+    expect(_within(ExamResultSettingsPage.drawKey, 'Todas'), findsOneWidget);
   });
 
   testWidgets('says the questions came from a search', (tester) async {
@@ -119,7 +120,7 @@ void main() {
     );
 
     expect(
-      _within('exam-result-settings-feedback', 'En cada pregunta'),
+      _within(ExamResultSettingsPage.feedbackKey, 'En cada pregunta'),
       findsOneWidget,
     );
     expect(
@@ -134,10 +135,10 @@ void main() {
     await _pump(tester, preset);
 
     final added = tester.widget<Text>(
-      _within('exam-result-settings-correct-points', '+1'),
+      _within(ExamResultSettingsPage.correctPointsKey, '+1'),
     );
     final takenAway = tester.widget<Text>(
-      _within('exam-result-settings-incorrect-points', '−0,25'),
+      _within(ExamResultSettingsPage.incorrectPointsKey, '−0,25'),
     );
     expect(added.style?.color, QuizAppFixtures.theme.colors.onCorrectContainer);
     expect(

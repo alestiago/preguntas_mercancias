@@ -1,9 +1,10 @@
 import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../navigation/app_navigator.dart';
@@ -23,6 +24,12 @@ import '../widgets/answer_history_list.dart';
 /// falladas" filter only hides loaded answers, so it is view state. The tab
 /// stays alive, so both survive switching tabs.
 class AnswerHistoryView extends StatefulWidget {
+  /// Finds the search field in tests.
+  static const searchFieldKey = ValueKey('answer-history-search-field');
+
+  /// Finds the button that empties the search in tests.
+  static const searchClearButtonKey = ValueKey('answer-history-search-clear');
+
   const AnswerHistoryView({super.key, required this.catalog});
 
   final QuestionCatalog catalog;
@@ -55,7 +62,8 @@ class _AnswerHistoryViewState extends State<AnswerHistoryView>
     super.build(context);
     final l10n = AppLocalizations.of(context);
     final searchCubit = context.read<AnswerHistorySearchCubit>();
-    final store = context.read<QuestionProgressStore>();
+    final studyProgress = context.read<StudyProgressRepository>();
+    final exams = context.read<ExamRepository>();
 
     return BlocBuilder<AnswerHistorySearchCubit, AnswerHistorySearchState>(
       builder: (context, search) => Column(
@@ -68,7 +76,7 @@ class _AnswerHistoryViewState extends State<AnswerHistoryView>
               ),
             ),
             child: AppTextField(
-              key: const ValueKey('answer-history-search-field'),
+              key: AnswerHistoryView.searchFieldKey,
               controller: _searchController,
               textInputAction: TextInputAction.search,
               semanticLabel: l10n.answerHistorySearchLabel,
@@ -84,7 +92,7 @@ class _AnswerHistoryViewState extends State<AnswerHistoryView>
                 builder: (context, _) => _searchController.text.isEmpty
                     ? const SizedBox.shrink()
                     : IconButton(
-                        key: const ValueKey('answer-history-search-clear'),
+                        key: AnswerHistoryView.searchClearButtonKey,
                         tooltip: l10n.answerHistorySearchClear,
                         onPressed: _clearSearch,
                         icon: const Icon(Icons.close),
@@ -111,7 +119,8 @@ class _AnswerHistoryViewState extends State<AnswerHistoryView>
                     key: ObjectKey(search.questionCodes),
                     create: (_) => AnswerHistoryCubit(
                       watch: (limit) => watchAnswerHistory(
-                        store,
+                        studyProgress,
+                        exams,
                         widget.catalog,
                         limit: limit,
                         questionCodes: search.questionCodes,

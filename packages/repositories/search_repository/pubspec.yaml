@@ -1,0 +1,24 @@
+name: search_repository
+description: Finds the questions and glossary terms of one bank, over the indexes of quiz_search (ADR 0011).
+version: 0.1.0
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  # Only because quiz_search opens its index with drift_flutter: the code
+  # imports no Flutter.
+  flutter:
+    sdk: flutter
+  quiz_questions:
+    path: ../../quiz_questions
+  quiz_search:
+    path: ../../quiz_search
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter

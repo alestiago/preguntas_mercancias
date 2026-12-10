@@ -27,8 +27,15 @@ agents most often get wrong:
   navigation, like the onboarding gate's, wraps each screen in
   `AnalyticsScreenScope`. Import `quiz_analytics` with `show`: its
   `OnboardingCompleted` event clashes with `SettingsBloc`'s.
-- **Ownership**: stores belong to `AppDependenciesOwner`. BLoCs and Cubits are
-  consumers and must never close injected stores.
+- **Layers** (ADR 0011): BLoCs and Cubits receive repositories
+  (`packages/repositories/`) and combine them; a page or widget reads a
+  repository only to create a BLoC, and asks the BLoC. Only `lib/src/app/`
+  imports a data client (`quiz_database`, `quiz_search`).
+  `test/src/app/layers_test.dart` checks both. What several screens share,
+  like the simulacro in progress or the glossary, is a Cubit the app
+  provides (`PendingExamAttemptCubit`, `GlossaryTermsCubit`).
+- **Ownership**: repositories belong to `AppDependenciesOwner`. BLoCs and
+  Cubits are consumers and must never close injected repositories.
 - **Strings**: edit `lib/l10n/app_es.arb`, then run `fvm flutter gen-l10n`.
   Never edit `app_localizations*.dart`, and commit them with the `.arb`.
 - **Keys tests find** are static members of the public widget of their file,
@@ -38,13 +45,14 @@ agents most often get wrong:
   `QuizAppRobot` import. Mark `@visibleForTesting` a key only this package's
   tests read; leave it off one the robot reads, since the robot lives in
   another package's `lib/`, where the annotation warns (and the gate fails).
-  Declare only keys something reads. Practice is done; other features still
-  use string keys, so move one when you touch it.
+  Declare only keys something reads; a key nothing reads stays inline.
+- **A practice session on its own page** in a test:
+  `tester.pumpPracticePage(session, loadQuestions: ..., progressStore: ...)`.
 - **Tests**: use `package:quiz_app_test` (`pumpApp`, fakes, `QuizAppFixtures`
   and `QuizAppRobot`). Use the bank `QuizAppFixtures.questionBank`,
   which belongs to no product. Mirror `lib/` paths under `test/src/`.
 - **Onboarding in app tests**: `pumpApp` defaults to an onboarded user. If you
-  pass your own `FakeSettingsStore`, set `onboardingCompleted: true` unless the
+  pass your own `FakeSettingsRepository`, set `onboardingCompleted: true` unless the
   test is about onboarding. Otherwise the app opens on onboarding, not home.
 - **Onboarding never blocks**: the gate sends the user home when settings fail
   to load or the flag can't be written. Don't turn it into a hard gate.

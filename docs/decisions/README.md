@@ -17,6 +17,7 @@ in the same change.
 | [0008](0008-user-configured-simulacros.md) | Accepted | Users configure simulacros through presets; results keep a copy of their settings |
 | [0009](0009-paused-simulacros.md) | Accepted | A simulacro in progress is saved as it goes and can be continued; one per bank |
 | [0010](0010-glossary-terms.md) | Accepted | Glossary terms are authored apart from the questions and linked to them by the compiler |
+| [0011](0011-layers-and-repositories.md) | Accepted | Data clients, one repository per domain, BLoCs that compose them, pages that only talk to BLoCs |
 
 ## Writing a new ADR
 

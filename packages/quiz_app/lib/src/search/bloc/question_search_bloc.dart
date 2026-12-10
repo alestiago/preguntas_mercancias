@@ -4,7 +4,7 @@ import 'package:dart_kit/dart_kit.dart';
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
 import 'package:quiz_questions/quiz_questions.dart';
-import 'package:quiz_search/quiz_search.dart';
+import 'package:search_repository/search_repository.dart';
 
 part 'question_search_event.dart';
 part 'question_search_state.dart';
@@ -17,7 +17,7 @@ part 'question_search_state.dart';
 final class QuestionSearchBloc
     extends Bloc<QuestionSearchEvent, QuestionSearchState> {
   QuestionSearchBloc({
-    required this._questionSearch,
+    required this._searchRepository,
     required this._catalog,
     this.typingPause = const Duration(milliseconds: 250),
     this._pageSize = 30,
@@ -39,7 +39,7 @@ final class QuestionSearchBloc
     add(const _QuestionSearchPreparationRequested());
   }
 
-  final QuestionSearch _questionSearch;
+  final SearchRepository _searchRepository;
   final QuestionCatalog _catalog;
   final int _pageSize;
 
@@ -51,6 +51,22 @@ final class QuestionSearchBloc
   String _text = '';
   String? _section;
 
+  /// The number of the latest search request. An older one may still run,
+  /// when its handler started before the newer event was dispatched; it then
+  /// searches for nothing.
+  int _latestRequest = 0;
+
+  /// Asks for a search, which replaces any requested before.
+  void _requestSearch({bool afterPause = false, bool more = false}) {
+    add(
+      _QuestionSearchRequested(
+        number: ++_latestRequest,
+        afterPause: afterPause,
+        more: more,
+      ),
+    );
+  }
+
   /// How many hits the shown results came from, to ask for the next page.
   int _loadedHitCount = 0;
 
@@ -58,13 +74,23 @@ final class QuestionSearchBloc
   /// question, so the search treats it as nothing typed.
   bool get _isSearchable => _text.trim().length >= 2;
 
+  /// The codes of every question that matches the search as it is now, best
+  /// first, not only the loaded ones: what a simulacro of the search draws
+  /// from (ADR 0008).
+  Future<List<String>> findAllMatchingCodes() {
+    return _searchRepository.findAllQuestionCodes(
+      _catalog,
+      QuestionSearchQuery(text: _text, sections: {?_section}),
+    );
+  }
+
   Future<void> _onPreparationRequested(
     _QuestionSearchPreparationRequested event,
     Emitter<QuestionSearchState> emit,
   ) async {
     emit(const QuestionSearchPreparing());
     try {
-      await _questionSearch.ensureIndexed(_catalog);
+      await _searchRepository.indexQuestions(_catalog);
     } catch (error) {
       emit(QuestionSearchPreparationFailure(error));
       return;
@@ -80,7 +106,7 @@ final class QuestionSearchBloc
       ),
     );
     if (_isSearchable) {
-      add(const _QuestionSearchRequested());
+      _requestSearch();
     }
   }
 
@@ -118,7 +144,7 @@ final class QuestionSearchBloc
       return;
     }
     emit(current.copyWith(isLoadingMore: true));
-    add(const _QuestionSearchRequested(more: true));
+    _requestSearch(more: true);
   }
 
   void _onRetried(
@@ -159,7 +185,7 @@ final class QuestionSearchBloc
     );
     // Also when there is nothing to search: it cancels a search in progress,
     // without a pause.
-    add(_QuestionSearchRequested(afterPause: afterPause && _isSearchable));
+    _requestSearch(afterPause: afterPause && _isSearchable);
   }
 
   Future<void> _onSearchRequested(
@@ -170,14 +196,18 @@ final class QuestionSearchBloc
       await Future<void>.delayed(typingPause);
     }
     final current = state;
-    if (emit.isDone || current is! QuestionSearchReady || !_isSearchable) {
+    if (emit.isDone ||
+        event.number != _latestRequest ||
+        current is! QuestionSearchReady ||
+        !_isSearchable) {
       return;
     }
 
     final offset = event.more ? _loadedHitCount : 0;
     final QuestionSearchResults results;
     try {
-      results = await _questionSearch.search(
+      results = await _searchRepository.searchQuestions(
+        _catalog,
         QuestionSearchQuery(
           text: _text,
           sections: {?_section},

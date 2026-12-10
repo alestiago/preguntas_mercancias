@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/tips/study_tip.dart';
 import 'package:quiz_app/src/tips/view/study_tip_view.dart';
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_app/testing.dart';
 
 StudyTip _tip({StudyTipKind kind = StudyTipKind.trick}) => StudyTip(
   id: 'all_correct_option',
@@ -29,7 +30,7 @@ void main() {
       );
       expect(
         find.descendant(
-          of: find.byKey(const ValueKey('study-tip-body')),
+          of: find.byKey(StudyTipView.bodyKey),
           matching: find.textContaining(
             'casi 2 de cada 3 veces',
             findRichText: true,
@@ -39,7 +40,7 @@ void main() {
       );
       expect(
         find.descendant(
-          of: find.byKey(const ValueKey('study-tip-evidence')),
+          of: find.byKey(StudyTipView.evidenceKey),
           matching: find.textContaining('64 % de 401', findRichText: true),
         ),
         findsOneWidget,
@@ -61,7 +62,7 @@ void main() {
 
         expect(
           find.descendant(
-            of: find.byKey(const ValueKey('study-tip-kind')),
+            of: find.byKey(StudyTipView.kindKey),
             matching: find.text(label),
           ),
           findsOneWidget,
@@ -95,7 +96,7 @@ void main() {
         StudyTipView(tip: _tip(), onDismissed: () => dismissed++),
       );
 
-      await tester.tap(find.byKey(const ValueKey('study-tip-dismiss-button')));
+      await tester.tap(find.byKey(StudyTipView.dismissButtonKey));
 
       expect(find.text('Entendido'), findsOneWidget);
       expect(dismissed, 1);
@@ -113,10 +114,7 @@ void main() {
       );
 
       expect(tester.takeException(), isNull);
-      expect(
-        find.byKey(const ValueKey('study-tip-dismiss-button')),
-        findsOneWidget,
-      );
+      expect(find.byKey(StudyTipView.dismissButtonKey), findsOneWidget);
     });
   });
 }

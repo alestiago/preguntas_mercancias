@@ -1,4 +1,4 @@
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_preset_repository/exam_preset_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import '../../shared/state/action_cubit.dart';
@@ -8,12 +8,12 @@ import '../../shared/state/action_cubit.dart';
 /// A request while another write runs is ignored on purpose.
 final class ExamPresetEditorCubit extends ActionCubit {
   ExamPresetEditorCubit({
-    required this.examPresetStore,
+    required this.examPresetRepository,
     this.preset,
     DateTime Function()? now,
   }) : _now = now ?? DateTime.now;
 
-  final ExamPresetStore examPresetStore;
+  final ExamPresetRepository examPresetRepository;
 
   /// The preset being edited, or null for a new one.
   final ExamPreset? preset;
@@ -36,14 +36,16 @@ final class ExamPresetEditorCubit extends ActionCubit {
       scoring: scoring,
       draw: draw,
     );
-    return await run(() => examPresetStore.savePreset(saved)) ? saved : null;
+    return await run(() => examPresetRepository.savePreset(saved))
+        ? saved
+        : null;
   }
 
   /// Deletes the preset being edited, and completes with whether it did. Does
   /// nothing for a new one.
   Future<bool> delete() async {
     final id = preset?.id;
-    return id != null && await run(() => examPresetStore.deletePreset(id));
+    return id != null && await run(() => examPresetRepository.deletePreset(id));
   }
 
   String _newId() =>

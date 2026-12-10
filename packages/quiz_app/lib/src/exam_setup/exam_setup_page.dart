@@ -1,12 +1,13 @@
 import 'dart:math';
 
+import 'package:exam_preset_repository/exam_preset_repository.dart';
 import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
@@ -20,7 +21,6 @@ import '../practice/practice_page.dart';
 import '../practice/summary/practice_summary_page.dart';
 import '../settings/bloc/settings_bloc.dart';
 import '../shared/exam_settings.dart';
-import '../shared/question_draw_history.dart';
 import '../shared/widgets/async_state_view.dart';
 import 'cubit/exam_setup_cubit.dart';
 import 'searched_questions.dart';
@@ -31,6 +31,18 @@ import '../navigation/app_page.dart';
 /// presets (ADR 0008). It draws from [catalog], or from [searchedQuestions]
 /// when a search started it.
 class ExamSetupPage extends StatelessWidget implements AppPage {
+  /// Finds the button that creates a preset in tests.
+  static const newPresetButtonKey = ValueKey(
+    'simulacro-setup-new-preset-button',
+  );
+
+  /// Finds the button that starts the simulacro in tests.
+  static const startButtonKey = ValueKey('simulacro-setup-start-button');
+
+  /// Finds the option [id]: an exam or preset id, or `all-matches` in tests.
+  static ValueKey<String> optionKey(String id) =>
+      ValueKey('simulacro-option-$id');
+
   const ExamSetupPage({
     super.key,
     required this.catalog,
@@ -53,7 +65,8 @@ class ExamSetupPage extends StatelessWidget implements AppPage {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => ExamSetupCubit(
-        examPresetStore: context.read<ExamPresetStore>(),
+        examPresetRepository: context.read<ExamPresetRepository>(),
+        studyProgressRepository: context.read<StudyProgressRepository>(),
         officialExam: context.read<QuizAppConfiguration>().mainExam,
         matchCount: searchedQuestions?.questions.length,
       )..watch(),
@@ -99,16 +112,14 @@ class _ExamSetupView extends StatelessWidget {
     }
     final searched = page.searchedQuestions;
     final exam = option.exam;
-    final history = await _drawHistory(context, exam.draw);
-    if (!context.mounted) return;
-    final questions = drawExamQuestions(
-      exam,
+    final cubit = context.read<ExamSetupCubit>();
+    final questions = await cubit.drawQuestions(
+      option,
       searched == null ? page.catalog : QuestionCatalog(searched.questions),
       random: context.read<Random>(),
-      answeredCodes: history.answeredCodes,
-      mistakeCodes: history.mistakeCodes,
     );
-    context.read<ExamSetupCubit>().recordStarted(option);
+    if (!context.mounted) return;
+    cubit.recordStarted(option);
     AppNavigator.replace<void, void>(
       context,
       PracticePage(
@@ -127,23 +138,6 @@ class _ExamSetupView extends StatelessWidget {
         summaryReturnDestination: page.summaryReturnDestination,
       ),
     );
-  }
-}
-
-/// The progress that [draw] favors questions by, read only when it needs it.
-/// Favoring is a preference: when the progress fails to load, the exam is
-/// drawn as if nothing had been answered.
-Future<QuestionProgressSnapshot> _drawHistory(
-  BuildContext context,
-  ExamDraw draw,
-) async {
-  if (draw is BalancedBySectionExamDraw) {
-    return const QuestionProgressSnapshot.empty();
-  }
-  try {
-    return await context.read<QuestionProgressStore>().loadSnapshot();
-  } on Exception {
-    return const QuestionProgressSnapshot.empty();
   }
 }
 
@@ -204,7 +198,7 @@ class _ExamSetupContent extends StatelessWidget {
                 Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: AppButton(
-                    key: const ValueKey('simulacro-setup-new-preset-button'),
+                    key: ExamSetupPage.newPresetButtonKey,
                     kind: AppButtonKind.quiet,
                     onPressed: () => _createPreset(context),
                     leading: const Icon(Icons.add),
@@ -222,7 +216,7 @@ class _ExamSetupContent extends StatelessWidget {
               AppSpacing.space20,
             ),
             child: AppButton(
-              key: const ValueKey('simulacro-setup-start-button'),
+              key: ExamSetupPage.startButtonKey,
               onPressed: selected == null ? null : () => onStart(selected),
               child: Text(l10n.simulacroSetupStart),
             ),
@@ -271,7 +265,7 @@ class _ExamOptionTile extends StatelessWidget {
       child: Opacity(
         opacity: option.isAvailable ? 1 : 0.5,
         child: AppChoiceTile(
-          key: ValueKey('simulacro-option-${option.id}'),
+          key: ExamSetupPage.optionKey(option.id),
           state: isSelected ? AppChoiceState.selected : AppChoiceState.idle,
           onTap: option.isAvailable ? onSelected : null,
           trailing: option is OfficialExamOption

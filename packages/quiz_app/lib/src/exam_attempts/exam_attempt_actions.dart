@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
@@ -12,6 +12,8 @@ import '../practice/practice_page.dart';
 import '../practice/summary/practice_summary_page.dart';
 import '../settings/bloc/settings_bloc.dart';
 import '../shared/exam_settings.dart';
+import 'cubit/pending_exam_attempt_cubit.dart';
+import 'widgets/pending_exam_attempt_card.dart';
 
 // What any screen can do with the simulacro in progress (ADR 0009).
 
@@ -70,7 +72,7 @@ Future<bool> confirmDiscardExamAttempt(
     cancelLabel: Text(l10n.cancel),
     confirmLabel: Text(
       l10n.pendingSimulacroDiscard,
-      key: const ValueKey('confirm-discard-pending-simulacro-button'),
+      key: PendingExamAttemptCard.confirmDiscardButtonKey,
     ),
   );
   if (!confirmed || !context.mounted) {
@@ -84,15 +86,9 @@ Future<bool> confirmDiscardExamAttempt(
 /// it, since a bank has one at most. Completes with whether the new one may
 /// start.
 Future<bool> confirmReplacingExamAttempt(BuildContext context) async {
-  final store = context.read<QuestionProgressStore>();
-  final ExamAttemptRecord? attempt;
-  try {
-    attempt = await store.loadExamAttempt();
-  } catch (_) {
-    // Unreadable: nothing can be shown to discard, and the new simulacro
-    // replaces it when it is saved.
-    return true;
-  }
+  final attempt = await context
+      .read<PendingExamAttemptCubit>()
+      .loadForReplacing();
   if (attempt == null) {
     return true;
   }
@@ -112,7 +108,7 @@ Future<bool> confirmReplacingExamAttempt(BuildContext context) async {
     cancelLabel: Text(l10n.cancel),
     confirmLabel: Text(
       l10n.pendingSimulacroReplaceConfirm,
-      key: const ValueKey('confirm-replace-pending-simulacro-button'),
+      key: PendingExamAttemptCard.confirmReplaceButtonKey,
     ),
   );
   if (!confirmed || !context.mounted) {
@@ -122,10 +118,5 @@ Future<bool> confirmReplacingExamAttempt(BuildContext context) async {
   return true;
 }
 
-Future<void> _discard(BuildContext context, ExamAttemptRecord attempt) async {
-  try {
-    await context.read<QuestionProgressStore>().discardExamAttempt(attempt.id);
-  } catch (_) {
-    // The next simulacro saved replaces it anyway.
-  }
-}
+Future<void> _discard(BuildContext context, ExamAttemptRecord attempt) =>
+    context.read<PendingExamAttemptCubit>().discard(attempt);

@@ -13,9 +13,9 @@ void main() {
   });
 
   test('its bank is bundled with the app', () async {
-    final catalog = await loadQuestionCatalogFrom(
-      scsConfiguration.questionBank,
-    )();
+    final bank = bundledQuestionBank(scsConfiguration.questionBank);
+    addTearDown(bank.close);
+    final catalog = await bank.loadCatalog();
 
     expect(catalog.questions, hasLength(540));
     // The first onboarding page states a lower bound.

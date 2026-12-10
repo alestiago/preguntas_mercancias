@@ -6,9 +6,4 @@ export 'src/app/run_quiz_app.dart' show runQuizApp;
 export 'src/tips/study_tip.dart' show StudyTip, StudyTipKind;
 export 'src/onboarding/onboarding_content.dart'
     show OnboardingContent, OnboardingStep;
-export 'src/app/load_question_catalog.dart'
-    show
-        LoadGlossary,
-        LoadQuestionCatalog,
-        loadGlossaryFrom,
-        loadQuestionCatalogFrom;
+export 'src/app/bundled_question_bank.dart' show bundledQuestionBank;

@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/practice/summary/practice_summary.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
@@ -30,11 +29,11 @@ void main() {
     expect(find.text('Tiempo empleado: 01:01'), findsOneWidget);
     expect(find.text('Detalle de respuestas'), findsOneWidget);
     expect(
-      find.byKey(const ValueKey('summary-question-1A01001')),
+      find.byKey(PracticeSummaryQuestionTile.questionKey('1A01001')),
       findsOneWidget,
     );
     expect(
-      find.byKey(const ValueKey('summary-question-1A01002')),
+      find.byKey(PracticeSummaryQuestionTile.questionKey('1A01002')),
       findsOneWidget,
     );
     expect(find.text('Volver al inicio'), findsOneWidget);
@@ -186,7 +185,7 @@ void main() {
 
   group('settings of the result', () {
     testWidgets('open from the top bar of a saved simulacro', (tester) async {
-      final progressStore = FakeQuestionProgressStore.closedAfterTest();
+      final progressStore = FakeExamRepository.closedAfterTest();
       final questions = QuizAppFixtures.questions();
       final result = await QuizAppFixtures.saveExamResult(
         progressStore,
@@ -203,7 +202,7 @@ void main() {
       );
       await tester.pumpApp(
         loadQuestions: (_) async => questions,
-        questionProgressStore: progressStore,
+        examRepository: progressStore,
       );
       final robot = QuizAppRobot(tester);
 
@@ -237,10 +236,10 @@ void main() {
     testWidgets('reviews the missed questions, then comes back', (
       tester,
     ) async {
-      final progressStore = FakeQuestionProgressStore.closedAfterTest();
+      final progressStore = FakeExamRepository.closedAfterTest();
       await tester.pumpApp(
         loadQuestions: (_) async => QuizAppFixtures.questions(),
-        questionProgressStore: progressStore,
+        examRepository: progressStore,
       );
       final robot = QuizAppRobot(tester);
 
@@ -264,7 +263,7 @@ void main() {
     testWidgets('retakes a saved simulacro and comes back to the history', (
       tester,
     ) async {
-      final progressStore = FakeQuestionProgressStore.closedAfterTest();
+      final progressStore = FakeExamRepository.closedAfterTest();
       final questions = QuizAppFixtures.questions();
       final result = await QuizAppFixtures.saveExamResult(
         progressStore,
@@ -274,7 +273,7 @@ void main() {
       );
       await tester.pumpApp(
         loadQuestions: (_) async => questions,
-        questionProgressStore: progressStore,
+        examRepository: progressStore,
       );
       final robot = QuizAppRobot(tester);
 
@@ -299,7 +298,7 @@ void main() {
       await robot.leaveSummary();
 
       expect(progressStore.recordedExamResults, hasLength(2));
-      expect(find.byKey(const ValueKey('history-exams-tab')), findsOneWidget);
+      expect(find.byKey(HistoryView.examsTabKey), findsOneWidget);
     });
 
     testWidgets('offers no study actions without an exam', (tester) async {

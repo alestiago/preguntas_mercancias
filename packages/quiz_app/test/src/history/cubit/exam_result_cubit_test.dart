@@ -3,18 +3,18 @@ import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/history/cubit/exam_result_cubit.dart';
 import 'package:quiz_app/src/practice/summary/practice_summary.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
 
 void main() {
   group('ExamResultCubit', () {
-    late FakeQuestionProgressStore store;
+    late FakeExamRepository store;
     late ExamResultRecord result;
 
     setUp(() async {
-      store = FakeQuestionProgressStore();
+      store = FakeExamRepository();
       result = await QuizAppFixtures.saveExamResult(
         store,
         questions: _questions.take(3).toList(),
@@ -28,7 +28,7 @@ void main() {
     blocTest<ExamResultCubit, AsyncState<PracticeSummary>>(
       'rebuilds the summary with its frozen score',
       build: () => ExamResultCubit(
-        questionProgressStore: store,
+        examRepository: store,
         catalog: QuestionCatalog(_questions.take(2)),
         result: result,
       ),
@@ -53,7 +53,7 @@ void main() {
     blocTest<ExamResultCubit, AsyncState<PracticeSummary>>(
       'fails when its questions cannot load',
       build: () => ExamResultCubit(
-        questionProgressStore: _FailingStore(),
+        examRepository: _FailingStore(),
         catalog: QuestionCatalog(_questions),
         result: result,
       ),
@@ -66,7 +66,7 @@ void main() {
 
 final _questions = QuizAppFixtures.simulacroQuestions();
 
-final class _FailingStore extends FakeQuestionProgressStore {
+final class _FailingStore extends FakeExamRepository {
   @override
   Future<List<ExamResultQuestionRecord>> loadExamResultQuestions(
     int examResultId,

@@ -51,7 +51,7 @@ Non-goals:
 | Frozen result of a session | [`PracticeSummary`](../packages/quiz_app/lib/src/practice/summary/practice_summary.dart) | What we persist. `PracticeBloc` freezes it on finish (P02) and then nothing keeps it |
 | Result page | [`PracticeSummaryPage`](../packages/quiz_app/lib/src/practice/summary/practice_summary_page.dart) | Already has `PracticeSummaryReturnDestination.answerHistory` and the string `backToAnswerHistory`, which nothing uses yet |
 | Exam rules | [`ExamSpecification`](../packages/quiz_questions/lib/src/exams/exam_specification.dart) | `id`, `questionCount`, `draw`, `timeLimit`, `scoring`, `feedback`. **No passing score.** The result page hard-codes `scoreRatio >= 0.5` to choose its icon |
-| Schema | [`quiz_database.dart`](../packages/quiz_persistence/lib/src/database/quiz_database.dart) | Version 1, two tables, no migration code or schema dumps yet |
+| Schema | [`quiz_database.dart`](../packages/quiz_database/lib/src/quiz_database.dart) | Version 1, two tables, no migration code or schema dumps yet |
 
 ## 3. UX
 
@@ -215,7 +215,7 @@ Decisions:
   nullable column. Existing attempts keep `examSessionId = null`.
   - This is the repo's first migration. P01 already dumped v1 and set up the
     tests. Follow "Schema dumps and migrations" in the
-    [quiz_persistence README](../packages/quiz_persistence/README.md):
+    [quiz_persistence README](../packages/repositories/exam_repository/README.md):
     `tool/regen.sh` dumps v2 and generates the `stepByStep` helper, and
     `migration_test.dart` already checks the upgrade from v1.
   - Also add a data test there: attempts and progress written at v1 survive

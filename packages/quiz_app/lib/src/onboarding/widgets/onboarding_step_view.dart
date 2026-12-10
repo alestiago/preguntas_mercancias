@@ -11,6 +11,10 @@ import '../onboarding_content.dart';
 /// [illustrationSpace] empty at the top for it. The empty space still belongs
 /// to the page, so swiping over the illustration changes the page.
 class OnboardingStepView extends StatelessWidget {
+  /// Finds the body text in tests.
+  @visibleForTesting
+  static const bodyKey = ValueKey('onboarding-step-body');
+
   const OnboardingStepView({
     super.key,
     required this.step,
@@ -56,7 +60,7 @@ class OnboardingStepView extends StatelessWidget {
                     ),
                     const SizedBox(height: AppSpacing.space12),
                     MarkdownBody(
-                      key: const ValueKey('onboarding-step-body'),
+                      key: OnboardingStepView.bodyKey,
                       data: step.body,
                       styleSheet: MarkdownStyleSheet(
                         p: theme.typography.bodyLarge.copyWith(

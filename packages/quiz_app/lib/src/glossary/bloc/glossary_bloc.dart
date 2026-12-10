@@ -4,7 +4,7 @@ import 'package:dart_kit/dart_kit.dart';
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
 import 'package:quiz_questions/quiz_questions.dart';
-import 'package:quiz_search/quiz_search.dart';
+import 'package:search_repository/search_repository.dart';
 
 part 'glossary_event.dart';
 part 'glossary_state.dart';
@@ -17,7 +17,7 @@ part 'glossary_state.dart';
 /// drops the results of the search before.
 final class GlossaryBloc extends Bloc<GlossaryEvent, GlossaryState> {
   GlossaryBloc({
-    required this._glossarySearch,
+    required this._searchRepository,
     required this._glossary,
     this.typingPause = const Duration(milliseconds: 250),
     this._pageSize = 30,
@@ -32,7 +32,7 @@ final class GlossaryBloc extends Bloc<GlossaryEvent, GlossaryState> {
     );
   }
 
-  final GlossarySearch _glossarySearch;
+  final SearchRepository _searchRepository;
   final Glossary _glossary;
   final int _pageSize;
 
@@ -108,8 +108,8 @@ final class GlossaryBloc extends Bloc<GlossaryEvent, GlossaryState> {
     final offset = event.more ? _loadedHitCount : 0;
     final SearchResults<GlossarySearchHit> results;
     try {
-      await _glossarySearch.ensureIndexed(_glossary);
-      results = await _glossarySearch.search(
+      results = await _searchRepository.searchGlossary(
+        _glossary,
         GlossarySearchQuery(
           text: current.text,
           limit: _pageSize,

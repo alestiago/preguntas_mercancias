@@ -1,7 +1,7 @@
 import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
@@ -34,7 +34,7 @@ class ExamResultPage extends StatelessWidget implements AppPage {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => ExamResultCubit(
-        questionProgressStore: context.read<QuestionProgressStore>(),
+        examRepository: context.read<ExamRepository>(),
         catalog: catalog,
         result: result,
       )..load(),

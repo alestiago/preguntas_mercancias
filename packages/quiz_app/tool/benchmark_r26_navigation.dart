@@ -3,8 +3,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/practice/session/practice_question_policy.dart';
 import 'package:quiz_app/src/practice/session/practice_session_configuration.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 const _questionCount = 4475;
 const _measurementRuns = 9;

@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/glossary/widgets/glossary_term_sheet.dart';
 import 'package:quiz_app_test/quiz_app_test.dart';
 import 'package:quiz_questions/quiz_questions.dart';
+import 'package:quiz_app/testing.dart';
 
 final _glossary = Glossary([
   GlossaryTerm(
@@ -27,7 +27,7 @@ void main() {
     await tester.pumpApp(
       loadQuestions: (_) async => QuizAppFixtures.questions(),
       loadGlossary: () async => glossary ?? _glossary,
-      questionProgressStore: FakeQuestionProgressStore.closedAfterTest(),
+      examRepository: FakeExamRepository.closedAfterTest(),
     );
     final robot = QuizAppRobot(tester);
     await robot.openSettings();
@@ -49,7 +49,7 @@ void main() {
   ) async {
     await openGlossary(tester, glossary: Glossary.empty);
 
-    expect(find.byKey(const ValueKey('glossary-section')), findsNothing);
+    expect(find.byKey(SettingsPage.glossarySectionKey), findsNothing);
   });
 
   testWidgets('lists every term under its letter, A–Z', (tester) async {
@@ -57,8 +57,8 @@ void main() {
 
     await robot.openGlossary();
 
-    expect(find.byKey(const ValueKey('glossary-letter-E')), findsOneWidget);
-    expect(find.byKey(const ValueKey('glossary-letter-U')), findsOneWidget);
+    expect(find.byKey(GlossaryLetterHeader.letterKey('E')), findsOneWidget);
+    expect(find.byKey(GlossaryLetterHeader.letterKey('U')), findsOneWidget);
     expect(
       tester.getTopLeft(find.text('EPOC')).dy,
       lessThan(tester.getTopLeft(find.text('Úlcera por presión')).dy),
@@ -69,7 +69,7 @@ void main() {
     final robot = await openGlossary(tester);
     await robot.openGlossary();
 
-    await tester.tap(find.byKey(const ValueKey('glossary-term-epoc')));
+    await tester.tap(find.byKey(GlossaryTermTile.termKey('epoc')));
     await tester.pumpAndSettle();
 
     expect(find.byType(GlossaryTermSheet), findsOneWidget);
@@ -84,7 +84,7 @@ void main() {
     await robot.searchGlossary('pulmonar');
 
     expect(
-      find.byKey(const ValueKey('glossary-search-result-epoc')),
+      find.byKey(GlossarySearchResultTile.resultKey('epoc')),
       findsOneWidget,
     );
     expect(
@@ -94,7 +94,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.byKey(const ValueKey('glossary-term-upp')), findsNothing);
+    expect(find.byKey(GlossaryTermTile.termKey('upp')), findsNothing);
   });
 
   testWidgets('says when no term matches', (tester) async {
@@ -111,12 +111,10 @@ void main() {
     await robot.openGlossary();
     await robot.searchGlossary('tabaco');
 
-    await tester.tap(
-      find.byKey(const ValueKey('glossary-search-clear-button')),
-    );
+    await tester.tap(find.byKey(GlossaryView.searchClearButtonKey));
     await tester.pumpAndSettle();
 
-    expect(find.byKey(const ValueKey('glossary-alphabet')), findsOneWidget);
-    expect(find.byKey(const ValueKey('glossary-term-upp')), findsOneWidget);
+    expect(find.byKey(GlossaryView.alphabetKey), findsOneWidget);
+    expect(find.byKey(GlossaryTermTile.termKey('upp')), findsOneWidget);
   });
 }

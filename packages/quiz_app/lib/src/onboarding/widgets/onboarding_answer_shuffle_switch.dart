@@ -10,6 +10,9 @@ import '../../../l10n/app_localizations.dart';
 /// caller saves it. A null [onChanged] makes it read-only, as while settings
 /// load.
 class OnboardingAnswerShuffleSwitch extends StatelessWidget {
+  /// Finds the row with the answer-shuffle switch in tests.
+  static const switchKey = ValueKey('onboarding-answer-shuffle-switch');
+
   const OnboardingAnswerShuffleSwitch({
     super.key,
     required this.answerShuffleEnabled,
@@ -25,7 +28,7 @@ class OnboardingAnswerShuffleSwitch extends StatelessWidget {
     final onChanged = this.onChanged;
 
     return AppListRow(
-      key: const ValueKey('onboarding-answer-shuffle-switch'),
+      key: OnboardingAnswerShuffleSwitch.switchKey,
       title: Text(l10n.onboardingAnswerShuffleSwitch),
       subtitle: Text(l10n.onboardingAnswerShuffleRecommended),
       trailing: AppSwitch(value: answerShuffleEnabled, onChanged: onChanged),

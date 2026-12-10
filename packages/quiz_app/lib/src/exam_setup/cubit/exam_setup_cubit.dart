@@ -1,9 +1,12 @@
+import 'dart:math';
+
+import 'package:exam_preset_repository/exam_preset_repository.dart';
 import 'package:bloc/bloc.dart';
 import 'package:dart_kit/dart_kit.dart';
 import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 import '../../shared/state/stream_watching.dart';
 import '../exam_option.dart';
@@ -13,12 +16,16 @@ import '../exam_option.dart';
 final class ExamSetupCubit extends Cubit<AsyncState<ExamChoices>>
     with StreamWatching {
   ExamSetupCubit({
-    required this.examPresetStore,
+    required this.examPresetRepository,
+    required this.studyProgressRepository,
     required this.officialExam,
     this.matchCount,
   }) : super(const AsyncState.loading());
 
-  final ExamPresetStore examPresetStore;
+  final ExamPresetRepository examPresetRepository;
+
+  /// Read by the draws that favor unanswered questions or mistakes.
+  final StudyProgressRepository studyProgressRepository;
   final ExamSpecification officialExam;
 
   /// How many questions the search matched, or null when the simulacro draws
@@ -35,7 +42,7 @@ final class ExamSetupCubit extends Cubit<AsyncState<ExamChoices>>
       emit(const AsyncState.loading());
     }
     listenTo(
-      examPresetStore.watchPresets(),
+      examPresetRepository.watchPresets(),
       onData: (list) => emit(
         AsyncState.data(_choices(list.presets, lastUsedId: list.lastUsedId)),
       ),
@@ -55,6 +62,40 @@ final class ExamSetupCubit extends Cubit<AsyncState<ExamChoices>>
     }
   }
 
+  /// The questions of a simulacro of [option], drawn from [catalog] with
+  /// [random].
+  ///
+  /// A draw that favors unanswered questions or mistakes reads the progress
+  /// first. Favoring is a preference: when the progress fails to load, the
+  /// failure is reported and the exam is drawn as if nothing was answered.
+  Future<List<Question>> drawQuestions(
+    ExamOption option,
+    QuestionCatalog catalog, {
+    required Random random,
+  }) async {
+    final exam = option.exam;
+    final history = await _drawHistory(exam.draw);
+    return drawExamQuestions(
+      exam,
+      catalog,
+      random: random,
+      answeredCodes: history.answeredCodes,
+      mistakeCodes: history.mistakeCodes,
+    );
+  }
+
+  Future<QuestionProgressSnapshot> _drawHistory(ExamDraw draw) async {
+    if (draw is BalancedBySectionExamDraw) {
+      return const QuestionProgressSnapshot.empty();
+    }
+    try {
+      return await studyProgressRepository.loadSnapshot();
+    } catch (error, stackTrace) {
+      addError(error, stackTrace);
+      return const QuestionProgressSnapshot.empty();
+    }
+  }
+
   /// Remembers [option] as the last one started, for the next setup. A
   /// failure is reported but doesn't stop the simulacro.
   Future<void> recordStarted(ExamOption option) async {
@@ -62,7 +103,7 @@ final class ExamSetupCubit extends Cubit<AsyncState<ExamChoices>>
       return;
     }
     try {
-      await examPresetStore.setLastUsedId(option.id);
+      await examPresetRepository.setLastUsedId(option.id);
     } catch (error, stackTrace) {
       addError(error, stackTrace);
     }

@@ -6,6 +6,8 @@
 #
 #   ./tool/agent/new_package.sh <name>             # pure Dart package in packages/
 #   ./tool/agent/new_package.sh <name> --flutter   # Flutter package in packages/
+#   ./tool/agent/new_package.sh <name> --in <group>  # in packages/<group>/,
+#                                                    # e.g. --in repositories
 #
 # Names: quiz_* for shared packages, pm_* or scs_* for one product's, and
 # *_test_kit for generic test helpers (see ADR 0005). Question banks go in
@@ -19,14 +21,19 @@ repository_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 readonly repository_root
 
 usage() {
-  sed -n '3,12p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  sed -n '3,14p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 
 name=""
+group=""
 flutter=false
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --flutter) flutter=true; shift ;;
+    --in)
+      [[ $# -ge 2 ]] || { echo "--in needs a group, such as repositories." >&2; exit 2; }
+      group="$2"
+      shift 2 ;;
     -h | --help) usage; exit 0 ;;
     -*) echo "Unknown option: $1" >&2; usage >&2; exit 2 ;;
     *)
@@ -41,8 +48,14 @@ if [[ ! "$name" =~ ^[a-z][a-z0-9_]*$ ]]; then
   usage >&2
   exit 2
 fi
-package="packages/$name"
+if [[ -n "$group" && ! "$group" =~ ^[a-z][a-z0-9_]*$ ]]; then
+  echo "Expected a group folder in snake_case, got '$group'." >&2
+  exit 2
+fi
+package="packages/${group:+$group/}$name"
 directory="$repository_root/$package"
+# The way back to the repository root from the package.
+if [[ -n "$group" ]]; then root_path="../../.."; else root_path="../.."; fi
 if [[ -e "$directory" ]]; then
   echo "$package already exists." >&2
   exit 1
@@ -94,8 +107,8 @@ YAML
   check="dart analyze, dart test"
 fi
 
-cat > "$directory/analysis_options.yaml" <<'YAML'
-include: ../../analysis_options.yaml
+cat > "$directory/analysis_options.yaml" <<YAML
+include: $root_path/analysis_options.yaml
 
 analyzer:
   exclude:
@@ -128,7 +141,7 @@ cat > "$directory/CLAUDE.md" <<MARKDOWN
 
 TODO: the rules an agent would get wrong in this package.
 
-Check: \`fvm exec ../../tool/verify.sh --only $name\` ($check).
+Check: \`fvm exec $root_path/tool/verify.sh --only $name\` ($check).
 MARKDOWN
 
 # Add it to the workspace after the last package and before the apps, so that

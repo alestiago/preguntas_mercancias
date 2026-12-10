@@ -1,16 +1,20 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/history/answer_history.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 void main() {
-  late FakeQuestionProgressStore store;
+  late FakeExamRepository store;
+  late FakeStudyProgressRepository studyProgress;
   final questions = QuizAppFixtures.questions();
   final [first, second] = questions;
 
-  setUp(() => store = FakeQuestionProgressStore.closedAfterTest());
+  setUp(() {
+    store = FakeExamRepository.closedAfterTest();
+    studyProgress = FakeStudyProgressRepository.closedAfterTest();
+  });
 
   Future<void> answer(
     Question? question,
@@ -18,7 +22,7 @@ void main() {
     required DateTime at,
     int? examSessionId,
   }) {
-    return store.recordAnswer(
+    return studyProgress.recordAnswer(
       QuestionAnswerRecord(
         questionCode: question?.code ?? 'missing',
         section: question?.section ?? '1A',
@@ -32,6 +36,7 @@ void main() {
 
   Future<List<AnswerHistoryEntry>> firstPage({int limit = 100}) async {
     final page = await watchAnswerHistory(
+      studyProgress,
       store,
       QuestionCatalog(questions),
       limit: limit,
@@ -71,6 +76,7 @@ void main() {
       }
 
       final page = await watchAnswerHistory(
+        studyProgress,
         store,
         QuestionCatalog(questions),
         limit: 2,

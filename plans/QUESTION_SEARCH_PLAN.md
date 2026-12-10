@@ -49,11 +49,11 @@ Non-goals (first version):
 | Question sources and compiled JSON | [`transporte_mercancias_questions_bank/assets/`](../packages/questions_bank/transporte_mercancias_questions_bank/assets/) | Source of the index. 4,475 questions (3.3 MB JSON) in mercancías, 540 in enfermero |
 | Loader and in-memory catalog | [`QuestionBankLoader`](../packages/quiz_questions/lib/src/banks/question_bank_loader.dart), [`QuestionCatalog`](../packages/quiz_questions/lib/src/models/question_catalog.dart) | Feeds the index. `byCode` turns search hits back into `Question`s |
 | Catalog loading and caching | [`AppDependencies`](../packages/quiz_app/lib/src/app/app_dependencies.dart) | Where the search dependency is created, built and closed |
-| User-data database | [`QuizDatabase`](../packages/quiz_persistence/lib/src/database/quiz_database.dart) | Progress, attempts, exam results. Governed by ADR 0004. **The index does not go here** (§4.1) |
+| User-data database | [`QuizDatabase`](../packages/quiz_database/lib/src/quiz_database.dart) | Progress, attempts, exam results. Governed by ADR 0004. **The index does not go here** (§4.1) |
 | Web SQLite runtime | `apps/*/web/sqlite3.wasm` | Checked on 2026-12-03: it contains FTS5 with the `unicode61`, `remove_diacritics` and `trigram` tokenizers |
 | Native SQLite in `flutter test` | `sqlite3` 3.5.0 (SQLite 3.53.3) | Checked on 2026-12-03 with `NativeDatabase.memory()`: an FTS5 table with `unicode61 remove_diacritics 2`, prefix queries, `snippet()` and `bm25()` all work |
 | One-question practice | `newSingleQuestionLaunch` in [`practice_launches.dart`](../packages/quiz_app/lib/src/practice/launch/practice_launches.dart) | What a tapped result opens. The history already uses it |
-| Opening a database file | `openDatabaseFile()`, exported by [`package:quiz_persistence/database_file.dart`](../packages/quiz_persistence/lib/database_file.dart) | `QuestionSearchDatabase` opens its file through it, like `QuizDatabase` |
+| Opening a database file | `openDatabaseFile()`, exported by [`package:quiz_persistence/database_file.dart`](../packages/quiz_database/lib/database_file.dart) | `QuestionSearchDatabase` opens its file through it, like `QuizDatabase` |
 | Test dependencies | `testAppDependencies` in [`quiz_app_test`](../packages/quiz_app_test/lib/src/test_app_dependencies.dart) | Gets a `FakeQuestionSearch` default, so no test changes when the store is added |
 
 ## 3. UX

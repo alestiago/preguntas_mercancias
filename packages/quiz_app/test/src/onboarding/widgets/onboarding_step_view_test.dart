@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/onboarding/onboarding_content.dart';
 import 'package:quiz_app/src/onboarding/widgets/onboarding_step_view.dart';
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_app/testing.dart';
 
 void main() {
   group('OnboardingStepView', () {
@@ -10,7 +11,7 @@ void main() {
     List<(String, bool)> bodySpans(WidgetTester tester) {
       final texts = tester.widgetList<Text>(
         find.descendant(
-          of: find.byKey(const ValueKey('onboarding-step-body')),
+          of: find.byKey(OnboardingStepView.bodyKey),
           matching: find.byType(Text),
         ),
       );

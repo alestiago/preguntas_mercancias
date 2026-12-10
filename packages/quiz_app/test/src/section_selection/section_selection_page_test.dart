@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
 import 'package:quiz_app/testing.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
 
 void main() {
   final configuration = QuizAppFixtures.buildConfiguration(
@@ -20,20 +20,22 @@ void main() {
     ),
   );
 
-  Finder countOf(String rowKey) => find.descendant(
-    of: find.byKey(ValueKey(rowKey)),
-    matching: find.byKey(ValueKey('$rowKey-count')),
+  /// The count of the row of [section], or of every section when null.
+  Finder countOf(String? section) => find.descendant(
+    of: find.byKey(SectionSelectionView.rowKey(section)),
+    matching: find.byKey(SectionSelectionView.countKey(section)),
   );
 
-  String countTextOf(String rowKey) =>
-      (countOf(rowKey).evaluate().single.widget as Text).data!;
+  String countTextOf(String? section) =>
+      (countOf(section).evaluate().single.widget as Text).data!;
 
-  Future<FakeQuestionProgressStore> pumpWithMissedQuestion(
+  Future<FakeExamRepository> pumpWithMissedQuestion(
     WidgetTester tester,
     String questionCode,
   ) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
-    await progressStore.recordAnswer(
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
+    await studyProgress.recordAnswer(
       QuestionAnswerRecord(
         questionCode: questionCode,
         section: questionCode.substring(0, 2),
@@ -44,7 +46,8 @@ void main() {
     await tester.pumpApp(
       configuration: configuration,
       loadQuestions: QuizAppFixtures.loadReviewQuestions,
-      questionProgressStore: progressStore,
+      examRepository: progressStore,
+      studyProgressRepository: studyProgress,
     );
     return progressStore;
   }
@@ -59,11 +62,11 @@ void main() {
 
     expect(find.text('¿Qué quieres practicar?'), findsOneWidget);
     expect(find.text('Todas las materias'), findsOneWidget);
-    expect(countTextOf('section-selection-all'), '1');
+    expect(countTextOf(null), '1');
     expect(find.text('Derecho civil'), findsOneWidget);
-    expect(countTextOf('section-selection-1A'), '0');
+    expect(countTextOf('1A'), '0');
     expect(find.text('Derecho mercantil'), findsOneWidget);
-    expect(countTextOf('section-selection-1B'), '1');
+    expect(countTextOf('1B'), '1');
     expect(find.text('0 de 1 correctas'), findsNWidgets(2));
   });
 
@@ -102,9 +105,9 @@ void main() {
     await robot.openReviewSectionSelection();
 
     expect(find.text('Por repasar'), findsOneWidget);
-    expect(countTextOf('section-selection-all'), '1');
-    expect(countTextOf('section-selection-1A'), '0');
-    expect(countTextOf('section-selection-1B'), '1');
+    expect(countTextOf(null), '1');
+    expect(countTextOf('1A'), '0');
+    expect(countTextOf('1B'), '1');
 
     await robot.chooseSection('1B');
 
@@ -128,7 +131,8 @@ void main() {
   testWidgets('a bank with one section practices without asking', (
     tester,
   ) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
     await tester.pumpApp(
       configuration: QuizAppFixtures.buildConfiguration(
         questionBank: const QuestionBankManifest(
@@ -140,7 +144,8 @@ void main() {
         ),
       ),
       loadQuestions: (_) async => [QuizAppFixtures.reviewQuestions().first],
-      questionProgressStore: progressStore,
+      examRepository: progressStore,
+      studyProgressRepository: studyProgress,
     );
 
     final robot = QuizAppRobot(tester);

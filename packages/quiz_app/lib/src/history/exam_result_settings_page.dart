@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
@@ -15,6 +15,42 @@ import '../shared/exam_points_format.dart';
 /// They are the copy kept with the result, so editing or deleting the preset
 /// later doesn't change them (ADR 0008).
 class ExamResultSettingsPage extends StatelessWidget implements AppPage {
+  /// Finds the name of the preset in tests.
+  @visibleForTesting
+  static const nameKey = ValueKey('exam-result-settings-name');
+
+  /// Finds the question count in tests.
+  @visibleForTesting
+  static const questionCountKey = ValueKey(
+    'exam-result-settings-question-count',
+  );
+
+  /// Finds when the results were shown in tests.
+  @visibleForTesting
+  static const feedbackKey = ValueKey('exam-result-settings-feedback');
+
+  /// Finds which questions came out in tests.
+  @visibleForTesting
+  static const drawKey = ValueKey('exam-result-settings-draw');
+
+  /// Finds the points of a correct answer in tests.
+  @visibleForTesting
+  static const correctPointsKey = ValueKey(
+    'exam-result-settings-correct-points',
+  );
+
+  /// Finds the points of an incorrect answer in tests.
+  @visibleForTesting
+  static const incorrectPointsKey = ValueKey(
+    'exam-result-settings-incorrect-points',
+  );
+
+  /// Finds the points of an unanswered question in tests.
+  @visibleForTesting
+  static const unansweredPointsKey = ValueKey(
+    'exam-result-settings-unanswered-points',
+  );
+
   const ExamResultSettingsPage({
     super.key,
     required this.settings,
@@ -44,13 +80,13 @@ class ExamResultSettingsPage extends StatelessWidget implements AppPage {
               _CopyNote(settings: settings, finishedAt: finishedAt),
               const SizedBox(height: AppSpacing.space20),
               _ReadOnlyValue(
-                key: const ValueKey('exam-result-settings-name'),
+                key: ExamResultSettingsPage.nameKey,
                 label: Text(l10n.examPresetNameLabel),
                 value: Text(settings.presetName ?? l10n.officialExamName),
               ),
               const SizedBox(height: AppSpacing.space16),
               _ReadOnlyValue(
-                key: const ValueKey('exam-result-settings-question-count'),
+                key: ExamResultSettingsPage.questionCountKey,
                 label: Text(l10n.examPresetQuestionCountLabel),
                 value: Text('${settings.questionCount}'),
               ),
@@ -59,14 +95,14 @@ class ExamResultSettingsPage extends StatelessWidget implements AppPage {
                 label: Text(l10n.examSettingsFeedbackTitle),
                 child: switch (settings.feedback) {
                   ImmediateExamFeedback() => _ReadOnlyValue(
-                    key: const ValueKey('exam-result-settings-feedback'),
+                    key: ExamResultSettingsPage.feedbackKey,
                     value: Text(l10n.examSettingsFeedbackImmediate),
                     descriptions: [
                       Text(l10n.examResultSettingsFeedbackImmediateDescription),
                     ],
                   ),
                   EndOfExamFeedback() => _ReadOnlyValue(
-                    key: const ValueKey('exam-result-settings-feedback'),
+                    key: ExamResultSettingsPage.feedbackKey,
                     value: Text(l10n.examSettingsFeedbackEndOfExam),
                     descriptions: [
                       Text(l10n.examResultSettingsFeedbackEndOfExamDescription),
@@ -239,7 +275,7 @@ class _DrawValue extends StatelessWidget {
     };
 
     return _ReadOnlyValue(
-      key: const ValueKey('exam-result-settings-draw'),
+      key: ExamResultSettingsPage.drawKey,
       value: Text(name),
       descriptions: [
         Text(description),
@@ -275,21 +311,21 @@ class _ScoringValues extends StatelessWidget {
         children: [
           Expanded(
             child: _PointsStat(
-              key: const ValueKey('exam-result-settings-correct-points'),
+              key: ExamResultSettingsPage.correctPointsKey,
               label: l10n.examSettingsScoringCorrect,
               points: correctPoints,
             ),
           ),
           Expanded(
             child: _PointsStat(
-              key: const ValueKey('exam-result-settings-incorrect-points'),
+              key: ExamResultSettingsPage.incorrectPointsKey,
               label: l10n.examSettingsScoringIncorrect,
               points: incorrectPoints,
             ),
           ),
           Expanded(
             child: _PointsStat(
-              key: const ValueKey('exam-result-settings-unanswered-points'),
+              key: ExamResultSettingsPage.unansweredPointsKey,
               label: l10n.examSettingsScoringUnanswered,
               points: unansweredPoints,
             ),

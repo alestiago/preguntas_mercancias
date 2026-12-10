@@ -54,7 +54,9 @@ later.
   "Continuar" are clearer, and it is what users almost always want.
 - **Attempts in their own store**: rejected. Finishing must save the result
   and delete the attempt in one transaction, and resetting progress must
-  delete attempts, so they belong with `QuestionProgressStore`.
+  delete attempts, so they belong with the results (`ExamRepository` since
+  ADR 0011). Answers live in `StudyProgressRepository`; an attempt and its
+  answer still save in one transaction, which `ExamRepository` opens.
 - **Saving only the changes of each answer**: rejected for now. Saving the
   whole attempt is simpler and cheap at simulacro sizes.
 
@@ -64,14 +66,17 @@ later.
 - `QuestionAnswerPresentation.inSavedOrder` rebuilds the shown order of a
   question's answers.
 - `StopwatchPracticeSessionClock` starts from the time an attempt already had.
-- Tests: the migration and store tests in `quiz_persistence`, the resume and
+- Tests: the migration tests in `quiz_database`, the tests of
+  `exam_repository` (including an answer that rolls back with its attempt),
+  `pending_exam_attempt_cubit_test.dart`, the resume and
   exit tests of `PracticeBloc`, and `paused_simulacro_test.dart` (pause, close
   the app, continue, finish).
 
 ## Related code
 
-- [`quiz_database.dart`](../../packages/quiz_persistence/lib/src/database/quiz_database.dart)
-- [`exam_attempt_record.dart`](../../packages/quiz_persistence/lib/src/models/exam_attempt_record.dart)
-- [`question_progress_store.dart`](../../packages/quiz_persistence/lib/src/stores/question_progress_store.dart)
+- [`quiz_database.dart`](../../packages/quiz_database/lib/src/quiz_database.dart)
+- [`exam_attempt_record.dart`](../../packages/repositories/exam_repository/lib/src/exam_attempt_record.dart)
+- [`exam_repository.dart`](../../packages/repositories/exam_repository/lib/src/exam_repository.dart)
+- [`pending_exam_attempt_cubit.dart`](../../packages/quiz_app/lib/src/exam_attempts/cubit/pending_exam_attempt_cubit.dart)
 - [`practice_bloc.dart`](../../packages/quiz_app/lib/src/practice/bloc/practice_bloc.dart)
 - [`exam_attempts/`](../../packages/quiz_app/lib/src/exam_attempts/)

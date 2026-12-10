@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ui_kit/ui_kit.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
@@ -16,12 +16,14 @@ const _quick = ExamPreset(
 const _long = ExamPreset(id: 'long', name: 'Largo', questionCount: 60);
 
 void main() {
-  late FakeQuestionProgressStore progressStore;
-  late FakeExamPresetStore presetStore;
+  late FakeExamRepository progressStore;
+  late FakeStudyProgressRepository studyProgress;
+  late FakeExamPresetRepository presetStore;
 
   setUp(() {
-    progressStore = FakeQuestionProgressStore.closedAfterTest();
-    presetStore = FakeExamPresetStore.closedAfterTest(
+    progressStore = FakeExamRepository.closedAfterTest();
+    studyProgress = FakeStudyProgressRepository.closedAfterTest();
+    presetStore = FakeExamPresetRepository.closedAfterTest(
       defaultPresets: const [_quick, _long],
     );
   });
@@ -29,13 +31,14 @@ void main() {
   Future<QuizAppRobot> pumpApp(WidgetTester tester) async {
     await tester.pumpApp(
       loadQuestions: (_) async => QuizAppFixtures.simulacroQuestions(),
-      questionProgressStore: progressStore,
-      examPresetStore: presetStore,
+      examRepository: progressStore,
+      studyProgressRepository: studyProgress,
+      examPresetRepository: presetStore,
     );
     return QuizAppRobot(tester);
   }
 
-  Finder option(String id) => find.byKey(ValueKey('simulacro-option-$id'));
+  Finder option(String id) => find.byKey(ExamSetupPage.optionKey(id));
 
   bool isSelected(WidgetTester tester, String id) =>
       tester.widget<AppChoiceTile>(option(id)).state == AppChoiceState.selected;
@@ -111,7 +114,7 @@ void main() {
   testWidgets('a preset of mistakes draws the questions still failed', (
     tester,
   ) async {
-    presetStore = FakeExamPresetStore.closedAfterTest(
+    presetStore = FakeExamPresetRepository.closedAfterTest(
       defaultPresets: const [
         ExamPreset(
           id: 'mistakes',
@@ -125,7 +128,7 @@ void main() {
     final failed = questions[9];
     final fixed = questions[20];
     Future<void> answer(Question question, QuestionOption option) {
-      return progressStore.recordAnswer(
+      return studyProgress.recordAnswer(
         QuizAppFixtures.answerRecord(
           question,
           selectedOption: option,
@@ -147,12 +150,45 @@ void main() {
     expect(find.text(failed.code), findsOneWidget);
   });
 
+  testWidgets('a preset of unanswered questions draws one never answered', (
+    tester,
+  ) async {
+    presetStore = FakeExamPresetRepository.closedAfterTest(
+      defaultPresets: const [
+        ExamPreset(
+          id: 'unanswered',
+          name: 'Sin responder',
+          questionCount: 1,
+          draw: UnansweredFirstExamDraw(),
+        ),
+      ],
+    );
+    final [...answered, neverAnswered] = QuizAppFixtures.simulacroQuestions();
+    for (final question in answered) {
+      await studyProgress.recordAnswer(
+        QuizAppFixtures.answerRecord(
+          question,
+          selectedOption: question.correctOption,
+          answeredAt: DateTime(2026, 12, 9),
+        ),
+      );
+    }
+    final robot = await pumpApp(tester);
+
+    await robot.openSimulacroSetup();
+    await robot.chooseSimulacroOption('unanswered');
+    await robot.startSimulacro();
+
+    expect(find.text('Pregunta 1 de 1'), findsOneWidget);
+    expect(find.text(neverAnswered.code), findsOneWidget);
+  });
+
   group('a preset that penalizes', () {
     Future<QuizAppRobot> start(
       WidgetTester tester, {
       required ExamFeedback feedback,
     }) async {
-      presetStore = FakeExamPresetStore.closedAfterTest(
+      presetStore = FakeExamPresetRepository.closedAfterTest(
         defaultPresets: [
           ExamPreset(
             id: 'penalty',
@@ -312,10 +348,7 @@ void main() {
       await robot.leaveSummary();
 
       expect(find.widgetWithText(TextField, '1A'), findsOneWidget);
-      expect(
-        find.byKey(const ValueKey('question-search-simulacro-button')),
-        findsOneWidget,
-      );
+      expect(find.byKey(QuestionSearchView.simulacroButtonKey), findsOneWidget);
     });
   });
 }

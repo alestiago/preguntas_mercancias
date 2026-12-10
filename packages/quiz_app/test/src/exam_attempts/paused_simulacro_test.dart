@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
 import 'package:quiz_app/testing.dart';
 
 void main() {
-  late FakeQuestionProgressStore progressStore;
+  late FakeExamRepository progressStore;
+  late FakeStudyProgressRepository studyProgress;
   late List<Question> questions;
 
   setUp(() {
-    progressStore = FakeQuestionProgressStore.closedAfterTest();
+    progressStore = FakeExamRepository.closedAfterTest();
+    studyProgress = FakeStudyProgressRepository.closedAfterTest();
     questions = QuizAppFixtures.simulacroQuestions();
   });
 
@@ -21,8 +23,9 @@ void main() {
   }) async {
     await tester.pumpApp(
       loadQuestions: (_) async => bank ?? questions,
-      questionProgressStore: progressStore,
-      settingsStore: FakeSettingsStore.closedAfterTest(
+      examRepository: progressStore,
+      studyProgressRepository: studyProgress,
+      settingsRepository: FakeSettingsRepository.closedAfterTest(
         answerShuffleEnabled: false,
         onboardingCompleted: true,
       ),
@@ -77,7 +80,7 @@ void main() {
     expect(result.startedAt, paused.startedAt);
     expect(result.settings, paused.settings);
     expect(
-      progressStore.recordedAnswers.map((answer) => answer.examSessionId),
+      studyProgress.recordedAnswers.map((answer) => answer.examSessionId),
       everyElement(paused.id),
     );
     expect(progressStore.examAttempt, isNull);
@@ -124,7 +127,7 @@ void main() {
     await robot.previousQuestion();
     expect(find.text('Pregunta 1 de 3'), findsOneWidget);
     await robot.answer(QuestionOption.b);
-    expect(progressStore.recordedAnswers, isEmpty);
+    expect(studyProgress.recordedAnswers, isEmpty);
   });
 
   testWidgets('saves where it is when the app goes to the background', (

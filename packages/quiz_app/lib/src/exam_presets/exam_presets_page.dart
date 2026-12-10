@@ -1,7 +1,7 @@
+import 'package:exam_preset_repository/exam_preset_repository.dart';
 import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
 import 'package:ui_kit/ui_kit.dart';
 import 'package:quiz_analytics/quiz_analytics.dart' show AnalyticsScreen;
 
@@ -16,6 +16,28 @@ import '../navigation/app_page.dart';
 /// The simulacro presets, from the settings: the official exam, which can't
 /// change, then the user's presets to edit, delete or add to (ADR 0008).
 class ExamPresetsPage extends StatelessWidget implements AppPage {
+  /// Finds the menu button in tests.
+  @visibleForTesting
+  static const menuButtonKey = ValueKey('exam-presets-menu-button');
+
+  /// Finds the menu item that restores the built-in presets in tests.
+  @visibleForTesting
+  static const restoreDefaultsItemKey = ValueKey(
+    'exam-presets-restore-defaults-item',
+  );
+
+  /// Finds the button that creates a preset in tests.
+  static const newButtonKey = ValueKey('exam-presets-new-button');
+
+  /// Finds the button that confirms restoring the built-in presets in tests.
+  @visibleForTesting
+  static const confirmRestoreButtonKey = ValueKey(
+    'confirm-restore-exam-presets-button',
+  );
+
+  /// Finds the preset [id], `official` for the official exam in tests.
+  static ValueKey<String> presetKey(String id) => ValueKey('exam-preset-$id');
+
   const ExamPresetsPage({super.key});
 
   @override
@@ -24,9 +46,9 @@ class ExamPresetsPage extends StatelessWidget implements AppPage {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) =>
-          ExamPresetsCubit(examPresetStore: context.read<ExamPresetStore>())
-            ..watch(),
+      create: (context) => ExamPresetsCubit(
+        examPresetRepository: context.read<ExamPresetRepository>(),
+      )..watch(),
       child: const _ExamPresetsView(),
     );
   }
@@ -46,7 +68,7 @@ class _ExamPresetsView extends StatelessWidget {
         title: Text(l10n.examPresetsTitle),
         actions: [
           PopupMenuButton<_ExamPresetsMenuAction>(
-            key: const ValueKey('exam-presets-menu-button'),
+            key: ExamPresetsPage.menuButtonKey,
             onSelected: (action) => switch (action) {
               _ExamPresetsMenuAction.restoreDefaults => _confirmRestore(
                 context,
@@ -54,7 +76,7 @@ class _ExamPresetsView extends StatelessWidget {
             },
             itemBuilder: (context) => [
               PopupMenuItem(
-                key: const ValueKey('exam-presets-restore-defaults-item'),
+                key: ExamPresetsPage.restoreDefaultsItemKey,
                 value: _ExamPresetsMenuAction.restoreDefaults,
                 child: Text(l10n.examPresetsRestoreDefaults),
               ),
@@ -74,7 +96,7 @@ class _ExamPresetsView extends StatelessWidget {
             ),
           ),
           child: AppButton(
-            key: const ValueKey('exam-presets-new-button'),
+            key: ExamPresetsPage.newButtonKey,
             kind: AppButtonKind.secondary,
             onPressed: () => ExamPresetEditorPage.open(context),
             leading: const Icon(Icons.add),
@@ -106,7 +128,7 @@ class _ExamPresetsView extends StatelessWidget {
       cancelLabel: Text(l10n.cancel),
       confirmLabel: Text(
         l10n.examPresetsRestore,
-        key: const ValueKey('confirm-restore-exam-presets-button'),
+        key: ExamPresetsPage.confirmRestoreButtonKey,
       ),
     );
     if (!confirmed) {
@@ -155,7 +177,7 @@ class _ExamPresetList extends StatelessWidget {
           AppListSection(
             children: [
               AppListRow(
-                key: const ValueKey('exam-preset-official'),
+                key: ExamPresetsPage.presetKey('official'),
                 title: Text(l10n.officialExamName),
                 subtitle: Text(
                   '${describeExamSettings(l10n, officialExam)}\n'
@@ -169,7 +191,7 @@ class _ExamPresetList extends StatelessWidget {
               ),
               for (final preset in list.presets)
                 AppListRow(
-                  key: ValueKey('exam-preset-${preset.id}'),
+                  key: ExamPresetsPage.presetKey(preset.id),
                   title: Text(preset.name),
                   subtitle: Text(
                     describeExamSettings(l10n, preset.toExamSpecification()),

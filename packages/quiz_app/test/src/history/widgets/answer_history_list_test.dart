@@ -5,6 +5,7 @@ import 'package:quiz_app/src/history/widgets/answer_history_list.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_app/testing.dart';
 
 void main() {
   testWidgets('renders and selects a question from the extracted list', (
@@ -60,7 +61,7 @@ void main() {
       ),
     );
 
-    await tester.tap(find.byKey(const ValueKey('answer-history-load-more')));
+    await tester.tap(find.byKey(AnswerHistoryList.loadMoreKey));
 
     expect(loadMoreCallCount, 1);
   });

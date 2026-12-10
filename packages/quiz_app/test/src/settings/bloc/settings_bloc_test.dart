@@ -4,9 +4,9 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_test_kit/flutter_test_kit.dart';
 import 'package:quiz_app/src/settings/bloc/settings_bloc.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:settings_repository/settings_repository.dart';
 
 void main() {
   test('SettingsState uses value equality', () {
@@ -22,16 +22,16 @@ void main() {
   });
 
   group('SettingsBloc', () {
-    FakeSettingsStore? settingsStore;
+    FakeSettingsRepository? settingsRepository;
 
     blocTest<SettingsBloc, SettingsState>(
       'loads the persisted answer shuffle preference',
       setUp: () {
-        settingsStore = FakeSettingsStore.closedAfterTest(
+        settingsRepository = FakeSettingsRepository.closedAfterTest(
           answerShuffleEnabled: false,
         );
       },
-      build: () => SettingsBloc(settingsStore: settingsStore!),
+      build: () => SettingsBloc(settingsRepository: settingsRepository!),
       expect: () => [
         isA<SettingsLoaded>().having(
           (state) => state.answerShuffleEnabled,
@@ -44,9 +44,9 @@ void main() {
     blocTest<SettingsBloc, SettingsState>(
       'persists answer shuffle toggles',
       setUp: () {
-        settingsStore = FakeSettingsStore.closedAfterTest();
+        settingsRepository = FakeSettingsRepository.closedAfterTest();
       },
-      build: () => SettingsBloc(settingsStore: settingsStore!),
+      build: () => SettingsBloc(settingsRepository: settingsRepository!),
       act: (bloc) async {
         await Future<void>.delayed(Duration.zero);
         bloc.add(const AnswerShuffleToggled(false));
@@ -64,18 +64,18 @@ void main() {
         ),
       ],
       verify: (_) async {
-        expect(settingsStore!.answerShuffleEnabled, isFalse);
+        expect(settingsRepository!.answerShuffleEnabled, isFalse);
       },
     );
 
     blocTest<SettingsBloc, SettingsState>(
       'reflects changes made outside the bloc',
       setUp: () {
-        settingsStore = FakeSettingsStore.closedAfterTest();
+        settingsRepository = FakeSettingsRepository.closedAfterTest();
       },
-      build: () => SettingsBloc(settingsStore: settingsStore!),
+      build: () => SettingsBloc(settingsRepository: settingsRepository!),
       seed: () => const SettingsLoaded(answerShuffleEnabled: true),
-      act: (_) => settingsStore!.setAnswerShuffleEnabled(false),
+      act: (_) => settingsRepository!.setAnswerShuffleEnabled(false),
       expect: () => [
         isA<SettingsLoaded>().having(
           (state) => state.answerShuffleEnabled,
@@ -87,7 +87,7 @@ void main() {
 
     test('persists rapid toggles in event order', () async {
       final controlledStore = _ControlledSettingsStore();
-      final bloc = SettingsBloc(settingsStore: controlledStore);
+      final bloc = SettingsBloc(settingsRepository: controlledStore);
       addTearDown(() async {
         await bloc.close();
         await controlledStore.close();
@@ -112,8 +112,8 @@ void main() {
     });
 
     test('surfaces observation errors', () async {
-      final observedStore = FakeSettingsStore();
-      final bloc = SettingsBloc(settingsStore: observedStore);
+      final observedStore = FakeSettingsRepository();
+      final bloc = SettingsBloc(settingsRepository: observedStore);
       addTearDown(() async {
         await bloc.close();
         await observedStore.close();
@@ -132,7 +132,7 @@ void main() {
 
     test('closing the bloc cancels its settings observation', () async {
       final observedStore = _TrackedSettingsStore();
-      final bloc = SettingsBloc(settingsStore: observedStore);
+      final bloc = SettingsBloc(settingsRepository: observedStore);
 
       await waitUntil(() => bloc.state is SettingsLoaded);
       await bloc.close();
@@ -145,11 +145,11 @@ void main() {
       blocTest<SettingsBloc, SettingsState>(
         'loads the persisted onboarding flag',
         setUp: () {
-          settingsStore = FakeSettingsStore.closedAfterTest(
+          settingsRepository = FakeSettingsRepository.closedAfterTest(
             onboardingCompleted: false,
           );
         },
-        build: () => SettingsBloc(settingsStore: settingsStore!),
+        build: () => SettingsBloc(settingsRepository: settingsRepository!),
         expect: () => [
           const SettingsLoaded(
             answerShuffleEnabled: true,
@@ -161,10 +161,10 @@ void main() {
       blocTest<SettingsBloc, SettingsState>(
         'treats an unreadable flag as completed',
         setUp: () {
-          settingsStore = FakeSettingsStore.closedAfterTest()
+          settingsRepository = FakeSettingsRepository.closedAfterTest()
             ..onboardingLoadError = StateError('read failed');
         },
-        build: () => SettingsBloc(settingsStore: settingsStore!),
+        build: () => SettingsBloc(settingsRepository: settingsRepository!),
         expect: () => [
           const SettingsLoaded(
             answerShuffleEnabled: true,
@@ -177,11 +177,11 @@ void main() {
       blocTest<SettingsBloc, SettingsState>(
         'persists completion and emits it',
         setUp: () {
-          settingsStore = FakeSettingsStore.closedAfterTest(
+          settingsRepository = FakeSettingsRepository.closedAfterTest(
             onboardingCompleted: false,
           );
         },
-        build: () => SettingsBloc(settingsStore: settingsStore!),
+        build: () => SettingsBloc(settingsRepository: settingsRepository!),
         act: (bloc) async {
           await Future<void>.delayed(Duration.zero);
           bloc.add(const OnboardingCompleted());
@@ -197,18 +197,18 @@ void main() {
           ),
         ],
         verify: (_) {
-          expect(settingsStore!.onboardingCompleted, isTrue);
+          expect(settingsRepository!.onboardingCompleted, isTrue);
         },
       );
 
       blocTest<SettingsBloc, SettingsState>(
         'still emits completion when the write fails',
         setUp: () {
-          settingsStore = FakeSettingsStore.closedAfterTest(
+          settingsRepository = FakeSettingsRepository.closedAfterTest(
             onboardingCompleted: false,
           )..onboardingWriteError = StateError('write failed');
         },
-        build: () => SettingsBloc(settingsStore: settingsStore!),
+        build: () => SettingsBloc(settingsRepository: settingsRepository!),
         act: (bloc) async {
           await Future<void>.delayed(Duration.zero);
           bloc.add(const OnboardingCompleted());
@@ -225,18 +225,18 @@ void main() {
         ],
         errors: () => [isA<StateError>()],
         verify: (_) {
-          expect(settingsStore!.onboardingCompleted, isFalse);
+          expect(settingsRepository!.onboardingCompleted, isFalse);
         },
       );
 
       blocTest<SettingsBloc, SettingsState>(
         'keeps completion when answer shuffle changes later',
         setUp: () {
-          settingsStore = FakeSettingsStore.closedAfterTest(
+          settingsRepository = FakeSettingsRepository.closedAfterTest(
             onboardingCompleted: false,
           );
         },
-        build: () => SettingsBloc(settingsStore: settingsStore!),
+        build: () => SettingsBloc(settingsRepository: settingsRepository!),
         act: (bloc) async {
           await Future<void>.delayed(Duration.zero);
           bloc.add(const OnboardingCompleted());
@@ -255,7 +255,7 @@ void main() {
   });
 }
 
-final class _ControlledSettingsStore implements SettingsStore {
+final class _ControlledSettingsStore implements SettingsRepository {
   final StreamController<bool> _controller = StreamController.broadcast();
   final List<Completer<void>> _pendingWrites = [];
   final List<bool> writeCalls = [];
@@ -293,7 +293,7 @@ final class _ControlledSettingsStore implements SettingsStore {
   Future<void> close() => _controller.close();
 }
 
-final class _TrackedSettingsStore extends FakeSettingsStore {
+final class _TrackedSettingsStore extends FakeSettingsRepository {
   _TrackedSettingsStore() {
     _watchController = StreamController<bool>(
       onListen: () => _watchController.add(true),

@@ -45,6 +45,7 @@ Rules:
 | [ONBOARDING_PLAN.md](ONBOARDING_PLAN.md) | active |
 | [WHITE_LABEL_PLAN.md](WHITE_LABEL_PLAN.md) | active |
 | [DESIGN_REFRESH_PLAN.md](DESIGN_REFRESH_PLAN.md) | active (all D items done; P01–P05 open) |
+| [archive/REPOSITORY_LAYERS_PLAN.md](archive/REPOSITORY_LAYERS_PLAN.md) | done |
 | [archive/SIMULACRO_PRESETS_PLAN.md](archive/SIMULACRO_PRESETS_PLAN.md) | done |
 | [archive/PAUSED_SIMULACROS_PLAN.md](archive/PAUSED_SIMULACROS_PLAN.md) | done |
 | [archive/WIDGETBOOK_PLAN.md](archive/WIDGETBOOK_PLAN.md) | done |

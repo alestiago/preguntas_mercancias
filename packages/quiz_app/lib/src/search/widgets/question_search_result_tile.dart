@@ -7,6 +7,10 @@ import '../../shared/widgets/highlighted_text_view.dart';
 /// One question the search found: its prompt with the matches marked, its
 /// code and, when the search matched it, its legal reference.
 class QuestionSearchResultTile extends StatelessWidget {
+  /// Finds the result for the question [questionCode] in tests.
+  static ValueKey<String> resultKey(String questionCode) =>
+      ValueKey('question-search-result-$questionCode');
+
   const QuestionSearchResultTile({
     super.key,
     required this.match,
@@ -26,7 +30,7 @@ class QuestionSearchResultTile extends StatelessWidget {
         horizontal: AppLayout.pageHorizontalInset,
       ),
       child: AppListRow(
-        key: ValueKey('question-search-result-${match.question.code}'),
+        key: QuestionSearchResultTile.resultKey(match.question.code),
         onTap: onTap,
         title: HighlightedTextView(
           match.prompt,

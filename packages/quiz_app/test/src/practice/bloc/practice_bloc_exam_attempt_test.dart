@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/practice/bloc/practice_bloc.dart';
 import 'package:quiz_app/src/practice/launch/practice_launch.dart';
 import 'package:quiz_app/src/practice/session/practice_session_clock.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
+import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
@@ -13,20 +13,23 @@ final class _Clock implements PracticeSessionClock {
 }
 
 void main() {
-  late FakeQuestionProgressStore store;
+  late FakeExamRepository store;
+  late FakeStudyProgressRepository studyProgress;
   late _Clock clock;
   final questions = QuizAppFixtures.simulacroQuestions().take(3).toList();
   final startedAt = DateTime(2026, 12, 3, 9);
 
   setUp(() {
-    store = FakeQuestionProgressStore.closedAfterTest();
+    store = FakeExamRepository.closedAfterTest();
+    studyProgress = FakeStudyProgressRepository.closedAfterTest();
     clock = _Clock();
   });
 
   Future<PracticeBloc> started(PracticeLaunch launch) async {
     final bloc = PracticeBloc(
       launch: launch,
-      questionProgressStore: store,
+      studyProgressRepository: studyProgress,
+      examRepository: store,
       sessionClock: clock,
       now: () => startedAt,
     )..add(const PracticeStarted());
@@ -94,7 +97,7 @@ void main() {
     await answer(bloc, QuestionOption.a);
 
     expect(store.examAttempt, isNull);
-    expect(store.recordedAnswers, hasLength(2));
+    expect(studyProgress.recordedAnswers, hasLength(2));
   });
 
   test('a failed pause is reported, not thrown', () async {
@@ -146,7 +149,7 @@ void main() {
     expect(state.answers.correctAttemptCount, 2);
 
     await answer(bloc, QuestionOption.b);
-    expect(store.recordedAnswers.single.examSessionId, attempt.id);
+    expect(studyProgress.recordedAnswers.single.examSessionId, attempt.id);
     expect(store.examAttempt!.startedAt, attempt.startedAt);
   });
 

@@ -60,7 +60,7 @@ The package boundaries are also the safest lines for splitting parallel work.
 | --- | --- |
 | `packages/quiz_questions` (pure domain) | Yes, but every other package depends on it. Keep public API changes in their own PR. |
 | `packages/questions_bank/transporte_mercancias_questions_bank` corpus edits | Yes, if each task edits different sections (`pm1A`…`pm1H`) |
-| `packages/quiz_persistence` | One schema change at a time (`hotspot:schema`) |
+| `packages/quiz_database` | One schema change at a time (`hotspot:schema`) |
 | `packages/quiz_app/lib/src/<feature>/` | Yes, one feature per task |
 | `packages/quiz_app/lib/src/app/`, `src/navigation/` | Shared. Keep edits small (`hotspot:app-shell`) |
 | `packages/quiz_app/lib/l10n/app_es.arb` | Conflicts often but resolves easily. Rebase often (`hotspot:l10n`) |
@@ -75,10 +75,10 @@ Generated output is committed (see the README). On a rebase or merge conflict
 in any of these files:
 
 - `packages/questions_bank/transporte_mercancias_questions_bank/assets/pm_260326_json/*`
-- `packages/quiz_persistence/lib/src/database/*.g.dart`
+- `packages/quiz_database/lib/src/*.g.dart`
 - `packages/quiz_app/lib/l10n/app_localizations*.dart`
-- `packages/quiz_persistence/lib/src/database/*.steps.dart` and
-  `packages/quiz_persistence/test/drift/*/generated/*`
+- `packages/quiz_database/lib/src/*.steps.dart` and
+  `packages/quiz_database/test/drift/*/generated/*`
 
 **don't merge them by hand.** Resolve the *source* conflict (the `.txt`
 corpus, the schema `.dart` file or `app_es.arb`) first. Then:
@@ -89,7 +89,7 @@ fvm exec ./tool/regen.sh
 git add <generated paths>
 ```
 
-A conflict in `packages/quiz_persistence/drift_schemas/` is different: two
+A conflict in `packages/quiz_database/drift_schemas/` is different: two
 branches added the same schema version. Neither side is right. The branch that
 lands second takes the next `schemaVersion`, deletes its own dump of the
 version it no longer owns, and regenerates.

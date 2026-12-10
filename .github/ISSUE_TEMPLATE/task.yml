@@ -37,8 +37,14 @@ body:
         - label: packages/quiz_analytics
         - label: packages/quiz_analytics_posthog
         - label: packages/quiz_entitlements
-        - label: packages/quiz_persistence
+        - label: packages/quiz_database
         - label: packages/quiz_search
+        - label: packages/repositories/exam_preset_repository
+        - label: packages/repositories/exam_repository
+        - label: packages/repositories/question_bank_repository
+        - label: packages/repositories/search_repository
+        - label: packages/repositories/settings_repository
+        - label: packages/repositories/study_progress_repository
         - label: tool / CI
   - type: textarea
     id: decisions

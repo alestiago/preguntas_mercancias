@@ -32,13 +32,15 @@ construction enforces only the invariants every in-memory consumer requires.
 Practice-session results remain app-owned as `PracticeSummary`; they are not
 part of the reusable question catalog.
 
-The primary persistence barrel exposes store contracts, adapters, and
-persistence models, but not the generated Drift database API.
+The repositories (`packages/repositories/`, ADR 0011) expose their contracts,
+implementations and models, but not the generated Drift database API, which
+stays in `quiz_database`.
 
 Package names state ownership (renamed 2026-12-01; formerly `pm_questions` and
 `pm_persistence`): `quiz_*` packages are shared between apps, while `pm_*` and
 `scs_*` packages belong to one product. Shared packages never depend on a
-product's package, and one product never depends on another's.
+product's package, and one product never depends on another's. Repository
+packages, named `<domain>_repository` (ADR 0011), are shared too.
 `tool/verify.sh` enforces this for `packages/` and `apps/`.
 
 Updated 2026-12-08: question banks live in `packages/questions_bank/` and are
@@ -78,4 +80,4 @@ the loader; `question_compiler.dart` is gone.
 - [`packages/quiz_questions/lib/question_ingestion.dart`](../../packages/quiz_questions/lib/question_ingestion.dart)
 - [`packages/question_tooling/quiz_question_compiler/lib/quiz_question_compiler.dart`](../../packages/question_tooling/quiz_question_compiler/lib/quiz_question_compiler.dart)
 - [`packages/questions_bank/transporte_mercancias_questions_bank/lib/transporte_mercancias_questions_bank.dart`](../../packages/questions_bank/transporte_mercancias_questions_bank/lib/transporte_mercancias_questions_bank.dart)
-- [`packages/quiz_persistence/lib/quiz_persistence.dart`](../../packages/quiz_persistence/lib/quiz_persistence.dart)
+- [`packages/quiz_database/lib/quiz_database.dart`](../../packages/quiz_database/lib/quiz_database.dart) and the repositories in [`packages/repositories/`](../../packages/repositories/) (ADR 0011)

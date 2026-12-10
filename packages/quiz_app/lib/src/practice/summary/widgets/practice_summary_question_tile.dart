@@ -11,6 +11,11 @@ import '../practice_summary.dart';
 /// One question of a result: how it ended and, unless it was right, the
 /// correct answer.
 class PracticeSummaryQuestionTile extends StatelessWidget {
+  /// Finds the tile of the question [questionCode] in tests.
+  @visibleForTesting
+  static ValueKey<String> questionKey(String questionCode) =>
+      ValueKey('summary-question-$questionCode');
+
   const PracticeSummaryQuestionTile({
     super.key,
     required this.question,
@@ -45,7 +50,7 @@ class PracticeSummaryQuestionTile extends StatelessWidget {
         status != SessionQuestionStatus.correct && correctAnswerText != null;
 
     return AppListRow(
-      key: ValueKey('summary-question-${question.questionCode}'),
+      key: PracticeSummaryQuestionTile.questionKey(question.questionCode),
       leading: SessionQuestionStatusBadge.summary(status: status),
       title: Text(
         question.question?.prompt ?? l10n.answerHistoryUnknownQuestion,

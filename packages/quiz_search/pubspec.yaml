@@ -16,8 +16,8 @@ dependencies:
   equatable: ^3.0.0
   flutter:
     sdk: flutter
-  quiz_persistence:
-    path: ../quiz_persistence
+  quiz_database:
+    path: ../quiz_database
   quiz_questions:
     path: ../quiz_questions
 

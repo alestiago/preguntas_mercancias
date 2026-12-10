@@ -1,27 +1,27 @@
-import 'package:dart_kit/dart_kit.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:quiz_app/src/onboarding/view/onboarding_view.dart';
 import 'package:quiz_app/src/settings/bloc/settings_bloc.dart';
-import 'package:quiz_app/src/settings/settings_page.dart';
-import 'package:quiz_persistence/quiz_persistence.dart';
-import 'package:quiz_questions/quiz_questions.dart';
+import 'package:exam_repository/exam_repository.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
 import 'package:ui_kit/ui_kit.dart';
+import 'package:quiz_app/testing.dart';
+import 'package:settings_repository/settings_repository.dart';
+import 'package:study_progress_repository/study_progress_repository.dart';
 
-const _replayTile = ValueKey('replay-onboarding-tile');
+const _replayTile = SettingsPage.replayOnboardingTileKey;
 
 void main() {
-  late FakeSettingsStore settingsStore;
-  late FakeQuestionProgressStore progressStore;
+  late FakeSettingsRepository settingsRepository;
+  late FakeExamRepository progressStore;
+  late FakeStudyProgressRepository studyProgress;
 
   setUp(() {
-    settingsStore = FakeSettingsStore.closedAfterTest(
+    settingsRepository = FakeSettingsRepository.closedAfterTest(
       onboardingCompleted: true,
     );
-    progressStore = FakeQuestionProgressStore.closedAfterTest();
+    progressStore = FakeExamRepository.closedAfterTest();
+    studyProgress = FakeStudyProgressRepository.closedAfterTest();
   });
 
   Future<void> pumpSettings(
@@ -31,14 +31,25 @@ void main() {
     return tester.pumpLocalizedPage(
       MultiRepositoryProvider(
         providers: [
-          RepositoryProvider<QuestionProgressStore>.value(value: progressStore),
-          RepositoryProvider<SettingsStore>.value(value: settingsStore),
-          RepositoryProvider<WatchedValue<Glossary>>.value(
-            value: WatchedValue(Glossary.empty),
+          RepositoryProvider<ExamRepository>.value(value: progressStore),
+          RepositoryProvider<StudyProgressRepository>.value(
+            value: studyProgress,
+          ),
+          RepositoryProvider<SettingsRepository>.value(
+            value: settingsRepository,
           ),
         ],
-        child: BlocProvider(
-          create: (_) => SettingsBloc(settingsStore: settingsStore),
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              create: (_) =>
+                  SettingsBloc(settingsRepository: settingsRepository),
+            ),
+            BlocProvider(
+              create: (_) =>
+                  GlossaryTermsCubit(questionBank: testQuestionBank()),
+            ),
+          ],
           child: SettingsPage(showDeveloperOptions: showDeveloperOptions),
         ),
       ),
@@ -59,8 +70,9 @@ void main() {
   ) async {
     await tester.pumpApp(
       loadQuestions: (_) async => QuizAppFixtures.questions(),
-      questionProgressStore: progressStore,
-      settingsStore: settingsStore,
+      examRepository: progressStore,
+      studyProgressRepository: studyProgress,
+      settingsRepository: settingsRepository,
     );
     final robot = QuizAppRobot(tester);
     await robot.openSettings();
@@ -76,14 +88,15 @@ void main() {
 
     expect(find.byType(OnboardingView), findsNothing);
     expect(find.byKey(_replayTile), findsOneWidget);
-    expect(settingsStore.onboardingWriteCount, 0);
+    expect(settingsRepository.onboardingWriteCount, 0);
   });
 
   testWidgets('a choice in the replay shows in Settings', (tester) async {
     await tester.pumpApp(
       loadQuestions: (_) async => QuizAppFixtures.questions(),
-      questionProgressStore: progressStore,
-      settingsStore: settingsStore,
+      examRepository: progressStore,
+      studyProgressRepository: studyProgress,
+      settingsRepository: settingsRepository,
     );
     final robot = QuizAppRobot(tester);
     await robot.openSettings();
@@ -93,12 +106,12 @@ void main() {
     await robot.finishOnboarding(answerShuffleEnabled: false);
 
     expect(find.byType(OnboardingView), findsNothing);
-    expect(settingsStore.answerShuffleEnabled, isFalse);
+    expect(settingsRepository.answerShuffleEnabled, isFalse);
     expect(
       tester
           .widget<AppSwitch>(
             find.descendant(
-              of: find.byKey(const ValueKey('shuffle-answers-switch')),
+              of: find.byKey(SettingsPage.shuffleAnswersSwitchKey),
               matching: find.byType(AppSwitch),
             ),
           )

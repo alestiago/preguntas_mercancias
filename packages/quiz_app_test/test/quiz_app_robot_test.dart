@@ -4,14 +4,16 @@ import 'package:quiz_questions/quiz_questions.dart';
 
 void main() {
   testWidgets('moves through onboarding, practice and an exam', (tester) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
-    final settingsStore = FakeSettingsStore.closedAfterTest(
+    final progressStore = FakeExamRepository.closedAfterTest();
+    final studyProgress = FakeStudyProgressRepository.closedAfterTest();
+    final settingsRepository = FakeSettingsRepository.closedAfterTest(
       answerShuffleEnabled: false,
     );
     await tester.pumpApp(
       loadQuestions: (_) async => QuizAppFixtures.homeQuestions(),
-      questionProgressStore: progressStore,
-      settingsStore: settingsStore,
+      examRepository: progressStore,
+      studyProgressRepository: studyProgress,
+      settingsRepository: settingsRepository,
     );
     final robot = QuizAppRobot(tester);
 
@@ -19,7 +21,7 @@ void main() {
     await robot.openPendingPractice();
     await robot.answer(QuestionOption.b);
 
-    expect(progressStore.recordedAnswers, hasLength(1));
+    expect(studyProgress.recordedAnswers, hasLength(1));
     expect(find.text('Correcta'), findsOneWidget);
 
     // Back to the section choice, then home.

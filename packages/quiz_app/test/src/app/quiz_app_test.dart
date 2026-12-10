@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_app/testing.dart';
 
 const _bank = QuestionBankManifest(
   id: 'small',
@@ -15,13 +16,13 @@ const _bank = QuestionBankManifest(
 /// A bank unlike mercancías: one section, no references, a short exam.
 void main() {
   Future<void> pumpSmallBank(WidgetTester tester) async {
-    final progressStore = FakeQuestionProgressStore.closedAfterTest();
+    final progressStore = FakeExamRepository.closedAfterTest();
     await tester.pumpApp(
       configuration: QuizAppFixtures.buildConfiguration(
         questionBank: _bank,
         questionCredits: 'Fuente de prueba',
       ),
-      questionProgressStore: progressStore,
+      examRepository: progressStore,
       loadQuestions: (_) async => [
         for (var number = 1; number <= 3; number += 1)
           Question(
@@ -51,7 +52,7 @@ void main() {
 
     expect(
       tester
-          .widget<Text>(find.byKey(const ValueKey('home-simulacro-count')))
+          .widget<Text>(find.byKey(HomeProgressSummary.simulacroCountKey))
           .data,
       '2',
     );

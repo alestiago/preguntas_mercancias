@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_app/testing.dart';
 
 const _quick = ExamPreset(
   id: 'quick',
@@ -13,10 +13,10 @@ const _quick = ExamPreset(
 const _long = ExamPreset(id: 'long', name: 'Largo', questionCount: 60);
 
 void main() {
-  late FakeExamPresetStore presetStore;
+  late FakeExamPresetRepository presetStore;
 
   setUp(() {
-    presetStore = FakeExamPresetStore.closedAfterTest(
+    presetStore = FakeExamPresetRepository.closedAfterTest(
       defaultPresets: const [_quick, _long],
     );
   });
@@ -24,8 +24,8 @@ void main() {
   Future<QuizAppRobot> openPresets(WidgetTester tester) async {
     await tester.pumpApp(
       loadQuestions: (_) async => QuizAppFixtures.questions(),
-      questionProgressStore: FakeQuestionProgressStore.closedAfterTest(),
-      examPresetStore: presetStore,
+      examRepository: FakeExamRepository.closedAfterTest(),
+      examPresetRepository: presetStore,
     );
     final robot = QuizAppRobot(tester);
     await robot.openSettings();
@@ -94,12 +94,10 @@ void main() {
     final robot = await openPresets(tester);
 
     await robot.openExamPreset('quick');
-    await tester.tap(find.byKey(const ValueKey('exam-preset-delete-button')));
+    await tester.tap(find.byKey(ExamPresetEditorPage.deleteButtonKey));
     await tester.pumpAndSettle();
     expect(find.text('¿Borrar «Repaso rápido»?'), findsOneWidget);
-    await tester.tap(
-      find.byKey(const ValueKey('confirm-delete-exam-preset-button')),
-    );
+    await tester.tap(find.byKey(ExamPresetEditorPage.confirmDeleteButtonKey));
     await tester.pumpAndSettle();
 
     expect(presetStore.presets, [_long]);
@@ -111,15 +109,11 @@ void main() {
     await openPresets(tester);
     expect(find.text('Repaso rápido'), findsNothing);
 
-    await tester.tap(find.byKey(const ValueKey('exam-presets-menu-button')));
+    await tester.tap(find.byKey(ExamPresetsPage.menuButtonKey));
     await tester.pumpAndSettle();
-    await tester.tap(
-      find.byKey(const ValueKey('exam-presets-restore-defaults-item')),
-    );
+    await tester.tap(find.byKey(ExamPresetsPage.restoreDefaultsItemKey));
     await tester.pumpAndSettle();
-    await tester.tap(
-      find.byKey(const ValueKey('confirm-restore-exam-presets-button')),
-    );
+    await tester.tap(find.byKey(ExamPresetsPage.confirmRestoreButtonKey));
     await tester.pumpAndSettle();
 
     expect(presetStore.presets, [_long, _quick]);
