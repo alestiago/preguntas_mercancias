@@ -288,6 +288,22 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
                   showsChevron: false,
                 ),
                 sectionSpacing,
+                Row(
+                  children: [
+                    Expanded(
+                      child: _SectionLabel(
+                        child: Text(l10n.examSettingsScoringTitle),
+                      ),
+                    ),
+                    TextButton(
+                      key: ExamPresetEditorPage.resetButtonKey,
+                      onPressed: _isOfficial ? null : _resetToOfficial,
+                      child: Text(l10n.examPresetResetToOfficial),
+                    ),
+                  ],
+                ),
+                _ScoringFields(scoring: _scoring, onTap: _editScoring),
+                sectionSpacing,
                 _SectionLabel(child: Text(l10n.examSettingsDrawTitle)),
                 const SizedBox(height: AppSpacing.space8),
                 BlocBuilder<ExamDrawCountsCubit, AsyncState<ExamDrawCounts>>(
@@ -312,22 +328,6 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
                       l10n.examPresetDrawMistakesFirstDescription,
                   }),
                 ),
-                sectionSpacing,
-                Row(
-                  children: [
-                    Expanded(
-                      child: _SectionLabel(
-                        child: Text(l10n.examSettingsScoringTitle),
-                      ),
-                    ),
-                    TextButton(
-                      key: ExamPresetEditorPage.resetButtonKey,
-                      onPressed: _isOfficial ? null : _resetToOfficial,
-                      child: Text(l10n.examPresetResetToOfficial),
-                    ),
-                  ],
-                ),
-                _ScoringFields(scoring: _scoring, onTap: _editScoring),
               ],
             ),
           ),
