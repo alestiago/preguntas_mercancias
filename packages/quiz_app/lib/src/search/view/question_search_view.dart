@@ -16,6 +16,7 @@ import '../../shared/widgets/load_more_button.dart';
 import '../../exam_setup/searched_questions.dart';
 import '../../exam_setup/exam_setup_page.dart';
 import '../bloc/question_search_bloc.dart';
+import '../widgets/question_search_field.dart';
 import '../widgets/question_search_result_tile.dart';
 
 class QuestionSearchView extends StatefulWidget {
@@ -68,22 +69,11 @@ class _QuestionSearchViewState extends State<QuestionSearchView> {
 
     return Scaffold(
       appBar: AppTopBar(
-        title: TextField(
-          key: QuestionSearchView.searchFieldKey,
+        title: QuestionSearchField(
+          fieldKey: QuestionSearchView.searchFieldKey,
           controller: _controller,
           focusNode: _focusNode,
-          autofocus: true,
-          textInputAction: TextInputAction.search,
-          style: UiKitTheme.of(context).typography.body,
-          decoration: InputDecoration(
-            hintText: l10n.questionSearchFieldHint,
-            isDense: true,
-            prefixIcon: const Icon(Icons.search, size: 20),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.space12,
-              vertical: AppSpacing.space8 + 2,
-            ),
-          ),
+          hint: l10n.questionSearchFieldHint,
           onChanged: (text) => context.read<QuestionSearchBloc>().add(
             QuestionSearchTextChanged(text),
           ),

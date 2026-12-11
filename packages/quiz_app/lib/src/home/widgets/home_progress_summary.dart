@@ -3,13 +3,18 @@ import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../app/quiz_app_illustrations.dart';
+import '../../search/widgets/question_search_field.dart';
 import '../bloc/home_bloc.dart';
 
 /// Home's progress: the number of correct questions, a bar with what is
-/// correct, to review and pending, and the ways to practice.
+/// correct, to review and pending, and the ways to practice, led by a bar
+/// that opens the question search.
 ///
 /// On wide screens the progress and the ways to practice sit side by side.
 class HomeProgressSummary extends StatelessWidget {
+  /// Finds the bar that opens the question search in tests.
+  static const searchButtonKey = ValueKey('question-search-button');
+
   /// Finds the count of mastered questions in tests.
   @visibleForTesting
   static const correctStatKey = ValueKey('home-correct-stat');
@@ -42,6 +47,7 @@ class HomeProgressSummary extends StatelessWidget {
     required this.onStartSimulacroPractice,
     required this.onStartReviewPractice,
     required this.onStartPendingPractice,
+    required this.onOpenSearch,
   });
 
   final HomeData state;
@@ -49,6 +55,7 @@ class HomeProgressSummary extends StatelessWidget {
   final VoidCallback onStartSimulacroPractice;
   final VoidCallback onStartReviewPractice;
   final VoidCallback onStartPendingPractice;
+  final VoidCallback onOpenSearch;
 
   /// From this width, the progress and the actions go in two columns.
   static const _twoColumnWidth = 720.0;
@@ -62,6 +69,7 @@ class HomeProgressSummary extends StatelessWidget {
       onStartSimulacroPractice: onStartSimulacroPractice,
       onStartReviewPractice: onStartReviewPractice,
       onStartPendingPractice: onStartPendingPractice,
+      onOpenSearch: onOpenSearch,
     );
 
     return LayoutBuilder(
@@ -225,6 +233,7 @@ class _PracticeActions extends StatelessWidget {
     required this.onStartSimulacroPractice,
     required this.onStartReviewPractice,
     required this.onStartPendingPractice,
+    required this.onOpenSearch,
   });
 
   final HomeData state;
@@ -232,14 +241,35 @@ class _PracticeActions extends StatelessWidget {
   final VoidCallback onStartSimulacroPractice;
   final VoidCallback onStartReviewPractice;
   final VoidCallback onStartPendingPractice;
+  final VoidCallback onOpenSearch;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = UiKitTheme.of(context).colors;
 
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppListSection(
+          label: Text(l10n.homePracticeSectionTitle),
+          style: const AppListSectionStyle(labelSpacing: AppSpacing.space8),
+          children: [
+            QuestionSearchBar(
+              key: HomeProgressSummary.searchButtonKey,
+              hint: l10n.questionSearchTitle,
+              onPressed: onOpenSearch,
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.space4),
+        _practiceRows(colors, l10n),
+      ],
+    );
+  }
+
+  Widget _practiceRows(UiKitColors colors, AppLocalizations l10n) {
     return AppListSection(
-      label: Text(l10n.homePracticeSectionTitle),
       dividerIndent: 52,
       children: [
         _ActionRow(

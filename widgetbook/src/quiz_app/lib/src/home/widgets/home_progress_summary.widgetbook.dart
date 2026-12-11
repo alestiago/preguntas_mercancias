@@ -86,6 +86,7 @@ Widget _homeProgressUseCase({
           showCallbackNotification(context, 'onStartReviewPractice'),
       onStartPendingPractice: () =>
           showCallbackNotification(context, 'onStartPendingPractice'),
+      onOpenSearch: () => showCallbackNotification(context, 'onOpenSearch'),
     ),
   );
 }

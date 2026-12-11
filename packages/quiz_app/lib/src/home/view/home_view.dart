@@ -21,9 +21,6 @@ import '../bloc/home_bloc.dart';
 import '../widgets/home_progress_summary.dart';
 
 class HomeView extends StatelessWidget {
-  /// Finds the button that opens the search in tests.
-  static const searchButtonKey = ValueKey('question-search-button');
-
   /// Finds the button that opens the history in tests.
   static const historyButtonKey = ValueKey('answer-history-button');
 
@@ -42,13 +39,6 @@ class HomeView extends StatelessWidget {
           appBar: AppTopBar(
             title: Text(context.read<QuizAppConfiguration>().title(context)),
             actions: [
-              if (state case AsyncData(value: final home))
-                IconButton(
-                  key: HomeView.searchButtonKey,
-                  tooltip: l10n.questionSearchTitle,
-                  onPressed: () => _openSearch(context, home),
-                  icon: const Icon(Icons.search),
-                ),
               if (state case AsyncData(value: final home))
                 IconButton(
                   key: HomeView.historyButtonKey,
@@ -77,6 +67,7 @@ class HomeView extends StatelessWidget {
                 onStartReviewPractice: () => _openReviewPractice(context, home),
                 onStartPendingPractice: () =>
                     _openPendingPractice(context, home),
+                onOpenSearch: () => _openSearch(context, home),
               ),
             ),
           ),
@@ -170,12 +161,14 @@ class _HomeContent extends StatelessWidget {
     required this.onStartSimulacroPractice,
     required this.onStartReviewPractice,
     required this.onStartPendingPractice,
+    required this.onOpenSearch,
   });
 
   final HomeData state;
   final VoidCallback onStartSimulacroPractice;
   final VoidCallback onStartReviewPractice;
   final VoidCallback onStartPendingPractice;
+  final VoidCallback onOpenSearch;
 
   @override
   Widget build(BuildContext context) {
@@ -201,6 +194,7 @@ class _HomeContent extends StatelessWidget {
             onStartSimulacroPractice: onStartSimulacroPractice,
             onStartReviewPractice: onStartReviewPractice,
             onStartPendingPractice: onStartPendingPractice,
+            onOpenSearch: onOpenSearch,
           ),
         ],
       ),

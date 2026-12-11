@@ -211,7 +211,7 @@ final class QuizAppRobot {
 
   Future<void> openHistory() => _tapKey(HomeView.historyButtonKey);
 
-  Future<void> openSearch() => _tapKey(HomeView.searchButtonKey);
+  Future<void> openSearch() => _tapKey(HomeProgressSummary.searchButtonKey);
 
   /// Types [text] in the open search and waits for its results, past the
   /// pause the search waits for while typing.

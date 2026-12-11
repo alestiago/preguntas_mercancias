@@ -22,6 +22,7 @@ void main() {
           onStartSimulacroPractice: () {},
           onStartReviewPractice: () {},
           onStartPendingPractice: () {},
+          onOpenSearch: () {},
         ),
         callbackKey: const ValueKey('start-simulacro-button'),
         callbackName: 'onStartSimulacroPractice',
@@ -47,6 +48,7 @@ void main() {
           onStartSimulacroPractice: () {},
           onStartReviewPractice: () {},
           onStartPendingPractice: () {},
+          onOpenSearch: () {},
         ),
         callbackKey: const ValueKey('home-incorrect-stat'),
         callbackName: 'onStartReviewPractice',
@@ -82,6 +84,7 @@ Widget _testApp(
             ? () => showCallbackNotification(context, callbackName)
             : summary.onStartReviewPractice,
         onStartPendingPractice: summary.onStartPendingPractice,
+        onOpenSearch: summary.onOpenSearch,
       ),
     ),
   );
