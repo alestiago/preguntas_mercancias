@@ -168,4 +168,21 @@ void main() {
 
     expect(isEnabled(tester, resetButton()), isFalse);
   });
+
+  testWidgets('keeps the save button pinned below the scrolling rules', (
+    tester,
+  ) async {
+    final robot = await openPresets(tester);
+    await robot.createExamPreset();
+    final saveButton = find.byKey(ExamPresetEditorPage.saveButtonKey);
+    final before = tester.getRect(saveButton);
+
+    await robot.scroll(400);
+
+    expect(tester.getRect(saveButton), before);
+    expect(
+      find.ancestor(of: saveButton, matching: find.byType(Scrollable)),
+      findsNothing,
+    );
+  });
 }

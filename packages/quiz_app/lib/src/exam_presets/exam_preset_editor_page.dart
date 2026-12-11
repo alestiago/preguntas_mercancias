@@ -328,15 +328,27 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
                   ],
                 ),
                 _ScoringFields(scoring: _scoring, onTap: _editScoring),
-                sectionSpacing,
-                AppButton(
-                  key: ExamPresetEditorPage.saveButtonKey,
-                  onPressed: status == ActionStatus.inProgress
-                      ? null
-                      : () => _save(context),
-                  child: Text(l10n.examPresetSave),
-                ),
               ],
+            ),
+          ),
+        ),
+        bottomNavigationBar: SafeArea(
+          child: AppContentFrame(
+            heightFactor: 1,
+            style: const AppContentFrameStyle(
+              padding: EdgeInsets.fromLTRB(
+                AppLayout.pageHorizontalInset,
+                AppSpacing.space8,
+                AppLayout.pageHorizontalInset,
+                AppSpacing.space20,
+              ),
+            ),
+            child: AppButton(
+              key: ExamPresetEditorPage.saveButtonKey,
+              onPressed: status == ActionStatus.inProgress
+                  ? null
+                  : () => _save(context),
+              child: Text(l10n.examPresetSave),
             ),
           ),
         ),
