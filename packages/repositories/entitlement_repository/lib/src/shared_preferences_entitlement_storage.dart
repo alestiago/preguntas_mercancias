@@ -5,26 +5,35 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'affiliate.dart';
 import 'purchase.dart';
-import 'purchase_storage.dart';
+import 'entitlement_storage.dart';
 
 typedef LoadSharedPreferences = Future<SharedPreferences> Function();
 
-/// [PurchaseStorage] over shared preferences, as JSON. Keys start with the
+/// [EntitlementStorage] over shared preferences, as JSON. Keys start with the
 /// app's prefix.
+///
+/// Uses are kept here, not in the quiz database, so resetting the progress
+/// doesn't give the free uses back.
 ///
 /// The JSON field names, like the ids in them, are stored user data: never
 /// rename one after a release.
-final class SharedPreferencesPurchaseStorage implements PurchaseStorage {
-  SharedPreferencesPurchaseStorage({
+final class SharedPreferencesEntitlementStorage implements EntitlementStorage {
+  SharedPreferencesEntitlementStorage({
     required String keyPrefix,
     LoadSharedPreferences? loadPreferences,
   }) : _purchasesKey = '$keyPrefix.purchases',
        _affiliateKey = '$keyPrefix.affiliate',
+       _featureUsesKey = '$keyPrefix.feature_uses',
+       // The key SettingsRepository used before the override moved here, so a
+       // developer's choice survives.
+       _overrideKey = '$keyPrefix.developer_entitlement_override',
        _loadPreferences = loadPreferences ?? SharedPreferences.getInstance;
 
   // Prefixed, because apps that share a web origin share preferences.
   final String _purchasesKey;
   final String _affiliateKey;
+  final String _featureUsesKey;
+  final String _overrideKey;
   final LoadSharedPreferences _loadPreferences;
   Future<SharedPreferences>? _preferencesFuture;
 
@@ -74,6 +83,75 @@ final class SharedPreferencesPurchaseStorage implements PurchaseStorage {
     if (!didWrite) {
       throw StateError('Could not persist the affiliate code.');
     }
+  }
+
+  @override
+  Future<Map<Feature, List<DateTime>>> loadFeatureUses() async {
+    final preferences = await _preferences;
+    final saved = _savedFeatureUses(preferences);
+    return Map.unmodifiable({
+      for (final feature in Feature.values)
+        if (saved[feature.id] case final List<Object?> dates)
+          feature: List<DateTime>.unmodifiable([
+            for (final date in dates)
+              if (date is String) ?DateTime.tryParse(date),
+          ]),
+    });
+  }
+
+  @override
+  Future<void> recordFeatureUse(Feature feature, DateTime at) async {
+    final preferences = await _preferences;
+    final saved = _savedFeatureUses(preferences);
+    final dates = switch (saved[feature.id]) {
+      final List<Object?> dates => dates,
+      _ => const <Object?>[],
+    };
+    final didWrite = await preferences.setString(
+      _featureUsesKey,
+      jsonEncode({
+        ...saved,
+        feature.id: [...dates, at.toUtc().toIso8601String()],
+      }),
+    );
+    if (!didWrite) {
+      throw StateError('Could not persist the use of ${feature.id}.');
+    }
+  }
+
+  @override
+  Future<Set<Entitlement>?> loadOverride() async {
+    final preferences = await _preferences;
+    final ids = preferences.getStringList(_overrideKey);
+    if (ids == null) {
+      return null;
+    }
+    // An id this version doesn't know, from a newer build, is left out.
+    return Set.unmodifiable({
+      for (final entitlement in Entitlement.values)
+        if (ids.contains(entitlement.id)) entitlement,
+    });
+  }
+
+  @override
+  Future<void> saveOverride(Set<Entitlement>? entitlements) async {
+    final preferences = await _preferences;
+    final didWrite = entitlements == null
+        ? await preferences.remove(_overrideKey)
+        : await preferences.setStringList(_overrideKey, [
+            for (final entitlement in entitlements) entitlement.id,
+          ]);
+    if (!didWrite) {
+      throw StateError('Could not persist the entitlement override.');
+    }
+  }
+
+  /// The saved uses by feature id, or none when absent or unreadable.
+  Map<String, Object?> _savedFeatureUses(SharedPreferences preferences) {
+    return switch (_decode(preferences.getString(_featureUsesKey))) {
+      final Map<String, Object?> saved => saved,
+      _ => const {},
+    };
   }
 
   Future<SharedPreferences> get _preferences {

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/quiz_app.dart';
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_entitlements/quiz_entitlements.dart';
 import 'package:scs_preguntas/src/scs_configuration.dart';
 
 void main() {
@@ -10,6 +11,10 @@ void main() {
     // A different name loses the progress of installed apps.
     expect(scsConfiguration.storageName, 'scs_preguntas');
     expect(scsConfiguration.questionBank.id, 'scs_enfermero');
+  });
+
+  test('sells nothing: every feature is free', () {
+    expect(scsConfiguration.featurePolicy, FeaturePolicy.unrestricted);
   });
 
   test('its bank is bundled with the app', () async {

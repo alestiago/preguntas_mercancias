@@ -5,6 +5,7 @@ import 'package:transporte_mercancias_questions_bank/transporte_mercancias_quest
 import '../gen/assets.gen.dart';
 import '../l10n/app_localizations.dart';
 import 'illustrations/pm_illustrations.dart';
+import 'pm_feature_policy.dart';
 import 'pm_study_tips.dart';
 import 'theme/pm_theme.dart';
 
@@ -52,4 +53,5 @@ final pmConfiguration = QuizAppConfiguration(
     );
   },
   studyTips: pmStudyTips,
+  featurePolicy: pmFeaturePolicy,
 );

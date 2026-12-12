@@ -27,7 +27,7 @@ final class CancelledPurchaseOutcome extends PurchaseOutcome {
 
 /// The store accepted the order but the payment finishes later, such as cash
 /// at a shop on Google Play. Nothing is unlocked yet; the purchase appears in
-/// `PurchaseRepository.watchPurchases` once paid.
+/// `EntitlementRepository.watchPurchases` once paid.
 final class PendingPurchaseOutcome extends PurchaseOutcome {
   const PendingPurchaseOutcome();
 }

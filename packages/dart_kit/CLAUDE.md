@@ -16,6 +16,10 @@
 - **`SegmentedText`** is a string with ordered, non-overlapping `StringRange`s
   (such as the words a search matched), cut into `segments` to draw it. A
   range counts UTF-16 code units, as `String.substring` does.
+- **Stream operators come from `rxdart`, re-exported here** (`Rx.combineLatest2`,
+  `switchMap`, ...). Don't write one of your own, and don't depend on `rxdart`
+  directly: import `dart_kit`. Keep `WatchedValue` for watched values; a
+  `BehaviorSubject` doesn't replay its value to a watch started after close.
 - **`WatchedValue`** is a value whose watchers get it at once, then every
   change. Use it instead of a broadcast controller plus a replayed value.
 

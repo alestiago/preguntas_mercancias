@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:entitlement_repository/entitlement_repository.dart';
 import 'package:exam_preset_repository/exam_preset_repository.dart';
+import 'package:flutter/foundation.dart';
 import 'package:question_bank_repository/question_bank_repository.dart';
 import 'package:analytics_repository/analytics_repository.dart';
 import 'package:quiz_database/quiz_database.dart';
@@ -21,6 +23,7 @@ final class AppDependencies {
     required this.examRepository,
     required this.examPresetRepository,
     required this.settingsRepository,
+    required this.entitlementRepository,
     required this.searchRepository,
     required this.questionBank,
     this._closeDatabase,
@@ -62,6 +65,17 @@ final class AppDependencies {
       settingsRepository: SharedPreferencesSettingsRepository(
         keyPrefix: configuration.storageName,
       ),
+      // No store client yet: nothing is for sale until plan C01 connects
+      // one, so a user can't go past the free uses (ADR 0012).
+      entitlementRepository: StoreEntitlementRepository(
+        storage: SharedPreferencesEntitlementStorage(
+          keyPrefix: configuration.storageName,
+        ),
+        loadAffiliates: () async => const [],
+        policy: configuration.featurePolicy,
+        // The developer override of Ajustes counts in debug builds only.
+        allowsOverride: kDebugMode,
+      ),
       searchRepository: SearchRepository(
         questions: searchIndexes.questions,
         glossary: searchIndexes.glossary,
@@ -79,6 +93,10 @@ final class AppDependencies {
   final ExamRepository examRepository;
   final ExamPresetRepository examPresetRepository;
   final SettingsRepository settingsRepository;
+
+  /// What the user may use under the app's policy, and what they bought
+  /// (ADR 0012).
+  final EntitlementRepository entitlementRepository;
 
   /// Finds questions and glossary terms. `HomeBloc` indexes the bank in the
   /// background once it loads.
@@ -113,6 +131,7 @@ final class AppDependencies {
     return _closeFuture ??= Future.wait<void>([
       _closeUserData(),
       Future<void>.sync(settingsRepository.close),
+      entitlementRepository.close(),
       _closeSearches(),
       questionBank.close(),
     ]);

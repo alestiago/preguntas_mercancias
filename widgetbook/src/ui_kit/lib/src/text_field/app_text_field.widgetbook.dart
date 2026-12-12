@@ -19,6 +19,24 @@ final appTextFieldComponent = WidgetbookComponent(
       ),
     ),
     WidgetbookUseCase(
+      name: 'Still',
+      builder: (context) {
+        final text = context.knobs.string(label: 'Text', initialValue: '');
+        final focused = context.knobs.boolean(
+          label: 'Focused',
+          initialValue: false,
+        );
+        return UseCaseFrame(
+          builder: (_) => AppTextField.still(
+            text: text,
+            focused: focused,
+            hint: const Text('Buscar preguntas'),
+            leading: const Icon(Icons.search),
+          ),
+        );
+      },
+    ),
+    WidgetbookUseCase(
       name: 'Plain',
       builder: (context) => UseCaseFrame(
         builder: (_) => AppTextField(

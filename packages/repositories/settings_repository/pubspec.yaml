@@ -14,8 +14,6 @@ dependencies:
   # Only for shared_preferences, a Flutter plugin: the code imports no Flutter.
   flutter:
     sdk: flutter
-  quiz_entitlements:
-    path: ../../quiz_entitlements
   shared_preferences: ^2.5.5
 
 dev_dependencies:

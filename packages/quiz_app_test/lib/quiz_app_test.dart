@@ -7,7 +7,7 @@ export 'src/fakes/fake_analytics_client.dart';
 export 'src/fakes/fake_exam_preset_repository.dart';
 export 'src/fakes/fake_glossary_search.dart';
 export 'src/fakes/fake_exam_repository.dart';
-export 'src/fakes/fake_purchase_repository.dart';
+export 'src/fakes/fake_entitlement_repository.dart';
 export 'src/fakes/fake_question_search.dart';
 export 'src/fakes/fake_settings_repository.dart';
 export 'src/fakes/fake_study_progress_repository.dart';

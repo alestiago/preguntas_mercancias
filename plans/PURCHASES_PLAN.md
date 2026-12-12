@@ -12,11 +12,11 @@ teacher) a purchase came from, optionally with a discount.
 
 ## 1. Starting point
 
-`packages/quiz_entitlements` already decides what a user may use
-(`FeatureAccess`, `FeaturePolicy`, `FeatureDecision`) and declares
-`EntitlementRepository`: what the user owns. Nothing implements it yet, and no
-app is connected to it (see its README and the 2026-12-05 entry of
-`docs/decisions/log.md`). This plan adds the piece that implements it.
+`packages/quiz_entitlements` decides what a user may use (`FeaturePolicy`,
+`FeatureAccess`, `FeatureDecision`), and `entitlement_repository` (formerly
+`purchase_repository`) keeps what the user bought and used, under each app's
+policy ([ADR 0012](../docs/decisions/0012-entitlement-repository.md)). Every
+app has one, with no store client yet. This plan connects the store.
 
 `Entitlement.premium` is described as a one-time purchase. This plan assumes
 that (a non-consumable product), unless §7 Q1 decides otherwise.
@@ -26,8 +26,8 @@ that (a non-consumable product), unless §7 Q1 decides otherwise.
 Goals:
 
 - One purchase API for features and BLoCs, whatever the store.
-- `EntitlementRepository.current()` answers offline, from a local copy, as its
-  contract requires.
+- `EntitlementRepository.watchAccess()` answers offline, from a local copy, as
+  its contract requires.
 - A "Restaurar compras" action on every platform.
 - Every purchase can be attributed to an affiliate code, on every platform.
 - Affiliate discounts, where each store allows them.
@@ -46,10 +46,10 @@ package that implements the repository's interface.
 
 | Package | Role |
 | --- | --- |
-| `packages/repositories/purchase_repository` (no Flutter imports) | **Implemented (2026-12-12).** `PurchaseRepository` extends `EntitlementRepository`: `current()`, `watchPurchases()`, `offerFor(entitlement)`, `buy(offer)`, `restore()`, `applyAffiliateCode(code)`, `watchAffiliate()`, `removeAffiliateCode()`. `StorePurchaseRepository` implements it over a `PurchaseClient` (the store) and a `PurchaseStorage` (the local copy, `SharedPreferencesPurchaseStorage`). |
+| `packages/repositories/entitlement_repository` (no Flutter imports) | **Implemented (2026-12-12).** `EntitlementRepository`: `watchAccess()`, `use(feature)`, `watchOverride()`, `setOverride(entitlements)` (ADR 0012), `watchPurchases()`, `offerFor(entitlement)`, `buy(offer)`, `restore()`, `applyAffiliateCode(code)`, `watchAffiliate()`, `removeAffiliateCode()`. `StoreEntitlementRepository` implements it over a `PurchaseClient` (the store) and a `EntitlementStorage` (the local copy, `SharedPreferencesEntitlementStorage`). |
 | `packages/in_app_purchase_client` | **Done (2026-12-12).** `InAppPurchaseClient` implements `PurchaseClient` for the App Store and the Play Store with `in_app_purchase`, and checks each purchase on the device. The only package that depends on a store SDK. |
-| `quiz_app` `lib/src/app/` | Creates the client for the platform and hands it to the repository. Features keep asking `FeatureAccess` only (ADR 0007, ADR 0011). |
-| `packages/quiz_app_test` | `FakePurchaseRepository` (done) for tests and Widgetbook. |
+| `quiz_app` `lib/src/app/` | Creates the repository with the app's `featurePolicy` (done), and the client for the platform (left). Features keep asking the repository's access only (ADR 0007, ADR 0011, ADR 0012). |
+| `packages/quiz_app_test` | `FakeEntitlementRepository` (done) for tests and Widgetbook. |
 
 **Provider: the stores' own plugin, `in_app_purchase` (decided 2026-12-12,
 §7 Q6).** RevenueCat (`purchases_flutter`) was the alternative: one catalog
@@ -79,7 +79,7 @@ Two separate things: knowing where a purchase came from (attribution), and
 making it cheaper (discount).
 
 **Attribution (the same everywhere).** The user enters a code, or opens a link
-such as `?ref=autoescuela-pepe`. The app saves it (`PurchaseRepository`) and
+such as `?ref=autoescuela-pepe`. The app saves it (`EntitlementRepository`) and
 sends it with each purchase as a property to PostHog. Reports per affiliate,
 and commissions if any, come from PostHog. No store involved.
 
@@ -114,8 +114,8 @@ reject it (App Review Guideline 3.1.1). Use each store's mechanism instead.
 
 | ID | Item |
 | --- | --- |
-| C00 | Done: the `PurchaseRepository` contract and its models, with no implementation, and `FakePurchaseRepository` in `quiz_app_test`. |
-| C01 | Provider chosen (§7 Q6), and done (2026-12-12): `PurchaseClient` and `StorePurchaseRepository` with its local copy. Left: the apps create it in `quiz_app`'s `app/`. `quiz_app`'s `EntitlementsCubit` (done, with the developer option "Probar como" in Ajustes) then takes what the user owns from `PurchaseRepository` instead of nothing. Connect `FeatureAccess` to the apps, with a paywall shown from `DeniedFeatureDecision.unlocks`. |
+| C00 | Done: the `EntitlementRepository` contract and its models, with no implementation, and `FakeEntitlementRepository` in `quiz_app_test`. |
+| C01 | Provider chosen (§7 Q6), and done (2026-12-12): `PurchaseClient` and `StoreEntitlementRepository` with its local copy. The apps create it in `quiz_app`'s `app/`, with the developer option "Probar como" in Ajustes, and mercancías limits the official exam (ADR 0012). Left: pass the store client, and a paywall shown from `FeatureLocked.offer`. Until then nothing is for sale, so the official exam limit must not reach users. |
 | C02 | Done (2026-12-12): `in_app_purchase_client` for iOS and Android, with restore. Left: the store setup (Appendix A), and a test on each store. |
 | C03 | Web: choose a way to sell there (§A.5), decide how the user is identified (§7 Q2), implement it. |
 | C04 | Affiliate attribution: code entry and `?ref=` link, and the purchase event with the affiliate in PostHog. |
@@ -144,7 +144,7 @@ reject it (App Review Guideline 3.1.1). Use each store's mechanism instead.
    (private until shared).
 6. ~~Which purchase provider?~~ **Decided 2026-12-12: `in_app_purchase`,
    no RevenueCat** (§3, decision log). The list of valid affiliate codes comes
-   from `StorePurchaseRepository`'s `loadAffiliates`: a list in each app at
+   from `StoreEntitlementRepository`'s `loadAffiliates`: a list in each app at
    first, PostHog feature flags when a new school must need no release.
 
 ## Appendix A. Setting up `in_app_purchase` on iOS and Android
@@ -256,8 +256,8 @@ Affiliate discount offers (§5, "App-chosen discount offer"):
 ### A.4 The client
 
 **Done (2026-12-12):** `InAppPurchaseClient` in `packages/in_app_purchase_client`
-implements `PurchaseClient`, and `StorePurchaseRepository` in
-`purchase_repository` uses it. Their READMEs hold the details; what the plugin
+implements `PurchaseClient`, and `StoreEntitlementRepository` in
+`entitlement_repository` uses it. Their READMEs hold the details; what the plugin
 turned out to do:
 
 | Question | Answer |

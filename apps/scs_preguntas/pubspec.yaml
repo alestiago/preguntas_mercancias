@@ -33,6 +33,8 @@ dev_dependencies:
     sdk: flutter
   quiz_app_test:
     path: ../../packages/quiz_app_test
+  quiz_entitlements:
+    path: ../../packages/quiz_entitlements
 
 flutter:
   # Localizations from l10n.yaml, written by `tool/regen.sh`.

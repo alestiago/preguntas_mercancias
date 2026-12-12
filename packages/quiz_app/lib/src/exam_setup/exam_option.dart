@@ -2,6 +2,8 @@ import 'package:equatable/equatable.dart';
 import 'package:meta/meta.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
+import '../shared/feature_availability.dart';
+
 /// One choice of the simulacro setup screen.
 @immutable
 sealed class ExamOption extends Equatable {
@@ -19,16 +21,31 @@ sealed class ExamOption extends Equatable {
   /// Whether there are enough questions to draw it.
   final bool isAvailable;
 
+  /// Whether the app's policy lets the user start it (ADR 0012). Only the
+  /// official exam is limited.
+  FeatureAvailability get availability => const FeatureAvailable();
+
+  /// Whether it can be chosen and started: enough questions, and allowed.
+  bool get canStart => isAvailable && availability is FeatureAvailable;
+
   /// Whether the next setup should select it again when it was last used.
   bool get isRemembered;
 }
 
 /// The bank's own exam, which users can't change.
 final class OfficialExamOption extends ExamOption {
-  const OfficialExamOption(this.exam, {required super.isAvailable});
+  const OfficialExamOption(
+    this.exam, {
+    required super.isAvailable,
+    this.availability = const FeatureAvailable(),
+  });
 
   @override
   final ExamSpecification exam;
+
+  /// Starting it is `Feature.officialExam`, which an app may limit.
+  @override
+  final FeatureAvailability availability;
 
   @override
   String get id => exam.id;
@@ -40,7 +57,7 @@ final class OfficialExamOption extends ExamOption {
   bool get isRemembered => true;
 
   @override
-  List<Object?> get props => [exam, isAvailable];
+  List<Object?> get props => [exam, isAvailable, availability];
 }
 
 /// A preset the user saved.

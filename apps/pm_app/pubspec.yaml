@@ -21,6 +21,8 @@ dependencies:
     path: ../../packages/posthog_analytics_client
   quiz_app:
     path: ../../packages/quiz_app
+  quiz_entitlements:
+    path: ../../packages/quiz_entitlements
   transporte_mercancias_questions_bank:
     path: ../../packages/questions_bank/transporte_mercancias_questions_bank
   ui_kit:

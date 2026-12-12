@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_client/src/in_app_purchase_client.dart';
 import 'package:in_app_purchase_client/src/store_connection.dart';
-import 'package:purchase_repository/purchase_repository.dart';
+import 'package:entitlement_repository/entitlement_repository.dart';
 
 void main() {
   group('InAppPurchaseClient', () {

@@ -9,15 +9,19 @@ import 'purchase.dart';
 import 'purchase_client.dart';
 import 'purchase_offer.dart';
 import 'purchase_outcome.dart';
-import 'purchase_repository.dart';
-import 'purchase_storage.dart';
+import 'entitlement_repository.dart';
+import 'entitlement_storage.dart';
 
 /// Loads the affiliates whose codes are valid, such as a list in the app or
 /// remote configuration. Throws when they can't be loaded.
 typedef LoadAffiliates = Future<List<Affiliate>> Function();
 
-/// [PurchaseRepository] over the device's store ([PurchaseClient]) and a local
-/// copy ([PurchaseStorage]).
+/// [EntitlementRepository] over the device's store ([PurchaseClient]) and a local
+/// copy ([EntitlementStorage]), under one app's [policy].
+///
+/// The access counts the purchases, or in a debug build ([allowsOverride])
+/// the developer override when one is set, and the uses saved in the local
+/// copy.
 ///
 /// An entitlement's store product has the entitlement's id as its product ID:
 /// [Entitlement.premium] is the product "premium" on every store.
@@ -30,14 +34,20 @@ typedef LoadAffiliates = Future<List<Affiliate>> Function();
 /// Without a client (a platform with no store, such as the web) nothing is
 /// for sale: [offerFor] returns null, and [restore] returns what the local
 /// copy has.
-final class StorePurchaseRepository implements PurchaseRepository {
-  StorePurchaseRepository({
+final class StoreEntitlementRepository implements EntitlementRepository {
+  StoreEntitlementRepository({
     required this._storage,
     required this._loadAffiliates,
     PurchaseClient? client,
-  }) : _client = client {
+    this.policy = FeaturePolicy.unrestricted,
+    this.allowsOverride = false,
+    DateTime Function()? now,
+  }) : _client = client,
+       _now = now ?? DateTime.now {
     _purchases = _loadPurchases();
     _affiliate = _loadAffiliate();
+    _uses = _loadUses();
+    _override = _loadOverride();
     if (client != null) {
       // One at a time, in order: a purchase is saved before the next one is
       // handled.
@@ -48,11 +58,26 @@ final class StorePurchaseRepository implements PurchaseRepository {
     }
   }
 
-  final PurchaseStorage _storage;
+  final EntitlementStorage _storage;
   final LoadAffiliates _loadAffiliates;
   final PurchaseClient? _client;
+  final DateTime Function() _now;
+
+  /// The app's rules: what is free, and what each entitlement gives.
+  final FeaturePolicy policy;
+
+  /// Whether the developer override counts. Only in debug builds, so a
+  /// release build never unlocks what wasn't bought, even with the override
+  /// saved.
+  final bool allowsOverride;
+
   late final Future<WatchedValue<List<Purchase>>> _purchases;
   late final Future<WatchedValue<Affiliate?>> _affiliate;
+  late final Future<WatchedValue<Map<Feature, List<DateTime>>>> _uses;
+  late final Future<WatchedValue<Set<Entitlement>?>> _override;
+
+  /// The last [use] call, so the next one waits for it.
+  Future<void> _lastUse = Future.value();
   StreamSubscription<void>? _transactionSubscription;
 
   /// The purchase [buy] waits for, if any.
@@ -63,9 +88,39 @@ final class StorePurchaseRepository implements PurchaseRepository {
   int _deliveredPurchaseCount = 0;
 
   @override
-  Future<Set<Entitlement>> current() async {
+  Stream<FeatureAccess> watchAccess() async* {
     final purchases = await _purchases;
-    return _entitlementsOf(purchases.value);
+    final uses = await _uses;
+    final override = await _override;
+    yield* Rx.combineLatest3(
+      purchases.watch(),
+      uses.watch(),
+      override.watch(),
+      (purchases, uses, override) =>
+          _access(purchases: purchases, uses: uses, override: override),
+    );
+  }
+
+  @override
+  Future<FeatureDecision> use(Feature feature) {
+    final result = _lastUse.then((_) => _use(feature));
+    _lastUse = result.then<void>((_) {}, onError: (Object _) {});
+    return result;
+  }
+
+  @override
+  Stream<Set<Entitlement>?> watchOverride() {
+    return Stream.fromFuture(_override)
+        .asyncExpand((override) => override.watch());
+  }
+
+  @override
+  Future<void> setOverride(Set<Entitlement>? entitlements) async {
+    final override = await _override;
+    await _storage.saveOverride(entitlements);
+    override.value = entitlements == null
+        ? null
+        : Set.unmodifiable(entitlements);
   }
 
   @override
@@ -134,7 +189,7 @@ final class StorePurchaseRepository implements PurchaseRepository {
   @override
   Future<Set<Entitlement>> restore() async {
     if (_client == null) {
-      return current();
+      return _entitlementsOf((await _purchases).value);
     }
     return _entitlementsOf(await _sync());
   }
@@ -189,7 +244,65 @@ final class StorePurchaseRepository implements PurchaseRepository {
       '',
       const FailedPurchaseOutcome(PurchaseFailureReason.unknown),
     );
-    await Future.wait([_closeWatched(_purchases), _closeWatched(_affiliate)]);
+    await _lastUse;
+    await Future.wait([
+      _closeWatched(_purchases),
+      _closeWatched(_affiliate),
+      _closeWatched(_uses),
+      _closeWatched(_override),
+    ]);
+  }
+
+  Future<FeatureDecision> _use(Feature feature) async {
+    final uses = await _uses;
+    final access = _access(
+      purchases: (await _purchases).value,
+      uses: uses.value,
+      override: (await _override).value,
+    );
+    final (:decision, :after) = access.use(feature);
+    if (after != null) {
+      // Counted at once, saved after: a use that can't be saved still counts
+      // until the app closes.
+      uses.value = after.uses;
+      try {
+        await _storage.recordFeatureUse(feature, access.at);
+      } on Object catch (error, stackTrace) {
+        _log(error, stackTrace);
+      }
+    }
+    return decision;
+  }
+
+  FeatureAccess _access({
+    required List<Purchase> purchases,
+    required Map<Feature, List<DateTime>> uses,
+    required Set<Entitlement>? override,
+  }) => FeatureAccess(
+    policy: policy,
+    owned: (allowsOverride ? override : null) ?? _entitlementsOf(purchases),
+    uses: uses,
+    at: _now(),
+  );
+
+  Future<WatchedValue<Map<Feature, List<DateTime>>>> _loadUses() async {
+    try {
+      return WatchedValue(await _storage.loadFeatureUses());
+    } on Object catch (error, stackTrace) {
+      // Counted from nothing: a broken copy never locks a feature.
+      _log(error, stackTrace);
+      return WatchedValue(const {});
+    }
+  }
+
+  Future<WatchedValue<Set<Entitlement>?>> _loadOverride() async {
+    try {
+      return WatchedValue(await _storage.loadOverride());
+    } on Object catch (error, stackTrace) {
+      // The purchases count.
+      _log(error, stackTrace);
+      return WatchedValue(null);
+    }
   }
 
   Future<WatchedValue<List<Purchase>>> _loadPurchases() async {
@@ -423,8 +536,8 @@ final class StorePurchaseRepository implements PurchaseRepository {
 
   static void _log(Object error, [StackTrace? stackTrace]) {
     developer.log(
-      'Purchase step failed',
-      name: 'purchase_repository',
+      'Entitlement step failed',
+      name: 'entitlement_repository',
       error: error,
       stackTrace: stackTrace,
     );

@@ -5,6 +5,12 @@ agents most often get wrong:
 
 - **No products here**: never import a `pm_*` or `scs_*` package or a question
   bank, or check which app is running. Add a property to `QuizAppConfiguration` instead (ADR 0007).
+- **Paid features** (ADR 0012): an app's limits are its
+  `QuizAppConfiguration.featurePolicy`. The feature's BLoC follows
+  `EntitlementRepository.watchAccess()`, puts a `FeatureAvailability`
+  (`shared/feature_availability.dart`) in its state, and calls `use(feature)`
+  where the use happens (`ExamSetupCubit.claimStart`). Never check for
+  Premium or which app this is.
 - **Exam rules**: they come from `ExamSpecification`. A new kind of draw, time
   limit or scoring is a new variant of its sealed type.
 - **Session modes**: behavior comes from `PracticeSessionConfiguration`

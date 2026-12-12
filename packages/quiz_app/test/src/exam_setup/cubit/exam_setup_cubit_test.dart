@@ -4,6 +4,8 @@ import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/exam_setup/cubit/exam_setup_cubit.dart';
 import 'package:quiz_app/src/exam_setup/exam_option.dart';
+import 'package:quiz_app/src/shared/feature_availability.dart';
+import 'package:quiz_entitlements/quiz_entitlements.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
@@ -12,18 +14,29 @@ import 'package:study_progress_repository/study_progress_repository.dart';
 const _quick = ExamPreset(id: 'quick', name: 'Rápido', questionCount: 10);
 const _long = ExamPreset(id: 'long', name: 'Largo', questionCount: 60);
 
+/// Three official exams free, unlimited with Premium.
+const _threeOfficialExams = FeaturePolicy(
+  free: {Feature.officialExam: UsageLimitFeatureRule(3)},
+  grants: {
+    Entitlement.premium: {Feature.officialExam: UnlimitedFeatureRule()},
+  },
+);
+
 void main() {
   late FakeExamPresetRepository store;
+  late FakeEntitlementRepository entitlements;
 
   setUp(() {
     store = FakeExamPresetRepository.closedAfterTest(
       defaultPresets: const [_quick, _long],
     );
+    entitlements = FakeEntitlementRepository.closedAfterTest();
   });
 
   Future<ExamSetupCubit> watching({int? matchCount}) async {
     final cubit = ExamSetupCubit(
       examPresetRepository: store,
+      entitlementRepository: entitlements,
       studyProgressRepository: FakeStudyProgressRepository.closedAfterTest(),
       officialExam: QuizAppFixtures.exam,
       matchCount: matchCount,
@@ -116,6 +129,93 @@ void main() {
     expect(cubit.state, isA<AsyncData<ExamChoices>>());
   });
 
+  group('when the app limits the official exam', () {
+    setUp(() {
+      entitlements = FakeEntitlementRepository.closedAfterTest(
+        policy: _threeOfficialExams,
+      );
+    });
+
+    OfficialExamOption officialOf(ExamSetupCubit cubit) =>
+        readyOf(cubit).options.whereType<OfficialExamOption>().single;
+
+    test('shows the free ones left', () async {
+      final cubit = await watching();
+
+      expect(
+        officialOf(cubit).availability,
+        const FeatureAvailable(remaining: 3, limit: 3),
+      );
+      expect(readyOf(cubit).selectedId, QuizAppFixtures.exam.id);
+    });
+
+    test('each start spends one, and presets spend none', () async {
+      final cubit = await watching();
+      final [official, quick, _] = readyOf(cubit).options;
+
+      expect(await cubit.claimStart(quick), isTrue);
+      expect(entitlements.usedFeatures, isEmpty);
+
+      expect(await cubit.claimStart(official), isTrue);
+      await pumpEventQueue();
+
+      expect(entitlements.usedFeatures, [Feature.officialExam]);
+      expect(
+        officialOf(cubit).availability,
+        const FeatureAvailable(remaining: 2, limit: 3),
+      );
+    });
+
+    test(
+      'locks it once every free one is used, and selects the next',
+      () async {
+        final cubit = await watching();
+        final official = officialOf(cubit);
+        for (var i = 0; i < 3; i++) {
+          expect(await cubit.claimStart(official), isTrue);
+        }
+        await pumpEventQueue();
+
+        expect(await cubit.claimStart(official), isFalse);
+        expect(
+          officialOf(cubit).availability,
+          const FeatureLocked(offer: Entitlement.premium),
+        );
+        expect(officialOf(cubit).canStart, isFalse);
+        expect(readyOf(cubit).selectedId, 'quick');
+
+        cubit.select(QuizAppFixtures.exam.id);
+        expect(readyOf(cubit).selectedId, 'quick');
+      },
+    );
+
+    test('unlocks it as soon as the user owns Premium', () async {
+      entitlements = FakeEntitlementRepository.closedAfterTest(
+        policy: _threeOfficialExams,
+        uses: {Feature.officialExam: List.filled(3, DateTime(2026, 12, 1))},
+      );
+      final cubit = await watching();
+      expect(officialOf(cubit).availability, isA<FeatureLocked>());
+
+      await entitlements.setOverride({Entitlement.premium});
+      await pumpEventQueue();
+
+      expect(officialOf(cubit).availability, const FeatureAvailable());
+    });
+
+    test('hides it when the app turns it off for good', () async {
+      entitlements = FakeEntitlementRepository.closedAfterTest(
+        policy: const FeaturePolicy(
+          free: {Feature.officialExam: LockedFeatureRule()},
+        ),
+      );
+      final cubit = await watching();
+
+      expect(readyOf(cubit).options.whereType<OfficialExamOption>(), isEmpty);
+      expect(readyOf(cubit).selectedId, 'quick');
+    });
+  });
+
   group('drawQuestions', () {
     final questions = QuizAppFixtures.simulacroQuestions();
     final catalog = QuestionCatalog(questions);
@@ -132,6 +232,7 @@ void main() {
     ExamSetupCubit drawing(StudyProgressRepository progressStore) {
       final cubit = ExamSetupCubit(
         examPresetRepository: store,
+        entitlementRepository: entitlements,
         studyProgressRepository: progressStore,
         officialExam: QuizAppFixtures.exam,
       );

@@ -42,6 +42,7 @@ The repositories, one per domain:
 | `SettingsRepository` | Device preferences |
 | `SearchRepository` | Finding questions and glossary terms, and indexing them |
 | `AnalyticsRepository` | What the apps count: the event catalog, the screens, consent and the `app` tag, over an `AnalyticsClient` (PostHog) |
+| `EntitlementRepository` | What the user may use under the app's policy, what they bought and the uses of limited features ([ADR 0012](0012-entitlement-repository.md)) |
 
 Analytics is a repository too (2026-12-10): `AnalyticsRepository` holds the
 rules every provider must follow, so the provider is a data client
@@ -140,6 +141,7 @@ Rules for how they are built:
 - [`exam_repository/`](../../packages/repositories/exam_repository/)
 - [`search_repository/`](../../packages/repositories/search_repository/)
 - [`analytics_repository/`](../../packages/repositories/analytics_repository/)
+- [`entitlement_repository/`](../../packages/repositories/entitlement_repository/)
 - [`layers_test.dart`](../../packages/quiz_app/test/src/app/layers_test.dart)
 - [`quiz_database/`](../../packages/quiz_database/)
 - [`tool/packages.sh`](../../tool/packages.sh): `pm_may_use_database`,

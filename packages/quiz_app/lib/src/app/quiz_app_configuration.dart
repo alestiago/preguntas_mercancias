@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_kit/flutter_kit.dart';
+import 'package:quiz_entitlements/quiz_entitlements.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:ui_kit/ui_kit.dart';
 
@@ -24,6 +25,7 @@ final class QuizAppConfiguration {
     this.questionCredits,
     this.illustrations = const QuizAppIllustrations(),
     this.studyTips = _noStudyTips,
+    this.featurePolicy = FeaturePolicy.unrestricted,
   }) : assert(
          questionBank.exams.isNotEmpty,
          'Home offers the first exam of the bank.',
@@ -57,6 +59,12 @@ final class QuizAppConfiguration {
   /// the app's language. Their ids must differ. When the app shows them is not
   /// decided yet.
   final Localized<List<StudyTip>> studyTips;
+
+  /// What users get for free, and what each purchase adds (ADR 0012).
+  /// Everything is unlimited by default, for an app that sells nothing.
+  /// Features never read it: they ask `EntitlementRepository`, which is made
+  /// with it.
+  final FeaturePolicy featurePolicy;
 
   /// The exam that home offers. Users can't change it (ADR 0008).
   ExamSpecification get mainExam => questionBank.exams.first;

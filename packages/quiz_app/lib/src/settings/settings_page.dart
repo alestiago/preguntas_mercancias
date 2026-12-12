@@ -3,6 +3,7 @@ import '../glossary/cubit/glossary_terms_cubit.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:entitlement_repository/entitlement_repository.dart';
 import 'package:quiz_entitlements/quiz_entitlements.dart';
 import 'package:exam_repository/exam_repository.dart';
 import 'package:ui_kit/ui_kit.dart';
@@ -12,13 +13,13 @@ import 'package:study_progress_repository/study_progress_repository.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
-import '../entitlements/cubit/entitlements_cubit.dart';
 import '../exam_presets/exam_presets_page.dart';
 import '../glossary/glossary_page.dart';
 import '../navigation/app_navigator.dart';
 import '../onboarding/onboarding_page.dart';
 import '../shared/state/action_cubit.dart';
 import 'bloc/settings_bloc.dart';
+import 'cubit/entitlement_override_cubit.dart';
 import 'cubit/progress_reset_cubit.dart';
 import 'question_credits_page.dart';
 import '../navigation/app_page.dart';
@@ -68,11 +69,21 @@ class SettingsPage extends StatelessWidget implements AppPage {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => ProgressResetCubit(
-        studyProgressRepository: context.read<StudyProgressRepository>(),
-        examRepository: context.read<ExamRepository>(),
-      ),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) => ProgressResetCubit(
+            studyProgressRepository: context.read<StudyProgressRepository>(),
+            examRepository: context.read<ExamRepository>(),
+          ),
+        ),
+        if (showDeveloperOptions)
+          BlocProvider(
+            create: (context) => EntitlementOverrideCubit(
+              entitlementRepository: context.read<EntitlementRepository>(),
+            ),
+          ),
+      ],
       child: _SettingsView(showDeveloperOptions: showDeveloperOptions),
     );
   }
@@ -324,9 +335,7 @@ class _EntitlementOverrideRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final entitlementOverride = context.select(
-      (EntitlementsCubit cubit) => cubit.state.developerOverride,
-    );
+    final entitlementOverride = context.watch<EntitlementOverrideCubit>().state;
     // Null uses the real entitlements, then none, then each one alone.
     final choices = <Set<Entitlement>?>[
       null,
@@ -362,8 +371,9 @@ class _EntitlementOverrideRow extends StatelessWidget {
                 }),
             ],
             selectedIndex: selectedIndex,
-            onChanged: (index) =>
-                context.read<EntitlementsCubit>().setOverride(choices[index]),
+            onChanged: (index) => context
+                .read<EntitlementOverrideCubit>()
+                .setOverride(choices[index]),
           ),
         ),
       ],

@@ -64,7 +64,7 @@ void main() {
     final fieldRect = tester.getRect(field);
     expect(fieldRect.top, lessThan(barRect.top));
     expect(barHints(), 0);
-    expect(tester.widget<TextField>(field).focusNode!.hasFocus, isTrue);
+    expect(tester.widget<AppTextField>(field).focusNode!.hasFocus, isTrue);
 
     await tester.enterText(field, 'segunda');
     await tester.pumpAndSettle();
@@ -92,14 +92,20 @@ void main() {
         of: bar,
         matching: find.text('Buscar preguntas'),
       );
-      expect(tester.getCenter(barHint).dy, tester.getCenter(bar).dy);
+      expect(
+        tester.getCenter(barHint).dy,
+        moreOrLessEquals(tester.getCenter(bar).dy, epsilon: 0.01),
+      );
 
       await QuizAppRobot(tester).openSearch();
       final fieldHintText = find.descendant(
         of: field,
         matching: find.text(fieldHint),
       );
-      expect(tester.getCenter(fieldHintText).dy, tester.getCenter(field).dy);
+      expect(
+        tester.getCenter(fieldHintText).dy,
+        moreOrLessEquals(tester.getCenter(field).dy, epsilon: 0.01),
+      );
     });
   });
 }

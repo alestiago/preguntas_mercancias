@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pm_app/src/pm_configuration.dart';
 import 'package:quiz_app/quiz_app.dart';
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_entitlements/quiz_entitlements.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -10,6 +11,66 @@ void main() {
     // A different name loses the progress of installed apps.
     expect(pmConfiguration.storageName, 'preguntas_mercancias');
     expect(pmConfiguration.questionBank.id, 'mercancias');
+  });
+
+  group('feature policy', () {
+    FeatureAccess accessOf({
+      Set<Entitlement> owned = const {},
+      int officialExamsUsed = 0,
+    }) => FeatureAccess(
+      policy: pmConfiguration.featurePolicy,
+      owned: owned,
+      uses: {
+        Feature.officialExam: List.filled(
+          officialExamsUsed,
+          DateTime(2026, 12, 1),
+        ),
+      },
+      at: DateTime(2026, 12, 12),
+    );
+
+    test('gives three official exams for free, for good', () {
+      expect(
+        accessOf().decide(Feature.officialExam),
+        isA<AllowedFeatureDecision>()
+            .having((decision) => decision.remaining, 'remaining', 3)
+            .having((decision) => decision.limit, 'limit', 3),
+      );
+      // Years later, still used: the limit is for a lifetime.
+      expect(
+        accessOf(officialExamsUsed: 3).decide(Feature.officialExam),
+        isA<DeniedFeatureDecision>()
+            .having((decision) => decision.canUnlock, 'canUnlock', isTrue)
+            .having(
+              (decision) => decision.suggestedEntitlement,
+              'suggestedEntitlement',
+              Entitlement.premium,
+            ),
+      );
+    });
+
+    test('Premium makes the official exam unlimited', () {
+      expect(
+        accessOf(
+          owned: {Entitlement.premium},
+          officialExamsUsed: 10,
+        ).decide(Feature.officialExam),
+        const AllowedFeatureDecision(),
+      );
+    });
+
+    test('limits nothing else', () {
+      final access = accessOf();
+
+      for (final feature in Feature.values) {
+        if (feature == Feature.officialExam) continue;
+        expect(
+          access.decide(feature),
+          const AllowedFeatureDecision(),
+          reason: feature.id,
+        );
+      }
+    });
   });
 
   test('its bank is bundled with the app', () async {

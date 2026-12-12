@@ -1,22 +1,20 @@
 # quiz_entitlements
 
 Decides whether the user may use a feature, given what they own and how much
-they have used it. Pure Dart, shared by every app.
-
-Not connected to the apps yet: nothing calls it, and no package implements its
-repositories.
+they have used it. Pure Dart, shared by every app, with no storage of its own:
+[`entitlement_repository`](../repositories/entitlement_repository/) keeps the
+purchases and the uses, and builds a `FeatureAccess` from them (ADR 0012).
 
 ## Pieces
 
 | Type | What it is |
 | --- | --- |
-| `Feature` | Something an app can limit: starting a simulacro, creating a preset, seeing every search result |
+| `Feature` | Something an app can limit: starting the official exam or a simulacro, creating a preset, seeing every search result |
 | `Entitlement` | Something the user owns, like Premium |
 | `FeatureRule` | How much of a feature is allowed: unlimited, locked, N uses (ever or per period), a trial from the first use, or the first N items |
 | `FeaturePolicy` | One app's rules: the free ones, and what each entitlement gives instead |
-| `FeatureAccess` | Answers `check` (ask) and `use` (ask and save the use) with a `FeatureDecision` |
+| `FeatureAccess` | What the user may use at one moment: the policy, what they own, when they used each feature. `decide(feature)` answers with a `FeatureDecision` |
 | `FeatureDecision` | Allowed (with the uses left), partial (how many items) or denied (why), plus the `unlocks` that would give more |
-| `EntitlementRepository`, `FeatureUsageRepository` | What the user owns and when they used each feature, implemented outside this package |
 
 ## Example
 
@@ -36,7 +34,9 @@ const policy = FeaturePolicy(
   },
 );
 
-switch (await featureAccess.use(Feature.simulacro)) {
+// In a BLoC: entitlementRepository.watchAccess() gives FeatureAccess values
+// to show, and use() decides and saves the use in one step.
+switch (await entitlementRepository.use(Feature.simulacro)) {
   case AllowedFeatureDecision():
     startSimulacro();
   case DeniedFeatureDecision(:final suggestedEntitlement?):

@@ -4,7 +4,7 @@ See [README.md](README.md). Rules agents most often get wrong:
 
 - **A data client** (ADR 0011). Only apps depend on it. It knows products and
   transactions, not entitlements, affiliates or the local copy: those are
-  `purchase_repository`'s. Never import it from `quiz_app`'s features.
+  `entitlement_repository`'s. Never import it from `quiz_app`'s features.
 - **Never report an unchecked purchase as purchased.** On iOS, the purchase
   sheet's result is unchecked: it counts only once it is in
   `currentEntitlements`. On Android, the signature must match the license

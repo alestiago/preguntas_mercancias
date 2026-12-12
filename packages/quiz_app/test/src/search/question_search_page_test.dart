@@ -118,7 +118,7 @@ void main() {
       tester.getTopLeft(field).dy,
       greaterThan(tester.getBottomLeft(results).dy),
     );
-    expect(tester.widget<TextField>(field).focusNode!.hasFocus, isTrue);
+    expect(tester.widget<AppTextField>(field).focusNode!.hasFocus, isTrue);
     expect(
       find.descendant(
         of: find.byType(AppTopBar),
@@ -218,7 +218,7 @@ void main() {
 
     expect(find.text('segunda'), findsNothing);
     expect(find.text('Segunda pregunta'), findsNothing);
-    final field = tester.widget<TextField>(
+    final field = tester.widget<AppTextField>(
       find.byKey(QuestionSearchView.searchFieldKey),
     );
     expect(field.focusNode!.hasFocus, isTrue);

@@ -11,6 +11,8 @@ import '../theme/ui_kit_tokens.dart';
 /// An optional [label] goes above the field and an [error] below it, styled
 /// like an [AppFieldButton], so typed and chosen values line up in a form.
 /// Screen readers read the label, the text and the error together.
+///
+/// [AppTextField.still] draws the field without one that can be edited.
 class AppTextField extends StatelessWidget {
   const AppTextField({
     super.key,
@@ -31,7 +33,38 @@ class AppTextField extends StatelessWidget {
     this.onSubmitted,
     this.semanticLabel,
     this.style,
-  });
+  }) : _still = null;
+
+  /// A drawing of the field showing [text], which can't be edited or focused:
+  /// for a button that opens the field on another screen, and for the
+  /// transition between the two. [focused] draws the outline of a field with
+  /// focus.
+  const AppTextField.still({
+    super.key,
+    String text = '',
+    bool focused = false,
+    this.hint,
+    this.leading,
+    this.trailing,
+    this.textAlign = TextAlign.start,
+    this.style,
+  }) : _still = (text: text, focused: focused),
+       label = null,
+       error = null,
+       controller = null,
+       focusNode = null,
+       autofocus = false,
+       keyboardType = null,
+       textInputAction = null,
+       textCapitalization = TextCapitalization.none,
+       inputFormatters = null,
+       onChanged = null,
+       onSubmitted = null,
+       semanticLabel = null;
+
+  /// The text and focus of [AppTextField.still]; null in a field that can be
+  /// edited.
+  final ({String text, bool focused})? _still;
 
   /// Usually a short [Text], such as "Nombre", shown above the field.
   final Widget? label;
@@ -77,6 +110,55 @@ class AppTextField extends StatelessWidget {
 
     final iconTheme = IconThemeData(color: style.iconColor, size: 20);
     final hasError = error != null;
+    final decoration = material.InputDecoration(
+      isDense: true,
+      filled: true,
+      fillColor: style.backgroundColor,
+      hint: hint == null
+          ? null
+          : DefaultTextStyle.merge(style: style.hintStyle, child: hint!),
+      prefixIcon: leading == null
+          ? null
+          : IconTheme.merge(data: iconTheme, child: leading!),
+      suffixIcon: trailing == null
+          ? null
+          : IconTheme.merge(data: iconTheme, child: trailing!),
+      contentPadding: style.contentPadding,
+      constraints: BoxConstraints(minHeight: style.height!),
+      border: border(style.borderColor!, AppLayout.hairline),
+      enabledBorder: hasError
+          ? border(style.errorColor!, AppLayout.hairline)
+          : border(style.borderColor!, AppLayout.hairline),
+      focusedBorder: hasError
+          ? border(style.errorColor!, 1.5)
+          : border(style.focusedBorderColor!, 1.5),
+    );
+    // An empty line ignores an even leading and puts its baseline lower than
+    // a written one. The decoration aligns the hint with the text's baseline,
+    // so without a strut the hint of an empty field would sit low.
+    final strutStyle = StrutStyle.fromTextStyle(
+      style.textStyle!,
+      forceStrutHeight: true,
+    );
+
+    if (_still case final still?) {
+      return material.InputDecorator(
+        decoration: decoration,
+        isFocused: still.focused,
+        isEmpty: still.text.isEmpty,
+        baseStyle: style.textStyle,
+        textAlign: textAlign,
+        child: Text(
+          still.text,
+          style: style.textStyle,
+          strutStyle: strutStyle,
+          textAlign: textAlign,
+          maxLines: 1,
+          softWrap: false,
+        ),
+      );
+    }
+
     final field = Semantics(
       label: semanticLabel,
       textField: true,
@@ -92,30 +174,9 @@ class AppTextField extends StatelessWidget {
         onChanged: onChanged,
         onSubmitted: onSubmitted,
         style: style.textStyle,
+        strutStyle: strutStyle,
         cursorColor: style.focusedBorderColor,
-        decoration: material.InputDecoration(
-          isDense: true,
-          filled: true,
-          fillColor: style.backgroundColor,
-          hint: hint == null
-              ? null
-              : DefaultTextStyle.merge(style: style.hintStyle, child: hint!),
-          prefixIcon: leading == null
-              ? null
-              : IconTheme.merge(data: iconTheme, child: leading!),
-          suffixIcon: trailing == null
-              ? null
-              : IconTheme.merge(data: iconTheme, child: trailing!),
-          contentPadding: style.contentPadding,
-          constraints: BoxConstraints(minHeight: style.height!),
-          border: border(style.borderColor!, AppLayout.hairline),
-          enabledBorder: hasError
-              ? border(style.errorColor!, AppLayout.hairline)
-              : border(style.borderColor!, AppLayout.hairline),
-          focusedBorder: hasError
-              ? border(style.errorColor!, 1.5)
-              : border(style.focusedBorderColor!, 1.5),
-        ),
+        decoration: decoration,
       ),
     );
     if (label == null && error == null) {
@@ -174,15 +235,17 @@ class AppTextFieldStyle {
   static AppTextFieldStyle _defaultsOf(BuildContext context) {
     final theme = UiKitTheme.of(context);
     final colors = theme.colors;
+    // The text and the hint set every metric, so that Material's own (a
+    // letter spacing, an even leading) never makes one differ from the other.
+    // The even leading puts capitals in the middle of the field.
+    final text = theme.typography.body.copyWith(
+      fontSize: 15.5,
+      letterSpacing: 0,
+      leadingDistribution: TextLeadingDistribution.even,
+    );
     return AppTextFieldStyle(
-      textStyle: theme.typography.body.copyWith(
-        fontSize: 15.5,
-        color: colors.onSurface,
-      ),
-      hintStyle: theme.typography.body.copyWith(
-        fontSize: 15.5,
-        color: colors.onSurfaceMuted,
-      ),
+      textStyle: text.copyWith(color: colors.onSurface),
+      hintStyle: text.copyWith(color: colors.onSurfaceMuted),
       // The label, height and spacing are AppFieldButton's, so both line
       // up in a form.
       labelTextStyle: theme.typography.label.copyWith(

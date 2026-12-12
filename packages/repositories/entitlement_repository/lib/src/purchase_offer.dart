@@ -6,7 +6,7 @@ import 'store_price.dart';
 
 /// What buying an [Entitlement] costs this user now, on this store.
 ///
-/// Features show it and hand it back to `PurchaseRepository.buy`; only the
+/// Features show it and hand it back to `EntitlementRepository.buy`; only the
 /// repository's implementation creates one.
 final class PurchaseOffer extends Equatable {
   PurchaseOffer({

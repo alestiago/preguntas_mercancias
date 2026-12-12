@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:entitlement_repository/entitlement_repository.dart';
 import 'package:exam_preset_repository/exam_preset_repository.dart';
 import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter/material.dart';
@@ -22,6 +23,7 @@ import '../practice/practice_page.dart';
 import '../practice/summary/practice_summary_page.dart';
 import '../settings/bloc/settings_bloc.dart';
 import '../shared/exam_settings.dart';
+import '../shared/feature_availability.dart';
 import '../shared/widgets/async_state_view.dart';
 import 'cubit/exam_setup_cubit.dart';
 import 'searched_questions.dart';
@@ -67,6 +69,7 @@ class ExamSetupPage extends StatelessWidget implements AppPage {
     return BlocProvider(
       create: (context) => ExamSetupCubit(
         examPresetRepository: context.read<ExamPresetRepository>(),
+        entitlementRepository: context.read<EntitlementRepository>(),
         studyProgressRepository: context.read<StudyProgressRepository>(),
         officialExam: context.read<QuizAppConfiguration>().mainExam,
         matchCount: searchedQuestions?.questions.length,
@@ -114,6 +117,9 @@ class _ExamSetupView extends StatelessWidget {
     final searched = page.searchedQuestions;
     final exam = option.exam;
     final cubit = context.read<ExamSetupCubit>();
+    // Spends a free use of a limited exam. When none is left the option is
+    // already shown locked, so there is nothing more to say.
+    if (!await cubit.claimStart(option) || !context.mounted) return;
     final questions = await cubit.drawQuestions(
       option,
       searched == null ? page.catalog : QuestionCatalog(searched.questions),
@@ -264,11 +270,11 @@ class _ExamOptionTile extends StatelessWidget {
       inMutuallyExclusiveGroup: true,
       checked: isSelected,
       child: Opacity(
-        opacity: option.isAvailable ? 1 : 0.5,
+        opacity: option.canStart ? 1 : 0.5,
         child: AppChoiceTile(
           key: ExamSetupPage.optionKey(option.id),
           state: isSelected ? AppChoiceState.selected : AppChoiceState.idle,
-          onTap: option.isAvailable ? onSelected : null,
+          onTap: option.canStart ? onSelected : null,
           trailing: option is OfficialExamOption
               ? Tooltip(
                   message: l10n.officialExamLocked,
@@ -285,9 +291,17 @@ class _ExamOptionTile extends StatelessWidget {
               Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
               const SizedBox(height: AppSpacing.space2),
               Text(
-                option.isAvailable
-                    ? settings
-                    : '$settings\n${l10n.simulacroSetupNotEnoughQuestions}',
+                [
+                  settings,
+                  if (!option.isAvailable)
+                    l10n.simulacroSetupNotEnoughQuestions,
+                  ?switch (option.availability) {
+                    FeatureAvailable(:final remaining?, :final limit?) =>
+                      l10n.officialExamFreeUsesLeft(remaining, limit),
+                    FeatureAvailable() => null,
+                    FeatureLocked() => l10n.officialExamFreeUsesUsed,
+                  },
+                ].join('\n'),
                 style: theme.typography.label.copyWith(
                   fontWeight: FontWeight.w400,
                   color: theme.colors.onSurfaceMuted,

@@ -464,6 +464,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get officialExamLocked => 'Como en el examen. No se puede modificar.';
 
   @override
+  String officialExamFreeUsesLeft(int remaining, int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      remaining,
+      locale: localeName,
+      other: 'Te quedan $remaining de $limit gratis',
+      one: 'Te queda 1 de $limit gratis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get officialExamFreeUsesUsed =>
+      'Ya has hecho tus exámenes oficiales gratis. Disponible con Premium.';
+
+  @override
   String examQuestionCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

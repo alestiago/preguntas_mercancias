@@ -1,0 +1,103 @@
+# ADR 0012: One repository for what the user may use
+
+- Status: Accepted
+- Scope: paid features: the rules each app sets, what the user bought, how
+  much they used each feature, and how features ask
+- Date: 2026-12-12
+
+## Context
+
+`quiz_entitlements` (2026-12-05) decided whether a user may use a feature
+with an async `FeatureAccess` service that read two interfaces it declared:
+`EntitlementRepository` (what the user owns) and `FeatureUsageRepository`
+(when they used each feature). It didn't fit the four layers of ADR 0011:
+
+- `FeatureAccess` combined two repositories, which ADR 0011 reserves for
+  BLoCs, yet BLoCs would have received it as if it were a repository.
+- `EntitlementsCubit`, a business-layer cubit, implemented
+  `EntitlementRepository`, so the dependency ran upward: from something BLoCs
+  read to a BLoC.
+- What the user bought (`purchase_repository`) and what they may use were in
+  different objects, though buying must change the answer at once.
+- Nothing kept the uses, and no app said what it limits.
+
+The first limit to ship: Preguntas Mercancías gives three official exams in
+a lifetime, then unlimited with Premium; the SCS app keeps everything free.
+
+## Decision
+
+1. **`entitlement_repository` is the one repository of the domain "what the
+   user may use"**: what they bought, what buying costs, affiliate codes, the
+   uses of limited features, and the developer override. It is
+   `purchase_repository` renamed and extended. Features reach it like any
+   repository (ADR 0011): pages hand it to BLoCs.
+2. **Each app's rules are a `FeaturePolicy` in `QuizAppConfiguration`**
+   (`featurePolicy`, unrestricted by default), given to the repository's
+   constructor by `AppDependencies`, as `defaultExamPresets` is given to
+   `ExamPresetRepository`. Features never read the policy, and never ask which
+   app they are in (ADR 0007).
+3. **BLoCs ask, views show.** A BLoC follows
+   `EntitlementRepository.watchAccess()`, a stream of `FeatureAccess`
+   values, asks `decide(feature)`, and puts a `FeatureAvailability`
+   (available with the uses left, locked with the entitlement to offer, or
+   null to hide) in its state. Views never see a decision or a policy.
+4. **`use(feature)` decides and records in one step**, one call at a time, so
+   two taps can't both take the last use. Only rules that count uses (a usage
+   limit, a trial) record one; an unlimited feature, including for a user
+   with Premium, keeps no history.
+5. **`quiz_entitlements` is pure rules**: `Feature`, `Entitlement`,
+   `FeatureRule`, `FeaturePolicy`, `FeatureDecision` and the `FeatureAccess`
+   value with a synchronous `decide`. It declares no repository.
+6. **Uses are stored with the purchases, in shared preferences**
+   (`<prefix>.feature_uses`, feature id to UTC dates), not in the quiz
+   database, so "Reiniciar progreso" doesn't give the free uses back. Their
+   format is stored user data.
+7. **The developer override moves from `SettingsRepository` into
+   `EntitlementRepository`**, under the same key, and counts only with
+   `allowsOverride` (`kDebugMode`, set by `app/`). Ajustes changes it through
+   `EntitlementOverrideCubit`, which the settings page creates.
+8. **A use of `Feature.officialExam` is starting a new simulacro of the
+   official exam from the setup screen.** Resuming a paused one (ADR 0009)
+   and retaking a finished one from its summary (the same questions again)
+   are not uses.
+
+## Alternatives considered
+
+- **Keep `FeatureAccess` as a service between the layers**: rejected. It
+  keeps the cubit acting as a repository and a fifth layer nobody can place.
+- **Repositories expose only raw facts and each BLoC applies the policy**:
+  rejected. Every limited feature would combine purchases, uses and the
+  override, and repeat the override's rule.
+- **Separate access and purchase repositories**: rejected. Access needs the
+  purchases, and a repository may not use another (ADR 0011). If payments
+  grow (subscriptions, a web checkout), buying can become a data client of
+  this repository.
+- **Uses in the quiz database**: rejected. It needs a schema migration, and
+  resetting progress, which clears that database's answers, would invite
+  clearing the uses with them.
+- **Counting a retake as a use**: rejected for now. A retake repeats the
+  questions of an exam already counted. Revisit if it is abused.
+
+## Consequences
+
+- A new limit is a `FeaturePolicy` entry in an app, plus `use` where the use
+  happens and a `FeatureAvailability` in that screen's state.
+- Until a store client is connected (plan C01), nothing is for sale: a
+  mercancías user without the developer override can't go past three
+  official exams. Connect purchases before releasing the limit.
+- Tests: `feature_access_test.dart` (the rules), `store_entitlement_repository_test.dart`
+  (access, `use`, one at a time, the override),
+  `shared_preferences_entitlement_storage_test.dart` (the stored format),
+  `exam_setup_cubit_test.dart` and `exam_setup_page_test.dart` (the official
+  exam's free uses), and each app's configuration test (its policy).
+
+## Related code
+
+- [`quiz_entitlements/`](../../packages/quiz_entitlements/)
+- [`entitlement_repository/`](../../packages/repositories/entitlement_repository/)
+- [`quiz_app_configuration.dart`](../../packages/quiz_app/lib/src/app/quiz_app_configuration.dart): `featurePolicy`
+- [`app_dependencies.dart`](../../packages/quiz_app/lib/src/app/app_dependencies.dart)
+- [`feature_availability.dart`](../../packages/quiz_app/lib/src/shared/feature_availability.dart)
+- [`exam_setup_cubit.dart`](../../packages/quiz_app/lib/src/exam_setup/cubit/exam_setup_cubit.dart)
+- [`entitlement_override_cubit.dart`](../../packages/quiz_app/lib/src/settings/cubit/entitlement_override_cubit.dart)
+- [`pm_feature_policy.dart`](../../apps/pm_app/lib/src/pm_feature_policy.dart)

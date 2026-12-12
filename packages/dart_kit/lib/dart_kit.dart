@@ -1,7 +1,10 @@
 /// Generic pure Dart utilities: asynchronous state, a cache for successful
 /// futures, closed number ranges, a guard against stale asynchronous results,
 /// list pages, text cut into ranges, watched values and argument checks.
+/// It re-exports `rxdart` for stream operators, such as `Rx.combineLatest2`.
 library;
+
+export 'package:rxdart/rxdart.dart';
 
 export 'src/async_state.dart';
 export 'src/cache_successful_future.dart';

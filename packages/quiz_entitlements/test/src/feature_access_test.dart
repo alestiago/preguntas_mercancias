@@ -4,30 +4,27 @@ import 'package:test/test.dart';
 void main() {
   group(FeatureAccess, () {
     final start = DateTime(2026, 12, 5, 9);
-    late DateTime now;
-    late _FakeEntitlements entitlements;
-    late _FakeUsage usage;
 
-    setUp(() {
-      now = start;
-      entitlements = _FakeEntitlements();
-      usage = _FakeUsage();
-    });
-
-    FeatureAccess build(Map<Feature, FeatureRule> free) => FeatureAccess(
+    FeatureAccess build(
+      Map<Feature, FeatureRule> free, {
+      Set<Entitlement> owned = const {},
+      Map<Feature, List<DateTime>> uses = const {},
+      DateTime? at,
+    }) => FeatureAccess(
       policy: FeaturePolicy(
         free: free,
         grants: const {
           Entitlement.premium: {
+            Feature.officialExam: UnlimitedFeatureRule(),
             Feature.simulacro: UnlimitedFeatureRule(),
             Feature.customPreset: UnlimitedFeatureRule(),
             Feature.fullSearch: UnlimitedFeatureRule(),
           },
         },
       ),
-      entitlements: entitlements,
-      usage: usage,
-      now: () => now,
+      owned: owned,
+      uses: uses,
+      at: at ?? start,
     );
 
     const premiumUnlock = [
@@ -37,19 +34,25 @@ void main() {
       ),
     ];
 
-    test('allows an unlimited feature and offers nothing', () async {
-      final access = build({});
-
+    test('allows an unlimited feature and offers nothing', () {
       expect(
-        await access.check(Feature.simulacro),
+        build({}).decide(Feature.simulacro),
         const AllowedFeatureDecision(),
       );
     });
 
-    test('denies a locked feature and says what unlocks it', () async {
-      final access = build({Feature.customPreset: const LockedFeatureRule()});
+    test('unrestricted allows everything', () {
+      final access = FeatureAccess.unrestricted(start);
 
-      final decision = await access.check(Feature.customPreset);
+      expect(
+        Feature.values.map(access.decide),
+        everyElement(const AllowedFeatureDecision()),
+      );
+    });
+
+    test('denies a locked feature and says what unlocks it', () {
+      final decision = build({Feature.customPreset: const LockedFeatureRule()})
+          .decide(Feature.customPreset);
 
       expect(
         decision,
@@ -62,49 +65,52 @@ void main() {
       expect((decision as DeniedFeatureDecision).canUnlock, isTrue);
     });
 
-    test('denies with nothing to offer when no entitlement helps', () async {
+    test('denies with nothing to offer when no entitlement helps', () {
       final access = FeatureAccess(
         policy: const FeaturePolicy(
           free: {Feature.customPreset: LockedFeatureRule()},
         ),
-        entitlements: entitlements,
-        usage: usage,
+        owned: const {},
+        uses: const {},
+        at: start,
       );
 
-      final decision = await access.check(Feature.customPreset);
+      final decision = access.decide(Feature.customPreset);
 
       expect(decision.suggestedEntitlement, isNull);
       expect((decision as DeniedFeatureDecision).canUnlock, isFalse);
     });
 
-    test('shows part of a previewed feature and what unlocks it', () async {
-      final access = build({Feature.fullSearch: const PreviewFeatureRule(3)});
-
+    test('shows part of a previewed feature and what unlocks it', () {
       expect(
-        await access.check(Feature.fullSearch),
+        build({Feature.fullSearch: const PreviewFeatureRule(3)})
+            .decide(Feature.fullSearch),
         const PartialFeatureDecision(3, unlocks: premiumUnlock),
       );
     });
 
-    test('gives an owner the granted rule and offers nothing', () async {
-      entitlements.owned = {Entitlement.premium};
-      final access = build({Feature.customPreset: const LockedFeatureRule()});
-
+    test('gives an owner the granted rule and offers nothing', () {
       expect(
-        await access.check(Feature.customPreset),
+        build(
+          {Feature.customPreset: const LockedFeatureRule()},
+          owned: {Entitlement.premium},
+        ).decide(Feature.customPreset),
         const AllowedFeatureDecision(),
       );
     });
 
     group('with a usage limit', () {
-      test('counts down the uses, then denies', () async {
-        final access = build({
-          Feature.simulacro: const UsageLimitFeatureRule(3),
+      test('counts down the uses, then denies', () {
+        var access = build({
+          Feature.officialExam: const UsageLimitFeatureRule(3),
         });
 
-        final decisions = [
-          for (var i = 0; i < 4; i++) await access.use(Feature.simulacro),
-        ];
+        final decisions = <FeatureDecision>[];
+        for (var i = 0; i < 4; i++) {
+          final (:decision, :after) = access.use(Feature.officialExam);
+          decisions.add(decision);
+          access = after ?? access;
+        }
 
         expect(decisions, const [
           AllowedFeatureDecision(
@@ -127,51 +133,50 @@ void main() {
             unlocks: premiumUnlock,
           ),
         ]);
-        expect(usage.uses[Feature.simulacro], hasLength(3));
       });
 
-      test('check spends no use', () async {
-        final access = build({
-          Feature.simulacro: const UsageLimitFeatureRule(1),
-        });
-
-        await access.check(Feature.simulacro);
-        await access.check(Feature.simulacro);
-
-        expect(usage.uses[Feature.simulacro], isNull);
-      });
-
-      test('counts only the uses inside the window', () async {
-        final access = build({
-          Feature.simulacro: const UsageLimitFeatureRule(
+      test('counts only the uses inside the window', () {
+        const rules = {
+          Feature.simulacro: UsageLimitFeatureRule(
             1,
             window: Duration(days: 1),
           ),
-        });
-        await access.use(Feature.simulacro);
+        };
+        final uses = {
+          Feature.simulacro: [start],
+        };
 
-        now = start.add(const Duration(hours: 23));
         expect(
-          await access.check(Feature.simulacro),
+          build(
+            rules,
+            uses: uses,
+            at: start.add(const Duration(hours: 23)),
+          ).decide(Feature.simulacro),
           isA<DeniedFeatureDecision>(),
         );
-
-        now = start.add(const Duration(days: 1));
         expect(
-          await access.check(Feature.simulacro),
+          build(
+            rules,
+            uses: uses,
+            at: start.add(const Duration(days: 1)),
+          ).decide(Feature.simulacro),
           isA<AllowedFeatureDecision>(),
         );
       });
 
-      test('keeps the uses of each feature apart', () async {
-        final access = build({
-          Feature.simulacro: const UsageLimitFeatureRule(1),
-          Feature.customPreset: const UsageLimitFeatureRule(1),
-        });
-        await access.use(Feature.simulacro);
+      test('keeps the uses of each feature apart', () {
+        final access = build(
+          {
+            Feature.simulacro: const UsageLimitFeatureRule(1),
+            Feature.customPreset: const UsageLimitFeatureRule(1),
+          },
+          uses: {
+            Feature.simulacro: [start],
+          },
+        );
 
         expect(
-          await access.check(Feature.customPreset),
+          access.decide(Feature.customPreset),
           isA<AllowedFeatureDecision>(),
         );
       });
@@ -179,38 +184,37 @@ void main() {
 
     group('with a trial period', () {
       const week = Duration(days: 7);
+      const rules = {Feature.customPreset: TrialPeriodFeatureRule(week)};
 
-      test('allows it before the first use without starting it', () async {
-        final access = build({
-          Feature.customPreset: const TrialPeriodFeatureRule(week),
-        });
-
-        await access.check(Feature.customPreset);
-        now = start.add(const Duration(days: 30));
-
+      test('allows it before the first use', () {
         expect(
-          await access.check(Feature.customPreset),
+          build(
+            rules,
+            at: start.add(const Duration(days: 30)),
+          ).decide(Feature.customPreset),
           const AllowedFeatureDecision(unlocks: premiumUnlock),
         );
       });
 
-      test('allows it until the period after the first use ends', () async {
-        final access = build({
-          Feature.customPreset: const TrialPeriodFeatureRule(week),
-        });
-        await access.use(Feature.customPreset);
+      test('allows it until the period after the first use ends', () {
+        final uses = {
+          Feature.customPreset: [start.add(const Duration(days: 3)), start],
+        };
 
-        now = start.add(const Duration(days: 3));
-        await access.use(Feature.customPreset);
-        now = start.add(week - const Duration(minutes: 1));
         expect(
-          await access.check(Feature.customPreset),
+          build(
+            rules,
+            uses: uses,
+            at: start.add(week - const Duration(minutes: 1)),
+          ).decide(Feature.customPreset),
           isA<AllowedFeatureDecision>(),
         );
-
-        now = start.add(week);
         expect(
-          await access.check(Feature.customPreset),
+          build(
+            rules,
+            uses: uses,
+            at: start.add(week),
+          ).decide(Feature.customPreset),
           const DeniedFeatureDecision(
             FeatureDenialReason.trialEnded,
             unlocks: premiumUnlock,
@@ -219,31 +223,65 @@ void main() {
       });
     });
 
-    test('a denied use is not saved', () async {
-      final access = build({Feature.customPreset: const LockedFeatureRule()});
+    group('use', () {
+      test('adds a use at its moment and keeps the rest', () {
+        final earlier = start.subtract(const Duration(days: 1));
+        final access = build(
+          {Feature.officialExam: const UsageLimitFeatureRule(3)},
+          uses: {
+            Feature.customPreset: [earlier],
+          },
+        );
 
-      await access.use(Feature.customPreset);
+        final (:decision, :after) = access.use(Feature.officialExam);
 
-      expect(usage.uses[Feature.customPreset], isNull);
+        expect(decision, isA<AllowedFeatureDecision>());
+        expect(after?.uses, {
+          Feature.customPreset: [earlier],
+          Feature.officialExam: [start],
+        });
+        expect(access.uses, {
+          Feature.customPreset: [earlier],
+        });
+      });
+
+      test('starts a trial with the first use', () {
+        final access = build({
+          Feature.customPreset: const TrialPeriodFeatureRule(Duration(days: 7)),
+        });
+
+        expect(access.use(Feature.customPreset).after?.uses, {
+          Feature.customPreset: [start],
+        });
+      });
+
+      test('records nothing for a feature that counts no uses', () {
+        final unlimited = build({});
+        final owner = build(
+          {Feature.officialExam: const UsageLimitFeatureRule(3)},
+          owned: {Entitlement.premium},
+        );
+
+        expect(unlimited.use(Feature.officialExam).after, isNull);
+        expect(owner.use(Feature.officialExam), (
+          decision: const AllowedFeatureDecision(),
+          after: null,
+        ));
+      });
+
+      test('records nothing when the use is denied', () {
+        final access = build(
+          {Feature.officialExam: const UsageLimitFeatureRule(1)},
+          uses: {
+            Feature.officialExam: [start],
+          },
+        );
+
+        final (:decision, :after) = access.use(Feature.officialExam);
+
+        expect(decision, isA<DeniedFeatureDecision>());
+        expect(after, isNull);
+      });
     });
   });
-}
-
-final class _FakeEntitlements implements EntitlementRepository {
-  Set<Entitlement> owned = {};
-
-  @override
-  Future<Set<Entitlement>> current() async => owned;
-}
-
-final class _FakeUsage implements FeatureUsageRepository {
-  final Map<Feature, List<DateTime>> uses = {};
-
-  @override
-  Future<List<DateTime>> usesOf(Feature feature) async => [...?uses[feature]];
-
-  @override
-  Future<void> record(Feature feature, DateTime at) async {
-    (uses[feature] ??= []).add(at);
-  }
 }

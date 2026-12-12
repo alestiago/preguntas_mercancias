@@ -1,12 +1,12 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:purchase_repository/purchase_repository.dart';
+import 'package:entitlement_repository/entitlement_repository.dart';
 import 'package:quiz_entitlements/quiz_entitlements.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  group('SharedPreferencesPurchaseStorage', () {
+  group('SharedPreferencesEntitlementStorage', () {
     final purchase = Purchase(
       entitlement: Entitlement.premium,
       store: PurchaseStore.playStore,
@@ -19,16 +19,18 @@ void main() {
       discountPercent: 20,
     );
 
-    late SharedPreferencesPurchaseStorage storage;
+    late SharedPreferencesEntitlementStorage storage;
 
     setUp(() {
       SharedPreferences.setMockInitialValues({});
-      storage = SharedPreferencesPurchaseStorage(keyPrefix: 'app');
+      storage = SharedPreferencesEntitlementStorage(keyPrefix: 'app');
     });
 
     test('starts empty', () async {
       expect(await storage.loadPurchases(), isEmpty);
       expect(await storage.loadAffiliate(), isNull);
+      expect(await storage.loadFeatureUses(), isEmpty);
+      expect(await storage.loadOverride(), isNull);
     });
 
     test('keeps purchases', () async {
@@ -55,6 +57,31 @@ void main() {
       expect(await storage.loadAffiliate(), isNull);
     });
 
+    test('adds uses to those saved', () async {
+      final first = DateTime.utc(2026, 12, 12, 9);
+      final second = DateTime.utc(2026, 12, 13, 9);
+
+      await storage.recordFeatureUse(Feature.officialExam, first);
+      await storage.recordFeatureUse(Feature.officialExam, second);
+      await storage.recordFeatureUse(Feature.fullSearch, second);
+
+      expect(await storage.loadFeatureUses(), {
+        Feature.officialExam: [first, second],
+        Feature.fullSearch: [second],
+      });
+    });
+
+    test('keeps and removes the override', () async {
+      await storage.saveOverride({Entitlement.premium});
+      expect(await storage.loadOverride(), {Entitlement.premium});
+
+      await storage.saveOverride(const {});
+      expect(await storage.loadOverride(), isEmpty);
+
+      await storage.saveOverride(null);
+      expect(await storage.loadOverride(), isNull);
+    });
+
     // The saved format is stored user data: a failure here means an update
     // would lose what users bought.
     test('reads the format releases save', () async {
@@ -72,10 +99,31 @@ void main() {
           'name': 'Autoescuela Pepe',
           'discount_percent': 20,
         }),
+        'app.feature_uses': jsonEncode({
+          'official_exam': ['2026-12-12T09:00:00.000Z'],
+        }),
+        // Saved by SettingsRepository before the override moved here.
+        'app.developer_entitlement_override': ['premium'],
       });
 
       expect(await storage.loadPurchases(), [purchase]);
       expect(await storage.loadAffiliate(), affiliate);
+      expect(await storage.loadFeatureUses(), {
+        Feature.officialExam: [DateTime.utc(2026, 12, 12, 9)],
+      });
+      expect(await storage.loadOverride(), {Entitlement.premium});
+    });
+
+    test('saves uses in the format releases read', () async {
+      await storage.recordFeatureUse(
+        Feature.officialExam,
+        DateTime.utc(2026, 12, 12, 9),
+      );
+
+      final preferences = await SharedPreferences.getInstance();
+      expect(jsonDecode(preferences.getString('app.feature_uses')!), {
+        'official_exam': ['2026-12-12T09:00:00.000Z'],
+      });
     });
 
     test('leaves out what this version cannot read', () async {
@@ -96,20 +144,48 @@ void main() {
       ]);
     });
 
+    test('keeps the uses of features from a newer build', () async {
+      SharedPreferences.setMockInitialValues({
+        'app.feature_uses': jsonEncode({
+          'from_a_newer_build': ['2026-12-01T09:00:00.000Z'],
+          'official_exam': ['2026-12-01T09:00:00.000Z', 'not a date', 3],
+        }),
+        'app.developer_entitlement_override': ['from_a_newer_build'],
+      });
+
+      expect(await storage.loadFeatureUses(), {
+        Feature.officialExam: [DateTime.utc(2026, 12, 1, 9)],
+      });
+      expect(await storage.loadOverride(), isEmpty);
+
+      await storage.recordFeatureUse(
+        Feature.officialExam,
+        DateTime.utc(2026, 12, 12, 9),
+      );
+
+      final preferences = await SharedPreferences.getInstance();
+      expect(
+        (jsonDecode(preferences.getString('app.feature_uses')!) as Map).keys,
+        contains('from_a_newer_build'),
+      );
+    });
+
     test('reads nothing from a broken value', () async {
       SharedPreferences.setMockInitialValues({
         'app.purchases': '[{',
         'app.affiliate': 'null',
+        'app.feature_uses': '{',
       });
 
       expect(await storage.loadPurchases(), isEmpty);
       expect(await storage.loadAffiliate(), isNull);
+      expect(await storage.loadFeatureUses(), isEmpty);
     });
 
     test("keeps each app's purchases apart", () async {
       await storage.savePurchases([purchase]);
 
-      final other = SharedPreferencesPurchaseStorage(keyPrefix: 'other');
+      final other = SharedPreferencesEntitlementStorage(keyPrefix: 'other');
 
       expect(await other.loadPurchases(), isEmpty);
     });

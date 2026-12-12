@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ui_kit/ui_kit.dart';
 import 'package:exam_repository/exam_repository.dart';
+import 'package:quiz_entitlements/quiz_entitlements.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
@@ -19,6 +20,7 @@ void main() {
   late FakeExamRepository progressStore;
   late FakeStudyProgressRepository studyProgress;
   late FakeExamPresetRepository presetStore;
+  late FakeEntitlementRepository entitlements;
 
   setUp(() {
     progressStore = FakeExamRepository.closedAfterTest();
@@ -26,6 +28,7 @@ void main() {
     presetStore = FakeExamPresetRepository.closedAfterTest(
       defaultPresets: const [_quick, _long],
     );
+    entitlements = FakeEntitlementRepository.closedAfterTest();
   });
 
   Future<QuizAppRobot> pumpApp(WidgetTester tester) async {
@@ -34,6 +37,7 @@ void main() {
       examRepository: progressStore,
       studyProgressRepository: studyProgress,
       examPresetRepository: presetStore,
+      entitlementRepository: entitlements,
     );
     return QuizAppRobot(tester);
   }
@@ -83,6 +87,63 @@ void main() {
 
     expect(find.text('Pregunta 1 de 30'), findsOneWidget);
     expect(presetStore.lastUsedId, 'simulacro');
+  });
+
+  group('when the app gives three official exams for free', () {
+    FakeEntitlementRepository limited({
+      required int used,
+    }) => FakeEntitlementRepository.closedAfterTest(
+      policy: const FeaturePolicy(
+        free: {Feature.officialExam: UsageLimitFeatureRule(3)},
+        grants: {
+          Entitlement.premium: {Feature.officialExam: UnlimitedFeatureRule()},
+        },
+      ),
+      uses: {Feature.officialExam: List.filled(used, DateTime(2026, 12, 1))},
+    );
+
+    testWidgets('says how many are left, and starting one spends it', (
+      tester,
+    ) async {
+      entitlements = limited(used: 2);
+      final robot = await pumpApp(tester);
+
+      await robot.openSimulacroSetup();
+
+      expect(
+        find.text('30 preguntas · corrección al final\nTe queda 1 de 3 gratis'),
+        findsOneWidget,
+      );
+
+      await robot.startSimulacro();
+
+      expect(find.text('Pregunta 1 de 30'), findsOneWidget);
+      expect(entitlements.uses[Feature.officialExam], hasLength(3));
+    });
+
+    testWidgets('locks it once all are used, and a preset still starts', (
+      tester,
+    ) async {
+      entitlements = limited(used: 3);
+      final robot = await pumpApp(tester);
+
+      await robot.openSimulacroSetup();
+
+      expect(
+        find.text(
+          '30 preguntas · corrección al final\n'
+          'Ya has hecho tus exámenes oficiales gratis. Disponible con Premium.',
+        ),
+        findsOneWidget,
+      );
+      expect(isEnabled(tester, 'simulacro'), isFalse);
+      expect(isSelected(tester, 'quick'), isTrue);
+
+      await robot.startSimulacro();
+
+      expect(find.text('Pregunta 1 de 2'), findsOneWidget);
+      expect(entitlements.usedFeatures, isEmpty);
+    });
   });
 
   testWidgets('starts a preset and saves a copy of its settings', (

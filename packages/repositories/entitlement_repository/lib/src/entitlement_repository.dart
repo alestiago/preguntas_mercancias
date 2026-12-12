@@ -5,24 +5,46 @@ import 'purchase.dart';
 import 'purchase_offer.dart';
 import 'purchase_outcome.dart';
 
-/// What the user bought, what buying costs, and the affiliate code that
-/// attributes (and maybe discounts) a purchase (ADR 0011).
+/// What the user may use, what they bought, what buying costs, and the
+/// affiliate code that attributes (and maybe discounts) a purchase
+/// (ADR 0011, ADR 0012).
+///
+/// Features never ask whether the user is Premium: their BLoC follows
+/// [watchAccess] to show what is available, and calls [use] where a limited
+/// feature is used. The rules are the app's `FeaturePolicy`, given to the
+/// implementation, so the same calls give different answers in each app.
 ///
 /// The store and the purchase provider are the implementation's business:
 /// features never learn which one is behind it. Identity is the store account,
-/// so there is no sign-in.
-///
-/// As an [EntitlementRepository] it answers [current] offline, from a local
-/// copy of the purchases that every purchase, restore and sync updates.
+/// so there is no sign-in. Everything is answered offline, from a local copy
+/// of the purchases and the uses.
 ///
 /// Watch operations emit the current value on subscription, then each change.
 /// The component that creates the repository owns it and must call [close]
 /// after all consumers have stopped listening.
-abstract interface class PurchaseRepository implements EntitlementRepository {
-  /// The entitlements the user owns, from the local copy. Never waits for
-  /// the store.
-  @override
-  Future<Set<Entitlement>> current();
+abstract interface class EntitlementRepository {
+  /// What the user may use: the app's policy, the entitlements the app treats
+  /// the user as owning (their purchases, or in a debug build the developer
+  /// override) and their uses. A new value after each purchase, restore,
+  /// sync, use or override change.
+  Stream<FeatureAccess> watchAccess();
+
+  /// Decides whether the user may use [feature] now and, when the decision is
+  /// [AllowedFeatureDecision], records one use. Returns the decision from
+  /// before the use, so its `remaining` counts this one.
+  ///
+  /// Calls run one at a time, so two quick taps can't both take the last
+  /// use. Never throws: a use that can't be saved still counts until the app
+  /// closes.
+  Future<FeatureDecision> use(Feature feature);
+
+  /// The entitlements a developer chose to test the app with, or null to use
+  /// the purchases. Only debug builds apply it to [watchAccess].
+  Stream<Set<Entitlement>?> watchOverride();
+
+  /// Tests the app as if the user owned exactly [entitlements], or with their
+  /// purchases when null. Throws when it can't be saved.
+  Future<void> setOverride(Set<Entitlement>? entitlements);
 
   /// What the user bought, from the local copy first, then after each
   /// purchase, restore or sync that changes it.

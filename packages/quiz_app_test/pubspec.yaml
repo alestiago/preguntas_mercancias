@@ -22,8 +22,8 @@ dependencies:
     sdk: flutter
   flutter_test_kit:
     path: ../flutter_test_kit
-  purchase_repository:
-    path: ../repositories/purchase_repository
+  entitlement_repository:
+    path: ../repositories/entitlement_repository
   question_bank_repository:
     path: ../repositories/question_bank_repository
   quiz_app:

@@ -15,6 +15,8 @@ dependencies:
   bloc_concurrency: ^0.3.0
   dart_kit:
     path: ../dart_kit
+  entitlement_repository:
+    path: ../repositories/entitlement_repository
   equatable: ^3.0.0
   exam_preset_repository:
     path: ../repositories/exam_preset_repository

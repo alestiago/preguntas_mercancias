@@ -18,6 +18,7 @@ in the same change.
 | [0009](0009-paused-simulacros.md) | Accepted | A simulacro in progress is saved as it goes and can be continued; one per bank |
 | [0010](0010-glossary-terms.md) | Accepted | Glossary terms are authored apart from the questions and linked to them by the compiler |
 | [0011](0011-layers-and-repositories.md) | Accepted | Data clients, one repository per domain, BLoCs that compose them, pages that only talk to BLoCs |
+| [0012](0012-entitlement-repository.md) | Accepted | One repository for what the user may use; each app's limits are a `FeaturePolicy` in its configuration |
 
 ## Writing a new ADR
 

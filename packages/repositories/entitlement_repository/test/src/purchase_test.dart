@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:purchase_repository/purchase_repository.dart';
+import 'package:entitlement_repository/entitlement_repository.dart';
 
 void main() {
   // The ids are stored user data: a failure here means a rename lost data.

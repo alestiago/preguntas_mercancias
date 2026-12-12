@@ -139,4 +139,88 @@ void main() {
     expect(data.flagsCollection.isTextField, isTrue);
     semantics.dispose();
   });
+
+  testWidgets('writes its text with the spacing and leading of its hint', (
+    tester,
+  ) async {
+    await tester.pumpUiKit(
+      AppTextField(
+        hint: const Text('Palabras o código'),
+        controller: TextEditingController(text: 'metodología'),
+      ),
+    );
+    final hint = tester.renderedStyleOf('Palabras o código');
+    final field = tester.widget<EditableText>(find.byType(EditableText));
+
+    // Material's styles add a letter spacing and an even leading of their
+    // own; the field sets both, so its text and hint match.
+    for (final style in [hint, field.style]) {
+      expect(style.letterSpacing, 0);
+      expect(style.leadingDistribution, TextLeadingDistribution.even);
+      expect(style.fontSize, hint.fontSize);
+    }
+    // An empty line would put its baseline lower than the hint's.
+    expect(field.strutStyle.forceStrutHeight, isTrue);
+  });
+
+  group('still', () {
+    testWidgets('draws the field without one that can be edited', (
+      tester,
+    ) async {
+      await tester.pumpUiKit(
+        const Column(
+          children: [
+            AppTextField(hint: Text('Buscar'), leading: Icon(Icons.search)),
+            AppTextField.still(
+              hint: Text('Buscar'),
+              leading: Icon(Icons.search),
+            ),
+          ],
+        ),
+      );
+
+      expect(find.byType(EditableText), findsOneWidget);
+      final fields = find.byType(AppTextField);
+      expect(tester.getSize(fields.last), tester.getSize(fields.first));
+      final drawn = tester.widget<InputDecorator>(
+        find.descendant(of: fields.last, matching: find.byType(InputDecorator)),
+      );
+      final editable = tester.widget<InputDecorator>(
+        find.descendant(
+          of: fields.first,
+          matching: find.byType(InputDecorator),
+        ),
+      );
+      expect(drawn.decoration.fillColor, editable.decoration.fillColor);
+      expect(
+        drawn.decoration.contentPadding,
+        editable.decoration.contentPadding,
+      );
+    });
+
+    testWidgets('shows its text, and the outline of focus when focused', (
+      tester,
+    ) async {
+      await tester.pumpUiKit(
+        const AppTextField.still(
+          text: 'metodología',
+          focused: true,
+          hint: Text('Buscar'),
+        ),
+      );
+
+      expect(find.text('metodología'), findsOneWidget);
+      final decorator = tester.widget<InputDecorator>(
+        find.byType(InputDecorator),
+      );
+      expect(decorator.isFocused, isTrue);
+      expect(decorator.isEmpty, isFalse);
+      expect(
+        (decorator.decoration.focusedBorder! as OutlineInputBorder)
+            .borderSide
+            .color,
+        testTheme.colors.accent,
+      );
+    });
+  });
 }

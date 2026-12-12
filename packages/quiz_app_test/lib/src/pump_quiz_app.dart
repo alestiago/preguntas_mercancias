@@ -1,3 +1,4 @@
+import 'package:entitlement_repository/entitlement_repository.dart';
 import 'package:exam_preset_repository/exam_preset_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -28,6 +29,7 @@ extension PumpApp on WidgetTester {
     StudyProgressRepository? studyProgressRepository,
     ExamPresetRepository? examPresetRepository,
     SettingsRepository? settingsRepository,
+    EntitlementRepository? entitlementRepository,
     QuestionSearch? questionSearch,
     GlossarySearch? glossarySearch,
     QuizAppConfiguration? configuration,
@@ -44,6 +46,7 @@ extension PumpApp on WidgetTester {
           studyProgressRepository: studyProgressRepository,
           examPresetRepository: examPresetRepository,
           settingsRepository: settingsRepository,
+          entitlementRepository: entitlementRepository,
           questionSearch: questionSearch,
           glossarySearch: glossarySearch,
           loadQuestionCatalog: () async =>

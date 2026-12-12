@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:ui_kit/ui_kit.dart';
 
-/// The field of the question search, where the search is typed.
+/// The field of the question search, where the search is typed: an
+/// [AppTextField] with a magnifying glass, like the glossary's.
 ///
 /// It flies from home's [QuestionSearchBar] as the search opens, and back as
 /// it closes: both are one [Hero].
@@ -16,12 +17,12 @@ class QuestionSearchField extends StatelessWidget {
     this.onChanged,
   });
 
-  /// The key of the [TextField] inside, for tests.
+  /// The key of the [AppTextField] inside, for tests.
   final Key? fieldKey;
   final TextEditingController controller;
   final FocusNode focusNode;
 
-  /// Shown while the field is empty.
+  /// Shown while the field is empty, and read as its name.
   final String hint;
 
   /// After the text, usually a button that clears it. The still drawings of
@@ -33,20 +34,22 @@ class QuestionSearchField extends StatelessWidget {
   Widget build(BuildContext context) {
     return _QuestionSearchHero(
       // What the field shows when the flight starts or ends.
-      still: (context) => _StillField(
-        hint: hint,
+      still: (context) => AppTextField.still(
         text: controller.text,
         focused: focusNode.hasFocus,
+        hint: _Hint(hint),
+        leading: const Icon(Icons.search),
       ),
-      child: TextField(
+      child: AppTextField(
         key: fieldKey,
         controller: controller,
         focusNode: focusNode,
         autofocus: true,
         textInputAction: TextInputAction.search,
-        style: _textStyle(context),
-        strutStyle: _strutStyle(context),
-        decoration: _decoration(context, hint).copyWith(suffixIcon: trailing),
+        semanticLabel: hint,
+        hint: _Hint(hint),
+        leading: const Icon(Icons.search),
+        trailing: trailing,
         onChanged: onChanged,
       ),
     );
@@ -68,23 +71,32 @@ class QuestionSearchBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final borderRadius = BorderRadius.circular(AppLayout.controlRadius);
+    final style = AppTextFieldStyle.of(context);
 
     return _QuestionSearchHero(
-      still: (context) => _StillField(hint: hint),
+      still: (context) => AppTextField.still(
+        hint: _Hint(hint),
+        leading: const Icon(Icons.search),
+      ),
       child: MergeSemantics(
         child: Semantics(
           button: true,
           // The field fills itself, which would hide the ink under it, so the
           // ink's material fills it instead.
           child: Material(
-            color: UiKitTheme.of(context).colors.surface,
-            borderRadius: borderRadius,
+            color: style.backgroundColor,
+            borderRadius: style.borderRadius,
             clipBehavior: Clip.antiAlias,
             child: InkWell(
               onTap: onPressed,
-              borderRadius: borderRadius,
-              child: _StillField(hint: hint, filled: false),
+              borderRadius: style.borderRadius,
+              child: AppTextField.still(
+                hint: _Hint(hint),
+                leading: const Icon(Icons.search),
+                style: const AppTextFieldStyle(
+                  backgroundColor: Color(0x00000000),
+                ),
+              ),
             ),
           ),
         ),
@@ -93,66 +105,16 @@ class QuestionSearchBar extends StatelessWidget {
   }
 }
 
-/// The field drawn without a text field: home's bar, and both ends of the
-/// flight between it and the search.
-class _StillField extends StatelessWidget {
-  const _StillField({
-    required this.hint,
-    this.text = '',
-    this.focused = false,
-    this.filled = true,
-  });
+/// The hint on one line, so the field keeps its height on narrow screens.
+class _Hint extends StatelessWidget {
+  const _Hint(this.text);
 
-  final String hint;
   final String text;
-  final bool focused;
-  final bool filled;
 
   @override
   Widget build(BuildContext context) {
-    final style = _textStyle(context);
-    return InputDecorator(
-      decoration: _decoration(context, hint).copyWith(filled: filled),
-      isFocused: focused,
-      isEmpty: text.isEmpty,
-      baseStyle: style,
-      child: Text(
-        text,
-        style: style,
-        strutStyle: _strutStyle(context),
-        maxLines: 1,
-        softWrap: false,
-      ),
-    );
+    return Text(text, maxLines: 1, overflow: TextOverflow.ellipsis);
   }
-}
-
-/// The text style of the field and of its hint, with the leading split
-/// evenly, as Material gives the hint, so that capitals sit in the middle.
-TextStyle _textStyle(BuildContext context) {
-  return UiKitTheme.of(context).typography.body
-      .copyWith(leadingDistribution: TextLeadingDistribution.even);
-}
-
-/// Places the baseline of the field's text where its hint has it.
-///
-/// An empty line ignores an even leading and puts its baseline a pixel
-/// lower. The field aligns its hint with that baseline, so the hint would sit
-/// low; a forced strut gives empty and written lines the same baseline.
-StrutStyle _strutStyle(BuildContext context) {
-  return StrutStyle.fromTextStyle(_textStyle(context), forceStrutHeight: true);
-}
-
-InputDecoration _decoration(BuildContext context, String hint) {
-  return InputDecoration(
-    hintText: hint,
-    isDense: true,
-    prefixIcon: const Icon(Icons.search, size: 20),
-    contentPadding: const EdgeInsets.symmetric(
-      horizontal: AppSpacing.space12,
-      vertical: AppSpacing.space8 + 2,
-    ),
-  );
 }
 
 /// The [Hero] that both the bar and the field are.

@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
-import 'package:purchase_repository/purchase_repository.dart';
+import 'package:entitlement_repository/entitlement_repository.dart';
 
 import 'google_play_signature.dart';
 import 'store_connection.dart';

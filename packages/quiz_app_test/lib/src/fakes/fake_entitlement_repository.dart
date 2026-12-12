@@ -1,16 +1,22 @@
 import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:purchase_repository/purchase_repository.dart';
+import 'package:entitlement_repository/entitlement_repository.dart';
 import 'package:quiz_entitlements/quiz_entitlements.dart';
 
-/// A [PurchaseRepository] in memory, with the same contract: watches emit the
-/// current value first, then each change; [buy] and [applyAffiliateCode]
-/// never throw.
+/// An [EntitlementRepository] in memory, with the same contract: watches emit
+/// the current value first, then each change; [buy], [use] and
+/// [applyAffiliateCode] never throw.
 ///
-/// By default the store sells Premium at [premiumOffer] (9,99 €), the user
-/// owns nothing, every purchase completes and no affiliate code is known.
-class FakePurchaseRepository implements PurchaseRepository {
-  FakePurchaseRepository({
+/// By default everything is unlimited ([FeaturePolicy.unrestricted]), the
+/// store sells Premium at [premiumOffer] (9,99 €), the user owns nothing,
+/// every purchase completes and no affiliate code is known. Access is decided
+/// by the real [FeatureAccess], so a test can pass an app's [policy]. The
+/// developer override always applies, as in a debug build.
+class FakeEntitlementRepository implements EntitlementRepository {
+  FakeEntitlementRepository({
+    this.policy = FeaturePolicy.unrestricted,
+    Map<Feature, List<DateTime>> uses = const {},
+    Set<Entitlement>? entitlementOverride,
     List<Purchase> purchases = const [],
     Map<Entitlement, PurchaseOffer>? offers,
     this.discountedOffers = const {},
@@ -21,10 +27,15 @@ class FakePurchaseRepository implements PurchaseRepository {
     this.restorablePurchases,
   }) : offers = offers ?? {Entitlement.premium: premiumOffer},
        _purchases = WatchedValue(List.unmodifiable(purchases)),
-       _affiliate = WatchedValue(affiliate);
+       _affiliate = WatchedValue(affiliate),
+       _uses = WatchedValue(Map.unmodifiable(uses)),
+       _override = WatchedValue(entitlementOverride);
 
   /// A repository that is closed when the current test ends.
-  factory FakePurchaseRepository.closedAfterTest({
+  factory FakeEntitlementRepository.closedAfterTest({
+    FeaturePolicy policy = FeaturePolicy.unrestricted,
+    Map<Feature, List<DateTime>> uses = const {},
+    Set<Entitlement>? entitlementOverride,
     List<Purchase> purchases = const [],
     Map<Entitlement, PurchaseOffer>? offers,
     Map<String, PurchaseOffer> discountedOffers = const {},
@@ -34,7 +45,10 @@ class FakePurchaseRepository implements PurchaseRepository {
     bool storeAvailable = true,
     List<Purchase>? restorablePurchases,
   }) {
-    final repository = FakePurchaseRepository(
+    final repository = FakeEntitlementRepository(
+      policy: policy,
+      uses: uses,
+      entitlementOverride: entitlementOverride,
       purchases: purchases,
       offers: offers,
       discountedOffers: discountedOffers,
@@ -63,8 +77,23 @@ class FakePurchaseRepository implements PurchaseRepository {
   /// stay comparable.
   static final purchaseTime = DateTime(2026, 12, 3, 18, 42);
 
+  /// When every use happens, and the moment access is decided for: fixed,
+  /// so screenshots stay comparable.
+  static final useTime = DateTime(2026, 12, 3, 18, 42);
+
   final WatchedValue<List<Purchase>> _purchases;
   final WatchedValue<Affiliate?> _affiliate;
+  final WatchedValue<Map<Feature, List<DateTime>>> _uses;
+  final WatchedValue<Set<Entitlement>?> _override;
+
+  /// The app's rules.
+  final FeaturePolicy policy;
+
+  /// Every feature passed to [use], allowed or not, oldest first.
+  final List<Feature> usedFeatures = [];
+
+  /// When set, [setOverride] throws this error without storing.
+  Object? overrideWriteError;
 
   /// What the store sells, at the regular price.
   Map<Entitlement, PurchaseOffer> offers;
@@ -113,8 +142,48 @@ class FakePurchaseRepository implements PurchaseRepository {
   /// The affiliate whose code is applied, or null.
   Affiliate? get affiliate => _affiliate.value;
 
+  /// The uses recorded, by feature. Tests read it to assert what was saved.
+  Map<Feature, List<DateTime>> get uses => _uses.value;
+
+  /// The developer override, or null.
+  Set<Entitlement>? get entitlementOverride => _override.value;
+
   @override
-  Future<Set<Entitlement>> current() async => _owned();
+  Stream<FeatureAccess> watchAccess() => Rx.combineLatest3(
+    _purchases.watch(),
+    _uses.watch(),
+    _override.watch(),
+    (purchases, uses, entitlementOverride) => _access(
+      purchases: purchases,
+      uses: uses,
+      entitlementOverride: entitlementOverride,
+    ),
+  );
+
+  @override
+  Future<FeatureDecision> use(Feature feature) async {
+    usedFeatures.add(feature);
+    final (:decision, :after) = _access(
+      purchases: purchases,
+      uses: uses,
+      entitlementOverride: entitlementOverride,
+    ).use(feature);
+    if (after != null) {
+      _uses.value = after.uses;
+    }
+    return decision;
+  }
+
+  @override
+  Stream<Set<Entitlement>?> watchOverride() => _override.watch();
+
+  @override
+  Future<void> setOverride(Set<Entitlement>? entitlements) async {
+    if (overrideWriteError case final error?) {
+      throw error;
+    }
+    _override.value = entitlements;
+  }
 
   @override
   Stream<List<Purchase>> watchPurchases() => _purchases.watch();
@@ -209,8 +278,26 @@ class FakePurchaseRepository implements PurchaseRepository {
   @override
   Future<void> close() async {
     closeCallCount += 1;
-    await Future.wait([_purchases.close(), _affiliate.close()]);
+    await Future.wait([
+      _purchases.close(),
+      _affiliate.close(),
+      _uses.close(),
+      _override.close(),
+    ]);
   }
+
+  FeatureAccess _access({
+    required List<Purchase> purchases,
+    required Map<Feature, List<DateTime>> uses,
+    required Set<Entitlement>? entitlementOverride,
+  }) => FeatureAccess(
+    policy: policy,
+    owned:
+        entitlementOverride ??
+        {for (final purchase in purchases) purchase.entitlement},
+    uses: uses,
+    at: useTime,
+  );
 
   Set<Entitlement> _owned() => {
     for (final purchase in purchases) purchase.entitlement,

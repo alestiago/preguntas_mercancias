@@ -344,6 +344,22 @@
   "backToSearch": "Volver a la búsqueda",
   "officialExamName": "Examen oficial",
   "officialExamLocked": "Como en el examen. No se puede modificar.",
+  "officialExamFreeUsesLeft": "{remaining, plural, =1{Te queda 1 de {limit} gratis} other{Te quedan {remaining} de {limit} gratis}}",
+  "@officialExamFreeUsesLeft": {
+    "description": "Under the official exam in the simulacro setup, when the app limits how many a user without Premium can start.",
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "officialExamFreeUsesUsed": "Ya has hecho tus exámenes oficiales gratis. Disponible con Premium.",
+  "@officialExamFreeUsesUsed": {
+    "description": "Under the official exam in the simulacro setup, once a user without Premium has used every free one."
+  },
   "examQuestionCount": "{count, plural, =1{1 pregunta} other{{count} preguntas}}",
   "@examQuestionCount": {
     "placeholders": {

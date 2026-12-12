@@ -42,7 +42,7 @@ body:
         - label: packages/repositories/analytics_repository
         - label: packages/repositories/exam_preset_repository
         - label: packages/repositories/exam_repository
-        - label: packages/repositories/purchase_repository
+        - label: packages/repositories/entitlement_repository
         - label: packages/repositories/question_bank_repository
         - label: packages/repositories/search_repository
         - label: packages/repositories/settings_repository

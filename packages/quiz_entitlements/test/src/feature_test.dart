@@ -7,6 +7,7 @@ void main() {
     expect(
       {for (final feature in Feature.values) feature: feature.id},
       {
+        Feature.officialExam: 'official_exam',
         Feature.simulacro: 'simulacro',
         Feature.customPreset: 'custom_preset',
         Feature.fullSearch: 'full_search',

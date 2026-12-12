@@ -1,32 +1,54 @@
+import 'package:equatable/equatable.dart';
+
+import 'entitlement.dart';
 import 'feature.dart';
 import 'feature_decision.dart';
 import 'feature_policy.dart';
 import 'feature_rule.dart';
-import 'repositories.dart';
 
-/// Decides whether the user may use a feature.
+/// What the user may use at one moment: one app's [policy], what the user
+/// [owned], and when they used each feature.
 ///
-/// Features ask it instead of asking whether the user is Premium, so what is
-/// limited, and how, stays in each app's [FeaturePolicy].
-final class FeatureAccess {
+/// Features never ask whether the user is Premium. Their BLoC asks [decide],
+/// so what is limited, and how, stays in each app's [FeaturePolicy]. A value:
+/// the repository that keeps the purchases and the uses builds a new one when
+/// either changes, and records a use when one is allowed.
+final class FeatureAccess extends Equatable {
   FeatureAccess({
     required this.policy,
-    required EntitlementRepository entitlements,
-    required FeatureUsageRepository usage,
-    DateTime Function()? now,
-  }) : _entitlements = entitlements,
-       _usage = usage,
-       _now = now ?? DateTime.now;
+    required Set<Entitlement> owned,
+    required Map<Feature, List<DateTime>> uses,
+    required this.at,
+  }) : owned = Set.unmodifiable(owned),
+       uses = Map.unmodifiable({
+         for (final MapEntry(:key, :value) in uses.entries)
+           key: List<DateTime>.unmodifiable(value),
+       });
+
+  /// Everything unlimited and nothing used, for an app that sells nothing.
+  factory FeatureAccess.unrestricted(DateTime at) => FeatureAccess(
+    policy: FeaturePolicy.unrestricted,
+    owned: const {},
+    uses: const {},
+    at: at,
+  );
 
   final FeaturePolicy policy;
-  final EntitlementRepository _entitlements;
-  final FeatureUsageRepository _usage;
-  final DateTime Function() _now;
 
-  /// The decision for [feature] now, without spending a use. For counters,
-  /// badges and partial lists.
-  Future<FeatureDecision> check(Feature feature) async {
-    final owned = await _entitlements.current();
+  /// The entitlements the app treats the user as owning.
+  final Set<Entitlement> owned;
+
+  /// When the user used each feature, in any order. A feature never used is
+  /// missing.
+  final Map<Feature, List<DateTime>> uses;
+
+  /// The moment [decide] answers for: a use counts in a window that contains
+  /// it. A watched value can grow stale for rules with a window; deciding a
+  /// use always reads the time again.
+  final DateTime at;
+
+  /// Whether the user may use [feature] now, and what would give them more.
+  FeatureDecision decide(Feature feature) {
     final rule = policy.ruleFor(feature, owned);
     final unlocks = policy.unlocksFor(feature, owned);
     return switch (rule) {
@@ -39,13 +61,13 @@ final class FeatureAccess {
         visibleCount,
         unlocks: unlocks,
       ),
-      UsageLimitFeatureRule(:final maxUses, :final window) => _checkUsage(
+      UsageLimitFeatureRule(:final maxUses, :final window) => _decideUsage(
         feature,
         maxUses,
         window,
         unlocks,
       ),
-      TrialPeriodFeatureRule(:final duration) => _checkTrial(
+      TrialPeriodFeatureRule(:final duration) => _decideTrial(
         feature,
         duration,
         unlocks,
@@ -53,28 +75,46 @@ final class FeatureAccess {
     };
   }
 
-  /// Like [check], and saves one use when the decision is
-  /// [AllowedFeatureDecision]. Call it where the use happens, such as when a
-  /// simulacro starts. The decision returned is the one from before the use.
-  Future<FeatureDecision> use(Feature feature) async {
-    final decision = await check(feature);
-    if (decision is AllowedFeatureDecision) {
-      await _usage.record(feature, _now());
+  /// Decides [feature] as [decide] does and, when the use is allowed and its
+  /// rule counts uses (a usage limit or a trial), gives the access after one
+  /// more use at [at] as [after], for the repository to save. Otherwise
+  /// [after] is null: nothing is recorded, so an unlimited feature keeps no
+  /// history.
+  ({FeatureDecision decision, FeatureAccess? after}) use(Feature feature) {
+    final decision = decide(feature);
+    final countsUses = switch (policy.ruleFor(feature, owned)) {
+      UsageLimitFeatureRule() || TrialPeriodFeatureRule() => true,
+      UnlimitedFeatureRule() ||
+      LockedFeatureRule() ||
+      PreviewFeatureRule() => false,
+    };
+    if (decision is! AllowedFeatureDecision || !countsUses) {
+      return (decision: decision, after: null);
     }
-    return decision;
+    return (
+      decision: decision,
+      after: FeatureAccess(
+        policy: policy,
+        owned: owned,
+        uses: {
+          ...uses,
+          feature: [...?uses[feature], at],
+        },
+        at: at,
+      ),
+    );
   }
 
-  Future<FeatureDecision> _checkUsage(
+  FeatureDecision _decideUsage(
     Feature feature,
     int maxUses,
     Duration? window,
     List<FeatureUnlock> unlocks,
-  ) async {
-    final now = _now();
-    final uses = await _usage.usesOf(feature);
+  ) {
+    final featureUses = uses[feature] ?? const [];
     final counted = window == null
-        ? uses.length
-        : uses.where((at) => now.difference(at) < window).length;
+        ? featureUses.length
+        : featureUses.where((used) => at.difference(used) < window).length;
     final remaining = maxUses - counted;
     if (remaining <= 0) {
       return DeniedFeatureDecision(
@@ -89,15 +129,15 @@ final class FeatureAccess {
     );
   }
 
-  Future<FeatureDecision> _checkTrial(
+  FeatureDecision _decideTrial(
     Feature feature,
     Duration duration,
     List<FeatureUnlock> unlocks,
-  ) async {
-    final uses = await _usage.usesOf(feature);
-    if (uses.isEmpty) return AllowedFeatureDecision(unlocks: unlocks);
-    final firstUse = uses.reduce((a, b) => a.isBefore(b) ? a : b);
-    if (_now().isBefore(firstUse.add(duration))) {
+  ) {
+    final featureUses = uses[feature] ?? const [];
+    if (featureUses.isEmpty) return AllowedFeatureDecision(unlocks: unlocks);
+    final firstUse = featureUses.reduce((a, b) => a.isBefore(b) ? a : b);
+    if (at.isBefore(firstUse.add(duration))) {
       return AllowedFeatureDecision(unlocks: unlocks);
     }
     return DeniedFeatureDecision(
@@ -105,4 +145,7 @@ final class FeatureAccess {
       unlocks: unlocks,
     );
   }
+
+  @override
+  List<Object?> get props => [policy, owned, uses, at];
 }

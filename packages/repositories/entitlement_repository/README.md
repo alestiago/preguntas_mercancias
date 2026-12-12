@@ -1,22 +1,28 @@
-# purchase_repository
+# entitlement_repository
 
-What the user bought, what buying Premium costs, and the affiliate codes (a
-driving school's, say) that attribute a purchase and may discount it. The
-repository layer of
-[ADR 0011](../../../docs/decisions/0011-layers-and-repositories.md).
+What the user may use under the app's rules, what they bought, what buying
+Premium costs, and the affiliate codes (a driving school's, say) that
+attribute a purchase and may discount it. The repository layer of
+[ADR 0011](../../../docs/decisions/0011-layers-and-repositories.md); why access
+and purchases are one repository is
+[ADR 0012](../../../docs/decisions/0012-entitlement-repository.md).
 
-`StorePurchaseRepository` implements it over two data clients (ADR 0011):
+`StoreEntitlementRepository` implements it over two data clients (ADR 0011):
 a `PurchaseClient`, the device's store (`InAppPurchaseClient` in
 [`in_app_purchase_client`](../../in_app_purchase_client/) for the App Store
-and the Play Store), and a `PurchaseStorage`, the local copy
-(`SharedPreferencesPurchaseStorage`). No app uses it yet (plan C01, step 3).
-Tests and Widgetbook use `FakePurchaseRepository` from `quiz_app_test`.
+and the Play Store), and a `EntitlementStorage`, the local copy
+(`SharedPreferencesEntitlementStorage`). Every app has one, made by
+`AppDependencies` with the app's `QuizAppConfiguration.featurePolicy`. No app
+passes a client yet, so nothing is for sale (plan C01, step 3). Tests and
+Widgetbook use `FakeEntitlementRepository` from `quiz_app_test`.
 
 ## The contract
 
 | Member | What it answers |
 | --- | --- |
-| `current()` | The owned entitlements, offline, from a local copy. It makes the repository an `EntitlementRepository` for `FeatureAccess`. |
+| `watchAccess()` | A `FeatureAccess`: the app's policy, what the user owns (or the developer override, in debug builds) and their uses. BLoCs ask it `decide(feature)` to show what is available. |
+| `use(feature)` | Decides and, when allowed under a rule that counts uses, records one use. One call at a time; never throws. |
+| `watchOverride()`, `setOverride(entitlements)` | The entitlements a developer chose in Ajustes to test with. Only `allowsOverride` (debug builds) applies them. |
 | `watchPurchases()` | What the user bought: entitlement, store, date, order number. For the Premium status in Ajustes and the receipt. |
 | `offerFor(entitlement)` | What buying costs now, as the store formats it, with the applied code's discount. Null when this store doesn't sell it; throws `PurchaseStoreUnavailableException` when the store can't be reached. |
 | `buy(offer)` | Opens the store's payment sheet. Ends in a `PurchaseOutcome`: completed, cancelled, pending (paid later) or failed with a reason. |
@@ -35,11 +41,13 @@ Tests and Widgetbook use `FakePurchaseRepository` from `quiz_app_test`.
 - `PurchaseStore.id`, `Entitlement.id` and affiliate codes are stored user
   data.
 
-## `StorePurchaseRepository`
+## `StoreEntitlementRepository`
 
 ```dart
-final repository = StorePurchaseRepository(
-  storage: SharedPreferencesPurchaseStorage(keyPrefix: 'preguntas_mercancias'),
+final repository = StoreEntitlementRepository(
+  policy: configuration.featurePolicy,
+  allowsOverride: kDebugMode,
+  storage: SharedPreferencesEntitlementStorage(keyPrefix: 'preguntas_mercancias'),
   loadAffiliates: () async => const [
     Affiliate(code: 'PEPE20', name: 'Autoescuela Pepe', discountPercent: 20),
   ],
@@ -73,6 +81,12 @@ final repository = StorePurchaseRepository(
   in Apple's own sheet (plan §5, Appendix A). `offerFor` gives the regular
   price, with the applied affiliate for attribution.
 
-The local copy is JSON under `<keyPrefix>.purchases` and
-`<keyPrefix>.affiliate`. Its field names and ids are stored user data:
-`shared_preferences_purchase_storage_test.dart` pins them.
+- **Uses.** `use` counts a use at once and saves it after; one that can't be
+  saved still counts until the app closes. A copy that can't be read counts
+  from nothing, so a broken copy never locks a feature.
+
+The local copy is JSON under `<keyPrefix>.purchases`, `<keyPrefix>.affiliate`
+and `<keyPrefix>.feature_uses` (feature id to UTC dates), and the override is
+a string list under `<keyPrefix>.developer_entitlement_override`, the key
+`SettingsRepository` used before. Its field names and ids are stored user data:
+`shared_preferences_entitlement_storage_test.dart` pins them.

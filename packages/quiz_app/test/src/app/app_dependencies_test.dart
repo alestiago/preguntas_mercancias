@@ -45,6 +45,7 @@ void main() {
       examRepository: progressStore,
       examPresetRepository: presetRepository,
       settingsRepository: FakeSettingsRepository.closedAfterTest(),
+      entitlementRepository: FakeEntitlementRepository.closedAfterTest(),
       searchRepository: testSearchRepository(),
       questionBank: testQuestionBank(),
       closeDatabase: () async {
@@ -70,6 +71,7 @@ void main() {
       examRepository: FakeExamRepository.closedAfterTest(),
       examPresetRepository: FakeExamPresetRepository.closedAfterTest(),
       settingsRepository: FakeSettingsRepository.closedAfterTest(),
+      entitlementRepository: FakeEntitlementRepository.closedAfterTest(),
       searchRepository: SearchRepository(
         questions: questionSearch,
         glossary: glossarySearch,

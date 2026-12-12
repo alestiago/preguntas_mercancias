@@ -1,9 +1,9 @@
 # in_app_purchase_client
 
-The `PurchaseClient` of [`purchase_repository`](../repositories/purchase_repository/)
+The `PurchaseClient` of [`entitlement_repository`](../repositories/entitlement_repository/)
 for the App Store and the Play Store, through Flutter's
 [`in_app_purchase`](https://pub.dev/packages/in_app_purchase): a data client
-(ADR 0011). Only apps depend on it; features receive a `PurchaseRepository`
+(ADR 0011). Only apps depend on it; features receive a `EntitlementRepository`
 and never import a store plugin. The store setup (products, testers, sandbox)
 is in Appendix A of [the purchases plan](../../plans/PURCHASES_PLAN.md).
 

@@ -17,9 +17,9 @@ workspace:
   - packages/quiz_database
   - packages/quiz_search
   - packages/repositories/analytics_repository
+  - packages/repositories/entitlement_repository
   - packages/repositories/exam_preset_repository
   - packages/repositories/exam_repository
-  - packages/repositories/purchase_repository
   - packages/repositories/question_bank_repository
   - packages/repositories/search_repository
   - packages/repositories/settings_repository

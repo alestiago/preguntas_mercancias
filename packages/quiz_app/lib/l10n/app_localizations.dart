@@ -842,6 +842,18 @@ abstract class AppLocalizations {
   /// **'Como en el examen. No se puede modificar.'**
   String get officialExamLocked;
 
+  /// Under the official exam in the simulacro setup, when the app limits how many a user without Premium can start.
+  ///
+  /// In es, this message translates to:
+  /// **'{remaining, plural, =1{Te queda 1 de {limit} gratis} other{Te quedan {remaining} de {limit} gratis}}'**
+  String officialExamFreeUsesLeft(int remaining, int limit);
+
+  /// Under the official exam in the simulacro setup, once a user without Premium has used every free one.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya has hecho tus exámenes oficiales gratis. Disponible con Premium.'**
+  String get officialExamFreeUsesUsed;
+
   /// No description provided for @examQuestionCount.
   ///
   /// In es, this message translates to:

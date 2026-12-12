@@ -3,7 +3,7 @@ import 'package:in_app_purchase_android/in_app_purchase_android.dart'
     hide kIAPSource;
 import 'package:in_app_purchase_storekit/in_app_purchase_storekit.dart';
 import 'package:in_app_purchase_storekit/store_kit_2_wrappers.dart';
-import 'package:purchase_repository/purchase_repository.dart';
+import 'package:entitlement_repository/entitlement_repository.dart';
 
 import 'google_play_signature.dart';
 

@@ -1,5 +1,4 @@
 import 'package:dart_kit/dart_kit.dart';
-import 'package:quiz_entitlements/quiz_entitlements.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'settings_repository.dart';
@@ -20,7 +19,6 @@ final class SharedPreferencesSettingsRepository implements SettingsRepository {
     WriteSharedPreferencesBool? writeBool,
   }) : _answerShuffleEnabledKey = '$keyPrefix.answer_shuffle_enabled',
        _onboardingCompletedKey = '$keyPrefix.onboarding_completed',
-       _entitlementOverrideKey = '$keyPrefix.developer_entitlement_override',
        _loadPreferences = loadPreferences ?? SharedPreferences.getInstance,
        _writeBool = writeBool ?? _setBool;
 
@@ -28,8 +26,6 @@ final class SharedPreferencesSettingsRepository implements SettingsRepository {
   final String _answerShuffleEnabledKey;
   final String _onboardingCompletedKey;
 
-  /// The ids of the overriding entitlements, or absent for none.
-  final String _entitlementOverrideKey;
   final LoadSharedPreferences _loadPreferences;
   final WriteSharedPreferencesBool _writeBool;
   Future<SharedPreferences>? _preferencesFuture;
@@ -37,10 +33,6 @@ final class SharedPreferencesSettingsRepository implements SettingsRepository {
   /// Read from the preferences on first use, then kept up to date by
   /// [setAnswerShuffleEnabled].
   Future<WatchedValue<bool>>? _answerShuffleEnabledFuture;
-
-  /// Read from the preferences on first use, then kept up to date by
-  /// [setEntitlementOverride].
-  Future<WatchedValue<Set<Entitlement>?>>? _entitlementOverrideFuture;
 
   @override
   Stream<bool> watchAnswerShuffleEnabled() {
@@ -83,34 +75,8 @@ final class SharedPreferencesSettingsRepository implements SettingsRepository {
   }
 
   @override
-  Stream<Set<Entitlement>?> watchEntitlementOverride() {
-    return Stream.fromFuture(_entitlementOverride)
-        .asyncExpand((entitlementOverride) => entitlementOverride.watch());
-  }
-
-  @override
-  Future<void> setEntitlementOverride(Set<Entitlement>? entitlements) async {
-    final preferences = await _preferences;
-    final didWrite = entitlements == null
-        ? await preferences.remove(_entitlementOverrideKey)
-        : await preferences.setStringList(_entitlementOverrideKey, [
-            for (final entitlement in entitlements) entitlement.id,
-          ]);
-    if (!didWrite) {
-      throw StateError('Could not persist the entitlement override.');
-    }
-
-    (await _entitlementOverride).value = entitlements == null
-        ? null
-        : Set.unmodifiable(entitlements);
-  }
-
-  @override
   Future<void> close() async {
-    await Future.wait([
-      _closeWatched(_answerShuffleEnabledFuture),
-      _closeWatched(_entitlementOverrideFuture),
-    ]);
+    await _closeWatched(_answerShuffleEnabledFuture);
   }
 
   static Future<void> _closeWatched<T>(Future<WatchedValue<T>>? loading) async {
@@ -136,22 +102,6 @@ final class SharedPreferencesSettingsRepository implements SettingsRepository {
       (preferences) =>
           WatchedValue(preferences.getBool(_answerShuffleEnabledKey) ?? true),
     );
-  }
-
-  Future<WatchedValue<Set<Entitlement>?>> get _entitlementOverride {
-    return _entitlementOverrideFuture ??= _preferences.then((preferences) {
-      final ids = preferences.getStringList(_entitlementOverrideKey);
-      if (ids == null) {
-        return WatchedValue<Set<Entitlement>?>(null);
-      }
-      // An id this version doesn't know, from a newer build, is left out.
-      return WatchedValue<Set<Entitlement>?>(
-        Set.unmodifiable({
-          for (final entitlement in Entitlement.values)
-            if (ids.contains(entitlement.id)) entitlement,
-        }),
-      );
-    });
   }
 
   static Future<bool> _setBool(

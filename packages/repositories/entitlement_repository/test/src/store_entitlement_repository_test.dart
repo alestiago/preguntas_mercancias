@@ -1,20 +1,28 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:purchase_repository/purchase_repository.dart';
+import 'package:entitlement_repository/entitlement_repository.dart';
 import 'package:quiz_entitlements/quiz_entitlements.dart';
 
 void main() {
-  group('StorePurchaseRepository', () {
+  group('StoreEntitlementRepository', () {
     late List<String> events;
     late _FakePurchaseClient client;
-    late _MemoryPurchaseStorage storage;
+    late _MemoryEntitlementStorage storage;
     late List<Affiliate> affiliates;
     late Object? affiliatesError;
+    final now = DateTime.utc(2026, 12, 12, 10);
 
-    StorePurchaseRepository createRepository({bool withClient = true}) {
-      final repository = StorePurchaseRepository(
+    StoreEntitlementRepository createRepository({
+      bool withClient = true,
+      FeaturePolicy policy = FeaturePolicy.unrestricted,
+      bool allowsOverride = false,
+    }) {
+      final repository = StoreEntitlementRepository(
         storage: storage,
+        policy: policy,
+        allowsOverride: allowsOverride,
+        now: () => now,
         loadAffiliates: () async {
           if (affiliatesError case final error?) {
             throw error;
@@ -30,7 +38,7 @@ void main() {
     setUp(() {
       events = [];
       client = _FakePurchaseClient(events);
-      storage = _MemoryPurchaseStorage(events);
+      storage = _MemoryEntitlementStorage(events);
       affiliates = [pepe];
       affiliatesError = null;
     });
@@ -41,7 +49,7 @@ void main() {
         client.ownedGate = Completer();
         final repository = createRepository();
 
-        expect(await repository.current(), {Entitlement.premium});
+        expect(await ownedBy(repository), {Entitlement.premium});
         expect(await repository.watchPurchases().first, [playPurchase]);
       });
 
@@ -50,7 +58,200 @@ void main() {
         client.ownedGate = Completer();
         final repository = createRepository();
 
-        expect(await repository.current(), isEmpty);
+        expect(await ownedBy(repository), isEmpty);
+      });
+    });
+
+    group('access', () {
+      const officialExamLimit = FeaturePolicy(
+        free: {Feature.officialExam: UsageLimitFeatureRule(3)},
+        grants: {
+          Entitlement.premium: {Feature.officialExam: UnlimitedFeatureRule()},
+        },
+      );
+      const premiumUnlock = [
+        FeatureUnlock(
+          entitlement: Entitlement.premium,
+          rule: UnlimitedFeatureRule(),
+        ),
+      ];
+
+      setUp(() => client.ownedGate = Completer());
+
+      test("follows the app's policy", () async {
+        final repository = createRepository(policy: officialExamLimit);
+
+        final access = await repository.watchAccess().first;
+
+        expect(access.policy, officialExamLimit);
+        expect(
+          access.decide(Feature.officialExam),
+          const AllowedFeatureDecision(
+            remaining: 3,
+            limit: 3,
+            unlocks: premiumUnlock,
+          ),
+        );
+      });
+
+      test('allows everything without a policy, and records nothing', () async {
+        final repository = createRepository();
+
+        expect(
+          await repository.use(Feature.officialExam),
+          const AllowedFeatureDecision(),
+        );
+        expect(storage.featureUses, isEmpty);
+      });
+
+      test('use counts down, saves each use, then denies', () async {
+        final repository = createRepository(policy: officialExamLimit);
+
+        final decisions = [
+          for (var i = 0; i < 4; i++)
+            await repository.use(Feature.officialExam),
+        ];
+
+        expect(decisions.map((decision) => decision.runtimeType), [
+          AllowedFeatureDecision,
+          AllowedFeatureDecision,
+          AllowedFeatureDecision,
+          DeniedFeatureDecision,
+        ]);
+        expect(
+          [
+            for (final decision in decisions.take(3))
+              (decision as AllowedFeatureDecision).remaining,
+          ],
+          [3, 2, 1],
+        );
+        expect(storage.featureUses[Feature.officialExam], [now, now, now]);
+      });
+
+      test('two uses at once take the last one once', () async {
+        storage.featureUses = {
+          Feature.officialExam: [now, now],
+        };
+        final repository = createRepository(policy: officialExamLimit);
+
+        final decisions = await Future.wait([
+          repository.use(Feature.officialExam),
+          repository.use(Feature.officialExam),
+        ]);
+
+        expect(decisions[0], isA<AllowedFeatureDecision>());
+        expect(decisions[1], isA<DeniedFeatureDecision>());
+        expect(storage.featureUses[Feature.officialExam], hasLength(3));
+      });
+
+      test('counts the uses saved before', () async {
+        storage.featureUses = {
+          Feature.officialExam: [now, now, now],
+        };
+        final repository = createRepository(policy: officialExamLimit);
+
+        expect(
+          await repository.use(Feature.officialExam),
+          const DeniedFeatureDecision(
+            FeatureDenialReason.usageLimitReached,
+            unlocks: premiumUnlock,
+          ),
+        );
+        expect(storage.featureUses[Feature.officialExam], hasLength(3));
+      });
+
+      test('tells watchers about a use', () async {
+        final repository = createRepository(policy: officialExamLimit);
+        final remaining = repository
+            .watchAccess()
+            .map(
+              (access) => (access.decide(
+                Feature.officialExam,
+              ) as AllowedFeatureDecision).remaining,
+            )
+            .take(2)
+            .toList();
+        await pumpEventQueue();
+
+        await repository.use(Feature.officialExam);
+
+        expect(await remaining, [3, 2]);
+      });
+
+      test('a use that cannot be saved still counts', () async {
+        final repository = createRepository(policy: officialExamLimit);
+        storage.saveError = StateError('full');
+
+        await repository.use(Feature.officialExam);
+
+        expect(
+          (await repository.watchAccess().first).decide(Feature.officialExam),
+          isA<AllowedFeatureDecision>().having(
+            (decision) => decision.remaining,
+            'remaining',
+            2,
+          ),
+        );
+      });
+
+      test('an owner uses it freely and nothing is recorded', () async {
+        storage.purchases = [playPurchase];
+        final repository = createRepository(policy: officialExamLimit);
+
+        expect(
+          await repository.use(Feature.officialExam),
+          const AllowedFeatureDecision(),
+        );
+        expect(storage.featureUses, isEmpty);
+      });
+
+      test('counts from nothing when the copy cannot be read', () async {
+        storage.loadError = StateError('broken');
+        final repository = createRepository(policy: officialExamLimit);
+
+        expect(
+          await repository.use(Feature.officialExam),
+          isA<AllowedFeatureDecision>(),
+        );
+      });
+    });
+
+    group('developer override', () {
+      setUp(() => client.ownedGate = Completer());
+
+      test('replaces the purchases when allowed', () async {
+        storage.purchases = [playPurchase];
+        final repository = createRepository(allowsOverride: true);
+
+        await repository.setOverride(const {});
+
+        expect(await ownedBy(repository), isEmpty);
+        expect(await repository.watchOverride().first, isEmpty);
+        expect(storage.entitlementOverride, isEmpty);
+
+        await repository.setOverride(null);
+
+        expect(await ownedBy(repository), {Entitlement.premium});
+        expect(storage.entitlementOverride, isNull);
+      });
+
+      test('is kept but ignored when not allowed', () async {
+        storage.entitlementOverride = {Entitlement.premium};
+        final repository = createRepository();
+
+        expect(await repository.watchOverride().first, {Entitlement.premium});
+        expect(await ownedBy(repository), isEmpty);
+      });
+
+      test('a failed save throws and changes nothing', () async {
+        final repository = createRepository(allowsOverride: true);
+        storage.saveError = StateError('full');
+
+        await expectLater(
+          repository.setOverride({Entitlement.premium}),
+          throwsStateError,
+        );
+        expect(await repository.watchOverride().first, isNull);
       });
     });
 
@@ -71,7 +272,7 @@ void main() {
         final repository = createRepository();
         await pumpEventQueue();
 
-        expect(await repository.current(), {Entitlement.premium});
+        expect(await ownedBy(repository), {Entitlement.premium});
         expect(storage.purchases, [playPurchase]);
         expect(events, ['save', 'finish premium']);
       });
@@ -82,7 +283,7 @@ void main() {
         final repository = createRepository();
         await pumpEventQueue();
 
-        expect(await repository.current(), {Entitlement.premium});
+        expect(await ownedBy(repository), {Entitlement.premium});
         expect(storage.purchases, [playPurchase]);
       });
 
@@ -97,7 +298,7 @@ void main() {
         client.ownedGate!.complete();
         await pumpEventQueue();
 
-        expect(await repository.current(), {Entitlement.premium});
+        expect(await ownedBy(repository), {Entitlement.premium});
       });
     });
 
@@ -150,7 +351,7 @@ void main() {
     });
 
     group('buy', () {
-      late StorePurchaseRepository repository;
+      late StoreEntitlementRepository repository;
       late PurchaseOffer offer;
 
       setUp(() async {
@@ -168,7 +369,7 @@ void main() {
         expect(outcome, CompletedPurchaseOutcome(playPurchase));
         expect(storage.purchases, [playPurchase]);
         expect(events, ['buy premium', 'save', 'finish premium']);
-        expect(await repository.current(), {Entitlement.premium});
+        expect(await ownedBy(repository), {Entitlement.premium});
       });
 
       test('tells watchers', () async {
@@ -190,7 +391,7 @@ void main() {
         final outcome = await repository.buy(offer);
 
         expect(outcome, CompletedPurchaseOutcome(playPurchase));
-        expect(await repository.current(), {Entitlement.premium});
+        expect(await ownedBy(repository), {Entitlement.premium});
         // Not finished, so the store delivers it again on the next launch.
         expect(events, ['buy premium', 'save']);
       });
@@ -218,12 +419,12 @@ void main() {
         );
 
         expect(await repository.buy(offer), const PendingPurchaseOutcome());
-        expect(await repository.current(), isEmpty);
+        expect(await ownedBy(repository), isEmpty);
 
         client.deliver(unfinishedPremium);
         await pumpEventQueue();
 
-        expect(await repository.current(), {Entitlement.premium});
+        expect(await ownedBy(repository), {Entitlement.premium});
         expect(events, contains('finish premium'));
       });
 
@@ -263,7 +464,7 @@ void main() {
           await repository.buy(offer),
           CompletedPurchaseOutcome(playPurchase),
         );
-        expect(await repository.current(), {Entitlement.premium});
+        expect(await ownedBy(repository), {Entitlement.premium});
       });
 
       test('never finishes nor delivers an unverified purchase', () async {
@@ -281,7 +482,7 @@ void main() {
           const FailedPurchaseOutcome(PurchaseFailureReason.unknown),
         );
         expect(events, ['buy premium']);
-        expect(await repository.current(), isEmpty);
+        expect(await ownedBy(repository), isEmpty);
       });
 
       test('answers a second call with the same outcome', () async {
@@ -315,7 +516,7 @@ void main() {
           client.deliver(unfinishedPremium);
           await pumpEventQueue();
 
-          expect(await repository.current(), {Entitlement.premium});
+          expect(await ownedBy(repository), {Entitlement.premium});
           expect(events, ['save', 'finish premium']);
         },
       );
@@ -336,7 +537,7 @@ void main() {
           );
           await pumpEventQueue();
 
-          expect(await repository.current(), isEmpty);
+          expect(await ownedBy(repository), isEmpty);
           expect(events, ['finish old_product']);
         },
       );
@@ -365,7 +566,7 @@ void main() {
             repository.restore(),
             throwsA(isA<PurchaseStoreUnavailableException>()),
           );
-          expect(await repository.current(), {Entitlement.premium});
+          expect(await ownedBy(repository), {Entitlement.premium});
         },
       );
 
@@ -441,7 +642,7 @@ void main() {
     });
 
     test('close ends a purchase still waiting for the store', () async {
-      final repository = StorePurchaseRepository(
+      final repository = StoreEntitlementRepository(
         storage: storage,
         loadAffiliates: () async => affiliates,
         client: client,
@@ -562,12 +763,14 @@ final class _FakePurchaseClient implements PurchaseClient {
   }
 }
 
-final class _MemoryPurchaseStorage implements PurchaseStorage {
-  _MemoryPurchaseStorage(this._events);
+final class _MemoryEntitlementStorage implements EntitlementStorage {
+  _MemoryEntitlementStorage(this._events);
 
   final List<String> _events;
   List<Purchase> purchases = [];
   Affiliate? affiliate;
+  Map<Feature, List<DateTime>> featureUses = {};
+  Set<Entitlement>? entitlementOverride;
   Object? loadError;
   Object? saveError;
 
@@ -592,6 +795,41 @@ final class _MemoryPurchaseStorage implements PurchaseStorage {
   Future<Affiliate?> loadAffiliate() async => affiliate;
 
   @override
+  Future<Map<Feature, List<DateTime>>> loadFeatureUses() async {
+    if (loadError case final error?) {
+      throw error;
+    }
+    return {
+      for (final MapEntry(:key, :value) in featureUses.entries) key: [...value],
+    };
+  }
+
+  @override
+  Future<void> recordFeatureUse(Feature feature, DateTime at) async {
+    _events.add('use ${feature.id}');
+    if (saveError case final error?) {
+      throw error;
+    }
+    (featureUses[feature] ??= []).add(at);
+  }
+
+  @override
+  Future<Set<Entitlement>?> loadOverride() async {
+    if (loadError case final error?) {
+      throw error;
+    }
+    return entitlementOverride;
+  }
+
+  @override
+  Future<void> saveOverride(Set<Entitlement>? entitlements) async {
+    if (saveError case final error?) {
+      throw error;
+    }
+    entitlementOverride = entitlements;
+  }
+
+  @override
   Future<void> saveAffiliate(Affiliate? affiliate) async {
     if (saveError case final error?) {
       throw error;
@@ -599,3 +837,7 @@ final class _MemoryPurchaseStorage implements PurchaseStorage {
     this.affiliate = affiliate;
   }
 }
+
+/// What [repository] treats the user as owning.
+Future<Set<Entitlement>> ownedBy(EntitlementRepository repository) async =>
+    (await repository.watchAccess().first).owned;
