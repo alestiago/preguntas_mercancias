@@ -6,5 +6,6 @@ library;
 export 'src/exam_draw_codes.dart';
 export 'src/exam_feedback_codes.dart';
 export 'src/exam_scoring_columns.dart';
+export 'src/exam_term_definitions_codes.dart';
 export 'src/open_database_file.dart' show openDatabaseFile;
 export 'src/quiz_database.dart';

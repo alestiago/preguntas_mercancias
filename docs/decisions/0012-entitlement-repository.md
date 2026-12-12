@@ -60,6 +60,11 @@ a lifetime, then unlimited with Premium; the SCS app keeps everything free.
    official exam from the setup screen.** Resuming a paused one (ADR 0009)
    and retaking a finished one from its summary (the same questions again)
    are not uses.
+9. **A locked feature stays visible and opens `PremiumSheet`** (`premium/`).
+   Its `PremiumCubit` decides what the sheet says from the policy (the free
+   uses spent, what the entitlement gives more of) and from the store (the
+   price, the purchase), and the sheet closes once `watchAccess` allows the
+   feature, whatever unlocked it.
 
 ## Alternatives considered
 
@@ -81,7 +86,9 @@ a lifetime, then unlimited with Premium; the SCS app keeps everything free.
 ## Consequences
 
 - A new limit is a `FeaturePolicy` entry in an app, plus `use` where the use
-  happens and a `FeatureAvailability` in that screen's state.
+  happens, a `FeatureAvailability` in that screen's state, and
+  `PremiumSheet.show` where a locked one is tapped. A new `Feature` needs its
+  title and benefit texts in `PremiumSheetView`.
 - Until a store client is connected (plan C01), nothing is for sale: a
   mercancías user without the developer override can't go past three
   official exams. Connect purchases before releasing the limit.
@@ -89,7 +96,9 @@ a lifetime, then unlimited with Premium; the SCS app keeps everything free.
   (access, `use`, one at a time, the override),
   `shared_preferences_entitlement_storage_test.dart` (the stored format),
   `exam_setup_cubit_test.dart` and `exam_setup_page_test.dart` (the official
-  exam's free uses), and each app's configuration test (its policy).
+  exam's free uses, and the sheet it opens), `premium_cubit_test.dart` and
+  `premium_sheet_test.dart` (the sheet), and each app's configuration test
+  (its policy).
 
 ## Related code
 
@@ -99,5 +108,6 @@ a lifetime, then unlimited with Premium; the SCS app keeps everything free.
 - [`app_dependencies.dart`](../../packages/quiz_app/lib/src/app/app_dependencies.dart)
 - [`feature_availability.dart`](../../packages/quiz_app/lib/src/shared/feature_availability.dart)
 - [`exam_setup_cubit.dart`](../../packages/quiz_app/lib/src/exam_setup/cubit/exam_setup_cubit.dart)
+- [`premium_sheet.dart`](../../packages/quiz_app/lib/src/premium/premium_sheet.dart) and [`premium_cubit.dart`](../../packages/quiz_app/lib/src/premium/cubit/premium_cubit.dart)
 - [`entitlement_override_cubit.dart`](../../packages/quiz_app/lib/src/settings/cubit/entitlement_override_cubit.dart)
 - [`pm_feature_policy.dart`](../../apps/pm_app/lib/src/pm_feature_policy.dart)

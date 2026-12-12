@@ -30,6 +30,12 @@ class ExamResultSettingsPage extends StatelessWidget implements AppPage {
   @visibleForTesting
   static const feedbackKey = ValueKey('exam-result-settings-feedback');
 
+  /// Finds whether terms showed their definitions in tests.
+  @visibleForTesting
+  static const termDefinitionsKey = ValueKey(
+    'exam-result-settings-term-definitions',
+  );
+
   /// Finds which questions came out in tests.
   @visibleForTesting
   static const drawKey = ValueKey('exam-result-settings-draw');
@@ -56,12 +62,17 @@ class ExamResultSettingsPage extends StatelessWidget implements AppPage {
     super.key,
     required this.settings,
     required this.finishedAt,
+    this.hasGlossary = false,
   });
 
   final ExamResultSettings settings;
 
   /// When the simulacro finished: when [settings] were copied.
   final DateTime finishedAt;
+
+  /// Whether the bank has terms (ADR 0010). Only then do the settings say
+  /// whether their definitions showed.
+  final bool hasGlossary;
 
   @override
   AnalyticsScreen get screen => AnalyticsScreen.examResultSettings;
@@ -111,6 +122,32 @@ class ExamResultSettingsPage extends StatelessWidget implements AppPage {
                   ),
                 },
               ),
+              if (hasGlossary) ...[
+                sectionSpacing,
+                _Section(
+                  label: Text(l10n.examSettingsTermDefinitionsTitle),
+                  child: switch (settings.termDefinitions) {
+                    AvailableExamTermDefinitions() => _ReadOnlyValue(
+                      key: ExamResultSettingsPage.termDefinitionsKey,
+                      value: Text(l10n.examSettingsTermDefinitionsAvailable),
+                      descriptions: [
+                        Text(
+                          l10n.examResultSettingsTermDefinitionsAvailableDescription,
+                        ),
+                      ],
+                    ),
+                    HiddenExamTermDefinitions() => _ReadOnlyValue(
+                      key: ExamResultSettingsPage.termDefinitionsKey,
+                      value: Text(l10n.examSettingsTermDefinitionsHidden),
+                      descriptions: [
+                        Text(
+                          l10n.examResultSettingsTermDefinitionsHiddenDescription,
+                        ),
+                      ],
+                    ),
+                  },
+                ),
+              ],
               sectionSpacing,
               _Section(
                 label: Text(l10n.examSettingsDrawTitle),

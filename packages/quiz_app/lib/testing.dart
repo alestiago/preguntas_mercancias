@@ -15,6 +15,8 @@ export 'src/exam_presets/exam_presets_page.dart' show ExamPresetsPage;
 export 'src/exam_presets/widgets/exam_scoring_sheet.dart'
     show ExamScoringField, ExamScoringSheet;
 export 'src/exam_setup/exam_setup_page.dart' show ExamSetupPage;
+export 'src/feature_limits/view/feature_limits_view.dart'
+    show FeatureLimitsView;
 export 'src/glossary/cubit/glossary_terms_cubit.dart' show GlossaryTermsCubit;
 export 'src/glossary/view/glossary_view.dart' show GlossaryView;
 export 'src/glossary/widgets/glossary_letter_header.dart'
@@ -65,6 +67,7 @@ export 'src/practice/widgets/practice_session_footer.dart'
     show PracticeSessionFooter;
 export 'src/practice/widgets/question_navigation_drawer.dart'
     show QuestionNavigationDrawer;
+export 'src/premium/view/premium_sheet_view.dart' show PremiumSheetView;
 export 'src/search/view/question_search_view.dart' show QuestionSearchView;
 export 'src/search/widgets/question_search_result_tile.dart'
     show QuestionSearchResultTile;

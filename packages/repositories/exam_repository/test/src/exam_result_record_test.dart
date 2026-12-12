@@ -46,7 +46,8 @@ void main() {
     expect((counted.points, counted.maxPoints), (2.0, 10.0));
   });
 
-  test("the official exam's settings keep its scoring and draw", () {
+  test("the official exam's settings keep its scoring, draw and term "
+      'definitions', () {
     const exam = ExamSpecification(
       id: 'simulacro',
       questionCount: 30,
@@ -57,6 +58,7 @@ void main() {
 
     expect(settings.scoring, exam.scoring);
     expect(settings.draw, exam.draw);
+    expect(settings.termDefinitions, const HiddenExamTermDefinitions());
     expect(settings.isOfficialExam, isTrue);
   });
 }

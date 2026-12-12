@@ -65,6 +65,7 @@ final class ExamSetupCubit extends Cubit<AsyncState<ExamChoices>>
         final (list, access) = value;
         _officialExamAvailability = FeatureAvailability.of(
           access.decide(Feature.officialExam),
+          feature: Feature.officialExam,
         );
         emit(
           AsyncState.data(_choices(list.presets, lastUsedId: list.lastUsedId)),

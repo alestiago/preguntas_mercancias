@@ -12,8 +12,9 @@ See [README.md](README.md). Rules agents most often get wrong:
   `FeatureAccess.decide` (or `EntitlementRepository.use`) and acts on the
   decision. What is limited, and how, is each app's `FeaturePolicy`
   (ADR 0007).
-- **A new kind of limit is a new `FeatureRule` variant.** The sealed switch in
-  `FeatureAccess.decide` then shows where to handle it.
+- **A new kind of limit is a new `FeatureRule` variant.** The sealed switches in
+  `FeatureAccess.decide` and `FeatureAccess.usageOf` then show where to
+  handle it.
 - **`decide` never saves a use.** `EntitlementRepository.use` saves one only
   when allowed. Call it where the use happens (a simulacro starting, not
   resuming).

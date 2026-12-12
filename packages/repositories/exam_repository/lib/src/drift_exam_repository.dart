@@ -165,6 +165,7 @@ final class DriftExamRepository implements ExamRepository {
           unanswered: row.unansweredPoints,
         ),
         draw: examDrawFromCode(row.draw),
+        termDefinitions: examTermDefinitionsFromCode(row.termDefinitions),
       ),
       startedAt: row.startedAt,
       updatedAt: row.updatedAt,
@@ -301,6 +302,9 @@ ExamResultRecordsCompanion _examResultCompanionFor(
     incorrectPoints: Value(points.incorrect),
     unansweredPoints: Value(points.unanswered),
     draw: Value(examDrawCode(result.settings.draw)),
+    termDefinitions: Value(
+      examTermDefinitionsCode(result.settings.termDefinitions),
+    ),
   );
 }
 
@@ -334,6 +338,7 @@ ExamResultRecord _examResultFromRow(ExamResultRow row) {
         unanswered: row.unansweredPoints,
       ),
       draw: examDrawFromCode(row.draw),
+      termDefinitions: examTermDefinitionsFromCode(row.termDefinitions),
     ),
     startedAt: row.startedAt,
     finishedAt: row.finishedAt,
@@ -381,6 +386,9 @@ ExamAttemptRecordsCompanion _examAttemptCompanionFor(
     incorrectPoints: Value(points.incorrect),
     unansweredPoints: Value(points.unanswered),
     draw: Value(examDrawCode(attempt.settings.draw)),
+    termDefinitions: Value(
+      examTermDefinitionsCode(attempt.settings.termDefinitions),
+    ),
     startedAt: attempt.startedAt,
     updatedAt: attempt.updatedAt,
     elapsedMilliseconds: attempt.elapsedTime.inMilliseconds,

@@ -53,7 +53,7 @@ void main() {
     expect(list.lastUsedId, isNull);
   });
 
-  test('saves the scoring and draw of a preset', () async {
+  test('saves the scoring, draw and term definitions of a preset', () async {
     final penalized = custom.copyWith(
       scoring: const PointsExamScoring(
         correctPoints: 1,
@@ -61,15 +61,15 @@ void main() {
         unansweredPoints: -0.1,
       ),
       draw: const UnansweredFirstExamDraw(),
+      termDefinitions: const HiddenExamTermDefinitions(),
     );
 
     await repository.savePreset(penalized);
 
     expect(await presets(), [quick, long, penalized]);
-    expect(
-      (await repositoryOf('bank').loadPresets()).presets.last.draw,
-      const UnansweredFirstExamDraw(),
-    );
+    final reloaded = (await repositoryOf('bank').loadPresets()).presets.last;
+    expect(reloaded.draw, const UnansweredFirstExamDraw());
+    expect(reloaded.termDefinitions, const HiddenExamTermDefinitions());
   });
 
   test('adds new presets last and edits them in place', () async {

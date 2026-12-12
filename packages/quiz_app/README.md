@@ -33,6 +33,7 @@ question-asset ownership, generation, and the full quality gate.
 | `lib/src/exam_presets/` | Simulacro presets: the list in settings and the editor shared with the setup screen (size, feedback, which questions come out and the points of each answer) |
 | `lib/src/history/` | History in two tabs: saved simulacros (reopen a result, and read the settings it followed in `ExamResultSettingsPage`) and the bounded, incrementally expanded attempt history (one-question launch) |
 | `lib/src/search/` | Question search as you type (by code, prompt, answers or law), with a section filter; opens a result on its own, or starts a simulacro of every match. Backed by `QuestionSearch` from `quiz_search` |
+| `lib/src/premium/` | `PremiumSheet`: shown when the user tries a feature they have no more of; says why, what Premium gives and its price, and buys it (ADR 0012) |
 | `lib/src/settings/` | Answer-shuffle preference, simulacro presets entry and progress reset |
 | `lib/src/navigation/` | Central page-route construction |
 | `lib/l10n/` | Spanish ARB source and generated localization classes |

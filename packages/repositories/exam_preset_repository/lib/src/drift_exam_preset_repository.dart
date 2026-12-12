@@ -188,6 +188,7 @@ final class DriftExamPresetRepository implements ExamPresetRepository {
       incorrectPoints: Value(points.incorrect),
       unansweredPoints: Value(points.unanswered),
       draw: Value(examDrawCode(preset.draw)),
+      termDefinitions: Value(examTermDefinitionsCode(preset.termDefinitions)),
       position: position,
     );
   }
@@ -205,5 +206,6 @@ ExamPreset _presetFromRow(ExamPresetRow row) {
       unanswered: row.unansweredPoints,
     ),
     draw: examDrawFromCode(row.draw),
+    termDefinitions: examTermDefinitionsFromCode(row.termDefinitions),
   );
 }

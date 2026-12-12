@@ -9,3 +9,4 @@ export 'src/feature_access.dart';
 export 'src/feature_decision.dart';
 export 'src/feature_policy.dart';
 export 'src/feature_rule.dart';
+export 'src/feature_usage.dart';

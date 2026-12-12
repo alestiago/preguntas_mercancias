@@ -387,8 +387,10 @@ class _PracticeContentLayout extends StatelessWidget {
             selectedOption: state.selectedOption,
             onAnswer: onAnswer,
             showsResult: state.configuration.showsAnswerResults,
-            // Loaded with the catalog, before any practice opens.
-            glossary: context.read<GlossaryTermsCubit>().state,
+            // Loaded with the catalog, usually before any practice opens.
+            glossary: state.configuration.showsTermDefinitions
+                ? context.watch<GlossaryTermsCubit>().state
+                : Glossary.empty,
           ),
           if (question.reference case final reference?
               when state.showsCurrentAnswerResult) ...[

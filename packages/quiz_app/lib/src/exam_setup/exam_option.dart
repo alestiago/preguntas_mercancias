@@ -105,6 +105,7 @@ final class AllMatchesOption extends ExamOption {
     timeLimit: officialExam.timeLimit,
     scoring: officialExam.scoring,
     feedback: officialExam.feedback,
+    termDefinitions: officialExam.termDefinitions,
   );
 
   @override

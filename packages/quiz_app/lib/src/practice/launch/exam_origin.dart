@@ -33,6 +33,7 @@ final class ExamOrigin extends Equatable {
       searchText: searchText,
       scoring: exam.scoring,
       draw: exam.draw,
+      termDefinitions: exam.termDefinitions,
     );
   }
 

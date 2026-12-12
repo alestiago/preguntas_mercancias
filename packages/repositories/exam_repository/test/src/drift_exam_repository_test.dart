@@ -96,7 +96,7 @@ void main() {
         );
       });
 
-      test('saves the scoring and draw it follows', () async {
+      test('saves the scoring, draw and term definitions it follows', () async {
         final saved = attempt(
           settings: const ExamResultSettings(
             presetName: 'Fallos',
@@ -108,6 +108,7 @@ void main() {
               unansweredPoints: -0.25,
             ),
             draw: MistakesFirstExamDraw(),
+            termDefinitions: HiddenExamTermDefinitions(),
           ),
         );
 
@@ -305,13 +306,15 @@ void main() {
         expect(saved.settings.isOfficialExam, isFalse);
       });
 
-      test('keeps its scoring and draw, and scores with them', () async {
+      test('keeps its scoring, draw and term definitions, and scores with '
+          'them', () async {
         const settings = ExamResultSettings(
           presetName: 'Con penalización',
           questionCount: 3,
           feedback: EndOfExamFeedback(),
           scoring: PointsExamScoring(correctPoints: 1, incorrectPoints: -0.33),
           draw: UnansweredFirstExamDraw(),
+          termDefinitions: HiddenExamTermDefinitions(),
         );
         await repository.recordExamResult(
           result(settings: settings),

@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/settings/bloc/settings_bloc.dart';
@@ -107,6 +108,17 @@ void main() {
 
     expect(find.byType(OnboardingView), findsNothing);
     expect(settingsRepository.answerShuffleEnabled, isFalse);
+    // Settings stay scrolled to the replay entry, below the switch.
+    await tester.scrollUntilVisible(
+      find.byKey(SettingsPage.shuffleAnswersSwitchKey),
+      -200,
+      scrollable: find
+          .descendant(
+            of: find.byType(SettingsPage),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     expect(
       tester
           .widget<AppSwitch>(

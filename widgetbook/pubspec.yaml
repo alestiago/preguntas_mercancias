@@ -27,6 +27,8 @@ dependencies:
     path: ../packages/quiz_questions
   quiz_app:
     path: ../packages/quiz_app
+  quiz_entitlements:
+    path: ../packages/quiz_entitlements
   # Only for `package:quiz_app_test/fixtures.dart`, which has no test code.
   quiz_app_test:
     path: ../packages/quiz_app_test

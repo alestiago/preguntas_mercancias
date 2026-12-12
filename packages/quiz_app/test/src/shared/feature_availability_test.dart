@@ -13,7 +13,10 @@ void main() {
 
     test('an allowed action is available, with its counted uses', () {
       expect(
-        FeatureAvailability.of(const AllowedFeatureDecision()),
+        FeatureAvailability.of(
+          const AllowedFeatureDecision(),
+          feature: Feature.officialExam,
+        ),
         const FeatureAvailable(),
       );
       expect(
@@ -23,6 +26,7 @@ void main() {
             limit: 3,
             unlocks: premiumUnlock,
           ),
+          feature: Feature.officialExam,
         ),
         const FeatureAvailable(remaining: 2, limit: 3),
       );
@@ -35,8 +39,12 @@ void main() {
             FeatureDenialReason.usageLimitReached,
             unlocks: premiumUnlock,
           ),
+          feature: Feature.officialExam,
         ),
-        const FeatureLocked(offer: Entitlement.premium),
+        const FeatureLocked(
+          feature: Feature.officialExam,
+          offer: Entitlement.premium,
+        ),
       );
     });
 
@@ -44,6 +52,7 @@ void main() {
       expect(
         FeatureAvailability.of(
           const DeniedFeatureDecision(FeatureDenialReason.locked),
+          feature: Feature.officialExam,
         ),
         isNull,
       );
@@ -51,7 +60,10 @@ void main() {
 
     test('a partial decision is not for actions', () {
       expect(
-        () => FeatureAvailability.of(const PartialFeatureDecision(3)),
+        () => FeatureAvailability.of(
+          const PartialFeatureDecision(3),
+          feature: Feature.officialExam,
+        ),
         throwsArgumentError,
       );
     });

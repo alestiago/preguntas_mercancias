@@ -48,6 +48,22 @@ final examResultSettingsPageComponent = WidgetbookComponent(
           label: 'Search (empty for the whole bank)',
           initialValue: '',
         );
+        final hasGlossary = context.knobs.boolean(
+          label: 'Bank has a glossary',
+          initialValue: true,
+        );
+        final termDefinitions = context.knobs.object
+            .segmented<ExamTermDefinitions>(
+              label: 'Definitions of terms',
+              options: const [
+                AvailableExamTermDefinitions(),
+                HiddenExamTermDefinitions(),
+              ],
+              labelBuilder: (termDefinitions) => switch (termDefinitions) {
+                AvailableExamTermDefinitions() => 'available',
+                HiddenExamTermDefinitions() => 'hidden',
+              },
+            );
 
         return ExamResultSettingsPage(
           settings: ExamResultSettings(
@@ -57,8 +73,10 @@ final examResultSettingsPageComponent = WidgetbookComponent(
             searchText: searchText.trim().isEmpty ? null : searchText.trim(),
             scoring: examScoringKnobs(context),
             draw: draw,
+            termDefinitions: termDefinitions,
           ),
           finishedAt: _finishedAt,
+          hasGlossary: hasGlossary,
         );
       },
     ),
@@ -69,6 +87,7 @@ final examResultSettingsPageComponent = WidgetbookComponent(
           const ExamSpecification(id: 'official', questionCount: 30),
         ),
         finishedAt: _finishedAt,
+        hasGlossary: true,
       ),
     ),
   ],

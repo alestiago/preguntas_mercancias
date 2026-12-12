@@ -129,6 +129,7 @@ final class QuizAppRobot {
     String? name,
     int? questionCount,
     bool? immediateFeedback,
+    bool? termDefinitions,
   }) async {
     if (name != null) {
       final field = find.byKey(ExamPresetEditorPage.nameFieldKey);
@@ -141,22 +142,33 @@ final class QuizAppRobot {
       await tester.enterText(field, '$questionCount');
     }
     if (immediateFeedback != null) {
-      final feedbackSwitch = find.byKey(ExamPresetEditorPage.feedbackSwitchKey);
-      await _showAboveInEditor(feedbackSwitch);
-      final feedbackValue = tester
-          .widget<AppSwitch>(
-            find.descendant(
-              of: feedbackSwitch,
-              matching: find.byType(AppSwitch),
-            ),
-          )
-          .value;
-      if (feedbackValue != immediateFeedback) {
-        await _tap(feedbackSwitch);
-      }
+      await _setEditorSwitch(
+        ExamPresetEditorPage.feedbackSwitchKey,
+        immediateFeedback,
+      );
+    }
+    if (termDefinitions != null) {
+      await _setEditorSwitch(
+        ExamPresetEditorPage.termDefinitionsSwitchKey,
+        termDefinitions,
+      );
     }
     await tester.pumpAndSettle();
     await _tapInEditor(ExamPresetEditorPage.saveButtonKey);
+  }
+
+  /// Turns the switch of the editor's row [key] on or off.
+  Future<void> _setEditorSwitch(Key key, bool value) async {
+    final row = find.byKey(key);
+    await _showAboveInEditor(row);
+    final current = tester
+        .widget<AppSwitch>(
+          find.descendant(of: row, matching: find.byType(AppSwitch)),
+        )
+        .value;
+    if (current != value) {
+      await _tap(row);
+    }
   }
 
   /// In the open preset editor, chooses which questions come out, by the

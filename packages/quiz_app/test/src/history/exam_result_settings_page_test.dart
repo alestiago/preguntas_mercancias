@@ -11,9 +11,17 @@ import 'package:quiz_app/testing.dart';
 
 final _finishedAt = DateTime(2026, 12, 9, 18, 40);
 
-Future<void> _pump(WidgetTester tester, ExamResultSettings settings) {
+Future<void> _pump(
+  WidgetTester tester,
+  ExamResultSettings settings, {
+  bool hasGlossary = false,
+}) {
   return tester.pumpLocalizedPage(
-    ExamResultSettingsPage(settings: settings, finishedAt: _finishedAt),
+    ExamResultSettingsPage(
+      settings: settings,
+      finishedAt: _finishedAt,
+      hasGlossary: hasGlossary,
+    ),
   );
 }
 
@@ -128,6 +136,49 @@ void main() {
       find.text('Solo entre las preguntas de tu búsqueda «tacógrafo».'),
       findsOneWidget,
     );
+  });
+
+  group('definitions of terms', () {
+    testWidgets('say the official exam hid them, in the order of the editor', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        ExamResultSettings.officialExam(
+          const ExamSpecification(id: 'exam', questionCount: 30),
+        ),
+        hasGlossary: true,
+      );
+
+      expect(
+        _within(ExamResultSettingsPage.termDefinitionsKey, 'Sin definiciones'),
+        findsOneWidget,
+      );
+      final order = [
+        'Corrección',
+        'Glosario',
+        'Qué preguntas salen',
+      ].map((label) => tester.getTopLeft(find.text(label)).dy).toList();
+      expect(order, [...order]..sort());
+    });
+
+    testWidgets('say a preset showed them', (tester) async {
+      await _pump(tester, preset, hasGlossary: true);
+
+      expect(
+        _within(ExamResultSettingsPage.termDefinitionsKey, 'Con definiciones'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('are not mentioned in a bank without terms', (tester) async {
+      await _pump(tester, preset);
+
+      expect(
+        find.byKey(ExamResultSettingsPage.termDefinitionsKey),
+        findsNothing,
+      );
+    });
   });
 
   testWidgets('colors points that add green and points that take away red', (

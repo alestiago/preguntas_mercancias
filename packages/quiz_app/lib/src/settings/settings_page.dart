@@ -14,6 +14,7 @@ import 'package:study_progress_repository/study_progress_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
 import '../exam_presets/exam_presets_page.dart';
+import '../feature_limits/feature_limits_page.dart';
 import '../glossary/glossary_page.dart';
 import '../navigation/app_navigator.dart';
 import '../onboarding/onboarding_page.dart';
@@ -49,6 +50,10 @@ class SettingsPage extends StatelessWidget implements AppPage {
 
   /// Finds the developer option that changes the entitlements in tests.
   static const entitlementOverrideKey = ValueKey('entitlement-override');
+
+  /// Finds the developer option that opens the feature limits in tests.
+  @visibleForTesting
+  static const featureLimitsTileKey = ValueKey('feature-limits-tile');
 
   /// Finds the tile that opens the question credits in tests.
   static const questionCreditsTileKey = ValueKey('question-credits-tile');
@@ -322,6 +327,13 @@ class _DeveloperOptionsSection extends StatelessWidget {
           ),
         ),
         const _EntitlementOverrideRow(),
+        AppListRow(
+          key: SettingsPage.featureLimitsTileKey,
+          title: Text(l10n.featureLimits),
+          subtitle: Text(l10n.featureLimitsSubtitle),
+          onTap: () =>
+              AppNavigator.push<void>(context, const FeatureLimitsPage()),
+        ),
       ],
     );
   }

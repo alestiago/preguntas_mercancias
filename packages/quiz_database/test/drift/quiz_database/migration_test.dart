@@ -9,6 +9,7 @@ import 'generated/schema.dart';
 import 'generated/schema_v1.dart' as v1;
 import 'generated/schema_v2.dart' as v2;
 import 'generated/schema_v4.dart' as v4;
+import 'generated/schema_v5.dart' as v5;
 
 // Schema dumps live in drift_schemas/quiz_database/ and the helpers in
 // generated/ are built from them by tool/regen.sh. See ADR 0004.
@@ -323,5 +324,93 @@ void main() {
       const PointsExamScoring(),
     );
     expect(examDrawFromCode(attempt.draw), const BalancedBySectionExamDraw());
+  });
+
+  test('keeps presets, results and simulacros in progress when upgrading from '
+      'version 5, showing the definitions of terms', () async {
+    final startedAt = DateTime(2026, 12, 12, 18);
+    // Version 5 stores times as seconds since epoch.
+    int seconds(DateTime time) => time.millisecondsSinceEpoch ~/ 1000;
+    final schema = await verifier.schemaAt(5);
+    final oldDatabase = v5.DatabaseAtV5(schema.newConnection());
+    await oldDatabase
+        .into(oldDatabase.examPresetRecords)
+        .insert(
+          v5.ExamPresetRecordsCompanion.insert(
+            bankId: 'bank',
+            id: 'custom-1',
+            name: 'Mío',
+            questionCount: 20,
+            feedback: 'immediate',
+            draw: const Value('mistakesFirst'),
+            position: 0,
+          ),
+        );
+    await oldDatabase
+        .into(oldDatabase.examResultRecords)
+        .insert(
+          v5.ExamResultRecordsCompanion.insert(
+            id: const Value(1),
+            bankId: 'bank',
+            examId: 'simulacro',
+            startedAt: seconds(startedAt),
+            finishedAt: seconds(startedAt.add(const Duration(minutes: 5))),
+            elapsedMilliseconds: 5 * 60 * 1000,
+            correctCount: 1,
+            incorrectCount: 1,
+            unansweredCount: 0,
+            scoreRatio: 0.5,
+            requestedQuestionCount: 30,
+            feedback: 'endOfExam',
+          ),
+        );
+    await oldDatabase
+        .into(oldDatabase.examAttemptRecords)
+        .insert(
+          v5.ExamAttemptRecordsCompanion.insert(
+            id: const Value(2),
+            bankId: 'bank',
+            examId: 'simulacro',
+            requestedQuestionCount: 30,
+            feedback: 'endOfExam',
+            startedAt: seconds(startedAt),
+            updatedAt: seconds(startedAt),
+            elapsedMilliseconds: 0,
+            currentPosition: 0,
+          ),
+        );
+    await oldDatabase.close();
+
+    final database = QuizDatabase(schema.newConnection());
+    await verifier.migrateAndValidate(database, latestVersion);
+    addTearDown(database.close);
+
+    // Every simulacro showed the definitions before version 6, also the
+    // bank's exam: those in progress continue as they started (ADR 0009).
+    final preset = await database
+        .select(database.examPresetRecords)
+        .getSingle();
+    expect(preset.name, 'Mío');
+    expect(examDrawFromCode(preset.draw), const MistakesFirstExamDraw());
+    expect(
+      examTermDefinitionsFromCode(preset.termDefinitions),
+      const AvailableExamTermDefinitions(),
+    );
+    final result = await database
+        .select(database.examResultRecords)
+        .getSingle();
+    expect(result.requestedQuestionCount, 30);
+    expect(
+      examTermDefinitionsFromCode(result.termDefinitions),
+      const AvailableExamTermDefinitions(),
+    );
+    final attempt = await database
+        .select(database.examAttemptRecords)
+        .getSingle();
+    expect(attempt.examId, 'simulacro');
+    expect(
+      examTermDefinitionsFromCode(attempt.termDefinitions),
+      const AvailableExamTermDefinitions(),
+    );
   });
 }

@@ -179,7 +179,10 @@ void main() {
         expect(await cubit.claimStart(official), isFalse);
         expect(
           officialOf(cubit).availability,
-          const FeatureLocked(offer: Entitlement.premium),
+          const FeatureLocked(
+            feature: Feature.officialExam,
+            offer: Entitlement.premium,
+          ),
         );
         expect(officialOf(cubit).canStart, isFalse);
         expect(readyOf(cubit).selectedId, 'quick');

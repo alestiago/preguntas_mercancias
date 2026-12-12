@@ -27,6 +27,7 @@ final class ExamPresetEditorCubit extends ActionCubit {
     required ExamFeedback feedback,
     ExamScoring scoring = const PointsExamScoring(),
     ExamDraw draw = const BalancedBySectionExamDraw(),
+    ExamTermDefinitions termDefinitions = const AvailableExamTermDefinitions(),
   }) async {
     final saved = ExamPreset(
       id: preset?.id ?? _newId(),
@@ -35,6 +36,7 @@ final class ExamPresetEditorCubit extends ActionCubit {
       feedback: feedback,
       scoring: scoring,
       draw: draw,
+      termDefinitions: termDefinitions,
     );
     return await run(() => examPresetRepository.savePreset(saved))
         ? saved

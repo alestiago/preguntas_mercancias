@@ -97,6 +97,9 @@ class FakeEntitlementRepository implements EntitlementRepository {
   /// When set, [setOverride] throws this error without storing.
   Object? overrideWriteError;
 
+  /// When set, [watchAccess] emits this error instead of the access.
+  Object? accessError;
+
   /// What the store sells, at the regular price.
   Map<Entitlement, PurchaseOffer> offers;
 
@@ -151,16 +154,18 @@ class FakeEntitlementRepository implements EntitlementRepository {
   Set<Entitlement>? get entitlementOverride => _override.value;
 
   @override
-  Stream<FeatureAccess> watchAccess() => Rx.combineLatest3(
-    _purchases.watch(),
-    _uses.watch(),
-    _override.watch(),
-    (purchases, uses, entitlementOverride) => _access(
-      purchases: purchases,
-      uses: uses,
-      entitlementOverride: entitlementOverride,
-    ),
-  );
+  Stream<FeatureAccess> watchAccess() => accessError != null
+      ? Stream.error(accessError!)
+      : Rx.combineLatest3(
+          _purchases.watch(),
+          _uses.watch(),
+          _override.watch(),
+          (purchases, uses, entitlementOverride) => _access(
+            purchases: purchases,
+            uses: uses,
+            entitlementOverride: entitlementOverride,
+          ),
+        );
 
   @override
   Future<FeatureDecision> use(Feature feature) async {

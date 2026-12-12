@@ -10,7 +10,9 @@ agents most often get wrong:
   `EntitlementRepository.watchAccess()`, puts a `FeatureAvailability`
   (`shared/feature_availability.dart`) in its state, and calls `use(feature)`
   where the use happens (`ExamSetupCubit.claimStart`). Never check for
-  Premium or which app this is.
+  Premium or which app this is. Tapping something `FeatureLocked` opens
+  `PremiumSheet.show(context, feature: locked.feature, offer: locked.offer)`
+  (`premium/`); it completes with true once the feature is unlocked.
 - **Exam rules**: they come from `ExamSpecification`. A new kind of draw, time
   limit or scoring is a new variant of its sealed type.
 - **Session modes**: behavior comes from `PracticeSessionConfiguration`

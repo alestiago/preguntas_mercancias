@@ -283,5 +283,114 @@ void main() {
         expect(after, isNull);
       });
     });
+
+    group('usageOf', () {
+      test('counts every use of a limit for life, and never renews', () {
+        final access = build(
+          {Feature.officialExam: const UsageLimitFeatureRule(3)},
+          uses: {
+            Feature.officialExam: [
+              start.subtract(const Duration(days: 400)),
+              start.subtract(const Duration(days: 1)),
+            ],
+          },
+        );
+
+        expect(
+          access.usageOf(Feature.officialExam),
+          const FeatureUsage(rule: UsageLimitFeatureRule(3), used: 2),
+        );
+      });
+
+      test('counts the uses in the window, and renews with the oldest', () {
+        const rule = UsageLimitFeatureRule(2, window: Duration(days: 7));
+        final oldest = start.subtract(const Duration(days: 5));
+        final access = build(
+          {Feature.simulacro: rule},
+          uses: {
+            Feature.simulacro: [
+              start.subtract(const Duration(days: 1)),
+              start.subtract(const Duration(days: 8)),
+              oldest,
+            ],
+          },
+        );
+
+        expect(
+          access.usageOf(Feature.simulacro),
+          FeatureUsage(
+            rule: rule,
+            used: 2,
+            renewsAt: oldest.add(const Duration(days: 7)),
+          ),
+        );
+        // decide counts the same uses.
+        expect(access.decide(Feature.simulacro), isA<DeniedFeatureDecision>());
+      });
+
+      test('renews nothing while no use counts', () {
+        const rule = UsageLimitFeatureRule(1, window: Duration(days: 1));
+
+        expect(
+          build({Feature.simulacro: rule}).usageOf(Feature.simulacro),
+          const FeatureUsage(rule: rule, used: 0),
+        );
+      });
+
+      test('ends a trial its duration after the first use', () {
+        const rule = TrialPeriodFeatureRule(Duration(days: 7));
+        final first = start.subtract(const Duration(days: 2));
+        final access = build(
+          {Feature.customPreset: rule},
+          uses: {
+            Feature.customPreset: [start, first],
+          },
+        );
+
+        expect(
+          access.usageOf(Feature.customPreset),
+          FeatureUsage(
+            rule: rule,
+            used: 2,
+            endsAt: first.add(const Duration(days: 7)),
+          ),
+        );
+        expect(
+          build({Feature.customPreset: rule}).usageOf(Feature.customPreset),
+          const FeatureUsage(rule: rule, used: 0),
+        );
+      });
+
+      test('reports the rule of what the user owns', () {
+        final access = build(
+          {Feature.officialExam: const UsageLimitFeatureRule(3)},
+          owned: {Entitlement.premium},
+          uses: {
+            Feature.officialExam: [start],
+          },
+        );
+
+        expect(
+          access.usageOf(Feature.officialExam),
+          const FeatureUsage(rule: UnlimitedFeatureRule(), used: 1),
+        );
+      });
+
+      test('reports a locked and a preview rule with their saved uses', () {
+        final access = build({
+          Feature.customPreset: const LockedFeatureRule(),
+          Feature.fullSearch: const PreviewFeatureRule(3),
+        });
+
+        expect(
+          access.usageOf(Feature.customPreset),
+          const FeatureUsage(rule: LockedFeatureRule(), used: 0),
+        );
+        expect(
+          access.usageOf(Feature.fullSearch),
+          const FeatureUsage(rule: PreviewFeatureRule(3), used: 0),
+        );
+      });
+    });
   });
 }

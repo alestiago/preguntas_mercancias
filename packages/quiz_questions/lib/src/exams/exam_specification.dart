@@ -13,6 +13,7 @@ final class ExamSpecification extends Equatable {
     this.timeLimit = const NoExamTimeLimit(),
     this.scoring = const PointsExamScoring(),
     this.feedback = const EndOfExamFeedback(),
+    this.termDefinitions = const HiddenExamTermDefinitions(),
   }) : assert(questionCount > 0, 'An exam needs at least one question.');
 
   final String id;
@@ -24,6 +25,10 @@ final class ExamSpecification extends Equatable {
   final ExamScoring scoring;
   final ExamFeedback feedback;
 
+  /// Whether the prompts link their glossary terms. By default they don't, as
+  /// in a real exam.
+  final ExamTermDefinitions termDefinitions;
+
   @override
   List<Object?> get props => [
     id,
@@ -32,6 +37,7 @@ final class ExamSpecification extends Equatable {
     timeLimit,
     scoring,
     feedback,
+    termDefinitions,
   ];
 }
 
@@ -179,4 +185,24 @@ final class ImmediateExamFeedback extends ExamFeedback {
 /// Only in the summary, as in a real exam.
 final class EndOfExamFeedback extends ExamFeedback {
   const EndOfExamFeedback();
+}
+
+/// Whether the definitions of glossary terms (ADR 0010) can be read during an
+/// exam. Only banks with a glossary have terms to define.
+sealed class ExamTermDefinitions extends Equatable {
+  const ExamTermDefinitions();
+
+  @override
+  List<Object?> get props => [runtimeType];
+}
+
+/// Prompts underline their terms, and tapping one shows its definition, as in
+/// practice.
+final class AvailableExamTermDefinitions extends ExamTermDefinitions {
+  const AvailableExamTermDefinitions();
+}
+
+/// Prompts show as plain text, as in a real exam.
+final class HiddenExamTermDefinitions extends ExamTermDefinitions {
+  const HiddenExamTermDefinitions();
 }

@@ -1527,6 +1527,18 @@ class $ExamResultRecordsTable extends ExamResultRecords
     requiredDuringInsert: false,
     defaultValue: const Constant('balancedBySection'),
   );
+  static const VerificationMeta _termDefinitionsMeta = const VerificationMeta(
+    'termDefinitions',
+  );
+  @override
+  late final GeneratedColumn<String> termDefinitions = GeneratedColumn<String>(
+    'term_definitions',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('available'),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1548,6 +1560,7 @@ class $ExamResultRecordsTable extends ExamResultRecords
     incorrectPoints,
     unansweredPoints,
     draw,
+    termDefinitions,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1718,6 +1731,15 @@ class $ExamResultRecordsTable extends ExamResultRecords
         draw.isAcceptableOrUnknown(data['draw']!, _drawMeta),
       );
     }
+    if (data.containsKey('term_definitions')) {
+      context.handle(
+        _termDefinitionsMeta,
+        termDefinitions.isAcceptableOrUnknown(
+          data['term_definitions']!,
+          _termDefinitionsMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -1803,6 +1825,10 @@ class $ExamResultRecordsTable extends ExamResultRecords
         DriftSqlType.string,
         data['${effectivePrefix}draw'],
       )!,
+      termDefinitions: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}term_definitions'],
+      )!,
     );
   }
 
@@ -1849,6 +1875,10 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
 
   /// `balancedBySection`, `unansweredFirst` or `mistakesFirst`.
   final String draw;
+
+  /// `available` or `hidden`. Rows from before version 6 get `available`:
+  /// every simulacro showed the definitions then.
+  final String termDefinitions;
   const ExamResultRow({
     required this.id,
     required this.bankId,
@@ -1869,6 +1899,7 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
     required this.incorrectPoints,
     required this.unansweredPoints,
     required this.draw,
+    required this.termDefinitions,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1898,6 +1929,7 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
     map['incorrect_points'] = Variable<double>(incorrectPoints);
     map['unanswered_points'] = Variable<double>(unansweredPoints);
     map['draw'] = Variable<String>(draw);
+    map['term_definitions'] = Variable<String>(termDefinitions);
     return map;
   }
 
@@ -1928,6 +1960,7 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
       incorrectPoints: Value(incorrectPoints),
       unansweredPoints: Value(unansweredPoints),
       draw: Value(draw),
+      termDefinitions: Value(termDefinitions),
     );
   }
 
@@ -1960,6 +1993,7 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
       incorrectPoints: serializer.fromJson<double>(json['incorrectPoints']),
       unansweredPoints: serializer.fromJson<double>(json['unansweredPoints']),
       draw: serializer.fromJson<String>(json['draw']),
+      termDefinitions: serializer.fromJson<String>(json['termDefinitions']),
     );
   }
   @override
@@ -1985,6 +2019,7 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
       'incorrectPoints': serializer.toJson<double>(incorrectPoints),
       'unansweredPoints': serializer.toJson<double>(unansweredPoints),
       'draw': serializer.toJson<String>(draw),
+      'termDefinitions': serializer.toJson<String>(termDefinitions),
     };
   }
 
@@ -2008,6 +2043,7 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
     double? incorrectPoints,
     double? unansweredPoints,
     String? draw,
+    String? termDefinitions,
   }) => ExamResultRow(
     id: id ?? this.id,
     bankId: bankId ?? this.bankId,
@@ -2029,6 +2065,7 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
     incorrectPoints: incorrectPoints ?? this.incorrectPoints,
     unansweredPoints: unansweredPoints ?? this.unansweredPoints,
     draw: draw ?? this.draw,
+    termDefinitions: termDefinitions ?? this.termDefinitions,
   );
   ExamResultRow copyWithCompanion(ExamResultRecordsCompanion data) {
     return ExamResultRow(
@@ -2075,6 +2112,9 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
           ? data.unansweredPoints.value
           : this.unansweredPoints,
       draw: data.draw.present ? data.draw.value : this.draw,
+      termDefinitions: data.termDefinitions.present
+          ? data.termDefinitions.value
+          : this.termDefinitions,
     );
   }
 
@@ -2099,7 +2139,8 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
           ..write('correctPoints: $correctPoints, ')
           ..write('incorrectPoints: $incorrectPoints, ')
           ..write('unansweredPoints: $unansweredPoints, ')
-          ..write('draw: $draw')
+          ..write('draw: $draw, ')
+          ..write('termDefinitions: $termDefinitions')
           ..write(')'))
         .toString();
   }
@@ -2125,6 +2166,7 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
     incorrectPoints,
     unansweredPoints,
     draw,
+    termDefinitions,
   );
   @override
   bool operator ==(Object other) =>
@@ -2148,7 +2190,8 @@ class ExamResultRow extends DataClass implements Insertable<ExamResultRow> {
           other.correctPoints == this.correctPoints &&
           other.incorrectPoints == this.incorrectPoints &&
           other.unansweredPoints == this.unansweredPoints &&
-          other.draw == this.draw);
+          other.draw == this.draw &&
+          other.termDefinitions == this.termDefinitions);
 }
 
 class ExamResultRecordsCompanion extends UpdateCompanion<ExamResultRow> {
@@ -2171,6 +2214,7 @@ class ExamResultRecordsCompanion extends UpdateCompanion<ExamResultRow> {
   final Value<double> incorrectPoints;
   final Value<double> unansweredPoints;
   final Value<String> draw;
+  final Value<String> termDefinitions;
   const ExamResultRecordsCompanion({
     this.id = const Value.absent(),
     this.bankId = const Value.absent(),
@@ -2191,6 +2235,7 @@ class ExamResultRecordsCompanion extends UpdateCompanion<ExamResultRow> {
     this.incorrectPoints = const Value.absent(),
     this.unansweredPoints = const Value.absent(),
     this.draw = const Value.absent(),
+    this.termDefinitions = const Value.absent(),
   });
   ExamResultRecordsCompanion.insert({
     this.id = const Value.absent(),
@@ -2212,6 +2257,7 @@ class ExamResultRecordsCompanion extends UpdateCompanion<ExamResultRow> {
     this.incorrectPoints = const Value.absent(),
     this.unansweredPoints = const Value.absent(),
     this.draw = const Value.absent(),
+    this.termDefinitions = const Value.absent(),
   }) : bankId = Value(bankId),
        examId = Value(examId),
        startedAt = Value(startedAt),
@@ -2243,6 +2289,7 @@ class ExamResultRecordsCompanion extends UpdateCompanion<ExamResultRow> {
     Expression<double>? incorrectPoints,
     Expression<double>? unansweredPoints,
     Expression<String>? draw,
+    Expression<String>? termDefinitions,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -2266,6 +2313,7 @@ class ExamResultRecordsCompanion extends UpdateCompanion<ExamResultRow> {
       if (incorrectPoints != null) 'incorrect_points': incorrectPoints,
       if (unansweredPoints != null) 'unanswered_points': unansweredPoints,
       if (draw != null) 'draw': draw,
+      if (termDefinitions != null) 'term_definitions': termDefinitions,
     });
   }
 
@@ -2289,6 +2337,7 @@ class ExamResultRecordsCompanion extends UpdateCompanion<ExamResultRow> {
     Value<double>? incorrectPoints,
     Value<double>? unansweredPoints,
     Value<String>? draw,
+    Value<String>? termDefinitions,
   }) {
     return ExamResultRecordsCompanion(
       id: id ?? this.id,
@@ -2311,6 +2360,7 @@ class ExamResultRecordsCompanion extends UpdateCompanion<ExamResultRow> {
       incorrectPoints: incorrectPoints ?? this.incorrectPoints,
       unansweredPoints: unansweredPoints ?? this.unansweredPoints,
       draw: draw ?? this.draw,
+      termDefinitions: termDefinitions ?? this.termDefinitions,
     );
   }
 
@@ -2376,6 +2426,9 @@ class ExamResultRecordsCompanion extends UpdateCompanion<ExamResultRow> {
     if (draw.present) {
       map['draw'] = Variable<String>(draw.value);
     }
+    if (termDefinitions.present) {
+      map['term_definitions'] = Variable<String>(termDefinitions.value);
+    }
     return map;
   }
 
@@ -2400,7 +2453,8 @@ class ExamResultRecordsCompanion extends UpdateCompanion<ExamResultRow> {
           ..write('correctPoints: $correctPoints, ')
           ..write('incorrectPoints: $incorrectPoints, ')
           ..write('unansweredPoints: $unansweredPoints, ')
-          ..write('draw: $draw')
+          ..write('draw: $draw, ')
+          ..write('termDefinitions: $termDefinitions')
           ..write(')'))
         .toString();
   }
@@ -2968,6 +3022,18 @@ class $ExamPresetRecordsTable extends ExamPresetRecords
     requiredDuringInsert: false,
     defaultValue: const Constant('balancedBySection'),
   );
+  static const VerificationMeta _termDefinitionsMeta = const VerificationMeta(
+    'termDefinitions',
+  );
+  @override
+  late final GeneratedColumn<String> termDefinitions = GeneratedColumn<String>(
+    'term_definitions',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('available'),
+  );
   static const VerificationMeta _positionMeta = const VerificationMeta(
     'position',
   );
@@ -2990,6 +3056,7 @@ class $ExamPresetRecordsTable extends ExamPresetRecords
     incorrectPoints,
     unansweredPoints,
     draw,
+    termDefinitions,
     position,
   ];
   @override
@@ -3077,6 +3144,15 @@ class $ExamPresetRecordsTable extends ExamPresetRecords
         draw.isAcceptableOrUnknown(data['draw']!, _drawMeta),
       );
     }
+    if (data.containsKey('term_definitions')) {
+      context.handle(
+        _termDefinitionsMeta,
+        termDefinitions.isAcceptableOrUnknown(
+          data['term_definitions']!,
+          _termDefinitionsMeta,
+        ),
+      );
+    }
     if (data.containsKey('position')) {
       context.handle(
         _positionMeta,
@@ -3130,6 +3206,10 @@ class $ExamPresetRecordsTable extends ExamPresetRecords
         DriftSqlType.string,
         data['${effectivePrefix}draw'],
       )!,
+      termDefinitions: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}term_definitions'],
+      )!,
       position: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}position'],
@@ -3158,6 +3238,7 @@ class ExamPresetRow extends DataClass implements Insertable<ExamPresetRow> {
   final double incorrectPoints;
   final double unansweredPoints;
   final String draw;
+  final String termDefinitions;
 
   /// Where the preset is shown: smaller first.
   final int position;
@@ -3171,6 +3252,7 @@ class ExamPresetRow extends DataClass implements Insertable<ExamPresetRow> {
     required this.incorrectPoints,
     required this.unansweredPoints,
     required this.draw,
+    required this.termDefinitions,
     required this.position,
   });
   @override
@@ -3185,6 +3267,7 @@ class ExamPresetRow extends DataClass implements Insertable<ExamPresetRow> {
     map['incorrect_points'] = Variable<double>(incorrectPoints);
     map['unanswered_points'] = Variable<double>(unansweredPoints);
     map['draw'] = Variable<String>(draw);
+    map['term_definitions'] = Variable<String>(termDefinitions);
     map['position'] = Variable<int>(position);
     return map;
   }
@@ -3200,6 +3283,7 @@ class ExamPresetRow extends DataClass implements Insertable<ExamPresetRow> {
       incorrectPoints: Value(incorrectPoints),
       unansweredPoints: Value(unansweredPoints),
       draw: Value(draw),
+      termDefinitions: Value(termDefinitions),
       position: Value(position),
     );
   }
@@ -3219,6 +3303,7 @@ class ExamPresetRow extends DataClass implements Insertable<ExamPresetRow> {
       incorrectPoints: serializer.fromJson<double>(json['incorrectPoints']),
       unansweredPoints: serializer.fromJson<double>(json['unansweredPoints']),
       draw: serializer.fromJson<String>(json['draw']),
+      termDefinitions: serializer.fromJson<String>(json['termDefinitions']),
       position: serializer.fromJson<int>(json['position']),
     );
   }
@@ -3235,6 +3320,7 @@ class ExamPresetRow extends DataClass implements Insertable<ExamPresetRow> {
       'incorrectPoints': serializer.toJson<double>(incorrectPoints),
       'unansweredPoints': serializer.toJson<double>(unansweredPoints),
       'draw': serializer.toJson<String>(draw),
+      'termDefinitions': serializer.toJson<String>(termDefinitions),
       'position': serializer.toJson<int>(position),
     };
   }
@@ -3249,6 +3335,7 @@ class ExamPresetRow extends DataClass implements Insertable<ExamPresetRow> {
     double? incorrectPoints,
     double? unansweredPoints,
     String? draw,
+    String? termDefinitions,
     int? position,
   }) => ExamPresetRow(
     bankId: bankId ?? this.bankId,
@@ -3260,6 +3347,7 @@ class ExamPresetRow extends DataClass implements Insertable<ExamPresetRow> {
     incorrectPoints: incorrectPoints ?? this.incorrectPoints,
     unansweredPoints: unansweredPoints ?? this.unansweredPoints,
     draw: draw ?? this.draw,
+    termDefinitions: termDefinitions ?? this.termDefinitions,
     position: position ?? this.position,
   );
   ExamPresetRow copyWithCompanion(ExamPresetRecordsCompanion data) {
@@ -3281,6 +3369,9 @@ class ExamPresetRow extends DataClass implements Insertable<ExamPresetRow> {
           ? data.unansweredPoints.value
           : this.unansweredPoints,
       draw: data.draw.present ? data.draw.value : this.draw,
+      termDefinitions: data.termDefinitions.present
+          ? data.termDefinitions.value
+          : this.termDefinitions,
       position: data.position.present ? data.position.value : this.position,
     );
   }
@@ -3297,6 +3388,7 @@ class ExamPresetRow extends DataClass implements Insertable<ExamPresetRow> {
           ..write('incorrectPoints: $incorrectPoints, ')
           ..write('unansweredPoints: $unansweredPoints, ')
           ..write('draw: $draw, ')
+          ..write('termDefinitions: $termDefinitions, ')
           ..write('position: $position')
           ..write(')'))
         .toString();
@@ -3313,6 +3405,7 @@ class ExamPresetRow extends DataClass implements Insertable<ExamPresetRow> {
     incorrectPoints,
     unansweredPoints,
     draw,
+    termDefinitions,
     position,
   );
   @override
@@ -3328,6 +3421,7 @@ class ExamPresetRow extends DataClass implements Insertable<ExamPresetRow> {
           other.incorrectPoints == this.incorrectPoints &&
           other.unansweredPoints == this.unansweredPoints &&
           other.draw == this.draw &&
+          other.termDefinitions == this.termDefinitions &&
           other.position == this.position);
 }
 
@@ -3341,6 +3435,7 @@ class ExamPresetRecordsCompanion extends UpdateCompanion<ExamPresetRow> {
   final Value<double> incorrectPoints;
   final Value<double> unansweredPoints;
   final Value<String> draw;
+  final Value<String> termDefinitions;
   final Value<int> position;
   final Value<int> rowid;
   const ExamPresetRecordsCompanion({
@@ -3353,6 +3448,7 @@ class ExamPresetRecordsCompanion extends UpdateCompanion<ExamPresetRow> {
     this.incorrectPoints = const Value.absent(),
     this.unansweredPoints = const Value.absent(),
     this.draw = const Value.absent(),
+    this.termDefinitions = const Value.absent(),
     this.position = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -3366,6 +3462,7 @@ class ExamPresetRecordsCompanion extends UpdateCompanion<ExamPresetRow> {
     this.incorrectPoints = const Value.absent(),
     this.unansweredPoints = const Value.absent(),
     this.draw = const Value.absent(),
+    this.termDefinitions = const Value.absent(),
     required int position,
     this.rowid = const Value.absent(),
   }) : bankId = Value(bankId),
@@ -3384,6 +3481,7 @@ class ExamPresetRecordsCompanion extends UpdateCompanion<ExamPresetRow> {
     Expression<double>? incorrectPoints,
     Expression<double>? unansweredPoints,
     Expression<String>? draw,
+    Expression<String>? termDefinitions,
     Expression<int>? position,
     Expression<int>? rowid,
   }) {
@@ -3397,6 +3495,7 @@ class ExamPresetRecordsCompanion extends UpdateCompanion<ExamPresetRow> {
       if (incorrectPoints != null) 'incorrect_points': incorrectPoints,
       if (unansweredPoints != null) 'unanswered_points': unansweredPoints,
       if (draw != null) 'draw': draw,
+      if (termDefinitions != null) 'term_definitions': termDefinitions,
       if (position != null) 'position': position,
       if (rowid != null) 'rowid': rowid,
     });
@@ -3412,6 +3511,7 @@ class ExamPresetRecordsCompanion extends UpdateCompanion<ExamPresetRow> {
     Value<double>? incorrectPoints,
     Value<double>? unansweredPoints,
     Value<String>? draw,
+    Value<String>? termDefinitions,
     Value<int>? position,
     Value<int>? rowid,
   }) {
@@ -3425,6 +3525,7 @@ class ExamPresetRecordsCompanion extends UpdateCompanion<ExamPresetRow> {
       incorrectPoints: incorrectPoints ?? this.incorrectPoints,
       unansweredPoints: unansweredPoints ?? this.unansweredPoints,
       draw: draw ?? this.draw,
+      termDefinitions: termDefinitions ?? this.termDefinitions,
       position: position ?? this.position,
       rowid: rowid ?? this.rowid,
     );
@@ -3460,6 +3561,9 @@ class ExamPresetRecordsCompanion extends UpdateCompanion<ExamPresetRow> {
     if (draw.present) {
       map['draw'] = Variable<String>(draw.value);
     }
+    if (termDefinitions.present) {
+      map['term_definitions'] = Variable<String>(termDefinitions.value);
+    }
     if (position.present) {
       map['position'] = Variable<int>(position.value);
     }
@@ -3481,6 +3585,7 @@ class ExamPresetRecordsCompanion extends UpdateCompanion<ExamPresetRow> {
           ..write('incorrectPoints: $incorrectPoints, ')
           ..write('unansweredPoints: $unansweredPoints, ')
           ..write('draw: $draw, ')
+          ..write('termDefinitions: $termDefinitions, ')
           ..write('position: $position, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -3837,6 +3942,18 @@ class $ExamAttemptRecordsTable extends ExamAttemptRecords
     requiredDuringInsert: false,
     defaultValue: const Constant('balancedBySection'),
   );
+  static const VerificationMeta _termDefinitionsMeta = const VerificationMeta(
+    'termDefinitions',
+  );
+  @override
+  late final GeneratedColumn<String> termDefinitions = GeneratedColumn<String>(
+    'term_definitions',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('available'),
+  );
   static const VerificationMeta _startedAtMeta = const VerificationMeta(
     'startedAt',
   );
@@ -3893,6 +4010,7 @@ class $ExamAttemptRecordsTable extends ExamAttemptRecords
     incorrectPoints,
     unansweredPoints,
     draw,
+    termDefinitions,
     startedAt,
     updatedAt,
     elapsedMilliseconds,
@@ -3993,6 +4111,15 @@ class $ExamAttemptRecordsTable extends ExamAttemptRecords
         draw.isAcceptableOrUnknown(data['draw']!, _drawMeta),
       );
     }
+    if (data.containsKey('term_definitions')) {
+      context.handle(
+        _termDefinitionsMeta,
+        termDefinitions.isAcceptableOrUnknown(
+          data['term_definitions']!,
+          _termDefinitionsMeta,
+        ),
+      );
+    }
     if (data.containsKey('started_at')) {
       context.handle(
         _startedAtMeta,
@@ -4084,6 +4211,10 @@ class $ExamAttemptRecordsTable extends ExamAttemptRecords
         DriftSqlType.string,
         data['${effectivePrefix}draw'],
       )!,
+      termDefinitions: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}term_definitions'],
+      )!,
       startedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}started_at'],
@@ -4123,6 +4254,7 @@ class ExamAttemptRow extends DataClass implements Insertable<ExamAttemptRow> {
   final double incorrectPoints;
   final double unansweredPoints;
   final String draw;
+  final String termDefinitions;
   final DateTime startedAt;
   final DateTime updatedAt;
 
@@ -4143,6 +4275,7 @@ class ExamAttemptRow extends DataClass implements Insertable<ExamAttemptRow> {
     required this.incorrectPoints,
     required this.unansweredPoints,
     required this.draw,
+    required this.termDefinitions,
     required this.startedAt,
     required this.updatedAt,
     required this.elapsedMilliseconds,
@@ -4166,6 +4299,7 @@ class ExamAttemptRow extends DataClass implements Insertable<ExamAttemptRow> {
     map['incorrect_points'] = Variable<double>(incorrectPoints);
     map['unanswered_points'] = Variable<double>(unansweredPoints);
     map['draw'] = Variable<String>(draw);
+    map['term_definitions'] = Variable<String>(termDefinitions);
     map['started_at'] = Variable<DateTime>(startedAt);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     map['elapsed_milliseconds'] = Variable<int>(elapsedMilliseconds);
@@ -4190,6 +4324,7 @@ class ExamAttemptRow extends DataClass implements Insertable<ExamAttemptRow> {
       incorrectPoints: Value(incorrectPoints),
       unansweredPoints: Value(unansweredPoints),
       draw: Value(draw),
+      termDefinitions: Value(termDefinitions),
       startedAt: Value(startedAt),
       updatedAt: Value(updatedAt),
       elapsedMilliseconds: Value(elapsedMilliseconds),
@@ -4216,6 +4351,7 @@ class ExamAttemptRow extends DataClass implements Insertable<ExamAttemptRow> {
       incorrectPoints: serializer.fromJson<double>(json['incorrectPoints']),
       unansweredPoints: serializer.fromJson<double>(json['unansweredPoints']),
       draw: serializer.fromJson<String>(json['draw']),
+      termDefinitions: serializer.fromJson<String>(json['termDefinitions']),
       startedAt: serializer.fromJson<DateTime>(json['startedAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
       elapsedMilliseconds: serializer.fromJson<int>(
@@ -4239,6 +4375,7 @@ class ExamAttemptRow extends DataClass implements Insertable<ExamAttemptRow> {
       'incorrectPoints': serializer.toJson<double>(incorrectPoints),
       'unansweredPoints': serializer.toJson<double>(unansweredPoints),
       'draw': serializer.toJson<String>(draw),
+      'termDefinitions': serializer.toJson<String>(termDefinitions),
       'startedAt': serializer.toJson<DateTime>(startedAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
       'elapsedMilliseconds': serializer.toJson<int>(elapsedMilliseconds),
@@ -4258,6 +4395,7 @@ class ExamAttemptRow extends DataClass implements Insertable<ExamAttemptRow> {
     double? incorrectPoints,
     double? unansweredPoints,
     String? draw,
+    String? termDefinitions,
     DateTime? startedAt,
     DateTime? updatedAt,
     int? elapsedMilliseconds,
@@ -4275,6 +4413,7 @@ class ExamAttemptRow extends DataClass implements Insertable<ExamAttemptRow> {
     incorrectPoints: incorrectPoints ?? this.incorrectPoints,
     unansweredPoints: unansweredPoints ?? this.unansweredPoints,
     draw: draw ?? this.draw,
+    termDefinitions: termDefinitions ?? this.termDefinitions,
     startedAt: startedAt ?? this.startedAt,
     updatedAt: updatedAt ?? this.updatedAt,
     elapsedMilliseconds: elapsedMilliseconds ?? this.elapsedMilliseconds,
@@ -4305,6 +4444,9 @@ class ExamAttemptRow extends DataClass implements Insertable<ExamAttemptRow> {
           ? data.unansweredPoints.value
           : this.unansweredPoints,
       draw: data.draw.present ? data.draw.value : this.draw,
+      termDefinitions: data.termDefinitions.present
+          ? data.termDefinitions.value
+          : this.termDefinitions,
       startedAt: data.startedAt.present ? data.startedAt.value : this.startedAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
       elapsedMilliseconds: data.elapsedMilliseconds.present
@@ -4330,6 +4472,7 @@ class ExamAttemptRow extends DataClass implements Insertable<ExamAttemptRow> {
           ..write('incorrectPoints: $incorrectPoints, ')
           ..write('unansweredPoints: $unansweredPoints, ')
           ..write('draw: $draw, ')
+          ..write('termDefinitions: $termDefinitions, ')
           ..write('startedAt: $startedAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('elapsedMilliseconds: $elapsedMilliseconds, ')
@@ -4351,6 +4494,7 @@ class ExamAttemptRow extends DataClass implements Insertable<ExamAttemptRow> {
     incorrectPoints,
     unansweredPoints,
     draw,
+    termDefinitions,
     startedAt,
     updatedAt,
     elapsedMilliseconds,
@@ -4371,6 +4515,7 @@ class ExamAttemptRow extends DataClass implements Insertable<ExamAttemptRow> {
           other.incorrectPoints == this.incorrectPoints &&
           other.unansweredPoints == this.unansweredPoints &&
           other.draw == this.draw &&
+          other.termDefinitions == this.termDefinitions &&
           other.startedAt == this.startedAt &&
           other.updatedAt == this.updatedAt &&
           other.elapsedMilliseconds == this.elapsedMilliseconds &&
@@ -4389,6 +4534,7 @@ class ExamAttemptRecordsCompanion extends UpdateCompanion<ExamAttemptRow> {
   final Value<double> incorrectPoints;
   final Value<double> unansweredPoints;
   final Value<String> draw;
+  final Value<String> termDefinitions;
   final Value<DateTime> startedAt;
   final Value<DateTime> updatedAt;
   final Value<int> elapsedMilliseconds;
@@ -4405,6 +4551,7 @@ class ExamAttemptRecordsCompanion extends UpdateCompanion<ExamAttemptRow> {
     this.incorrectPoints = const Value.absent(),
     this.unansweredPoints = const Value.absent(),
     this.draw = const Value.absent(),
+    this.termDefinitions = const Value.absent(),
     this.startedAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.elapsedMilliseconds = const Value.absent(),
@@ -4422,6 +4569,7 @@ class ExamAttemptRecordsCompanion extends UpdateCompanion<ExamAttemptRow> {
     this.incorrectPoints = const Value.absent(),
     this.unansweredPoints = const Value.absent(),
     this.draw = const Value.absent(),
+    this.termDefinitions = const Value.absent(),
     required DateTime startedAt,
     required DateTime updatedAt,
     required int elapsedMilliseconds,
@@ -4446,6 +4594,7 @@ class ExamAttemptRecordsCompanion extends UpdateCompanion<ExamAttemptRow> {
     Expression<double>? incorrectPoints,
     Expression<double>? unansweredPoints,
     Expression<String>? draw,
+    Expression<String>? termDefinitions,
     Expression<DateTime>? startedAt,
     Expression<DateTime>? updatedAt,
     Expression<int>? elapsedMilliseconds,
@@ -4464,6 +4613,7 @@ class ExamAttemptRecordsCompanion extends UpdateCompanion<ExamAttemptRow> {
       if (incorrectPoints != null) 'incorrect_points': incorrectPoints,
       if (unansweredPoints != null) 'unanswered_points': unansweredPoints,
       if (draw != null) 'draw': draw,
+      if (termDefinitions != null) 'term_definitions': termDefinitions,
       if (startedAt != null) 'started_at': startedAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (elapsedMilliseconds != null)
@@ -4484,6 +4634,7 @@ class ExamAttemptRecordsCompanion extends UpdateCompanion<ExamAttemptRow> {
     Value<double>? incorrectPoints,
     Value<double>? unansweredPoints,
     Value<String>? draw,
+    Value<String>? termDefinitions,
     Value<DateTime>? startedAt,
     Value<DateTime>? updatedAt,
     Value<int>? elapsedMilliseconds,
@@ -4502,6 +4653,7 @@ class ExamAttemptRecordsCompanion extends UpdateCompanion<ExamAttemptRow> {
       incorrectPoints: incorrectPoints ?? this.incorrectPoints,
       unansweredPoints: unansweredPoints ?? this.unansweredPoints,
       draw: draw ?? this.draw,
+      termDefinitions: termDefinitions ?? this.termDefinitions,
       startedAt: startedAt ?? this.startedAt,
       updatedAt: updatedAt ?? this.updatedAt,
       elapsedMilliseconds: elapsedMilliseconds ?? this.elapsedMilliseconds,
@@ -4547,6 +4699,9 @@ class ExamAttemptRecordsCompanion extends UpdateCompanion<ExamAttemptRow> {
     if (draw.present) {
       map['draw'] = Variable<String>(draw.value);
     }
+    if (termDefinitions.present) {
+      map['term_definitions'] = Variable<String>(termDefinitions.value);
+    }
     if (startedAt.present) {
       map['started_at'] = Variable<DateTime>(startedAt.value);
     }
@@ -4576,6 +4731,7 @@ class ExamAttemptRecordsCompanion extends UpdateCompanion<ExamAttemptRow> {
           ..write('incorrectPoints: $incorrectPoints, ')
           ..write('unansweredPoints: $unansweredPoints, ')
           ..write('draw: $draw, ')
+          ..write('termDefinitions: $termDefinitions, ')
           ..write('startedAt: $startedAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('elapsedMilliseconds: $elapsedMilliseconds, ')
@@ -5770,6 +5926,7 @@ typedef $$ExamResultRecordsTableCreateCompanionBuilder =
       Value<double> incorrectPoints,
       Value<double> unansweredPoints,
       Value<String> draw,
+      Value<String> termDefinitions,
     });
 typedef $$ExamResultRecordsTableUpdateCompanionBuilder =
     ExamResultRecordsCompanion Function({
@@ -5792,6 +5949,7 @@ typedef $$ExamResultRecordsTableUpdateCompanionBuilder =
       Value<double> incorrectPoints,
       Value<double> unansweredPoints,
       Value<String> draw,
+      Value<String> termDefinitions,
     });
 
 class $$ExamResultRecordsTableFilterComposer
@@ -5895,6 +6053,11 @@ class $$ExamResultRecordsTableFilterComposer
 
   ColumnFilters<String> get draw => $composableBuilder(
     column: $table.draw,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get termDefinitions => $composableBuilder(
+    column: $table.termDefinitions,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -6002,6 +6165,11 @@ class $$ExamResultRecordsTableOrderingComposer
     column: $table.draw,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get termDefinitions => $composableBuilder(
+    column: $table.termDefinitions,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ExamResultRecordsTableAnnotationComposer
@@ -6093,6 +6261,11 @@ class $$ExamResultRecordsTableAnnotationComposer
 
   GeneratedColumn<String> get draw =>
       $composableBuilder(column: $table.draw, builder: (column) => column);
+
+  GeneratedColumn<String> get termDefinitions => $composableBuilder(
+    column: $table.termDefinitions,
+    builder: (column) => column,
+  );
 }
 
 class $$ExamResultRecordsTableTableManager
@@ -6154,6 +6327,7 @@ class $$ExamResultRecordsTableTableManager
                 Value<double> incorrectPoints = const Value.absent(),
                 Value<double> unansweredPoints = const Value.absent(),
                 Value<String> draw = const Value.absent(),
+                Value<String> termDefinitions = const Value.absent(),
               }) => ExamResultRecordsCompanion(
                 id: id,
                 bankId: bankId,
@@ -6174,6 +6348,7 @@ class $$ExamResultRecordsTableTableManager
                 incorrectPoints: incorrectPoints,
                 unansweredPoints: unansweredPoints,
                 draw: draw,
+                termDefinitions: termDefinitions,
               ),
           createCompanionCallback:
               ({
@@ -6196,6 +6371,7 @@ class $$ExamResultRecordsTableTableManager
                 Value<double> incorrectPoints = const Value.absent(),
                 Value<double> unansweredPoints = const Value.absent(),
                 Value<String> draw = const Value.absent(),
+                Value<String> termDefinitions = const Value.absent(),
               }) => ExamResultRecordsCompanion.insert(
                 id: id,
                 bankId: bankId,
@@ -6216,6 +6392,7 @@ class $$ExamResultRecordsTableTableManager
                 incorrectPoints: incorrectPoints,
                 unansweredPoints: unansweredPoints,
                 draw: draw,
+                termDefinitions: termDefinitions,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -6520,6 +6697,7 @@ typedef $$ExamPresetRecordsTableCreateCompanionBuilder =
       Value<double> incorrectPoints,
       Value<double> unansweredPoints,
       Value<String> draw,
+      Value<String> termDefinitions,
       required int position,
       Value<int> rowid,
     });
@@ -6534,6 +6712,7 @@ typedef $$ExamPresetRecordsTableUpdateCompanionBuilder =
       Value<double> incorrectPoints,
       Value<double> unansweredPoints,
       Value<String> draw,
+      Value<String> termDefinitions,
       Value<int> position,
       Value<int> rowid,
     });
@@ -6589,6 +6768,11 @@ class $$ExamPresetRecordsTableFilterComposer
 
   ColumnFilters<String> get draw => $composableBuilder(
     column: $table.draw,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get termDefinitions => $composableBuilder(
+    column: $table.termDefinitions,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -6652,6 +6836,11 @@ class $$ExamPresetRecordsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get termDefinitions => $composableBuilder(
+    column: $table.termDefinitions,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get position => $composableBuilder(
     column: $table.position,
     builder: (column) => ColumnOrderings(column),
@@ -6701,6 +6890,11 @@ class $$ExamPresetRecordsTableAnnotationComposer
 
   GeneratedColumn<String> get draw =>
       $composableBuilder(column: $table.draw, builder: (column) => column);
+
+  GeneratedColumn<String> get termDefinitions => $composableBuilder(
+    column: $table.termDefinitions,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<int> get position =>
       $composableBuilder(column: $table.position, builder: (column) => column);
@@ -6755,6 +6949,7 @@ class $$ExamPresetRecordsTableTableManager
                 Value<double> incorrectPoints = const Value.absent(),
                 Value<double> unansweredPoints = const Value.absent(),
                 Value<String> draw = const Value.absent(),
+                Value<String> termDefinitions = const Value.absent(),
                 Value<int> position = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ExamPresetRecordsCompanion(
@@ -6767,6 +6962,7 @@ class $$ExamPresetRecordsTableTableManager
                 incorrectPoints: incorrectPoints,
                 unansweredPoints: unansweredPoints,
                 draw: draw,
+                termDefinitions: termDefinitions,
                 position: position,
                 rowid: rowid,
               ),
@@ -6781,6 +6977,7 @@ class $$ExamPresetRecordsTableTableManager
                 Value<double> incorrectPoints = const Value.absent(),
                 Value<double> unansweredPoints = const Value.absent(),
                 Value<String> draw = const Value.absent(),
+                Value<String> termDefinitions = const Value.absent(),
                 required int position,
                 Value<int> rowid = const Value.absent(),
               }) => ExamPresetRecordsCompanion.insert(
@@ -6793,6 +6990,7 @@ class $$ExamPresetRecordsTableTableManager
                 incorrectPoints: incorrectPoints,
                 unansweredPoints: unansweredPoints,
                 draw: draw,
+                termDefinitions: termDefinitions,
                 position: position,
                 rowid: rowid,
               ),
@@ -7009,6 +7207,7 @@ typedef $$ExamAttemptRecordsTableCreateCompanionBuilder =
       Value<double> incorrectPoints,
       Value<double> unansweredPoints,
       Value<String> draw,
+      Value<String> termDefinitions,
       required DateTime startedAt,
       required DateTime updatedAt,
       required int elapsedMilliseconds,
@@ -7027,6 +7226,7 @@ typedef $$ExamAttemptRecordsTableUpdateCompanionBuilder =
       Value<double> incorrectPoints,
       Value<double> unansweredPoints,
       Value<String> draw,
+      Value<String> termDefinitions,
       Value<DateTime> startedAt,
       Value<DateTime> updatedAt,
       Value<int> elapsedMilliseconds,
@@ -7094,6 +7294,11 @@ class $$ExamAttemptRecordsTableFilterComposer
 
   ColumnFilters<String> get draw => $composableBuilder(
     column: $table.draw,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get termDefinitions => $composableBuilder(
+    column: $table.termDefinitions,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -7182,6 +7387,11 @@ class $$ExamAttemptRecordsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get termDefinitions => $composableBuilder(
+    column: $table.termDefinitions,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get startedAt => $composableBuilder(
     column: $table.startedAt,
     builder: (column) => ColumnOrderings(column),
@@ -7257,6 +7467,11 @@ class $$ExamAttemptRecordsTableAnnotationComposer
   GeneratedColumn<String> get draw =>
       $composableBuilder(column: $table.draw, builder: (column) => column);
 
+  GeneratedColumn<String> get termDefinitions => $composableBuilder(
+    column: $table.termDefinitions,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<DateTime> get startedAt =>
       $composableBuilder(column: $table.startedAt, builder: (column) => column);
 
@@ -7325,6 +7540,7 @@ class $$ExamAttemptRecordsTableTableManager
                 Value<double> incorrectPoints = const Value.absent(),
                 Value<double> unansweredPoints = const Value.absent(),
                 Value<String> draw = const Value.absent(),
+                Value<String> termDefinitions = const Value.absent(),
                 Value<DateTime> startedAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> elapsedMilliseconds = const Value.absent(),
@@ -7341,6 +7557,7 @@ class $$ExamAttemptRecordsTableTableManager
                 incorrectPoints: incorrectPoints,
                 unansweredPoints: unansweredPoints,
                 draw: draw,
+                termDefinitions: termDefinitions,
                 startedAt: startedAt,
                 updatedAt: updatedAt,
                 elapsedMilliseconds: elapsedMilliseconds,
@@ -7359,6 +7576,7 @@ class $$ExamAttemptRecordsTableTableManager
                 Value<double> incorrectPoints = const Value.absent(),
                 Value<double> unansweredPoints = const Value.absent(),
                 Value<String> draw = const Value.absent(),
+                Value<String> termDefinitions = const Value.absent(),
                 required DateTime startedAt,
                 required DateTime updatedAt,
                 required int elapsedMilliseconds,
@@ -7375,6 +7593,7 @@ class $$ExamAttemptRecordsTableTableManager
                 incorrectPoints: incorrectPoints,
                 unansweredPoints: unansweredPoints,
                 draw: draw,
+                termDefinitions: termDefinitions,
                 startedAt: startedAt,
                 updatedAt: updatedAt,
                 elapsedMilliseconds: elapsedMilliseconds,

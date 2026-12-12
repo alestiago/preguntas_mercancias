@@ -81,6 +81,11 @@ class ExamResultRecords extends Table {
   TextColumn get draw =>
       text().withDefault(const Constant('balancedBySection'))();
 
+  /// `available` or `hidden`. Rows from before version 6 get `available`:
+  /// every simulacro showed the definitions then.
+  TextColumn get termDefinitions =>
+      text().withDefault(const Constant('available'))();
+
   @override
   Set<Column<Object>> get primaryKey => {id};
 }
@@ -127,6 +132,8 @@ class ExamAttemptRecords extends Table {
   RealColumn get unansweredPoints => real().withDefault(const Constant(0.0))();
   TextColumn get draw =>
       text().withDefault(const Constant('balancedBySection'))();
+  TextColumn get termDefinitions =>
+      text().withDefault(const Constant('available'))();
 
   DateTimeColumn get startedAt => dateTime()();
   DateTimeColumn get updatedAt => dateTime()();
@@ -176,12 +183,15 @@ class ExamPresetRecords extends Table {
   TextColumn get feedback => text()();
 
   // As in [ExamResultRecords]. Presets saved before version 5 score and draw
-  // as the bank's exam.
+  // as the bank's exam, and those saved before version 6 show the
+  // definitions of terms, as presets do by default.
   RealColumn get correctPoints => real().withDefault(const Constant(1.0))();
   RealColumn get incorrectPoints => real().withDefault(const Constant(0.0))();
   RealColumn get unansweredPoints => real().withDefault(const Constant(0.0))();
   TextColumn get draw =>
       text().withDefault(const Constant('balancedBySection'))();
+  TextColumn get termDefinitions =>
+      text().withDefault(const Constant('available'))();
 
   /// Where the preset is shown: smaller first.
   IntColumn get position => integer()();
@@ -225,7 +235,7 @@ final class QuizDatabase extends _$QuizDatabase {
   QuizDatabase.named(String name) : super(openDatabaseFile(name));
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   /// Forward migrations from every released version (ADR 0004). Each step is
   /// tested in test/drift/quiz_database/migration_test.dart.
@@ -292,6 +302,17 @@ final class QuizDatabase extends _$QuizDatabase {
           await m.addColumn(attempts, attempts.incorrectPoints);
           await m.addColumn(attempts, attempts.unansweredPoints);
           await m.addColumn(attempts, attempts.draw);
+        },
+        // Simulacros that hide the definitions of terms (ADR 0008). Every
+        // preset, result and simulacro in progress saved before showed them,
+        // which is what the column default says.
+        from5To6: (m, schema) async {
+          final presets = schema.examPresetRecords;
+          await m.addColumn(presets, presets.termDefinitions);
+          final results = schema.examResultRecords;
+          await m.addColumn(results, results.termDefinitions);
+          final attempts = schema.examAttemptRecords;
+          await m.addColumn(attempts, attempts.termDefinitions);
         },
       ),
     );

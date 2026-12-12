@@ -27,7 +27,10 @@ enum AnalyticsScreen {
   examPresets('exam_presets'),
   examPresetEditor('exam_preset_editor'),
   glossary('glossary'),
-  questionCredits('question_credits');
+  questionCredits('question_credits'),
+
+  /// What each feature allows and what the user used of it.
+  featureLimits('feature_limits');
 
   const AnalyticsScreen(this.id);
 

@@ -9932,6 +9932,13 @@
     "code": "1G07011",
     "section": "1G",
     "prompt": "¿Qué tipo de transporte es el ferroutage?",
+    "promptTerms": [
+      {
+        "term": "ferroutage",
+        "start": 30,
+        "end": 40
+      }
+    ],
     "answers": [
       {
         "option": "A",
@@ -11234,6 +11241,13 @@
     "code": "1G07050",
     "section": "1G",
     "prompt": "¿A qué se denomina \"ferroutage\"?",
+    "promptTerms": [
+      {
+        "term": "ferroutage",
+        "start": 20,
+        "end": 30
+      }
+    ],
     "answers": [
       {
         "option": "A",

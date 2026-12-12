@@ -8,6 +8,7 @@ import 'package:analytics_repository/analytics_repository.dart'
 
 import '../../../l10n/app_localizations.dart';
 import '../../exam_attempts/exam_attempt_actions.dart';
+import '../../glossary/cubit/glossary_terms_cubit.dart';
 import '../../history/exam_result_settings_page.dart';
 import '../../navigation/app_navigator.dart';
 import '../../settings/bloc/settings_bloc.dart';
@@ -182,6 +183,11 @@ class _ResultSettingsButton extends StatelessWidget {
           ExamResultSettingsPage(
             settings: result.settings,
             finishedAt: result.finishedAt,
+            hasGlossary: context
+                .read<GlossaryTermsCubit>()
+                .state
+                .terms
+                .isNotEmpty,
           ),
         ),
         icon: const Icon(Icons.info_outline),

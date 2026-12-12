@@ -6,7 +6,8 @@
 - **It never closes the database**: whoever opened it does, after every
   repository using it. `close()` releases only what the repository owns.
 - **Schema changes happen in `quiz_database`** (ADR 0004), never here.
-- **Preset ids and draw and feedback codes are stored user data.**
+- **Preset ids and draw, feedback and term definitions codes are stored
+  user data.**
 - **Keep `FakeExamPresetRepository` (quiz_app_test) in step** with the
   contract.
 

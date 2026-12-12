@@ -16,6 +16,7 @@ void main() {
         id: 'quick',
         questionCount: 10,
         feedback: ImmediateExamFeedback(),
+        termDefinitions: AvailableExamTermDefinitions(),
       ),
     );
   });
@@ -34,6 +35,12 @@ void main() {
     expect(preset.feedback, const EndOfExamFeedback());
   });
 
+  test('keeps the definitions of terms by default, unlike the exam', () {
+    const preset = ExamPreset(id: 'long', name: 'Largo', questionCount: 60);
+
+    expect(preset.termDefinitions, const AvailableExamTermDefinitions());
+  });
+
   test('copies with new settings but the same id', () {
     final edited = preset.copyWith(
       name: 'Rápido',
@@ -48,17 +55,19 @@ void main() {
     expect(preset.copyWith(), preset);
   });
 
-  test('passes its scoring and draw to its exam', () {
+  test('passes its scoring, draw and term definitions to its exam', () {
     const scoring = PointsExamScoring(incorrectPoints: -0.25);
     final edited = preset.copyWith(
       scoring: scoring,
       draw: const MistakesFirstExamDraw(),
+      termDefinitions: const HiddenExamTermDefinitions(),
     );
 
     final exam = edited.toExamSpecification();
 
     expect(exam.scoring, scoring);
     expect(exam.draw, const MistakesFirstExamDraw());
+    expect(exam.termDefinitions, const HiddenExamTermDefinitions());
     expect(edited, isNot(preset));
   });
 }

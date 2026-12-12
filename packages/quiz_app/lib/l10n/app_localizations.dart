@@ -1016,6 +1016,18 @@ abstract class AppLocalizations {
   /// **'Si no, lo ves al final, como en el examen.'**
   String get examPresetImmediateFeedbackSubtitle;
 
+  /// No description provided for @examPresetTermDefinitionsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver definiciones de términos'**
+  String get examPresetTermDefinitionsTitle;
+
+  /// No description provided for @examPresetTermDefinitionsSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca un término subrayado para leer qué significa.'**
+  String get examPresetTermDefinitionsSubtitle;
+
   /// No description provided for @examPresetSave.
   ///
   /// In es, this message translates to:
@@ -1447,6 +1459,36 @@ abstract class AppLocalizations {
   /// **'Viste los aciertos al terminar, como en el examen.'**
   String get examResultSettingsFeedbackEndOfExamDescription;
 
+  /// The label of a simulacro setting: whether glossary terms in the prompts show their definitions.
+  ///
+  /// In es, this message translates to:
+  /// **'Glosario'**
+  String get examSettingsTermDefinitionsTitle;
+
+  /// No description provided for @examSettingsTermDefinitionsAvailable.
+  ///
+  /// In es, this message translates to:
+  /// **'Con definiciones'**
+  String get examSettingsTermDefinitionsAvailable;
+
+  /// No description provided for @examSettingsTermDefinitionsHidden.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin definiciones'**
+  String get examSettingsTermDefinitionsHidden;
+
+  /// No description provided for @examResultSettingsTermDefinitionsAvailableDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Podías tocar los términos subrayados para leer su definición.'**
+  String get examResultSettingsTermDefinitionsAvailableDescription;
+
+  /// No description provided for @examResultSettingsTermDefinitionsHiddenDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Los enunciados no mostraban definiciones, como en el examen.'**
+  String get examResultSettingsTermDefinitionsHiddenDescription;
+
   /// No description provided for @examSettingsDrawTitle.
   ///
   /// In es, this message translates to:
@@ -1518,6 +1560,240 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'En blanco'**
   String get examSettingsScoringUnanswered;
+
+  /// Title of the Premium sheet when the user did not spend free uses of the feature they tried, such as a feature only Premium has.
+  ///
+  /// In es, this message translates to:
+  /// **'Hazte Premium'**
+  String get premiumSheetTitle;
+
+  /// Title of the Premium sheet once a user without Premium has started every free official exam.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Has hecho tu examen oficial gratis} other{Has hecho tus {count} exámenes oficiales gratis}}'**
+  String premiumSheetOfficialExamsSpent(int count);
+
+  /// Title of the Premium sheet once a user without Premium has started every free simulacro.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Has hecho tu simulacro gratis} other{Has hecho tus {count} simulacros gratis}}'**
+  String premiumSheetSimulacrosSpent(int count);
+
+  /// Title of the Premium sheet once a user without Premium has created every free simulacro preset.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Has creado tu plantilla gratis} other{Has creado tus {count} plantillas gratis}}'**
+  String premiumSheetCustomPresetsSpent(int count);
+
+  /// Title of the Premium sheet once a user without Premium has seen every result of a search as many times as is free.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Has hecho tu búsqueda completa gratis} other{Has hecho tus {count} búsquedas completas gratis}}'**
+  String premiumSheetFullSearchesSpent(int count);
+
+  /// Under the title of the Premium sheet.
+  ///
+  /// In es, this message translates to:
+  /// **'Con Premium no tienes límites, hasta el día del examen.'**
+  String get premiumSheetBody;
+
+  /// A line of what Premium includes, in the Premium sheet.
+  ///
+  /// In es, this message translates to:
+  /// **'Exámenes oficiales ilimitados'**
+  String get premiumBenefitOfficialExam;
+
+  /// A line of what Premium includes, in the Premium sheet.
+  ///
+  /// In es, this message translates to:
+  /// **'Simulacros ilimitados'**
+  String get premiumBenefitSimulacro;
+
+  /// A line of what Premium includes, in the Premium sheet.
+  ///
+  /// In es, this message translates to:
+  /// **'Tus propias plantillas de simulacro'**
+  String get premiumBenefitCustomPreset;
+
+  /// A line of what Premium includes, in the Premium sheet.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos los resultados al buscar'**
+  String get premiumBenefitFullSearch;
+
+  /// The Premium sheet's buy button. The price is the store's, already formatted, such as 9,99 €.
+  ///
+  /// In es, this message translates to:
+  /// **'Desbloquear por {price}'**
+  String premiumSheetBuy(String price);
+
+  /// The Premium sheet's buy button while the price is unknown.
+  ///
+  /// In es, this message translates to:
+  /// **'Desbloquear'**
+  String get premiumSheetBuyWithoutPrice;
+
+  /// Under the buy button of the Premium sheet.
+  ///
+  /// In es, this message translates to:
+  /// **'Pago único, sin suscripción.'**
+  String get premiumSheetOneTimePayment;
+
+  /// Closes the Premium sheet without buying.
+  ///
+  /// In es, this message translates to:
+  /// **'Ahora no'**
+  String get premiumSheetNotNow;
+
+  /// In the Premium sheet when this platform's store doesn't sell Premium, such as on the web.
+  ///
+  /// In es, this message translates to:
+  /// **'Premium no se puede comprar en esta versión de la app.'**
+  String get premiumSheetNotForSale;
+
+  /// In the Premium sheet when the store can't be reached, to ask for the price or to buy.
+  ///
+  /// In es, this message translates to:
+  /// **'No se ha podido conectar con la tienda.'**
+  String get premiumSheetStoreUnavailable;
+
+  /// In the Premium sheet when the store took the order and the payment finishes later.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu pago está pendiente. Premium se activará en cuanto se complete.'**
+  String get premiumSheetPending;
+
+  /// In the Premium sheet when this device or account may not pay.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta cuenta no puede hacer compras. Revisa los controles parentales de la tienda.'**
+  String get premiumSheetPaymentNotAllowed;
+
+  /// In the Premium sheet when buying failed for any other reason.
+  ///
+  /// In es, this message translates to:
+  /// **'No se ha podido completar la compra. Inténtalo de nuevo.'**
+  String get premiumSheetPurchaseFailed;
+
+  /// Settings developer option and title of the page that shows what each feature allows and how much the user used of it.
+  ///
+  /// In es, this message translates to:
+  /// **'Límites'**
+  String get featureLimits;
+
+  /// Under the settings option that opens the limits page.
+  ///
+  /// In es, this message translates to:
+  /// **'Lo que permite cada función y lo que llevas usado'**
+  String get featureLimitsSubtitle;
+
+  /// On the limits page when they fail to load.
+  ///
+  /// In es, this message translates to:
+  /// **'No se han podido cargar los límites.'**
+  String get featureLimitsLoadFailure;
+
+  /// On the limits page, the feature of starting the official exam.
+  ///
+  /// In es, this message translates to:
+  /// **'Exámenes oficiales'**
+  String get featureLimitOfficialExam;
+
+  /// On the limits page, the feature of starting a simulacro.
+  ///
+  /// In es, this message translates to:
+  /// **'Simulacros'**
+  String get featureLimitSimulacro;
+
+  /// On the limits page, the feature of creating a simulacro preset of one's own.
+  ///
+  /// In es, this message translates to:
+  /// **'Plantillas propias'**
+  String get featureLimitCustomPreset;
+
+  /// On the limits page, the feature of seeing every result of a question search.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos los resultados al buscar'**
+  String get featureLimitFullSearch;
+
+  /// On the limits page, for a feature without limit.
+  ///
+  /// In es, this message translates to:
+  /// **'Ilimitado'**
+  String get featureLimitUnlimited;
+
+  /// On the limits page, for a feature the user may not use.
+  ///
+  /// In es, this message translates to:
+  /// **'No disponible'**
+  String get featureLimitLocked;
+
+  /// On the limits page, for a list of which the user sees only the first items.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{Solo el primer resultado} other{Solo los {count} primeros resultados}}'**
+  String featureLimitPreview(int count);
+
+  /// On the limits page, how many of the uses a feature allows count now.
+  ///
+  /// In es, this message translates to:
+  /// **'Usados: {used} de {limit}'**
+  String featureLimitUses(int used, int limit);
+
+  /// On the limits page, after the uses of a feature whose uses count forever.
+  ///
+  /// In es, this message translates to:
+  /// **'No se renueva'**
+  String get featureLimitForLife;
+
+  /// On the limits page, after the uses of a feature whose uses count for a period, while none counts. The duration is featureLimitDays or featureLimitHours.
+  ///
+  /// In es, this message translates to:
+  /// **'Cada uso cuenta durante {duration}'**
+  String featureLimitWindow(String duration);
+
+  /// On the limits page, when the oldest use that counts stops counting. The date is formatted, with the time.
+  ///
+  /// In es, this message translates to:
+  /// **'Recuperas un uso el {date}'**
+  String featureLimitRenewsAt(String date);
+
+  /// On the limits page, for a feature open for a period from the first use. The duration is featureLimitDays or featureLimitHours.
+  ///
+  /// In es, this message translates to:
+  /// **'Prueba de {duration}'**
+  String featureLimitTrial(String duration);
+
+  /// On the limits page, after a trial that has not started.
+  ///
+  /// In es, this message translates to:
+  /// **'Empieza con el primer uso'**
+  String get featureLimitTrialNotStarted;
+
+  /// On the limits page, when a trial in progress ends. The date is formatted, with the time.
+  ///
+  /// In es, this message translates to:
+  /// **'Termina el {date}'**
+  String featureLimitTrialEndsAt(String date);
+
+  /// On the limits page, when a trial ended. The date is formatted, with the time.
+  ///
+  /// In es, this message translates to:
+  /// **'Terminó el {date}'**
+  String featureLimitTrialEnded(String date);
+
+  /// A period on the limits page, in days.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 día} other{{count} días}}'**
+  String featureLimitDays(int count);
+
+  /// A period on the limits page, in hours.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 hora} other{{count} horas}}'**
+  String featureLimitHours(int count);
 }
 
 class _AppLocalizationsDelegate

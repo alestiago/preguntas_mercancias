@@ -586,6 +586,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Si no, lo ves al final, como en el examen.';
 
   @override
+  String get examPresetTermDefinitionsTitle => 'Ver definiciones de términos';
+
+  @override
+  String get examPresetTermDefinitionsSubtitle =>
+      'Toca un término subrayado para leer qué significa.';
+
+  @override
   String get examPresetSave => 'Guardar';
 
   @override
@@ -873,6 +880,23 @@ class AppLocalizationsEs extends AppLocalizations {
       'Viste los aciertos al terminar, como en el examen.';
 
   @override
+  String get examSettingsTermDefinitionsTitle => 'Glosario';
+
+  @override
+  String get examSettingsTermDefinitionsAvailable => 'Con definiciones';
+
+  @override
+  String get examSettingsTermDefinitionsHidden => 'Sin definiciones';
+
+  @override
+  String get examResultSettingsTermDefinitionsAvailableDescription =>
+      'Podías tocar los términos subrayados para leer su definición.';
+
+  @override
+  String get examResultSettingsTermDefinitionsHiddenDescription =>
+      'Los enunciados no mostraban definiciones, como en el examen.';
+
+  @override
   String get examSettingsDrawTitle => 'Qué preguntas salen';
 
   @override
@@ -912,4 +936,199 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get examSettingsScoringUnanswered => 'En blanco';
+
+  @override
+  String get premiumSheetTitle => 'Hazte Premium';
+
+  @override
+  String premiumSheetOfficialExamsSpent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Has hecho tus $count exámenes oficiales gratis',
+      one: 'Has hecho tu examen oficial gratis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String premiumSheetSimulacrosSpent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Has hecho tus $count simulacros gratis',
+      one: 'Has hecho tu simulacro gratis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String premiumSheetCustomPresetsSpent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Has creado tus $count plantillas gratis',
+      one: 'Has creado tu plantilla gratis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String premiumSheetFullSearchesSpent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Has hecho tus $count búsquedas completas gratis',
+      one: 'Has hecho tu búsqueda completa gratis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get premiumSheetBody =>
+      'Con Premium no tienes límites, hasta el día del examen.';
+
+  @override
+  String get premiumBenefitOfficialExam => 'Exámenes oficiales ilimitados';
+
+  @override
+  String get premiumBenefitSimulacro => 'Simulacros ilimitados';
+
+  @override
+  String get premiumBenefitCustomPreset =>
+      'Tus propias plantillas de simulacro';
+
+  @override
+  String get premiumBenefitFullSearch => 'Todos los resultados al buscar';
+
+  @override
+  String premiumSheetBuy(String price) {
+    return 'Desbloquear por $price';
+  }
+
+  @override
+  String get premiumSheetBuyWithoutPrice => 'Desbloquear';
+
+  @override
+  String get premiumSheetOneTimePayment => 'Pago único, sin suscripción.';
+
+  @override
+  String get premiumSheetNotNow => 'Ahora no';
+
+  @override
+  String get premiumSheetNotForSale =>
+      'Premium no se puede comprar en esta versión de la app.';
+
+  @override
+  String get premiumSheetStoreUnavailable =>
+      'No se ha podido conectar con la tienda.';
+
+  @override
+  String get premiumSheetPending =>
+      'Tu pago está pendiente. Premium se activará en cuanto se complete.';
+
+  @override
+  String get premiumSheetPaymentNotAllowed =>
+      'Esta cuenta no puede hacer compras. Revisa los controles parentales de la tienda.';
+
+  @override
+  String get premiumSheetPurchaseFailed =>
+      'No se ha podido completar la compra. Inténtalo de nuevo.';
+
+  @override
+  String get featureLimits => 'Límites';
+
+  @override
+  String get featureLimitsSubtitle =>
+      'Lo que permite cada función y lo que llevas usado';
+
+  @override
+  String get featureLimitsLoadFailure => 'No se han podido cargar los límites.';
+
+  @override
+  String get featureLimitOfficialExam => 'Exámenes oficiales';
+
+  @override
+  String get featureLimitSimulacro => 'Simulacros';
+
+  @override
+  String get featureLimitCustomPreset => 'Plantillas propias';
+
+  @override
+  String get featureLimitFullSearch => 'Todos los resultados al buscar';
+
+  @override
+  String get featureLimitUnlimited => 'Ilimitado';
+
+  @override
+  String get featureLimitLocked => 'No disponible';
+
+  @override
+  String featureLimitPreview(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Solo los $count primeros resultados',
+      one: 'Solo el primer resultado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String featureLimitUses(int used, int limit) {
+    return 'Usados: $used de $limit';
+  }
+
+  @override
+  String get featureLimitForLife => 'No se renueva';
+
+  @override
+  String featureLimitWindow(String duration) {
+    return 'Cada uso cuenta durante $duration';
+  }
+
+  @override
+  String featureLimitRenewsAt(String date) {
+    return 'Recuperas un uso el $date';
+  }
+
+  @override
+  String featureLimitTrial(String duration) {
+    return 'Prueba de $duration';
+  }
+
+  @override
+  String get featureLimitTrialNotStarted => 'Empieza con el primer uso';
+
+  @override
+  String featureLimitTrialEndsAt(String date) {
+    return 'Termina el $date';
+  }
+
+  @override
+  String featureLimitTrialEnded(String date) {
+    return 'Terminó el $date';
+  }
+
+  @override
+  String featureLimitDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count días',
+      one: '1 día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String featureLimitHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count horas',
+      one: '1 hora',
+    );
+    return '$_temp0';
+  }
 }

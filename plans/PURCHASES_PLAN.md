@@ -115,7 +115,7 @@ reject it (App Review Guideline 3.1.1). Use each store's mechanism instead.
 | ID | Item |
 | --- | --- |
 | C00 | Done: the `EntitlementRepository` contract and its models, with no implementation, and `FakeEntitlementRepository` in `quiz_app_test`. |
-| C01 | Provider chosen (§7 Q6), and done (2026-12-12): `PurchaseClient` and `StoreEntitlementRepository` with its local copy. The apps create it in `quiz_app`'s `app/`, with the developer option "Probar como" in Ajustes, and mercancías limits the official exam (ADR 0012). Left: pass the store client, and a paywall shown from `FeatureLocked.offer`. Until then nothing is for sale, so the official exam limit must not reach users. |
+| C01 | Provider chosen (§7 Q6), and done (2026-12-12): `PurchaseClient` and `StoreEntitlementRepository` with its local copy. The apps create it in `quiz_app`'s `app/`, with the developer option "Probar como" in Ajustes, and mercancías limits the official exam (ADR 0012). The paywall is `PremiumSheet` (design B1), opened by tapping the locked official exam. Left: pass the store client. Until then nothing is for sale (the sheet says Premium can't be bought here), so the official exam limit must not reach users. |
 | C02 | Done (2026-12-12): `in_app_purchase_client` for iOS and Android, with restore. Left: the store setup (Appendix A), and a test on each store. |
 | C03 | Web: choose a way to sell there (§A.5), decide how the user is identified (§7 Q2), implement it. |
 | C04 | Affiliate attribution: code entry and `?ref=` link, and the purchase event with the affiliate in PostHog. |

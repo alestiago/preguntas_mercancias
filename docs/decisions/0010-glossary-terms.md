@@ -51,7 +51,9 @@ reviewable before it ships.
   term of a question is in the glossary.
 - The app loads the glossary with the catalog (`AppDependencies.glossary`);
   if it fails to load, prompts show as plain text. Practice prompts underline
-  their terms and open a sheet with the definition and source.
+  their terms and open a sheet with the definition and source. In a
+  simulacro, its `ExamTermDefinitions` decides: the official exam hides them,
+  and presets show them unless the user turns them off (ADR 0008).
 - Settings has a "Glosario" section, only when the bank has terms. Its page
   lists every term A–Z from the loaded glossary, and searches through
   `GlossarySearch` (`quiz_search`), indexed in the background once the

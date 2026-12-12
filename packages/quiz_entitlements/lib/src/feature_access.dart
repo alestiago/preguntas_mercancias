@@ -5,6 +5,7 @@ import 'feature.dart';
 import 'feature_decision.dart';
 import 'feature_policy.dart';
 import 'feature_rule.dart';
+import 'feature_usage.dart';
 
 /// What the user may use at one moment: one app's [policy], what the user
 /// [owned], and when they used each feature.
@@ -111,11 +112,7 @@ final class FeatureAccess extends Equatable {
     Duration? window,
     List<FeatureUnlock> unlocks,
   ) {
-    final featureUses = uses[feature] ?? const [];
-    final counted = window == null
-        ? featureUses.length
-        : featureUses.where((used) => at.difference(used) < window).length;
-    final remaining = maxUses - counted;
+    final remaining = maxUses - _countedUses(feature, window).length;
     if (remaining <= 0) {
       return DeniedFeatureDecision(
         FeatureDenialReason.usageLimitReached,
@@ -134,16 +131,54 @@ final class FeatureAccess extends Equatable {
     Duration duration,
     List<FeatureUnlock> unlocks,
   ) {
-    final featureUses = uses[feature] ?? const [];
-    if (featureUses.isEmpty) return AllowedFeatureDecision(unlocks: unlocks);
-    final firstUse = featureUses.reduce((a, b) => a.isBefore(b) ? a : b);
-    if (at.isBefore(firstUse.add(duration))) {
+    final firstUse = _firstUse(feature);
+    if (firstUse == null || at.isBefore(firstUse.add(duration))) {
       return AllowedFeatureDecision(unlocks: unlocks);
     }
     return DeniedFeatureDecision(
       FeatureDenialReason.trialEnded,
       unlocks: unlocks,
     );
+  }
+
+  /// How much of [feature] the user has used under the rule that applies to
+  /// them now, and when that changes, to show the limits. Counts as [decide]
+  /// does.
+  FeatureUsage usageOf(Feature feature) {
+    final rule = policy.ruleFor(feature, owned);
+    switch (rule) {
+      case UsageLimitFeatureRule(:final window):
+        final counted = _countedUses(feature, window);
+        return FeatureUsage(
+          rule: rule,
+          used: counted.length,
+          renewsAt: window == null ? null : counted.firstOrNull?.add(window),
+        );
+      case TrialPeriodFeatureRule(:final duration):
+        return FeatureUsage(
+          rule: rule,
+          used: uses[feature]?.length ?? 0,
+          endsAt: _firstUse(feature)?.add(duration),
+        );
+      case UnlimitedFeatureRule() ||
+          LockedFeatureRule() ||
+          PreviewFeatureRule():
+        return FeatureUsage(rule: rule, used: uses[feature]?.length ?? 0);
+    }
+  }
+
+  /// The uses of [feature] inside [window] before [at], or all of them when
+  /// it is null, oldest first.
+  List<DateTime> _countedUses(Feature feature, Duration? window) => [
+    for (final used in uses[feature] ?? const <DateTime>[])
+      if (window == null || at.difference(used) < window) used,
+  ]..sort();
+
+  /// The first use of [feature], or null when it was never used.
+  DateTime? _firstUse(Feature feature) {
+    final featureUses = uses[feature];
+    if (featureUses == null || featureUses.isEmpty) return null;
+    return featureUses.reduce((a, b) => a.isBefore(b) ? a : b);
   }
 
   @override

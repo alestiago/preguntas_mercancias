@@ -38,6 +38,7 @@ ExamSpecification examFollowing(
     draw: settings.draw,
     timeLimit: bankExam?.timeLimit ?? const NoExamTimeLimit(),
     scoring: settings.scoring,
+    termDefinitions: settings.termDefinitions,
   );
 }
 

@@ -136,13 +136,49 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(isEnabled(tester, 'simulacro'), isFalse);
       expect(isSelected(tester, 'quick'), isTrue);
 
       await robot.startSimulacro();
 
       expect(find.text('Pregunta 1 de 2'), findsOneWidget);
       expect(entitlements.usedFeatures, isEmpty);
+    });
+
+    testWidgets('tapping it once all are used offers Premium', (tester) async {
+      entitlements = limited(used: 3);
+      final robot = await pumpApp(tester);
+      await robot.openSimulacroSetup();
+
+      await tester.tap(option('simulacro'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Has hecho tus 3 exámenes oficiales gratis'), findsOne);
+      expect(isSelected(tester, 'quick'), isTrue);
+
+      await tester.tap(find.byKey(PremiumSheetView.notNowButtonKey));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(PremiumSheetView), findsNothing);
+      expect(isSelected(tester, 'quick'), isTrue);
+    });
+
+    testWidgets('buying Premium unlocks it and selects it', (tester) async {
+      entitlements = limited(used: 3);
+      final robot = await pumpApp(tester);
+      await robot.openSimulacroSetup();
+      await tester.tap(option('simulacro'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(PremiumSheetView.buyButtonKey));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(PremiumSheetView), findsNothing);
+      expect(isSelected(tester, 'simulacro'), isTrue);
+      expect(find.text('30 preguntas · corrección al final'), findsOneWidget);
+
+      await robot.startSimulacro();
+
+      expect(find.text('Pregunta 1 de 30'), findsOneWidget);
     });
   });
 

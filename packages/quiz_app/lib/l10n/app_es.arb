@@ -421,6 +421,8 @@
   },
   "examPresetImmediateFeedbackTitle": "Ver si aciertas en cada pregunta",
   "examPresetImmediateFeedbackSubtitle": "Si no, lo ves al final, como en el examen.",
+  "examPresetTermDefinitionsTitle": "Ver definiciones de términos",
+  "examPresetTermDefinitionsSubtitle": "Toca un término subrayado para leer qué significa.",
   "examPresetSave": "Guardar",
   "examPresetDrawBalancedDescription": "Al azar entre todo el banco, repartidas por temas, como en el examen.",
   "examPresetDrawUnansweredFirstDescription": "Primero las que aún no has respondido. Si no hay bastantes, se completa con otras.",
@@ -653,6 +655,14 @@
   "examSettingsFeedbackEndOfExam": "Al final",
   "examResultSettingsFeedbackImmediateDescription": "Viste si acertabas al responder cada pregunta.",
   "examResultSettingsFeedbackEndOfExamDescription": "Viste los aciertos al terminar, como en el examen.",
+  "examSettingsTermDefinitionsTitle": "Glosario",
+  "@examSettingsTermDefinitionsTitle": {
+    "description": "The label of a simulacro setting: whether glossary terms in the prompts show their definitions."
+  },
+  "examSettingsTermDefinitionsAvailable": "Con definiciones",
+  "examSettingsTermDefinitionsHidden": "Sin definiciones",
+  "examResultSettingsTermDefinitionsAvailableDescription": "Podías tocar los términos subrayados para leer su definición.",
+  "examResultSettingsTermDefinitionsHiddenDescription": "Los enunciados no mostraban definiciones, como en el examen.",
   "examSettingsDrawTitle": "Qué preguntas salen",
   "examSettingsDrawBalanced": "Todas",
   "examSettingsDrawUnansweredFirst": "Sin responder",
@@ -669,5 +679,234 @@
   "examSettingsScoringTitle": "Puntuación",
   "examSettingsScoringCorrect": "Acierto",
   "examSettingsScoringIncorrect": "Fallo",
-  "examSettingsScoringUnanswered": "En blanco"
+  "examSettingsScoringUnanswered": "En blanco",
+  "premiumSheetTitle": "Hazte Premium",
+  "@premiumSheetTitle": {
+    "description": "Title of the Premium sheet when the user did not spend free uses of the feature they tried, such as a feature only Premium has."
+  },
+  "premiumSheetOfficialExamsSpent": "{count, plural, =1{Has hecho tu examen oficial gratis} other{Has hecho tus {count} exámenes oficiales gratis}}",
+  "@premiumSheetOfficialExamsSpent": {
+    "description": "Title of the Premium sheet once a user without Premium has started every free official exam.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "premiumSheetSimulacrosSpent": "{count, plural, =1{Has hecho tu simulacro gratis} other{Has hecho tus {count} simulacros gratis}}",
+  "@premiumSheetSimulacrosSpent": {
+    "description": "Title of the Premium sheet once a user without Premium has started every free simulacro.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "premiumSheetCustomPresetsSpent": "{count, plural, =1{Has creado tu plantilla gratis} other{Has creado tus {count} plantillas gratis}}",
+  "@premiumSheetCustomPresetsSpent": {
+    "description": "Title of the Premium sheet once a user without Premium has created every free simulacro preset.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "premiumSheetFullSearchesSpent": "{count, plural, =1{Has hecho tu búsqueda completa gratis} other{Has hecho tus {count} búsquedas completas gratis}}",
+  "@premiumSheetFullSearchesSpent": {
+    "description": "Title of the Premium sheet once a user without Premium has seen every result of a search as many times as is free.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "premiumSheetBody": "Con Premium no tienes límites, hasta el día del examen.",
+  "@premiumSheetBody": {
+    "description": "Under the title of the Premium sheet."
+  },
+  "premiumBenefitOfficialExam": "Exámenes oficiales ilimitados",
+  "@premiumBenefitOfficialExam": {
+    "description": "A line of what Premium includes, in the Premium sheet."
+  },
+  "premiumBenefitSimulacro": "Simulacros ilimitados",
+  "@premiumBenefitSimulacro": {
+    "description": "A line of what Premium includes, in the Premium sheet."
+  },
+  "premiumBenefitCustomPreset": "Tus propias plantillas de simulacro",
+  "@premiumBenefitCustomPreset": {
+    "description": "A line of what Premium includes, in the Premium sheet."
+  },
+  "premiumBenefitFullSearch": "Todos los resultados al buscar",
+  "@premiumBenefitFullSearch": {
+    "description": "A line of what Premium includes, in the Premium sheet."
+  },
+  "premiumSheetBuy": "Desbloquear por {price}",
+  "@premiumSheetBuy": {
+    "description": "The Premium sheet's buy button. The price is the store's, already formatted, such as 9,99 €.",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumSheetBuyWithoutPrice": "Desbloquear",
+  "@premiumSheetBuyWithoutPrice": {
+    "description": "The Premium sheet's buy button while the price is unknown."
+  },
+  "premiumSheetOneTimePayment": "Pago único, sin suscripción.",
+  "@premiumSheetOneTimePayment": {
+    "description": "Under the buy button of the Premium sheet."
+  },
+  "premiumSheetNotNow": "Ahora no",
+  "@premiumSheetNotNow": {
+    "description": "Closes the Premium sheet without buying."
+  },
+  "premiumSheetNotForSale": "Premium no se puede comprar en esta versión de la app.",
+  "@premiumSheetNotForSale": {
+    "description": "In the Premium sheet when this platform's store doesn't sell Premium, such as on the web."
+  },
+  "premiumSheetStoreUnavailable": "No se ha podido conectar con la tienda.",
+  "@premiumSheetStoreUnavailable": {
+    "description": "In the Premium sheet when the store can't be reached, to ask for the price or to buy."
+  },
+  "premiumSheetPending": "Tu pago está pendiente. Premium se activará en cuanto se complete.",
+  "@premiumSheetPending": {
+    "description": "In the Premium sheet when the store took the order and the payment finishes later."
+  },
+  "premiumSheetPaymentNotAllowed": "Esta cuenta no puede hacer compras. Revisa los controles parentales de la tienda.",
+  "@premiumSheetPaymentNotAllowed": {
+    "description": "In the Premium sheet when this device or account may not pay."
+  },
+  "premiumSheetPurchaseFailed": "No se ha podido completar la compra. Inténtalo de nuevo.",
+  "@premiumSheetPurchaseFailed": {
+    "description": "In the Premium sheet when buying failed for any other reason."
+  },
+  "featureLimits": "Límites",
+  "@featureLimits": {
+    "description": "Settings developer option and title of the page that shows what each feature allows and how much the user used of it."
+  },
+  "featureLimitsSubtitle": "Lo que permite cada función y lo que llevas usado",
+  "@featureLimitsSubtitle": {
+    "description": "Under the settings option that opens the limits page."
+  },
+  "featureLimitsLoadFailure": "No se han podido cargar los límites.",
+  "@featureLimitsLoadFailure": {
+    "description": "On the limits page when they fail to load."
+  },
+  "featureLimitOfficialExam": "Exámenes oficiales",
+  "@featureLimitOfficialExam": {
+    "description": "On the limits page, the feature of starting the official exam."
+  },
+  "featureLimitSimulacro": "Simulacros",
+  "@featureLimitSimulacro": {
+    "description": "On the limits page, the feature of starting a simulacro."
+  },
+  "featureLimitCustomPreset": "Plantillas propias",
+  "@featureLimitCustomPreset": {
+    "description": "On the limits page, the feature of creating a simulacro preset of one's own."
+  },
+  "featureLimitFullSearch": "Todos los resultados al buscar",
+  "@featureLimitFullSearch": {
+    "description": "On the limits page, the feature of seeing every result of a question search."
+  },
+  "featureLimitUnlimited": "Ilimitado",
+  "@featureLimitUnlimited": {
+    "description": "On the limits page, for a feature without limit."
+  },
+  "featureLimitLocked": "No disponible",
+  "@featureLimitLocked": {
+    "description": "On the limits page, for a feature the user may not use."
+  },
+  "featureLimitPreview": "{count, plural, =1{Solo el primer resultado} other{Solo los {count} primeros resultados}}",
+  "@featureLimitPreview": {
+    "description": "On the limits page, for a list of which the user sees only the first items.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featureLimitUses": "Usados: {used} de {limit}",
+  "@featureLimitUses": {
+    "description": "On the limits page, how many of the uses a feature allows count now.",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "featureLimitForLife": "No se renueva",
+  "@featureLimitForLife": {
+    "description": "On the limits page, after the uses of a feature whose uses count forever."
+  },
+  "featureLimitWindow": "Cada uso cuenta durante {duration}",
+  "@featureLimitWindow": {
+    "description": "On the limits page, after the uses of a feature whose uses count for a period, while none counts. The duration is featureLimitDays or featureLimitHours.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "featureLimitRenewsAt": "Recuperas un uso el {date}",
+  "@featureLimitRenewsAt": {
+    "description": "On the limits page, when the oldest use that counts stops counting. The date is formatted, with the time.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featureLimitTrial": "Prueba de {duration}",
+  "@featureLimitTrial": {
+    "description": "On the limits page, for a feature open for a period from the first use. The duration is featureLimitDays or featureLimitHours.",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "featureLimitTrialNotStarted": "Empieza con el primer uso",
+  "@featureLimitTrialNotStarted": {
+    "description": "On the limits page, after a trial that has not started."
+  },
+  "featureLimitTrialEndsAt": "Termina el {date}",
+  "@featureLimitTrialEndsAt": {
+    "description": "On the limits page, when a trial in progress ends. The date is formatted, with the time.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featureLimitTrialEnded": "Terminó el {date}",
+  "@featureLimitTrialEnded": {
+    "description": "On the limits page, when a trial ended. The date is formatted, with the time.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "featureLimitDays": "{count, plural, =1{1 día} other{{count} días}}",
+  "@featureLimitDays": {
+    "description": "A period on the limits page, in days.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featureLimitHours": "{count, plural, =1{1 hora} other{{count} horas}}",
+  "@featureLimitHours": {
+    "description": "A period on the limits page, in hours.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

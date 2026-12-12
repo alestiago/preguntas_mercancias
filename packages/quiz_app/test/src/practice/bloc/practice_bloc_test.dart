@@ -542,6 +542,7 @@ void main() {
               id: 'quick',
               questionCount: 10,
               feedback: ImmediateExamFeedback(),
+              termDefinitions: AvailableExamTermDefinitions(),
             ),
             origin: ExamOrigin(
               presetName: 'Repaso rápido',
@@ -561,6 +562,7 @@ void main() {
               questionCount: 10,
               feedback: ImmediateExamFeedback(),
               searchText: 'frenos',
+              termDefinitions: AvailableExamTermDefinitions(),
             ),
           );
           expect(result.settings.isOfficialExam, isFalse);

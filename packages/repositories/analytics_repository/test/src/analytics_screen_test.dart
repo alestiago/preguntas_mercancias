@@ -23,6 +23,7 @@ void main() {
         AnalyticsScreen.examPresetEditor: 'exam_preset_editor',
         AnalyticsScreen.glossary: 'glossary',
         AnalyticsScreen.questionCredits: 'question_credits',
+        AnalyticsScreen.featureLimits: 'feature_limits',
       },
     );
   });

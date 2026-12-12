@@ -13,6 +13,7 @@ final class ExamResultSettings extends Equatable {
     this.searchText,
     this.scoring = const PointsExamScoring(),
     this.draw = const BalancedBySectionExamDraw(),
+    this.termDefinitions = const AvailableExamTermDefinitions(),
   });
 
   /// The settings of the bank's own [exam], drawn from the whole bank.
@@ -22,6 +23,7 @@ final class ExamResultSettings extends Equatable {
         feedback: exam.feedback,
         scoring: exam.scoring,
         draw: exam.draw,
+        termDefinitions: exam.termDefinitions,
       );
 
   /// The preset's name, or null for the bank's own exam.
@@ -43,6 +45,10 @@ final class ExamResultSettings extends Equatable {
   /// Which questions it favored when they were drawn.
   final ExamDraw draw;
 
+  /// Whether its prompts linked their glossary terms. By default they did, as
+  /// in every simulacro saved before simulacros could hide them.
+  final ExamTermDefinitions termDefinitions;
+
   /// Whether the exam was the bank's own, drawn from the whole bank. Only
   /// these scores are comparable with each other.
   bool get isOfficialExam => presetName == null && searchText == null;
@@ -55,5 +61,6 @@ final class ExamResultSettings extends Equatable {
     searchText,
     scoring,
     draw,
+    termDefinitions,
   ];
 }

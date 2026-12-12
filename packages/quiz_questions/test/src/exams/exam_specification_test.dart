@@ -26,6 +26,22 @@ void main() {
     );
   });
 
+  test('hides the definitions of terms by default, as a real exam does', () {
+    const exam = ExamSpecification(id: 'exam', questionCount: 30);
+
+    expect(exam.termDefinitions, const HiddenExamTermDefinitions());
+    expect(
+      exam,
+      isNot(
+        const ExamSpecification(
+          id: 'exam',
+          questionCount: 30,
+          termDefinitions: AvailableExamTermDefinitions(),
+        ),
+      ),
+    );
+  });
+
   test('compares by value', () {
     const exam = ExamSpecification(id: 'exam', questionCount: 30);
 

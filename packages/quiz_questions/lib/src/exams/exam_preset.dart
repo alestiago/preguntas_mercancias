@@ -15,6 +15,7 @@ final class ExamPreset extends Equatable {
     this.feedback = const EndOfExamFeedback(),
     this.scoring = const PointsExamScoring(),
     this.draw = const BalancedBySectionExamDraw(),
+    this.termDefinitions = const AvailableExamTermDefinitions(),
   }) : assert(questionCount > 0, 'A preset needs at least one question.');
 
   /// Starts the id of every preset that a user creates, so it never equals
@@ -51,6 +52,10 @@ final class ExamPreset extends Equatable {
   /// Which questions it asks. By default, any, balanced by section.
   final ExamDraw draw;
 
+  /// Whether its prompts link their glossary terms. Unlike the official exam,
+  /// a preset keeps them by default: it is for studying.
+  final ExamTermDefinitions termDefinitions;
+
   /// The rules of a simulacro that follows this preset. Rules a preset
   /// doesn't choose keep their defaults.
   ExamSpecification toExamSpecification() {
@@ -60,6 +65,7 @@ final class ExamPreset extends Equatable {
       feedback: feedback,
       scoring: scoring,
       draw: draw,
+      termDefinitions: termDefinitions,
     );
   }
 
@@ -69,6 +75,7 @@ final class ExamPreset extends Equatable {
     ExamFeedback? feedback,
     ExamScoring? scoring,
     ExamDraw? draw,
+    ExamTermDefinitions? termDefinitions,
   }) {
     return ExamPreset(
       id: id,
@@ -77,9 +84,18 @@ final class ExamPreset extends Equatable {
       feedback: feedback ?? this.feedback,
       scoring: scoring ?? this.scoring,
       draw: draw ?? this.draw,
+      termDefinitions: termDefinitions ?? this.termDefinitions,
     );
   }
 
   @override
-  List<Object?> get props => [id, name, questionCount, feedback, scoring, draw];
+  List<Object?> get props => [
+    id,
+    name,
+    questionCount,
+    feedback,
+    scoring,
+    draw,
+    termDefinitions,
+  ];
 }

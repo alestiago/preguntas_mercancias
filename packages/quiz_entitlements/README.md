@@ -14,6 +14,7 @@ purchases and the uses, and builds a `FeatureAccess` from them (ADR 0012).
 | `FeatureRule` | How much of a feature is allowed: unlimited, locked, N uses (ever or per period), a trial from the first use, or the first N items |
 | `FeaturePolicy` | One app's rules: the free ones, and what each entitlement gives instead |
 | `FeatureAccess` | What the user may use at one moment: the policy, what they own, when they used each feature. `decide(feature)` answers with a `FeatureDecision` |
+| `FeatureUsage` | What `FeatureAccess.usageOf(feature)` reports, to show the limits: the rule that applies, the uses that count, and when one is given back or a trial ends |
 | `FeatureDecision` | Allowed (with the uses left), partial (how many items) or denied (why), plus the `unlocks` that would give more |
 
 ## Example

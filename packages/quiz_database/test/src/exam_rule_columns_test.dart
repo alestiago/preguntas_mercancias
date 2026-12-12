@@ -28,6 +28,35 @@ void main() {
     });
   });
 
+  group('exam term definitions codes', () {
+    test('are the stored codes, which never change', () {
+      expect(
+        examTermDefinitionsCode(const AvailableExamTermDefinitions()),
+        'available',
+      );
+      expect(
+        examTermDefinitionsCode(const HiddenExamTermDefinitions()),
+        'hidden',
+      );
+    });
+
+    test('read back the term definitions they store', () {
+      for (final termDefinitions in const <ExamTermDefinitions>[
+        AvailableExamTermDefinitions(),
+        HiddenExamTermDefinitions(),
+      ]) {
+        expect(
+          examTermDefinitionsFromCode(examTermDefinitionsCode(termDefinitions)),
+          termDefinitions,
+        );
+      }
+    });
+
+    test('reject an unknown code', () {
+      expect(() => examTermDefinitionsFromCode('shown'), throwsFormatException);
+    });
+  });
+
   group('exam scoring columns', () {
     test('read back the scoring they store', () {
       const scoring = PointsExamScoring(

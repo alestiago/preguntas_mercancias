@@ -12,6 +12,7 @@ import 'package:study_progress_repository/study_progress_repository.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
+import '../glossary/cubit/glossary_terms_cubit.dart';
 import '../navigation/app_navigator.dart';
 import '../shared/state/action_cubit.dart';
 import 'cubit/exam_draw_counts_cubit.dart';
@@ -39,6 +40,11 @@ class ExamPresetEditorPage extends StatelessWidget implements AppPage {
 
   /// Finds the switch for immediate feedback in tests.
   static const feedbackSwitchKey = ValueKey('exam-preset-feedback-switch');
+
+  /// Finds the switch for the definitions of terms in tests.
+  static const termDefinitionsSwitchKey = ValueKey(
+    'exam-preset-term-definitions-switch',
+  );
 
   /// Finds the control that chooses which questions come out in tests.
   static const drawControlKey = ValueKey('exam-preset-draw-control');
@@ -129,6 +135,7 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
   late bool _immediateFeedback;
   late ExamDraw _draw;
   late PointsExamScoring _scoring;
+  late ExamTermDefinitions _termDefinitions;
 
   /// Whether saving found the question count out of range. Its error shows
   /// from then until the count is fixed.
@@ -145,6 +152,8 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
     );
     _immediateFeedback = preset?.feedback is ImmediateExamFeedback;
     _draw = preset?.draw ?? const BalancedBySectionExamDraw();
+    _termDefinitions =
+        preset?.termDefinitions ?? const AvailableExamTermDefinitions();
     _scoring = switch (preset?.scoring ?? const PointsExamScoring()) {
       final PointsExamScoring scoring => scoring,
     };
@@ -170,7 +179,8 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
       ? const ImmediateExamFeedback()
       : const EndOfExamFeedback();
 
-  /// Whether every rule is the official exam's. The name may differ.
+  /// Whether every rule is the official exam's. The name may differ, and so
+  /// may the definitions of terms: they help to study, not to score.
   bool get _isOfficial {
     final official = widget.officialExam;
     return _questionCount == official.questionCount &&
@@ -179,7 +189,8 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
         _scoring == official.scoring;
   }
 
-  /// Brings every rule back to the official exam's, keeping the name.
+  /// Brings every rule back to the official exam's, keeping the name and the
+  /// definitions of terms.
   void _resetToOfficial() {
     final official = widget.officialExam;
     setState(() {
@@ -208,6 +219,10 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
     final l10n = AppLocalizations.of(context);
     final preset = widget.preset;
     const sectionSpacing = SizedBox(height: AppSpacing.space28);
+    // Only a bank with terms has definitions to hide (ADR 0010).
+    final hasGlossary = context.select(
+      (GlossaryTermsCubit cubit) => cubit.state.terms.isNotEmpty,
+    );
 
     return _WriteFailedListener(
       onFailed: (context) => ScaffoldMessenger.of(context)
@@ -255,6 +270,13 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
             immediateFeedback: _immediateFeedback,
             onChanged: (value) => setState(() => _immediateFeedback = value),
           ),
+          if (hasGlossary) ...[
+            sectionSpacing,
+            _TermDefinitionsSection(
+              termDefinitions: _termDefinitions,
+              onChanged: (value) => setState(() => _termDefinitions = value),
+            ),
+          ],
           sectionSpacing,
           _ScoringSection(
             scoring: _scoring,
@@ -292,6 +314,7 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
       feedback: _feedback,
       scoring: _scoring,
       draw: _draw,
+      termDefinitions: _termDefinitions,
     );
     if (saved != null && context.mounted) {
       AppNavigator.pop(context, saved);
@@ -337,7 +360,8 @@ const _draws = [
 ];
 
 /// The editor's page: a top bar with [title] and [actions], the fields in
-/// [children], which scroll, and the [footer] fixed below them.
+/// [children], which scroll, and the [footer] fixed below them, stretched to
+/// the width of the content.
 class _Layout extends StatelessWidget {
   const _Layout({
     required this.title,
@@ -374,7 +398,8 @@ class _Layout extends StatelessWidget {
               AppSpacing.space20,
             ),
           ),
-          child: footer,
+          // As wide as the frame lets it, like the app's other main buttons.
+          child: SizedBox(width: double.infinity, child: footer),
         ),
       ),
     );
@@ -446,6 +471,46 @@ class _FeedbackSection extends StatelessWidget {
           subtitle: Text(l10n.examPresetImmediateFeedbackSubtitle),
           trailing: AppSwitch(value: immediateFeedback, onChanged: onChanged),
           onTap: () => onChanged(!immediateFeedback),
+          showsChevron: false,
+        ),
+      ],
+    );
+  }
+}
+
+/// Whether prompts link their terms to their definitions.
+class _TermDefinitionsSection extends StatelessWidget {
+  const _TermDefinitionsSection({
+    required this.termDefinitions,
+    required this.onChanged,
+  });
+
+  final ExamTermDefinitions termDefinitions;
+  final ValueChanged<ExamTermDefinitions> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final available = switch (termDefinitions) {
+      AvailableExamTermDefinitions() => true,
+      HiddenExamTermDefinitions() => false,
+    };
+    void toggle(bool value) => onChanged(
+      value
+          ? const AvailableExamTermDefinitions()
+          : const HiddenExamTermDefinitions(),
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _SectionLabel(child: Text(l10n.examSettingsTermDefinitionsTitle)),
+        AppListRow(
+          key: ExamPresetEditorPage.termDefinitionsSwitchKey,
+          title: Text(l10n.examPresetTermDefinitionsTitle),
+          subtitle: Text(l10n.examPresetTermDefinitionsSubtitle),
+          trailing: AppSwitch(value: available, onChanged: toggle),
+          onTap: () => toggle(!available),
           showsChevron: false,
         ),
       ],

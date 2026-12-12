@@ -21,6 +21,7 @@ import '../practice/launch/practice_launch.dart';
 import '../practice/launch/exam_origin.dart';
 import '../practice/practice_page.dart';
 import '../practice/summary/practice_summary_page.dart';
+import '../premium/premium_sheet.dart';
 import '../settings/bloc/settings_bloc.dart';
 import '../shared/exam_settings.dart';
 import '../shared/feature_availability.dart';
@@ -199,6 +200,7 @@ class _ExamSetupContent extends StatelessWidget {
                     isSelected: option.id == state.selectedId,
                     onSelected: () =>
                         context.read<ExamSetupCubit>().select(option.id),
+                    onLocked: (locked) => _unlock(context, option, locked),
                   ),
                   const SizedBox(height: AppSpacing.space8 + 2),
                 ],
@@ -233,6 +235,23 @@ class _ExamSetupContent extends StatelessWidget {
     );
   }
 
+  /// Offers what unlocks [option], and selects it once unlocked.
+  Future<void> _unlock(
+    BuildContext context,
+    ExamOption option,
+    FeatureLocked locked,
+  ) async {
+    final cubit = context.read<ExamSetupCubit>();
+    final unlocked = await PremiumSheet.show(
+      context,
+      feature: locked.feature,
+      offer: locked.offer,
+    );
+    if (unlocked) {
+      cubit.select(option.id);
+    }
+  }
+
   /// Opens the editor, and selects the preset it creates.
   Future<void> _createPreset(BuildContext context) async {
     final cubit = context.read<ExamSetupCubit>();
@@ -248,11 +267,15 @@ class _ExamOptionTile extends StatelessWidget {
     required this.option,
     required this.isSelected,
     required this.onSelected,
+    required this.onLocked,
   });
 
   final ExamOption option;
   final bool isSelected;
   final VoidCallback onSelected;
+
+  /// Tapped while the app's policy locks it, to offer what unlocks it.
+  final ValueChanged<FeatureLocked> onLocked;
 
   @override
   Widget build(BuildContext context) {
@@ -270,11 +293,16 @@ class _ExamOptionTile extends StatelessWidget {
       inMutuallyExclusiveGroup: true,
       checked: isSelected,
       child: Opacity(
-        opacity: option.canStart ? 1 : 0.5,
+        // A locked option stays bright: tapping it offers Premium.
+        opacity: option.isAvailable ? 1 : 0.5,
         child: AppChoiceTile(
           key: ExamSetupPage.optionKey(option.id),
           state: isSelected ? AppChoiceState.selected : AppChoiceState.idle,
-          onTap: option.canStart ? onSelected : null,
+          onTap: switch (option.availability) {
+            _ when !option.isAvailable => null,
+            FeatureAvailable() => onSelected,
+            final FeatureLocked locked => () => onLocked(locked),
+          },
           trailing: option is OfficialExamOption
               ? Tooltip(
                   message: l10n.officialExamLocked,

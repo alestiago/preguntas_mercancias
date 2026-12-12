@@ -20,8 +20,9 @@ often get wrong:
   A dump is fixed once its version exists. If regen says the schema "differs
   from the current schema", you changed tables without incrementing
   `schemaVersion`.
-- **Column codes are stored user data**: the codes of `examDrawCode` and
-  `examFeedbackCode` never change after a release.
+- **Column codes are stored user data**: the codes of `examDrawCode`,
+  `examFeedbackCode` and `examTermDefinitionsCode` never change after a
+  release.
 - **`build_runner` says "Tried to delete from package not in the build"**: a
   file was renamed in a dependency. Delete `.dart_tool/build` and run it again.
 - **Hotspot**: the schema file conflicts easily across parallel branches.

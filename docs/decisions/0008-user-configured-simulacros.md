@@ -32,7 +32,7 @@ edited or deleted after a result is saved.
   equals an exam id of its bank (`QuizAppConfiguration` asserts it).
 - **A result stores a copy of its settings** (`ExamResultSettings`): the
   preset name (null for the official exam), the question count asked for, the
-  feedback, the scoring, the draw, and the search text (null when drawn from
+  feedback, the scoring, the draw, the term definitions, and the search text (null when drawn from
   the whole bank). The
   history shows and retakes a result from that copy, never from the current
   preset. A result counts as **official** when it has neither a preset name nor
@@ -51,6 +51,16 @@ edited or deleted after a result is saved.
   `drawExamQuestions` takes the codes of the answered questions and of the
   mistakes: which questions count as mistakes is the app's to decide, not the
   question domain's.
+- **The official exam hides the definitions of terms; presets choose**
+  (2026-12-12). `ExamTermDefinitions` says whether prompts link their glossary
+  terms (ADR 0010) during a simulacro. An `ExamSpecification` hides them by
+  default, as a real exam has no glossary, so the bank's exam and a simulacro
+  of every search match (which follows its rules) show prompts as plain text.
+  An `ExamPreset` keeps them by default, since presets are for studying; the
+  editor has a switch only when the bank has terms. The result and the
+  simulacro in progress keep the choice with their other settings, and
+  practice outside a simulacro always links terms. «Como el examen oficial»
+  leaves the choice as it is: it brings back the rules that score.
 - **A result's points come from its counts and the scoring it kept**, so no
   column stores them. They may be negative. `scoreRatio`, frozen as before,
   goes from 0 to 1: a negative score counts as 0. A simulacro passes with at
@@ -101,14 +111,19 @@ edited or deleted after a result is saved.
   saved before get the defaults, which are how they scored and drew. The draw
   codes (`balancedBySection`, `unansweredFirst`, `mistakesFirst`) are stored
   user data.
+- Schema version 6 adds the term definitions (`available` or `hidden`, stored
+  user data) to the same three tables. Rows saved before get `available`,
+  which is how every simulacro showed its prompts, so a simulacro in progress
+  continues as it started (ADR 0009).
 - Clearing progress keeps presets: they are settings, not study data.
 - Tests: `exam_preset_test.dart` (quiz_questions), the migration tests in
   `quiz_database`, the tests of `exam_preset_repository` and
   `exam_repository`, `exam_setup_page_test.dart`,
   `exam_presets_page_test.dart`, `exam_preset_editor_page_test.dart`,
   `exam_result_settings_page_test.dart`, `exam_history_list_test.dart`,
-  `practice_summary_page_test.dart` and `exam_settings_test.dart` in
-  `quiz_app`.
+  `practice_summary_page_test.dart`, `exam_settings_test.dart`,
+  `practice_session_configuration_test.dart` and `simulacro_page_test.dart`
+  in `quiz_app`.
 
 ## Related code
 

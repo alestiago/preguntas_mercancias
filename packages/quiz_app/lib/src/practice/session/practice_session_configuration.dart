@@ -191,6 +191,13 @@ final class PracticeSessionConfiguration extends Equatable {
     EndOfExamFeedback() => false,
   };
 
+  /// Whether prompts link their glossary terms to their definitions. Outside
+  /// a simulacro they always do.
+  bool get showsTermDefinitions => switch (exam?.termDefinitions) {
+    null || AvailableExamTermDefinitions() => true,
+    HiddenExamTermDefinitions() => false,
+  };
+
   ExamScoring get scoring => exam?.scoring ?? const PointsExamScoring();
 
   bool get showsExitAction => mode == PracticeMode.exam;

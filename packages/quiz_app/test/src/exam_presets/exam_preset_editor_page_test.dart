@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test_kit/flutter_test_kit.dart';
+import 'package:ui_kit/ui_kit.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
@@ -26,12 +28,14 @@ void main() {
   Future<QuizAppRobot> openPresets(
     WidgetTester tester, {
     FakeStudyProgressRepository? studyProgress,
+    Glossary glossary = Glossary.empty,
   }) async {
     await tester.pumpApp(
       loadQuestions: (_) async => QuizAppFixtures.questions(),
       examRepository: FakeExamRepository.closedAfterTest(),
       studyProgressRepository: studyProgress,
       examPresetRepository: presetStore,
+      loadGlossary: () async => glossary,
     );
     final robot = QuizAppRobot(tester);
     await robot.openSettings();
@@ -116,6 +120,50 @@ void main() {
     );
   });
 
+  testWidgets('hides the definitions of terms when asked, if the bank has '
+      'them', (tester) async {
+    final robot = await openPresets(
+      tester,
+      glossary: QuizAppFixtures.glossary(),
+    );
+
+    await robot.createExamPreset();
+    expect(
+      find.byKey(ExamPresetEditorPage.termDefinitionsSwitchKey),
+      findsOneWidget,
+    );
+    await robot.savePreset(name: 'Sin ayudas', termDefinitions: false);
+
+    final created = presetStore.presets.last;
+    expect(created.termDefinitions, const HiddenExamTermDefinitions());
+  });
+
+  testWidgets('keeps the definitions of terms by default', (tester) async {
+    final robot = await openPresets(
+      tester,
+      glossary: QuizAppFixtures.glossary(),
+    );
+
+    await robot.createExamPreset();
+    await robot.savePreset(name: 'Con ayudas');
+
+    final created = presetStore.presets.last;
+    expect(created.termDefinitions, const AvailableExamTermDefinitions());
+  });
+
+  testWidgets('has no switch for definitions in a bank without terms', (
+    tester,
+  ) async {
+    final robot = await openPresets(tester);
+
+    await robot.createExamPreset();
+
+    expect(
+      find.byKey(ExamPresetEditorPage.termDefinitionsSwitchKey),
+      findsNothing,
+    );
+  });
+
   testWidgets('the points sheet stops at the limits of each answer', (
     tester,
   ) async {
@@ -183,6 +231,30 @@ void main() {
     expect(
       find.ancestor(of: saveButton, matching: find.byType(Scrollable)),
       findsNothing,
+    );
+  });
+
+  testWidgets('stretches the save button across the content', (tester) async {
+    tester.useViewport(TestViewport.phone);
+    final robot = await openPresets(tester);
+    await robot.createExamPreset();
+
+    expect(
+      tester.getSize(find.byKey(ExamPresetEditorPage.saveButtonKey)).width,
+      TestViewport.phone.size.width - 2 * AppLayout.pageHorizontalInset,
+    );
+  });
+
+  testWidgets('limits the save button to the content width on wide screens', (
+    tester,
+  ) async {
+    tester.useViewport(TestViewport.tablet);
+    final robot = await openPresets(tester);
+    await robot.createExamPreset();
+
+    expect(
+      tester.getSize(find.byKey(ExamPresetEditorPage.saveButtonKey)).width,
+      AppLayout.maxContentWidth - 2 * AppLayout.pageHorizontalInset,
     );
   });
 }

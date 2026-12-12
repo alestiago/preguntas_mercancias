@@ -9,6 +9,7 @@ import 'package:quiz_questions/quiz_questions.dart';
 import 'package:quiz_app_test/quiz_app_test.dart';
 import 'package:quiz_app/testing.dart';
 import 'package:study_progress_repository/study_progress_repository.dart';
+import 'package:ui_kit/ui_kit.dart';
 
 void main() {
   testWidgets('supports a narrow viewport with large text', (tester) async {
@@ -31,6 +32,49 @@ void main() {
     expect(find.text('Finalizar'), findsOneWidget);
     expect(tester.takeException(), isNull);
     semantics.dispose();
+  });
+
+  group('definitions of terms', () {
+    List<AppTextAnnotation> promptAnnotations(WidgetTester tester) => tester
+        .widget<AppAnnotatedText>(find.byType(AppAnnotatedText))
+        .annotations;
+
+    testWidgets('are hidden by the official exam, as in a real exam', (
+      tester,
+    ) async {
+      final question = QuizAppFixtures.questionWithGlossaryTerm();
+
+      await _pumpSimulacroPage(
+        tester,
+        progressStore: FakeExamRepository.closedAfterTest(),
+        sessionClock: _FakePracticeSessionClock(Duration.zero),
+        loadQuestions: (_) async => [question],
+        glossary: QuizAppFixtures.glossary(),
+      );
+
+      expect(find.text(question.prompt, findRichText: true), findsOneWidget);
+      expect(promptAnnotations(tester), isEmpty);
+    });
+
+    testWidgets('are linked when the simulacro keeps them', (tester) async {
+      final question = QuizAppFixtures.questionWithGlossaryTerm();
+
+      await _pumpSimulacroPage(
+        tester,
+        progressStore: FakeExamRepository.closedAfterTest(),
+        sessionClock: _FakePracticeSessionClock(Duration.zero),
+        loadQuestions: (_) async => [question],
+        exam: const ExamSpecification(
+          id: 'quick',
+          questionCount: 10,
+          termDefinitions: AvailableExamTermDefinitions(),
+        ),
+        glossary: QuizAppFixtures.glossary(),
+      );
+
+      final annotation = promptAnnotations(tester).single;
+      expect(annotation.range.textInside(question.prompt), 'EPOC');
+    });
   });
 
   testWidgets('starts a thirty-question simulacro', (tester) async {
@@ -460,6 +504,7 @@ Future<void> _pumpSimulacroPage(
   required PracticeSessionClock sessionClock,
   required TestQuestionLoader loadQuestions,
   ExamSpecification exam = QuizAppFixtures.exam,
+  Glossary glossary = Glossary.empty,
 }) {
   return tester.pumpPracticePage(
     PracticeSessionConfiguration.exam(exam: exam, shuffleAnswers: false),
@@ -467,6 +512,7 @@ Future<void> _pumpSimulacroPage(
     progressStore: progressStore,
     studyProgress: studyProgress,
     sessionClock: sessionClock,
+    glossary: glossary,
   );
 }
 

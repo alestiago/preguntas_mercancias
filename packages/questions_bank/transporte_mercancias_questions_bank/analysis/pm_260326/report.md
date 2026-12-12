@@ -424,14 +424,14 @@ Includes laws, bodies and places: read before drawing conclusions.
 **Tip under test:** Which few glossary terms appear in most questions, so knowing them pays off most?  
 **Checked by:** Script
 
-3251 of 4475 questions (72.6%) contain at least one of the 330 terms. The top terms cover: top 10, 17.9%; top 20, 29.5%; top 50, 47.1%; top 100, 60.2%.
+3253 of 4475 questions (72.7%) contain at least one of the 331 terms. The top terms cover: top 10, 17.9%; top 20, 29.5%; top 50, 47.0%; top 100, 60.2%.
 
 | Term | Questions | Share |
 | --- | --- | --- |
 | Mercancías peligrosas | 116 | 2.6% |
 | Porteador | 90 | 2.0% |
-| Autorización de transporte | 87 | 1.9% |
 | Sociedad anónima | 87 | 1.9% |
+| Autorización de transporte | 87 | 1.9% |
 | IVA | 86 | 1.9% |
 | IRPF | 84 | 1.9% |
 | Reglamento (CE) 561/2006 | 79 | 1.8% |
@@ -449,8 +449,8 @@ Includes laws, bodies and places: read before drawing conclusions.
 | Tacógrafo | 48 | 1.1% |
 | Contrato de transporte de mercancías | 47 | 1.1% |
 | Concurso de acreedores | 47 | 1.1% |
-| Factura | 45 | 1.0% |
 | Estiba | 45 | 1.0% |
+| Factura | 45 | 1.0% |
 | Cargador | 44 | 1.0% |
 | Cuenta de pérdidas y ganancias | 43 | 1.0% |
 

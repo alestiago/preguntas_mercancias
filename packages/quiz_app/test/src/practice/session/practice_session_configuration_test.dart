@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/practice/session/practice_session_configuration.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_questions/quiz_questions.dart';
 
 void main() {
   group('PracticeSessionConfiguration', () {
@@ -13,6 +14,7 @@ void main() {
           reopensIncorrectAnswers: false,
           allowsNavigation: false,
           showsElapsedTime: false,
+          showsTermDefinitions: true,
           showsExitAction: false,
           confirmsExit: false,
           usesFilteredEligibility: false,
@@ -25,6 +27,7 @@ void main() {
           reopensIncorrectAnswers: true,
           allowsNavigation: false,
           showsElapsedTime: false,
+          showsTermDefinitions: true,
           showsExitAction: false,
           confirmsExit: false,
           usesFilteredEligibility: true,
@@ -38,6 +41,7 @@ void main() {
           reopensIncorrectAnswers: false,
           allowsNavigation: false,
           showsElapsedTime: false,
+          showsTermDefinitions: true,
           showsExitAction: false,
           confirmsExit: false,
           usesFilteredEligibility: true,
@@ -53,6 +57,7 @@ void main() {
           reopensIncorrectAnswers: false,
           allowsNavigation: true,
           showsElapsedTime: true,
+          showsTermDefinitions: false,
           showsExitAction: true,
           confirmsExit: true,
           usesFilteredEligibility: false,
@@ -66,6 +71,7 @@ void main() {
           reopensIncorrectAnswers: false,
           allowsNavigation: false,
           showsElapsedTime: false,
+          showsTermDefinitions: true,
           showsExitAction: false,
           confirmsExit: false,
           usesFilteredEligibility: false,
@@ -79,6 +85,7 @@ void main() {
           reopensIncorrectAnswers: true,
           allowsNavigation: false,
           showsElapsedTime: false,
+          showsTermDefinitions: true,
           showsExitAction: false,
           confirmsExit: false,
           usesFilteredEligibility: true,
@@ -98,6 +105,10 @@ void main() {
           testCase.allowsNavigation,
         );
         expect(configuration.showsElapsedTime, testCase.showsElapsedTime);
+        expect(
+          configuration.showsTermDefinitions,
+          testCase.showsTermDefinitions,
+        );
         expect(configuration.showsExitAction, testCase.showsExitAction);
         expect(configuration.confirmsExitAfterAnswer, testCase.confirmsExit);
         expect(
@@ -115,6 +126,19 @@ void main() {
           testCase.mode != PracticeMode.pending,
         );
       }
+    });
+
+    test('shows the definitions of terms in a simulacro whose rules keep '
+        'them', () {
+      const configuration = PracticeSessionConfiguration.exam(
+        exam: ExamSpecification(
+          id: 'quick',
+          questionCount: 10,
+          termDefinitions: AvailableExamTermDefinitions(),
+        ),
+      );
+
+      expect(configuration.showsTermDefinitions, isTrue);
     });
 
     test('defines launch defaults', () {
