@@ -19,11 +19,13 @@ workspace:
   - packages/repositories/analytics_repository
   - packages/repositories/exam_preset_repository
   - packages/repositories/exam_repository
+  - packages/repositories/purchase_repository
   - packages/repositories/question_bank_repository
   - packages/repositories/search_repository
   - packages/repositories/settings_repository
   - packages/repositories/study_progress_repository
   - packages/posthog_analytics_client
+  - packages/in_app_purchase_client
   - packages/questions_bank/transporte_mercancias_questions_bank
   - packages/questions_bank/scs_enfermero_questions_bank
   - packages/ui_kit

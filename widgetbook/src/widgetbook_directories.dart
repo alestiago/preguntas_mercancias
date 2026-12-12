@@ -24,6 +24,7 @@ import 'scs_preguntas/lib/src/scs_study_tips.widgetbook.dart';
 import 'support/directory_tree.dart';
 import 'ui_kit/lib/src/banner/app_banner.widgetbook.dart';
 import 'ui_kit/lib/src/button/app_button.widgetbook.dart';
+import 'ui_kit/lib/src/check_list/app_check_list.widgetbook.dart';
 import 'ui_kit/lib/src/choice_tile/app_choice_tile.widgetbook.dart';
 import 'ui_kit/lib/src/confirm_dialog/app_confirm_dialog.widgetbook.dart';
 import 'ui_kit/lib/src/content_frame/app_content_frame.widgetbook.dart';
@@ -36,6 +37,7 @@ import 'ui_kit/lib/src/message_panel/app_message_panel.widgetbook.dart';
 import 'ui_kit/lib/src/number_stepper/app_number_stepper.widgetbook.dart';
 import 'ui_kit/lib/src/pill/app_pill.widgetbook.dart';
 import 'ui_kit/lib/src/progress_bar/app_progress_bar.widgetbook.dart';
+import 'ui_kit/lib/src/search_layout/app_search_layout.widgetbook.dart';
 import 'ui_kit/lib/src/segmented_control/app_segmented_control.widgetbook.dart';
 import 'ui_kit/lib/src/sheet/app_sheet.widgetbook.dart';
 import 'ui_kit/lib/src/stat/app_stat.widgetbook.dart';
@@ -43,6 +45,7 @@ import 'ui_kit/lib/src/status_badge/app_status_badge.widgetbook.dart';
 import 'ui_kit/lib/src/step_indicator/app_step_indicator.widgetbook.dart';
 import 'ui_kit/lib/src/surface/app_surface.widgetbook.dart';
 import 'ui_kit/lib/src/switch/app_switch.widgetbook.dart';
+import 'ui_kit/lib/src/table/app_table.widgetbook.dart';
 import 'ui_kit/lib/src/text_field/app_text_field.widgetbook.dart';
 import 'ui_kit/lib/src/top_bar/app_top_bar.widgetbook.dart';
 
@@ -50,6 +53,7 @@ import 'ui_kit/lib/src/top_bar/app_top_bar.widgetbook.dart';
 final widgetbookDirectories = directoryTree({
   'ui_kit/lib/src/banner': [appBannerComponent],
   'ui_kit/lib/src/button': [appButtonComponent],
+  'ui_kit/lib/src/check_list': [appCheckListComponent],
   'ui_kit/lib/src/choice_tile': [appChoiceTileComponent],
   'ui_kit/lib/src/confirm_dialog': [appConfirmDialogComponent],
   'ui_kit/lib/src/content_frame': [appContentFrameComponent],
@@ -62,6 +66,7 @@ final widgetbookDirectories = directoryTree({
   'ui_kit/lib/src/number_stepper': [appNumberStepperComponent],
   'ui_kit/lib/src/pill': [appPillComponent],
   'ui_kit/lib/src/progress_bar': [appProgressBarComponent],
+  'ui_kit/lib/src/search_layout': [appSearchLayoutComponent],
   'ui_kit/lib/src/segmented_control': [appSegmentedControlComponent],
   'ui_kit/lib/src/sheet': [appSheetComponent],
   'ui_kit/lib/src/stat': [appStatComponent],
@@ -69,6 +74,7 @@ final widgetbookDirectories = directoryTree({
   'ui_kit/lib/src/step_indicator': [appStepIndicatorComponent],
   'ui_kit/lib/src/surface': [appSurfaceComponent],
   'ui_kit/lib/src/switch': [appSwitchComponent],
+  'ui_kit/lib/src/table': [appTableComponent],
   'ui_kit/lib/src/text_field': [appTextFieldComponent],
   'ui_kit/lib/src/top_bar': [appTopBarComponent],
   'quiz_app/lib/src/home/widgets': [homeProgressSummaryComponent],

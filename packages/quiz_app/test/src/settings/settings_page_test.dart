@@ -48,15 +48,11 @@ void main() {
 
       expect(find.text('Ajustes'), findsOneWidget);
       expect(find.text('Estudio'), findsOneWidget);
-      expect(find.text('Información'), findsOneWidget);
       expect(
         find.text('Borra tus respuestas, estadísticas y simulacros.'),
         findsOneWidget,
       );
       expect(find.byKey(SettingsPage.resetProgressTileKey), findsOneWidget);
-      expect(find.text('Versión'), findsOneWidget);
-      expect(find.text('1.0.0+1'), findsOneWidget);
-      expect(find.byKey(SettingsPage.questionCreditsTileKey), findsNothing);
 
       final shuffleSwitchFinder = find.byKey(
         SettingsPage.shuffleAnswersSwitchKey,
@@ -119,6 +115,16 @@ void main() {
 
       expect(find.text('Progreso reiniciado'), findsOneWidget);
       expect(studyProgress.recordedAnswers, isEmpty);
+
+      // The information section is the last one, below the fold.
+      await tester.scrollUntilVisible(
+        find.text('1.0.0+1'),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(find.text('Información'), findsOneWidget);
+      expect(find.text('Versión'), findsOneWidget);
+      expect(find.byKey(SettingsPage.questionCreditsTileKey), findsNothing);
 
       Navigator.of(tester.element(find.text('Ajustes'))).pop();
       await tester.pumpAndSettle();

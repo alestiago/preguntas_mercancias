@@ -3,6 +3,7 @@ import '../glossary/cubit/glossary_terms_cubit.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quiz_entitlements/quiz_entitlements.dart';
 import 'package:exam_repository/exam_repository.dart';
 import 'package:ui_kit/ui_kit.dart';
 import 'package:analytics_repository/analytics_repository.dart'
@@ -11,6 +12,7 @@ import 'package:study_progress_repository/study_progress_repository.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
+import '../entitlements/cubit/entitlements_cubit.dart';
 import '../exam_presets/exam_presets_page.dart';
 import '../glossary/glossary_page.dart';
 import '../navigation/app_navigator.dart';
@@ -43,6 +45,9 @@ class SettingsPage extends StatelessWidget implements AppPage {
 
   /// Finds the tile that shows the onboarding again in tests.
   static const replayOnboardingTileKey = ValueKey('replay-onboarding-tile');
+
+  /// Finds the developer option that changes the entitlements in tests.
+  static const entitlementOverrideKey = ValueKey('entitlement-override');
 
   /// Finds the tile that opens the question credits in tests.
   static const questionCreditsTileKey = ValueKey('question-credits-tile');
@@ -81,170 +86,132 @@ class _SettingsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final colors = UiKitTheme.of(context).colors;
-    final questionCredits = context
-        .read<QuizAppConfiguration>()
-        .questionCredits
-        ?.call(context);
-    final glossary = context.read<GlossaryTermsCubit>().state;
 
-    return BlocConsumer<ProgressResetCubit, ActionStatus>(
-      listener: (context, status) {
-        final message = switch (status) {
-          ActionStatus.success => l10n.progressReset,
-          ActionStatus.failure => l10n.progressResetFailure,
-          ActionStatus.idle || ActionStatus.inProgress => null,
-        };
-        if (message != null) {
-          ScaffoldMessenger.of(context)
-              .showSnackBar(SnackBar(content: Text(message)));
-        }
-      },
-      builder: (context, resetState) {
-        final resetInProgress = resetState == ActionStatus.inProgress;
+    void showMessage(BuildContext context, String message) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
+    }
 
-        return Scaffold(
-          appBar: AppTopBar(title: Text(l10n.settingsTitle)),
-          body: SafeArea(
-            child: ListView(
-              padding: const EdgeInsets.only(bottom: 24),
-              children: [
-                _SettingsSection(
-                  key: const ValueKey('study-section'),
-                  title: Text(l10n.studySectionTitle),
-                  children: [
-                    BlocBuilder<SettingsBloc, SettingsState>(
-                      builder: (context, state) {
-                        final onChanged = state is SettingsLoaded
-                            ? (bool enabled) => context
-                                  .read<SettingsBloc>()
-                                  .add(AnswerShuffleToggled(enabled))
-                            : null;
-                        return AppListRow(
-                          key: SettingsPage.shuffleAnswersSwitchKey,
-                          title: Text(l10n.shuffleAnswersTitle),
-                          subtitle: Text(l10n.shuffleAnswersSubtitle),
-                          trailing: AppSwitch(
-                            value: state.answerShuffleEnabled,
-                            onChanged: onChanged,
-                          ),
-                          onTap: onChanged == null
-                              ? null
-                              : () => onChanged(!state.answerShuffleEnabled),
-                          showsChevron: false,
-                        );
-                      },
-                    ),
-                    AppListRow(
-                      key: SettingsPage.resetProgressTileKey,
-                      title: Text(
-                        l10n.resetProgress,
-                        style: TextStyle(color: colors.incorrect),
-                      ),
-                      subtitle: Text(l10n.resetProgressSubtitle),
-                      trailing: resetInProgress
-                          ? const SizedBox.square(
-                              dimension: 24,
-                              child: AppLoadingIndicator(
-                                style: AppLoadingIndicatorStyle(
-                                  dimension: 20,
-                                  strokeWidth: 2,
-                                ),
-                              ),
-                            )
-                          : null,
-                      onTap: resetInProgress
-                          ? null
-                          : () => _confirmResetProgress(context),
-                      showsChevron: false,
-                    ),
-                  ],
-                ),
-                // Only banks with a glossary (ADR 0010), loaded with the
-                // catalog before settings can open.
-                if (glossary.terms case final terms when terms.isNotEmpty)
-                  _SettingsSection(
-                    key: SettingsPage.glossarySectionKey,
-                    title: Text(l10n.glossarySectionTitle),
-                    children: [
-                      AppListRow(
-                        key: SettingsPage.glossaryTileKey,
-                        title: Text(l10n.glossaryTermsTitle),
-                        subtitle: Text(
-                          l10n.glossaryTermsSubtitle(terms.length),
-                        ),
-                        onTap: () => AppNavigator.push<void>(
-                          context,
-                          const GlossaryPage(),
-                        ),
-                      ),
-                    ],
-                  ),
-                _SettingsSection(
-                  key: const ValueKey('simulacro-section'),
-                  title: Text(l10n.simulacroSectionTitle),
-                  children: [
-                    AppListRow(
-                      key: SettingsPage.examPresetsTileKey,
-                      title: Text(l10n.examPresetsTitle),
-                      subtitle: Text(l10n.examPresetsSubtitle),
-                      onTap: () => AppNavigator.push<void>(
-                        context,
-                        const ExamPresetsPage(),
-                      ),
-                    ),
-                  ],
-                ),
-                if (showDeveloperOptions)
-                  _SettingsSection(
-                    key: const ValueKey('developer-options-section'),
-                    title: Text(l10n.developerOptionsTitle),
-                    children: [
-                      AppListRow(
-                        key: SettingsPage.replayOnboardingTileKey,
-                        title: Text(l10n.replayOnboarding),
-                        subtitle: Text(l10n.replayOnboardingSubtitle),
-                        // Settings' context pops the top route: onboarding.
-                        onTap: () => AppNavigator.push<void>(
-                          context,
-                          OnboardingPage(
-                            onFinished: () => AppNavigator.pop(context),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                _SettingsSection(
-                  key: const ValueKey('information-section'),
-                  title: Text(l10n.informationSectionTitle),
-                  children: [
-                    AppListRow(
-                      key: const ValueKey('app-version-tile'),
-                      title: Text(l10n.appVersion),
-                      trailing: Text(
-                        appVersion,
-                        style: TextStyle(
-                          fontWeight: FontWeight.w400,
-                          color: colors.onSurfaceMuted,
-                        ),
-                      ),
-                    ),
-                    if (questionCredits case final credits?)
-                      AppListRow(
-                        key: SettingsPage.questionCreditsTileKey,
-                        title: Text(l10n.questionCredits),
-                        onTap: () => AppNavigator.push<void>(
-                          context,
-                          QuestionCreditsPage(credits: credits),
-                        ),
-                      ),
-                  ],
-                ),
-              ],
-            ),
+    return MultiBlocListener(
+      listeners: [
+        _ProgressResetSucceededListener(
+          onSucceeded: (context) => showMessage(context, l10n.progressReset),
+        ),
+        _ProgressResetFailedListener(
+          onFailed: (context) =>
+              showMessage(context, l10n.progressResetFailure),
+        ),
+      ],
+      child: Scaffold(
+        appBar: AppTopBar(title: Text(l10n.settingsTitle)),
+        body: SafeArea(
+          child: ListView(
+            padding: const EdgeInsets.only(bottom: 24),
+            children: [
+              const _StudySection(),
+              const _GlossarySection(),
+              const _SimulacroSection(),
+              if (showDeveloperOptions) const _DeveloperOptionsSection(),
+              const _InformationSection(),
+            ],
           ),
-        );
-      },
+        ),
+      ),
+    );
+  }
+}
+
+/// Calls [onSucceeded] each time the progress is reset.
+class _ProgressResetSucceededListener
+    extends BlocListener<ProgressResetCubit, ActionStatus> {
+  _ProgressResetSucceededListener({
+    required void Function(BuildContext context) onSucceeded,
+  }) : super(
+         listenWhen: (_, status) => status == ActionStatus.success,
+         listener: (context, _) => onSucceeded(context),
+       );
+}
+
+/// Calls [onFailed] each time resetting the progress fails.
+class _ProgressResetFailedListener
+    extends BlocListener<ProgressResetCubit, ActionStatus> {
+  _ProgressResetFailedListener({
+    required void Function(BuildContext context) onFailed,
+  }) : super(
+         listenWhen: (_, status) => status == ActionStatus.failure,
+         listener: (context, _) => onFailed(context),
+       );
+}
+
+class _StudySection extends StatelessWidget {
+  const _StudySection();
+
+  @override
+  Widget build(BuildContext context) {
+    return _SettingsSection(
+      key: const ValueKey('study-section'),
+      title: Text(AppLocalizations.of(context).studySectionTitle),
+      children: const [_AnswerShuffleRow(), _ResetProgressRow()],
+    );
+  }
+}
+
+class _AnswerShuffleRow extends StatelessWidget {
+  const _AnswerShuffleRow();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final (:loaded, :enabled) = context.select(
+      (SettingsBloc bloc) => (
+        loaded: bloc.state is SettingsLoaded,
+        enabled: bloc.state.answerShuffleEnabled,
+      ),
+    );
+    final onChanged = loaded
+        ? (bool enabled) =>
+              context.read<SettingsBloc>().add(AnswerShuffleToggled(enabled))
+        : null;
+
+    return AppListRow(
+      key: SettingsPage.shuffleAnswersSwitchKey,
+      title: Text(l10n.shuffleAnswersTitle),
+      subtitle: Text(l10n.shuffleAnswersSubtitle),
+      trailing: AppSwitch(value: enabled, onChanged: onChanged),
+      onTap: onChanged == null ? null : () => onChanged(!enabled),
+      showsChevron: false,
+    );
+  }
+}
+
+class _ResetProgressRow extends StatelessWidget {
+  const _ResetProgressRow();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = UiKitTheme.of(context).colors;
+    final inProgress = context.select(
+      (ProgressResetCubit cubit) => cubit.state == ActionStatus.inProgress,
+    );
+
+    return AppListRow(
+      key: SettingsPage.resetProgressTileKey,
+      title: Text(
+        l10n.resetProgress,
+        style: TextStyle(color: colors.incorrect),
+      ),
+      subtitle: Text(l10n.resetProgressSubtitle),
+      trailing: inProgress
+          ? const SizedBox.square(
+              dimension: 24,
+              child: AppLoadingIndicator(
+                style: AppLoadingIndicatorStyle(dimension: 20, strokeWidth: 2),
+              ),
+            )
+          : null,
+      onTap: inProgress ? null : () => _confirmResetProgress(context),
+      showsChevron: false,
     );
   }
 
@@ -266,6 +233,182 @@ class _SettingsView extends StatelessWidget {
     }
 
     await context.read<ProgressResetCubit>().reset();
+  }
+}
+
+/// Only for banks with a glossary (ADR 0010), loaded with the catalog before
+/// settings can open. Shows nothing otherwise.
+class _GlossarySection extends StatelessWidget {
+  const _GlossarySection();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final termCount = context.select(
+      (GlossaryTermsCubit cubit) => cubit.state.terms.length,
+    );
+    if (termCount == 0) {
+      return const SizedBox.shrink();
+    }
+
+    return _SettingsSection(
+      key: SettingsPage.glossarySectionKey,
+      title: Text(l10n.glossarySectionTitle),
+      children: [
+        AppListRow(
+          key: SettingsPage.glossaryTileKey,
+          title: Text(l10n.glossaryTermsTitle),
+          subtitle: Text(l10n.glossaryTermsSubtitle(termCount)),
+          onTap: () => AppNavigator.push<void>(context, const GlossaryPage()),
+        ),
+      ],
+    );
+  }
+}
+
+class _SimulacroSection extends StatelessWidget {
+  const _SimulacroSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
+    return _SettingsSection(
+      key: const ValueKey('simulacro-section'),
+      title: Text(l10n.simulacroSectionTitle),
+      children: [
+        AppListRow(
+          key: SettingsPage.examPresetsTileKey,
+          title: Text(l10n.examPresetsTitle),
+          subtitle: Text(l10n.examPresetsSubtitle),
+          onTap: () =>
+              AppNavigator.push<void>(context, const ExamPresetsPage()),
+        ),
+      ],
+    );
+  }
+}
+
+class _DeveloperOptionsSection extends StatelessWidget {
+  const _DeveloperOptionsSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
+    return _SettingsSection(
+      key: const ValueKey('developer-options-section'),
+      title: Text(l10n.developerOptionsTitle),
+      children: [
+        AppListRow(
+          key: SettingsPage.replayOnboardingTileKey,
+          title: Text(l10n.replayOnboarding),
+          subtitle: Text(l10n.replayOnboardingSubtitle),
+          // Settings' context pops the top route: onboarding.
+          onTap: () => AppNavigator.push<void>(
+            context,
+            OnboardingPage(onFinished: () => AppNavigator.pop(context)),
+          ),
+        ),
+        const _EntitlementOverrideRow(),
+      ],
+    );
+  }
+}
+
+/// Tests the app with what the user really bought, with nothing, or with
+/// one entitlement. Up to three entitlements fit the segmented control.
+class _EntitlementOverrideRow extends StatelessWidget {
+  const _EntitlementOverrideRow();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final entitlementOverride = context.select(
+      (EntitlementsCubit cubit) => cubit.state.developerOverride,
+    );
+    // Null uses the real entitlements, then none, then each one alone.
+    final choices = <Set<Entitlement>?>[
+      null,
+      const {},
+      for (final entitlement in Entitlement.values) {entitlement},
+    ];
+    final selectedIndex = choices.indexWhere(
+      (choice) => switch ((choice, entitlementOverride)) {
+        (null, null) => true,
+        (final choice?, final current?) =>
+          choice.length == current.length && choice.containsAll(current),
+        _ => false,
+      },
+    );
+
+    return Column(
+      key: SettingsPage.entitlementOverrideKey,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppListRow(
+          title: Text(l10n.entitlementOverrideTitle),
+          subtitle: Text(l10n.entitlementOverrideSubtitle),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.space12),
+          child: AppSegmentedControl(
+            segments: [
+              Text(l10n.entitlementOverrideReal),
+              Text(l10n.entitlementOverrideNone),
+              for (final entitlement in Entitlement.values)
+                Text(switch (entitlement) {
+                  Entitlement.premium => l10n.entitlementPremium,
+                }),
+            ],
+            selectedIndex: selectedIndex,
+            onChanged: (index) =>
+                context.read<EntitlementsCubit>().setOverride(choices[index]),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _InformationSection extends StatelessWidget {
+  const _InformationSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = UiKitTheme.of(context).colors;
+    final questionCredits = context
+        .read<QuizAppConfiguration>()
+        .questionCredits
+        ?.call(context);
+
+    return _SettingsSection(
+      key: const ValueKey('information-section'),
+      title: Text(l10n.informationSectionTitle),
+      children: [
+        AppListRow(
+          key: const ValueKey('app-version-tile'),
+          title: Text(l10n.appVersion),
+          trailing: Text(
+            appVersion,
+            style: TextStyle(
+              fontWeight: FontWeight.w400,
+              color: colors.onSurfaceMuted,
+            ),
+          ),
+        ),
+        if (questionCredits case final credits?)
+          AppListRow(
+            key: SettingsPage.questionCreditsTileKey,
+            title: Text(l10n.questionCredits),
+            onTap: () => AppNavigator.push<void>(
+              context,
+              QuestionCreditsPage(credits: credits),
+            ),
+          ),
+      ],
+    );
   }
 }
 

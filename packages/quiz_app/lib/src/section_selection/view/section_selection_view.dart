@@ -39,10 +39,12 @@ class SectionSelectionView extends StatelessWidget {
 
     return Scaffold(
       appBar: AppTopBar(
-        title: Text(switch (mode) {
-          PracticeMode.review => l10n.reviewPracticeTitle,
-          _ => l10n.pendingQuestions,
-        }),
+        title: Text(l10n.sectionSelectionHeading),
+        // The question is the page's title, so it keeps the size of a
+        // heading.
+        style: AppTopBarStyle(
+          titleTextStyle: UiKitTheme.of(context).typography.heading,
+        ),
       ),
       body: SafeArea(
         child: BlocBuilder<SectionSelectionCubit, SectionSelectionState>(
@@ -124,13 +126,6 @@ class _SectionSelectionContent extends StatelessWidget {
           AppSpacing.space28,
         ),
         children: [
-          Text(
-            l10n.sectionSelectionHeading,
-            style: theme.typography.heading.copyWith(
-              color: theme.colors.onSurface,
-            ),
-          ),
-          const SizedBox(height: AppSpacing.space12),
           AppListSection(
             children: [
               _ChoiceRow(

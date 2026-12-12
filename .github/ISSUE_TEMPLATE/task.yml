@@ -35,12 +35,14 @@ body:
         - label: packages/questions_bank/transporte_mercancias_questions_bank
         - label: packages/questions_bank/scs_enfermero_questions_bank
         - label: packages/posthog_analytics_client
+        - label: packages/in_app_purchase_client
         - label: packages/quiz_entitlements
         - label: packages/quiz_database
         - label: packages/quiz_search
         - label: packages/repositories/analytics_repository
         - label: packages/repositories/exam_preset_repository
         - label: packages/repositories/exam_repository
+        - label: packages/repositories/purchase_repository
         - label: packages/repositories/question_bank_repository
         - label: packages/repositories/search_repository
         - label: packages/repositories/settings_repository

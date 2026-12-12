@@ -104,7 +104,7 @@ void main() {
 
     await robot.openReviewSectionSelection();
 
-    expect(find.text('Por repasar'), findsOneWidget);
+    expect(find.text('¿Qué quieres practicar?'), findsOneWidget);
     expect(countTextOf(null), '1');
     expect(countTextOf('1A'), '0');
     expect(countTextOf('1B'), '1');

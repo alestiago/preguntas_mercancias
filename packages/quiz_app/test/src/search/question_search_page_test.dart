@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test_kit/flutter_test_kit.dart';
 import 'package:ui_kit/ui_kit.dart';
 import 'package:quiz_app/src/shared/widgets/highlighted_text_view.dart';
 
@@ -102,6 +103,110 @@ void main() {
 
     expect(search.queries.last.sections, {'1B'});
     expect(find.text('Ninguna pregunta contiene «pregunta».'), findsOneWidget);
+  });
+
+  testWidgets('on a phone, the field sits under the results, focused', (
+    tester,
+  ) async {
+    tester.useViewport(TestViewport.phone);
+    final robot = await openSearch(tester);
+    await robot.searchFor('segunda');
+
+    final field = find.byKey(QuestionSearchView.searchFieldKey);
+    final results = find.byKey(QuestionSearchView.resultsKey);
+    expect(
+      tester.getTopLeft(field).dy,
+      greaterThan(tester.getBottomLeft(results).dy),
+    );
+    expect(tester.widget<TextField>(field).focusNode!.hasFocus, isTrue);
+    expect(
+      find.descendant(
+        of: find.byType(AppTopBar),
+        matching: find.text('Buscar preguntas'),
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('a first search keeps the help under a progress bar', (
+    tester,
+  ) async {
+    await openSearch(tester);
+    const help =
+        'Busca por palabras del enunciado o de las respuestas, '
+        'por norma (por ejemplo, Ley 16/1987) o por código de pregunta.';
+
+    await tester.enterText(
+      find.byKey(QuestionSearchView.searchFieldKey),
+      'segunda',
+    );
+    await tester.pump();
+
+    expect(find.text(help), findsOneWidget);
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    expect(find.byType(AppLoadingIndicator), findsNothing);
+
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    expect(find.text(help), findsNothing);
+    expect(find.text('Segunda pregunta'), findsOneWidget);
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+  });
+
+  testWidgets('a new search keeps the last results under a progress bar', (
+    tester,
+  ) async {
+    final robot = await openSearch(tester);
+    await robot.searchFor('segunda');
+
+    await tester.enterText(
+      find.byKey(QuestionSearchView.searchFieldKey),
+      'segunda pregunta',
+    );
+    await tester.pump();
+
+    expect(find.text('Segunda pregunta'), findsOneWidget);
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+  });
+
+  group('the section chips sit between the field and the results', () {
+    final field = find.byKey(QuestionSearchView.searchFieldKey);
+    final chips = find.byKey(QuestionSearchView.sectionSelectorKey);
+    final results = find.byKey(QuestionSearchView.resultsKey);
+
+    testWidgets('above the field on a phone', (tester) async {
+      tester.useViewport(TestViewport.phone);
+      final robot = await openSearch(tester);
+      await robot.searchFor('segunda');
+
+      expect(
+        tester.getTopLeft(chips).dy,
+        greaterThan(tester.getBottomLeft(results).dy),
+      );
+      expect(
+        tester.getBottomLeft(chips).dy,
+        lessThan(tester.getTopLeft(field).dy),
+      );
+    });
+
+    testWidgets('below the field on a wide screen', (tester) async {
+      tester.useViewport(TestViewport.tablet);
+      final robot = await openSearch(tester);
+      await robot.searchFor('segunda');
+
+      expect(
+        tester.getTopLeft(chips).dy,
+        greaterThan(tester.getBottomLeft(field).dy),
+      );
+      expect(
+        tester.getBottomLeft(chips).dy,
+        lessThan(tester.getTopLeft(results).dy),
+      );
+    });
   });
 
   testWidgets('clears the search', (tester) async {

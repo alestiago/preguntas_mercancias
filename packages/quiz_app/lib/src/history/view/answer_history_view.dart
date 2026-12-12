@@ -66,78 +66,61 @@ class _AnswerHistoryViewState extends State<AnswerHistoryView>
     final exams = context.read<ExamRepository>();
 
     return BlocBuilder<AnswerHistorySearchCubit, AnswerHistorySearchState>(
-      builder: (context, search) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AppContentFrame(
-            style: const AppContentFrameStyle(
-              padding: EdgeInsets.symmetric(
-                horizontal: AppLayout.pageHorizontalInset,
-              ),
-            ),
-            child: AppTextField(
-              key: AnswerHistoryView.searchFieldKey,
-              controller: _searchController,
-              textInputAction: TextInputAction.search,
-              semanticLabel: l10n.answerHistorySearchLabel,
-              // One line: the field keeps the hint's height even with text.
-              hint: Text(
-                l10n.answerHistorySearchHint,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              leading: const Icon(Icons.search),
-              trailing: ListenableBuilder(
-                listenable: _searchController,
-                builder: (context, _) => _searchController.text.isEmpty
-                    ? const SizedBox.shrink()
-                    : IconButton(
-                        key: AnswerHistoryView.searchClearButtonKey,
-                        tooltip: l10n.answerHistorySearchClear,
-                        onPressed: _clearSearch,
-                        icon: const Icon(Icons.close),
-                      ),
-              ),
-              onChanged: searchCubit.textChanged,
-            ),
+      builder: (context, search) => AppSearchLayout(
+        // The answers of the search before stay while a new one runs.
+        isSearching: search.status == AnswerHistorySearchStatus.searching,
+        field: AppTextField(
+          key: AnswerHistoryView.searchFieldKey,
+          controller: _searchController,
+          textInputAction: TextInputAction.search,
+          semanticLabel: l10n.answerHistorySearchLabel,
+          // One line: the field keeps the hint's height even with text.
+          hint: Text(
+            l10n.answerHistorySearchHint,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
-          // The answers of the search before stay while a new one runs.
-          SizedBox(
-            height: 2,
-            child: search.status == AnswerHistorySearchStatus.searching
-                ? const LinearProgressIndicator(minHeight: 2)
-                : null,
-          ),
-          Expanded(
-            child: search.status == AnswerHistorySearchStatus.failure
-                ? LoadFailurePanel(
-                    message: Text(l10n.answerHistorySearchFailure),
-                    onRetry: searchCubit.retry,
-                  )
-                : BlocProvider(
-                    // Each search watches its own answers from the first page.
-                    key: ObjectKey(search.questionCodes),
-                    create: (_) => AnswerHistoryCubit(
-                      watch: (limit) => watchAnswerHistory(
-                        studyProgress,
-                        exams,
-                        widget.catalog,
-                        limit: limit,
-                        questionCodes: search.questionCodes,
-                      ),
-                      pageSize: 100,
-                    ),
-                    child: _AnswerHistoryResults(
-                      searchedText: search.questionCodes == null
-                          ? null
-                          : search.text.trim(),
-                      onlyIncorrect: _onlyIncorrect,
-                      onOnlyIncorrectChanged: (onlyIncorrect) =>
-                          setState(() => _onlyIncorrect = onlyIncorrect),
-                    ),
+          leading: const Icon(Icons.search),
+          trailing: ListenableBuilder(
+            listenable: _searchController,
+            builder: (context, _) => _searchController.text.isEmpty
+                ? const SizedBox.shrink()
+                : IconButton(
+                    key: AnswerHistoryView.searchClearButtonKey,
+                    tooltip: l10n.answerHistorySearchClear,
+                    onPressed: _clearSearch,
+                    icon: const Icon(Icons.close),
                   ),
           ),
-        ],
+          onChanged: searchCubit.textChanged,
+        ),
+        child: search.status == AnswerHistorySearchStatus.failure
+            ? LoadFailurePanel(
+                message: Text(l10n.answerHistorySearchFailure),
+                onRetry: searchCubit.retry,
+              )
+            : BlocProvider(
+                // Each search watches its own answers from the first page.
+                key: ObjectKey(search.questionCodes),
+                create: (_) => AnswerHistoryCubit(
+                  watch: (limit) => watchAnswerHistory(
+                    studyProgress,
+                    exams,
+                    widget.catalog,
+                    limit: limit,
+                    questionCodes: search.questionCodes,
+                  ),
+                  pageSize: 100,
+                ),
+                child: _AnswerHistoryResults(
+                  searchedText: search.questionCodes == null
+                      ? null
+                      : search.text.trim(),
+                  onlyIncorrect: _onlyIncorrect,
+                  onOnlyIncorrectChanged: (onlyIncorrect) =>
+                      setState(() => _onlyIncorrect = onlyIncorrect),
+                ),
+              ),
       ),
     );
   }

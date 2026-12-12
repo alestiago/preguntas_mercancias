@@ -318,9 +318,18 @@ final class QuizAppRobot {
 
   Future<void> openSettings() => _tapKey(HomeView.settingsButtonKey);
 
-  /// Opens the question credits from the open settings.
-  Future<void> openQuestionCredits() =>
-      _tapKey(SettingsPage.questionCreditsTileKey);
+  /// Opens the question credits from the open settings, in their last
+  /// section, below the fold on a phone.
+  Future<void> openQuestionCredits() async {
+    final tile = find.byKey(SettingsPage.questionCreditsTileKey);
+    await tester.scrollUntilVisible(
+      tile,
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.pumpAndSettle();
+    await _tapKey(SettingsPage.questionCreditsTileKey);
+  }
 
   /// Answers the current question with [option], identified by its canonical
   /// letter, not by where it is shown.

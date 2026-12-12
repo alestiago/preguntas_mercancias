@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:ui_kit/ui_kit.dart';
 
-/// The field at the top of the question search, where the search is typed.
+/// The field of the question search, where the search is typed.
 ///
 /// It flies from home's [QuestionSearchBar] as the search opens, and back as
 /// it closes: both are one [Hero].
@@ -12,6 +12,7 @@ class QuestionSearchField extends StatelessWidget {
     required this.controller,
     required this.focusNode,
     required this.hint,
+    this.trailing,
     this.onChanged,
   });
 
@@ -22,6 +23,10 @@ class QuestionSearchField extends StatelessWidget {
 
   /// Shown while the field is empty.
   final String hint;
+
+  /// After the text, usually a button that clears it. The still drawings of
+  /// the flight leave it out.
+  final Widget? trailing;
   final ValueChanged<String>? onChanged;
 
   @override
@@ -40,7 +45,8 @@ class QuestionSearchField extends StatelessWidget {
         autofocus: true,
         textInputAction: TextInputAction.search,
         style: _textStyle(context),
-        decoration: _decoration(context, hint),
+        strutStyle: _strutStyle(context),
+        decoration: _decoration(context, hint).copyWith(suffixIcon: trailing),
         onChanged: onChanged,
       ),
     );
@@ -110,13 +116,31 @@ class _StillField extends StatelessWidget {
       isFocused: focused,
       isEmpty: text.isEmpty,
       baseStyle: style,
-      child: Text(text, style: style, maxLines: 1, softWrap: false),
+      child: Text(
+        text,
+        style: style,
+        strutStyle: _strutStyle(context),
+        maxLines: 1,
+        softWrap: false,
+      ),
     );
   }
 }
 
+/// The text style of the field and of its hint, with the leading split
+/// evenly, as Material gives the hint, so that capitals sit in the middle.
 TextStyle _textStyle(BuildContext context) {
-  return UiKitTheme.of(context).typography.body;
+  return UiKitTheme.of(context).typography.body
+      .copyWith(leadingDistribution: TextLeadingDistribution.even);
+}
+
+/// Places the baseline of the field's text where its hint has it.
+///
+/// An empty line ignores an even leading and puts its baseline a pixel
+/// lower. The field aligns its hint with that baseline, so the hint would sit
+/// low; a forced strut gives empty and written lines the same baseline.
+StrutStyle _strutStyle(BuildContext context) {
+  return StrutStyle.fromTextStyle(_textStyle(context), forceStrutHeight: true);
 }
 
 InputDecoration _decoration(BuildContext context, String hint) {

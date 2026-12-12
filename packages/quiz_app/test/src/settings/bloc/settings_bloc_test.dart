@@ -6,6 +6,7 @@ import 'package:flutter_test_kit/flutter_test_kit.dart';
 import 'package:quiz_app/src/settings/bloc/settings_bloc.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
+import 'package:quiz_entitlements/quiz_entitlements.dart';
 import 'package:settings_repository/settings_repository.dart';
 
 void main() {
@@ -286,6 +287,12 @@ final class _ControlledSettingsStore implements SettingsRepository {
   Future<void> setOnboardingCompleted(bool completed) async {
     onboardingCompleted = completed;
   }
+
+  @override
+  Stream<Set<Entitlement>?> watchEntitlementOverride() => Stream.value(null);
+
+  @override
+  Future<void> setEntitlementOverride(Set<Entitlement>? entitlements) async {}
 
   void completeWrite(int index) => _pendingWrites[index].complete();
 

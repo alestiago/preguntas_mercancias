@@ -22,10 +22,14 @@ dependencies:
     sdk: flutter
   flutter_test_kit:
     path: ../flutter_test_kit
+  purchase_repository:
+    path: ../repositories/purchase_repository
   question_bank_repository:
     path: ../repositories/question_bank_repository
   quiz_app:
     path: ../quiz_app
+  quiz_entitlements:
+    path: ../quiz_entitlements
   exam_repository:
     path: ../repositories/exam_repository
   quiz_questions:

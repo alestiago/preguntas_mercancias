@@ -1,7 +1,10 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test_kit/flutter_test_kit.dart';
 import 'package:quiz_app/src/glossary/widgets/glossary_term_sheet.dart';
 import 'package:quiz_app_test/quiz_app_test.dart';
 import 'package:quiz_questions/quiz_questions.dart';
+import 'package:ui_kit/ui_kit.dart';
 import 'package:quiz_app/testing.dart';
 
 final _glossary = Glossary([
@@ -117,4 +120,48 @@ void main() {
     expect(find.byKey(GlossaryView.alphabetKey), findsOneWidget);
     expect(find.byKey(GlossaryTermTile.termKey('upp')), findsOneWidget);
   });
+
+  testWidgets('on a phone, the field sits under the terms', (tester) async {
+    tester.useViewport(TestViewport.phone);
+    final robot = await openGlossary(tester);
+    await robot.openGlossary();
+
+    final field = find.byKey(GlossaryView.searchFieldKey);
+    expect(
+      tester.getTopLeft(field).dy,
+      greaterThan(
+        tester.getBottomLeft(find.byKey(GlossaryView.alphabetKey)).dy,
+      ),
+    );
+    expect(
+      find.descendant(
+        of: find.byType(AppTopBar),
+        matching: find.text('Glosario'),
+      ),
+      findsOneWidget,
+    );
+
+    await robot.searchGlossary('tiroides');
+    expect(find.text('Ningún término contiene «tiroides».'), findsOneWidget);
+  });
+
+  testWidgets(
+    'while a first search runs, the terms stay under a progress bar',
+    (tester) async {
+      final robot = await openGlossary(tester);
+      await robot.openGlossary();
+
+      await tester.enterText(find.byKey(GlossaryView.searchFieldKey), 'tabaco');
+      await tester.pump();
+
+      expect(find.byKey(GlossaryView.alphabetKey), findsOneWidget);
+      expect(find.byType(LinearProgressIndicator), findsOneWidget);
+      expect(find.byType(AppLoadingIndicator), findsNothing);
+
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      expect(find.byKey(GlossaryView.alphabetKey), findsNothing);
+      expect(find.byType(LinearProgressIndicator), findsNothing);
+    },
+  );
 }

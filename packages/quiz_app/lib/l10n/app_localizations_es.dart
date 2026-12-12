@@ -378,6 +378,22 @@ class AppLocalizationsEs extends AppLocalizations {
   String get replayOnboardingSubtitle => 'Solo visible en modo depuración.';
 
   @override
+  String get entitlementOverrideTitle => 'Probar como';
+
+  @override
+  String get entitlementOverrideSubtitle =>
+      'Cambia lo que la app cree que has comprado, para probar las funciones de pago. Solo en modo depuración.';
+
+  @override
+  String get entitlementOverrideReal => 'Real';
+
+  @override
+  String get entitlementOverrideNone => 'Gratis';
+
+  @override
+  String get entitlementPremium => 'Premium';
+
+  @override
   String get onboardingSkip => 'Saltar';
 
   @override

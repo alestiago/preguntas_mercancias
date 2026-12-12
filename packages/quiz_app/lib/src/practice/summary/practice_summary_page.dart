@@ -83,22 +83,7 @@ class PracticeSummaryPage extends StatelessWidget implements AppPage {
       appBar: AppTopBar(
         title: Text(l10n.practiceSummaryTitle),
         actions: [
-          if (result case final result?)
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: AppSpacing.space8),
-              child: IconButton(
-                key: PracticeSummaryPage.settingsButtonKey,
-                tooltip: l10n.examResultSettingsOpen,
-                onPressed: () => AppNavigator.push<void>(
-                  context,
-                  ExamResultSettingsPage(
-                    settings: result.settings,
-                    finishedAt: result.finishedAt,
-                  ),
-                ),
-                icon: const Icon(Icons.info_outline),
-              ),
-            ),
+          if (result case final result?) _ResultSettingsButton(result: result),
         ],
       ),
       body: SafeArea(
@@ -116,60 +101,20 @@ class PracticeSummaryPage extends StatelessWidget implements AppPage {
                 horizontal: AppLayout.pageHorizontalInset,
               ),
               sliver: SliverToBoxAdapter(
-                child: AppListSection(
-                  label: Text(l10n.practiceSummaryQuestionsTitle),
-                  dividerIndent: 52,
-                  children: [
-                    for (final question in summary.questions)
-                      PracticeSummaryQuestionTile(
-                        question: question,
-                        scoring: summary.scoresInPoints
-                            ? summary.scoring
-                            : null,
-                      ),
-                  ],
-                ),
+                child: _QuestionsSection(summary: summary),
               ),
             ),
             SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(
-                  AppLayout.pageHorizontalInset,
-                  AppSpacing.space24,
-                  AppLayout.pageHorizontalInset,
-                  AppSpacing.space20,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: AppSpacing.space8 + 2,
-                  children: [
-                    // Reviewing the mistakes is the next step to suggest;
-                    // without mistakes, going back is.
-                    if (_showsReviewMistakes)
-                      AppButton(
-                        key: PracticeSummaryPage.reviewMistakesButtonKey,
-                        onPressed: () => _reviewMistakes(context),
-                        child: Text(l10n.practiceSummaryReviewMistakes),
-                      ),
-                    if (exam case final exam? when _questionsInBank.isNotEmpty)
-                      AppButton(
-                        key: PracticeSummaryPage.retakeExamButtonKey,
-                        kind: AppButtonKind.secondary,
-                        onPressed: () => _retakeExam(context, exam),
-                        child: Text(l10n.practiceSummaryRetakeExam),
-                      ),
-                    AppButton(
-                      key: PracticeSummaryPage.returnButtonKey(
-                        returnDestination,
-                      ),
-                      kind: _showsReviewMistakes
-                          ? AppButtonKind.secondary
-                          : AppButtonKind.primary,
-                      onPressed: () => AppNavigator.pop(context),
-                      child: Text(returnDestination.label(l10n)),
-                    ),
-                  ],
-                ),
+              child: _Actions(
+                returnDestination: returnDestination,
+                onReviewMistakes: _showsReviewMistakes
+                    ? () => _reviewMistakes(context)
+                    : null,
+                onRetakeExam: switch (exam) {
+                  final exam? when _questionsInBank.isNotEmpty =>
+                    () => _retakeExam(context, exam),
+                  _ => null,
+                },
               ),
             ),
           ],
@@ -214,6 +159,113 @@ class PracticeSummaryPage extends StatelessWidget implements AppPage {
           shuffleAnswers: _shuffleAnswers(context),
         ),
         summaryReturnDestination: returnDestination,
+      ),
+    );
+  }
+}
+
+/// Opens the settings the saved simulacro followed.
+class _ResultSettingsButton extends StatelessWidget {
+  const _ResultSettingsButton({required this.result});
+
+  final ExamResultRecord result;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(end: AppSpacing.space8),
+      child: IconButton(
+        key: PracticeSummaryPage.settingsButtonKey,
+        tooltip: AppLocalizations.of(context).examResultSettingsOpen,
+        onPressed: () => AppNavigator.push<void>(
+          context,
+          ExamResultSettingsPage(
+            settings: result.settings,
+            finishedAt: result.finishedAt,
+          ),
+        ),
+        icon: const Icon(Icons.info_outline),
+      ),
+    );
+  }
+}
+
+/// Every question asked, in order, with how it ended.
+class _QuestionsSection extends StatelessWidget {
+  const _QuestionsSection({required this.summary});
+
+  final PracticeSummary summary;
+
+  @override
+  Widget build(BuildContext context) {
+    return AppListSection(
+      label: Text(AppLocalizations.of(context).practiceSummaryQuestionsTitle),
+      dividerIndent: 52,
+      children: [
+        for (final question in summary.questions)
+          PracticeSummaryQuestionTile(
+            question: question,
+            scoring: summary.scoresInPoints ? summary.scoring : null,
+          ),
+      ],
+    );
+  }
+}
+
+/// What to do next. Reviewing the mistakes is the next step to suggest;
+/// without mistakes, going back is.
+class _Actions extends StatelessWidget {
+  const _Actions({
+    required this.returnDestination,
+    required this.onReviewMistakes,
+    required this.onRetakeExam,
+  });
+
+  final PracticeSummaryReturnDestination returnDestination;
+
+  /// Null hides the button, as when there are no mistakes to review.
+  final VoidCallback? onReviewMistakes;
+
+  /// Null hides the button, as when the summary isn't of an exam.
+  final VoidCallback? onRetakeExam;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppLayout.pageHorizontalInset,
+        AppSpacing.space24,
+        AppLayout.pageHorizontalInset,
+        AppSpacing.space20,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.space8 + 2,
+        children: [
+          if (onReviewMistakes case final onReviewMistakes?)
+            AppButton(
+              key: PracticeSummaryPage.reviewMistakesButtonKey,
+              onPressed: onReviewMistakes,
+              child: Text(l10n.practiceSummaryReviewMistakes),
+            ),
+          if (onRetakeExam case final onRetakeExam?)
+            AppButton(
+              key: PracticeSummaryPage.retakeExamButtonKey,
+              kind: AppButtonKind.secondary,
+              onPressed: onRetakeExam,
+              child: Text(l10n.practiceSummaryRetakeExam),
+            ),
+          AppButton(
+            key: PracticeSummaryPage.returnButtonKey(returnDestination),
+            kind: onReviewMistakes != null
+                ? AppButtonKind.secondary
+                : AppButtonKind.primary,
+            onPressed: () => AppNavigator.pop(context),
+            child: Text(returnDestination.label(l10n)),
+          ),
+        ],
       ),
     );
   }

@@ -65,93 +65,70 @@ class _PracticeViewState extends State<PracticeView> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<PracticeBloc, PracticeState>(
-      listenWhen: (previous, current) =>
-          _summaryOf(previous) == null && _summaryOf(current) != null,
-      listener: (context, state) => _showSummary(
+    return _SummaryListener(
+      onSummary: (context, state) => _showSummary(
         context,
-        _summaryOf(state)!,
-        examResult: state is PracticeLoaded ? state.examResult : null,
-        examResultSaveFailed:
-            state is PracticeLoaded && state.examResultSaveFailed,
+        state.summary!,
+        examResult: state.examResult,
+        examResultSaveFailed: state.examResultSaveFailed,
       ),
-      builder: (context, state) {
-        final footerState =
-            state is PracticeLoaded && state.questions.isNotEmpty
-            ? state
-            : null;
+      child: BlocBuilder<PracticeBloc, PracticeState>(
+        builder: (context, state) {
+          final loaded = state is PracticeLoaded && state.questions.isNotEmpty
+              ? state
+              : null;
 
-        return PopScope(
-          canPop: _exitApproved || state.exitPolicy == PracticeExitPolicy.allow,
-          onPopInvokedWithResult: (didPop, _) async {
-            if (!didPop) {
-              await _requestExit(context, state);
-            }
-          },
-          child: Scaffold(
-            key: _scaffoldKey,
-            endDrawerEnableOpenDragGesture:
-                state.isQuestionDrawerNavigationEnabled,
-            endDrawer:
-                state is PracticeLoaded &&
-                    state.isQuestionDrawerNavigationEnabled
-                ? QuestionNavigationDrawer(
-                    state: state,
-                    onQuestionSelected: (index) {
-                      Navigator.of(context).pop();
-                      context.read<PracticeBloc>().add(
-                        QuestionNavigationPressed(index),
-                      );
-                    },
-                  )
-                : null,
-            appBar: PracticePageAppBar(
-              state: state,
-              sessionClock: context.read<PracticeBloc>().sessionClock,
-              onExitRequested: () => _requestExit(context, state),
-              onOpenQuestionNavigator: _openQuestionNavigator,
-            ),
-            bottomNavigationBar: footerState == null
-                ? null
-                : _PracticeSessionFooterBar(
-                    child: PracticeSessionFooter(
-                      primaryAction: footerState.primaryAction,
-                      isPrimaryActionEnabled:
-                          footerState.isPrimaryActionEnabled,
-                      isPreviousActionEnabled:
-                          footerState.isPreviousActionEnabled,
-                      onPrimaryAction: () =>
-                          _performPrimaryAction(context, footerState),
-                      onPreviousQuestion: () => context
-                          .read<PracticeBloc>()
-                          .add(const PreviousQuestionPressed()),
-                      banner: _answerVerdictBannerFor(footerState),
+          return PopScope(
+            canPop:
+                _exitApproved || state.exitPolicy == PracticeExitPolicy.allow,
+            onPopInvokedWithResult: (didPop, _) async {
+              if (!didPop) {
+                await _requestExit(context, state);
+              }
+            },
+            child: Scaffold(
+              key: _scaffoldKey,
+              endDrawerEnableOpenDragGesture:
+                  state.isQuestionDrawerNavigationEnabled,
+              endDrawer:
+                  state is PracticeLoaded &&
+                      state.isQuestionDrawerNavigationEnabled
+                  ? _QuestionNavigation(state: state)
+                  : null,
+              appBar: PracticePageAppBar(
+                state: state,
+                sessionClock: context.read<PracticeBloc>().sessionClock,
+                onExitRequested: () => _requestExit(context, state),
+                onOpenQuestionNavigator: _openQuestionNavigator,
+              ),
+              bottomNavigationBar: loaded == null
+                  ? null
+                  : _PracticeFooter(state: loaded),
+              body: SafeArea(
+                child: Column(
+                  children: [
+                    if (loaded != null)
+                      PracticeProgressDivider(
+                        segments: loaded.progressSegments,
+                        currentIndex: loaded.currentIndex,
+                        showsResults: loaded.configuration.showsAnswerResults,
+                      ),
+                    Expanded(
+                      child: _PracticeBody(
+                        state: state,
+                        onOpenQuestionNavigator:
+                            state.isQuestionDrawerNavigationEnabled
+                            ? _openQuestionNavigator
+                            : null,
+                      ),
                     ),
-                  ),
-            body: SafeArea(
-              child: Column(
-                children: [
-                  if (state is PracticeLoaded && state.questions.isNotEmpty)
-                    PracticeProgressDivider(
-                      segments: state.progressSegments,
-                      currentIndex: state.currentIndex,
-                      showsResults: state.configuration.showsAnswerResults,
-                    ),
-                  Expanded(
-                    child: _PracticeBody(
-                      state: state,
-                      onOpenQuestionNavigator:
-                          state.isQuestionDrawerNavigationEnabled
-                          ? _openQuestionNavigator
-                          : null,
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 
@@ -186,28 +163,6 @@ class _PracticeViewState extends State<PracticeView> {
     }
   }
 
-  void _performPrimaryAction(BuildContext context, PracticeLoaded state) {
-    switch (state.primaryAction) {
-      case PracticePrimaryAction.finish:
-        switch (state.configuration.completionDestination) {
-          case PracticeCompletionDestination.summary:
-            context.read<PracticeBloc>().add(const PracticeFinishRequested());
-          case PracticeCompletionDestination.previousRoute:
-            AppNavigator.pop(context);
-          case null:
-            throw StateError('A finishing session needs a destination.');
-        }
-        return;
-      case PracticePrimaryAction.next || PracticePrimaryAction.restart:
-        context.read<PracticeBloc>().add(const NextQuestionPressed());
-        return;
-    }
-  }
-
-  static PracticeSummary? _summaryOf(PracticeState state) {
-    return state is PracticeLoaded ? state.summary : null;
-  }
-
   void _showSummary(
     BuildContext context,
     PracticeSummary summary, {
@@ -236,6 +191,86 @@ class _PracticeViewState extends State<PracticeView> {
 
   void _openQuestionNavigator() {
     _scaffoldKey.currentState?.openEndDrawer();
+  }
+}
+
+/// Calls [onSummary] once, when the session ends and its summary appears.
+class _SummaryListener extends BlocListener<PracticeBloc, PracticeState> {
+  _SummaryListener({
+    required void Function(BuildContext context, PracticeLoaded state)
+    onSummary,
+    super.child,
+  }) : super(
+         listenWhen: (previous, current) =>
+             _summaryOf(previous) == null && _summaryOf(current) != null,
+         // Only a loaded state has a summary, so listenWhen let a loaded one
+         // through.
+         listener: (context, state) =>
+             onSummary(context, state as PracticeLoaded),
+       );
+
+  static PracticeSummary? _summaryOf(PracticeState state) {
+    return state is PracticeLoaded ? state.summary : null;
+  }
+}
+
+/// The drawer that jumps to any question of the session, and closes when one
+/// is chosen.
+class _QuestionNavigation extends StatelessWidget {
+  const _QuestionNavigation({required this.state});
+
+  final PracticeLoaded state;
+
+  @override
+  Widget build(BuildContext context) {
+    return QuestionNavigationDrawer(
+      state: state,
+      onQuestionSelected: (index) {
+        Navigator.of(context).pop();
+        context.read<PracticeBloc>().add(QuestionNavigationPressed(index));
+      },
+    );
+  }
+}
+
+/// The footer of a session with questions: the main action, going back a
+/// question, and the verdict of the answer.
+class _PracticeFooter extends StatelessWidget {
+  const _PracticeFooter({required this.state});
+
+  final PracticeLoaded state;
+
+  @override
+  Widget build(BuildContext context) {
+    return _PracticeSessionFooterBar(
+      child: PracticeSessionFooter(
+        primaryAction: state.primaryAction,
+        isPrimaryActionEnabled: state.isPrimaryActionEnabled,
+        isPreviousActionEnabled: state.isPreviousActionEnabled,
+        onPrimaryAction: () => _performPrimaryAction(context),
+        onPreviousQuestion: () =>
+            context.read<PracticeBloc>().add(const PreviousQuestionPressed()),
+        banner: _answerVerdictBannerFor(state),
+      ),
+    );
+  }
+
+  void _performPrimaryAction(BuildContext context) {
+    switch (state.primaryAction) {
+      case PracticePrimaryAction.finish:
+        switch (state.configuration.completionDestination) {
+          case PracticeCompletionDestination.summary:
+            context.read<PracticeBloc>().add(const PracticeFinishRequested());
+          case PracticeCompletionDestination.previousRoute:
+            AppNavigator.pop(context);
+          case null:
+            throw StateError('A finishing session needs a destination.');
+        }
+        return;
+      case PracticePrimaryAction.next || PracticePrimaryAction.restart:
+        context.read<PracticeBloc>().add(const NextQuestionPressed());
+        return;
+    }
   }
 }
 

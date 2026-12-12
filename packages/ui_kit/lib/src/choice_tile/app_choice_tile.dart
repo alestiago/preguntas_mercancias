@@ -53,85 +53,17 @@ class AppChoiceTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = AppChoiceTileStyle.of(context).merge(this.style);
-    final (border, background, accent) = switch (state) {
-      AppChoiceState.idle => (
-        style.borderColor!,
-        style.backgroundColor!,
-        style.markerForegroundColor!,
-      ),
-      AppChoiceState.selected => (
-        style.selectedColor!,
-        style.backgroundColor!,
-        style.selectedColor!,
-      ),
-      AppChoiceState.correct => (
-        style.correctColor!,
-        style.correctBackgroundColor!,
-        style.correctColor!,
-      ),
-      AppChoiceState.incorrect => (
-        style.incorrectColor!,
-        style.incorrectBackgroundColor!,
-        style.incorrectColor!,
-      ),
-    };
+    final (:border, :background, :accent) = _colorsOf(style, state);
     final idle = state == AppChoiceState.idle;
-    final shape = RoundedRectangleBorder(
-      borderRadius: style.borderRadius!,
-      side: BorderSide(
-        color: border,
-        width: idle ? AppLayout.hairline : style.selectedBorderWidth!,
-      ),
-    );
-
-    final markerSize = style.markerSize!;
-    final markerWidget = marker == null
-        ? Container(
-            width: 22,
-            height: 22,
-            padding: const EdgeInsets.all(4),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: idle ? style.radioColor! : accent,
-                width: 1.5,
-              ),
-            ),
-            child: idle
-                ? null
-                : DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: accent,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-          )
-        : Container(
-            width: markerSize,
-            height: markerSize,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: idle ? style.backgroundColor : accent,
-              border: idle
-                  ? Border.all(color: style.borderColor!, width: 1.5)
-                  : null,
-            ),
-            child: DefaultTextStyle.merge(
-              style: style.markerTextStyle!.copyWith(
-                color: idle
-                    ? style.markerForegroundColor
-                    : style.markerSelectedForegroundColor,
-              ),
-              child: marker!,
-            ),
-          );
 
     Widget content = Padding(
       padding: style.padding!,
       child: Row(
         children: [
-          markerWidget,
+          if (marker case final marker?)
+            _Marker(idle: idle, accent: accent, style: style, child: marker)
+          else
+            _Radio(idle: idle, accent: accent, style: style),
           SizedBox(width: style.markerSpacing),
           Expanded(
             child: DefaultTextStyle.merge(style: style.textStyle, child: child),
@@ -155,13 +87,119 @@ class AppChoiceTile extends StatelessWidget {
 
     return Semantics(
       button: onTap != null,
-      selected: state != AppChoiceState.idle,
+      selected: !idle,
       child: material.Material(
         color: background,
-        shape: shape,
+        shape: RoundedRectangleBorder(
+          borderRadius: style.borderRadius!,
+          side: BorderSide(
+            color: border,
+            width: idle ? AppLayout.hairline : style.selectedBorderWidth!,
+          ),
+        ),
         clipBehavior: Clip.antiAlias,
         child: material.InkWell(onTap: onTap, child: content),
       ),
+    );
+  }
+
+  /// The outline, the fill and the color of the marker and trailing icon of
+  /// a tile in [state].
+  static ({Color border, Color background, Color accent}) _colorsOf(
+    AppChoiceTileStyle style,
+    AppChoiceState state,
+  ) {
+    return switch (state) {
+      AppChoiceState.idle => (
+        border: style.borderColor!,
+        background: style.backgroundColor!,
+        accent: style.markerForegroundColor!,
+      ),
+      AppChoiceState.selected => (
+        border: style.selectedColor!,
+        background: style.backgroundColor!,
+        accent: style.selectedColor!,
+      ),
+      AppChoiceState.correct => (
+        border: style.correctColor!,
+        background: style.correctBackgroundColor!,
+        accent: style.correctColor!,
+      ),
+      AppChoiceState.incorrect => (
+        border: style.incorrectColor!,
+        background: style.incorrectBackgroundColor!,
+        accent: style.incorrectColor!,
+      ),
+    };
+  }
+}
+
+/// A circle with the tile's marker, such as a letter, filled with [accent]
+/// unless [idle].
+class _Marker extends StatelessWidget {
+  const _Marker({
+    required this.idle,
+    required this.accent,
+    required this.style,
+    required this.child,
+  });
+
+  final bool idle;
+  final Color accent;
+  final AppChoiceTileStyle style;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final size = style.markerSize!;
+
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: idle ? style.backgroundColor : accent,
+        border: idle ? Border.all(color: style.borderColor!, width: 1.5) : null,
+      ),
+      child: DefaultTextStyle.merge(
+        style: style.markerTextStyle!.copyWith(
+          color: idle
+              ? style.markerForegroundColor
+              : style.markerSelectedForegroundColor,
+        ),
+        child: child,
+      ),
+    );
+  }
+}
+
+/// A radio button, for a tile without a marker. Its dot shows unless [idle].
+class _Radio extends StatelessWidget {
+  const _Radio({required this.idle, required this.accent, required this.style});
+
+  final bool idle;
+  final Color accent;
+  final AppChoiceTileStyle style;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 22,
+      height: 22,
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: idle ? style.radioColor! : accent,
+          width: 1.5,
+        ),
+      ),
+      child: idle
+          ? null
+          : DecoratedBox(
+              decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
+            ),
     );
   }
 }

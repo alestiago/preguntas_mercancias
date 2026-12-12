@@ -74,17 +74,6 @@ class OnboardingView extends StatefulWidget {
 class _OnboardingViewState extends State<OnboardingView> {
   static const _pageTransition = Duration(milliseconds: 300);
 
-  /// The back and skip row: 48 tall buttons with 8 of padding around.
-  static const _topBarHeight = 64.0;
-
-  /// The band aims for two thirds of the screen height...
-  static const _bandScreenShare = 2 / 3;
-
-  /// ...but always leaves this much for the page text (short phones, large
-  /// text), and never gets smaller than this below the top bar.
-  static const _minTextSpace = 240.0;
-  static const _minSceneHeight = 120.0;
-
   final _pageController = PageController();
   var _currentIndex = 0;
 
@@ -103,20 +92,6 @@ class _OnboardingViewState extends State<OnboardingView> {
       return _currentIndex.toDouble();
     }
     return _pageController.page ?? _currentIndex.toDouble();
-  }
-
-  /// The band's height from the top edge of the screen.
-  static double _bandHeight({
-    required double screenHeight,
-    required double availableHeight,
-    required double sceneTop,
-  }) {
-    final preferred = screenHeight * _bandScreenShare;
-    final roomForText = availableHeight - _minTextSpace;
-    return math.max(
-      sceneTop + _minSceneHeight,
-      math.min(preferred, roomForText),
-    );
   }
 
   @override
@@ -139,9 +114,6 @@ class _OnboardingViewState extends State<OnboardingView> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final mediaQuery = MediaQuery.of(context);
-    final sceneTop = mediaQuery.padding.top + _topBarHeight;
-    final hasIllustrations = widget.content.hasIllustrations;
     final answerShuffleStep = OnboardingStep(
       title: l10n.onboardingAnswerShuffleTitle,
       body: l10n.onboardingAnswerShuffleBody,
@@ -158,152 +130,195 @@ class _OnboardingViewState extends State<OnboardingView> {
       // The band runs behind the status bar, so keep its icons dark.
       child: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.dark,
-        child: Scaffold(
-          body: Column(
+        child: _Layout(
+          hasIllustrations: widget.content.hasIllustrations,
+          pagesBuilder: (context, bandHeight) => PageView(
+            key: OnboardingView.pageViewKey,
+            controller: _pageController,
+            // Flutter only drags scrollables with touch by default. Allow
+            // mouse and trackpad too, so swiping works on web.
+            scrollBehavior: ScrollConfiguration.of(context)
+                .copyWith(dragDevices: PointerDeviceKind.values.toSet()),
+            onPageChanged: (index) => setState(() => _currentIndex = index),
             children: [
-              Expanded(
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    final bandHeight = !hasIllustrations
-                        ? sceneTop
-                        : _bandHeight(
-                            screenHeight: mediaQuery.size.height,
-                            availableHeight: constraints.maxHeight,
-                            sceneTop: sceneTop,
-                          );
-
-                    return Stack(
-                      children: [
-                        if (hasIllustrations)
-                          Positioned(
-                            top: 0,
-                            left: 0,
-                            right: 0,
-                            height: bandHeight,
-                            child: ColoredBox(
-                              key: OnboardingView.illustrationBandKey,
-                              color: UiKitTheme.of(context).colors.background,
-                            ),
-                          ),
-                        // The pages cover the band too, so swiping over the
-                        // illustration changes the page. Each page leaves the
-                        // band's height empty at the top.
-                        PageView(
-                          key: OnboardingView.pageViewKey,
-                          controller: _pageController,
-                          // Flutter only drags scrollables with touch by
-                          // default. Allow mouse and trackpad too, so swiping
-                          // works on web.
-                          scrollBehavior: ScrollConfiguration.of(context)
-                              .copyWith(
-                                dragDevices: PointerDeviceKind.values.toSet(),
-                              ),
-                          onPageChanged: (index) =>
-                              setState(() => _currentIndex = index),
-                          children: [
-                            for (final step in widget.content.steps)
-                              OnboardingStepView(
-                                step: step,
-                                illustrationSpace: bandHeight,
-                              ),
-                            OnboardingStepView(
-                              step: answerShuffleStep,
-                              illustrationSpace: bandHeight,
-                              child: OnboardingAnswerShuffleSwitch(
-                                answerShuffleEnabled:
-                                    widget.answerShuffleEnabled,
-                                onChanged: widget.onAnswerShuffleChanged,
-                              ),
-                            ),
-                          ],
-                        ),
-                        // One shared band over the pages, so it stays put
-                        // while they slide. It ignores pointers: drags fall
-                        // through to the PageView.
-                        if (hasIllustrations)
-                          Positioned(
-                            top: sceneTop,
-                            left: 0,
-                            right: 0,
-                            height: bandHeight - sceneTop,
-                            child: IgnorePointer(
-                              child: AnimatedBuilder(
-                                animation: _pageController,
-                                builder: (context, _) => OnboardingIllustration(
-                                  illustrations: [
-                                    for (final step in widget.content.steps)
-                                      step.illustration,
-                                    answerShuffleStep.illustration,
-                                  ],
-                                  page: _page,
-                                ),
-                              ),
-                            ),
-                          ),
-                        Positioned(
-                          top: 0,
-                          left: 0,
-                          right: 0,
-                          child: SafeArea(
-                            bottom: false,
-                            child: _buildTopBar(l10n),
-                          ),
-                        ),
-                      ],
-                    );
-                  },
-                ),
-              ),
-              SafeArea(
-                top: false,
-                child: AppContentFrame(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppLayout.pageHorizontalInset,
-                      AppSpacing.space8,
-                      AppLayout.pageHorizontalInset,
-                      AppSpacing.space20,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Center(
-                          child: OnboardingPageIndicator(
-                            pageCount: _pageCount,
-                            currentIndex: _currentIndex,
-                          ),
-                        ),
-                        const SizedBox(height: AppSpacing.space20),
-                        // The main action spans the full width at the
-                        // bottom, within thumb reach.
-                        if (_isLastPage)
-                          AppButton(
-                            key: OnboardingView.startButtonKey,
-                            onPressed: widget.onFinished,
-                            child: Text(l10n.onboardingStart),
-                          )
-                        else
-                          AppButton(
-                            key: OnboardingView.nextButtonKey,
-                            onPressed: _goToNextPage,
-                            trailing: const Icon(Icons.arrow_forward),
-                            child: Text(l10n.onboardingNext),
-                          ),
-                      ],
-                    ),
-                  ),
+              for (final step in widget.content.steps)
+                OnboardingStepView(step: step, illustrationSpace: bandHeight),
+              OnboardingStepView(
+                step: answerShuffleStep,
+                illustrationSpace: bandHeight,
+                child: OnboardingAnswerShuffleSwitch(
+                  answerShuffleEnabled: widget.answerShuffleEnabled,
+                  onChanged: widget.onAnswerShuffleChanged,
                 ),
               ),
             ],
+          ),
+          illustration: AnimatedBuilder(
+            animation: _pageController,
+            builder: (context, _) => OnboardingIllustration(
+              illustrations: [
+                for (final step in widget.content.steps) step.illustration,
+                answerShuffleStep.illustration,
+              ],
+              page: _page,
+            ),
+          ),
+          topBar: _TopBar(
+            onBack: _isFirstPage ? null : _goToPreviousPage,
+            onSkip: _isLastPage ? null : widget.onFinished,
+          ),
+          controls: _Controls(
+            pageCount: _pageCount,
+            currentIndex: _currentIndex,
+            onNext: _isLastPage ? null : _goToNextPage,
+            onStart: widget.onFinished,
           ),
         ),
       ),
     );
   }
+}
 
-  /// Back sits top left, where people look for it; skip top right. Both keep
-  /// their space when hidden so nothing jumps between pages.
-  Widget _buildTopBar(AppLocalizations l10n) {
+/// The back and skip row: 48 tall buttons with 8 of padding around.
+const _topBarHeight = 64.0;
+
+/// Where everything goes. The pages fill the screen above the [controls],
+/// with the [topBar] over them. With illustrations, a band fills the top of
+/// the screen, behind the status bar and the [topBar], and the
+/// [illustration] fills the band below the [topBar].
+class _Layout extends StatelessWidget {
+  const _Layout({
+    required this.hasIllustrations,
+    required this.pagesBuilder,
+    required this.illustration,
+    required this.topBar,
+    required this.controls,
+  });
+
+  /// The band aims for two thirds of the screen height...
+  static const _bandScreenShare = 2 / 3;
+
+  /// ...but always leaves this much for the page text (short phones, large
+  /// text), and never gets smaller than this below the top bar.
+  static const _minTextSpace = 240.0;
+  static const _minSceneHeight = 120.0;
+
+  final bool hasIllustrations;
+
+  /// The pages, which leave the band's height, given, empty at the top.
+  final Widget Function(BuildContext context, double bandHeight) pagesBuilder;
+
+  /// Shown in the band when [hasIllustrations].
+  final Widget illustration;
+  final Widget topBar;
+  final Widget controls;
+
+  /// The band's height from the top edge of the screen.
+  static double _bandHeight({
+    required double screenHeight,
+    required double availableHeight,
+    required double sceneTop,
+  }) {
+    final preferred = screenHeight * _bandScreenShare;
+    final roomForText = availableHeight - _minTextSpace;
+    return math.max(
+      sceneTop + _minSceneHeight,
+      math.min(preferred, roomForText),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final mediaQuery = MediaQuery.of(context);
+    final sceneTop = mediaQuery.padding.top + _topBarHeight;
+
+    return Scaffold(
+      body: Column(
+        children: [
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final bandHeight = !hasIllustrations
+                    ? sceneTop
+                    : _bandHeight(
+                        screenHeight: mediaQuery.size.height,
+                        availableHeight: constraints.maxHeight,
+                        sceneTop: sceneTop,
+                      );
+
+                return Stack(
+                  children: [
+                    if (hasIllustrations)
+                      Positioned(
+                        top: 0,
+                        left: 0,
+                        right: 0,
+                        height: bandHeight,
+                        child: ColoredBox(
+                          key: OnboardingView.illustrationBandKey,
+                          color: UiKitTheme.of(context).colors.background,
+                        ),
+                      ),
+                    // The pages cover the band too, so swiping over the
+                    // illustration changes the page.
+                    pagesBuilder(context, bandHeight),
+                    // One shared band over the pages, so it stays put while
+                    // they slide. It ignores pointers: drags fall through to
+                    // the pages.
+                    if (hasIllustrations)
+                      Positioned(
+                        top: sceneTop,
+                        left: 0,
+                        right: 0,
+                        height: bandHeight - sceneTop,
+                        child: IgnorePointer(child: illustration),
+                      ),
+                    Positioned(
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      child: SafeArea(bottom: false, child: topBar),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+          SafeArea(
+            top: false,
+            child: AppContentFrame(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppLayout.pageHorizontalInset,
+                  AppSpacing.space8,
+                  AppLayout.pageHorizontalInset,
+                  AppSpacing.space20,
+                ),
+                child: controls,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Back sits top left, where people look for it; skip top right. Both keep
+/// their space when hidden so nothing jumps between pages.
+class _TopBar extends StatelessWidget {
+  const _TopBar({required this.onBack, required this.onSkip});
+
+  /// Null on the first page, which hides the back button.
+  final VoidCallback? onBack;
+
+  /// Null on the last page, which hides the skip button.
+  final VoidCallback? onSkip;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return AppContentFrame(
       child: SizedBox(
         height: _topBarHeight,
@@ -313,19 +328,19 @@ class _OnboardingViewState extends State<OnboardingView> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Visibility(
-                visible: !_isFirstPage,
+                visible: onBack != null,
                 maintainSize: true,
                 maintainAnimation: true,
                 maintainState: true,
                 child: IconButton(
                   key: OnboardingView.backButtonKey,
-                  onPressed: _isFirstPage ? null : _goToPreviousPage,
+                  onPressed: onBack,
                   tooltip: l10n.onboardingBack,
                   icon: const BackButtonIcon(),
                 ),
               ),
               Visibility(
-                visible: !_isLastPage,
+                visible: onSkip != null,
                 maintainSize: true,
                 maintainAnimation: true,
                 maintainState: true,
@@ -337,7 +352,7 @@ class _OnboardingViewState extends State<OnboardingView> {
                         .colors
                         .onSurfaceMuted,
                   ),
-                  onPressed: _isLastPage ? null : widget.onFinished,
+                  onPressed: onSkip,
                   child: Text(l10n.onboardingSkip),
                 ),
               ),
@@ -345,6 +360,55 @@ class _OnboardingViewState extends State<OnboardingView> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The page indicator, and below it the main action, which spans the full
+/// width at the bottom, within thumb reach.
+class _Controls extends StatelessWidget {
+  const _Controls({
+    required this.pageCount,
+    required this.currentIndex,
+    required this.onNext,
+    required this.onStart,
+  });
+
+  final int pageCount;
+  final int currentIndex;
+
+  /// Null on the last page, which shows the start button instead.
+  final VoidCallback? onNext;
+  final VoidCallback onStart;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Center(
+          child: OnboardingPageIndicator(
+            pageCount: pageCount,
+            currentIndex: currentIndex,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.space20),
+        if (onNext case final onNext?)
+          AppButton(
+            key: OnboardingView.nextButtonKey,
+            onPressed: onNext,
+            trailing: const Icon(Icons.arrow_forward),
+            child: Text(l10n.onboardingNext),
+          )
+        else
+          AppButton(
+            key: OnboardingView.startButtonKey,
+            onPressed: onStart,
+            child: Text(l10n.onboardingStart),
+          ),
+      ],
     );
   }
 }

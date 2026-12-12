@@ -1,6 +1,9 @@
 /// Sizes that every screen shares.
 abstract final class AppLayout {
   static const maxContentWidth = 860.0;
+
+  /// Below this shortest side, a screen is a phone's, held in one hand.
+  static const compactWidth = 600.0;
   static const pageHorizontalInset = 20.0;
 
   /// Cards, surfaces and grouped content.

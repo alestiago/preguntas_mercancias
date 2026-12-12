@@ -116,10 +116,7 @@ class PendingExamAttemptCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final theme = UiKitTheme.of(context);
-    final colors = theme.colors;
-    final type = theme.typography;
+    final colors = UiKitTheme.of(context).colors;
 
     return AppSurface(
       key: const ValueKey('pending-simulacro-card'),
@@ -131,53 +128,7 @@ class PendingExamAttemptCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppStatusBadge(
-                style: AppStatusBadgeStyle(
-                  color: colors.accent,
-                  backgroundColor: colors.surface,
-                ),
-                child: const Icon(Icons.pause),
-              ),
-              const SizedBox(width: AppSpacing.space12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: AppSpacing.space2,
-                  children: [
-                    Text(
-                      l10n.pendingSimulacroTitle,
-                      style: type.body.copyWith(
-                        fontSize: 15.5,
-                        fontWeight: FontWeight.w600,
-                        color: colors.onSurface,
-                      ),
-                    ),
-                    Text(
-                      describeExamResultSettings(l10n, attempt.settings),
-                      style: type.label.copyWith(
-                        fontWeight: FontWeight.w400,
-                        color: colors.onSurfaceMuted,
-                      ),
-                    ),
-                    Text(
-                      l10n.pendingSimulacroProgress(
-                        attempt.answeredCount,
-                        attempt.questions.length,
-                        formatElapsedTime(attempt.elapsedTime),
-                      ),
-                      style: type.label.copyWith(
-                        fontWeight: FontWeight.w400,
-                        color: colors.onSurfaceMuted,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+          _Heading(attempt: attempt),
           const SizedBox(height: AppSpacing.space12),
           AppProgressBar(
             total: attempt.questions.length,
@@ -190,27 +141,103 @@ class PendingExamAttemptCard extends StatelessWidget {
             style: AppProgressBarStyle(height: 4, trackColor: colors.surface),
           ),
           const SizedBox(height: AppSpacing.space12),
-          Row(
+          _Actions(onDiscard: onDiscard, onResume: onResume),
+        ],
+      ),
+    );
+  }
+}
+
+/// A pause badge, then what the simulacro is and how far it got.
+class _Heading extends StatelessWidget {
+  const _Heading({required this.attempt});
+
+  final ExamAttemptRecord attempt;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = UiKitTheme.of(context);
+    final colors = theme.colors;
+    final type = theme.typography;
+    final detailStyle = type.label.copyWith(
+      fontWeight: FontWeight.w400,
+      color: colors.onSurfaceMuted,
+    );
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AppStatusBadge(
+          style: AppStatusBadgeStyle(
+            color: colors.accent,
+            backgroundColor: colors.surface,
+          ),
+          child: const Icon(Icons.pause),
+        ),
+        const SizedBox(width: AppSpacing.space12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: AppSpacing.space2,
             children: [
-              AppButton(
-                key: PendingExamAttemptCard.discardButtonKey,
-                kind: AppButtonKind.quiet,
-                onPressed: onDiscard,
-                child: Text(l10n.pendingSimulacroDiscard),
-              ),
-              const SizedBox(width: AppSpacing.space8),
-              Expanded(
-                child: AppButton(
-                  key: PendingExamAttemptCard.resumeButtonKey,
-                  onPressed: onResume,
-                  style: const AppButtonStyle(height: 44),
-                  child: Text(l10n.pendingSimulacroResume),
+              Text(
+                l10n.pendingSimulacroTitle,
+                style: type.body.copyWith(
+                  fontSize: 15.5,
+                  fontWeight: FontWeight.w600,
+                  color: colors.onSurface,
                 ),
+              ),
+              Text(
+                describeExamResultSettings(l10n, attempt.settings),
+                style: detailStyle,
+              ),
+              Text(
+                l10n.pendingSimulacroProgress(
+                  attempt.answeredCount,
+                  attempt.questions.length,
+                  formatElapsedTime(attempt.elapsedTime),
+                ),
+                style: detailStyle,
               ),
             ],
           ),
-        ],
-      ),
+        ),
+      ],
+    );
+  }
+}
+
+/// "Descartar", quiet, and "Continuar", which takes the rest of the row.
+class _Actions extends StatelessWidget {
+  const _Actions({required this.onDiscard, required this.onResume});
+
+  final VoidCallback onDiscard;
+  final VoidCallback onResume;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
+    return Row(
+      children: [
+        AppButton(
+          key: PendingExamAttemptCard.discardButtonKey,
+          kind: AppButtonKind.quiet,
+          onPressed: onDiscard,
+          child: Text(l10n.pendingSimulacroDiscard),
+        ),
+        const SizedBox(width: AppSpacing.space8),
+        Expanded(
+          child: AppButton(
+            key: PendingExamAttemptCard.resumeButtonKey,
+            onPressed: onResume,
+            style: const AppButtonStyle(height: 44),
+            child: Text(l10n.pendingSimulacroResume),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -82,7 +82,6 @@ void main() {
     final robot = QuizAppRobot(tester);
     await robot.openSettings();
 
-    expect(find.text('Fuente de las preguntas'), findsOneWidget);
     expect(find.text('Fuente de prueba'), findsNothing);
 
     await robot.openQuestionCredits();

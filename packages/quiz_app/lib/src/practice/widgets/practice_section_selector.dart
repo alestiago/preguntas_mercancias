@@ -4,6 +4,9 @@ import 'package:ui_kit/ui_kit.dart';
 
 import '../../../l10n/app_localizations.dart';
 
+/// A row of chips that picks one section, or all of them, to search in. It
+/// scrolls sideways and draws no background or border: it sits in the search
+/// field's bar.
 class PracticeSectionSelector extends StatelessWidget {
   const PracticeSectionSelector({
     super.key,
@@ -20,35 +23,32 @@ class PracticeSectionSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = UiKitTheme.of(context).colors;
     final l10n = AppLocalizations.of(context);
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: colors.background,
-        border: Border(bottom: BorderSide(color: colors.outline)),
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      // Lined up with the field next to it, while the chips scroll to the
+      // edges.
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppLayout.pageHorizontalInset,
       ),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        child: Row(
-          children: [
+      child: Row(
+        children: [
+          ChoiceChip(
+            label: Text(l10n.allSections),
+            selected: selectedSection == null,
+            onSelected: (_) => onSectionSelected(null),
+          ),
+          const SizedBox(width: 8),
+          for (final section in sections) ...[
             ChoiceChip(
-              label: Text(l10n.allSections),
-              selected: selectedSection == null,
-              onSelected: (_) => onSectionSelected(null),
+              label: Text(section.label),
+              selected: selectedSection == section.code,
+              onSelected: (_) => onSectionSelected(section.code),
             ),
             const SizedBox(width: 8),
-            for (final section in sections) ...[
-              ChoiceChip(
-                label: Text(section.label),
-                selected: selectedSection == section.code,
-                onSelected: (_) => onSectionSelected(section.code),
-              ),
-              const SizedBox(width: 8),
-            ],
           ],
-        ),
+        ],
       ),
     );
   }

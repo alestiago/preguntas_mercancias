@@ -289,6 +289,23 @@
   "examResultSaveFailure": "No se pudo guardar el simulacro en el historial.",
   "replayOnboarding": "Ver introducción",
   "replayOnboardingSubtitle": "Solo visible en modo depuración.",
+  "entitlementOverrideTitle": "Probar como",
+  "@entitlementOverrideTitle": {
+    "description": "A developer option in the settings: which purchases the app pretends the user has, to test paid features."
+  },
+  "entitlementOverrideSubtitle": "Cambia lo que la app cree que has comprado, para probar las funciones de pago. Solo en modo depuración.",
+  "entitlementOverrideReal": "Real",
+  "@entitlementOverrideReal": {
+    "description": "Segment of the developer option: use what the user really bought."
+  },
+  "entitlementOverrideNone": "Gratis",
+  "@entitlementOverrideNone": {
+    "description": "Segment of the developer option: pretend the user bought nothing."
+  },
+  "entitlementPremium": "Premium",
+  "@entitlementPremium": {
+    "description": "The name of the Premium purchase."
+  },
   "onboardingSkip": "Saltar",
   "onboardingNext": "Siguiente",
   "onboardingBack": "Atrás",

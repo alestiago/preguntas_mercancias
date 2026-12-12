@@ -11,6 +11,7 @@ import 'package:settings_repository/settings_repository.dart';
 import 'package:study_progress_repository/study_progress_repository.dart';
 import 'package:search_repository/search_repository.dart';
 
+import '../entitlements/cubit/entitlements_cubit.dart';
 import '../../l10n/app_localizations.dart';
 import '../navigation/analytics_navigator_observer.dart';
 import 'app_dependencies.dart';
@@ -81,6 +82,13 @@ final class QuizApp extends StatelessWidget {
           BlocProvider<PendingExamAttemptCubit>(
             create: (context) => PendingExamAttemptCubit(
               examRepository: context.read<ExamRepository>(),
+            ),
+          ),
+          // What the user owns, for every feature that depends on it, and
+          // the developer option that changes it.
+          BlocProvider<EntitlementsCubit>(
+            create: (context) => EntitlementsCubit(
+              settingsRepository: context.read<SettingsRepository>(),
             ),
           ),
         ],

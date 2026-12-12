@@ -33,16 +33,6 @@ class ExamScoreHeader extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = UiKitTheme.of(context);
     final colors = theme.colors;
-    final correctCount = summary.correctQuestionCount;
-    final incorrectCount = summary.incorrectQuestionCount;
-    final unansweredCount = summary.unansweredQuestionCount;
-    final scoring = summary.scoring;
-    final points = summary.points;
-    final maxPoints = summary.maxPoints;
-    final titleStyle = theme.typography.title.copyWith(
-      color: colors.onSurface,
-      fontFeatures: const [FontFeature.tabularFigures()],
-    );
 
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(
@@ -54,25 +44,7 @@ class ExamScoreHeader extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text.rich(
-            key: const ValueKey('exam-score-points'),
-            TextSpan(
-              children: [
-                TextSpan(
-                  text: ExamPointsFormat.total(l10n, points),
-                  style: titleStyle.copyWith(fontSize: 36),
-                ),
-                TextSpan(
-                  text:
-                      ' ${l10n.examScoreMaxPoints(ExamPointsFormat.total(l10n, maxPoints))}',
-                  style: titleStyle.copyWith(
-                    fontSize: 20,
-                    color: colors.onSurfaceMuted,
-                  ),
-                ),
-              ],
-            ),
-          ),
+          _Points(points: summary.points, maxPoints: summary.maxPoints),
           const SizedBox(height: AppSpacing.space4),
           Text(
             l10n.examScoreDetails(
@@ -90,57 +62,118 @@ class ExamScoreHeader extends StatelessWidget {
             child: AppProgressBar(
               total: summary.totalQuestionCount,
               segments: [
-                AppProgressSegment(value: correctCount, color: colors.correct),
                 AppProgressSegment(
-                  value: incorrectCount,
+                  value: summary.correctQuestionCount,
+                  color: colors.correct,
+                ),
+                AppProgressSegment(
+                  value: summary.incorrectQuestionCount,
                   color: colors.incorrect,
                 ),
               ],
             ),
           ),
           const SizedBox(height: AppSpacing.space16),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: AppSpacing.space8,
-              children: [
-                Expanded(
-                  child: _CountStat(
-                    key: ExamScoreHeader.correctKey,
-                    label: l10n.examScoreCorrectCount,
-                    count: correctCount,
-                    points: scoring.points(
-                      correctCount: correctCount,
-                      incorrectCount: 0,
-                      unansweredCount: 0,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: _CountStat(
-                    key: ExamScoreHeader.incorrectKey,
-                    label: l10n.examScoreIncorrectCount,
-                    count: incorrectCount,
-                    points: scoring.points(
-                      correctCount: 0,
-                      incorrectCount: incorrectCount,
-                      unansweredCount: 0,
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: _CountStat(
-                    key: ExamScoreHeader.unansweredKey,
-                    label: l10n.examScoreUnansweredCount,
-                    count: unansweredCount,
-                    points: scoring.points(
-                      correctCount: 0,
-                      incorrectCount: 0,
-                      unansweredCount: unansweredCount,
-                    ),
-                  ),
-                ),
-              ],
+          _CountStats(summary: summary),
+        ],
+      ),
+    );
+  }
+}
+
+/// The points the simulacro got, large, and the most it could get.
+class _Points extends StatelessWidget {
+  const _Points({required this.points, required this.maxPoints});
+
+  final double points;
+  final double maxPoints;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = UiKitTheme.of(context);
+    final colors = theme.colors;
+    final titleStyle = theme.typography.title.copyWith(
+      color: colors.onSurface,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
+
+    return Text.rich(
+      key: const ValueKey('exam-score-points'),
+      TextSpan(
+        children: [
+          TextSpan(
+            text: ExamPointsFormat.total(l10n, points),
+            style: titleStyle.copyWith(fontSize: 36),
+          ),
+          TextSpan(
+            text:
+                ' ${l10n.examScoreMaxPoints(ExamPointsFormat.total(l10n, maxPoints))}',
+            style: titleStyle.copyWith(
+              fontSize: 20,
+              color: colors.onSurfaceMuted,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The correct, incorrect and unanswered questions side by side, each with
+/// the points it added or took away.
+class _CountStats extends StatelessWidget {
+  const _CountStats({required this.summary});
+
+  final PracticeSummary summary;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final scoring = summary.scoring;
+    final correctCount = summary.correctQuestionCount;
+    final incorrectCount = summary.incorrectQuestionCount;
+    final unansweredCount = summary.unansweredQuestionCount;
+
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: AppSpacing.space8,
+        children: [
+          Expanded(
+            child: _CountStat(
+              key: ExamScoreHeader.correctKey,
+              label: l10n.examScoreCorrectCount,
+              count: correctCount,
+              points: scoring.points(
+                correctCount: correctCount,
+                incorrectCount: 0,
+                unansweredCount: 0,
+              ),
+            ),
+          ),
+          Expanded(
+            child: _CountStat(
+              key: ExamScoreHeader.incorrectKey,
+              label: l10n.examScoreIncorrectCount,
+              count: incorrectCount,
+              points: scoring.points(
+                correctCount: 0,
+                incorrectCount: incorrectCount,
+                unansweredCount: 0,
+              ),
+            ),
+          ),
+          Expanded(
+            child: _CountStat(
+              key: ExamScoreHeader.unansweredKey,
+              label: l10n.examScoreUnansweredCount,
+              count: unansweredCount,
+              points: scoring.points(
+                correctCount: 0,
+                incorrectCount: 0,
+                unansweredCount: unansweredCount,
+              ),
             ),
           ),
         ],

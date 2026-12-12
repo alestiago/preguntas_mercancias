@@ -686,6 +686,36 @@ abstract class AppLocalizations {
   /// **'Solo visible en modo depuración.'**
   String get replayOnboardingSubtitle;
 
+  /// A developer option in the settings: which purchases the app pretends the user has, to test paid features.
+  ///
+  /// In es, this message translates to:
+  /// **'Probar como'**
+  String get entitlementOverrideTitle;
+
+  /// No description provided for @entitlementOverrideSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambia lo que la app cree que has comprado, para probar las funciones de pago. Solo en modo depuración.'**
+  String get entitlementOverrideSubtitle;
+
+  /// Segment of the developer option: use what the user really bought.
+  ///
+  /// In es, this message translates to:
+  /// **'Real'**
+  String get entitlementOverrideReal;
+
+  /// Segment of the developer option: pretend the user bought nothing.
+  ///
+  /// In es, this message translates to:
+  /// **'Gratis'**
+  String get entitlementOverrideNone;
+
+  /// The name of the Premium purchase.
+  ///
+  /// In es, this message translates to:
+  /// **'Premium'**
+  String get entitlementPremium;
+
   /// No description provided for @onboardingSkip.
   ///
   /// In es, this message translates to:

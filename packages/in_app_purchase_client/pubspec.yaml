@@ -1,0 +1,24 @@
+name: in_app_purchase_client
+description: The App Store and Play Store PurchaseClient of purchase_repository, through Flutter's in_app_purchase plugin (ADR 0011).
+version: 0.1.0
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  in_app_purchase: ^3.3.2
+  in_app_purchase_android: ^0.5.5
+  in_app_purchase_storekit: ^0.4.17
+  pointycastle: ^4.0.0
+  purchase_repository:
+    path: ../repositories/purchase_repository
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter

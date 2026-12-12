@@ -34,6 +34,12 @@ agents most often get wrong:
   `test/src/app/layers_test.dart` checks both. What several screens share,
   like the simulacro in progress or the glossary, is a Cubit the app
   provides (`PendingExamAttemptCubit`, `GlossaryTermsCubit`).
+- **BlocListeners** are private subclasses of `BlocListener` in the file that
+  uses them, named after what they react to (`_WriteFailedListener`): the
+  `listenWhen` is fixed inside, and they take one callback named after the
+  event (`onFailed`). Two triggers make two listeners, in a
+  `MultiBlocListener`. See
+  `docs/decisions/log.md` (2026-12-12).
 - **Ownership**: repositories belong to `AppDependenciesOwner`. BLoCs and
   Cubits are consumers and must never close injected repositories.
 - **Strings**: edit `lib/l10n/app_es.arb`, then run `fvm flutter gen-l10n`.

@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 
 import '../banner/app_banner.dart';
 import '../button/app_button.dart';
+import '../check_list/app_check_list.dart';
 import '../choice_tile/app_choice_tile.dart';
 import '../confirm_dialog/app_confirm_dialog.dart';
 import '../content_frame/app_content_frame.dart';
@@ -16,6 +17,7 @@ import '../message_panel/app_message_panel.dart';
 import '../number_stepper/app_number_stepper.dart';
 import '../pill/app_pill.dart';
 import '../progress_bar/app_progress_bar.dart';
+import '../search_layout/app_search_layout.dart';
 import '../segmented_control/app_segmented_control.dart';
 import '../sheet/app_sheet.dart';
 import '../stat/app_stat.dart';
@@ -23,6 +25,7 @@ import '../status_badge/app_status_badge.dart';
 import '../step_indicator/app_step_indicator.dart';
 import '../surface/app_surface.dart';
 import '../switch/app_switch.dart';
+import '../table/app_table.dart';
 import '../text_field/app_text_field.dart';
 import '../top_bar/app_top_bar.dart';
 import 'ui_kit_colors.dart';
@@ -75,6 +78,7 @@ class UiKitThemeData {
     this.typography = const UiKitTypography.standard(),
     this.bannerStyle,
     this.buttonStyle,
+    this.checkListStyle,
     this.choiceTileStyle,
     this.confirmDialogStyle,
     this.contentFrameStyle,
@@ -87,6 +91,7 @@ class UiKitThemeData {
     this.numberStepperStyle,
     this.pillStyle,
     this.progressBarStyle,
+    this.searchLayoutStyle,
     this.segmentedControlStyle,
     this.sheetStyle,
     this.statStyle,
@@ -94,6 +99,7 @@ class UiKitThemeData {
     this.stepIndicatorStyle,
     this.surfaceStyle,
     this.switchStyle,
+    this.tableStyle,
     this.textFieldStyle,
     this.topBarStyle,
   });
@@ -102,6 +108,7 @@ class UiKitThemeData {
   final UiKitTypography typography;
   final AppBannerStyle? bannerStyle;
   final AppButtonStyle? buttonStyle;
+  final AppCheckListStyle? checkListStyle;
   final AppChoiceTileStyle? choiceTileStyle;
   final AppConfirmDialogStyle? confirmDialogStyle;
   final AppContentFrameStyle? contentFrameStyle;
@@ -114,6 +121,7 @@ class UiKitThemeData {
   final AppNumberStepperStyle? numberStepperStyle;
   final AppPillStyle? pillStyle;
   final AppProgressBarStyle? progressBarStyle;
+  final AppSearchLayoutStyle? searchLayoutStyle;
   final AppSegmentedControlStyle? segmentedControlStyle;
   final AppSheetStyle? sheetStyle;
   final AppStatStyle? statStyle;
@@ -121,6 +129,7 @@ class UiKitThemeData {
   final AppStepIndicatorStyle? stepIndicatorStyle;
   final AppSurfaceStyle? surfaceStyle;
   final AppSwitchStyle? switchStyle;
+  final AppTableStyle? tableStyle;
   final AppTextFieldStyle? textFieldStyle;
   final AppTopBarStyle? topBarStyle;
 }

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:quiz_entitlements/quiz_entitlements.dart';
 import 'package:settings_repository/settings_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -125,6 +126,72 @@ void main() {
       await repository.close();
 
       await done;
+    });
+
+    group('entitlement override', () {
+      test('is null until one is set', () async {
+        expect(await repository.watchEntitlementOverride().first, isNull);
+      });
+
+      test('persists the entitlements, read again on the next start', () async {
+        await repository.setEntitlementOverride({Entitlement.premium});
+
+        final restarted = SharedPreferencesSettingsRepository(keyPrefix: 'app');
+        addTearDown(restarted.close);
+        expect(await restarted.watchEntitlementOverride().first, {
+          Entitlement.premium,
+        });
+      });
+
+      test('persists an empty set, which owns nothing', () async {
+        await repository.setEntitlementOverride({});
+
+        final restarted = SharedPreferencesSettingsRepository(keyPrefix: 'app');
+        addTearDown(restarted.close);
+        expect(await restarted.watchEntitlementOverride().first, isEmpty);
+      });
+
+      test('removes the override when set to null', () async {
+        await repository.setEntitlementOverride({Entitlement.premium});
+        await repository.setEntitlementOverride(null);
+
+        final preferences = await SharedPreferences.getInstance();
+        expect(
+          preferences.containsKey('app.developer_entitlement_override'),
+          isFalse,
+        );
+        expect(await repository.watchEntitlementOverride().first, isNull);
+      });
+
+      test('emits each write to watchers', () async {
+        final values = repository.watchEntitlementOverride().take(3).toList();
+
+        await repository.setEntitlementOverride({Entitlement.premium});
+        await repository.setEntitlementOverride(null);
+
+        expect(await values, [
+          null,
+          {Entitlement.premium},
+          null,
+        ]);
+      });
+
+      test('leaves out ids it does not know', () async {
+        SharedPreferences.setMockInitialValues({
+          'app.developer_entitlement_override': [
+            'premium',
+            'from_a_newer_build',
+          ],
+        });
+        final repository = SharedPreferencesSettingsRepository(
+          keyPrefix: 'app',
+        );
+        addTearDown(repository.close);
+
+        expect(await repository.watchEntitlementOverride().first, {
+          Entitlement.premium,
+        });
+      });
     });
   });
 }

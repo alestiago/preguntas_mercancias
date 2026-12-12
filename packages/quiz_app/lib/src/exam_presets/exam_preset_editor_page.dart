@@ -134,13 +134,6 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
   /// from then until the count is fixed.
   var _questionCountChecked = false;
 
-  /// The choices of «Qué preguntas salen», in the order of the control.
-  static const _draws = [
-    BalancedBySectionExamDraw(),
-    UnansweredFirstExamDraw(),
-    MistakesFirstExamDraw(),
-  ];
-
   @override
   void initState() {
     super.initState();
@@ -216,142 +209,64 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
     final preset = widget.preset;
     const sectionSpacing = SizedBox(height: AppSpacing.space28);
 
-    return BlocConsumer<ExamPresetEditorCubit, ActionStatus>(
-      listenWhen: (_, status) => status == ActionStatus.failure,
-      listener: (context, _) => ScaffoldMessenger.of(context)
+    return _WriteFailedListener(
+      onFailed: (context) => ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(l10n.examPresetsWriteFailure))),
-      builder: (context, status) => Scaffold(
-        appBar: AppTopBar(
-          title: Text(
-            preset == null
-                ? l10n.examPresetsNew
-                : l10n.examPresetEditorEditTitle,
-          ),
-          actions: [
-            if (preset != null)
-              IconButton(
-                key: ExamPresetEditorPage.deleteButtonKey,
-                tooltip: l10n.examPresetDelete,
-                onPressed: status == ActionStatus.inProgress
-                    ? null
-                    : () => _confirmDelete(context, preset),
-                icon: const Icon(Icons.delete_outline),
-              ),
-          ],
+      child: _Layout(
+        title: Text(
+          preset == null ? l10n.examPresetsNew : l10n.examPresetEditorEditTitle,
         ),
-        body: SafeArea(
-          child: AppContentFrame(
-            child: ListView(
-              padding: const EdgeInsets.all(AppLayout.pageHorizontalInset),
-              children: [
-                AppTextField(
-                  key: ExamPresetEditorPage.nameFieldKey,
-                  label: Text(l10n.examPresetNameLabel),
-                  controller: _nameController,
-                  textCapitalization: TextCapitalization.sentences,
-                  hint: switch (_defaultName(l10n)) {
-                    final name? => Text(name),
-                    null => null,
-                  },
-                ),
-                const SizedBox(height: AppSpacing.space16),
-                AppTextField(
-                  key: ExamPresetEditorPage.questionCountFieldKey,
-                  label: Text(l10n.examPresetQuestionCountLabel),
-                  controller: _questionCountController,
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  // The name's hint and the reset button follow the count
-                  // as it is typed.
-                  onChanged: (_) => setState(() {}),
-                  error: _questionCountChecked && _questionCount == null
-                      ? Text(
-                          l10n.examPresetQuestionCountError(
-                            ExamPresetEditorPage.maxQuestionCount,
-                          ),
-                        )
-                      : null,
-                ),
-                sectionSpacing,
-                _SectionLabel(child: Text(l10n.examSettingsFeedbackTitle)),
-                AppListRow(
-                  key: ExamPresetEditorPage.feedbackSwitchKey,
-                  title: Text(l10n.examPresetImmediateFeedbackTitle),
-                  subtitle: Text(l10n.examPresetImmediateFeedbackSubtitle),
-                  trailing: AppSwitch(
-                    value: _immediateFeedback,
-                    onChanged: (value) =>
-                        setState(() => _immediateFeedback = value),
-                  ),
-                  onTap: () =>
-                      setState(() => _immediateFeedback = !_immediateFeedback),
-                  showsChevron: false,
-                ),
-                sectionSpacing,
-                Row(
-                  children: [
-                    Expanded(
-                      child: _SectionLabel(
-                        child: Text(l10n.examSettingsScoringTitle),
-                      ),
+        actions: [
+          if (preset != null)
+            _DeleteButton(onPressed: () => _confirmDelete(context, preset)),
+        ],
+        footer: _SaveButton(onPressed: () => _save(context)),
+        children: [
+          AppTextField(
+            key: ExamPresetEditorPage.nameFieldKey,
+            label: Text(l10n.examPresetNameLabel),
+            controller: _nameController,
+            textCapitalization: TextCapitalization.sentences,
+            hint: switch (_defaultName(l10n)) {
+              final name? => Text(name),
+              null => null,
+            },
+          ),
+          const SizedBox(height: AppSpacing.space16),
+          AppTextField(
+            key: ExamPresetEditorPage.questionCountFieldKey,
+            label: Text(l10n.examPresetQuestionCountLabel),
+            controller: _questionCountController,
+            keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            // The name's hint and the reset button follow the count as it is
+            // typed.
+            onChanged: (_) => setState(() {}),
+            error: _questionCountChecked && _questionCount == null
+                ? Text(
+                    l10n.examPresetQuestionCountError(
+                      ExamPresetEditorPage.maxQuestionCount,
                     ),
-                    TextButton(
-                      key: ExamPresetEditorPage.resetButtonKey,
-                      onPressed: _isOfficial ? null : _resetToOfficial,
-                      child: Text(l10n.examPresetResetToOfficial),
-                    ),
-                  ],
-                ),
-                _ScoringFields(scoring: _scoring, onTap: _editScoring),
-                sectionSpacing,
-                _SectionLabel(child: Text(l10n.examSettingsDrawTitle)),
-                const SizedBox(height: AppSpacing.space8),
-                BlocBuilder<ExamDrawCountsCubit, AsyncState<ExamDrawCounts>>(
-                  builder: (context, counts) => AppSegmentedControl(
-                    key: ExamPresetEditorPage.drawControlKey,
-                    segments: [
-                      for (final draw in _draws)
-                        _DrawSegment(draw: draw, counts: counts),
-                    ],
-                    selectedIndex: _draws.indexOf(_draw).clamp(0, 2),
-                    onChanged: (index) => setState(() => _draw = _draws[index]),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.space8),
-                _Caption(
-                  child: Text(switch (_draw) {
-                    BalancedBySectionExamDraw() =>
-                      l10n.examPresetDrawBalancedDescription,
-                    UnansweredFirstExamDraw() =>
-                      l10n.examPresetDrawUnansweredFirstDescription,
-                    MistakesFirstExamDraw() =>
-                      l10n.examPresetDrawMistakesFirstDescription,
-                  }),
-                ),
-              ],
-            ),
+                  )
+                : null,
           ),
-        ),
-        bottomNavigationBar: SafeArea(
-          child: AppContentFrame(
-            heightFactor: 1,
-            style: const AppContentFrameStyle(
-              padding: EdgeInsets.fromLTRB(
-                AppLayout.pageHorizontalInset,
-                AppSpacing.space8,
-                AppLayout.pageHorizontalInset,
-                AppSpacing.space20,
-              ),
-            ),
-            child: AppButton(
-              key: ExamPresetEditorPage.saveButtonKey,
-              onPressed: status == ActionStatus.inProgress
-                  ? null
-                  : () => _save(context),
-              child: Text(l10n.examPresetSave),
-            ),
+          sectionSpacing,
+          _FeedbackSection(
+            immediateFeedback: _immediateFeedback,
+            onChanged: (value) => setState(() => _immediateFeedback = value),
           ),
-        ),
+          sectionSpacing,
+          _ScoringSection(
+            scoring: _scoring,
+            onEdit: _editScoring,
+            onResetToOfficial: _isOfficial ? null : _resetToOfficial,
+          ),
+          sectionSpacing,
+          _DrawSection(
+            draw: _draw,
+            onChanged: (draw) => setState(() => _draw = draw),
+          ),
+        ],
       ),
     );
   }
@@ -399,6 +314,224 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
     if (confirmed && await cubit.delete() && context.mounted) {
       AppNavigator.pop(context);
     }
+  }
+}
+
+/// Calls [onFailed] each time saving or deleting the preset fails.
+class _WriteFailedListener
+    extends BlocListener<ExamPresetEditorCubit, ActionStatus> {
+  _WriteFailedListener({
+    required void Function(BuildContext context) onFailed,
+    super.child,
+  }) : super(
+         listenWhen: (_, status) => status == ActionStatus.failure,
+         listener: (context, _) => onFailed(context),
+       );
+}
+
+/// The choices of «Qué preguntas salen», in the order of the control.
+const _draws = [
+  BalancedBySectionExamDraw(),
+  UnansweredFirstExamDraw(),
+  MistakesFirstExamDraw(),
+];
+
+/// The editor's page: a top bar with [title] and [actions], the fields in
+/// [children], which scroll, and the [footer] fixed below them.
+class _Layout extends StatelessWidget {
+  const _Layout({
+    required this.title,
+    required this.actions,
+    required this.children,
+    required this.footer,
+  });
+
+  final Widget title;
+  final List<Widget> actions;
+  final List<Widget> children;
+  final Widget footer;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppTopBar(title: title, actions: actions),
+      body: SafeArea(
+        child: AppContentFrame(
+          child: ListView(
+            padding: const EdgeInsets.all(AppLayout.pageHorizontalInset),
+            children: children,
+          ),
+        ),
+      ),
+      bottomNavigationBar: SafeArea(
+        child: AppContentFrame(
+          heightFactor: 1,
+          style: const AppContentFrameStyle(
+            padding: EdgeInsets.fromLTRB(
+              AppLayout.pageHorizontalInset,
+              AppSpacing.space8,
+              AppLayout.pageHorizontalInset,
+              AppSpacing.space20,
+            ),
+          ),
+          child: footer,
+        ),
+      ),
+    );
+  }
+}
+
+/// Disabled while the preset is being saved or deleted.
+class _DeleteButton extends StatelessWidget {
+  const _DeleteButton({required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final inProgress = context.select(
+      (ExamPresetEditorCubit cubit) => cubit.state == ActionStatus.inProgress,
+    );
+
+    return IconButton(
+      key: ExamPresetEditorPage.deleteButtonKey,
+      tooltip: AppLocalizations.of(context).examPresetDelete,
+      onPressed: inProgress ? null : onPressed,
+      icon: const Icon(Icons.delete_outline),
+    );
+  }
+}
+
+/// Disabled while the preset is being saved or deleted.
+class _SaveButton extends StatelessWidget {
+  const _SaveButton({required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final inProgress = context.select(
+      (ExamPresetEditorCubit cubit) => cubit.state == ActionStatus.inProgress,
+    );
+
+    return AppButton(
+      key: ExamPresetEditorPage.saveButtonKey,
+      onPressed: inProgress ? null : onPressed,
+      child: Text(AppLocalizations.of(context).examPresetSave),
+    );
+  }
+}
+
+/// Whether each answer shows right away whether it was right.
+class _FeedbackSection extends StatelessWidget {
+  const _FeedbackSection({
+    required this.immediateFeedback,
+    required this.onChanged,
+  });
+
+  final bool immediateFeedback;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _SectionLabel(child: Text(l10n.examSettingsFeedbackTitle)),
+        AppListRow(
+          key: ExamPresetEditorPage.feedbackSwitchKey,
+          title: Text(l10n.examPresetImmediateFeedbackTitle),
+          subtitle: Text(l10n.examPresetImmediateFeedbackSubtitle),
+          trailing: AppSwitch(value: immediateFeedback, onChanged: onChanged),
+          onTap: () => onChanged(!immediateFeedback),
+          showsChevron: false,
+        ),
+      ],
+    );
+  }
+}
+
+/// The points of each kind of answer, and a button that brings back the
+/// official exam's rules.
+class _ScoringSection extends StatelessWidget {
+  const _ScoringSection({
+    required this.scoring,
+    required this.onEdit,
+    required this.onResetToOfficial,
+  });
+
+  final PointsExamScoring scoring;
+  final ValueChanged<ExamScoringField> onEdit;
+
+  /// Null when every rule is already the official exam's.
+  final VoidCallback? onResetToOfficial;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: _SectionLabel(child: Text(l10n.examSettingsScoringTitle)),
+            ),
+            TextButton(
+              key: ExamPresetEditorPage.resetButtonKey,
+              onPressed: onResetToOfficial,
+              child: Text(l10n.examPresetResetToOfficial),
+            ),
+          ],
+        ),
+        _ScoringFields(scoring: scoring, onTap: onEdit),
+      ],
+    );
+  }
+}
+
+/// «Qué preguntas salen»: a control with the [_draws], and a description of
+/// the chosen one.
+class _DrawSection extends StatelessWidget {
+  const _DrawSection({required this.draw, required this.onChanged});
+
+  final ExamDraw draw;
+  final ValueChanged<ExamDraw> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final counts = context.watch<ExamDrawCountsCubit>().state;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _SectionLabel(child: Text(l10n.examSettingsDrawTitle)),
+        const SizedBox(height: AppSpacing.space8),
+        AppSegmentedControl(
+          key: ExamPresetEditorPage.drawControlKey,
+          segments: [
+            for (final draw in _draws) _DrawSegment(draw: draw, counts: counts),
+          ],
+          selectedIndex: _draws.indexOf(draw).clamp(0, 2),
+          onChanged: (index) => onChanged(_draws[index]),
+        ),
+        const SizedBox(height: AppSpacing.space8),
+        _Caption(
+          child: Text(switch (draw) {
+            BalancedBySectionExamDraw() =>
+              l10n.examPresetDrawBalancedDescription,
+            UnansweredFirstExamDraw() =>
+              l10n.examPresetDrawUnansweredFirstDescription,
+            MistakesFirstExamDraw() =>
+              l10n.examPresetDrawMistakesFirstDescription,
+          }),
+        ),
+      ],
+    );
   }
 }
 

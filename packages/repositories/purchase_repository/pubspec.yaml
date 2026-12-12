@@ -1,0 +1,25 @@
+name: purchase_repository
+description: What the user bought, what buying costs, and the affiliate codes that attribute or discount a purchase, over the device's store and shared preferences (ADR 0011).
+version: 0.1.0
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  dart_kit:
+    path: ../../dart_kit
+  equatable: ^3.0.0
+  # Only for shared_preferences, a Flutter plugin: the code imports no Flutter.
+  flutter:
+    sdk: flutter
+  quiz_entitlements:
+    path: ../../quiz_entitlements
+  shared_preferences: ^2.5.5
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter

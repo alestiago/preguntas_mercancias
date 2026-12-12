@@ -101,9 +101,7 @@ class _Progress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final theme = UiKitTheme.of(context);
-    final colors = theme.colors;
-    final type = theme.typography;
+    final colors = UiKitTheme.of(context).colors;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -111,39 +109,7 @@ class _Progress extends StatelessWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Expanded(
-              child: MergeSemantics(
-                key: HomeProgressSummary.correctStatKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l10n.homeProgressTitle,
-                      style: type.label.copyWith(
-                        fontSize: 14,
-                        color: colors.onSurfaceMuted,
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.space4),
-                    Text(
-                      '${state.correctQuestionCount}',
-                      key: const ValueKey('home-correct-count'),
-                      style: type.display.copyWith(color: colors.onSurface),
-                    ),
-                    Text(
-                      l10n.homeCorrectOfTotal(
-                        state.correctQuestionCount,
-                        state.totalQuestionCount,
-                      ),
-                      style: type.body.copyWith(
-                        fontSize: 14.5,
-                        color: colors.onSurfaceMuted,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+            Expanded(child: _CorrectCount(state: state)),
             if (QuizAppIllustrations.of(context).home case final illustration?)
               ExcludeSemantics(
                 child: ConstrainedBox(
@@ -177,21 +143,82 @@ class _Progress extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.space12),
-        ExcludeSemantics(
-          child: Wrap(
-            spacing: AppSpacing.space16,
-            runSpacing: AppSpacing.space4,
-            children: [
-              _LegendEntry(color: colors.correct, label: l10n.correctQuestions),
-              _LegendEntry(color: colors.review, label: l10n.questionsToReview),
-              _LegendEntry(
-                color: colors.outlineStrong,
-                label: l10n.pendingQuestions,
-              ),
-            ],
-          ),
-        ),
+        const _Legend(),
       ],
+    );
+  }
+}
+
+/// The number of correct questions, large, and out of how many.
+class _CorrectCount extends StatelessWidget {
+  const _CorrectCount({required this.state});
+
+  final HomeData state;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = UiKitTheme.of(context);
+    final colors = theme.colors;
+    final type = theme.typography;
+
+    return MergeSemantics(
+      key: HomeProgressSummary.correctStatKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.homeProgressTitle,
+            style: type.label.copyWith(
+              fontSize: 14,
+              color: colors.onSurfaceMuted,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.space4),
+          Text(
+            '${state.correctQuestionCount}',
+            key: const ValueKey('home-correct-count'),
+            style: type.display.copyWith(color: colors.onSurface),
+          ),
+          Text(
+            l10n.homeCorrectOfTotal(
+              state.correctQuestionCount,
+              state.totalQuestionCount,
+            ),
+            style: type.body.copyWith(
+              fontSize: 14.5,
+              color: colors.onSurfaceMuted,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// What each color of the progress bar means. The bar's own label says it
+/// for screen readers.
+class _Legend extends StatelessWidget {
+  const _Legend();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colors = UiKitTheme.of(context).colors;
+
+    return ExcludeSemantics(
+      child: Wrap(
+        spacing: AppSpacing.space16,
+        runSpacing: AppSpacing.space4,
+        children: [
+          _LegendEntry(color: colors.correct, label: l10n.correctQuestions),
+          _LegendEntry(color: colors.review, label: l10n.questionsToReview),
+          _LegendEntry(
+            color: colors.outlineStrong,
+            label: l10n.pendingQuestions,
+          ),
+        ],
+      ),
     );
   }
 }

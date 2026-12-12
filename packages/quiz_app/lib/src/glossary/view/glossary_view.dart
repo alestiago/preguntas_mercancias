@@ -59,48 +59,55 @@ class _GlossaryViewState extends State<GlossaryView> {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      appBar: AppTopBar(
-        title: TextField(
-          key: GlossaryView.searchFieldKey,
-          controller: _controller,
-          focusNode: _focusNode,
-          textInputAction: TextInputAction.search,
-          style: UiKitTheme.of(context).typography.body,
-          decoration: InputDecoration(
-            hintText: l10n.glossarySearchFieldHint,
-            isDense: true,
-            prefixIcon: const Icon(Icons.search, size: 20),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.space12,
-              vertical: AppSpacing.space8 + 2,
-            ),
-          ),
-          onChanged: (text) =>
-              context.read<GlossaryBloc>().add(GlossaryTextChanged(text)),
-        ),
-        actions: [
-          ListenableBuilder(
-            listenable: _controller,
-            builder: (context, _) => _controller.text.isEmpty
-                ? const SizedBox.shrink()
-                : IconButton(
-                    key: GlossaryView.searchClearButtonKey,
-                    tooltip: l10n.glossarySearchClear,
-                    onPressed: _clear,
-                    icon: const Icon(Icons.close),
-                  ),
-          ),
-        ],
-      ),
+      appBar: AppTopBar(title: Text(l10n.glossaryTitle)),
       body: SafeArea(
-        child: BlocBuilder<GlossaryBloc, GlossaryState>(
-          builder: (context, state) =>
-              _GlossaryBody(state: state, alphabet: _alphabet),
+        child: AppSearchLayout(
+          isSearching: context.select(
+            (GlossaryBloc bloc) =>
+                bloc.state.status == GlossaryStatus.searching,
+          ),
+          field: AppTextField(
+            key: GlossaryView.searchFieldKey,
+            controller: _controller,
+            focusNode: _focusNode,
+            textInputAction: TextInputAction.search,
+            semanticLabel: l10n.glossarySearchFieldHint,
+            hint: Text(
+              l10n.glossarySearchFieldHint,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            leading: const Icon(Icons.search),
+            trailing: ListenableBuilder(
+              listenable: _controller,
+              builder: (context, _) => _controller.text.isEmpty
+                  ? const SizedBox.shrink()
+                  : IconButton(
+                      key: GlossaryView.searchClearButtonKey,
+                      tooltip: l10n.glossarySearchClear,
+                      onPressed: _clear,
+                      icon: const Icon(Icons.close),
+                    ),
+            ),
+            onChanged: (text) =>
+                context.read<GlossaryBloc>().add(GlossaryTextChanged(text)),
+          ),
+          child: BlocBuilder<GlossaryBloc, GlossaryState>(
+            // Until a search has matches to show, what was there stays (the
+            // A–Z list, or the last search's results or message), under the
+            // field's progress bar.
+            buildWhen: (_, state) => !_isWaitingForMatches(state),
+            builder: (context, state) =>
+                _GlossaryBody(state: state, alphabet: _alphabet),
+          ),
         ),
       ),
     );
   }
 }
+
+bool _isWaitingForMatches(GlossaryState state) =>
+    state.status == GlossaryStatus.searching && state.matches.isEmpty;
 
 class _GlossaryBody extends StatelessWidget {
   const _GlossaryBody({required this.state, required this.alphabet});
@@ -121,9 +128,8 @@ class _GlossaryBody extends StatelessWidget {
         onRetry: () =>
             context.read<GlossaryBloc>().add(const GlossaryRetried()),
       ),
-      GlossaryState(status: GlossaryStatus.searching, :final matches)
-          when matches.isEmpty =>
-        const _Centered(child: AppLoadingIndicator()),
+      // Only when the page opens on a search: nothing was there to keep.
+      _ when _isWaitingForMatches(state) => const SizedBox.shrink(),
       GlossaryState(status: GlossaryStatus.done, :final matches, :final text)
           when matches.isEmpty =>
         _Centered(
@@ -185,43 +191,31 @@ class _Results extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final matches = state.matches;
 
-    return Stack(
-      children: [
-        AppContentFrame(
-          heightFactor: 1,
-          child: ListView.separated(
-            key: const ValueKey('glossary-search-results'),
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            itemCount: matches.length + (state.hasMore ? 1 : 0),
-            separatorBuilder: (context, _) => const _Hairline(),
-            itemBuilder: (context, index) {
-              if (index == matches.length) {
-                return LoadMoreButton(
-                  key: const ValueKey('glossary-search-load-more'),
-                  isLoading: state.isLoadingMore,
-                  onPressed: () => context.read<GlossaryBloc>().add(
-                    const GlossaryMoreRequested(),
-                  ),
-                  label: Text(l10n.glossarySearchLoadMore),
-                );
-              }
-              final match = matches[index];
-              return GlossarySearchResultTile(
-                match: match,
-                onTap: () => GlossaryTermSheet.show(context, match.term),
-              );
-            },
-          ),
-        ),
-        // The previous results stay while a new search runs.
-        if (state.status == GlossaryStatus.searching)
-          const Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child: LinearProgressIndicator(minHeight: 2),
-          ),
-      ],
+    return AppContentFrame(
+      heightFactor: 1,
+      child: ListView.separated(
+        key: const ValueKey('glossary-search-results'),
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        itemCount: matches.length + (state.hasMore ? 1 : 0),
+        separatorBuilder: (context, _) => const _Hairline(),
+        itemBuilder: (context, index) {
+          if (index == matches.length) {
+            return LoadMoreButton(
+              key: const ValueKey('glossary-search-load-more'),
+              isLoading: state.isLoadingMore,
+              onPressed: () => context.read<GlossaryBloc>().add(
+                const GlossaryMoreRequested(),
+              ),
+              label: Text(l10n.glossarySearchLoadMore),
+            );
+          }
+          final match = matches[index];
+          return GlossarySearchResultTile(
+            match: match,
+            onTap: () => GlossaryTermSheet.show(context, match.term),
+          );
+        },
+      ),
     );
   }
 }
