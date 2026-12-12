@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:entitlement_repository/entitlement_repository.dart';
@@ -278,12 +280,12 @@ class FakeEntitlementRepository implements EntitlementRepository {
   @override
   Future<void> close() async {
     closeCallCount += 1;
-    await Future.wait([
-      _purchases.close(),
-      _affiliate.close(),
-      _uses.close(),
-      _override.close(),
-    ]);
+    // Not awaited, as in the other fakes: a close made inside a widget test's
+    // fake time never completes there, and the test's own teardown closes
+    // the repository a second time.
+    for (final watched in [_purchases, _affiliate, _uses, _override]) {
+      unawaited(watched.close());
+    }
   }
 
   FeatureAccess _access({
