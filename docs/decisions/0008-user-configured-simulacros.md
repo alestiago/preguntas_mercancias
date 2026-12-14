@@ -59,8 +59,10 @@ edited or deleted after a result is saved.
   An `ExamPreset` keeps them by default, since presets are for studying; the
   editor has a switch only when the bank has terms. The result and the
   simulacro in progress keep the choice with their other settings, and
-  practice outside a simulacro always links terms. «Como el examen oficial»
-  leaves the choice as it is: it brings back the rules that score.
+  practice outside a simulacro always links terms. The editor compares
+  only the rules that score with the official exam's, to tag those that
+  differ: every new preset keeps the definitions, and would otherwise read as
+  changed.
 - **A result's points come from its counts and the scoring it kept**, so no
   column stores them. They may be negative. `scoreRatio`, frozen as before,
   goes from 0 to 1: a negative score counts as 0. A simulacro passes with at

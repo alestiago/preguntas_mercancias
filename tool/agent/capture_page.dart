@@ -7,6 +7,7 @@
 // Steps run in order after the app has drawn, before the final capture:
 //
 //   click:X,Y      click at X,Y (logical pixels from the top left)
+//   hover:X,Y      move the mouse to X,Y without clicking, to see hover states
 //   type:TEXT      type TEXT into whatever has focus
 //   wait:SECONDS   wait, for example for a search or an animation
 //   shot:FILE.png  capture now as well
@@ -91,6 +92,14 @@ Future<void> _run(_Page page, String step) async {
           'clickCount': 1,
         });
       }
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+    case 'hover':
+      final [x, y] = argument.split(',').map(double.parse).toList();
+      await page.send('Input.dispatchMouseEvent', {
+        'type': 'mouseMoved',
+        'x': x,
+        'y': y,
+      });
       await Future<void>.delayed(const Duration(milliseconds: 500));
     case 'type':
       await page.send('Input.insertText', {'text': argument});

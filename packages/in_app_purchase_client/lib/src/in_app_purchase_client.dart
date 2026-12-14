@@ -48,19 +48,25 @@ final class InAppPurchaseClient implements PurchaseClient {
     if (response.error case final error? when response.productDetails.isEmpty) {
       throw PurchaseStoreUnavailableException(error);
     }
-    final products = <String, StoreProduct>{};
+    // The plugin lists a Google Play subscription once per offer, such as a
+    // prepaid plan and a discount on it. The first one is both shown and
+    // bought, so the price on screen is the price charged.
+    final firstOffers = <String, ProductDetails>{};
     for (final details in response.productDetails) {
-      _productDetails[details.id] = details;
-      products[details.id] ??= StoreProduct(
-        id: details.id,
-        price: StorePrice(
-          formatted: details.price,
-          amountMicros: (details.rawPrice * 1000000).round(),
-          currencyCode: details.currencyCode,
-        ),
-      );
+      firstOffers.putIfAbsent(details.id, () => details);
     }
-    return products.values.toList();
+    _productDetails.addAll(firstOffers);
+    return [
+      for (final details in firstOffers.values)
+        StoreProduct(
+          id: details.id,
+          price: StorePrice(
+            formatted: details.price,
+            amountMicros: (details.rawPrice * 1000000).round(),
+            currencyCode: details.currencyCode,
+          ),
+        ),
+    ];
   }
 
   @override

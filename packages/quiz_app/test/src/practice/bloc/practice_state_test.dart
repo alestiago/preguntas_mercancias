@@ -155,6 +155,27 @@ void main() {
 
       expect(state.exitPolicy, PracticeExitPolicy.confirm);
     });
+
+    test('confirms leaving a simulacro before its first answer', () {
+      final state = _state(
+        configuration: const PracticeSessionConfiguration.exam(
+          exam: QuizAppFixtures.exam,
+        ),
+      );
+
+      expect(state.exitPolicy, PracticeExitPolicy.confirm);
+    });
+
+    test('leaves a practice session without asking', () {
+      final question = QuizAppFixtures.questions().first;
+      final state = _state(
+        questions: [question],
+        selections: {question.code: QuestionOption.b},
+        correctAttempts: 1,
+      );
+
+      expect(state.exitPolicy, PracticeExitPolicy.allow);
+    });
   });
 }
 

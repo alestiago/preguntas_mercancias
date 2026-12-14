@@ -175,6 +175,7 @@ final class SharedPreferencesEntitlementStorage implements EntitlementStorage {
     'store': purchase.store.id,
     'purchased_at': ?purchase.purchasedAt?.toUtc().toIso8601String(),
     'order_id': ?purchase.orderId,
+    'ends_at': ?purchase.endsAt?.toUtc().toIso8601String(),
   };
 
   /// The purchase in [json], or null when this version can't read it, such as
@@ -202,6 +203,12 @@ final class SharedPreferencesEntitlementStorage implements EntitlementStorage {
         },
         orderId: switch (json['order_id']) {
           final String orderId => orderId,
+          _ => null,
+        },
+        // Saved by builds that know how long a purchase lasts. Before them,
+        // nothing was sold that ends.
+        endsAt: switch (json['ends_at']) {
+          final String date => DateTime.tryParse(date),
           _ => null,
         },
       );

@@ -4,7 +4,8 @@ import 'package:quiz_app/src/premium/cubit/premium_cubit.dart';
 import 'package:quiz_app_test/quiz_app_test.dart';
 import 'package:quiz_entitlements/quiz_entitlements.dart';
 
-/// Three official exams free; Premium makes them and the presets unlimited.
+/// Three official exams free; Premium makes them and the presets unlimited,
+/// for a year.
 const _policy = FeaturePolicy(
   free: {
     Feature.officialExam: UsageLimitFeatureRule(3),
@@ -19,6 +20,7 @@ const _policy = FeaturePolicy(
       Feature.fullSearch: LockedFeatureRule(),
     },
   },
+  durations: {Entitlement.premium: Duration(days: 365)},
 );
 
 void main() {
@@ -43,30 +45,39 @@ void main() {
     return cubit;
   }
 
-  test(
-    'says the free ones are spent, what Premium gives, and its price',
-    () async {
-      final cubit = await watching();
+  test('says what Premium gives, its price, and until when', () async {
+    final cubit = await watching();
 
-      expect(
-        cubit.state,
-        PremiumState(
-          feature: Feature.officialExam,
-          freeUses: 3,
-          benefits: const [Feature.officialExam, Feature.customPreset],
-          offer: PremiumOfferStatus.ready,
-          price: '9,99 €',
+    expect(
+      cubit.state,
+      PremiumState(
+        feature: Feature.officialExam,
+        benefits: const [Feature.officialExam, Feature.customPreset],
+        // A year from now: the moment the access answers for.
+        endsAt: FakeEntitlementRepository.useTime.add(
+          const Duration(days: 365),
         ),
-      );
-      expect(cubit.state.canBuy, isTrue);
-    },
-  );
+        offer: PremiumOfferStatus.ready,
+        price: '9,99 €',
+      ),
+    );
+    expect(cubit.state.canBuy, isTrue);
+  });
 
-  test('has no count to title a feature that was never free', () async {
+  test('puts the feature the user tried first', () async {
     final cubit = await watching(feature: Feature.customPreset);
 
-    expect(cubit.state.freeUses, isNull);
     expect(cubit.state.benefits, [Feature.customPreset, Feature.officialExam]);
+  });
+
+  test('has no end date when the policy says Premium never ends', () async {
+    entitlements = FakeEntitlementRepository.closedAfterTest(
+      policy: FeaturePolicy(free: _policy.free, grants: _policy.grants),
+    );
+
+    final cubit = await watching();
+
+    expect(cubit.state.endsAt, isNull);
   });
 
   test('a purchase unlocks the feature', () async {

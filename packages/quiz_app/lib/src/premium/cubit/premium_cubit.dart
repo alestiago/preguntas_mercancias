@@ -6,8 +6,8 @@ import 'package:quiz_entitlements/quiz_entitlements.dart';
 
 import '../../shared/state/stream_watching.dart';
 
-/// The Premium sheet of one limited [feature]: why it stopped, what
-/// [entitlement] gives, what it costs, and buying it (ADR 0012).
+/// The Premium sheet of one limited [feature]: what [entitlement] gives,
+/// what it costs and until when, and buying it (ADR 0012).
 ///
 /// It decides everything the sheet shows from the app's policy and the
 /// store, so the view only reads [PremiumState]. The sheet closes once
@@ -37,12 +37,15 @@ final class PremiumCubit extends Cubit<PremiumState> with StreamWatching {
       entitlementRepository.watchAccess(),
       onData: (access) => emit(
         state.copyWith(
-          freeUses: () => _spentFreeUses(access),
           benefits: _benefits(access.policy),
+          endsAt: () => switch (access.policy.durations[entitlement]) {
+            final duration? => access.at.add(duration),
+            null => null,
+          },
           isUnlocked: access.decide(feature) is AllowedFeatureDecision,
         ),
       ),
-      // Without the policy the sheet still sells: it shows the generic title.
+      // Without the policy the sheet still sells, without the benefits.
       onError: (_) {},
     );
     loadOffer();
@@ -107,21 +110,6 @@ final class PremiumCubit extends Cubit<PremiumState> with StreamWatching {
     }
   }
 
-  /// The free uses the user has spent, when that is why [feature] stopped: a
-  /// lifetime limit. Null for any other reason.
-  int? _spentFreeUses(FeatureAccess access) {
-    final decision = access.decide(feature);
-    final freeRule = access.policy.ruleFor(feature, const {});
-    return switch ((decision, freeRule)) {
-      (
-        DeniedFeatureDecision(reason: FeatureDenialReason.usageLimitReached),
-        UsageLimitFeatureRule(:final maxUses, window: null),
-      ) =>
-        maxUses,
-      _ => null,
-    };
-  }
-
   /// The features [entitlement] gives more of than free, [feature] first.
   List<Feature> _benefits(FeaturePolicy policy) {
     final granted = policy.grants[entitlement] ?? const {};
@@ -178,8 +166,8 @@ enum PremiumPurchaseStatus {
 final class PremiumState extends Equatable {
   PremiumState({
     required this.feature,
-    this.freeUses,
     Iterable<Feature> benefits = const [],
+    this.endsAt,
     this.offer = PremiumOfferStatus.loading,
     this.price,
     this.purchase = PremiumPurchaseStatus.idle,
@@ -189,12 +177,11 @@ final class PremiumState extends Equatable {
   /// The feature the user tried to use.
   final Feature feature;
 
-  /// How many free uses the user spent, to title the sheet "Has hecho tus 3
-  /// exámenes oficiales gratis". Null when that isn't why it stopped.
-  final int? freeUses;
-
   /// What Premium gives, [feature] first.
   final List<Feature> benefits;
+
+  /// When Premium would end if bought now. Null when it never ends.
+  final DateTime? endsAt;
 
   final PremiumOfferStatus offer;
 
@@ -214,8 +201,8 @@ final class PremiumState extends Equatable {
       purchase != PremiumPurchaseStatus.buying;
 
   PremiumState copyWith({
-    int? Function()? freeUses,
     Iterable<Feature>? benefits,
+    DateTime? Function()? endsAt,
     PremiumOfferStatus? offer,
     String? Function()? price,
     PremiumPurchaseStatus? purchase,
@@ -223,8 +210,8 @@ final class PremiumState extends Equatable {
   }) {
     return PremiumState(
       feature: feature,
-      freeUses: freeUses == null ? this.freeUses : freeUses(),
       benefits: benefits ?? this.benefits,
+      endsAt: endsAt == null ? this.endsAt : endsAt(),
       offer: offer ?? this.offer,
       price: price == null ? this.price : price(),
       purchase: purchase ?? this.purchase,
@@ -235,8 +222,8 @@ final class PremiumState extends Equatable {
   @override
   List<Object?> get props => [
     feature,
-    freeUses,
     benefits,
+    endsAt,
     offer,
     price,
     purchase,

@@ -12,10 +12,14 @@ dependencies:
   analytics_repository:
     path: ../../packages/repositories/analytics_repository
   cupertino_icons: ^1.0.8
+  entitlement_repository:
+    path: ../../packages/repositories/entitlement_repository
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  in_app_purchase_client:
+    path: ../../packages/in_app_purchase_client
   intl: ^0.20.2
   posthog_analytics_client:
     path: ../../packages/posthog_analytics_client

@@ -25,7 +25,8 @@ sealed class ExamOption extends Equatable {
   /// official exam is limited.
   FeatureAvailability get availability => const FeatureAvailable();
 
-  /// Whether it can be chosen and started: enough questions, and allowed.
+  /// Whether it can start: enough questions, and allowed. One with enough
+  /// questions can be chosen even when locked.
   bool get canStart => isAvailable && availability is FeatureAvailable;
 
   /// Whether the next setup should select it again when it was last used.

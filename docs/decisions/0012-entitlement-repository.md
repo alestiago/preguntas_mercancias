@@ -61,10 +61,38 @@ a lifetime, then unlimited with Premium; the SCS app keeps everything free.
    and retaking a finished one from its summary (the same questions again)
    are not uses.
 9. **A locked feature stays visible and opens `PremiumSheet`** (`premium/`).
-   Its `PremiumCubit` decides what the sheet says from the policy (the free
-   uses spent, what the entitlement gives more of) and from the store (the
+   Its `PremiumCubit` decides what the sheet says from the policy (what the
+   entitlement gives more of, and until when) and from the store (the
    price, the purchase), and the sheet closes once `watchAccess` allows the
-   feature, whatever unlocked it.
+   feature, whatever unlocked it. The sheet has the same title whatever
+   feature stopped («Aprende sin límites»), and no button to close it: the
+   user swipes it down or taps outside. In the simulacro setup a locked option can
+   still be chosen (a default never is): the start button then asks for
+   Premium, in Premium's green, and opens the sheet. Above it, the chosen
+   option's free uses show with a tick for each one done ("Te quedan 2 de 3
+   simulacros gratis de Examen oficial"), from `remaining` and `limit`, or
+   the `limit` a denied decision carries once all are spent. Saving a preset
+   (`Feature.customPreset`), a new one or changes to one that exists, works
+   the same way in its editor: every setting can be tried, the save button
+   asks for Premium, and the preset is saved once it is bought. Deleting a
+   preset is never limited. A user who bought Premium still sees its mark on
+   what it unlocks (the badge, the green button with the medal), and uses it
+   without the sheet: `AllowedFeatureDecision.grantedBy` says what they own
+   that allows it, and `FeatureAvailable.grantedBy` carries it to the view.
+10. **Premium lasts a year from the purchase, paid once and never renewed.**
+    A lifetime purchase is a promise for as long as the app exists; a year
+    covers preparing an exam, a retake included. Each app's policy says how
+    long each entitlement lasts (`FeaturePolicy.durations`; mercancías: 365
+    days), and the sheet shows it as a breakdown: «Pagas hoy», «Premium
+    hasta» the day a year from now, and «Renovación: Ninguna».
+    `StoreEntitlementRepository` gives each purchase an end (`Purchase.endsAt`:
+    the day it was paid plus that time, saved with it) and stops counting it
+    once it has passed; the stores don't say when a purchase ends, as no
+    server asks them. The product is a non-renewing subscription on the App
+    Store and a prepaid plan on Google Play, neither of which renews.
+    Ajustes says how long is left («Te quedan 365 días de Premium», «Hasta
+    el 14 dic 2027.»), or when it ended (`PremiumStatusCubit`). It reads the
+    purchases, not the access, so the developer override doesn't change it.
 
 ## Alternatives considered
 
@@ -88,10 +116,19 @@ a lifetime, then unlimited with Premium; the SCS app keeps everything free.
 - A new limit is a `FeaturePolicy` entry in an app, plus `use` where the use
   happens, a `FeatureAvailability` in that screen's state, and
   `PremiumSheet.show` where a locked one is tapped. A new `Feature` needs its
-  title and benefit texts in `PremiumSheetView`.
-- Until a store client is connected (plan C01), nothing is for sale: a
-  mercancías user without the developer override can't go past three
-  official exams. Connect purchases before releasing the limit.
+  benefit in `premium_benefit_text.dart` and its continue label in
+  `PremiumWelcomeView`.
+- Each app picks its store client (`runQuizApp`'s `purchaseClient`); without
+  one nothing is for sale, and a mercancías user without the developer
+  override can't go past three official exams. Until `premium` exists in
+  App Store Connect and the Play Console, mercancías' debug builds sell
+  through `DemoPurchaseClient`, which charges nothing, and Android has no
+  license key, so nothing is for sale there (the TODOs in
+  `pm_purchase_client.dart`). Set up both stores before releasing the limit.
+- A purchase ends by the device's clock, which the user can change. For a
+  cheap product that is accepted, as the checks on the device are.
+- An access value counts a purchase that ends while it is watched until the
+  next value; deciding a use reads the time again.
 - Tests: `feature_access_test.dart` (the rules), `store_entitlement_repository_test.dart`
   (access, `use`, one at a time, the override),
   `shared_preferences_entitlement_storage_test.dart` (the stored format),

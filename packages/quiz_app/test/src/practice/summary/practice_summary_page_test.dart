@@ -212,8 +212,8 @@ void main() {
 
       expect(find.text('Ajustes del simulacro'), findsOneWidget);
       expect(find.text('Con penalización'), findsOneWidget);
-      expect(find.text('Fallos'), findsOneWidget);
-      expect(find.text('−0,25'), findsOneWidget);
+      expect(find.text('Las que fallaste'), findsOneWidget);
+      expect(find.text('−0,25 (Fallo),'), findsOneWidget);
     });
 
     testWidgets('are not offered outside a simulacro', (tester) async {

@@ -13,7 +13,7 @@ final premiumSheetViewComponent = WidgetbookComponent(
   name: 'PremiumSheetView',
   useCases: [
     WidgetbookUseCase(
-      name: 'Free limit reached',
+      name: 'Feature locked',
       builder: (context) {
         final feature = context.knobs.object.dropdown(
           label: 'Feature',
@@ -21,11 +21,9 @@ final premiumSheetViewComponent = WidgetbookComponent(
           initialOption: Feature.officialExam,
           labelBuilder: (feature) => feature.name,
         );
-        final freeUses = context.knobs.intOrNull.slider(
-          label: 'Free uses spent (none: never free)',
-          initialValue: 3,
-          min: 1,
-          max: 10,
+        final endsAt = context.knobs.boolean(
+          label: 'Premium ends',
+          initialValue: true,
         );
         final offer = context.knobs.object.dropdown(
           label: 'Price',
@@ -41,11 +39,11 @@ final premiumSheetViewComponent = WidgetbookComponent(
         );
         final state = PremiumState(
           feature: feature,
-          freeUses: freeUses,
           benefits: [
             feature,
             ...Feature.values.where((other) => other != feature),
           ],
+          endsAt: endsAt ? DateTime(2027, 12, 14) : null,
           offer: offer,
           price: offer == PremiumOfferStatus.ready ? '9,99 €' : null,
           purchase: purchase,
@@ -58,11 +56,11 @@ final premiumSheetViewComponent = WidgetbookComponent(
             child: Align(
               alignment: Alignment.bottomCenter,
               child: AppSheet(
+                style: PremiumSheetView.sheetStyle(context),
                 child: PremiumSheetView(
                   state: state,
                   onBuy: () => showCallbackNotification(context, 'onBuy'),
                   onRetry: () => showCallbackNotification(context, 'onRetry'),
-                  onNotNow: () => showCallbackNotification(context, 'onNotNow'),
                 ),
               ),
             ),

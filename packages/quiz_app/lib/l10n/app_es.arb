@@ -344,21 +344,32 @@
   "backToSearch": "Volver a la búsqueda",
   "officialExamName": "Examen oficial",
   "officialExamLocked": "Como en el examen. No se puede modificar.",
-  "officialExamFreeUsesLeft": "{remaining, plural, =1{Te queda 1 de {limit} gratis} other{Te quedan {remaining} de {limit} gratis}}",
-  "@officialExamFreeUsesLeft": {
-    "description": "Under the official exam in the simulacro setup, when the app limits how many a user without Premium can start.",
+  "simulacroSetupFreeUsesLeft": "{remaining, plural, =1{Te queda **1 de {limit}** simulacros gratis de **{name}**} other{Te quedan **{remaining} de {limit}** simulacros gratis de **{name}**}}",
+  "@simulacroSetupFreeUsesLeft": {
+    "description": "Above the start button of the simulacro setup, when the chosen option is limited for a user without Premium. Markdown. The name is the option's, such as Examen oficial or a preset's, already escaped for markdown.",
     "placeholders": {
       "remaining": {
         "type": "int"
       },
       "limit": {
         "type": "int"
+      },
+      "name": {
+        "type": "String"
       }
     }
   },
-  "officialExamFreeUsesUsed": "Ya has hecho tus exámenes oficiales gratis. Disponible con Premium.",
-  "@officialExamFreeUsesUsed": {
-    "description": "Under the official exam in the simulacro setup, once a user without Premium has used every free one."
+  "simulacroSetupFreeUsesSpent": "{limit, plural, =1{Has hecho tu simulacro gratis de **{name}**} other{Has hecho tus **{limit}** simulacros gratis de **{name}**}}",
+  "@simulacroSetupFreeUsesSpent": {
+    "description": "Above the start button of the simulacro setup, when the chosen option needs Premium because the user spent every free one. Markdown. The name is the option's, already escaped for markdown.",
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "examQuestionCount": "{count, plural, =1{1 pregunta} other{{count} preguntas}}",
   "@examQuestionCount": {
@@ -419,19 +430,109 @@
       }
     }
   },
-  "examPresetImmediateFeedbackTitle": "Ver si aciertas en cada pregunta",
-  "examPresetImmediateFeedbackSubtitle": "Si no, lo ves al final, como en el examen.",
-  "examPresetTermDefinitionsTitle": "Ver definiciones de términos",
-  "examPresetTermDefinitionsSubtitle": "Toca un término subrayado para leer qué significa.",
   "examPresetSave": "Guardar",
-  "examPresetDrawBalancedDescription": "Al azar entre todo el banco, repartidas por temas, como en el examen.",
-  "examPresetDrawUnansweredFirstDescription": "Primero las que aún no has respondido. Si no hay bastantes, se completa con otras.",
-  "examPresetDrawMistakesFirstDescription": "Primero las que fallaste y aún no has vuelto a acertar. Si no hay bastantes, se completa con otras.",
-  "examPresetResetToOfficial": "Como el examen oficial",
-  "@examPresetResetToOfficial": {
-    "description": "Brings every rule of the preset back to the official exam's, keeping its name."
+  "examPresetNameOptionalLabel": "Nombre (opcional)",
+  "examPresetQuestionsSection": "Qué preguntas",
+  "@examPresetQuestionsSection": {
+    "description": "Label of the editor group with how many questions there are and which come out."
   },
-  "examPresetScoringDone": "Listo",
+  "examPresetDuringExamSection": "Durante el simulacro",
+  "@examPresetDuringExamSection": {
+    "description": "Label of the editor group with the feedback, the scoring and the definitions of terms."
+  },
+  "examPresetQuestionCountRowLabel": "Cuántas",
+  "@examPresetQuestionCountRowLabel": {
+    "description": "Above the number of questions in the editor, such as \"30 preguntas\"."
+  },
+  "examPresetDrawRowLabel": "Cuáles salen",
+  "@examPresetDrawRowLabel": {
+    "description": "Above which questions come out in the editor, such as \"De todo el temario\"."
+  },
+  "examPresetFeedbackRowLabel": "Ves si aciertas",
+  "@examPresetFeedbackRowLabel": {
+    "description": "Above when the answers are corrected in the editor: \"Al final\" or \"En cada pregunta\"."
+  },
+  "examPresetTermDefinitionsTitle": "Definiciones de términos",
+  "examPresetTermDefinitionsOn": "Toca un término subrayado para ver qué significa.",
+  "@examPresetTermDefinitionsOn": {
+    "description": "Below «Definiciones de términos» in the preset editor, while its switch is on."
+  },
+  "examPresetTermDefinitionsOff": "Los términos salen sin definiciones.",
+  "@examPresetTermDefinitionsOff": {
+    "description": "Below «Definiciones de términos» in the preset editor, while its switch is off."
+  },
+  "examPresetChanged": "Cambiado",
+  "@examPresetChanged": {
+    "description": "Tag on a rule of the preset that differs from the official exam."
+  },
+  "examPresetSheetDone": "Listo",
+  "examPresetQuestionCountSheetTitle": "Cuántas preguntas",
+  "examPresetQuestionCountUnit": "{count, plural, =1{pregunta} other{preguntas}}",
+  "@examPresetQuestionCountUnit": {
+    "description": "Below the big number of questions in its sheet.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examPresetQuestionCountDecrease": "Menos preguntas",
+  "examPresetQuestionCountIncrease": "Más preguntas",
+  "examPresetOfficialQuestionCount": "{count, plural, =1{El examen oficial tiene 1.} other{El examen oficial tiene {count}.}}",
+  "@examPresetOfficialQuestionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "examPresetFeedbackSheetTitle": "Cuándo ves si aciertas",
+  "examPresetFeedbackEndOfExamDescription": "Como en el examen: ves qué acertaste al terminar.",
+  "examPresetFeedbackImmediateDescription": "Ves la respuesta correcta nada más contestar. Bueno para estudiar.",
+  "examPresetScoringPart": "{points} ({answer})",
+  "@examPresetScoringPart": {
+    "description": "One part of the scoring in the editor, such as \"+1 (Acierto)\". The parts are joined with commas.",
+    "placeholders": {
+      "points": {
+        "type": "String"
+      },
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "examPresetOfficialScoring": "En el examen oficial: {correct}, {incorrect} y {unanswered}.",
+  "@examPresetOfficialScoring": {
+    "placeholders": {
+      "correct": {
+        "type": "String"
+      },
+      "incorrect": {
+        "type": "String"
+      },
+      "unanswered": {
+        "type": "String"
+      }
+    }
+  },
+  "examPresetDrawBalancedTitle": "De todo el temario",
+  "examPresetDrawBalancedDescription": "Al azar y repartidas por temas, como en el examen.",
+  "examPresetDrawUnansweredFirstTitle": "Las que no has hecho",
+  "examPresetDrawUnansweredFirstDescription": "Primero las que nunca has respondido.",
+  "examPresetDrawMistakesFirstTitle": "Las que fallaste",
+  "examPresetDrawMistakesFirstDescription": "Primero las que fallaste y aún no has vuelto a acertar.",
+  "examPresetDrawFallback": "Si no hay bastantes, se completa con otras.",
+  "@examPresetDrawFallback": {
+    "description": "Below the choices of which questions come out, said once for the two that favor some questions."
+  },
+  "examPresetSavePremium": "Guardar tus propias plantillas es Premium.",
+  "@examPresetSavePremium": {
+    "description": "Above the save button of a new simulacro preset, when the app sells saving your own presets with Premium."
+  },
+  "examPresetSaveChangesPremium": "Guardar cambios en las plantillas es Premium.",
+  "@examPresetSaveChangesPremium": {
+    "description": "Above the save button of a simulacro preset that exists, when the app sells changing presets with Premium."
+  },
   "examPresetPointsDecrease": "Menos",
   "examPresetPointsIncrease": "Más",
   "examPresetDelete": "Borrar plantilla",
@@ -650,23 +751,14 @@
       "time": {"type": "String"}
     }
   },
-  "examSettingsFeedbackTitle": "Corrección",
   "examSettingsFeedbackImmediate": "En cada pregunta",
   "examSettingsFeedbackEndOfExam": "Al final",
   "examResultSettingsFeedbackImmediateDescription": "Viste si acertabas al responder cada pregunta.",
   "examResultSettingsFeedbackEndOfExamDescription": "Viste los aciertos al terminar, como en el examen.",
-  "examSettingsTermDefinitionsTitle": "Glosario",
-  "@examSettingsTermDefinitionsTitle": {
-    "description": "The label of a simulacro setting: whether glossary terms in the prompts show their definitions."
-  },
   "examSettingsTermDefinitionsAvailable": "Con definiciones",
   "examSettingsTermDefinitionsHidden": "Sin definiciones",
   "examResultSettingsTermDefinitionsAvailableDescription": "Podías tocar los términos subrayados para leer su definición.",
   "examResultSettingsTermDefinitionsHiddenDescription": "Los enunciados no mostraban definiciones, como en el examen.",
-  "examSettingsDrawTitle": "Qué preguntas salen",
-  "examSettingsDrawBalanced": "Todas",
-  "examSettingsDrawUnansweredFirst": "Sin responder",
-  "examSettingsDrawMistakesFirst": "Fallos",
   "examResultSettingsDrawBalancedDescription": "Al azar y repartidas por temas, como en el examen.",
   "examResultSettingsDrawUnansweredFirstDescription": "Primero las que aún no habías respondido.",
   "examResultSettingsDrawMistakesFirstDescription": "Primero las que habías fallado y aún no habías vuelto a acertar.",
@@ -680,49 +772,33 @@
   "examSettingsScoringCorrect": "Acierto",
   "examSettingsScoringIncorrect": "Fallo",
   "examSettingsScoringUnanswered": "En blanco",
-  "premiumSheetTitle": "Hazte Premium",
+  "premiumSheetTitle": "Aprende sin límites",
   "@premiumSheetTitle": {
-    "description": "Title of the Premium sheet when the user did not spend free uses of the feature they tried, such as a feature only Premium has."
+    "description": "Title of the Premium sheet, whatever feature the user tried."
   },
-  "premiumSheetOfficialExamsSpent": "{count, plural, =1{Has hecho tu examen oficial gratis} other{Has hecho tus {count} exámenes oficiales gratis}}",
-  "@premiumSheetOfficialExamsSpent": {
-    "description": "Title of the Premium sheet once a user without Premium has started every free official exam.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "premiumSheetSimulacrosSpent": "{count, plural, =1{Has hecho tu simulacro gratis} other{Has hecho tus {count} simulacros gratis}}",
-  "@premiumSheetSimulacrosSpent": {
-    "description": "Title of the Premium sheet once a user without Premium has started every free simulacro.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "premiumSheetCustomPresetsSpent": "{count, plural, =1{Has creado tu plantilla gratis} other{Has creado tus {count} plantillas gratis}}",
-  "@premiumSheetCustomPresetsSpent": {
-    "description": "Title of the Premium sheet once a user without Premium has created every free simulacro preset.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "premiumSheetFullSearchesSpent": "{count, plural, =1{Has hecho tu búsqueda completa gratis} other{Has hecho tus {count} búsquedas completas gratis}}",
-  "@premiumSheetFullSearchesSpent": {
-    "description": "Title of the Premium sheet once a user without Premium has seen every result of a search as many times as is free.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "premiumSheetBody": "Con Premium no tienes límites, hasta el día del examen.",
+  "premiumSheetBody": "Un año entero para preparar el examen, con todo desbloqueado.",
   "@premiumSheetBody": {
-    "description": "Under the title of the Premium sheet."
+    "description": "Under the title of the Premium sheet. Premium lasts a year from the purchase."
+  },
+  "premiumSheetDuration": "1 año",
+  "@premiumSheetDuration": {
+    "description": "The tag in a corner of the Premium sheet: how long Premium lasts. Shown in capitals."
+  },
+  "premiumSheetPaidToday": "Pagas hoy",
+  "@premiumSheetPaidToday": {
+    "description": "A line of the Premium sheet's breakdown, next to the price."
+  },
+  "premiumSheetEndsOn": "Premium hasta",
+  "@premiumSheetEndsOn": {
+    "description": "A line of the Premium sheet's breakdown, next to the day Premium would end if bought today, such as 14 dic 2027."
+  },
+  "premiumSheetRenewal": "Renovación",
+  "@premiumSheetRenewal": {
+    "description": "A line of the Premium sheet's breakdown: whether Premium renews by itself."
+  },
+  "premiumSheetRenewalNone": "Ninguna",
+  "@premiumSheetRenewalNone": {
+    "description": "Next to Renovación in the Premium sheet's breakdown: Premium never renews by itself."
   },
   "premiumBenefitOfficialExam": "Exámenes oficiales ilimitados",
   "@premiumBenefitOfficialExam": {
@@ -740,7 +816,7 @@
   "@premiumBenefitFullSearch": {
     "description": "A line of what Premium includes, in the Premium sheet."
   },
-  "premiumSheetBuy": "Desbloquear por {price}",
+  "premiumSheetBuy": "Desbloquear un año por {price}",
   "@premiumSheetBuy": {
     "description": "The Premium sheet's buy button. The price is the store's, already formatted, such as 9,99 €.",
     "placeholders": {
@@ -753,13 +829,9 @@
   "@premiumSheetBuyWithoutPrice": {
     "description": "The Premium sheet's buy button while the price is unknown."
   },
-  "premiumSheetOneTimePayment": "Pago único, sin suscripción.",
+  "premiumSheetOneTimePayment": "Un solo pago, nada que renovar, nada que cancelar.",
   "@premiumSheetOneTimePayment": {
-    "description": "Under the buy button of the Premium sheet."
-  },
-  "premiumSheetNotNow": "Ahora no",
-  "@premiumSheetNotNow": {
-    "description": "Closes the Premium sheet without buying."
+    "description": "Under the buy button of the Premium sheet: Premium is paid once and does not renew."
   },
   "premiumSheetNotForSale": "Premium no se puede comprar en esta versión de la app.",
   "@premiumSheetNotForSale": {
@@ -780,6 +852,73 @@
   "premiumSheetPurchaseFailed": "No se ha podido completar la compra. Inténtalo de nuevo.",
   "@premiumSheetPurchaseFailed": {
     "description": "In the Premium sheet when buying failed for any other reason."
+  },
+  "premiumStatusDaysLeft": "{days, plural, =0{Tu Premium termina hoy} =1{Te queda 1 día de Premium} other{Te quedan {days} días de Premium}}",
+  "@premiumStatusDaysLeft": {
+    "description": "In Ajustes, how long is left of the user's Premium, in whole days.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "premiumStatusEndsOn": "Hasta el {date}.",
+  "@premiumStatusEndsOn": {
+    "description": "In Ajustes, under how long is left of Premium: the day it ends, already formatted, such as 14 dic 2027.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumStatusActive": "Tienes Premium",
+  "@premiumStatusActive": {
+    "description": "In Ajustes, when the user's Premium never ends."
+  },
+  "premiumStatusNoEnd": "Sin fecha de fin.",
+  "@premiumStatusNoEnd": {
+    "description": "In Ajustes, under Tienes Premium, when Premium never ends."
+  },
+  "premiumStatusEnded": "Tu Premium ha terminado",
+  "@premiumStatusEnded": {
+    "description": "In Ajustes, once the user's Premium has ended."
+  },
+  "premiumStatusEndedOn": "Terminó el {date}.",
+  "@premiumStatusEndedOn": {
+    "description": "In Ajustes, under Tu Premium ha terminado: the day it ended, already formatted, such as 14 dic 2027.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumWelcomeTitle": "¡Ya eres Premium!",
+  "@premiumWelcomeTitle": {
+    "description": "Title of the screen that celebrates buying Premium."
+  },
+  "premiumWelcomeBody": "Todo desbloqueado, sin límites, hasta el día del examen.",
+  "@premiumWelcomeBody": {
+    "description": "Under the title of the screen that celebrates buying Premium."
+  },
+  "premiumWelcomeClose": "Cerrar",
+  "@premiumWelcomeClose": {
+    "description": "Tooltip of the button that closes the screen that celebrates buying Premium."
+  },
+  "premiumWelcomeContinueOfficialExam": "Empezar examen oficial",
+  "@premiumWelcomeContinueOfficialExam": {
+    "description": "Button of the screen that celebrates buying Premium, when the user bought it to start an official exam."
+  },
+  "premiumWelcomeContinueSimulacro": "Empezar simulacro",
+  "@premiumWelcomeContinueSimulacro": {
+    "description": "Button of the screen that celebrates buying Premium, when the user bought it to start a simulacro."
+  },
+  "premiumWelcomeContinueCustomPreset": "Crear plantilla",
+  "@premiumWelcomeContinueCustomPreset": {
+    "description": "Button of the screen that celebrates buying Premium, when the user bought it to create a simulacro preset."
+  },
+  "premiumWelcomeContinueFullSearch": "Ver todos los resultados",
+  "@premiumWelcomeContinueFullSearch": {
+    "description": "Button of the screen that celebrates buying Premium, when the user bought it to see every result of a search."
   },
   "featureLimits": "Límites",
   "@featureLimits": {

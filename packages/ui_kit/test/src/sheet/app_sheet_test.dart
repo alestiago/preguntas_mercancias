@@ -71,4 +71,33 @@ void main() {
     );
     expect((box.decoration as BoxDecoration).color, Colors.purple);
   });
+
+  testWidgets('has no outline unless its style gives one', (tester) async {
+    BoxDecoration decorationOf(WidgetTester tester) =>
+        tester
+                .widget<DecoratedBox>(
+                  find
+                      .descendant(
+                        of: find.byType(AppSheet),
+                        matching: find.byType(DecoratedBox),
+                      )
+                      .first,
+                )
+                .decoration
+            as BoxDecoration;
+
+    await tester.pumpUiKit(const AppSheet(child: Text('Contenido')));
+    expect(decorationOf(tester).border, isNull);
+
+    await tester.pumpUiKit(
+      const AppSheet(
+        style: AppSheetStyle(side: BorderSide(color: Colors.amber)),
+        child: Text('Contenido'),
+      ),
+    );
+    expect(
+      decorationOf(tester).border,
+      Border.fromBorderSide(const BorderSide(color: Colors.amber)),
+    );
+  });
 }

@@ -49,10 +49,18 @@ void main() {
     await pumpEventQueue();
   }
 
-  test('saves the simulacro with each answer, from the first one', () async {
+  test('pausing saves a simulacro without answers', () async {
     final bloc = await started(newSimulacro());
 
     await bloc.saveExamAttempt();
+
+    final saved = store.examAttempt!;
+    expect(saved.answeredCount, 0);
+    expect(saved.questions, hasLength(3));
+  });
+
+  test('saves the simulacro with each answer, from the first one', () async {
+    final bloc = await started(newSimulacro());
     expect(store.savedExamAttempts, isEmpty);
 
     await answer(bloc, QuestionOption.a);

@@ -19,9 +19,11 @@ typedef LoadAffiliates = Future<List<Affiliate>> Function();
 /// [EntitlementRepository] over the device's store ([PurchaseClient]) and a local
 /// copy ([EntitlementStorage]), under one app's [policy].
 ///
-/// The access counts the purchases, or in a debug build ([allowsOverride])
-/// the developer override when one is set, and the uses saved in the local
-/// copy.
+/// The access counts the purchases that haven't ended, or in a debug build
+/// ([allowsOverride]) the developer override when one is set, and the uses
+/// saved in the local copy. A purchase ends after the time [policy] gives its
+/// entitlement (`FeaturePolicy.durations`), counted from the day it was paid:
+/// the stores don't say, as nothing here asks a server.
 ///
 /// An entitlement's store product has the entitlement's id as its product ID:
 /// [Entitlement.premium] is the product "premium" on every store.
@@ -63,7 +65,8 @@ final class StoreEntitlementRepository implements EntitlementRepository {
   final PurchaseClient? _client;
   final DateTime Function() _now;
 
-  /// The app's rules: what is free, and what each entitlement gives.
+  /// The app's rules: what is free, what each entitlement gives, and for how
+  /// long.
   final FeaturePolicy policy;
 
   /// Whether the developer override counts. Only in debug builds, so a
@@ -189,9 +192,9 @@ final class StoreEntitlementRepository implements EntitlementRepository {
   @override
   Future<Set<Entitlement>> restore() async {
     if (_client == null) {
-      return _entitlementsOf((await _purchases).value);
+      return _entitlementsOf((await _purchases).value, _now());
     }
-    return _entitlementsOf(await _sync());
+    return _entitlementsOf(await _sync(), _now());
   }
 
   @override
@@ -278,12 +281,18 @@ final class StoreEntitlementRepository implements EntitlementRepository {
     required List<Purchase> purchases,
     required Map<Feature, List<DateTime>> uses,
     required Set<Entitlement>? override,
-  }) => FeatureAccess(
-    policy: policy,
-    owned: (allowsOverride ? override : null) ?? _entitlementsOf(purchases),
-    uses: uses,
-    at: _now(),
-  );
+  }) {
+    // A purchase that ends while this value is watched counts until the next
+    // one; deciding a use reads the time again.
+    final at = _now();
+    return FeatureAccess(
+      policy: policy,
+      owned:
+          (allowsOverride ? override : null) ?? _entitlementsOf(purchases, at),
+      uses: uses,
+      at: at,
+    );
+  }
 
   Future<WatchedValue<Map<Feature, List<DateTime>>>> _loadUses() async {
     try {
@@ -430,7 +439,11 @@ final class StoreEntitlementRepository implements EntitlementRepository {
       try {
         final purchases = await _sync();
         final owned = purchases
-            .where((purchase) => purchase.entitlement.id == productId)
+            .where(
+              (purchase) =>
+                  purchase.entitlement.id == productId &&
+                  purchase.isActiveAt(_now()),
+            )
             .firstOrNull;
         if (owned != null) {
           return CompletedPurchaseOutcome(owned);
@@ -499,11 +512,17 @@ final class StoreEntitlementRepository implements EntitlementRepository {
     if (entitlement == null) {
       return null;
     }
+    final duration = policy.durations[entitlement];
     return Purchase(
       entitlement: entitlement,
       store: _client!.store,
       purchasedAt: transaction.purchasedAt,
       orderId: transaction.orderId,
+      // A store that gives no date: counted from when it was delivered.
+      endsAt: switch (duration) {
+        final duration? => (transaction.purchasedAt ?? _now()).add(duration),
+        null => null,
+      },
     );
   }
 
@@ -526,8 +545,13 @@ final class StoreEntitlementRepository implements EntitlementRepository {
     return merged.values.toList();
   }
 
-  static Set<Entitlement> _entitlementsOf(List<Purchase> purchases) => {
-    for (final purchase in purchases) purchase.entitlement,
+  /// The entitlements [purchases] give at [at].
+  static Set<Entitlement> _entitlementsOf(
+    List<Purchase> purchases,
+    DateTime at,
+  ) => {
+    for (final purchase in purchases)
+      if (purchase.isActiveAt(at)) purchase.entitlement,
   };
 
   static Future<void> _closeWatched<T>(Future<WatchedValue<T>> loading) async {

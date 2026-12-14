@@ -26,7 +26,7 @@ class PremiumSheet extends StatelessWidget {
 
   /// Shows the sheet for [feature]. Completes with true when the user may
   /// now use it, such as after buying [offer], and false when they closed
-  /// the sheet without it.
+  /// the sheet without it, by swiping it down or tapping outside.
   static Future<bool> show(
     BuildContext context, {
     required Feature feature,
@@ -35,6 +35,7 @@ class PremiumSheet extends StatelessWidget {
     final entitlementRepository = context.read<EntitlementRepository>();
     final unlocked = await AppSheet.show<bool>(
       context,
+      style: PremiumSheetView.sheetStyle(context),
       builder: (_) => PremiumSheet(
         entitlementRepository: entitlementRepository,
         feature: feature,
@@ -61,7 +62,6 @@ class PremiumSheet extends StatelessWidget {
               state: state,
               onBuy: cubit.buy,
               onRetry: cubit.loadOffer,
-              onNotNow: () => Navigator.of(context).pop(false),
             );
           },
         ),

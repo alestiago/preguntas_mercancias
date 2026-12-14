@@ -5,7 +5,9 @@ import 'package:flutter/widgets.dart';
 /// Mostly white and neutral: the brand shows through one [accent]. Text roles
 /// meet WCAG AA (4.5:1) on [background], and mark roles, such as [review],
 /// meet 3:1. [review] is for marks only (dots, bars, icons); text about it
-/// uses [reviewText].
+/// uses [reviewText]. The premium roles mark what a purchase unlocks: a deep
+/// green with gold, the same whatever the accent, so they never read as the
+/// accent's selection or progress.
 @immutable
 class UiKitColors {
   const UiKitColors({
@@ -30,6 +32,12 @@ class UiKitColors {
     required this.review,
     required this.reviewText,
     required this.reviewContainer,
+    required this.premium,
+    required this.onPremium,
+    required this.premiumAccent,
+    required this.onPremiumAccent,
+    required this.premiumContainer,
+    required this.onPremiumContainer,
     required this.scrim,
   });
 
@@ -67,6 +75,12 @@ class UiKitColors {
       review: const Color(0xFFB0692A),
       reviewText: const Color(0xFF8F5420),
       reviewContainer: const Color(0xFFF7EEE4),
+      premium: const Color(0xFF0E544B),
+      onPremium: _white,
+      premiumAccent: const Color(0xFFF0CF7A),
+      onPremiumAccent: const Color(0xFF2A1F05),
+      premiumContainer: const Color(0xFFFBF1DC),
+      onPremiumContainer: const Color(0xFF8C5F08),
       scrim: const Color(0x661F2328),
     );
   }
@@ -127,6 +141,26 @@ class UiKitColors {
   final Color reviewText;
   final Color reviewContainer;
 
+  /// What a purchase unlocks, such as a badge, the button that buys it or a
+  /// use already spent: a deep green, apart from the accent.
+  final Color premium;
+
+  /// Text and icons on [premium].
+  final Color onPremium;
+
+  /// The gold on [premium], such as its medal or a pill on it, and what is
+  /// still free.
+  final Color premiumAccent;
+
+  /// Text and icons on [premiumAccent].
+  final Color onPremiumAccent;
+
+  /// A light gold, such as the circle behind the Premium medal.
+  final Color premiumContainer;
+
+  /// Text and icons on [premiumContainer].
+  final Color onPremiumContainer;
+
   /// Over the page, behind dialogs and sheets.
   final Color scrim;
 
@@ -152,6 +186,12 @@ class UiKitColors {
     Color? review,
     Color? reviewText,
     Color? reviewContainer,
+    Color? premium,
+    Color? onPremium,
+    Color? premiumAccent,
+    Color? onPremiumAccent,
+    Color? premiumContainer,
+    Color? onPremiumContainer,
     Color? scrim,
   }) {
     return UiKitColors(
@@ -176,6 +216,12 @@ class UiKitColors {
       review: review ?? this.review,
       reviewText: reviewText ?? this.reviewText,
       reviewContainer: reviewContainer ?? this.reviewContainer,
+      premium: premium ?? this.premium,
+      onPremium: onPremium ?? this.onPremium,
+      premiumAccent: premiumAccent ?? this.premiumAccent,
+      onPremiumAccent: onPremiumAccent ?? this.onPremiumAccent,
+      premiumContainer: premiumContainer ?? this.premiumContainer,
+      onPremiumContainer: onPremiumContainer ?? this.onPremiumContainer,
       scrim: scrim ?? this.scrim,
     );
   }

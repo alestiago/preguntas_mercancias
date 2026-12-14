@@ -67,7 +67,7 @@ sealed class PracticeState extends Equatable {
     if (state.isRecordingAnswer) {
       return PracticeExitPolicy.blocked;
     }
-    if (configuration.confirmsExitAfterAnswer && state.answers.hasSelections) {
+    if (configuration.confirmsExit) {
       return PracticeExitPolicy.confirm;
     }
     return PracticeExitPolicy.allow;

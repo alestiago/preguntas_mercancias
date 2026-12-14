@@ -571,7 +571,7 @@ void main() {
 
       expect(find.text('Pregunta 1 de 30'), findsOneWidget);
 
-      await robot.requestExit();
+      await robot.discardSimulacroOnExit();
 
       // The simulacro replaced the history, so leaving it goes home.
       expect(

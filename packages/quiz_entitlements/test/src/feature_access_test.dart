@@ -95,7 +95,7 @@ void main() {
           {Feature.customPreset: const LockedFeatureRule()},
           owned: {Entitlement.premium},
         ).decide(Feature.customPreset),
-        const AllowedFeatureDecision(),
+        const AllowedFeatureDecision(grantedBy: Entitlement.premium),
       );
     });
 
@@ -130,6 +130,7 @@ void main() {
           ),
           DeniedFeatureDecision(
             FeatureDenialReason.usageLimitReached,
+            limit: 3,
             unlocks: premiumUnlock,
           ),
         ]);
@@ -264,7 +265,9 @@ void main() {
 
         expect(unlimited.use(Feature.officialExam).after, isNull);
         expect(owner.use(Feature.officialExam), (
-          decision: const AllowedFeatureDecision(),
+          decision: const AllowedFeatureDecision(
+            grantedBy: Entitlement.premium,
+          ),
           after: null,
         ));
       });

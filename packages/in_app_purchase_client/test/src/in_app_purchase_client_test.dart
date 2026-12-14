@@ -70,6 +70,24 @@ void main() {
     });
 
     group('buy', () {
+      test('buys the offer whose price it showed', () async {
+        final discount = ProductDetails(
+          id: 'premium',
+          title: 'Premium',
+          description: 'Un año',
+          price: '7,99 €',
+          rawPrice: 7.99,
+          currencyCode: 'EUR',
+        );
+        connection.productDetails = [premiumDetails, discount];
+
+        final shown = await client.products({'premium'});
+        await client.buy('premium');
+
+        expect(shown.single.price.formatted, '9,99 €');
+        expect(connection.boughtProducts, [premiumDetails]);
+      });
+
       test('opens the sheet for the product', () async {
         await client.buy('premium');
 
@@ -346,7 +364,7 @@ void main() {
 final premiumDetails = ProductDetails(
   id: 'premium',
   title: 'Premium',
-  description: 'Todo, para siempre',
+  description: 'Todo, un año',
   price: '9,99 €',
   rawPrice: 9.99,
   currencyCode: 'EUR',

@@ -234,11 +234,13 @@ class FakeEntitlementRepository implements EntitlementRepository {
         PurchaseFailureReason.storeUnavailable,
       );
     }
+    final duration = policy.durations[offer.entitlement];
     final purchase = Purchase(
       entitlement: offer.entitlement,
       store: store,
       purchasedAt: purchaseTime,
       orderId: 'GPA.0000-0000-0000-0000${boughtOffers.length}',
+      endsAt: duration == null ? null : purchaseTime.add(duration),
     );
     purchases = [...purchases, purchase];
     return CompletedPurchaseOutcome(purchase);
@@ -299,15 +301,18 @@ class FakeEntitlementRepository implements EntitlementRepository {
     required Set<Entitlement>? entitlementOverride,
   }) => FeatureAccess(
     policy: policy,
-    owned:
-        entitlementOverride ??
-        {for (final purchase in purchases) purchase.entitlement},
+    owned: entitlementOverride ?? _ownedFrom(purchases),
     uses: uses,
     at: useTime,
   );
 
-  Set<Entitlement> _owned() => {
-    for (final purchase in purchases) purchase.entitlement,
+  Set<Entitlement> _owned() => _ownedFrom(purchases);
+
+  /// What [purchases] give at [useTime]: an ended one gives nothing, as in
+  /// the real repository.
+  static Set<Entitlement> _ownedFrom(List<Purchase> purchases) => {
+    for (final purchase in purchases)
+      if (purchase.isActiveAt(useTime)) purchase.entitlement,
   };
 
   void _checkStoreAvailable() {

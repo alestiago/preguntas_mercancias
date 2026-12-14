@@ -55,7 +55,35 @@ void main() {
           owned: {Entitlement.premium},
           officialExamsUsed: 10,
         ).decide(Feature.officialExam),
-        const AllowedFeatureDecision(),
+        const AllowedFeatureDecision(grantedBy: Entitlement.premium),
+      );
+    });
+
+    test('Premium lasts a year', () {
+      expect(
+        pmConfiguration.featurePolicy.durations[Entitlement.premium],
+        const Duration(days: 365),
+      );
+    });
+
+    test('saving your own presets needs Premium', () {
+      expect(
+        accessOf().decide(Feature.customPreset),
+        isA<DeniedFeatureDecision>()
+            .having(
+              (decision) => decision.reason,
+              'reason',
+              FeatureDenialReason.locked,
+            )
+            .having(
+              (decision) => decision.suggestedEntitlement,
+              'suggestedEntitlement',
+              Entitlement.premium,
+            ),
+      );
+      expect(
+        accessOf(owned: {Entitlement.premium}).decide(Feature.customPreset),
+        const AllowedFeatureDecision(grantedBy: Entitlement.premium),
       );
     });
 
@@ -63,7 +91,10 @@ void main() {
       final access = accessOf();
 
       for (final feature in Feature.values) {
-        if (feature == Feature.officialExam) continue;
+        if (feature == Feature.officialExam ||
+            feature == Feature.customPreset) {
+          continue;
+        }
         expect(
           access.decide(feature),
           const AllowedFeatureDecision(),

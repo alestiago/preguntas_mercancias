@@ -55,32 +55,26 @@ void main() {
       findsOneWidget,
     );
     expect(
-      _within(ExamResultSettingsPage.questionCountKey, '40'),
+      _within(ExamResultSettingsPage.questionCountKey, '40 preguntas'),
+      findsOneWidget,
+    );
+    expect(
+      _within(ExamResultSettingsPage.drawKey, 'Las que fallaste'),
       findsOneWidget,
     );
     expect(
       _within(ExamResultSettingsPage.feedbackKey, 'Al final'),
       findsOneWidget,
     );
-    expect(_within(ExamResultSettingsPage.drawKey, 'Fallos'), findsOneWidget);
-    expect(
-      _within(ExamResultSettingsPage.correctPointsKey, '+1'),
-      findsOneWidget,
-    );
-    expect(
-      _within(ExamResultSettingsPage.incorrectPointsKey, '−0,25'),
-      findsOneWidget,
-    );
-    expect(
-      _within(ExamResultSettingsPage.unansweredPointsKey, '0'),
-      findsOneWidget,
-    );
+    for (final part in ['+1 (Acierto),', '−0,25 (Fallo),', '+0 (En blanco)']) {
+      expect(_within(ExamResultSettingsPage.scoringKey, part), findsOneWidget);
+    }
 
     final order = [
       'Nombre',
-      'Número de preguntas',
-      'Corrección',
-      'Qué preguntas salen',
+      'Cuántas',
+      'Cuáles salen',
+      'Ves si aciertas',
       'Puntuación',
     ].map((label) => tester.getTopLeft(find.text(label)).dy).toList();
     expect(order, [...order]..sort());
@@ -91,12 +85,15 @@ void main() {
   ) async {
     await _pump(tester, preset);
 
+    final note = find.text(
+      'Así estaba la plantilla cuando hiciste este simulacro, el 9 de '
+      'diciembre de 2026 a las 18:40. Si la cambias, esto no cambia.',
+    );
+    expect(note, findsOneWidget);
     expect(
-      find.text(
-        'Así estaba la plantilla cuando hiciste este simulacro, el 9 de '
-        'diciembre de 2026 a las 18:40. Si la cambias, esto no cambia.',
-      ),
-      findsOneWidget,
+      tester.getTopLeft(note).dy,
+      greaterThan(tester.getTopLeft(find.text('Puntuación')).dy),
+      reason: 'The note comes after the settings.',
     );
   });
 
@@ -115,7 +112,10 @@ void main() {
       findsOneWidget,
     );
     expect(find.textContaining('Así era el examen oficial'), findsOneWidget);
-    expect(_within(ExamResultSettingsPage.drawKey, 'Todas'), findsOneWidget);
+    expect(
+      _within(ExamResultSettingsPage.drawKey, 'De todo el temario'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('says the questions came from a search', (tester) async {
@@ -155,9 +155,9 @@ void main() {
         findsOneWidget,
       );
       final order = [
-        'Corrección',
-        'Glosario',
-        'Qué preguntas salen',
+        'Ves si aciertas',
+        'Puntuación',
+        'Definiciones de términos',
       ].map((label) => tester.getTopLeft(find.text(label)).dy).toList();
       expect(order, [...order]..sort());
     });
@@ -179,23 +179,5 @@ void main() {
         findsNothing,
       );
     });
-  });
-
-  testWidgets('colors points that add green and points that take away red', (
-    tester,
-  ) async {
-    await _pump(tester, preset);
-
-    final added = tester.widget<Text>(
-      _within(ExamResultSettingsPage.correctPointsKey, '+1'),
-    );
-    final takenAway = tester.widget<Text>(
-      _within(ExamResultSettingsPage.incorrectPointsKey, '−0,25'),
-    );
-    expect(added.style?.color, QuizAppFixtures.theme.colors.onCorrectContainer);
-    expect(
-      takenAway.style?.color,
-      QuizAppFixtures.theme.colors.onIncorrectContainer,
-    );
   });
 }

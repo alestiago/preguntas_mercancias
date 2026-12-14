@@ -29,4 +29,16 @@ void main() {
       expect(ExamPointsFormat.signed(l10n, -0.0), '0');
     });
   });
+
+  group('alwaysSigned', () {
+    test('marks what adds and what takes away', () {
+      expect(ExamPointsFormat.alwaysSigned(l10n, 1.5), '+1,5');
+      expect(ExamPointsFormat.alwaysSigned(l10n, -0.25), '−0,25');
+    });
+
+    test('writes zero with a plus sign', () {
+      expect(ExamPointsFormat.alwaysSigned(l10n, 0), '+0');
+      expect(ExamPointsFormat.alwaysSigned(l10n, -0.0), '+0');
+    });
+  });
 }

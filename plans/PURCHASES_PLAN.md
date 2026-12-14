@@ -124,8 +124,15 @@ reject it (App Review Guideline 3.1.1). Use each store's mechanism instead.
 
 ## 7. Open questions
 
-1. Is Premium a one-time purchase, as `Entitlement.premium` says, or will
-   there be a subscription?
+1. ~~Is Premium a one-time purchase, as `Entitlement.premium` says, or will
+   there be a subscription?~~ **Decided 2026-12-14: a year of Premium, paid
+   once, never renewed** (ADR 0012, decision 10). The Premium sheet already
+   says so (`FeaturePolicy.durations`), `StoreEntitlementRepository` ends a
+   purchase a year after the day it was paid (`Purchase.endsAt`), and
+   Ajustes shows how long is left. The product is a prepaid plan on Google
+   Play and a non-renewing subscription on the App Store (§A.1). Still to
+   do: create them in both consoles, and replace the demo store that debug
+   builds use until then (`DemoPurchaseClient`, see its TODO).
 2. On the web, is asking for an email acceptable, so purchases can be
    restored?
 3. Do affiliates earn a commission (then revenue per affiliate is needed), or
@@ -167,8 +174,13 @@ Versions checked 2026-12-12:
 
 ### A.1 The product
 
-- One non-consumable product per app, with the same product ID on both
-  stores: `premium`. The client maps it to `Entitlement.premium`. Product IDs
+- One product per app that gives a year of Premium and doesn't renew, with
+  the same product ID on both stores: `premium` (§7 Q1). Neither store has a
+  one-time product that ends, so it is a non-renewing subscription on the
+  App Store and a subscription with a prepaid plan on Google Play. The app
+  ends it a year after the day it was paid; the stores don't say
+  (`in_app_purchase_client` README). The client maps it to
+  `Entitlement.premium`. Product IDs
   are stored user data: never renamed, and Apple never lets a deleted ID be
   used again.
 - `pm_app` and `scs_preguntas` are separate store listings, so each has its
@@ -191,8 +203,8 @@ Account and App Store Connect, once:
    the bank account and tax forms. Until it is active, the store returns no
    products.
 4. **App record.** Create the app record with its bundle ID.
-5. **The product.** In In-App Purchases, create a Non-Consumable with product
-   ID `premium`, a price (Spain as the base country), availability, a Spanish
+5. **The product.** In In-App Purchases, create a Non-Renewing Subscription
+   with product ID `premium`, a price (Spain as the base country), availability, a Spanish
    display name and description, and a review screenshot of the paywall. The
    first in-app purchase is reviewed together with an app version, so submit
    them together.
@@ -229,8 +241,10 @@ Account and Play Console, once:
    Console only allows in-app products once a build that uses billing is
    uploaded. The `BILLING` permission comes from the Billing Library's own
    manifest.
-3. **The product.** In Monetize > Products > One-time products, create
-   `premium` with one "buy" purchase option, a price, and set it active.
+3. **The product.** In Monetize > Products > Subscriptions, create
+   `premium` with one base plan of type "Prepaid", a billing period of one
+   year, a price and no offers, and set it active. With an offer the client
+   would show and sell only the first one it lists.
 4. **Testers.**
    - Add the test Google accounts to Settings > License testing, so they pay
      with test cards.

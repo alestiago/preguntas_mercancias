@@ -20,6 +20,8 @@ import 'quiz_app/lib/src/practice/widgets/practice_section_selector.widgetbook.d
 import 'quiz_app/lib/src/practice/widgets/practice_session_footer.widgetbook.dart';
 import 'quiz_app/lib/src/practice/widgets/session_question_status_badge.widgetbook.dart';
 import 'quiz_app/lib/src/premium/view/premium_sheet_view.widgetbook.dart';
+import 'quiz_app/lib/src/premium/view/premium_welcome_view.widgetbook.dart';
+import 'quiz_app/lib/src/premium/widgets/premium_badge.widgetbook.dart';
 import 'quiz_app/lib/src/tips/view/study_tip_view.widgetbook.dart';
 import 'scs_preguntas/lib/src/scs_study_tips.widgetbook.dart';
 import 'support/directory_tree.dart';
@@ -104,5 +106,9 @@ final widgetbookDirectories = directoryTree({
     practiceSessionFooterComponent,
     sessionQuestionStatusBadgeComponent,
   ],
-  'quiz_app/lib/src/premium/view': [premiumSheetViewComponent],
+  'quiz_app/lib/src/premium/view': [
+    premiumSheetViewComponent,
+    premiumWelcomeViewComponent,
+  ],
+  'quiz_app/lib/src/premium/widgets': [premiumBadgeComponent],
 });

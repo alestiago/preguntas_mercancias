@@ -110,7 +110,7 @@ void main() {
           testCase.showsTermDefinitions,
         );
         expect(configuration.showsExitAction, testCase.showsExitAction);
-        expect(configuration.confirmsExitAfterAnswer, testCase.confirmsExit);
+        expect(configuration.confirmsExit, testCase.confirmsExit);
         expect(
           configuration.usesFilteredQuestionEligibility,
           testCase.usesFilteredEligibility,

@@ -464,19 +464,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String get officialExamLocked => 'Como en el examen. No se puede modificar.';
 
   @override
-  String officialExamFreeUsesLeft(int remaining, int limit) {
+  String simulacroSetupFreeUsesLeft(int remaining, int limit, String name) {
     String _temp0 = intl.Intl.pluralLogic(
       remaining,
       locale: localeName,
-      other: 'Te quedan $remaining de $limit gratis',
-      one: 'Te queda 1 de $limit gratis',
+      other:
+          'Te quedan **$remaining de $limit** simulacros gratis de **$name**',
+      one: 'Te queda **1 de $limit** simulacros gratis de **$name**',
     );
     return '$_temp0';
   }
 
   @override
-  String get officialExamFreeUsesUsed =>
-      'Ya has hecho tus exámenes oficiales gratis. Disponible con Premium.';
+  String simulacroSetupFreeUsesSpent(int limit, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: 'Has hecho tus **$limit** simulacros gratis de **$name**',
+      one: 'Has hecho tu simulacro gratis de **$name**',
+    );
+    return '$_temp0';
+  }
 
   @override
   String examQuestionCount(int count) {
@@ -578,40 +586,131 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get examPresetImmediateFeedbackTitle =>
-      'Ver si aciertas en cada pregunta';
-
-  @override
-  String get examPresetImmediateFeedbackSubtitle =>
-      'Si no, lo ves al final, como en el examen.';
-
-  @override
-  String get examPresetTermDefinitionsTitle => 'Ver definiciones de términos';
-
-  @override
-  String get examPresetTermDefinitionsSubtitle =>
-      'Toca un término subrayado para leer qué significa.';
-
-  @override
   String get examPresetSave => 'Guardar';
 
   @override
+  String get examPresetNameOptionalLabel => 'Nombre (opcional)';
+
+  @override
+  String get examPresetQuestionsSection => 'Qué preguntas';
+
+  @override
+  String get examPresetDuringExamSection => 'Durante el simulacro';
+
+  @override
+  String get examPresetQuestionCountRowLabel => 'Cuántas';
+
+  @override
+  String get examPresetDrawRowLabel => 'Cuáles salen';
+
+  @override
+  String get examPresetFeedbackRowLabel => 'Ves si aciertas';
+
+  @override
+  String get examPresetTermDefinitionsTitle => 'Definiciones de términos';
+
+  @override
+  String get examPresetTermDefinitionsOn =>
+      'Toca un término subrayado para ver qué significa.';
+
+  @override
+  String get examPresetTermDefinitionsOff =>
+      'Los términos salen sin definiciones.';
+
+  @override
+  String get examPresetChanged => 'Cambiado';
+
+  @override
+  String get examPresetSheetDone => 'Listo';
+
+  @override
+  String get examPresetQuestionCountSheetTitle => 'Cuántas preguntas';
+
+  @override
+  String examPresetQuestionCountUnit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'preguntas',
+      one: 'pregunta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get examPresetQuestionCountDecrease => 'Menos preguntas';
+
+  @override
+  String get examPresetQuestionCountIncrease => 'Más preguntas';
+
+  @override
+  String examPresetOfficialQuestionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'El examen oficial tiene $count.',
+      one: 'El examen oficial tiene 1.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get examPresetFeedbackSheetTitle => 'Cuándo ves si aciertas';
+
+  @override
+  String get examPresetFeedbackEndOfExamDescription =>
+      'Como en el examen: ves qué acertaste al terminar.';
+
+  @override
+  String get examPresetFeedbackImmediateDescription =>
+      'Ves la respuesta correcta nada más contestar. Bueno para estudiar.';
+
+  @override
+  String examPresetScoringPart(String points, String answer) {
+    return '$points ($answer)';
+  }
+
+  @override
+  String examPresetOfficialScoring(
+    String correct,
+    String incorrect,
+    String unanswered,
+  ) {
+    return 'En el examen oficial: $correct, $incorrect y $unanswered.';
+  }
+
+  @override
+  String get examPresetDrawBalancedTitle => 'De todo el temario';
+
+  @override
   String get examPresetDrawBalancedDescription =>
-      'Al azar entre todo el banco, repartidas por temas, como en el examen.';
+      'Al azar y repartidas por temas, como en el examen.';
+
+  @override
+  String get examPresetDrawUnansweredFirstTitle => 'Las que no has hecho';
 
   @override
   String get examPresetDrawUnansweredFirstDescription =>
-      'Primero las que aún no has respondido. Si no hay bastantes, se completa con otras.';
+      'Primero las que nunca has respondido.';
+
+  @override
+  String get examPresetDrawMistakesFirstTitle => 'Las que fallaste';
 
   @override
   String get examPresetDrawMistakesFirstDescription =>
-      'Primero las que fallaste y aún no has vuelto a acertar. Si no hay bastantes, se completa con otras.';
+      'Primero las que fallaste y aún no has vuelto a acertar.';
 
   @override
-  String get examPresetResetToOfficial => 'Como el examen oficial';
+  String get examPresetDrawFallback =>
+      'Si no hay bastantes, se completa con otras.';
 
   @override
-  String get examPresetScoringDone => 'Listo';
+  String get examPresetSavePremium =>
+      'Guardar tus propias plantillas es Premium.';
+
+  @override
+  String get examPresetSaveChangesPremium =>
+      'Guardar cambios en las plantillas es Premium.';
 
   @override
   String get examPresetPointsDecrease => 'Menos';
@@ -863,9 +962,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get examSettingsFeedbackTitle => 'Corrección';
-
-  @override
   String get examSettingsFeedbackImmediate => 'En cada pregunta';
 
   @override
@@ -880,9 +976,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Viste los aciertos al terminar, como en el examen.';
 
   @override
-  String get examSettingsTermDefinitionsTitle => 'Glosario';
-
-  @override
   String get examSettingsTermDefinitionsAvailable => 'Con definiciones';
 
   @override
@@ -895,18 +988,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get examResultSettingsTermDefinitionsHiddenDescription =>
       'Los enunciados no mostraban definiciones, como en el examen.';
-
-  @override
-  String get examSettingsDrawTitle => 'Qué preguntas salen';
-
-  @override
-  String get examSettingsDrawBalanced => 'Todas';
-
-  @override
-  String get examSettingsDrawUnansweredFirst => 'Sin responder';
-
-  @override
-  String get examSettingsDrawMistakesFirst => 'Fallos';
 
   @override
   String get examResultSettingsDrawBalancedDescription =>
@@ -938,55 +1019,26 @@ class AppLocalizationsEs extends AppLocalizations {
   String get examSettingsScoringUnanswered => 'En blanco';
 
   @override
-  String get premiumSheetTitle => 'Hazte Premium';
-
-  @override
-  String premiumSheetOfficialExamsSpent(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Has hecho tus $count exámenes oficiales gratis',
-      one: 'Has hecho tu examen oficial gratis',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String premiumSheetSimulacrosSpent(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Has hecho tus $count simulacros gratis',
-      one: 'Has hecho tu simulacro gratis',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String premiumSheetCustomPresetsSpent(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Has creado tus $count plantillas gratis',
-      one: 'Has creado tu plantilla gratis',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String premiumSheetFullSearchesSpent(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Has hecho tus $count búsquedas completas gratis',
-      one: 'Has hecho tu búsqueda completa gratis',
-    );
-    return '$_temp0';
-  }
+  String get premiumSheetTitle => 'Aprende sin límites';
 
   @override
   String get premiumSheetBody =>
-      'Con Premium no tienes límites, hasta el día del examen.';
+      'Un año entero para preparar el examen, con todo desbloqueado.';
+
+  @override
+  String get premiumSheetDuration => '1 año';
+
+  @override
+  String get premiumSheetPaidToday => 'Pagas hoy';
+
+  @override
+  String get premiumSheetEndsOn => 'Premium hasta';
+
+  @override
+  String get premiumSheetRenewal => 'Renovación';
+
+  @override
+  String get premiumSheetRenewalNone => 'Ninguna';
 
   @override
   String get premiumBenefitOfficialExam => 'Exámenes oficiales ilimitados';
@@ -1003,17 +1055,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String premiumSheetBuy(String price) {
-    return 'Desbloquear por $price';
+    return 'Desbloquear un año por $price';
   }
 
   @override
   String get premiumSheetBuyWithoutPrice => 'Desbloquear';
 
   @override
-  String get premiumSheetOneTimePayment => 'Pago único, sin suscripción.';
-
-  @override
-  String get premiumSheetNotNow => 'Ahora no';
+  String get premiumSheetOneTimePayment =>
+      'Un solo pago, nada que renovar, nada que cancelar.';
 
   @override
   String get premiumSheetNotForSale =>
@@ -1034,6 +1084,59 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get premiumSheetPurchaseFailed =>
       'No se ha podido completar la compra. Inténtalo de nuevo.';
+
+  @override
+  String premiumStatusDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Te quedan $days días de Premium',
+      one: 'Te queda 1 día de Premium',
+      zero: 'Tu Premium termina hoy',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String premiumStatusEndsOn(String date) {
+    return 'Hasta el $date.';
+  }
+
+  @override
+  String get premiumStatusActive => 'Tienes Premium';
+
+  @override
+  String get premiumStatusNoEnd => 'Sin fecha de fin.';
+
+  @override
+  String get premiumStatusEnded => 'Tu Premium ha terminado';
+
+  @override
+  String premiumStatusEndedOn(String date) {
+    return 'Terminó el $date.';
+  }
+
+  @override
+  String get premiumWelcomeTitle => '¡Ya eres Premium!';
+
+  @override
+  String get premiumWelcomeBody =>
+      'Todo desbloqueado, sin límites, hasta el día del examen.';
+
+  @override
+  String get premiumWelcomeClose => 'Cerrar';
+
+  @override
+  String get premiumWelcomeContinueOfficialExam => 'Empezar examen oficial';
+
+  @override
+  String get premiumWelcomeContinueSimulacro => 'Empezar simulacro';
+
+  @override
+  String get premiumWelcomeContinueCustomPreset => 'Crear plantilla';
+
+  @override
+  String get premiumWelcomeContinueFullSearch => 'Ver todos los resultados';
 
   @override
   String get featureLimits => 'Límites';

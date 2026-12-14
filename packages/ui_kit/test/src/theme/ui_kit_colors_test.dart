@@ -25,6 +25,7 @@ void main() {
     expect(teal.onSurface, blue.onSurface);
     expect(teal.incorrect, blue.incorrect);
     expect(teal.review, blue.review);
+    expect(teal.premium, blue.premium);
   });
 
   test('a correct answer uses the accent unless told otherwise', () {
@@ -76,6 +77,12 @@ void main() {
             colors.reviewText,
             colors.reviewContainer,
           ),
+          'onPremium': (colors.onPremium, colors.premium),
+          'onPremiumAccent': (colors.onPremiumAccent, colors.premiumAccent),
+          'onPremiumContainer': (
+            colors.onPremiumContainer,
+            colors.premiumContainer,
+          ),
         };
         for (final MapEntry(key: role, value: (foreground, background))
             in pairs.entries) {
@@ -87,9 +94,17 @@ void main() {
         }
       });
 
+      test('$name: the premium gold stands out on the premium green', () {
+        expect(
+          contrast(colors.premiumAccent, colors.premium),
+          greaterThanOrEqualTo(3),
+        );
+      });
+
       test('$name: mark roles meet 3:1', () {
         for (final (role, color) in [
           ('review', colors.review),
+          ('premium', colors.premium),
           ('correct', colors.correct),
           ('incorrect', colors.incorrect),
           ('outlineStrong', colors.outlineStrong),

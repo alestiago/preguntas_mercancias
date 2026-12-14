@@ -16,12 +16,16 @@ enum PurchaseStore {
 }
 
 /// Something the user bought.
+///
+/// It gives its [entitlement] until [endsAt]; once that has passed it stays
+/// in the local copy, so the user can see when it ended, but owns nothing.
 final class Purchase extends Equatable {
   const Purchase({
     required this.entitlement,
     required this.store,
     this.purchasedAt,
     this.orderId,
+    this.endsAt,
   });
 
   final Entitlement entitlement;
@@ -35,6 +39,17 @@ final class Purchase extends Equatable {
   /// gives one. Shown on the receipt, for the user to quote to the store.
   final String? orderId;
 
+  /// When it stops giving its [entitlement], or null when it never does: the
+  /// day it was paid plus how long the app's policy says the entitlement
+  /// lasts (`FeaturePolicy.durations`).
+  final DateTime? endsAt;
+
+  /// Whether it gives its [entitlement] at [at].
+  bool isActiveAt(DateTime at) => switch (endsAt) {
+    final endsAt? => at.isBefore(endsAt),
+    null => true,
+  };
+
   @override
-  List<Object?> get props => [entitlement, store, purchasedAt, orderId];
+  List<Object?> get props => [entitlement, store, purchasedAt, orderId, endsAt];
 }

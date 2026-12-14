@@ -22,6 +22,8 @@ import '../practice/launch/exam_origin.dart';
 import '../practice/practice_page.dart';
 import '../practice/summary/practice_summary_page.dart';
 import '../premium/premium_sheet.dart';
+import '../premium/widgets/premium_badge.dart';
+import '../premium/widgets/premium_button.dart';
 import '../settings/bloc/settings_bloc.dart';
 import '../shared/exam_settings.dart';
 import '../shared/feature_availability.dart';
@@ -29,6 +31,7 @@ import '../shared/widgets/async_state_view.dart';
 import 'cubit/exam_setup_cubit.dart';
 import 'searched_questions.dart';
 import 'exam_option.dart';
+import 'widgets/exam_free_uses_line.dart';
 import '../navigation/app_page.dart';
 
 /// Chooses how the next simulacro is: the official exam or one of the user's
@@ -40,8 +43,14 @@ class ExamSetupPage extends StatelessWidget implements AppPage {
     'simulacro-setup-new-preset-button',
   );
 
-  /// Finds the button that starts the simulacro in tests.
+  /// Finds the button that starts the simulacro in tests. When the chosen
+  /// option needs Premium, it offers Premium instead.
   static const startButtonKey = ValueKey('simulacro-setup-start-button');
+
+  /// Finds the line of free simulacros left, above the start button, in
+  /// tests.
+  @visibleForTesting
+  static const freeUsesKey = ValueKey('simulacro-setup-free-uses');
 
   /// Finds the option [id]: an exam or preset id, or `all-matches` in tests.
   static ValueKey<String> optionKey(String id) =>
@@ -200,7 +209,6 @@ class _ExamSetupContent extends StatelessWidget {
                     isSelected: option.id == state.selectedId,
                     onSelected: () =>
                         context.read<ExamSetupCubit>().select(option.id),
-                    onLocked: (locked) => _unlock(context, option, locked),
                   ),
                   const SizedBox(height: AppSpacing.space8 + 2),
                 ],
@@ -224,10 +232,44 @@ class _ExamSetupContent extends StatelessWidget {
               AppLayout.pageHorizontalInset,
               AppSpacing.space20,
             ),
-            child: AppButton(
-              key: ExamSetupPage.startButtonKey,
-              onPressed: selected == null ? null : () => onStart(selected),
-              child: Text(l10n.simulacroSetupStart),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (selected != null &&
+                    ExamFreeUsesLine.counts(selected.availability)) ...[
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.space4,
+                    ),
+                    child: ExamFreeUsesLine(
+                      key: ExamSetupPage.freeUsesKey,
+                      availability: selected.availability,
+                      name: _optionTitle(l10n, selected),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.space12),
+                ],
+                switch (selected?.availability) {
+                  final FeatureLocked locked => PremiumButton(
+                    key: ExamSetupPage.startButtonKey,
+                    onPressed: () => _unlock(context, selected!, locked),
+                    child: Text(l10n.simulacroSetupStart),
+                  ),
+                  // Bought: Premium's mark stays, and it starts at once.
+                  FeatureAvailable(grantedBy: _?) => PremiumButton(
+                    key: ExamSetupPage.startButtonKey,
+                    onPressed: () => onStart(selected!),
+                    child: Text(l10n.simulacroSetupStart),
+                  ),
+                  _ => AppButton(
+                    key: ExamSetupPage.startButtonKey,
+                    onPressed: selected == null
+                        ? null
+                        : () => onStart(selected),
+                    child: Text(l10n.simulacroSetupStart),
+                  ),
+                },
+              ],
             ),
           ),
         ],
@@ -235,7 +277,8 @@ class _ExamSetupContent extends StatelessWidget {
     );
   }
 
-  /// Offers what unlocks [option], and selects it once unlocked.
+  /// Offers what unlocks [option]. Once unlocked it stays chosen, ready to
+  /// start.
   Future<void> _unlock(
     BuildContext context,
     ExamOption option,
@@ -267,24 +310,23 @@ class _ExamOptionTile extends StatelessWidget {
     required this.option,
     required this.isSelected,
     required this.onSelected,
-    required this.onLocked,
   });
 
   final ExamOption option;
   final bool isSelected;
   final VoidCallback onSelected;
 
-  /// Tapped while the app's policy locks it, to offer what unlocks it.
-  final ValueChanged<FeatureLocked> onLocked;
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final exam = option.exam;
-    final title = switch (option) {
-      OfficialExamOption() => l10n.officialExamName,
-      PresetOption(:final preset) => preset.name,
-      AllMatchesOption() => l10n.simulacroSetupAllMatches,
+    final title = _optionTitle(l10n, option);
+    final availability = option.availability;
+    // Chosen, it takes Premium's green when the start button below is
+    // Premium's: locked, or allowed by what the user bought.
+    final isPremiumAction = switch (availability) {
+      FeatureLocked() || FeatureAvailable(grantedBy: _?) => true,
+      FeatureAvailable() => false,
     };
     final settings = describeExamSettings(l10n, exam);
 
@@ -293,16 +335,15 @@ class _ExamOptionTile extends StatelessWidget {
       inMutuallyExclusiveGroup: true,
       checked: isSelected,
       child: Opacity(
-        // A locked option stays bright: tapping it offers Premium.
+        // A locked option stays bright: choosing it offers Premium.
         opacity: option.isAvailable ? 1 : 0.5,
         child: AppChoiceTile(
           key: ExamSetupPage.optionKey(option.id),
           state: isSelected ? AppChoiceState.selected : AppChoiceState.idle,
-          onTap: switch (option.availability) {
-            _ when !option.isAvailable => null,
-            FeatureAvailable() => onSelected,
-            final FeatureLocked locked => () => onLocked(locked),
-          },
+          style: isPremiumAction
+              ? AppChoiceTileStyle(selectedColor: theme.colors.premium)
+              : null,
+          onTap: option.isAvailable ? onSelected : null,
           trailing: option is OfficialExamOption
               ? Tooltip(
                   message: l10n.officialExamLocked,
@@ -316,19 +357,24 @@ class _ExamOptionTile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+              Wrap(
+                spacing: AppSpacing.space8,
+                runSpacing: AppSpacing.space4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  if (availability.isPaidFeature) const PremiumBadge(),
+                ],
+              ),
               const SizedBox(height: AppSpacing.space2),
               Text(
                 [
                   settings,
                   if (!option.isAvailable)
                     l10n.simulacroSetupNotEnoughQuestions,
-                  ?switch (option.availability) {
-                    FeatureAvailable(:final remaining?, :final limit?) =>
-                      l10n.officialExamFreeUsesLeft(remaining, limit),
-                    FeatureAvailable() => null,
-                    FeatureLocked() => l10n.officialExamFreeUsesUsed,
-                  },
                 ].join('\n'),
                 style: theme.typography.label.copyWith(
                   fontWeight: FontWeight.w400,
@@ -341,4 +387,13 @@ class _ExamOptionTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The name of [option], as its tile and the free uses line show it.
+String _optionTitle(AppLocalizations l10n, ExamOption option) {
+  return switch (option) {
+    OfficialExamOption() => l10n.officialExamName,
+    PresetOption(:final preset) => preset.name,
+    AllMatchesOption() => l10n.simulacroSetupAllMatches,
+  };
 }

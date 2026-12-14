@@ -80,16 +80,6 @@ void main() {
     expect(find.text('45 preguntas'), findsOneWidget);
   });
 
-  testWidgets('rejects a number of questions out of range', (tester) async {
-    final robot = await openPresets(tester);
-
-    await robot.createExamPreset();
-    await robot.savePreset(questionCount: 0);
-
-    expect(find.text('Escribe un número del 1 al 999.'), findsOneWidget);
-    expect(presetStore.presets, [_quick, _long]);
-  });
-
   testWidgets('deletes a preset after confirming', (tester) async {
     final robot = await openPresets(tester);
 

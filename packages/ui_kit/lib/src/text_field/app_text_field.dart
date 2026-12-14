@@ -110,8 +110,18 @@ class AppTextField extends StatelessWidget {
 
     final iconTheme = IconThemeData(color: style.iconColor, size: 20);
     final hasError = error != null;
+    // The icons are as tall as the field, so the outline is too.
+    final iconConstraints = BoxConstraints(
+      minWidth: material.kMinInteractiveDimension,
+      minHeight: style.height!,
+    );
     final decoration = material.InputDecoration(
       isDense: true,
+      // Material makes fields smaller on desktop, but only their outline:
+      // [constraints] keeps the field's height, so the outline would end above
+      // its bottom, and whatever fills the field (a button's ink) would show
+      // below it. The field is the same size on every platform.
+      visualDensity: material.VisualDensity.standard,
       filled: true,
       fillColor: style.backgroundColor,
       hint: hint == null
@@ -120,9 +130,11 @@ class AppTextField extends StatelessWidget {
       prefixIcon: leading == null
           ? null
           : IconTheme.merge(data: iconTheme, child: leading!),
+      prefixIconConstraints: iconConstraints,
       suffixIcon: trailing == null
           ? null
           : IconTheme.merge(data: iconTheme, child: trailing!),
+      suffixIconConstraints: iconConstraints,
       contentPadding: style.contentPadding,
       constraints: BoxConstraints(minHeight: style.height!),
       border: border(style.borderColor!, AppLayout.hairline),

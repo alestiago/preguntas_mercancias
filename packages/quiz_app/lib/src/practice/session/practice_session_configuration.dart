@@ -202,7 +202,9 @@ final class PracticeSessionConfiguration extends Equatable {
 
   bool get showsExitAction => mode == PracticeMode.exam;
 
-  bool get confirmsExitAfterAnswer => mode == PracticeMode.exam;
+  /// Whether leaving asks what to do with the session, even before its first
+  /// answer (ADR 0009).
+  bool get confirmsExit => mode == PracticeMode.exam;
 
   bool get usesFilteredQuestionEligibility => switch (mode) {
     PracticeMode.review ||

@@ -47,6 +47,12 @@ final appSheetComponent = WidgetbookComponent(
             label: 'Style: background color',
             initialValue: const Color(0xFFF7F6F2),
           ),
+          side: BorderSide(
+            color: context.knobs.color(
+              label: 'Style: outline color',
+              initialValue: const Color(0xFFE6E4DF),
+            ),
+          ),
           radius: const Radius.circular(28),
         );
         return UseCaseFrame(

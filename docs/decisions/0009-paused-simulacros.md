@@ -18,12 +18,12 @@ later.
 - **A simulacro in progress is saved as it goes.** From its first answer, each
   answer saves the whole attempt (`ExamAttemptRecord`) in the same transaction
   as the answer itself. Leaving, and the app going to the background, also
-  save where the user was and the time. A simulacro without answers is never
-  saved, as before.
-- **Leaving asks what to do** once a question has an answer: "Pausar y salir"
-  (the main action), "Descartar intento" or "Cancelar". Discarding deletes the
-  attempt; its answers keep counting for progress, as abandoned simulacros'
-  always did.
+  save where the user was and the time, even before the first answer.
+- **Leaving always asks what to do**, even before the first answer: "Pausar y
+  salir" (the main action), "Descartar intento" or "Cancelar". Pausing a
+  simulacro without answers keeps it too: the user said so. Discarding deletes
+  the attempt; its answers keep counting for progress, as abandoned
+  simulacros' always did.
 - **One simulacro in progress per bank.** Saving an attempt replaces any other
   of its bank. Before starting another simulacro (the setup screen or "Repetir
   simulacro"), the app asks whether to discard the one in progress.

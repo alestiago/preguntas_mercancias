@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_app/src/settings/bloc/settings_bloc.dart';
+import 'package:entitlement_repository/entitlement_repository.dart';
 import 'package:exam_repository/exam_repository.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
@@ -38,6 +39,9 @@ void main() {
           ),
           RepositoryProvider<SettingsRepository>.value(
             value: settingsRepository,
+          ),
+          RepositoryProvider<EntitlementRepository>.value(
+            value: FakeEntitlementRepository.closedAfterTest(),
           ),
         ],
         child: MultiBlocProvider(

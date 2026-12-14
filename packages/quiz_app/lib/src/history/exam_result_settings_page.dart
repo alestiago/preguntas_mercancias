@@ -8,7 +8,7 @@ import 'package:ui_kit/ui_kit.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../navigation/app_page.dart';
-import '../shared/exam_points_format.dart';
+import '../shared/widgets/exam_settings_list.dart';
 
 /// The settings a saved simulacro followed, read-only, in the order of the
 /// preset editor.
@@ -40,23 +40,9 @@ class ExamResultSettingsPage extends StatelessWidget implements AppPage {
   @visibleForTesting
   static const drawKey = ValueKey('exam-result-settings-draw');
 
-  /// Finds the points of a correct answer in tests.
+  /// Finds the points of each kind of answer in tests.
   @visibleForTesting
-  static const correctPointsKey = ValueKey(
-    'exam-result-settings-correct-points',
-  );
-
-  /// Finds the points of an incorrect answer in tests.
-  @visibleForTesting
-  static const incorrectPointsKey = ValueKey(
-    'exam-result-settings-incorrect-points',
-  );
-
-  /// Finds the points of an unanswered question in tests.
-  @visibleForTesting
-  static const unansweredPointsKey = ValueKey(
-    'exam-result-settings-unanswered-points',
-  );
+  static const scoringKey = ValueKey('exam-result-settings-scoring');
 
   const ExamResultSettingsPage({
     super.key,
@@ -80,7 +66,7 @@ class ExamResultSettingsPage extends StatelessWidget implements AppPage {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    const sectionSpacing = SizedBox(height: AppSpacing.space28);
+    const sectionSpacing = SizedBox(height: AppSpacing.space24);
 
     return Scaffold(
       appBar: AppTopBar(title: Text(l10n.examResultSettingsTitle)),
@@ -89,75 +75,73 @@ class ExamResultSettingsPage extends StatelessWidget implements AppPage {
           child: ListView(
             padding: const EdgeInsets.all(AppLayout.pageHorizontalInset),
             children: [
-              _CopyNote(settings: settings, finishedAt: finishedAt),
-              const SizedBox(height: AppSpacing.space20),
-              _ReadOnlyValue(
-                key: ExamResultSettingsPage.nameKey,
-                label: Text(l10n.examPresetNameLabel),
-                value: Text(settings.presetName ?? l10n.officialExamName),
-              ),
-              const SizedBox(height: AppSpacing.space16),
-              _ReadOnlyValue(
-                key: ExamResultSettingsPage.questionCountKey,
-                label: Text(l10n.examPresetQuestionCountLabel),
-                value: Text('${settings.questionCount}'),
+              _NameCard(settings: settings),
+              sectionSpacing,
+              ExamSettingsGroup(
+                label: Text(l10n.examPresetQuestionsSection),
+                rows: [
+                  ExamSettingRow(
+                    key: ExamResultSettingsPage.questionCountKey,
+                    label: Text(l10n.examPresetQuestionCountRowLabel),
+                    value: [
+                      Text(l10n.examQuestionCount(settings.questionCount)),
+                    ],
+                  ),
+                  _DrawRow(settings: settings),
+                ],
               ),
               sectionSpacing,
-              _Section(
-                label: Text(l10n.examSettingsFeedbackTitle),
-                child: switch (settings.feedback) {
-                  ImmediateExamFeedback() => _ReadOnlyValue(
-                    key: ExamResultSettingsPage.feedbackKey,
-                    value: Text(l10n.examSettingsFeedbackImmediate),
-                    descriptions: [
-                      Text(l10n.examResultSettingsFeedbackImmediateDescription),
-                    ],
-                  ),
-                  EndOfExamFeedback() => _ReadOnlyValue(
-                    key: ExamResultSettingsPage.feedbackKey,
-                    value: Text(l10n.examSettingsFeedbackEndOfExam),
-                    descriptions: [
-                      Text(l10n.examResultSettingsFeedbackEndOfExamDescription),
-                    ],
-                  ),
-                },
-              ),
-              if (hasGlossary) ...[
-                sectionSpacing,
-                _Section(
-                  label: Text(l10n.examSettingsTermDefinitionsTitle),
-                  child: switch (settings.termDefinitions) {
-                    AvailableExamTermDefinitions() => _ReadOnlyValue(
-                      key: ExamResultSettingsPage.termDefinitionsKey,
-                      value: Text(l10n.examSettingsTermDefinitionsAvailable),
-                      descriptions: [
-                        Text(
-                          l10n.examResultSettingsTermDefinitionsAvailableDescription,
-                        ),
-                      ],
+              ExamSettingsGroup(
+                label: Text(l10n.examPresetDuringExamSection),
+                rows: [
+                  switch (settings.feedback) {
+                    ImmediateExamFeedback() => ExamSettingRow(
+                      key: ExamResultSettingsPage.feedbackKey,
+                      label: Text(l10n.examPresetFeedbackRowLabel),
+                      value: [Text(l10n.examSettingsFeedbackImmediate)],
+                      description: Text(
+                        l10n.examResultSettingsFeedbackImmediateDescription,
+                      ),
                     ),
-                    HiddenExamTermDefinitions() => _ReadOnlyValue(
-                      key: ExamResultSettingsPage.termDefinitionsKey,
-                      value: Text(l10n.examSettingsTermDefinitionsHidden),
-                      descriptions: [
-                        Text(
-                          l10n.examResultSettingsTermDefinitionsHiddenDescription,
-                        ),
-                      ],
+                    EndOfExamFeedback() => ExamSettingRow(
+                      key: ExamResultSettingsPage.feedbackKey,
+                      label: Text(l10n.examPresetFeedbackRowLabel),
+                      value: [Text(l10n.examSettingsFeedbackEndOfExam)],
+                      description: Text(
+                        l10n.examResultSettingsFeedbackEndOfExamDescription,
+                      ),
                     ),
                   },
-                ),
-              ],
-              sectionSpacing,
-              _Section(
-                label: Text(l10n.examSettingsDrawTitle),
-                child: _DrawValue(settings: settings),
+                  ExamSettingRow(
+                    key: ExamResultSettingsPage.scoringKey,
+                    label: Text(l10n.examSettingsScoringTitle),
+                    value: examScoringParts(l10n, settings.scoring),
+                  ),
+                  if (hasGlossary)
+                    switch (settings.termDefinitions) {
+                      AvailableExamTermDefinitions() => ExamSettingRow(
+                        key: ExamResultSettingsPage.termDefinitionsKey,
+                        label: Text(l10n.examPresetTermDefinitionsTitle),
+                        value: [
+                          Text(l10n.examSettingsTermDefinitionsAvailable),
+                        ],
+                        description: Text(
+                          l10n.examResultSettingsTermDefinitionsAvailableDescription,
+                        ),
+                      ),
+                      HiddenExamTermDefinitions() => ExamSettingRow(
+                        key: ExamResultSettingsPage.termDefinitionsKey,
+                        label: Text(l10n.examPresetTermDefinitionsTitle),
+                        value: [Text(l10n.examSettingsTermDefinitionsHidden)],
+                        description: Text(
+                          l10n.examResultSettingsTermDefinitionsHiddenDescription,
+                        ),
+                      ),
+                    },
+                ],
               ),
               sectionSpacing,
-              _Section(
-                label: Text(l10n.examSettingsScoringTitle),
-                child: _ScoringValues(scoring: settings.scoring),
-              ),
+              _CopyNote(settings: settings, finishedAt: finishedAt),
             ],
           ),
         ),
@@ -166,7 +150,47 @@ class ExamResultSettingsPage extends StatelessWidget implements AppPage {
   }
 }
 
-/// Says that these are the settings as they were, not the preset as it is.
+/// The name of the preset, or of the official exam, on a muted card, as the
+/// editor shows its name field.
+class _NameCard extends StatelessWidget {
+  const _NameCard({required this.settings});
+
+  final ExamResultSettings settings;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = UiKitTheme.of(context);
+    final colors = theme.colors;
+
+    return AppSurface(
+      style: AppSurfaceStyle(color: colors.surfaceMuted, side: BorderSide.none),
+      child: MergeSemantics(
+        key: ExamResultSettingsPage.nameKey,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: AppSpacing.space4,
+          children: [
+            Text(
+              l10n.examPresetNameLabel,
+              style: theme.typography.label.copyWith(
+                fontWeight: FontWeight.w500,
+                color: colors.onSurfaceMuted,
+              ),
+            ),
+            Text(
+              settings.presetName ?? l10n.officialExamName,
+              style: theme.typography.heading,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Says that these are the settings as they were, not the preset as it is,
+/// on a card of its own below them.
 class _CopyNote extends StatelessWidget {
   const _CopyNote({required this.settings, required this.finishedAt});
 
@@ -216,81 +240,9 @@ class _CopyNote extends StatelessWidget {
   }
 }
 
-class _Section extends StatelessWidget {
-  const _Section({required this.label, required this.child});
-
-  final Widget label;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return AppListSection(
-      label: label,
-      style: const AppListSectionStyle(labelSpacing: AppSpacing.space8),
-      children: [child],
-    );
-  }
-}
-
-/// A setting written out, where the editor has a control.
-class _ReadOnlyValue extends StatelessWidget {
-  const _ReadOnlyValue({
-    super.key,
-    this.label,
-    required this.value,
-    this.descriptions = const [],
-  });
-
-  final Widget? label;
-  final Widget value;
-  final List<Widget> descriptions;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = UiKitTheme.of(context);
-    final colors = theme.colors;
-
-    return MergeSemantics(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (label case final label?) ...[
-            DefaultTextStyle.merge(
-              style: theme.typography.label.copyWith(
-                fontWeight: FontWeight.w500,
-                color: colors.onSurfaceMuted,
-              ),
-              child: label,
-            ),
-            const SizedBox(height: AppSpacing.space4),
-          ],
-          DefaultTextStyle.merge(
-            style: theme.typography.body.copyWith(
-              fontSize: 15.5,
-              fontWeight: FontWeight.w600,
-              color: colors.onSurface,
-            ),
-            child: value,
-          ),
-          for (final description in descriptions) ...[
-            const SizedBox(height: AppSpacing.space2),
-            DefaultTextStyle.merge(
-              style: theme.typography.body.copyWith(
-                fontSize: 13.5,
-                color: colors.onSurfaceMuted,
-              ),
-              child: description,
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _DrawValue extends StatelessWidget {
-  const _DrawValue({required this.settings});
+/// Which questions came out, how they were chosen, and from which search.
+class _DrawRow extends StatelessWidget {
+  const _DrawRow({required this.settings});
 
   final ExamResultSettings settings;
 
@@ -299,113 +251,30 @@ class _DrawValue extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final (name, description) = switch (settings.draw) {
       BalancedBySectionExamDraw() => (
-        l10n.examSettingsDrawBalanced,
+        l10n.examPresetDrawBalancedTitle,
         l10n.examResultSettingsDrawBalancedDescription,
       ),
       UnansweredFirstExamDraw() => (
-        l10n.examSettingsDrawUnansweredFirst,
+        l10n.examPresetDrawUnansweredFirstTitle,
         l10n.examResultSettingsDrawUnansweredFirstDescription,
       ),
       MistakesFirstExamDraw() => (
-        l10n.examSettingsDrawMistakesFirst,
+        l10n.examPresetDrawMistakesFirstTitle,
         l10n.examResultSettingsDrawMistakesFirstDescription,
       ),
     };
 
-    return _ReadOnlyValue(
+    return ExamSettingRow(
       key: ExamResultSettingsPage.drawKey,
-      value: Text(name),
-      descriptions: [
-        Text(description),
-        if (settings.searchText case final searchText?)
-          Text(l10n.examResultSettingsSearch(searchText)),
-      ],
-    );
-  }
-}
-
-/// The points of each kind of answer, as the editor's three boxes show them,
-/// but without an outline so they don't look tappable.
-class _ScoringValues extends StatelessWidget {
-  const _ScoringValues({required this.scoring});
-
-  final ExamScoring scoring;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final PointsExamScoring(
-      :correctPoints,
-      :incorrectPoints,
-      :unansweredPoints,
-    ) = switch (scoring) {
-      final PointsExamScoring points => points,
-    };
-
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: AppSpacing.space8 + 2,
+      label: Text(l10n.examPresetDrawRowLabel),
+      value: [Text(name)],
+      description: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: _PointsStat(
-              key: ExamResultSettingsPage.correctPointsKey,
-              label: l10n.examSettingsScoringCorrect,
-              points: correctPoints,
-            ),
-          ),
-          Expanded(
-            child: _PointsStat(
-              key: ExamResultSettingsPage.incorrectPointsKey,
-              label: l10n.examSettingsScoringIncorrect,
-              points: incorrectPoints,
-            ),
-          ),
-          Expanded(
-            child: _PointsStat(
-              key: ExamResultSettingsPage.unansweredPointsKey,
-              label: l10n.examSettingsScoringUnanswered,
-              points: unansweredPoints,
-            ),
-          ),
+          Text(description),
+          if (settings.searchText case final searchText?)
+            Text(l10n.examResultSettingsSearch(searchText)),
         ],
-      ),
-    );
-  }
-}
-
-class _PointsStat extends StatelessWidget {
-  const _PointsStat({super.key, required this.label, required this.points});
-
-  final String label;
-  final double points;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = UiKitTheme.of(context).colors;
-
-    return AppStat(
-      label: Text(label),
-      value: Text(
-        ExamPointsFormat.signed(AppLocalizations.of(context), points),
-        style: TextStyle(
-          color: points > 0
-              ? colors.onCorrectContainer
-              : points < 0
-              ? colors.onIncorrectContainer
-              : null,
-        ),
-      ),
-      style: AppStatStyle(
-        backgroundColor: colors.surfaceMuted,
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.space12,
-          vertical: AppSpacing.space8 + 2,
-        ),
-        valueTextStyle: const TextStyle(
-          fontWeight: FontWeight.w700,
-          fontFeatures: [FontFeature.tabularFigures()],
-        ),
       ),
     );
   }

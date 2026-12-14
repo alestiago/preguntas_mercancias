@@ -292,7 +292,7 @@ void main() {
     expect(find.text('Pregunta 2 de 30'), findsOneWidget);
   });
 
-  testWidgets('exits an unanswered simulacro without confirmation', (
+  testWidgets('asks before leaving a simulacro without answers', (
     tester,
   ) async {
     final progressStore = FakeExamRepository.closedAfterTest();
@@ -308,8 +308,11 @@ void main() {
     await robot.openExam();
     await robot.requestExit();
 
-    expect(find.text('Tu progreso'), findsOneWidget);
-    expect(find.text('¿Qué quieres hacer con el simulacro?'), findsNothing);
+    expect(find.text('¿Qué quieres hacer con el simulacro?'), findsOneWidget);
+
+    await robot.cancelDialog();
+
+    expect(find.text('Pregunta 1 de 30'), findsOneWidget);
   });
 
   testWidgets('cancels exiting an answered simulacro', (tester) async {

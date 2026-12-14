@@ -34,10 +34,13 @@ final class AppDependencies {
        random = random ?? Random();
 
   /// Opens the repositories and data clients of [configuration]. Events go
-  /// to [analyticsRepository], which the app chose, or nowhere.
+  /// to [analyticsRepository], which the app chose, or nowhere. Premium is
+  /// sold through [purchaseClient], the store the app chose for this
+  /// platform; without one nothing is for sale.
   factory AppDependencies.open(
     QuizAppConfiguration configuration, {
     AnalyticsRepository? analyticsRepository,
+    PurchaseClient? purchaseClient,
   }) {
     final bankId = configuration.questionBank.id;
     // One database file for the user's data, shared by the stores and
@@ -65,12 +68,13 @@ final class AppDependencies {
       settingsRepository: SharedPreferencesSettingsRepository(
         keyPrefix: configuration.storageName,
       ),
-      // No store client yet: nothing is for sale until plan C01 connects
-      // one, so a user can't go past the free uses (ADR 0012).
+      // Without a store client nothing is for sale, so a user can't go past
+      // the free uses (ADR 0012).
       entitlementRepository: StoreEntitlementRepository(
         storage: SharedPreferencesEntitlementStorage(
           keyPrefix: configuration.storageName,
         ),
+        client: purchaseClient,
         loadAffiliates: () async => const [],
         policy: configuration.featurePolicy,
         // The developer override of Ajustes counts in debug builds only.

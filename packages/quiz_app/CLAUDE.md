@@ -12,7 +12,10 @@ agents most often get wrong:
   where the use happens (`ExamSetupCubit.claimStart`). Never check for
   Premium or which app this is. Tapping something `FeatureLocked` opens
   `PremiumSheet.show(context, feature: locked.feature, offer: locked.offer)`
-  (`premium/`); it completes with true once the feature is unlocked.
+  (`premium/`); it completes with true once the feature is unlocked. A
+  feature the user bought (`FeatureAvailable.grantedBy`) keeps Premium's
+  mark (`PremiumBadge` where `isPaidFeature`, `PremiumButton` as its main
+  button) and runs without the sheet.
 - **Exam rules**: they come from `ExamSpecification`. A new kind of draw, time
   limit or scoring is a new variant of its sealed type.
 - **Session modes**: behavior comes from `PracticeSessionConfiguration`

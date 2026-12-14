@@ -166,31 +166,31 @@ void main() {
       );
     });
 
-    test(
-      'locks it once every free one is used, and selects the next',
-      () async {
-        final cubit = await watching();
-        final official = officialOf(cubit);
-        for (var i = 0; i < 3; i++) {
-          expect(await cubit.claimStart(official), isTrue);
-        }
-        await pumpEventQueue();
+    test('locks it once every free one is used, selects the next by default, '
+        'and lets the user choose it', () async {
+      final cubit = await watching();
+      final official = officialOf(cubit);
+      for (var i = 0; i < 3; i++) {
+        expect(await cubit.claimStart(official), isTrue);
+      }
+      await pumpEventQueue();
 
-        expect(await cubit.claimStart(official), isFalse);
-        expect(
-          officialOf(cubit).availability,
-          const FeatureLocked(
-            feature: Feature.officialExam,
-            offer: Entitlement.premium,
-          ),
-        );
-        expect(officialOf(cubit).canStart, isFalse);
-        expect(readyOf(cubit).selectedId, 'quick');
+      expect(await cubit.claimStart(official), isFalse);
+      expect(
+        officialOf(cubit).availability,
+        const FeatureLocked(
+          feature: Feature.officialExam,
+          offer: Entitlement.premium,
+          spentLimit: 3,
+        ),
+      );
+      expect(officialOf(cubit).canStart, isFalse);
+      expect(readyOf(cubit).selectedId, 'quick');
 
-        cubit.select(QuizAppFixtures.exam.id);
-        expect(readyOf(cubit).selectedId, 'quick');
-      },
-    );
+      // Still chosen when locked: the screen offers Premium to start it.
+      cubit.select(QuizAppFixtures.exam.id);
+      expect(readyOf(cubit).selectedId, QuizAppFixtures.exam.id);
+    });
 
     test('unlocks it as soon as the user owns Premium', () async {
       entitlements = FakeEntitlementRepository.closedAfterTest(
@@ -203,7 +203,10 @@ void main() {
       await entitlements.setOverride({Entitlement.premium});
       await pumpEventQueue();
 
-      expect(officialOf(cubit).availability, const FeatureAvailable());
+      expect(
+        officialOf(cubit).availability,
+        const FeatureAvailable(grantedBy: Entitlement.premium),
+      );
     });
 
     test('hides it when the app turns it off for good', () async {

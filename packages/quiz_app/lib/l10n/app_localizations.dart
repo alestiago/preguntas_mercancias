@@ -842,17 +842,17 @@ abstract class AppLocalizations {
   /// **'Como en el examen. No se puede modificar.'**
   String get officialExamLocked;
 
-  /// Under the official exam in the simulacro setup, when the app limits how many a user without Premium can start.
+  /// Above the start button of the simulacro setup, when the chosen option is limited for a user without Premium. Markdown. The name is the option's, such as Examen oficial or a preset's, already escaped for markdown.
   ///
   /// In es, this message translates to:
-  /// **'{remaining, plural, =1{Te queda 1 de {limit} gratis} other{Te quedan {remaining} de {limit} gratis}}'**
-  String officialExamFreeUsesLeft(int remaining, int limit);
+  /// **'{remaining, plural, =1{Te queda **1 de {limit}** simulacros gratis de **{name}**} other{Te quedan **{remaining} de {limit}** simulacros gratis de **{name}**}}'**
+  String simulacroSetupFreeUsesLeft(int remaining, int limit, String name);
 
-  /// Under the official exam in the simulacro setup, once a user without Premium has used every free one.
+  /// Above the start button of the simulacro setup, when the chosen option needs Premium because the user spent every free one. Markdown. The name is the option's, already escaped for markdown.
   ///
   /// In es, this message translates to:
-  /// **'Ya has hecho tus exámenes oficiales gratis. Disponible con Premium.'**
-  String get officialExamFreeUsesUsed;
+  /// **'{limit, plural, =1{Has hecho tu simulacro gratis de **{name}**} other{Has hecho tus **{limit}** simulacros gratis de **{name}**}}'**
+  String simulacroSetupFreeUsesSpent(int limit, String name);
 
   /// No description provided for @examQuestionCount.
   ///
@@ -1004,65 +1004,195 @@ abstract class AppLocalizations {
   /// **'Escribe un número del 1 al {max}.'**
   String examPresetQuestionCountError(int max);
 
-  /// No description provided for @examPresetImmediateFeedbackTitle.
-  ///
-  /// In es, this message translates to:
-  /// **'Ver si aciertas en cada pregunta'**
-  String get examPresetImmediateFeedbackTitle;
-
-  /// No description provided for @examPresetImmediateFeedbackSubtitle.
-  ///
-  /// In es, this message translates to:
-  /// **'Si no, lo ves al final, como en el examen.'**
-  String get examPresetImmediateFeedbackSubtitle;
-
-  /// No description provided for @examPresetTermDefinitionsTitle.
-  ///
-  /// In es, this message translates to:
-  /// **'Ver definiciones de términos'**
-  String get examPresetTermDefinitionsTitle;
-
-  /// No description provided for @examPresetTermDefinitionsSubtitle.
-  ///
-  /// In es, this message translates to:
-  /// **'Toca un término subrayado para leer qué significa.'**
-  String get examPresetTermDefinitionsSubtitle;
-
   /// No description provided for @examPresetSave.
   ///
   /// In es, this message translates to:
   /// **'Guardar'**
   String get examPresetSave;
 
+  /// No description provided for @examPresetNameOptionalLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre (opcional)'**
+  String get examPresetNameOptionalLabel;
+
+  /// Label of the editor group with how many questions there are and which come out.
+  ///
+  /// In es, this message translates to:
+  /// **'Qué preguntas'**
+  String get examPresetQuestionsSection;
+
+  /// Label of the editor group with the feedback, the scoring and the definitions of terms.
+  ///
+  /// In es, this message translates to:
+  /// **'Durante el simulacro'**
+  String get examPresetDuringExamSection;
+
+  /// Above the number of questions in the editor, such as "30 preguntas".
+  ///
+  /// In es, this message translates to:
+  /// **'Cuántas'**
+  String get examPresetQuestionCountRowLabel;
+
+  /// Above which questions come out in the editor, such as "De todo el temario".
+  ///
+  /// In es, this message translates to:
+  /// **'Cuáles salen'**
+  String get examPresetDrawRowLabel;
+
+  /// Above when the answers are corrected in the editor: "Al final" or "En cada pregunta".
+  ///
+  /// In es, this message translates to:
+  /// **'Ves si aciertas'**
+  String get examPresetFeedbackRowLabel;
+
+  /// No description provided for @examPresetTermDefinitionsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Definiciones de términos'**
+  String get examPresetTermDefinitionsTitle;
+
+  /// Below «Definiciones de términos» in the preset editor, while its switch is on.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca un término subrayado para ver qué significa.'**
+  String get examPresetTermDefinitionsOn;
+
+  /// Below «Definiciones de términos» in the preset editor, while its switch is off.
+  ///
+  /// In es, this message translates to:
+  /// **'Los términos salen sin definiciones.'**
+  String get examPresetTermDefinitionsOff;
+
+  /// Tag on a rule of the preset that differs from the official exam.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiado'**
+  String get examPresetChanged;
+
+  /// No description provided for @examPresetSheetDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Listo'**
+  String get examPresetSheetDone;
+
+  /// No description provided for @examPresetQuestionCountSheetTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuántas preguntas'**
+  String get examPresetQuestionCountSheetTitle;
+
+  /// Below the big number of questions in its sheet.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{pregunta} other{preguntas}}'**
+  String examPresetQuestionCountUnit(int count);
+
+  /// No description provided for @examPresetQuestionCountDecrease.
+  ///
+  /// In es, this message translates to:
+  /// **'Menos preguntas'**
+  String get examPresetQuestionCountDecrease;
+
+  /// No description provided for @examPresetQuestionCountIncrease.
+  ///
+  /// In es, this message translates to:
+  /// **'Más preguntas'**
+  String get examPresetQuestionCountIncrease;
+
+  /// No description provided for @examPresetOfficialQuestionCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{El examen oficial tiene 1.} other{El examen oficial tiene {count}.}}'**
+  String examPresetOfficialQuestionCount(int count);
+
+  /// No description provided for @examPresetFeedbackSheetTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuándo ves si aciertas'**
+  String get examPresetFeedbackSheetTitle;
+
+  /// No description provided for @examPresetFeedbackEndOfExamDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Como en el examen: ves qué acertaste al terminar.'**
+  String get examPresetFeedbackEndOfExamDescription;
+
+  /// No description provided for @examPresetFeedbackImmediateDescription.
+  ///
+  /// In es, this message translates to:
+  /// **'Ves la respuesta correcta nada más contestar. Bueno para estudiar.'**
+  String get examPresetFeedbackImmediateDescription;
+
+  /// One part of the scoring in the editor, such as "+1 (Acierto)". The parts are joined with commas.
+  ///
+  /// In es, this message translates to:
+  /// **'{points} ({answer})'**
+  String examPresetScoringPart(String points, String answer);
+
+  /// No description provided for @examPresetOfficialScoring.
+  ///
+  /// In es, this message translates to:
+  /// **'En el examen oficial: {correct}, {incorrect} y {unanswered}.'**
+  String examPresetOfficialScoring(
+    String correct,
+    String incorrect,
+    String unanswered,
+  );
+
+  /// No description provided for @examPresetDrawBalancedTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'De todo el temario'**
+  String get examPresetDrawBalancedTitle;
+
   /// No description provided for @examPresetDrawBalancedDescription.
   ///
   /// In es, this message translates to:
-  /// **'Al azar entre todo el banco, repartidas por temas, como en el examen.'**
+  /// **'Al azar y repartidas por temas, como en el examen.'**
   String get examPresetDrawBalancedDescription;
+
+  /// No description provided for @examPresetDrawUnansweredFirstTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Las que no has hecho'**
+  String get examPresetDrawUnansweredFirstTitle;
 
   /// No description provided for @examPresetDrawUnansweredFirstDescription.
   ///
   /// In es, this message translates to:
-  /// **'Primero las que aún no has respondido. Si no hay bastantes, se completa con otras.'**
+  /// **'Primero las que nunca has respondido.'**
   String get examPresetDrawUnansweredFirstDescription;
+
+  /// No description provided for @examPresetDrawMistakesFirstTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Las que fallaste'**
+  String get examPresetDrawMistakesFirstTitle;
 
   /// No description provided for @examPresetDrawMistakesFirstDescription.
   ///
   /// In es, this message translates to:
-  /// **'Primero las que fallaste y aún no has vuelto a acertar. Si no hay bastantes, se completa con otras.'**
+  /// **'Primero las que fallaste y aún no has vuelto a acertar.'**
   String get examPresetDrawMistakesFirstDescription;
 
-  /// Brings every rule of the preset back to the official exam's, keeping its name.
+  /// Below the choices of which questions come out, said once for the two that favor some questions.
   ///
   /// In es, this message translates to:
-  /// **'Como el examen oficial'**
-  String get examPresetResetToOfficial;
+  /// **'Si no hay bastantes, se completa con otras.'**
+  String get examPresetDrawFallback;
 
-  /// No description provided for @examPresetScoringDone.
+  /// Above the save button of a new simulacro preset, when the app sells saving your own presets with Premium.
   ///
   /// In es, this message translates to:
-  /// **'Listo'**
-  String get examPresetScoringDone;
+  /// **'Guardar tus propias plantillas es Premium.'**
+  String get examPresetSavePremium;
+
+  /// Above the save button of a simulacro preset that exists, when the app sells changing presets with Premium.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar cambios en las plantillas es Premium.'**
+  String get examPresetSaveChangesPremium;
 
   /// No description provided for @examPresetPointsDecrease.
   ///
@@ -1429,12 +1559,6 @@ abstract class AppLocalizations {
   /// **'Así era el examen oficial cuando hiciste este simulacro, el {date} a las {time}.'**
   String examResultSettingsOfficialNote(String date, String time);
 
-  /// No description provided for @examSettingsFeedbackTitle.
-  ///
-  /// In es, this message translates to:
-  /// **'Corrección'**
-  String get examSettingsFeedbackTitle;
-
   /// No description provided for @examSettingsFeedbackImmediate.
   ///
   /// In es, this message translates to:
@@ -1459,12 +1583,6 @@ abstract class AppLocalizations {
   /// **'Viste los aciertos al terminar, como en el examen.'**
   String get examResultSettingsFeedbackEndOfExamDescription;
 
-  /// The label of a simulacro setting: whether glossary terms in the prompts show their definitions.
-  ///
-  /// In es, this message translates to:
-  /// **'Glosario'**
-  String get examSettingsTermDefinitionsTitle;
-
   /// No description provided for @examSettingsTermDefinitionsAvailable.
   ///
   /// In es, this message translates to:
@@ -1488,30 +1606,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Los enunciados no mostraban definiciones, como en el examen.'**
   String get examResultSettingsTermDefinitionsHiddenDescription;
-
-  /// No description provided for @examSettingsDrawTitle.
-  ///
-  /// In es, this message translates to:
-  /// **'Qué preguntas salen'**
-  String get examSettingsDrawTitle;
-
-  /// No description provided for @examSettingsDrawBalanced.
-  ///
-  /// In es, this message translates to:
-  /// **'Todas'**
-  String get examSettingsDrawBalanced;
-
-  /// No description provided for @examSettingsDrawUnansweredFirst.
-  ///
-  /// In es, this message translates to:
-  /// **'Sin responder'**
-  String get examSettingsDrawUnansweredFirst;
-
-  /// No description provided for @examSettingsDrawMistakesFirst.
-  ///
-  /// In es, this message translates to:
-  /// **'Fallos'**
-  String get examSettingsDrawMistakesFirst;
 
   /// No description provided for @examResultSettingsDrawBalancedDescription.
   ///
@@ -1561,41 +1655,47 @@ abstract class AppLocalizations {
   /// **'En blanco'**
   String get examSettingsScoringUnanswered;
 
-  /// Title of the Premium sheet when the user did not spend free uses of the feature they tried, such as a feature only Premium has.
+  /// Title of the Premium sheet, whatever feature the user tried.
   ///
   /// In es, this message translates to:
-  /// **'Hazte Premium'**
+  /// **'Aprende sin límites'**
   String get premiumSheetTitle;
 
-  /// Title of the Premium sheet once a user without Premium has started every free official exam.
+  /// Under the title of the Premium sheet. Premium lasts a year from the purchase.
   ///
   /// In es, this message translates to:
-  /// **'{count, plural, =1{Has hecho tu examen oficial gratis} other{Has hecho tus {count} exámenes oficiales gratis}}'**
-  String premiumSheetOfficialExamsSpent(int count);
-
-  /// Title of the Premium sheet once a user without Premium has started every free simulacro.
-  ///
-  /// In es, this message translates to:
-  /// **'{count, plural, =1{Has hecho tu simulacro gratis} other{Has hecho tus {count} simulacros gratis}}'**
-  String premiumSheetSimulacrosSpent(int count);
-
-  /// Title of the Premium sheet once a user without Premium has created every free simulacro preset.
-  ///
-  /// In es, this message translates to:
-  /// **'{count, plural, =1{Has creado tu plantilla gratis} other{Has creado tus {count} plantillas gratis}}'**
-  String premiumSheetCustomPresetsSpent(int count);
-
-  /// Title of the Premium sheet once a user without Premium has seen every result of a search as many times as is free.
-  ///
-  /// In es, this message translates to:
-  /// **'{count, plural, =1{Has hecho tu búsqueda completa gratis} other{Has hecho tus {count} búsquedas completas gratis}}'**
-  String premiumSheetFullSearchesSpent(int count);
-
-  /// Under the title of the Premium sheet.
-  ///
-  /// In es, this message translates to:
-  /// **'Con Premium no tienes límites, hasta el día del examen.'**
+  /// **'Un año entero para preparar el examen, con todo desbloqueado.'**
   String get premiumSheetBody;
+
+  /// The tag in a corner of the Premium sheet: how long Premium lasts. Shown in capitals.
+  ///
+  /// In es, this message translates to:
+  /// **'1 año'**
+  String get premiumSheetDuration;
+
+  /// A line of the Premium sheet's breakdown, next to the price.
+  ///
+  /// In es, this message translates to:
+  /// **'Pagas hoy'**
+  String get premiumSheetPaidToday;
+
+  /// A line of the Premium sheet's breakdown, next to the day Premium would end if bought today, such as 14 dic 2027.
+  ///
+  /// In es, this message translates to:
+  /// **'Premium hasta'**
+  String get premiumSheetEndsOn;
+
+  /// A line of the Premium sheet's breakdown: whether Premium renews by itself.
+  ///
+  /// In es, this message translates to:
+  /// **'Renovación'**
+  String get premiumSheetRenewal;
+
+  /// Next to Renovación in the Premium sheet's breakdown: Premium never renews by itself.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguna'**
+  String get premiumSheetRenewalNone;
 
   /// A line of what Premium includes, in the Premium sheet.
   ///
@@ -1624,7 +1724,7 @@ abstract class AppLocalizations {
   /// The Premium sheet's buy button. The price is the store's, already formatted, such as 9,99 €.
   ///
   /// In es, this message translates to:
-  /// **'Desbloquear por {price}'**
+  /// **'Desbloquear un año por {price}'**
   String premiumSheetBuy(String price);
 
   /// The Premium sheet's buy button while the price is unknown.
@@ -1633,17 +1733,11 @@ abstract class AppLocalizations {
   /// **'Desbloquear'**
   String get premiumSheetBuyWithoutPrice;
 
-  /// Under the buy button of the Premium sheet.
+  /// Under the buy button of the Premium sheet: Premium is paid once and does not renew.
   ///
   /// In es, this message translates to:
-  /// **'Pago único, sin suscripción.'**
+  /// **'Un solo pago, nada que renovar, nada que cancelar.'**
   String get premiumSheetOneTimePayment;
-
-  /// Closes the Premium sheet without buying.
-  ///
-  /// In es, this message translates to:
-  /// **'Ahora no'**
-  String get premiumSheetNotNow;
 
   /// In the Premium sheet when this platform's store doesn't sell Premium, such as on the web.
   ///
@@ -1674,6 +1768,84 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No se ha podido completar la compra. Inténtalo de nuevo.'**
   String get premiumSheetPurchaseFailed;
+
+  /// In Ajustes, how long is left of the user's Premium, in whole days.
+  ///
+  /// In es, this message translates to:
+  /// **'{days, plural, =0{Tu Premium termina hoy} =1{Te queda 1 día de Premium} other{Te quedan {days} días de Premium}}'**
+  String premiumStatusDaysLeft(int days);
+
+  /// In Ajustes, under how long is left of Premium: the day it ends, already formatted, such as 14 dic 2027.
+  ///
+  /// In es, this message translates to:
+  /// **'Hasta el {date}.'**
+  String premiumStatusEndsOn(String date);
+
+  /// In Ajustes, when the user's Premium never ends.
+  ///
+  /// In es, this message translates to:
+  /// **'Tienes Premium'**
+  String get premiumStatusActive;
+
+  /// In Ajustes, under Tienes Premium, when Premium never ends.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin fecha de fin.'**
+  String get premiumStatusNoEnd;
+
+  /// In Ajustes, once the user's Premium has ended.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu Premium ha terminado'**
+  String get premiumStatusEnded;
+
+  /// In Ajustes, under Tu Premium ha terminado: the day it ended, already formatted, such as 14 dic 2027.
+  ///
+  /// In es, this message translates to:
+  /// **'Terminó el {date}.'**
+  String premiumStatusEndedOn(String date);
+
+  /// Title of the screen that celebrates buying Premium.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Ya eres Premium!'**
+  String get premiumWelcomeTitle;
+
+  /// Under the title of the screen that celebrates buying Premium.
+  ///
+  /// In es, this message translates to:
+  /// **'Todo desbloqueado, sin límites, hasta el día del examen.'**
+  String get premiumWelcomeBody;
+
+  /// Tooltip of the button that closes the screen that celebrates buying Premium.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar'**
+  String get premiumWelcomeClose;
+
+  /// Button of the screen that celebrates buying Premium, when the user bought it to start an official exam.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar examen oficial'**
+  String get premiumWelcomeContinueOfficialExam;
+
+  /// Button of the screen that celebrates buying Premium, when the user bought it to start a simulacro.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar simulacro'**
+  String get premiumWelcomeContinueSimulacro;
+
+  /// Button of the screen that celebrates buying Premium, when the user bought it to create a simulacro preset.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear plantilla'**
+  String get premiumWelcomeContinueCustomPreset;
+
+  /// Button of the screen that celebrates buying Premium, when the user bought it to see every result of a search.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver todos los resultados'**
+  String get premiumWelcomeContinueFullSearch;
 
   /// Settings developer option and title of the page that shows what each feature allows and how much the user used of it.
   ///

@@ -32,8 +32,21 @@ and never finished.
 | App Store | StoreKit 2 checks each transaction's signature, but the plugin reports the purchase sheet's result without that check. A paid purchase counts once its product is among `Transaction.currentEntitlements`, which holds only checked transactions. |
 | Play Store | The purchase's JSON is checked against its signature with the license key (SHA1withRSA, `GooglePlaySignature`). |
 
-Both stop a fake store, not a modified app; for a one-time product that is
+Both stop a fake store, not a modified app; for a cheap product that is
 accepted (plan, Appendix A).
+
+## The product: a year of Premium
+
+Premium lasts a year, paid once and never renewed (ADR 0012). Neither store
+has a one-time product that ends, so each sells it as a subscription that
+doesn't renew. The client buys both with `buyNonConsumable`, as it does any
+product, and knows nothing of how long they last: the repository ends a
+purchase a year after the day it was paid (`FeaturePolicy.durations`).
+
+| Store | Product `premium` | What `owned()` returns |
+| --- | --- | --- |
+| App Store | A non-renewing subscription. | Its latest transaction, also after the year: Apple doesn't know when it ends. It can be bought again at any time. |
+| Play Store | A subscription with one prepaid base plan of one year, and no offers. | The purchase while the plan runs; not once it has ended, when it can be bought again. |
 
 ## What the account owns
 
@@ -59,6 +72,12 @@ and `in_app_purchase_android` 0.5.5. Check again when updating them.
 - Play's acknowledgement result is dropped by the plugin's facade. A purchase
   left unacknowledged comes back unacknowledged at the next sync, which
   finishes it again.
+- Play lists a subscription once per offer, each with its offer token, and
+  `buyNonConsumable` passes the token of the details it is given. The client
+  shows and buys the first, so the product should have one base plan and no
+  offers. `queryPastPurchases` asks for one-time products and subscriptions.
+- StoreKit 2's `currentEntitlements` holds the latest transaction of each
+  non-renewing subscription, finished or not.
 - **No discount offers.** `in_app_purchase_android` gives one-time products
   only their price list, with no offer token, so a Play discount offer can't
   be bought. App Store offer codes (`presentCodeRedemptionSheet`) aren't wired

@@ -215,6 +215,11 @@ void runQuizAppScreenshots(QuizAppConfiguration configuration) {
       if (firstPreset != null) {
         await robot.openExamPreset(firstPreset.id);
         await takeScreenshot(tester, name('settings_exam_preset_editor'));
+        await robot.openPresetQuestionCount();
+        await takeScreenshot(
+          tester,
+          name('settings_exam_preset_question_count'),
+        );
       }
     });
 

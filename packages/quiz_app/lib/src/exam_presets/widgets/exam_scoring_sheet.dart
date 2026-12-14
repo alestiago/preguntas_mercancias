@@ -43,8 +43,8 @@ enum ExamScoringField {
   }
 }
 
-/// Points as the preset editor shows them: signed, green when they add and
-/// red when they take away.
+/// Points as the preset editor shows them: signed, zero too ("+0"), green
+/// when they add and red when they take away.
 class ExamScoringPointsText extends StatelessWidget {
   const ExamScoringPointsText({super.key, required this.points});
 
@@ -54,7 +54,7 @@ class ExamScoringPointsText extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = UiKitTheme.of(context).colors;
     return Text(
-      ExamPointsFormat.signed(AppLocalizations.of(context), points),
+      ExamPointsFormat.alwaysSigned(AppLocalizations.of(context), points),
       style: TextStyle(
         color: points > 0
             ? colors.onCorrectContainer
@@ -67,8 +67,8 @@ class ExamScoringPointsText extends StatelessWidget {
   }
 }
 
-/// The sheet that sets the points of every kind of answer, with the one the
-/// person tapped highlighted. Each change reaches [onChanged] at once.
+/// The sheet that sets the points of every kind of answer, with the official
+/// exam's below them. Each change reaches [onChanged] at once.
 class ExamScoringSheet extends StatefulWidget {
   /// Finds the button that closes the sheet in tests.
   static const doneButtonKey = ValueKey('exam-scoring-sheet-done');
@@ -80,25 +80,27 @@ class ExamScoringSheet extends StatefulWidget {
   const ExamScoringSheet({
     super.key,
     required this.scoring,
-    required this.highlighted,
+    required this.official,
     required this.onChanged,
   });
 
   final PointsExamScoring scoring;
-  final ExamScoringField highlighted;
+
+  /// The official exam's points, which the sheet names for reference.
+  final ExamScoring official;
   final ValueChanged<PointsExamScoring> onChanged;
 
   static Future<void> show(
     BuildContext context, {
     required PointsExamScoring scoring,
-    required ExamScoringField highlighted,
+    required ExamScoring official,
     required ValueChanged<PointsExamScoring> onChanged,
   }) {
     return AppSheet.show<void>(
       context,
       builder: (_) => ExamScoringSheet(
         scoring: scoring,
-        highlighted: highlighted,
+        official: official,
         onChanged: onChanged,
       ),
     );
@@ -120,7 +122,11 @@ class _ExamScoringSheetState extends State<ExamScoringSheet> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = UiKitTheme.of(context);
-    final colors = theme.colors;
+    final official = switch (widget.official) {
+      final PointsExamScoring official => official,
+    };
+    String points(ExamScoringField field) =>
+        ExamPointsFormat.alwaysSigned(l10n, field.pointsOf(official));
 
     return SingleChildScrollView(
       child: Column(
@@ -139,13 +145,6 @@ class _ExamScoringSheetState extends State<ExamScoringSheet> {
             Container(
               key: ExamScoringSheet.rowKey(field),
               constraints: const BoxConstraints(minHeight: 60),
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.space8 + 2,
-              ),
-              decoration: BoxDecoration(
-                color: field == widget.highlighted ? colors.surfaceMuted : null,
-                borderRadius: BorderRadius.circular(AppLayout.controlRadius),
-              ),
               child: Row(
                 spacing: AppSpacing.space12,
                 children: [
@@ -183,11 +182,23 @@ class _ExamScoringSheetState extends State<ExamScoringSheet> {
                 ],
               ),
             ),
-          const SizedBox(height: AppSpacing.space16),
+          const SizedBox(height: AppSpacing.space8),
+          Text(
+            l10n.examPresetOfficialScoring(
+              points(ExamScoringField.correct),
+              points(ExamScoringField.incorrect),
+              points(ExamScoringField.unanswered),
+            ),
+            style: theme.typography.label.copyWith(
+              fontWeight: FontWeight.w400,
+              color: theme.colors.onSurfaceMuted,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.space20),
           AppButton(
             key: ExamScoringSheet.doneButtonKey,
             onPressed: () => Navigator.of(context).pop(),
-            child: Text(l10n.examPresetScoringDone),
+            child: Text(l10n.examPresetSheetDone),
           ),
         ],
       ),

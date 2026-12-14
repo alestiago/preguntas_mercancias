@@ -44,5 +44,7 @@ export 'src/practice/widgets/session_question_status_badge.dart'
 export 'src/premium/cubit/premium_cubit.dart'
     show PremiumOfferStatus, PremiumPurchaseStatus, PremiumState;
 export 'src/premium/view/premium_sheet_view.dart' show PremiumSheetView;
+export 'src/premium/view/premium_welcome_view.dart' show PremiumWelcomeView;
+export 'src/premium/widgets/premium_badge.dart' show PremiumBadge;
 export 'src/tips/study_tip.dart' show StudyTip, StudyTipKind;
 export 'src/tips/view/study_tip_view.dart' show StudyTipView;

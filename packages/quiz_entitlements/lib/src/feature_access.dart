@@ -52,8 +52,9 @@ final class FeatureAccess extends Equatable {
   FeatureDecision decide(Feature feature) {
     final rule = policy.ruleFor(feature, owned);
     final unlocks = policy.unlocksFor(feature, owned);
+    final grantedBy = policy.grantedBy(feature, owned);
     return switch (rule) {
-      UnlimitedFeatureRule() => const AllowedFeatureDecision(),
+      UnlimitedFeatureRule() => AllowedFeatureDecision(grantedBy: grantedBy),
       LockedFeatureRule() => DeniedFeatureDecision(
         FeatureDenialReason.locked,
         unlocks: unlocks,
@@ -67,11 +68,13 @@ final class FeatureAccess extends Equatable {
         maxUses,
         window,
         unlocks,
+        grantedBy,
       ),
       TrialPeriodFeatureRule(:final duration) => _decideTrial(
         feature,
         duration,
         unlocks,
+        grantedBy,
       ),
     };
   }
@@ -111,17 +114,20 @@ final class FeatureAccess extends Equatable {
     int maxUses,
     Duration? window,
     List<FeatureUnlock> unlocks,
+    Entitlement? grantedBy,
   ) {
     final remaining = maxUses - _countedUses(feature, window).length;
     if (remaining <= 0) {
       return DeniedFeatureDecision(
         FeatureDenialReason.usageLimitReached,
+        limit: maxUses,
         unlocks: unlocks,
       );
     }
     return AllowedFeatureDecision(
       remaining: remaining,
       limit: maxUses,
+      grantedBy: grantedBy,
       unlocks: unlocks,
     );
   }
@@ -130,10 +136,11 @@ final class FeatureAccess extends Equatable {
     Feature feature,
     Duration duration,
     List<FeatureUnlock> unlocks,
+    Entitlement? grantedBy,
   ) {
     final firstUse = _firstUse(feature);
     if (firstUse == null || at.isBefore(firstUse.add(duration))) {
-      return AllowedFeatureDecision(unlocks: unlocks);
+      return AllowedFeatureDecision(grantedBy: grantedBy, unlocks: unlocks);
     }
     return DeniedFeatureDecision(
       FeatureDenialReason.trialEnded,

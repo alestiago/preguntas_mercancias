@@ -22,11 +22,15 @@ sealed class FeatureDecision extends Equatable {
 
 /// The user may use the feature.
 final class AllowedFeatureDecision extends FeatureDecision {
-  const AllowedFeatureDecision({this.remaining, this.limit, super.unlocks})
-    : assert(
-        (remaining == null) == (limit == null),
-        'A counted feature has both remaining uses and a limit.',
-      );
+  const AllowedFeatureDecision({
+    this.remaining,
+    this.limit,
+    this.grantedBy,
+    super.unlocks,
+  }) : assert(
+         (remaining == null) == (limit == null),
+         'A counted feature has both remaining uses and a limit.',
+       );
 
   /// The uses left, counting this one, when the feature counts them. Shown as
   /// "Te quedan 2 de 3".
@@ -35,8 +39,14 @@ final class AllowedFeatureDecision extends FeatureDecision {
   /// The uses allowed in total, when the feature counts them.
   final int? limit;
 
+  /// The entitlement the user owns that allows it, where the free rule
+  /// wouldn't (`FeaturePolicy.grantedBy`). Screens keep marking the feature
+  /// as that entitlement's, and use it without offering it. Null when it is
+  /// free.
+  final Entitlement? grantedBy;
+
   @override
-  List<Object?> get props => [remaining, limit, unlocks];
+  List<Object?> get props => [remaining, limit, grantedBy, unlocks];
 }
 
 /// The user may see only the first [visibleCount] items.
@@ -51,16 +61,20 @@ final class PartialFeatureDecision extends FeatureDecision {
 
 /// The user may not use the feature now.
 final class DeniedFeatureDecision extends FeatureDecision {
-  const DeniedFeatureDecision(this.reason, {super.unlocks});
+  const DeniedFeatureDecision(this.reason, {this.limit, super.unlocks});
 
   final FeatureDenialReason reason;
+
+  /// The uses the rule allowed, all spent, when [reason] is
+  /// [FeatureDenialReason.usageLimitReached]. Shown as "Has hecho tus 3".
+  final int? limit;
 
   /// False when no entitlement would help, for example a feature an app turned
   /// off. Then hide the entry point instead of showing a paywall.
   bool get canUnlock => unlocks.isNotEmpty;
 
   @override
-  List<Object?> get props => [reason, unlocks];
+  List<Object?> get props => [reason, limit, unlocks];
 }
 
 /// Why a feature is denied.

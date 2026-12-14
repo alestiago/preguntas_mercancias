@@ -47,7 +47,8 @@ abstract interface class EntitlementRepository {
   Future<void> setOverride(Set<Entitlement>? entitlements);
 
   /// What the user bought, from the local copy first, then after each
-  /// purchase, restore or sync that changes it.
+  /// purchase, restore or sync that changes it. It keeps a purchase that has
+  /// ended (`Purchase.endsAt`) until the store stops reporting it.
   Stream<List<Purchase>> watchPurchases();
 
   /// What buying [entitlement] costs now, with the applied affiliate's
@@ -66,7 +67,8 @@ abstract interface class EntitlementRepository {
   Future<PurchaseOutcome> buy(PurchaseOffer offer);
 
   /// Asks the store what this account owns and replaces the local copy with
-  /// it. Returns the entitlements owned afterwards.
+  /// it. Returns the entitlements owned afterwards, without those of purchases
+  /// that have ended.
   ///
   /// Throws a [PurchaseStoreUnavailableException] when the store can't be
   /// reached; the local copy is then unchanged.

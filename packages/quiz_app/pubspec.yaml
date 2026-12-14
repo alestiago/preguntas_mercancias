@@ -61,6 +61,7 @@ dev_dependencies:
     path: ../flutter_test_kit
   quiz_app_test:
     path: ../quiz_app_test
+  shared_preferences: ^2.5.5
   url_launcher_platform_interface: ^2.3.2
 
 flutter:

@@ -90,6 +90,38 @@ void main() {
     );
   });
 
+  testWidgets('its outline fills its height on desktop too', (tester) async {
+    // Material makes fields smaller on desktop, where the outline would end
+    // above the bottom of the field, and a fill or ink behind it would show
+    // below. The hint stays in the middle of the outline.
+    await tester.pumpUiKit(
+      // A theme of its own: the Material theme is made once per theme, for
+      // the platform of the moment.
+      theme: UiKitThemeData(colors: testTheme.colors),
+      const Column(
+        children: [
+          AppTextField(hint: Text('Sin icono')),
+          AppTextField(hint: Text('Con icono'), leading: Icon(Icons.search)),
+          AppTextField.still(hint: Text('Quieto'), leading: Icon(Icons.search)),
+        ],
+      ),
+    );
+
+    for (final (hint, field) in [
+      ('Sin icono', find.byType(TextField).first),
+      ('Con icono', find.byType(TextField).last),
+      ('Quieto', find.byType(InputDecorator).last),
+    ]) {
+      final rect = tester.getRect(field);
+      expect(rect.height, 48, reason: hint);
+      expect(
+        tester.getCenter(find.text(hint)).dy,
+        moreOrLessEquals(rect.center.dy, epsilon: 0.5),
+        reason: hint,
+      );
+    }
+  }, variant: TargetPlatformVariant.desktop());
+
   testWidgets('shows an error below, with an outline of its color', (
     tester,
   ) async {

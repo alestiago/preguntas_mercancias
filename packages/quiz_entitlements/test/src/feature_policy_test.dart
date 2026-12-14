@@ -17,6 +17,20 @@ void main() {
       },
     );
 
+    test('lasts for ever unless it says how long', () {
+      expect(policy.durations, isEmpty);
+      expect(
+        policy,
+        isNot(
+          FeaturePolicy(
+            free: policy.free,
+            grants: policy.grants,
+            durations: const {Entitlement.premium: Duration(days: 365)},
+          ),
+        ),
+      );
+    });
+
     group('ruleFor', () {
       test('gives the free rule to a user who owns nothing', () {
         expect(
@@ -43,6 +57,39 @@ void main() {
         expect(
           FeaturePolicy.unrestricted.ruleFor(Feature.simulacro, {}),
           const UnlimitedFeatureRule(),
+        );
+      });
+    });
+
+    group('grantedBy', () {
+      test('is the owned entitlement whose rule applies', () {
+        expect(
+          policy.grantedBy(Feature.simulacro, {Entitlement.premium}),
+          Entitlement.premium,
+        );
+      });
+
+      test('is null for a user who owns nothing', () {
+        expect(policy.grantedBy(Feature.simulacro, const {}), isNull);
+      });
+
+      test('is null when the grant is the free rule', () {
+        const sameAsFree = FeaturePolicy(
+          grants: {
+            Entitlement.premium: {Feature.officialExam: UnlimitedFeatureRule()},
+          },
+        );
+
+        expect(
+          sameAsFree.grantedBy(Feature.officialExam, {Entitlement.premium}),
+          isNull,
+        );
+      });
+
+      test('is null when no owned entitlement grants the feature', () {
+        expect(
+          policy.grantedBy(Feature.officialExam, {Entitlement.premium}),
+          isNull,
         );
       });
     });

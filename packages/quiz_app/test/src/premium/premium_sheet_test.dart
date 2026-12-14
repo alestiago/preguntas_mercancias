@@ -2,6 +2,7 @@ import 'package:entitlement_repository/entitlement_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test_kit/flutter_test_kit.dart';
 import 'package:quiz_app/src/premium/premium_sheet.dart';
 import 'package:quiz_app/testing.dart';
 import 'package:quiz_app_test/quiz_app_test.dart';
@@ -13,6 +14,7 @@ const _threeOfficialExams = FeaturePolicy(
   grants: {
     Entitlement.premium: {Feature.officialExam: UnlimitedFeatureRule()},
   },
+  durations: {Entitlement.premium: Duration(days: 365)},
 );
 
 void main() {
@@ -53,19 +55,45 @@ void main() {
 
   Finder buyButton() => find.byKey(PremiumSheetView.buyButtonKey);
 
-  testWidgets('says the free ones are spent, what Premium gives, its price', (
+  testWidgets('says what Premium gives, what it costs and until when', (
     tester,
   ) async {
     await open(tester);
 
-    expect(find.text('Has hecho tus 3 exámenes oficiales gratis'), findsOne);
+    expect(find.text('1 AÑO'), findsOne);
+    expect(find.text('Aprende sin límites'), findsOne);
     expect(
-      find.text('Con Premium no tienes límites, hasta el día del examen.'),
+      find.text(
+        'Un año entero para preparar el examen, con todo desbloqueado.',
+      ),
       findsOne,
     );
     expect(find.text('Exámenes oficiales ilimitados'), findsOne);
-    expect(find.text('Desbloquear por 9,99 €'), findsOne);
-    expect(find.text('Pago único, sin suscripción.'), findsOne);
+    expect(find.text('Pagas hoy'), findsOne);
+    expect(find.text('9,99 €'), findsOne);
+    // A year after the moment the fake answers for, 3 Dec 2026.
+    expect(find.text('Premium hasta'), findsOne);
+    expect(find.text('3 dic 2027'), findsOne);
+    expect(find.text('Ninguna'), findsOne);
+    expect(find.text('Desbloquear un año por 9,99 €'), findsOne);
+    expect(
+      find.text('Un solo pago, nada que renovar, nada que cancelar.'),
+      findsOne,
+    );
+  });
+
+  testWidgets('has no end date when Premium never ends', (tester) async {
+    entitlements = FakeEntitlementRepository.closedAfterTest(
+      policy: FeaturePolicy(
+        free: _threeOfficialExams.free,
+        grants: _threeOfficialExams.grants,
+      ),
+      uses: {Feature.officialExam: List.filled(3, DateTime(2026, 12, 1))},
+    );
+    await open(tester);
+
+    expect(find.text('Pagas hoy'), findsOne);
+    expect(find.text('Premium hasta'), findsNothing);
   });
 
   testWidgets('buying closes it, unlocked', (tester) async {
@@ -79,11 +107,10 @@ void main() {
     expect(result(), isTrue);
   });
 
-  testWidgets('"Ahora no" closes it, still locked', (tester) async {
+  testWidgets('tapping outside closes it, still locked', (tester) async {
     final result = await open(tester);
 
-    await tester.tap(find.byKey(PremiumSheetView.notNowButtonKey));
-    await tester.pumpAndSettle();
+    await tester.tapOutsideModal();
 
     expect(find.byType(PremiumSheetView), findsNothing);
     expect(result(), isFalse);
@@ -132,6 +159,6 @@ void main() {
     await tester.tap(find.text('Reintentar'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Desbloquear por 9,99 €'), findsOne);
+    expect(find.text('Desbloquear un año por 9,99 €'), findsOne);
   });
 }

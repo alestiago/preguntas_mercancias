@@ -137,15 +137,19 @@ final class QuizAppRobot {
       await tester.enterText(field, name);
     }
     if (questionCount != null) {
-      final field = find.byKey(ExamPresetEditorPage.questionCountFieldKey);
-      await _showAboveInEditor(field);
-      await tester.enterText(field, '$questionCount');
+      await _tapInEditor(ExamPresetEditorPage.questionCountRowKey);
+      await tester.enterText(
+        find.byKey(ExamPresetEditorPage.questionCountFieldKey),
+        '$questionCount',
+      );
+      await _tapKey(ExamPresetEditorPage.sheetDoneButtonKey);
     }
     if (immediateFeedback != null) {
-      await _setEditorSwitch(
-        ExamPresetEditorPage.feedbackSwitchKey,
-        immediateFeedback,
+      await _tapInEditor(ExamPresetEditorPage.feedbackRowKey);
+      await _tapKey(
+        ExamPresetEditorPage.feedbackOptionKey(immediate: immediateFeedback),
       );
+      await _tapKey(ExamPresetEditorPage.sheetDoneButtonKey);
     }
     if (termDefinitions != null) {
       await _setEditorSwitch(
@@ -171,20 +175,24 @@ final class QuizAppRobot {
     }
   }
 
-  /// In the open preset editor, chooses which questions come out, by the
-  /// label of its segment, such as "Fallos".
-  Future<void> choosePresetDraw(String label) => _tapInEditor(
-    find.descendant(
-      of: find.byKey(ExamPresetEditorPage.drawControlKey),
-      matching: find.text(label),
-    ),
-  );
+  /// In the open preset editor, opens the sheet with the number of
+  /// questions.
+  Future<void> openPresetQuestionCount() =>
+      _tapInEditor(ExamPresetEditorPage.questionCountRowKey);
 
-  /// In the open preset editor, opens the points sheet from the box of
-  /// [field] and taps its stepper [taps] times: up when positive, down when
-  /// negative. Then closes it.
+  /// In the open preset editor, chooses which questions come out in their
+  /// sheet, then closes it.
+  Future<void> choosePresetDraw(ExamDraw draw) async {
+    await _tapInEditor(ExamPresetEditorPage.drawRowKey);
+    await _tapKey(ExamPresetEditorPage.drawOptionKey(draw));
+    await _tapKey(ExamPresetEditorPage.sheetDoneButtonKey);
+  }
+
+  /// In the open preset editor, opens the points sheet and taps the stepper
+  /// of [field] [taps] times: up when positive, down when negative. Then
+  /// closes it.
   Future<void> changePresetPoints(ExamScoringField field, int taps) async {
-    await _tapInEditor(ExamPresetEditorPage.pointsKey(field));
+    await _tapInEditor(ExamPresetEditorPage.scoringRowKey);
     final row = find.byKey(ExamScoringSheet.rowKey(field));
     final button = find.descendant(
       of: row,

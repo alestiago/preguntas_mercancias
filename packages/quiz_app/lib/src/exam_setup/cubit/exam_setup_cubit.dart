@@ -19,7 +19,8 @@ import '../exam_option.dart';
 ///
 /// Starting the official exam is `Feature.officialExam`: the app's policy
 /// may limit it (ADR 0012). The choices show what is left, and [claimStart]
-/// spends a use.
+/// spends a use. A locked option can still be chosen: the screen then offers
+/// what unlocks it instead of starting it.
 final class ExamSetupCubit extends Cubit<AsyncState<ExamChoices>>
     with StreamWatching {
   ExamSetupCubit({
@@ -87,7 +88,8 @@ final class ExamSetupCubit extends Cubit<AsyncState<ExamChoices>>
     return decision is AllowedFeatureDecision;
   }
 
-  /// Chooses the option [id]. An option that can't start is ignored.
+  /// Chooses the option [id]. An option without enough questions is ignored;
+  /// a locked one is chosen, so the screen can offer what unlocks it.
   void select(String id) {
     _chosenId = id;
     if (state.valueOrNull case final current?) {
@@ -167,18 +169,24 @@ final class ExamSetupCubit extends Cubit<AsyncState<ExamChoices>>
       if (matchCount case final count?)
         AllMatchesOption(officialExam: officialExam, matchCount: count),
     ];
-    final available = {
+    final selectable = {
+      for (final option in options)
+        if (option.isAvailable) option.id,
+    };
+    final startable = {
       for (final option in options)
         if (option.canStart) option.id,
     };
-    // The user's choice, then the last one started, then the first that
-    // fits. From a search, all matches is the natural default.
-    final selectedId = [
-      _chosenId,
-      if (matchCount == null) lastUsedId,
-      if (matchCount != null) AllMatchesOption.optionId,
-      ...available,
-    ].firstWhere((id) => available.contains(id), orElse: () => null);
+    // The user's choice, even a locked one, then the last one started, then
+    // the first that fits. A default is never locked: the screen opens ready
+    // to start. From a search, all matches is the natural default.
+    final selectedId = selectable.contains(_chosenId)
+        ? _chosenId
+        : [
+            if (matchCount == null) lastUsedId,
+            if (matchCount != null) AllMatchesOption.optionId,
+            ...startable,
+          ].firstWhere((id) => startable.contains(id), orElse: () => null);
 
     return ExamChoices(
       options: options,

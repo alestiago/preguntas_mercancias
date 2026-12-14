@@ -149,11 +149,22 @@ void main() {
     await tester.pumpAndSettle();
   });
 
-  testWidgets('a simulacro without answers is not saved', (tester) async {
+  testWidgets('pauses a simulacro without answers', (tester) async {
     final robot = await pumpApp(tester);
     await robot.openExam();
 
-    await robot.requestExit();
+    await robot.pauseSimulacro();
+
+    expect(find.text('Tu progreso'), findsOneWidget);
+    expect(progressStore.examAttempt!.answeredCount, 0);
+    expect(find.text('Simulacro sin terminar'), findsOneWidget);
+  });
+
+  testWidgets('discards a simulacro without answers', (tester) async {
+    final robot = await pumpApp(tester);
+    await robot.openExam();
+
+    await robot.discardSimulacroOnExit();
 
     expect(find.text('Tu progreso'), findsOneWidget);
     expect(progressStore.examAttempt, isNull);

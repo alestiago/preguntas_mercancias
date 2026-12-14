@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test_kit/flutter_test_kit.dart';
 import 'package:ui_kit/ui_kit.dart';
 import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_entitlements/quiz_entitlements.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
+import 'package:quiz_app/src/premium/widgets/premium_badge.dart';
+import 'package:quiz_app/src/premium/widgets/premium_icon.dart';
 import 'package:quiz_app_test/quiz_app_test.dart';
 import 'package:quiz_app/testing.dart';
 
@@ -102,17 +105,50 @@ void main() {
       uses: {Feature.officialExam: List.filled(used, DateTime(2026, 12, 1))},
     );
 
-    testWidgets('says how many are left, and starting one spends it', (
-      tester,
-    ) async {
+    Finder freeUses() => find.byKey(ExamSetupPage.freeUsesKey);
+
+    Finder inFreeUses(Finder matching) =>
+        find.descendant(of: freeUses(), matching: matching);
+
+    Finder startButton() => find.byKey(ExamSetupPage.startButtonKey);
+
+    testWidgets('says how many are left above the start button, and starting '
+        'one spends it', (tester) async {
       entitlements = limited(used: 2);
       final robot = await pumpApp(tester);
 
       await robot.openSimulacroSetup();
 
+      expect(isSelected(tester, 'simulacro'), isTrue);
+      // Marked with the Premium badge, without words.
       expect(
-        find.text('30 preguntas · corrección al final\nTe queda 1 de 3 gratis'),
-        findsOneWidget,
+        find.descendant(
+          of: option('simulacro'),
+          matching: find.byTooltip('Premium'),
+        ),
+        findsOne,
+      );
+      expect(
+        find.descendant(
+          of: option('simulacro'),
+          matching: find.text('Premium'),
+        ),
+        findsNothing,
+      );
+      expect(
+        inFreeUses(
+          find.text(
+            'Te queda 1 de 3 simulacros gratis de Examen oficial',
+            findRichText: true,
+          ),
+        ),
+        findsOne,
+      );
+      // A tick for each one done.
+      expect(inFreeUses(find.byIcon(Icons.check)), findsNWidgets(2));
+      expect(
+        find.descendant(of: startButton(), matching: find.byType(PremiumIcon)),
+        findsNothing,
       );
 
       await robot.startSimulacro();
@@ -121,7 +157,7 @@ void main() {
       expect(entitlements.uses[Feature.officialExam], hasLength(3));
     });
 
-    testWidgets('locks it once all are used, and a preset still starts', (
+    testWidgets('once all are used, a preset is chosen and starts', (
       tester,
     ) async {
       entitlements = limited(used: 3);
@@ -129,14 +165,9 @@ void main() {
 
       await robot.openSimulacroSetup();
 
-      expect(
-        find.text(
-          '30 preguntas · corrección al final\n'
-          'Ya has hecho tus exámenes oficiales gratis. Disponible con Premium.',
-        ),
-        findsOneWidget,
-      );
       expect(isSelected(tester, 'quick'), isTrue);
+      // A preset the app doesn't limit has no line.
+      expect(freeUses(), findsNothing);
 
       await robot.startSimulacro();
 
@@ -144,7 +175,9 @@ void main() {
       expect(entitlements.usedFeatures, isEmpty);
     });
 
-    testWidgets('tapping it once all are used offers Premium', (tester) async {
+    testWidgets('choosing it once all are used asks for Premium to start', (
+      tester,
+    ) async {
       entitlements = limited(used: 3);
       final robot = await pumpApp(tester);
       await robot.openSimulacroSetup();
@@ -152,21 +185,49 @@ void main() {
       await tester.tap(option('simulacro'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Has hecho tus 3 exámenes oficiales gratis'), findsOne);
-      expect(isSelected(tester, 'quick'), isTrue);
+      expect(isSelected(tester, 'simulacro'), isTrue);
+      expect(
+        inFreeUses(
+          find.text(
+            'Has hecho tus 3 simulacros gratis de Examen oficial',
+            findRichText: true,
+          ),
+        ),
+        findsOne,
+      );
+      expect(inFreeUses(find.byIcon(Icons.check)), findsNWidgets(3));
+      expect(
+        find.descendant(of: startButton(), matching: find.byType(PremiumIcon)),
+        findsOne,
+      );
 
-      await tester.tap(find.byKey(PremiumSheetView.notNowButtonKey));
+      // Without the word on screen, screen readers still say it.
+      final semantics = tester.ensureSemantics();
+      expect(tester.getSemantics(startButton()).label, contains('Premium'));
+      expect(tester.getSemantics(startButton()).label, contains('Empezar'));
+      semantics.dispose();
+
+      await tester.tap(startButton());
       await tester.pumpAndSettle();
+
+      expect(find.text('Aprende sin límites'), findsOne);
+
+      await tester.tapOutsideModal();
 
       expect(find.byType(PremiumSheetView), findsNothing);
-      expect(isSelected(tester, 'quick'), isTrue);
+      expect(isSelected(tester, 'simulacro'), isTrue);
+      expect(entitlements.usedFeatures, isEmpty);
     });
 
-    testWidgets('buying Premium unlocks it and selects it', (tester) async {
+    testWidgets('buying Premium unlocks it, still marked, ready to start', (
+      tester,
+    ) async {
       entitlements = limited(used: 3);
       final robot = await pumpApp(tester);
       await robot.openSimulacroSetup();
       await tester.tap(option('simulacro'));
+      await tester.pumpAndSettle();
+      await tester.tap(startButton());
       await tester.pumpAndSettle();
 
       await tester.tap(find.byKey(PremiumSheetView.buyButtonKey));
@@ -174,10 +235,46 @@ void main() {
 
       expect(find.byType(PremiumSheetView), findsNothing);
       expect(isSelected(tester, 'simulacro'), isTrue);
-      expect(find.text('30 preguntas · corrección al final'), findsOneWidget);
+      expect(freeUses(), findsNothing);
+      // Bought, it keeps Premium's mark, and starts without the sheet.
+      expect(
+        find.descendant(of: startButton(), matching: find.byType(PremiumIcon)),
+        findsOne,
+      );
 
       await robot.startSimulacro();
 
+      expect(find.byType(PremiumSheetView), findsNothing);
+      expect(find.text('Pregunta 1 de 30'), findsOneWidget);
+    });
+
+    testWidgets('a user with Premium sees its mark and starts at once', (
+      tester,
+    ) async {
+      entitlements = limited(used: 3);
+      await entitlements.setOverride({Entitlement.premium});
+      final robot = await pumpApp(tester);
+      await robot.openSimulacroSetup();
+
+      expect(
+        find.descendant(
+          of: option('simulacro'),
+          matching: find.byType(PremiumBadge),
+        ),
+        findsOne,
+      );
+      expect(freeUses(), findsNothing);
+
+      await tester.tap(option('simulacro'));
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(of: startButton(), matching: find.byType(PremiumIcon)),
+        findsOne,
+      );
+
+      await robot.startSimulacro();
+
+      expect(find.byType(PremiumSheetView), findsNothing);
       expect(find.text('Pregunta 1 de 30'), findsOneWidget);
     });
   });

@@ -3,6 +3,7 @@ import '../glossary/cubit/glossary_terms_cubit.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart' as intl;
 import 'package:entitlement_repository/entitlement_repository.dart';
 import 'package:quiz_entitlements/quiz_entitlements.dart';
 import 'package:exam_repository/exam_repository.dart';
@@ -18,9 +19,11 @@ import '../feature_limits/feature_limits_page.dart';
 import '../glossary/glossary_page.dart';
 import '../navigation/app_navigator.dart';
 import '../onboarding/onboarding_page.dart';
+import '../premium/widgets/premium_badge.dart';
 import '../shared/state/action_cubit.dart';
 import 'bloc/settings_bloc.dart';
 import 'cubit/entitlement_override_cubit.dart';
+import 'cubit/premium_status_cubit.dart';
 import 'cubit/progress_reset_cubit.dart';
 import 'question_credits_page.dart';
 import '../navigation/app_page.dart';
@@ -28,6 +31,10 @@ import '../navigation/app_page.dart';
 const appVersion = '1.0.0+1';
 
 class SettingsPage extends StatelessWidget implements AppPage {
+  /// Finds what Ajustes says about the user's Premium in tests.
+  @visibleForTesting
+  static const premiumStatusKey = ValueKey('premium-status');
+
   /// Finds the answer-shuffle switch in tests.
   @visibleForTesting
   static const shuffleAnswersSwitchKey = ValueKey('shuffle-answers-switch');
@@ -77,6 +84,11 @@ class SettingsPage extends StatelessWidget implements AppPage {
     return MultiBlocProvider(
       providers: [
         BlocProvider(
+          create: (context) => PremiumStatusCubit(
+            entitlementRepository: context.read<EntitlementRepository>(),
+          ),
+        ),
+        BlocProvider(
           create: (context) => ProgressResetCubit(
             studyProgressRepository: context.read<StudyProgressRepository>(),
             examRepository: context.read<ExamRepository>(),
@@ -124,6 +136,7 @@ class _SettingsView extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.only(bottom: 24),
             children: [
+              const _PremiumSection(),
               const _StudySection(),
               const _GlossarySection(),
               const _SimulacroSection(),
@@ -157,6 +170,50 @@ class _ProgressResetFailedListener
          listenWhen: (_, status) => status == ActionStatus.failure,
          listener: (context, _) => onFailed(context),
        );
+}
+
+/// How long is left of the user's Premium, or when it ended. Only for users
+/// who bought it.
+class _PremiumSection extends StatelessWidget {
+  const _PremiumSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final status = context.watch<PremiumStatusCubit>().state;
+    String format(DateTime date) =>
+        intl.DateFormat.yMMMd(l10n.localeName).format(date.toLocal());
+
+    final (title, subtitle) = switch (status) {
+      NoPremium() => (null, null),
+      ActivePremium(:final endsAt?, :final daysLeft?) => (
+        l10n.premiumStatusDaysLeft(daysLeft),
+        l10n.premiumStatusEndsOn(format(endsAt)),
+      ),
+      ActivePremium() => (l10n.premiumStatusActive, l10n.premiumStatusNoEnd),
+      EndedPremium(:final endedAt) => (
+        l10n.premiumStatusEnded,
+        l10n.premiumStatusEndedOn(format(endedAt)),
+      ),
+    };
+    if (title == null || subtitle == null) {
+      return const SizedBox.shrink();
+    }
+
+    return _SettingsSection(
+      key: const ValueKey('premium-section'),
+      title: Text(l10n.entitlementPremium),
+      children: [
+        AppListRow(
+          key: SettingsPage.premiumStatusKey,
+          leading: const PremiumBadge(size: 28),
+          title: Text(title),
+          subtitle: Text(subtitle),
+          showsChevron: false,
+        ),
+      ],
+    );
+  }
 }
 
 class _StudySection extends StatelessWidget {

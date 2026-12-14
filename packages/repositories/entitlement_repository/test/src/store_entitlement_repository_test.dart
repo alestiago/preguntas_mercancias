@@ -154,6 +154,7 @@ void main() {
           await repository.use(Feature.officialExam),
           const DeniedFeatureDecision(
             FeatureDenialReason.usageLimitReached,
+            limit: 3,
             unlocks: premiumUnlock,
           ),
         );
@@ -200,7 +201,7 @@ void main() {
 
         expect(
           await repository.use(Feature.officialExam),
-          const AllowedFeatureDecision(),
+          const AllowedFeatureDecision(grantedBy: Entitlement.premium),
         );
         expect(storage.featureUses, isEmpty);
       });
@@ -575,6 +576,65 @@ void main() {
         final repository = createRepository(withClient: false);
 
         expect(await repository.restore(), {Entitlement.premium});
+      });
+    });
+
+    group('how long a purchase lasts', () {
+      const aYear = Duration(days: 365);
+      const premiumForAYear = FeaturePolicy(
+        durations: {Entitlement.premium: aYear},
+      );
+
+      test(
+        "ends after the policy's time, counted from the day it was paid",
+        () async {
+          client.ownedTransactions = [unfinishedPremium];
+          final repository = createRepository(policy: premiumForAYear);
+          await pumpEventQueue();
+
+          final saved = storage.purchases.single;
+          expect(saved.endsAt, paidAt.add(aYear));
+          expect(await repository.watchPurchases().first, [saved]);
+          expect(await ownedBy(repository), {Entitlement.premium});
+        },
+      );
+
+      test('never ends when the policy says no time', () async {
+        client.ownedTransactions = [unfinishedPremium];
+        createRepository();
+        await pumpEventQueue();
+
+        expect(storage.purchases.single.endsAt, isNull);
+      });
+
+      test('gives nothing once it ended, and stays to show when', () async {
+        final ended = Purchase(
+          entitlement: Entitlement.premium,
+          store: PurchaseStore.playStore,
+          purchasedAt: now.subtract(aYear),
+          endsAt: now,
+        );
+        storage.purchases = [ended];
+        client.ownedGate = Completer();
+        final repository = createRepository(policy: premiumForAYear);
+
+        expect(await ownedBy(repository), isEmpty);
+        expect(await repository.watchPurchases().first, [ended]);
+      });
+
+      test('restore leaves out a purchase that ended', () async {
+        final repository = createRepository(policy: premiumForAYear);
+        await pumpEventQueue();
+        client.ownedTransactions = [
+          StoreTransaction(
+            productId: 'premium',
+            status: StoreTransactionStatus.purchased,
+            purchasedAt: now.subtract(const Duration(days: 400)),
+          ),
+        ];
+
+        expect(await repository.restore(), isEmpty);
+        expect(storage.purchases.single.endsAt, isNotNull);
       });
     });
 

@@ -39,6 +39,25 @@ void main() {
       expect(await storage.loadPurchases(), [purchase]);
     });
 
+    test('keeps when a purchase ends', () async {
+      final ending = Purchase(
+        entitlement: Entitlement.premium,
+        store: PurchaseStore.appStore,
+        purchasedAt: DateTime.utc(2026, 12, 12, 17, 42),
+        endsAt: DateTime.utc(2027, 12, 12, 17, 42),
+      );
+      await storage.savePurchases([ending]);
+
+      expect(await storage.loadPurchases(), [ending]);
+      final saved = jsonDecode(
+        (await SharedPreferences.getInstance()).getString('app.purchases')!,
+      );
+      expect(
+        (saved as List).single,
+        containsPair('ends_at', '2027-12-12T17:42:00.000Z'),
+      );
+    });
+
     test('keeps a purchase without a date or order', () async {
       const bare = Purchase(
         entitlement: Entitlement.premium,

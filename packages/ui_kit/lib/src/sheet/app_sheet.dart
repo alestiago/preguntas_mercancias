@@ -37,6 +37,10 @@ class AppSheet extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: style.backgroundColor,
+        border: switch (style.side) {
+          final side? => Border.fromBorderSide(side),
+          null => null,
+        },
         borderRadius: BorderRadius.vertical(top: style.radius!),
       ),
       child: SafeArea(
@@ -72,6 +76,7 @@ class AppSheetStyle {
   const AppSheetStyle({
     this.backgroundColor,
     this.handleColor,
+    this.side,
     this.radius,
     this.padding,
   });
@@ -99,6 +104,9 @@ class AppSheetStyle {
   final Color? backgroundColor;
   final Color? handleColor;
 
+  /// The outline, which follows the rounded top. Null for none.
+  final BorderSide? side;
+
   /// The radius of the top corners.
   final Radius? radius;
   final EdgeInsetsGeometry? padding;
@@ -107,6 +115,7 @@ class AppSheetStyle {
     return AppSheetStyle(
       backgroundColor: other?.backgroundColor ?? backgroundColor,
       handleColor: other?.handleColor ?? handleColor,
+      side: other?.side ?? side,
       radius: other?.radius ?? radius,
       padding: other?.padding ?? padding,
     );

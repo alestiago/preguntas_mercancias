@@ -386,9 +386,10 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
   /// Saves the simulacro in progress as it is now, to continue it later: when
   /// the user pauses it or the app goes to the background (ADR 0009).
   ///
-  /// Does nothing outside a simulacro, before its first answer, once it
-  /// finished or after it was discarded. A failure is reported, not thrown:
-  /// the attempt saved with the last answer remains.
+  /// Saves a simulacro without answers too, since leaving one offers to pause
+  /// it. Does nothing outside a simulacro, once it finished or after it was
+  /// discarded. A failure is reported, not thrown: the attempt saved with the
+  /// last answer remains.
   Future<void> saveExamAttempt() async {
     final currentState = state;
     if (currentState is! PracticeLoaded || currentState.summary != null) {
@@ -421,16 +422,14 @@ class PracticeBloc extends Bloc<PracticeEvent, PracticeState> {
   }
 
   /// The simulacro of [state] as an attempt to save, or null when there is
-  /// nothing to save: outside a simulacro, without answers, or once
-  /// discarded.
+  /// nothing to save: outside a simulacro, or once discarded.
   ExamAttemptRecord? _examAttemptOf(PracticeLoaded state) {
     final exam = configuration.exam;
     final id = examSessionId;
     if (exam == null ||
         id == null ||
         _examAttemptDiscarded ||
-        state.questions.isEmpty ||
-        !state.answers.hasSelections) {
+        state.questions.isEmpty) {
       return null;
     }
     final presentations =

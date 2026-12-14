@@ -32,11 +32,44 @@ void main() {
       );
     });
 
+    test('an action the user bought says what allows it', () {
+      expect(
+        FeatureAvailability.of(
+          const AllowedFeatureDecision(grantedBy: Entitlement.premium),
+          feature: Feature.customPreset,
+        ),
+        const FeatureAvailable(grantedBy: Entitlement.premium),
+      );
+    });
+
+    test(
+      'marks as paid what is locked, counted or bought, not what is free',
+      () {
+        expect(const FeatureAvailable().isPaidFeature, isFalse);
+        expect(
+          const FeatureAvailable(remaining: 2, limit: 3).isPaidFeature,
+          isTrue,
+        );
+        expect(
+          const FeatureAvailable(grantedBy: Entitlement.premium).isPaidFeature,
+          isTrue,
+        );
+        expect(
+          const FeatureLocked(
+            feature: Feature.customPreset,
+            offer: Entitlement.premium,
+          ).isPaidFeature,
+          isTrue,
+        );
+      },
+    );
+
     test('a denied action that can be unlocked offers it', () {
       expect(
         FeatureAvailability.of(
           const DeniedFeatureDecision(
             FeatureDenialReason.usageLimitReached,
+            limit: 3,
             unlocks: premiumUnlock,
           ),
           feature: Feature.officialExam,
@@ -44,6 +77,7 @@ void main() {
         const FeatureLocked(
           feature: Feature.officialExam,
           offer: Entitlement.premium,
+          spentLimit: 3,
         ),
       );
     });

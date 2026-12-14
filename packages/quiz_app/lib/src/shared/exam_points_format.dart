@@ -18,6 +18,13 @@ abstract final class ExamPointsFormat {
     return points > 0 ? '+$digits' : digits;
   }
 
+  /// Like [signed], but zero has a sign too, "+0", so that a list of points
+  /// reads alike, as the preset editor writes them.
+  static String alwaysSigned(AppLocalizations l10n, double points) {
+    final digits = _digits(l10n, points);
+    return points < 0 ? '−$digits' : '+$digits';
+  }
+
   static String _digits(AppLocalizations l10n, double points) {
     return intl.NumberFormat('#,##0.##', l10n.localeName).format(points.abs());
   }
