@@ -50,7 +50,7 @@ void main() {
       tester,
       const FeatureLocked(
         feature: Feature.officialExam,
-        offer: Entitlement.premium,
+        entitlement: Entitlement.premium,
         spentLimit: 3,
       ),
     );
@@ -82,7 +82,7 @@ void main() {
       ExamFreeUsesLine.counts(
         const FeatureLocked(
           feature: Feature.officialExam,
-          offer: Entitlement.premium,
+          entitlement: Entitlement.premium,
         ),
       ),
       isFalse,

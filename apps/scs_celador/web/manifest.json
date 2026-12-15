@@ -1,0 +1,35 @@
+{
+    "name": "Preguntas SCS Celador",
+    "short_name": "SCS Celador",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#FFFAF7",
+    "theme_color": "#642E59",
+    "description": "Aplicación no oficial para preparar las oposiciones de Celador/a del Servicio Canario de la Salud.",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ],
+    "lang": "es"
+}

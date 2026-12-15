@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-12
+updated: 2026-12-15
 issue: none yet
 ---
 
@@ -16,10 +16,9 @@ teacher) a purchase came from, optionally with a discount.
 `FeatureAccess`, `FeatureDecision`), and `entitlement_repository` (formerly
 `purchase_repository`) keeps what the user bought and used, under each app's
 policy ([ADR 0012](../docs/decisions/0012-entitlement-repository.md)). Every
-app has one, with no store client yet. This plan connects the store.
-
-`Entitlement.premium` is described as a one-time purchase. This plan assumes
-that (a non-consumable product), unless §7 Q1 decides otherwise.
+app has one. Mercancías supplies its store through `createPmPurchaseClient`.
+Debug builds use a demo client until store setup is complete. Premium grants
+365 days, paid once with no renewal (§7 Q1).
 
 ## 2. Goals and non-goals
 
@@ -46,9 +45,9 @@ package that implements the repository's interface.
 
 | Package | Role |
 | --- | --- |
-| `packages/repositories/entitlement_repository` (no Flutter imports) | **Implemented (2026-12-12).** `EntitlementRepository`: `watchAccess()`, `use(feature)`, `watchOverride()`, `setOverride(entitlements)` (ADR 0012), `watchPurchases()`, `offerFor(entitlement)`, `buy(offer)`, `restore()`, `applyAffiliateCode(code)`, `watchAffiliate()`, `removeAffiliateCode()`. `StoreEntitlementRepository` implements it over a `PurchaseClient` (the store) and a `EntitlementStorage` (the local copy, `SharedPreferencesEntitlementStorage`). |
+| `packages/repositories/entitlement_repository` (no Flutter imports) | **Implemented (2026-12-12).** `EntitlementRepository`: `watchAccess()`, `refreshAccess()`, `use(feature)`, `watchOverride()`, `setOverride(entitlements)` (ADR 0012), `watchPurchases()`, `offerFor(entitlement)`, `buy(offer)`, `restore()`, `applyAffiliateCode(code)`, `watchAffiliate()`, `removeAffiliateCode()`. `StoreEntitlementRepository` implements it over a `PurchaseClient` (the store) and a `EntitlementStorage` (the local copy, `SharedPreferencesEntitlementStorage`). |
 | `packages/in_app_purchase_client` | **Done (2026-12-12).** `InAppPurchaseClient` implements `PurchaseClient` for the App Store and the Play Store with `in_app_purchase`, and checks each purchase on the device. The only package that depends on a store SDK. |
-| `quiz_app` `lib/src/app/` | Creates the repository with the app's `featurePolicy` (done), and the client for the platform (left). Features keep asking the repository's access only (ADR 0007, ADR 0011, ADR 0012). |
+| `quiz_app` `lib/src/app/` | Creates the repository with the app's `featurePolicy` and the client supplied by the app. Refreshes access on resume. Features keep asking the repository's access only (ADR 0007, ADR 0011, ADR 0012). |
 | `packages/quiz_app_test` | `FakeEntitlementRepository` (done) for tests and Widgetbook. |
 
 **Provider: the stores' own plugin, `in_app_purchase` (decided 2026-12-12,
@@ -61,11 +60,13 @@ no feature changes.
 
 **Local copy.** The owned entitlements are saved after every purchase,
 restore and start-up sync, keyed by `Entitlement.id` (stored user data: never
-renamed). If it goes in Drift, it needs a forward migration and a migration
-test (ADR 0004). `shared_preferences` through `settings_repository` is the
-lighter option.
+renamed). `SharedPreferencesEntitlementStorage` keeps purchase dates,
+deadlines, order numbers and optional transaction IDs. The app can read
+copies written before the transaction ID was added.
 
 ## 4. Restoring purchases
+
+The repository implements `restore()`. The buttons below are planned.
 
 | Platform | Behavior |
 | --- | --- |
@@ -78,7 +79,7 @@ lighter option.
 Two separate things: knowing where a purchase came from (attribution), and
 making it cheaper (discount).
 
-**Attribution (the same everywhere).** The user enters a code, or opens a link
+**Planned attribution (C04).** The user enters a code, or opens a link
 such as `?ref=autoescuela-pepe`. The app saves it (`EntitlementRepository`) and
 sends it with each purchase as a property to PostHog. Reports per affiliate,
 and commissions if any, come from PostHog. No store involved.
@@ -115,7 +116,7 @@ reject it (App Review Guideline 3.1.1). Use each store's mechanism instead.
 | ID | Item |
 | --- | --- |
 | C00 | Done: the `EntitlementRepository` contract and its models, with no implementation, and `FakeEntitlementRepository` in `quiz_app_test`. |
-| C01 | Provider chosen (§7 Q6), and done (2026-12-12): `PurchaseClient` and `StoreEntitlementRepository` with its local copy. The apps create it in `quiz_app`'s `app/`, with the developer option "Probar como" in Ajustes, and mercancías limits the official exam (ADR 0012). The paywall is `PremiumSheet` (design B1), opened by tapping the locked official exam. Left: pass the store client. Until then nothing is for sale (the sheet says Premium can't be bought here), so the official exam limit must not reach users. |
+| C01 | Repository and client selection implemented. Mercancías uses the demo in debug, StoreKit on iOS and no Android store until the Play key is configured. Complete setup before releasing the limits. |
 | C02 | Done (2026-12-12): `in_app_purchase_client` for iOS and Android, with restore. Left: the store setup (Appendix A), and a test on each store. |
 | C03 | Web: choose a way to sell there (§A.5), decide how the user is identified (§7 Q2), implement it. |
 | C04 | Affiliate attribution: code entry and `?ref=` link, and the purchase event with the affiliate in PostHog. |
@@ -179,7 +180,7 @@ Versions checked 2026-12-12:
   one-time product that ends, so it is a non-renewing subscription on the
   App Store and a subscription with a prepaid plan on Google Play. The app
   ends it a year after the day it was paid; the stores don't say
-  (`in_app_purchase_client` README). The client maps it to
+  (`in_app_purchase_client` README). The repository maps it to
   `Entitlement.premium`. Product IDs
   are stored user data: never renamed, and Apple never lets a deleted ID be
   used again.
@@ -277,7 +278,7 @@ turned out to do:
 | Question | Answer |
 | --- | --- |
 | Restore | Not the plugin's `restorePurchases()`, which reports through the stream with no "done" event. On iOS, StoreKit 2's `Transaction.currentEntitlements`; on Android, `queryPastPurchases()`. Both return a list directly. |
-| Is every purchase checked? | On iOS, updates and current entitlements are, but the plugin reports the purchase sheet's own result without StoreKit's check. So a paid purchase counts once it is among the current entitlements. On Android, the client checks the signature with the license key. |
+| Is every purchase checked? | On iOS, updates and current entitlements are, but the plugin reports the purchase sheet's own result without StoreKit's check. The product and transaction IDs must match a verified current entitlement. The client uses its purchase date. On Android, the client checks the signature with the license key. |
 | Refunds | Both lists leave refunded purchases out, so the start-up sync removes them. |
 | Cancellations | Google Play reports a cancelled purchase without a product ID, so the repository answers the purchase in progress. |
 | Finishing | Saved first, then finished. Play's acknowledgement result is dropped by the plugin; an unacknowledged purchase comes back at the next sync and is finished again. |
@@ -286,7 +287,7 @@ The risk of checks on the device stays: both stop a fake store, not a
 modified app. For a cheap one-time product that is acceptable; C06's ADR
 records it.
 
-**Affiliates (C04).**
+**Planned affiliates (C04).**
 - Attribution: a PostHog purchase event with the affiliate, the product and
   the price, sent by the paywall's BLoC (a repository can't use another).
   Revenue per affiliate (§7 Q3) comes from those events and does not subtract

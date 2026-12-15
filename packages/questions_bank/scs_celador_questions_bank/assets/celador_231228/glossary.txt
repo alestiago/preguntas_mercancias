@@ -1,0 +1,998 @@
+# Celador/a. Definitions for the prompts in CEL.txt (ADR 0010).
+# Source priorities and editing instructions are in README.md.
+# Drafts pending professional review. Keep IDs stable and review promptTerms
+# after regenerating the assets.
+
+ID: admision
+TERMINO: Servicio de admisión
+DEFINICION: Unidad que organiza el acceso de los pacientes a la asistencia y gestiona trámites como el registro de ingresos y altas, la asignación de camas y la programación de consultas.
+FUENTE: Hospital Universitario Río Hortega, Servicio de Admisión y Documentación Clínica, memoria de 2025
+FUENTE_URL: https://www.saludcastillayleon.es/HRHortega/es/cartera-servicios/admision-documentacion-clinica.ficheros/3289054-MEMORIA%20SADC-2025-WEB.pdf
+
+ID: agente_extintor
+TERMINO: Agente extintor
+DEFINICION: Sustancia empleada para apagar un fuego, como el agua, la espuma, el polvo o el dióxido de carbono. Su eficacia depende de las características del incendio y de la naturaleza del material que arde.
+FUENTE: INSST, NTP 28, Medios manuales de extinción, clasificación de los fuegos
+FUENTE_URL: https://www.insst.es/documents/94886/195574/NTP%2B28%2BMedios%2Bmanuales%2Bde%2Bextinci%C3%B3n.pdf/63ecfb2a-67f2-4994-8a20-f499ffa2662c
+
+ID: agitacion_psicomotriz
+TERMINO: Agitación psicomotriz
+ALIAS: paciente agitado
+DEFINICION: Estado de inquietud con un aumento de la actividad motora que puede acompañarse de tensión emocional. Puede manifestarse por movimientos repetidos, dificultad para permanecer quieto o cambios en la conducta verbal.
+FUENTE: GuíaSalud, Guía de práctica clínica sobre la atención integral a las personas con enfermedad de Alzheimer y otras demencias, anexo 3
+FUENTE_URL: https://portal.guiasalud.es/wp-content/uploads/2018/12/GPC_484_Alzheimer_AIAQS_compl.pdf
+
+ID: aislamiento_contacto
+TERMINO: Aislamiento de contacto
+ALIAS: aislamiento por contacto
+DEFINICION: Precauciones adicionales frente a microorganismos que pueden pasar de una persona a otra por contacto directo o a través de manos, objetos y superficies contaminados.
+FUENTE: Hospital Santos Reyes de Aranda de Duero (Sacyl), Precauciones y aislamientos en patología infecciosa
+FUENTE_URL: https://www.saludcastillayleon.es/HSReyesAranda/es/informacion-general/calidad/precauciones-aislamientos-patologia-infecciosa
+
+ID: aislamiento_enterico
+TERMINO: Aislamiento entérico
+DEFINICION: Denominación de las medidas dirigidas a evitar que los agentes infecciosos eliminados con las heces lleguen a otras personas, ya sea directamente o a través de manos, objetos o superficies contaminados.
+FUENTE: Principado de Asturias, Protocolo de brotes de enfermedades transmitidas por vía alimentaria, «Aislamiento entérico»
+FUENTE_URL: https://www.astursalud.es/documents/35439/1036103/Protocolo%2BBrotes%2BAlimentarios.pdf/d7a9bb59-b7c0-1c76-2657-77b442f65c22?t=1689592178261
+
+ID: aislamiento_protector
+TERMINO: Aislamiento protector
+ALIAS: aislamiento inverso | aislamiento protector o inverso
+DEFINICION: Conjunto de medidas orientadas a proteger de las infecciones a una persona especialmente vulnerable, por ejemplo, cuando sus defensas están muy disminuidas. Se intenta limitar su exposición a microorganismos del entorno.
+FUENTE: Hospital Santos Reyes de Aranda de Duero (Sacyl), Precauciones y aislamientos en patología infecciosa
+FUENTE_URL: https://www.saludcastillayleon.es/HSReyesAranda/es/informacion-general/calidad/precauciones-aislamientos-patologia-infecciosa
+
+ID: alimentacion_sonda
+TERMINO: Alimentación por sonda
+ALIAS: por sonda
+DEFINICION: Aporte de nutrientes a través de un tubo que llega al estómago o al intestino delgado. Puede complementar lo que una persona come y bebe o cubrir por completo sus necesidades nutricionales.
+FUENTE: Instituto Nacional del Cáncer de EE. UU., Diccionario de cáncer, «Alimentación por sonda»
+FUENTE_URL: https://www.cancer.gov/espanol/publicaciones/diccionarios/diccionario-cancer/def/alimentacion-por-sonda
+
+ID: almacen
+TERMINO: Almacén
+ALIAS: almacenes
+DEFINICION: Espacio organizado para recibir, ubicar y conservar productos hasta su distribución. La identificación de las ubicaciones facilita localizar cada artículo cuando se solicita.
+FUENTE: Real Decreto 642/2011, certificado de profesionalidad de Organización y gestión de almacenes (BOE)
+FUENTE_URL: https://www.boe.es/buscar/doc.php?id=BOE-A-2011-9927
+
+ID: almacen_hospitalario
+TERMINO: Almacén hospitalario
+ALIAS: almacenes hospitalarios
+DEFINICION: Unidad logística que recibe y conserva materiales y los distribuye a los servicios del hospital. Registra los movimientos de cada artículo para conocer las cantidades disponibles y las necesidades de reposición.
+FUENTE: Sacyl, Guía de mensajería para la gestión de stocks
+FUENTE_URL: https://www.saludcastillayleon.es/institucion/en/estandaresint.files/1200217-9_Gestion_stocks.pdf
+
+ID: almacenamiento
+TERMINO: Almacenamiento
+ALIAS: almacenaje
+DEFINICION: Actividad que consiste en colocar y conservar los productos en las ubicaciones asignadas hasta que se necesitan. Las condiciones de almacenamiento dependen de las características de cada artículo.
+FUENTE: Real Decreto 642/2011, certificado de profesionalidad de Organización y gestión de almacenes (BOE)
+FUENTE_URL: https://www.boe.es/buscar/doc.php?id=BOE-A-2011-9927
+
+ID: ambulancia
+TERMINO: Ambulancia
+ALIAS: ambulancias | vehículos de transporte sanitario
+DEFINICION: Vehículo acondicionado para trasladar a personas enfermas o accidentadas. Las ambulancias asistenciales disponen de personal y equipamiento para atender al paciente durante el recorrido. Las no asistenciales están destinadas al traslado sin asistencia sanitaria en ruta.
+FUENTE: Real Decreto 836/2012, vehículos de transporte sanitario por carretera (BOE), arts. 2 y 3
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2012-7655
+
+ID: amortajamiento
+TERMINO: Amortajamiento
+ALIAS: amortajar
+DEFINICION: Parte de los cuidados que se prestan tras el fallecimiento de una persona. Consiste en preparar y cubrir el cuerpo con una mortaja o sábana para su traslado, preservando su intimidad e identificación.
+FUENTE: Hospital Universitario Virgen del Rocío, Manual clínico de procedimientos generales de enfermería, «Cuidados post mortem»
+FUENTE_URL: https://manualclinico.hospitaluvrocio.es/documentos/MANUAL-CLINICO-DE-PROCEDIMIENTOS-GENERALES-DE-ENFERMERIA.pdf
+
+ID: animalario
+TERMINO: Animalario
+DEFINICION: Instalación destinada a alojar y cuidar animales empleados con fines científicos o docentes. Según la actividad del centro, puede dedicarse a la cría, el suministro o la utilización de los animales.
+FUENTE: Real Decreto 53/2013, protección de los animales utilizados con fines científicos y docentes (BOE), arts. 2 y 3 y anexo II
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2013-1337
+
+ID: articulacion_habla
+TERMINO: Articulación del habla
+ALIAS: articulación de palabras | articular palabra
+DEFINICION: Producción de los sonidos del habla mediante movimientos coordinados de la lengua, los labios y otras estructuras de la boca. Una alteración de la articulación puede dificultar que se entienda lo que dice una persona.
+FUENTE: MedlinePlus, Enciclopedia médica, «Trastornos del habla en niños»
+FUENTE_URL: https://medlineplus.gov/spanish/ency/article/001430.htm
+
+ID: ascensorista
+TERMINO: Ascensorista
+DEFINICION: Persona encargada de atender el servicio de ascensores. El estatuto de 1971 contempla este cometido entre las tareas que se pueden encomendar a los celadores según las necesidades del centro.
+FUENTE: Orden de 5 de julio de 1971, Estatuto de Personal no Sanitario de las Instituciones Sanitarias de la Seguridad Social (BOE), art. 14.2
+FUENTE_URL: https://www.boe.es/boe/dias/1971/07/22/pdfs/A12015-12024.pdf
+
+ID: aseo_cama
+TERMINO: Aseo del paciente en cama
+ALIAS: baño en la cama
+DEFINICION: Conjunto de cuidados de higiene que se realizan sin que la persona tenga que levantarse de la cama. Incluye la limpieza y el secado de la piel y permite observar su estado, especialmente en las zonas sometidas a presión.
+FUENTE: MedlinePlus, Enciclopedia médica, «Bañar a un paciente en la cama»
+FUENTE_URL: https://medlineplus.gov/spanish/ency/patientinstructions/000427.htm
+
+ID: asepsia
+TERMINO: Asepsia
+DEFINICION: Conjunto de medidas destinadas a evitar que los microorganismos contaminen un material, una zona del cuerpo o un campo de trabajo. En una intervención quirúrgica se mantiene, por ejemplo, mediante el empleo de instrumental y campos estériles.
+FUENTE: OPS, Manual de esterilización para centros de salud
+FUENTE_URL: https://www.paho.org/sites/default/files/amr_manual_esterilizacion.pdf
+
+ID: asertividad
+TERMINO: Asertividad
+DEFINICION: Habilidad para expresar las propias necesidades, opiniones y sentimientos de forma clara y respetuosa. Permite, por ejemplo, manifestar un desacuerdo sin descalificar al interlocutor ni renunciar a lo que se quiere comunicar.
+FUENTE: INSST, NTP 667, La conducta asertiva como habilidad social
+FUENTE_URL: https://www.insst.es/documentacion/colecciones-tecnicas/ntp-notas-tecnicas-de-prevencion/19-serie-ntp-numeros-646-a-680-ano-2004/ntp-667.-la-conducta-asertiva-como-habilidad-social.-
+
+ID: atencion_especializada
+TERMINO: Atención Especializada
+DEFINICION: Nivel de atención que comprende actividades asistenciales, diagnósticas, terapéuticas, de rehabilitación y cuidados, así como de promoción de la salud, educación sanitaria y prevención, cuya naturaleza aconseja que se realicen en este nivel. Garantiza la continuidad de la atención integral al paciente una vez superadas las posibilidades de la atención primaria y hasta que pueda reintegrarse en ella, en consultas, hospital de día, hospitalización o domicilio.
+FUENTE: Ley 16/2003, de 28 de mayo, de cohesión y calidad del Sistema Nacional de Salud, art. 13 (BOE)
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2003-10715
+
+ID: atencion_primaria
+TERMINO: Atención Primaria
+ALIAS: Atención Primaria de Salud
+DEFINICION: Nivel básico e inicial de atención, que garantiza la globalidad y continuidad de la atención a lo largo de toda la vida del paciente, actuando como gestor y coordinador de casos y regulador de flujos. Comprende actividades de promoción de la salud, educación sanitaria, prevención de la enfermedad, asistencia sanitaria, mantenimiento y recuperación de la salud, rehabilitación física y trabajo social, en la consulta y en el domicilio.
+FUENTE: Ley 16/2003, de 28 de mayo, de cohesión y calidad del Sistema Nacional de Salud, art. 12 (BOE)
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2003-10715
+
+ID: autopsia
+TERMINO: Autopsia
+ALIAS: autopsias
+DEFINICION: Examen del cuerpo después de la muerte para estudiar las lesiones y enfermedades que presentaba la persona y aclarar las causas del fallecimiento. Puede incluir el estudio microscópico de muestras de órganos y tejidos.
+FUENTE: Real Decreto 2230/1982, sobre autopsias clínicas (BOE)
+FUENTE_URL: https://www.boe.es/eli/es/rd/1982/06/18/2230
+
+ID: autopsia_clinica
+TERMINO: Autopsia clínica
+DEFINICION: Estudio tras el fallecimiento que realiza el especialista en anatomía patológica para conocer mejor la enfermedad y sus complicaciones. Permite contrastar los hallazgos con los diagnósticos formulados en vida.
+FUENTE: Real Decreto 2230/1982, sobre autopsias clínicas (BOE)
+FUENTE_URL: https://www.boe.es/eli/es/rd/1982/06/18/2230
+
+ID: autopsia_medico_legal
+TERMINO: Autopsia médico-legal
+ALIAS: autopsia médico legal
+DEFINICION: Examen de un cadáver en el marco de una investigación judicial para esclarecer el origen y las circunstancias de la muerte. Es relevante, entre otros supuestos, en muertes violentas o sospechosas de criminalidad.
+FUENTE: Ley de Enjuiciamiento Criminal, arts. 340 y 343 (BOE)
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-1882-6036
+
+ID: bie
+TERMINO: BIE
+ALIAS: B.I.E | boca de incendio equipada | bocas de incendio equipadas | bocas de incendios
+DEFINICION: Boca de incendio equipada. Conjunto fijo conectado a la red de abastecimiento de agua que dispone de una manguera y los elementos necesarios para dirigir el agua hacia el fuego. La manguera puede ser plana o semirrígida.
+FUENTE: Real Decreto 513/2017, Reglamento de instalaciones de protección contra incendios, anexo I, sección 1.ª (BOE), apartado 5
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2017-6606
+
+ID: cama_electrocircular
+TERMINO: Cama electrocircular
+DEFINICION: Cama hospitalaria con dos aros metálicos entre los que se dispone el plano de apoyo del paciente. Un mecanismo eléctrico permite girar ese plano para cambiar la postura del paciente manteniendo el cuerpo alineado.
+FUENTE: McGraw-Hill, La unidad del paciente. Cama hospitalaria, apartado «Camas de descanso»
+FUENTE_URL: https://www.mheducation.es/bcv/guide/capitulo/8448177002.pdf
+
+ID: camilla_cuchara
+TERMINO: Camilla de cuchara
+ALIAS: de cuchara o de tijera | camilla de tijera | camilla de palas
+DEFINICION: Camilla rígida formada por dos palas que pueden separarse y volver a unirse. Permite recoger a una persona accidentada con pocos cambios de postura y pasarla a otra superficie de transporte.
+FUENTE: Sacyl, Guía de primeros intervinientes, «Camilla de cuchara»
+FUENTE_URL: https://www.saludcastillayleon.es/institucion/es/publicaciones-consejeria/buscador/guia-primeros-intervinientes.ficheros/327815-Gu%C3%ADa%20de%20Primeros%20Intervinientes_DEFINITIVA.pdf
+
+ID: catastrofe
+TERMINO: Catástrofe
+DEFINICION: Suceso que altera de forma importante el funcionamiento de una comunidad y causa daños o víctimas cuya atención supera los medios de los que dispone la propia comunidad.
+FUENTE: Ley 17/2015, del Sistema Nacional de Protección Civil, art. 2 (BOE)
+FUENTE_URL: https://www.boe.es/buscar/doc.php?id=BOE-A-2015-7730
+
+ID: celador_conductor
+TERMINO: Celador-conductor
+ALIAS: celador - conductor | celador/a - conductor/a
+DEFINICION: Denominación profesional que reúne tareas de apoyo propias del celador y cometidos relacionados con la conducción de vehículos. El catálogo estatal de equivalencias recoge esta denominación entre las utilizadas por los servicios de salud.
+FUENTE: Real Decreto 184/2015, catálogo homogéneo de equivalencias de categorías profesionales del personal estatutario, anexo (BOE)
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2015-3717
+
+ID: celador_puerta
+TERMINO: Celador de puerta
+ALIAS: celador/a de puerta
+DEFINICION: Celador destinado al acceso de un centro sanitario. En este puesto orienta a quienes llegan al centro y vigila la entrada y circulación de personas conforme a las normas de la institución.
+FUENTE: Orden de 5 de julio de 1971, Estatuto de Personal no Sanitario de las Instituciones Sanitarias de la Seguridad Social (BOE), art. 14.2
+FUENTE_URL: https://www.boe.es/boe/dias/1971/07/22/pdfs/A12015-12024.pdf
+
+ID: centro_sanitario
+TERMINO: Centro sanitario
+ALIAS: centros sanitarios
+DEFINICION: Organización que reúne profesionales, instalaciones y medios técnicos para prestar atención a la salud de las personas. Son centros sanitarios, por ejemplo, un centro de salud y un hospital.
+FUENTE: Ley 41/2002, de autonomía del paciente (BOE), art. 3
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188
+
+ID: chaleco_alta_visibilidad
+TERMINO: Chaleco de alta visibilidad
+ALIAS: chaleco reflectante de alta visibilidad
+DEFINICION: Prenda de señalización que facilita que los conductores distingan a quien la lleva. Combina material fluorescente para aumentar la visibilidad diurna y bandas retrorreflectantes que devuelven la luz de los faros hacia su origen.
+FUENTE: INSST, NTP 1219, Ropa de protección de alta visibilidad
+FUENTE_URL: https://www.insst.es/documentacion/colecciones-tecnicas/ntp-notas-tecnicas-de-prevencion/38-serie-ntp-numeros-1215-a-1228-ano-2025/ntp-1219-ropa-de-proteccion-de-alta-visibilidad-2025
+
+ID: citostatico
+TERMINO: Citostático
+ALIAS: citostáticos
+DEFINICION: Sustancia que inhibe o impide la proliferación de las células, usada sobre todo como tratamiento antineoplásico. Por su toxicidad, su manipulación (preparación, administración y eliminación de residuos) exige equipos de protección individual y procedimientos específicos.
+FUENTE: INSST, Guía de buenas prácticas para trabajadores profesionalmente expuestos a agentes citostáticos
+FUENTE_URL: https://www.insst.es/documents/94886/201709/guia_buenas_practicas/48a45c98-5c20-44cc-b653-7c94d8f7c1c9
+
+ID: clases_fuego
+TERMINO: Clases de fuego
+ALIAS: fuego de clase | clasificación estándar de los fuegos | fuegos del tipo B | fuego de clase B
+DEFINICION: Categorías que agrupan los incendios según la naturaleza del combustible. Por ejemplo, la clase A corresponde a sólidos como la madera, la B a líquidos o sólidos que se licúan y la C a gases.
+FUENTE: INSST, NTP 28, Medios manuales de extinción, clasificación de los fuegos
+FUENTE_URL: https://www.insst.es/documents/94886/195574/NTP%2B28%2BMedios%2Bmanuales%2Bde%2Bextinci%C3%B3n.pdf/63ecfb2a-67f2-4994-8a20-f499ffa2662c
+
+ID: codigo_barras
+TERMINO: Código de barras
+DEFINICION: Representación gráfica de datos que puede leer un dispositivo óptico. En los códigos lineales, la combinación de barras y espacios permite recuperar el identificador de un artículo para consultar su ficha o registrar su movimiento.
+FUENTE: GS1 Spain, «Símbolo de códigos de barras»
+FUENTE_URL: https://www.gs1es.org/simbolo-codigos-barras/
+
+ID: colchon_vacio
+TERMINO: Colchón de vacío
+DEFINICION: Dispositivo de inmovilización que se adapta al contorno del paciente y adquiere rigidez al extraer el aire de su interior. Ayuda a mantener la posición durante el traslado y a amortiguar las vibraciones.
+FUENTE: Sacyl, Manual de actuación clínica en las Unidades Medicalizadas de Emergencia, vol. 2, «Inmovilización para el transporte»
+FUENTE_URL: https://www.saludcastillayleon.es/profesionales/en/programas-guias-clinicas/guias-practica-clinica/guias-clinicas.files/1482933-Manual%20de%20actuaci%C3%B3n%20cl%C3%ADnica%20en%20las%20Unidades%20Medicalizadas%20de%20Emergencia%20Volumen%202.pdf
+
+ID: comunicacion
+TERMINO: Comunicación
+ALIAS: comunicación interpersonal
+DEFINICION: Intercambio de mensajes entre personas. Quien transmite el mensaje es el emisor y quien lo interpreta, el receptor. La respuesta de este último permite comprobar si ambos han entendido lo mismo.
+FUENTE: INSST, La información y la comunicación como actuación preventiva
+FUENTE_URL: https://www.insst.es/documents/94886/5326464/La%2Binformaci%C3%B3n%2By%2Bla%2Bcomunicaci%C3%B3n%2Bcomo%2Bactuaci%C3%B3n%2Bpreventiva%2B2001.pdf/68cc7f9e-23e4-b2b4-1ed6-51ca9a8deb31
+
+ID: comunicacion_verbal
+TERMINO: Comunicación verbal
+DEFINICION: Forma de comunicación que emplea palabras, habladas o escritas. En una conversación, los gestos y la expresión del rostro también aportan información y pueden reforzar o contradecir lo que se dice.
+FUENTE: Servicio Canario de la Salud, Manual de promoción de la salud mental, resiliencia y prevención de la conducta suicida, taller del tema 5
+FUENTE_URL: https://www3.gobiernodecanarias.org/sanidad/scs/content/3d84697a-0591-11f0-89a8-2dce64840555/Manual.pdf
+
+ID: conato_incendio
+TERMINO: Conato de incendio
+DEFINICION: Incendio en su fase inicial y de alcance limitado que puede controlarse con los medios disponibles en las proximidades del lugar donde se ha iniciado.
+FUENTE: INSST, «Emergencias», clasificación de las emergencias
+FUENTE_URL: https://www.insst.es/materias/riesgos/seguridad-en-el-trabajo/emergencias
+
+ID: contacto_electrico
+TERMINO: Contacto eléctrico
+ALIAS: contacto con corriente eléctrica
+DEFINICION: Situación en la que una persona entra en contacto con una parte en tensión, ya sea un elemento que normalmente conduce electricidad o una parte que ha quedado bajo tensión por un fallo. El paso de la corriente por el cuerpo puede producir lesiones.
+FUENTE: INSST, «Riesgo eléctrico»
+FUENTE_URL: https://www.insst.es/materias/riesgos/seguridad-en-el-trabajo/riesgo-electrico
+
+ID: control_visitas
+TERMINO: Control de visitas
+DEFINICION: Conjunto de tareas de vigilancia de la entrada, la permanencia y la circulación de visitantes en un centro sanitario. Se desarrolla de acuerdo con los horarios y las autorizaciones establecidos por la dirección.
+FUENTE: Orden de 5 de julio de 1971, Estatuto de Personal no Sanitario de las Instituciones Sanitarias de la Seguridad Social (BOE), art. 14
+FUENTE_URL: https://www.boe.es/boe/dias/1971/07/22/pdfs/A12015-12024.pdf
+
+ID: cremacion
+TERMINO: Cremación
+ALIAS: incineración de cadáveres
+DEFINICION: Procedimiento funerario por el que un cadáver o restos humanos se reducen a cenizas mediante la acción del calor. La normativa canaria emplea también el término incineración.
+FUENTE: Gobierno de Canarias, Decreto 132/2014 de Sanidad Mortuoria, art. 3 (BOC)
+FUENTE_URL: https://www.gobiernodecanarias.org/boc/2015/004/001.html
+
+ID: criador
+TERMINO: Criador
+ALIAS: criadores
+DEFINICION: En la normativa de experimentación animal, persona o entidad que cría animales para su utilización con fines científicos o docentes, o para el uso científico de sus tejidos u órganos. Puede desarrollar esta actividad con o sin ánimo de lucro.
+FUENTE: Real Decreto 53/2013, protección de los animales utilizados con fines científicos y docentes (BOE), art. 3
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2013-1337
+
+ID: cuna
+TERMINO: Cuña
+ALIAS: cuñas
+DEFINICION: Recipiente de perfil bajo que se coloca bajo la pelvis de una persona encamada para recoger la orina o las heces cuando no puede desplazarse al baño.
+FUENTE: Hospital Universitario Virgen del Rocío, Manual clínico de procedimientos generales de enfermería
+FUENTE_URL: https://manualclinico.hospitaluvrocio.es/documentos/MANUAL-CLINICO-DE-PROCEDIMIENTOS-GENERALES-DE-ENFERMERIA.pdf
+
+ID: demencia
+TERMINO: Demencia
+ALIAS: demencias
+DEFINICION: Síndrome adquirido de deterioro de la memoria y de otras funciones cognitivas (lenguaje, orientación, razonamiento) lo bastante grave como para interferir en la vida diaria, a menudo progresivo. La causa más frecuente es la enfermedad de Alzheimer; otras demencias degenerativas son la de cuerpos de Lewy y la frontotemporal.
+FUENTE: Organización Mundial de la Salud, «Demencia»
+FUENTE_URL: https://www.who.int/es/news-room/fact-sheets/detail/dementia
+
+ID: derecho_proteccion_salud
+TERMINO: Derecho a la protección de la salud
+DEFINICION: Derecho reconocido en la Constitución española que encomienda a los poderes públicos organizar y tutelar la salud pública mediante medidas preventivas y las prestaciones y servicios necesarios.
+FUENTE: Constitución Española, art. 43 (BOE)
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229
+
+ID: desinfeccion
+TERMINO: Desinfección
+DEFINICION: Proceso físico o químico que inactiva muchos de los microorganismos capaces de causar enfermedad en el material y las superficies. Su alcance depende del método empleado y puede dejar viables algunas esporas bacterianas.
+FUENTE: OPS, Manual de esterilización para centros de salud
+FUENTE_URL: https://www.paho.org/sites/default/files/amr_manual_esterilizacion.pdf
+
+ID: documentacion_clinica
+TERMINO: Documentación clínica
+ALIAS: documento clínico | documentos clínicos
+DEFINICION: Conjunto de soportes, en papel o electrónicos, en los que se registra información sobre la asistencia prestada. Son ejemplos la hoja de evolución, los informes de exploraciones y los registros de cuidados de enfermería.
+FUENTE: Ley 41/2002, de autonomía del paciente (BOE), arts. 3 y 15
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188
+
+ID: emergencia_general
+TERMINO: Emergencia general
+DEFINICION: Situación que supera la capacidad de respuesta del centro de trabajo y requiere la intervención de medios de ayuda exterior. Afecta al conjunto del centro y puede exigir su evacuación.
+FUENTE: INSST, «Emergencias», clasificación de las emergencias
+FUENTE_URL: https://www.insst.es/materias/riesgos/seguridad-en-el-trabajo/emergencias
+
+ID: emergencia_sanitaria
+TERMINO: Emergencia sanitaria
+ALIAS: emergencia
+DEFINICION: Situación clínica en la que existe un peligro inmediato para la vida o para la función de un órgano. La asistencia debe iniciarse sin demora para evitar daños graves.
+FUENTE: Orden PJC/311/2026, programa formativo de Medicina de Urgencias y Emergencias (BOE)
+FUENTE_URL: https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7635
+
+ID: enfermedad_alzheimer
+TERMINO: Enfermedad de Alzheimer
+ALIAS: Alzheimer
+DEFINICION: Enfermedad neurodegenerativa que deteriora de forma progresiva las capacidades cognitivas y la autonomía en las actividades cotidianas. Es la causa más frecuente de demencia y también puede producir cambios en la conducta y el estado de ánimo.
+FUENTE: Organización Mundial de la Salud, «Demencia»
+FUENTE_URL: https://www.who.int/es/news-room/fact-sheets/detail/dementia
+
+ID: epi_incendios
+TERMINO: EPI
+ALIAS: equipos de primera intervención
+DEFINICION: En los planes de emergencia contra incendios, siglas de equipos de primera intervención. Son grupos de trabajadores formados para actuar ante un conato y dar la alarma. La sigla también se emplea en prevención laboral con el sentido de equipo de protección individual.
+FUENTE: INSST, Seguridad en el trabajo, «Planes de emergencia»
+FUENTE_URL: https://www.insst.es/documents/94886/599872/Seguridad%20en%20el%20trabajo/e34d1558-fed9-4830-a8e3-b0678c433bb1#page=416
+
+ID: episodio_asistencial
+TERMINO: Episodio asistencial
+DEFINICION: Periodo de atención delimitado por el inicio y la finalización de la asistencia en una modalidad concreta. Por ejemplo, en una hospitalización abarca desde el ingreso hasta el alta.
+FUENTE: Real Decreto 69/2015, Registro de Actividad de Atención Sanitaria Especializada (BOE)
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2015-1235
+
+ID: escucha_activa
+TERMINO: Escucha activa
+DEFINICION: Forma de escuchar en la que se presta atención a lo que la otra persona dice y a cómo lo expresa. Las preguntas abiertas y la reformulación del mensaje con palabras propias ayudan a comprobar que se ha comprendido.
+FUENTE: Servicio Canario de la Salud, Manual de promoción de la salud mental, resiliencia y prevención de la conducta suicida, taller del tema 5
+FUENTE_URL: https://www3.gobiernodecanarias.org/sanidad/scs/content/3d84697a-0591-11f0-89a8-2dce64840555/Manual.pdf
+
+ID: estacionamiento
+TERMINO: Estacionamiento
+DEFINICION: Inmovilización de un vehículo que no tiene la consideración de detención ni de parada. La detención puede venir impuesta por el tráfico y la parada es una inmovilización breve en la que el conductor no abandona el vehículo.
+FUENTE: Real Decreto Legislativo 6/2015, Ley de Tráfico y Seguridad Vial, anexo I (BOE)
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2015-11722
+
+ID: eutanasia_animal
+TERMINO: Eutanasia de los animales
+DEFINICION: Actuación que pone fin a la vida de un animal procurando que experimente el menor dolor, sufrimiento y angustia posibles. La normativa sobre los animales utilizados con fines científicos exige que la realice personal capacitado.
+FUENTE: Real Decreto 53/2013, protección de los animales utilizados con fines científicos y docentes (BOE), art. 7
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2013-1337
+
+ID: evacuacion
+TERMINO: Evacuación
+DEFINICION: Desplazamiento organizado de las personas que se encuentran en una zona amenazada hacia otra segura, siguiendo los recorridos y las instrucciones previstos en el plan de emergencia.
+FUENTE: INSST, Medidas de emergencia y plan de autoprotección, «Plan de evacuación»
+FUENTE_URL: https://www.insst.es/documents/94886/214929/Medidas%20de%20emergencia%20y%20Plan%20de%20autoprotecci%C3%B3n.%202%C2%AA%20Sesi%C3%B3n%20-%20Norma%20B%C3%A1sica%20de%20Autoprotecci%C3%B3n.%20Estructura%20y%20contenidos.pdf
+
+ID: excipiente
+TERMINO: Excipiente
+ALIAS: excipientes
+DEFINICION: Todo componente de un medicamento distinto del principio activo y del material de acondicionamiento. Sirve, por ejemplo, para dar forma, volumen, consistencia, estabilidad o sabor a la forma farmacéutica.
+FUENTE: Real Decreto Legislativo 1/2015, Ley de garantías y uso racional de los medicamentos y productos sanitarios, art. 2 (BOE)
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2015-8343
+
+ID: exitus
+TERMINO: Éxitus
+DEFINICION: Término de origen latino que se utiliza en la documentación sanitaria para indicar el fallecimiento de un paciente. Puede figurar, por ejemplo, como motivo de finalización de un ingreso hospitalario.
+FUENTE: Clínica Universidad de Navarra, Diccionario médico, «Exitus»
+FUENTE_URL: https://www.cun.es/diccionario-medico/terminos/exitus
+
+ID: exploracion_radiologica
+TERMINO: Exploración radiológica
+DEFINICION: Prueba de imagen que permite examinar estructuras internas del cuerpo. En una exploración con rayos X, el contraste entre los tejidos se debe a que cada uno absorbe una cantidad distinta de radiación.
+FUENTE: MedlinePlus, Enciclopedia médica, «Rayos X»
+FUENTE_URL: https://medlineplus.gov/spanish/ency/article/003337.htm
+
+ID: extintor
+TERMINO: Extintor
+ALIAS: extintores | extintores portátiles
+DEFINICION: Aparato que contiene una sustancia que se puede proyectar sobre un fuego gracias a la presión existente en su interior. Los extintores portátiles se diseñan para que una persona pueda llevarlos y manejarlos a mano.
+FUENTE: Real Decreto 513/2017, Reglamento de instalaciones de protección contra incendios, anexo I, sección 1.ª (BOE), apartado 4
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2017-6606
+
+ID: farmacia_hospitalaria
+TERMINO: Farmacia hospitalaria
+ALIAS: servicio de farmacia
+DEFINICION: Servicio del hospital que se ocupa de la selección, adquisición, conservación, preparación y dispensación de medicamentos. También asesora a los profesionales y participa en el seguimiento de su uso seguro.
+FUENTE: Real Decreto Legislativo 1/2015, Ley de garantías y uso racional de los medicamentos y productos sanitarios (BOE), art. 84
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2015-8343
+
+ID: fractura
+TERMINO: Fractura
+ALIAS: fracturas
+DEFINICION: Rotura parcial o completa de un hueso. Puede producirse por un golpe, una caída o una sobrecarga repetida, y los fragmentos del hueso pueden conservar su posición o desplazarse.
+FUENTE: MedlinePlus, «Fracturas»
+FUENTE_URL: https://medlineplus.gov/spanish/fractures.html
+
+ID: fuente_infeccion
+TERMINO: Fuente de infección
+DEFINICION: Persona, animal, objeto o medio desde el que un agente infeccioso llega a una persona susceptible. Es el punto de partida de la transmisión y puede coincidir o no con el lugar donde el agente vive habitualmente.
+FUENTE: Ministerio de Sanidad, Protocolos de vigilancia sanitaria específica. Agentes biológicos, mecanismos de transmisión
+FUENTE_URL: https://www.sanidad.gob.es/areas/saludLaboral/guiasVigiTrabajadores/protocolosVigilancia/docs/agentes_biologicos.pdf
+
+ID: germen_patogeno
+TERMINO: Germen patógeno
+ALIAS: gérmenes patógenos
+DEFINICION: Agente infeccioso capaz de causar enfermedad, como ciertas bacterias, virus u hongos. El desarrollo de la enfermedad depende también de las defensas de la persona expuesta.
+FUENTE: Instituto Nacional del Cáncer de EE. UU., Diccionario de cáncer, «Infección»
+FUENTE_URL: https://www.cancer.gov/espanol/publicaciones/diccionarios/diccionario-cancer/def/infeccion
+
+ID: gestion_almacenes
+TERMINO: Gestión de almacenes
+DEFINICION: Organización de las operaciones que permiten recibir, conservar y distribuir los productos de un almacén. Incluye la elección de las ubicaciones de almacenaje, el control de las existencias y la preparación y salida de los pedidos.
+FUENTE: Real Decreto 642/2011, certificado de profesionalidad de Organización y gestión de almacenes (BOE)
+FUENTE_URL: https://www.boe.es/buscar/doc.php?id=BOE-A-2011-9927
+
+ID: gisbert_calabuig
+TERMINO: Gisbert Calabuig
+ALIAS: Juan Antonio Gisbert Calabuig
+DEFINICION: Juan Antonio Gisbert Calabuig (1922-2000), médico español y catedrático de Medicina Legal y Toxicología en las universidades de Granada y Valencia. Su nombre aparece en el estudio médico-legal de la muerte y de los cambios que la acompañan.
+FUENTE: Universitat de València, Biblioteca Historicomédica Vicent Peset Llorca, «Juan Antonio Gisbert Calabuig»
+FUENTE_URL: https://www.uv.es/uvweb/servicio-bibliotecas-documentacion/es/biblioteca-historicomedica-vicent-peset-llorca/coleccion/donaciones/juan-antonio-gisbert-1286211284359.html
+
+ID: guantes
+TERMINO: Guantes sanitarios
+ALIAS: guantes
+DEFINICION: Barrera que protege las manos frente al contacto con material potencialmente contaminado durante la asistencia. Su utilización no sustituye la higiene de las manos.
+FUENTE: Ministerio de Sanidad, Higiene de manos en los centros sanitarios, documento para directivos
+FUENTE_URL: https://seguridaddelpaciente.sanidad.gob.es/practicasSeguras/higieneDeManos/recursos/docs/hm_centrossanitarios_doc_directivos.pdf
+
+ID: hemorragia
+TERMINO: Hemorragia
+ALIAS: hemorragias
+DEFINICION: Salida de sangre de los vasos sanguíneos por la rotura de su pared. Puede producirse hacia el exterior o quedar contenida en los tejidos o en una cavidad del cuerpo.
+FUENTE: MedlinePlus, Enciclopedia médica, «Sangrado»
+FUENTE_URL: https://medlineplus.gov/spanish/ency/article/000045.htm
+
+ID: higiene_manos
+TERMINO: Higiene de manos
+DEFINICION: Conjunto de prácticas dirigidas a reducir los microorganismos de las manos y su transmisión durante la asistencia. Comprende tanto el lavado con agua y jabón como la fricción con preparados de base alcohólica.
+FUENTE: Ministerio de Sanidad, Higiene de manos en los centros sanitarios, documento para directivos
+FUENTE_URL: https://seguridaddelpaciente.sanidad.gob.es/practicasSeguras/higieneDeManos/recursos/docs/hm_centrossanitarios_doc_directivos.pdf
+
+ID: hipoclorito_sodico
+TERMINO: Hipoclorito sódico
+ALIAS: hipoclorito de sodio
+DEFINICION: Compuesto de cloro presente en la lejía que se utiliza como desinfectante de superficies. Su actividad puede disminuir en presencia de materia orgánica y puede deteriorar determinados metales.
+FUENTE: OPS, Manual de esterilización para centros de salud
+FUENTE_URL: https://www.paho.org/sites/default/files/amr_manual_esterilizacion.pdf
+
+ID: historia_clinica
+TERMINO: Historia clínica
+ALIAS: historias clínicas
+DEFINICION: Conjunto organizado de documentos que recoge la información sobre la salud de un paciente y la evolución de su atención. Reúne las observaciones, decisiones y actuaciones de los profesionales que intervienen en su asistencia.
+FUENTE: Ley 41/2002, de autonomía del paciente (BOE), arts. 3 y 14 a 16
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188
+
+ID: hospitalizacion
+TERMINO: Hospitalización
+DEFINICION: Modalidad asistencial en la que el paciente ingresa y ocupa una cama de hospitalización. A efectos del registro de actividad se distingue de la estancia en observación de urgencias o de la atención en un hospital de día.
+FUENTE: Real Decreto 69/2015, Registro de Actividad de Atención Sanitaria Especializada (BOE), variable «Tipo de contacto»
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2015-1235
+
+ID: infeccion_hospitalaria
+TERMINO: Infección hospitalaria
+ALIAS: infección nosocomial
+DEFINICION: Infección adquirida durante la estancia en un hospital que no estaba presente ni se encontraba en incubación al ingresar. En ocasiones se manifiesta después del alta.
+FUENTE: Organización Mundial de la Salud, Manual técnico de referencia para la higiene de las manos, apartado I.1
+FUENTE_URL: https://campus2.saludcastillayleon.es/archivos/repositorio/1000/1029/html/mobligatorio/834385/docs/manual_tecnico_referencia_HM.pdf
+
+ID: informacion_asistencial
+TERMINO: Información asistencial
+DEFINICION: Información que recibe el paciente acerca de las actuaciones que afectan a su salud. Comprende, entre otros aspectos, su finalidad, en qué consisten, los riesgos que entrañan y las consecuencias que pueden tener.
+FUENTE: Ley 41/2002, de autonomía del paciente (BOE), arts. 4 y 5
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188
+
+ID: informe_alta
+TERMINO: Informe de alta
+ALIAS: informe de alta médica
+DEFINICION: Documento que emite el médico responsable al concluir un proceso asistencial. Resume los antecedentes relevantes, el diagnóstico y la atención prestada, e incluye las recomendaciones para continuar los cuidados.
+FUENTE: Ley 41/2002, de autonomía del paciente (BOE), arts. 3 y 20
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188
+
+ID: ingreso_programado
+TERMINO: Ingreso programado
+DEFINICION: Admisión de un paciente para hospitalización que se organiza con antelación. El centro prevé la fecha de entrada y los recursos que necesita para atenderlo.
+FUENTE: Hospital Universitario Río Hortega, Servicio de Admisión y Documentación Clínica, memoria de 2025
+FUENTE_URL: https://www.saludcastillayleon.es/HRHortega/es/cartera-servicios/admision-documentacion-clinica.ficheros/3289054-MEMORIA%20SADC-2025-WEB.pdf
+
+ID: inhumacion
+TERMINO: Inhumación
+DEFINICION: Acción de dar sepultura a un cadáver o a restos humanos o cadavéricos. Puede realizarse, por ejemplo, en una fosa o en un nicho.
+FUENTE: Gobierno de Canarias, Decreto 132/2014 de Sanidad Mortuoria, art. 3 (BOC)
+FUENTE_URL: https://www.gobiernodecanarias.org/boc/2015/004/001.html
+
+ID: inmovilizacion
+TERMINO: Inmovilización
+ALIAS: inmovilizar
+DEFINICION: Limitación de los movimientos del cuerpo o de una parte de él. Puede tener diferentes fines según el contexto. En el traslado de una persona lesionada se busca mantener estable la zona afectada y evitar desplazamientos que agraven la lesión.
+FUENTE: Sacyl, Guía de primeros intervinientes, «Movilización e inmovilización de heridos»
+FUENTE_URL: https://www.saludcastillayleon.es/institucion/es/publicaciones-consejeria/buscador/guia-primeros-intervinientes.ficheros/327815-Gu%C3%ADa%20de%20Primeros%20Intervinientes_DEFINITIVA.pdf
+
+ID: interferencias
+TERMINO: Interferencias
+DEFINICION: Obstáculos que dificultan que un mensaje llegue a su destinatario o que este lo interprete como pretendía quien lo emitió. Pueden deberse al entorno, como el ruido, o a la forma de expresarse, como el uso de tecnicismos desconocidos.
+FUENTE: INSST, La información y la comunicación como actuación preventiva
+FUENTE_URL: https://www.insst.es/documents/94886/5326464/La%2Binformaci%C3%B3n%2By%2Bla%2Bcomunicaci%C3%B3n%2Bcomo%2Bactuaci%C3%B3n%2Bpreventiva%2B2001.pdf/68cc7f9e-23e4-b2b4-1ed6-51ca9a8deb31
+
+ID: internamiento_no_voluntario
+TERMINO: Internamiento no voluntario
+ALIAS: ingresado contra su voluntad
+DEFINICION: Ingreso por razón de un trastorno psíquico de una persona que no está en condiciones de decidirlo por sí misma. Requiere autorización judicial previa o, si la urgencia obliga a realizarlo antes, su comunicación al tribunal para que decida sobre la ratificación.
+FUENTE: Ley de Enjuiciamiento Civil, art. 763 (BOE)
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2000-323
+
+ID: intervencion_quirurgica
+TERMINO: Intervención quirúrgica
+DEFINICION: Actuación médica en la que se emplean técnicas operatorias sobre una parte del cuerpo. Puede realizarse, por ejemplo, para obtener una muestra de tejido o reparar una lesión.
+FUENTE: Instituto Nacional del Cáncer de EE. UU., Diccionario de cáncer, «Cirugía»
+FUENTE_URL: https://www.cancer.gov/espanol/publicaciones/diccionarios/diccionario-cancer/def/cirugia
+
+ID: inventario
+TERMINO: Inventario
+ALIAS: inventarios
+DEFINICION: Recuento, comprobación y registro de los artículos que hay en un almacén en una fecha determinada. Permite comparar las cantidades reales con las que figuran en los registros de entradas y salidas.
+FUENTE: Instituto Nacional de las Cualificaciones, glosario de Organización y gestión de almacenes (COM318_3), «Inventario»
+FUENTE_URL: https://incual.educacion.gob.es/documents/20195/1873855/com318_3%2B-%2Ba_gl_documento%2Bpublicado.pdf/d427f03b-5a72-4fc1-aa83-5d0181da2864
+
+ID: iras
+TERMINO: Infección relacionada con la atención sanitaria
+ALIAS: infecciones relacionadas con la atención sanitaria | IRAS
+DEFINICION: Infección que se adquiere en relación con la asistencia sanitaria y que no estaba presente ni en incubación al iniciarse la atención. Puede ocurrir en un hospital o en otros ámbitos asistenciales y manifestarse una vez concluida la atención.
+FUENTE: Organización Mundial de la Salud, Manual técnico de referencia para la higiene de las manos, apartado I.1
+FUENTE_URL: https://campus2.saludcastillayleon.es/archivos/repositorio/1000/1029/html/mobligatorio/834385/docs/manual_tecnico_referencia_HM.pdf
+
+ID: jefe_emergencia
+TERMINO: Jefe de emergencia
+DEFINICION: Persona que coordina la respuesta prevista en el plan de emergencia. Recibe información sobre la situación, moviliza los recursos necesarios y mantiene la comunicación con los servicios de ayuda exterior.
+FUENTE: INSST, Seguridad en el trabajo, «Planes de emergencia»
+FUENTE_URL: https://www.insst.es/documents/94886/599872/Seguridad%20en%20el%20trabajo/e34d1558-fed9-4830-a8e3-b0678c433bb1#page=416
+
+ID: jefe_personal_subalterno
+TERMINO: Jefe de personal subalterno
+DEFINICION: Puesto al que el estatuto de 1971 atribuye la organización y supervisión del trabajo de los celadores. Tanto el jefe como los celadores pertenecen al grupo de personal subalterno.
+FUENTE: Orden de 5 de julio de 1971, Estatuto de Personal no Sanitario de las Instituciones Sanitarias de la Seguridad Social (BOE), art. 14.1
+FUENTE_URL: https://www.boe.es/boe/dias/1971/07/22/pdfs/A12015-12024.pdf
+
+ID: lavado_quirurgico
+TERMINO: Lavado de manos quirúrgico
+DEFINICION: Preparación de las manos y los antebrazos del equipo quirúrgico con un jabón antiséptico antes de colocarse los guantes estériles. Su finalidad es eliminar la flora transitoria y reducir la flora residente de la piel.
+FUENTE: Ministerio de Sanidad, Higiene de manos en los centros sanitarios, documento para directivos
+FUENTE_URL: https://seguridaddelpaciente.sanidad.gob.es/practicasSeguras/higieneDeManos/recursos/docs/hm_centrossanitarios_doc_directivos.pdf
+
+ID: material_esteril
+TERMINO: Material estéril
+ALIAS: material esterilizado
+DEFINICION: Material libre de microorganismos viables, incluidas las esporas bacterianas. Tras la esterilización, el envase actúa como barrera frente a la contaminación durante el almacenamiento y el transporte.
+FUENTE: OPS, Manual de esterilización para centros de salud
+FUENTE_URL: https://www.paho.org/sites/default/files/amr_manual_esterilizacion.pdf
+
+ID: material_fungible
+TERMINO: Material fungible
+DEFINICION: Material que se consume con el uso y que, por tanto, se repone periódicamente. En un centro sanitario son ejemplos las gasas y los guantes desechables.
+FUENTE: Instituto Nacional de las Cualificaciones, glosario de la cualificación SAN122_2, «Material fungible»
+FUENTE_URL: https://incual.educacion.gob.es/documents/20195/1873855/SAN122_2_RV%2B-%2BA_GL_Documento%2Bpublicado/037237af-d6b8-43b3-9d45-f412e61d17f1
+
+ID: materiales_auxiliares
+TERMINO: Materiales auxiliares
+DEFINICION: En la movilización de pacientes, productos de apoyo que facilitan un cambio de postura o el paso de una superficie a otra. Su elección depende del movimiento que se va a realizar y de la capacidad de la persona para colaborar.
+FUENTE: INSST, NTP 1197, Ayudas menores para la movilización y transferencia de personas en los ámbitos sanitario y sociosanitario
+FUENTE_URL: https://www.insst.es/documents/d/portal-insst/ntp-1197-ayudas-menores-para-la-movilizacion-y-transferencia-de-personas-en-los-ambitos-sanitario-y-sociosanitario
+
+ID: medicamento
+TERMINO: Medicamento
+ALIAS: medicamentos
+DEFINICION: Sustancia o combinación de sustancias que se utiliza para prevenir o tratar enfermedades, establecer un diagnóstico o modificar funciones del organismo mediante una acción farmacológica, inmunológica o metabólica.
+FUENTE: Real Decreto Legislativo 1/2015, Ley de garantías y uso racional de los medicamentos y productos sanitarios (BOE), art. 2
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2015-8343
+
+ID: menor_no_emancipado
+TERMINO: Menor no emancipado
+ALIAS: menores de edad no emancipados
+DEFINICION: Persona que aún no ha cumplido los 18 años ni ha obtenido la emancipación. La emancipación permite al menor regir su persona y administrar sus bienes con las limitaciones que establece la ley.
+FUENTE: Código Civil, arts. 239 a 247 (BOE)
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763
+
+ID: microorganismo
+TERMINO: Microorganismo
+ALIAS: microorganismos
+DEFINICION: Ser microscópico, como una bacteria, una levadura o un protozoo. Muchos microorganismos conviven con las personas sin producir enfermedad. En el ámbito sanitario también suele incluirse a los virus bajo esta denominación.
+FUENTE: Instituto Nacional del Cáncer de EE. UU., Diccionario de cáncer, «Microorganismo»
+FUENTE_URL: https://www.cancer.gov/espanol/publicaciones/diccionarios/diccionario-cancer/def/microorganismo
+
+ID: mortuorio
+TERMINO: Mortuorio
+ALIAS: depósito de cadáveres
+DEFINICION: Dependencia destinada a la permanencia temporal de los cuerpos de las personas fallecidas. En un hospital se utiliza durante el intervalo entre el fallecimiento y la salida del cuerpo hacia su destino posterior.
+FUENTE: Gobierno de Canarias, Decreto 132/2014 de Sanidad Mortuoria, art. 3 (BOC)
+FUENTE_URL: https://www.gobiernodecanarias.org/boc/2015/004/001.html
+
+ID: movilizacion
+TERMINO: Movilización de pacientes
+ALIAS: movilización de enfermos
+DEFINICION: Conjunto de movimientos que permiten cambiar la postura o la ubicación de una persona que necesita ayuda. La colaboración del paciente y los medios de apoyo disponibles condicionan la forma de realizar el movimiento.
+FUENTE: INSST, NTP 1197, Ayudas menores para la movilización y transferencia de personas en los ámbitos sanitario y sociosanitario
+FUENTE_URL: https://www.insst.es/documents/d/portal-insst/ntp-1197-ayudas-menores-para-la-movilizacion-y-transferencia-de-personas-en-los-ambitos-sanitario-y-sociosanitario
+
+ID: muelle_carga
+TERMINO: Muelle de carga
+ALIAS: muelle de carga y descarga
+DEFINICION: Zona del almacén en la que se sitúan los vehículos para transferir las mercancías entre el edificio y la caja del vehículo. Puede disponer de una plataforma que salve el desnivel entre ambas superficies.
+FUENTE: INSST, NTP 1076, Muelles de carga y descarga. Seguridad
+FUENTE_URL: https://www.insst.es/documentacion/colecciones-tecnicas/ntp-notas-tecnicas-de-prevencion/31-serie-ntp-numeros-1066-a-1101-ano-2016/ntp-1.076-muelles-de-carga-y-descarga-seguridad
+
+ID: oms
+TERMINO: OMS
+ALIAS: Organización Mundial de la Salud | O.M.S
+DEFINICION: Organización Mundial de la Salud. Organismo especializado de las Naciones Unidas que dirige y coordina la acción sanitaria internacional. Su Constitución se adoptó en 1946 y entró en vigor el 7 de abril de 1948.
+FUENTE: Organización Mundial de la Salud, Constitución
+FUENTE_URL: https://www.who.int/es/about/governance/constitution
+
+ID: oxigenoterapia
+TERMINO: Oxigenoterapia
+DEFINICION: Administración de oxígeno en concentraciones superiores a las del aire ambiente para tratar o prevenir la hipoxemia. Se aplica con dispositivos como gafas nasales o mascarillas, y su eficacia se controla por la mejoría clínica y la saturación de oxígeno o la gasometría.
+FUENTE: MedlinePlus, «Terapia con oxígeno»
+FUENTE_URL: https://medlineplus.gov/spanish/oxygentherapy.html
+
+ID: paciente_critico
+TERMINO: Paciente crítico
+DEFINICION: Persona con una alteración grave de una o varias funciones vitales, o con riesgo de que se produzca. Su estado requiere vigilancia estrecha y puede hacer necesario el apoyo de órganos o sistemas.
+FUENTE: Ministerio de Sanidad, Unidad de cuidados intensivos. Estándares y recomendaciones
+FUENTE_URL: https://www.sanidad.gob.es/areas/calidadAsistencial/excelenciaClinica/docs/UCI.pdf
+
+ID: paciente_encamado
+TERMINO: Paciente encamado
+ALIAS: pacientes encamados
+DEFINICION: Persona que por su estado de salud o sus limitaciones de movilidad permanece en cama durante periodos prolongados. Si tiene dificultades para cambiar de postura, la presión mantenida sobre algunas zonas del cuerpo puede dañar la piel.
+FUENTE: MedlinePlus, Enciclopedia médica, «Prevenir las lesiones por presión»
+FUENTE_URL: https://medlineplus.gov/spanish/ency/patientinstructions/000147.htm
+
+ID: paciente_terminal
+TERMINO: Paciente terminal
+ALIAS: pacientes terminales
+DEFINICION: Persona con una enfermedad avanzada y progresiva, con escasas posibilidades de respuesta al tratamiento específico y un pronóstico de vida limitado. Esta situación puede prolongarse más allá de los últimos días de vida.
+FUENTE: GuíaSalud, Cuidados paliativos en la enfermedad de Parkinson
+FUENTE_URL: https://portal.guiasalud.es/wp-content/uploads/2022/11/gpc_619_recomendaciones_practica_clinica_parkinson_compl.pdf
+
+ID: paraplejia
+TERMINO: Paraplejia
+ALIAS: parapléjico | parapléjica
+DEFINICION: Pérdida de la capacidad de mover voluntariamente ambas extremidades inferiores, por lo general a causa de una lesión de la médula espinal. Según la localización y extensión de la lesión, también puede alterarse la sensibilidad.
+FUENTE: Clínica Universidad de Navarra, Diccionario médico, «Paraplejia»
+FUENTE_URL: https://www.cun.es/diccionario-medico/terminos/paraplejia
+
+ID: periodo_incubacion
+TERMINO: Período de incubación
+ALIAS: periodo de incubación
+DEFINICION: Tiempo que transcurre entre la entrada de un agente infeccioso en el organismo y la aparición de los primeros signos o síntomas de la enfermedad. Su duración varía según la infección.
+FUENTE: Clínica Universidad de Navarra, Diccionario médico, «Periodo de incubación»
+FUENTE_URL: https://www.cun.es/diccionario-medico/terminos/periodo-incubacion
+
+ID: personal_no_sanitario
+TERMINO: Personal no sanitario
+DEFINICION: Denominación que emplea el estatuto de 1971 para el personal técnico, de servicios especiales, de oficio y subalterno de las instituciones sanitarias. En esa clasificación, los celadores se encuadran en el último grupo.
+FUENTE: Orden de 5 de julio de 1971, Estatuto de Personal no Sanitario de las Instituciones Sanitarias de la Seguridad Social (BOE), arts. 5 a 9
+FUENTE_URL: https://www.boe.es/boe/dias/1971/07/22/pdfs/A12015-12024.pdf
+
+ID: plan_cuidados
+TERMINO: Plan de cuidados
+ALIAS: planes de cuidados
+DEFINICION: Documento en el que la enfermera organiza los cuidados de una persona: recoge los diagnósticos enfermeros y problemas de colaboración, los resultados esperados y las intervenciones para alcanzarlos, orientados a promover, mantener y recuperar la salud y a prevenir la enfermedad. En el informe de cuidados de enfermería del Sistema Nacional de Salud, los resultados se codifican con la clasificación NOC y las intervenciones con la NIC.
+FUENTE: Real Decreto 1093/2010, de 3 de septiembre, conjunto mínimo de datos de los informes clínicos en el SNS (BOE)
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2010-14199
+
+ID: plan_emergencia
+TERMINO: Plan de emergencia
+ALIAS: plan de emergencias | planes de emergencia
+DEFINICION: Documento que organiza la respuesta de un centro ante situaciones de peligro. Establece cómo se comunica la alarma, quién coordina las actuaciones y qué tareas tienen asignadas los equipos de intervención y evacuación.
+FUENTE: INSST, Seguridad en el trabajo, «Planes de emergencia»
+FUENTE_URL: https://www.insst.es/documents/94886/599872/Seguridad%20en%20el%20trabajo/e34d1558-fed9-4830-a8e3-b0678c433bb1#page=416
+
+ID: posicion_fowler
+TERMINO: Posición de Fowler
+DEFINICION: Postura en la que la persona permanece boca arriba con el tronco incorporado gracias a la elevación del cabecero de la cama. El grado de inclinación puede variar. Esta posición facilita la expansión del tórax al respirar.
+FUENTE: Clínica Universidad de Navarra, Diccionario médico, «Decúbito supino», apartado sobre la posición de Fowler
+FUENTE_URL: https://www.cun.es/diccionario-medico/terminos/decubito-supino
+
+ID: posicion_quirurgica
+TERMINO: Posición quirúrgica
+DEFINICION: Disposición del cuerpo y de las extremidades del paciente en la mesa de operaciones. Se elige en función de la zona que se va a intervenir, procurando facilitar el acceso y proteger las zonas de apoyo.
+FUENTE: Clínica Universidad de Navarra, Diccionario médico, «Posicionamiento del paciente»
+FUENTE_URL: https://www.cun.es/diccionario-medico/terminos/posicionamiento
+
+ID: practica_mortuoria
+TERMINO: Práctica mortuoria
+DEFINICION: Intervención que se realiza sobre un cadáver o restos humanos con una finalidad funeraria o sanitaria, como su conservación. El Decreto 132/2014 de Canarias distingue estas prácticas de las autopsias clínicas y judiciales.
+FUENTE: Gobierno de Canarias, Decreto 132/2014 de Sanidad Mortuoria, arts. 1 y 3 (BOC)
+FUENTE_URL: https://www.gobiernodecanarias.org/boc/2015/004/001.html
+
+ID: precauciones_aislamiento
+TERMINO: Precauciones de aislamiento
+DEFINICION: Medidas destinadas a evitar que un agente infeccioso se propague durante la asistencia. A las precauciones habituales se añaden otras específicas en función de la forma en que el agente se transmite.
+FUENTE: Hospital Santos Reyes de Aranda de Duero (Sacyl), Precauciones y aislamientos en patología infecciosa
+FUENTE_URL: https://www.saludcastillayleon.es/HSReyesAranda/es/informacion-general/calidad/precauciones-aislamientos-patologia-infecciosa
+
+ID: precauciones_estandar
+TERMINO: Precauciones estándar
+DEFINICION: Medidas básicas para reducir el riesgo de transmisión de infecciones durante la asistencia, con independencia de que se conozca el diagnóstico del paciente. Incluyen la higiene de manos y el uso de barreras según la exposición prevista.
+FUENTE: Ministerio de Sanidad, Guía de bioseguridad para los profesionales sanitarios
+FUENTE_URL: https://www.sanidad.gob.es/areas/saludLaboral/guiasVigiTrabajadores/docs/guiabioseg1.pdf
+
+ID: precauciones_universales
+TERMINO: Precauciones universales
+DEFINICION: Medidas concebidas para evitar la transmisión de agentes infecciosos por la sangre y determinados líquidos corporales. Sus principios se integraron después en las precauciones estándar, de alcance más amplio.
+FUENTE: Ministerio de Sanidad, Guía de bioseguridad para los profesionales sanitarios
+FUENTE_URL: https://www.sanidad.gob.es/areas/saludLaboral/guiasVigiTrabajadores/docs/guiabioseg1.pdf
+
+ID: principio_reduccion
+TERMINO: Principio de reducción
+DEFINICION: Uno de los principios de protección de los animales utilizados con fines científicos. Se refiere al número de animales que requiere un proyecto y busca limitarlo al mínimo compatible con sus objetivos.
+FUENTE: Real Decreto 53/2013, protección de los animales utilizados con fines científicos y docentes (BOE), art. 4.2
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2013-1337
+
+ID: pronostico
+TERMINO: Pronóstico
+DEFINICION: Estimación de cómo puede evolucionar una enfermedad. Puede referirse, por ejemplo, a las posibilidades de recuperación o de que la enfermedad reaparezca.
+FUENTE: Instituto Nacional del Cáncer de EE. UU., Diccionario de cáncer, «Pronóstico»
+FUENTE_URL: https://www.cancer.gov/espanol/publicaciones/diccionarios/diccionario-cancer/def/pronostico
+
+ID: psiquiatria
+TERMINO: Psiquiatría
+DEFINICION: Especialidad médica dedicada al estudio, la prevención, el diagnóstico y el tratamiento de los trastornos mentales. Atiende alteraciones que pueden afectar al pensamiento, las emociones o la conducta.
+FUENTE: Clínica Universidad de Navarra, Diccionario médico, «Psiquiatría»
+FUENTE_URL: https://www.cun.es/diccionario-medico/terminos/psiquiatria
+
+ID: quirofano
+TERMINO: Quirófano
+DEFINICION: Sala del bloque quirúrgico preparada para realizar operaciones. Cuenta con instalaciones y equipamiento específicos y forma parte de un conjunto de espacios que incluye las zonas de apoyo y recuperación tras la anestesia.
+FUENTE: Ministerio de Sanidad, estándares y recomendaciones, «Bloque quirúrgico»
+FUENTE_URL: https://www.sanidad.gob.es/areas/calidadAsistencial/excelenciaClinica/docs/UAAN_2013._Accesible.pdf
+
+ID: radiografia
+TERMINO: Radiografía
+DEFINICION: Imagen del interior del cuerpo obtenida mediante rayos X. Los tejidos absorben la radiación en distinta medida, por lo que los huesos, los órganos y el aire se distinguen en la imagen por sus diferentes tonos.
+FUENTE: MedlinePlus, «Rayos X»
+FUENTE_URL: https://medlineplus.gov/spanish/xrays.html
+
+ID: rayos_x
+TERMINO: Rayos X
+DEFINICION: Radiación electromagnética capaz de atravesar los tejidos del cuerpo. En una exploración radiológica, un detector registra la parte de la radiación que atraviesa la zona estudiada para formar una imagen.
+FUENTE: MedlinePlus, «Rayos X»
+FUENTE_URL: https://medlineplus.gov/spanish/xrays.html
+
+ID: rd_animales
+TERMINO: Real Decreto 53/2013
+DEFINICION: Norma española que establece medidas de protección para los animales empleados en experimentación y otros fines científicos, incluida la docencia. Regula también los centros en los que se crían, se suministran o se utilizan estos animales.
+FUENTE: Real Decreto 53/2013, protección de los animales utilizados con fines científicos y docentes (BOE), arts. 1 y 2
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2013-1337
+
+ID: reaccion_adversa_medicamento
+TERMINO: Reacción adversa a medicamento
+ALIAS: reacción adversa | reacciones adversas | efecto adverso | efectos adversos
+DEFINICION: Cualquier respuesta nociva y no intencionada a un medicamento. Cualquier profesional sanitario o ciudadano puede notificar una sospecha al Sistema Español de Farmacovigilancia, por ejemplo con la tarjeta amarilla, indicando al menos datos del paciente, el medicamento sospechoso, la reacción y el notificador.
+FUENTE: Real Decreto 577/2013, de 26 de julio, de farmacovigilancia de medicamentos de uso humano, art. 2 (BOE)
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2013-8191
+
+ID: riesgo_suicida
+TERMINO: Riesgo suicida
+DEFINICION: Probabilidad de que una persona presente una conducta suicida. Su valoración clínica tiene en cuenta, entre otros aspectos, su situación actual, los antecedentes personales y los apoyos disponibles. Puede cambiar con el tiempo.
+FUENTE: GuíaSalud, Guía de práctica clínica de prevención y tratamiento de la conducta suicida
+FUENTE_URL: https://portal.guiasalud.es/wp-content/uploads/2020/06/gpc_481_conducta_suicida_avaliat_compl_2020-2.pdf
+
+ID: rigor_mortis
+TERMINO: Rigor mortis
+ALIAS: rigidez cadavérica
+DEFINICION: Rigidez transitoria de los músculos que aparece tras la muerte. Se produce al agotarse la energía que las fibras musculares necesitan para relajarse y desaparece a medida que se degradan los tejidos.
+FUENTE: Clínica Universidad de Navarra, Diccionario médico, «Rigor mortis»
+FUENTE_URL: https://www.cun.es/diccionario-medico/terminos/rigor-mortis
+
+ID: salud_publica
+TERMINO: Salud pública
+DEFINICION: Conjunto de actividades organizadas por las Administraciones públicas, con la participación de la sociedad, para prevenir la enfermedad y para proteger, promover y recuperar la salud de las personas, tanto en el ámbito individual como en el colectivo, mediante acciones sanitarias, sectoriales y transversales. Entre sus funciones están la vigilancia y el control de las enfermedades transmisibles.
+FUENTE: Ley 33/2011, de 4 de octubre, General de Salud Pública, art. 1 (BOE)
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2011-15623
+
+ID: seguridad_social
+TERMINO: Seguridad Social
+DEFINICION: Sistema público de protección frente a situaciones como la enfermedad, el accidente o la jubilación. Su acción protectora comprende prestaciones económicas, asistencia sanitaria y servicios sociales.
+FUENTE: Real Decreto Legislativo 8/2015, Ley General de la Seguridad Social, art. 42 (BOE)
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724
+
+ID: senalizacion_prioritaria
+TERMINO: Señalización luminosa y acústica de preferencia de paso
+DEFINICION: Señales especiales de luz y sonido con las que un vehículo prioritario advierte a los demás usuarios de la vía de que circula en servicio urgente. En una ambulancia corresponden al dispositivo luminoso y a la sirena.
+FUENTE: Real Decreto 1428/2003, Reglamento General de Circulación (BOE), arts. 67 y 68
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+
+ID: sonda_vesical
+TERMINO: Sonda vesical
+ALIAS: catéter urinario
+DEFINICION: Tubo flexible que permite que la orina salga de la vejiga. Puede introducirse por la uretra o a través de una abertura en la parte inferior del abdomen y conectarse a una bolsa de recogida.
+FUENTE: MedlinePlus, Enciclopedia médica, «Sondas vesicales»
+FUENTE_URL: https://www.medlineplus.gov/spanish/ency/article/003981.htm
+
+ID: soporte_vital_avanzado
+TERMINO: Soporte vital avanzado
+ALIAS: SVA
+DEFINICION: Atención de la parada cardiorrespiratoria por personal entrenado con medios técnicos: manejo avanzado de la vía aérea, monitorización, desfibrilación, acceso vascular y fármacos. Se aplica también en unidades de emergencia extrahospitalaria (unidades de SVA).
+FUENTE: Sacyl, Manual de actuación clínica en las Unidades Medicalizadas de Emergencia, vol. 1, «Soporte vital avanzado»
+FUENTE_URL: https://www.saludcastillayleon.es/profesionales/es/programas-guias-clinicas/guias-practica-clinica/guias-clinicas.ficheros/1482932-Manual%20de%20actuaci%C3%B3n%20cl%C3%ADnica%20en%20las%20Unidades%20Medicalizadas%20de%20Emergencia%20Volumen%201.pdf
+
+ID: stock
+TERMINO: Stock
+ALIAS: existencias
+DEFINICION: Cantidad de un producto que se mantiene disponible en un almacén en un momento determinado. Varía con las entradas y salidas de material. Si se agota y queda una demanda sin atender, se produce una rotura de stock.
+FUENTE: Instituto Nacional de las Cualificaciones, glosario de Organización y gestión de almacenes (COM318_3), «Nivel de stock» y «Rotura de stock»
+FUENTE_URL: https://incual.educacion.gob.es/documents/20195/1873855/com318_3%2B-%2Ba_gl_documento%2Bpublicado.pdf/d427f03b-5a72-4fc1-aa83-5d0181da2864
+
+ID: sujecion_mecanica
+TERMINO: Sujeción mecánica
+ALIAS: contención mecánica
+DEFINICION: Medida que limita la libertad de movimiento de una persona mediante un dispositivo que no puede retirar fácilmente por sí misma. Es una intervención excepcional que requiere justificación individual, vigilancia y revisión de su necesidad.
+FUENTE: Fiscalía General del Estado, Instrucción 1/2022, sobre el uso de medios de contención mecánicos o farmacológicos (BOE)
+FUENTE_URL: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-2221
+
+ID: sujecion_terapeutica
+TERMINO: Sujeción terapéutica
+DEFINICION: Restricción del movimiento de una persona con una finalidad asistencial ante una situación de riesgo. Su indicación exige valorar las alternativas menos restrictivas y limitar la medida al tiempo imprescindible.
+FUENTE: Fiscalía General del Estado, Instrucción 1/2022, sobre el uso de medios de contención mecánicos o farmacológicos (BOE)
+FUENTE_URL: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-2221
+
+ID: suministrador
+TERMINO: Suministrador
+ALIAS: suministradores
+DEFINICION: Persona o entidad distinta del criador que proporciona animales para su uso en procedimientos científicos o docentes o para la utilización de sus tejidos u órganos con fines científicos.
+FUENTE: Real Decreto 53/2013, protección de los animales utilizados con fines científicos y docentes (BOE), art. 3
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2013-1337
+
+ID: superficie_corporal
+TERMINO: Superficie corporal
+ALIAS: superficie corporal quemada
+DEFINICION: Extensión de la piel que recubre el cuerpo. Para valorar una quemadura se estima qué porcentaje de esa superficie ha resultado afectado. La extensión y la profundidad de la lesión se valoran por separado.
+FUENTE: Clínica Universidad de Navarra, «Quemaduras», valoración de la extensión
+FUENTE_URL: https://www.cun.es/chequeos-salud/vida-sana/consejos-salud/quemaduras
+
+ID: tarjeta_sanitaria_individual
+TERMINO: Tarjeta sanitaria individual
+ALIAS: TSI
+DEFINICION: Documento personal que identifica a su titular cuando utiliza los servicios del Sistema Nacional de Salud. Incorpora un código de identificación personal que permite distinguirlo de los demás usuarios.
+FUENTE: Ministerio de Sanidad, Tarjeta Sanitaria Individual del SNS
+FUENTE_URL: https://www.sanidad.gob.es/areas/saludDigital/tarjetaSanitariaSNS/home.htm
+
+ID: transferencia
+TERMINO: Transferencia de pacientes
+ALIAS: transferir un paciente
+DEFINICION: Paso de una persona de una superficie de apoyo a otra, por ejemplo, de la cama a un sillón. Puede requerir ayuda de otra persona o productos de apoyo, según el grado de autonomía del paciente.
+FUENTE: INSST, NTP 1197, Ayudas menores para la movilización y transferencia de personas en los ámbitos sanitario y sociosanitario
+FUENTE_URL: https://www.insst.es/documents/d/portal-insst/ntp-1197-ayudas-menores-para-la-movilizacion-y-transferencia-de-personas-en-los-ambitos-sanitario-y-sociosanitario
+
+ID: transmision_aerea
+TERMINO: Transmisión por vía aérea
+ALIAS: aislamiento aéreo
+DEFINICION: Propagación de un agente infeccioso por la inhalación de partículas que pueden permanecer suspendidas en el aire. Según las condiciones del espacio y su ventilación, pueden alcanzar a personas alejadas del foco emisor.
+FUENTE: Hospital Santos Reyes de Aranda de Duero (Sacyl), Precauciones y aislamientos en patología infecciosa
+FUENTE_URL: https://www.saludcastillayleon.es/HSReyesAranda/es/informacion-general/calidad/precauciones-aislamientos-patologia-infecciosa
+
+ID: transmision_gotas
+TERMINO: Transmisión por gotas
+ALIAS: aislamiento por gotas de Flügge | aislamiento por gotas
+DEFINICION: Forma de transmisión en la que gotas de secreciones respiratorias emitidas al hablar, toser o estornudar alcanzan las mucosas de otra persona, habitualmente a corta distancia. En los textos clásicos reciben el nombre de gotas de Flügge.
+FUENTE: Complejo Asistencial de Zamora (Sacyl), Guía de aislamientos, apartado 2.3
+FUENTE_URL: https://www.saludcastillayleon.es/CAZamora/es/publicaciones/protocolos-guias-complejo-asistencial-zamora/guia-aislamiento-2014-grupo-trabajo-aislamiento.ficheros/544437-Gu%C3%ADa%20Aislamientos-2014.pdf
+
+ID: transporte_aereo
+TERMINO: Transporte sanitario aéreo
+ALIAS: transporte aéreo
+DEFINICION: Traslado de pacientes en una aeronave preparada para prestar asistencia sanitaria. El Servicio de Urgencias Canario dispone de helicópteros y de un avión medicalizados para este tipo de transporte.
+FUENTE: Gestión de Servicios para la Salud y Seguridad en Canarias, «Servicio de Urgencias Canario»
+FUENTE_URL: https://www.gsccanarias.com/gsc/servicios/servicio-de-urgencia-canario/
+
+ID: transporte_colectivo
+TERMINO: Transporte sanitario colectivo
+DEFINICION: Modalidad de transporte en la que se traslada conjuntamente a varios pacientes. Las ambulancias de clase A2 están acondicionadas para este servicio cuando el traslado no es urgente y los pacientes no padecen enfermedades infectocontagiosas.
+FUENTE: Real Decreto 836/2012, vehículos de transporte sanitario por carretera (BOE), art. 2
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2012-7655
+
+ID: transporte_medicalizado
+TERMINO: Transporte sanitario medicalizado
+ALIAS: transporte sanitario medicalizado y de urgencias
+DEFINICION: Traslado en un vehículo con personal médico y de enfermería y con medios para prestar asistencia avanzada durante el trayecto. Puede realizarse por tierra o por aire según el estado del paciente y las condiciones del desplazamiento.
+FUENTE: Gestión de Servicios para la Salud y Seguridad en Canarias, «Servicio de Urgencias Canario»
+FUENTE_URL: https://www.gsccanarias.com/gsc/servicios/servicio-de-urgencia-canario/
+
+ID: transporte_sanitario
+TERMINO: Transporte sanitario
+DEFINICION: Traslado de una persona enferma o accidentada que, por motivos clínicos, no puede utilizar un medio de transporte ordinario. Las condiciones del traslado dependen de la situación del paciente y de la asistencia que pueda necesitar durante el trayecto.
+FUENTE: Real Decreto 1030/2006, cartera de servicios comunes del Sistema Nacional de Salud (BOE), anexo VIII
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2006-16212
+
+ID: trastorno_personalidad
+TERMINO: Trastorno de la personalidad
+ALIAS: trastornos de personalidad
+DEFINICION: Patrón persistente y poco flexible de percibir las situaciones, relacionarse y comportarse que causa malestar o dificulta la vida cotidiana. Puede afectar, por ejemplo, a las relaciones personales y al desempeño laboral.
+FUENTE: MedlinePlus, «Trastornos de la personalidad»
+FUENTE_URL: https://medlineplus.gov/spanish/personalitydisorders.html
+
+ID: tres_erres
+TERMINO: Principio de las tres erres
+DEFINICION: Criterio de protección animal que orienta la elección de alternativas al uso de animales vivos, el número de animales empleados y las condiciones en que se los aloja, cuida y utiliza. Su finalidad es evitar el uso innecesario de animales y limitar su sufrimiento.
+FUENTE: Real Decreto 53/2013, protección de los animales utilizados con fines científicos y docentes (BOE), art. 4
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2013-1337
+
+ID: triaje
+TERMINO: Triaje
+DEFINICION: Clasificación de pacientes según la rapidez con que necesitan ser atendidos. Permite distinguir a quienes requieren una intervención inmediata de quienes pueden esperar. En incidentes con múltiples víctimas se tiene en cuenta también la disponibilidad de recursos.
+FUENTE: Organización Mundial de la Salud, Interagency Integrated Triage Tool
+FUENTE_URL: https://www.who.int/tools/triage
+
+ID: uci
+TERMINO: UCI
+ALIAS: unidad de cuidados intensivos
+DEFINICION: Unidad de cuidados intensivos. Área hospitalaria en la que un equipo especializado atiende a pacientes graves que necesitan vigilancia continua y medios para mantener o sustituir temporalmente funciones vitales, como la respiración.
+FUENTE: Ministerio de Sanidad, Unidad de cuidados intensivos. Estándares y recomendaciones
+FUENTE_URL: https://www.sanidad.gob.es/areas/calidadAsistencial/excelenciaClinica/docs/UCI.pdf
+
+ID: unidosis
+TERMINO: Unidosis
+ALIAS: dosis unitaria
+DEFINICION: Cantidad de medicamento preparada e identificada para una sola administración. En el sistema de distribución por dosis unitarias, la farmacia organiza las dosis que corresponden a cada paciente según la prescripción.
+FUENTE: OPS, Guía para el desarrollo de servicios farmacéuticos hospitalarios, Sistema de distribución de medicamentos por dosis unitarias
+FUENTE_URL: https://www.sefh.es/bibliotecavirtual/ops/sdmdu.pdf
+
+ID: urgencia
+TERMINO: Urgencia
+DEFINICION: Situación clínica que hace necesaria una atención sanitaria inmediata. Puede atenderse en un centro sanitario, en el domicilio del paciente o en el lugar donde se produce el incidente.
+FUENTE: Real Decreto 1030/2006, cartera de servicios comunes del Sistema Nacional de Salud (BOE), anexo IV
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2006-16212
+
+ID: urgencia_psiquiatrica
+TERMINO: Urgencia psiquiátrica
+DEFINICION: Alteración aguda del pensamiento, el estado de ánimo o la conducta que precisa valoración y atención sin demora. Puede aparecer en una persona sin antecedentes de enfermedad mental.
+FUENTE: Sacyl, Manual de actuación clínica en las Unidades Medicalizadas de Emergencia, «Urgencias psiquiátricas»
+FUENTE_URL: https://www.saludcastillayleon.es/institucion/es/biblioteca/materiales-consejeria-sanidad/buscador/manual-actuacion-clinica-unidades-medicalizadas-emergencia.ficheros/1514234-Manual%2520de%2520actuaci%25C3%25B3n%2520cl%25C3%25ADnica%2520en%2520las%2520Unidades%2520Medicalizadas%2520de%2520Emergencia%2520Volumen%25201.pdf
+
+ID: urgencias
+TERMINO: Servicio de urgencias
+ALIAS: urgencias | urgencias hospitalarias | unidad de urgencias | área sanitaria de urgencias | puerta de urgencia
+DEFINICION: Área asistencial que recibe a personas con problemas agudos de salud de distinta gravedad. En ella se valora la prioridad de la atención, se inicia la asistencia y se decide el destino posterior del paciente.
+FUENTE: Real Decreto 1277/2003, bases generales sobre autorización de centros, servicios y establecimientos sanitarios, anexo II (BOE), unidad de Urgencias y Emergencias
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2003-19572
+
+ID: vehiculo_prioritario
+TERMINO: Vehículo prioritario
+ALIAS: vehículos de servicio de urgencia
+DEFINICION: Vehículo de un servicio como la asistencia sanitaria, la policía o la extinción de incendios que circula en servicio urgente y anuncia su presencia mediante las señales reglamentarias. La condición de prioritario depende del servicio que esté realizando.
+FUENTE: Real Decreto 1428/2003, Reglamento General de Circulación (BOE), arts. 67 y 68
+FUENTE_URL: https://www.boe.es/buscar/act.php?id=BOE-A-2003-23514
+
+ID: ventilacion_manual
+TERMINO: Ventilación manual
+DEFINICION: Forma de asistencia respiratoria en la que se impulsa aire hacia los pulmones mediante la compresión manual de una bolsa. El resucitador manual dispone de una válvula y puede conectarse a una mascarilla.
+FUENTE: Clínica Universidad de Navarra, Diccionario médico, «Ambú»
+FUENTE_URL: https://www.cun.es/diccionario-medico/terminos/ambu
+
+ID: via_oral
+TERMINO: Vía oral
+DEFINICION: Forma de tomar alimentos, líquidos o medicamentos por la boca. En el contexto de la alimentación implica que la persona traga lo que ingiere.
+FUENTE: Instituto Nacional del Cáncer de EE. UU., Diccionario de cáncer, «Oral»
+FUENTE_URL: https://www.cancer.gov/espanol/publicaciones/diccionarios/diccionario-cancer/def/oral
+
+ID: via_transmision
+TERMINO: Vía de transmisión
+ALIAS: mecanismos de transmisión
+DEFINICION: Forma en que un agente infeccioso pasa desde una fuente a una persona susceptible. La transmisión puede ser directa, por contacto inmediato, o indirecta, cuando interviene un elemento intermediario.
+FUENTE: Ministerio de Sanidad, Protocolos de vigilancia sanitaria específica. Agentes biológicos, mecanismos de transmisión
+FUENTE_URL: https://www.sanidad.gob.es/areas/saludLaboral/guiasVigiTrabajadores/protocolosVigilancia/docs/agentes_biologicos.pdf
+
+ID: zona_mortuoria
+TERMINO: Zona mortuoria
+DEFINICION: Área del hospital destinada a la atención y custodia de las personas fallecidas antes de su traslado. Incluye el espacio de depósito temporal de los cadáveres.
+FUENTE: Gobierno de Canarias, Decreto 132/2014 de Sanidad Mortuoria, arts. 1 y 3 (BOC)
+FUENTE_URL: https://www.gobiernodecanarias.org/boc/2015/004/001.html

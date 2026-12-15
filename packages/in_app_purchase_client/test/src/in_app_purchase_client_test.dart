@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_client/src/in_app_purchase_client.dart';
-import 'package:in_app_purchase_client/src/store_connection.dart';
+import 'package:in_app_purchase_client/src/connections/store_connection.dart';
 import 'package:entitlement_repository/entitlement_repository.dart';
 
 void main() {
@@ -69,7 +69,7 @@ void main() {
       });
     });
 
-    group('buy', () {
+    group('startPurchase', () {
       test('buys the offer whose price it showed', () async {
         final discount = ProductDetails(
           id: 'premium',
@@ -82,21 +82,21 @@ void main() {
         connection.productDetails = [premiumDetails, discount];
 
         final shown = await client.products({'premium'});
-        await client.buy('premium');
+        await client.startPurchase('premium');
 
         expect(shown.single.price.formatted, '9,99 €');
         expect(connection.boughtProducts, [premiumDetails]);
       });
 
       test('opens the sheet for the product', () async {
-        await client.buy('premium');
+        await client.startPurchase('premium');
 
         expect(connection.boughtProducts, [premiumDetails]);
       });
 
       test('reuses the product already queried', () async {
         await client.products({'premium'});
-        await client.buy('premium');
+        await client.startPurchase('premium');
 
         expect(connection.queriedProductIds, hasLength(1));
       });
@@ -105,7 +105,7 @@ void main() {
         connection.productDetails = [];
 
         expect(
-          client.buy('premium'),
+          client.startPurchase('premium'),
           throwsA(_failure(StoreFailure.productUnavailable)),
         );
       });
@@ -114,7 +114,7 @@ void main() {
         connection.productException = PlatformException(code: 'offline');
 
         expect(
-          client.buy('premium'),
+          client.startPurchase('premium'),
           throwsA(_failure(StoreFailure.storeUnavailable)),
         );
       });
@@ -124,7 +124,7 @@ void main() {
         connection.cannotPayFailure = StoreFailure.paymentNotAllowed;
 
         expect(
-          client.buy('premium'),
+          client.startPurchase('premium'),
           throwsA(_failure(StoreFailure.paymentNotAllowed)),
         );
       });
@@ -135,7 +135,7 @@ void main() {
         );
 
         expect(
-          client.buy('premium'),
+          client.startPurchase('premium'),
           throwsA(_failure(StoreFailure.alreadyOwned)),
         );
       });
@@ -143,7 +143,10 @@ void main() {
       test('fails for any other error the plugin throws', () {
         connection.buyException = PlatformException(code: 'storekit2_error');
 
-        expect(client.buy('premium'), throwsA(_failure(StoreFailure.unknown)));
+        expect(
+          client.startPurchase('premium'),
+          throwsA(_failure(StoreFailure.unknown)),
+        );
       });
 
       test('is already owned when the sheet does not open for one', () {
@@ -151,7 +154,7 @@ void main() {
         connection.owned = [_purchase(PurchaseStatus.restored)];
 
         expect(
-          client.buy('premium'),
+          client.startPurchase('premium'),
           throwsA(_failure(StoreFailure.alreadyOwned)),
         );
       });
@@ -160,7 +163,7 @@ void main() {
         connection.started = false;
 
         expect(
-          client.buy('premium'),
+          client.startPurchase('premium'),
           throwsA(_failure(StoreFailure.storeUnavailable)),
         );
       });
@@ -179,9 +182,8 @@ void main() {
 
         expect(
           await report(purchase),
-          StoreTransaction(
+          PurchasedStoreTransaction(
             productId: 'premium',
-            status: StoreTransactionStatus.purchased,
             purchasedAt: DateTime.utc(2026, 12, 12, 17, 42),
             orderId: 'GPA.3301-2345-6789-01234',
             needsFinishing: true,
@@ -190,6 +192,29 @@ void main() {
         );
       });
 
+      test(
+        'delivers verified data but finishes the original payment event',
+        () async {
+          final original = _purchase(PurchaseStatus.purchased)
+            ..pendingCompletePurchase = true;
+          connection.verified = PurchaseDetails(
+            productID: 'premium',
+            purchaseID: original.purchaseID,
+            transactionDate: '3000',
+            verificationData: original.verificationData,
+            status: PurchaseStatus.restored,
+          );
+          final transaction =
+              await report(original) as PurchasedStoreTransaction;
+          expect(
+            transaction.purchasedAt,
+            DateTime.fromMillisecondsSinceEpoch(3000, isUtc: true),
+          );
+          await client.finishTransaction(transaction);
+          expect(connection.completed, [original]);
+        },
+      );
+
       test('report a purchase that fails the check as unverified', () async {
         connection.genuine = false;
         final purchase = _purchase(PurchaseStatus.purchased)
@@ -197,8 +222,14 @@ void main() {
 
         final transaction = await report(purchase);
 
-        expect(transaction.status, StoreTransactionStatus.failed);
-        expect(transaction.failure, StoreFailure.unverified);
+        expect(
+          transaction,
+          isA<FailedStoreTransaction>().having(
+            (event) => event.failure,
+            'failure',
+            StoreFailure.unverified,
+          ),
+        );
         expect(transaction.needsFinishing, isFalse);
       });
 
@@ -207,13 +238,20 @@ void main() {
 
         final transaction = await report(_purchase(PurchaseStatus.purchased));
 
-        expect(transaction.failure, StoreFailure.unverified);
+        expect(
+          transaction,
+          isA<FailedStoreTransaction>().having(
+            (event) => event.failure,
+            'failure',
+            StoreFailure.unverified,
+          ),
+        );
       });
 
       test('report a pending payment', () async {
         final transaction = await report(_purchase(PurchaseStatus.pending));
 
-        expect(transaction.status, StoreTransactionStatus.pending);
+        expect(transaction, isA<PendingStoreTransaction>());
         expect(transaction.productId, 'premium');
       });
 
@@ -222,7 +260,7 @@ void main() {
           _purchase(PurchaseStatus.canceled, productId: ''),
         );
 
-        expect(transaction.status, StoreTransactionStatus.cancelled);
+        expect(transaction, isA<CancelledStoreTransaction>());
         expect(transaction.productId, isEmpty);
       });
 
@@ -236,8 +274,14 @@ void main() {
 
         final transaction = await report(purchase);
 
-        expect(transaction.status, StoreTransactionStatus.failed);
-        expect(transaction.failure, StoreFailure.alreadyOwned);
+        expect(
+          transaction,
+          isA<FailedStoreTransaction>().having(
+            (event) => event.failure,
+            'failure',
+            StoreFailure.alreadyOwned,
+          ),
+        );
       });
 
       test('keep the order of a batch', () async {
@@ -247,22 +291,21 @@ void main() {
           _purchase(PurchaseStatus.purchased),
         ]);
 
-        expect((await transactions).map((transaction) => transaction.status), [
-          StoreTransactionStatus.pending,
-          StoreTransactionStatus.purchased,
+        expect(await transactions, [
+          isA<PendingStoreTransaction>(),
+          isA<PurchasedStoreTransaction>(),
         ]);
       });
     });
 
-    group('owned', () {
+    group('fetchOwnedPurchases', () {
       test('is what the account owns', () async {
         final purchase = _purchase(PurchaseStatus.restored);
         connection.owned = [purchase];
 
-        expect(await client.owned(), [
-          StoreTransaction(
+        expect(await client.fetchOwnedPurchases(), [
+          PurchasedStoreTransaction(
             productId: 'premium',
-            status: StoreTransactionStatus.purchased,
             purchasedAt: DateTime.utc(2026, 12, 12, 17, 42),
             orderId: 'GPA.3301-2345-6789-01234',
             handle: purchase,
@@ -278,20 +321,19 @@ void main() {
         );
 
         expect(
-          client.owned(),
+          client.fetchOwnedPurchases(),
           throwsA(isA<PurchaseStoreUnavailableException>()),
         );
       });
     });
 
-    group('finish', () {
+    group('finishTransaction', () {
       test('completes a purchase that needs it', () async {
         final purchase = _purchase(PurchaseStatus.purchased);
 
-        await client.finish(
-          StoreTransaction(
+        await client.finishTransaction(
+          PurchasedStoreTransaction(
             productId: 'premium',
-            status: StoreTransactionStatus.purchased,
             needsFinishing: true,
             handle: purchase,
           ),
@@ -301,10 +343,9 @@ void main() {
       });
 
       test('does nothing for one that does not', () async {
-        await client.finish(
-          StoreTransaction(
+        await client.finishTransaction(
+          PurchasedStoreTransaction(
             productId: 'premium',
-            status: StoreTransactionStatus.purchased,
             handle: _purchase(PurchaseStatus.purchased),
           ),
         );
@@ -314,10 +355,9 @@ void main() {
 
       test('refuses a transaction from another client', () {
         expect(
-          client.finish(
-            const StoreTransaction(
+          client.finishTransaction(
+            const PurchasedStoreTransaction(
               productId: 'premium',
-              status: StoreTransactionStatus.purchased,
               needsFinishing: true,
             ),
           ),
@@ -411,6 +451,7 @@ final class _FakeStoreConnection implements StoreConnection {
   List<PurchaseDetails> owned = [];
   Object? ownedError;
   bool genuine = true;
+  PurchaseDetails? verified;
   Object? genuineError;
 
   final List<Set<String>> queriedProductIds = [];
@@ -461,11 +502,11 @@ final class _FakeStoreConnection implements StoreConnection {
   }
 
   @override
-  Future<bool> isGenuine(PurchaseDetails purchase) async {
+  Future<PurchaseDetails?> verifiedPurchase(PurchaseDetails purchase) async {
     if (genuineError case final error?) {
       throw error;
     }
-    return genuine;
+    return genuine ? (verified ?? purchase) : null;
   }
 
   @override

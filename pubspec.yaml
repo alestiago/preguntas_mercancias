@@ -28,10 +28,12 @@ workspace:
   - packages/in_app_purchase_client
   - packages/questions_bank/transporte_mercancias_questions_bank
   - packages/questions_bank/scs_enfermero_questions_bank
+  - packages/questions_bank/scs_celador_questions_bank
   - packages/ui_kit
   - packages/quiz_app
   - packages/flutter_test_kit
   - packages/quiz_app_test
   - apps/pm_app
   - apps/scs_preguntas
+  - apps/scs_celador
   - widgetbook

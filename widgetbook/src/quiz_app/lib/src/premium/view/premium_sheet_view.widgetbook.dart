@@ -44,9 +44,9 @@ final premiumSheetViewComponent = WidgetbookComponent(
             ...Feature.values.where((other) => other != feature),
           ],
           endsAt: endsAt ? DateTime(2027, 12, 14) : null,
-          offer: offer,
+          offerStatus: offer,
           price: offer == PremiumOfferStatus.ready ? '9,99 €' : null,
-          purchase: purchase,
+          purchaseStatus: purchase,
         );
         return UseCaseFrame(
           scrollable: false,

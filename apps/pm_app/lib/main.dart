@@ -12,5 +12,5 @@ void main() => runQuizApp(
     // Sent with every event: never change it after a release.
     app: 'preguntas_mercancias',
   ),
-  purchaseClient: pmPurchaseClient,
+  purchaseClient: createPmPurchaseClient,
 );

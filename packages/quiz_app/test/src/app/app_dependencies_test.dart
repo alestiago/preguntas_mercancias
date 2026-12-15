@@ -153,6 +153,38 @@ void main() {
     expect(settingsRepository.closeCallCount, 0);
   });
 
+  testWidgets('resuming refreshes access until the owner is disposed', (
+    tester,
+  ) async {
+    // The owner closes these fakes before the widget test's clock stops.
+    final entitlements = FakeEntitlementRepository();
+    await tester.pumpWidget(
+      AppDependenciesOwner(
+        dependencies: testAppDependencies(
+          entitlementRepository: entitlements,
+          examRepository: FakeExamRepository(),
+          examPresetRepository: FakeExamPresetRepository(),
+          studyProgressRepository: FakeStudyProgressRepository(),
+          settingsRepository: FakeSettingsRepository(),
+        ),
+        child: const SizedBox.shrink(),
+      ),
+    );
+    void resume() {
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    }
+
+    resume();
+    await tester.pump();
+    expect(entitlements.refreshAccessCallCount, 1);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+    expect(entitlements.closeCallCount, 1);
+    resume();
+    expect(entitlements.refreshAccessCallCount, 1);
+  });
+
   testWidgets('reports asynchronous dependency close failures', (tester) async {
     final progressStore = _FailingQuestionProgressStore();
     // Closed by the dependencies, which the test checks.

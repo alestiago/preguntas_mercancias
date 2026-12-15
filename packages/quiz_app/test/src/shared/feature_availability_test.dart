@@ -57,7 +57,7 @@ void main() {
         expect(
           const FeatureLocked(
             feature: Feature.customPreset,
-            offer: Entitlement.premium,
+            entitlement: Entitlement.premium,
           ).isPaidFeature,
           isTrue,
         );
@@ -76,7 +76,7 @@ void main() {
         ),
         const FeatureLocked(
           feature: Feature.officialExam,
-          offer: Entitlement.premium,
+          entitlement: Entitlement.premium,
           spentLimit: 3,
         ),
       );

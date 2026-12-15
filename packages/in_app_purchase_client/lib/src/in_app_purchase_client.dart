@@ -3,8 +3,10 @@ import 'package:flutter/services.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:entitlement_repository/entitlement_repository.dart';
 
+import 'connections/app_store_connection.dart';
+import 'connections/play_store_connection.dart';
+import 'connections/store_connection.dart';
 import 'google_play_signature.dart';
-import 'store_connection.dart';
 
 /// The device's store through Flutter's `in_app_purchase` plugin: the
 /// [PurchaseClient] of the App Store and Play Store builds (ADR 0011).
@@ -70,7 +72,7 @@ final class InAppPurchaseClient implements PurchaseClient {
   }
 
   @override
-  Future<void> buy(String productId) async {
+  Future<void> startPurchase(String productId) async {
     var details = _productDetails[productId];
     if (details == null) {
       try {
@@ -117,7 +119,7 @@ final class InAppPurchaseClient implements PurchaseClient {
       );
 
   @override
-  Future<List<StoreTransaction>> owned() async {
+  Future<List<PurchasedStoreTransaction>> fetchOwnedPurchases() async {
     final List<PurchaseDetails> purchases;
     try {
       purchases = await _connection.ownedPurchases();
@@ -128,7 +130,7 @@ final class InAppPurchaseClient implements PurchaseClient {
   }
 
   @override
-  Future<void> finish(StoreTransaction transaction) async {
+  Future<void> finishTransaction(StoreTransaction transaction) async {
     if (!transaction.needsFinishing) {
       return;
     }
@@ -147,32 +149,31 @@ final class InAppPurchaseClient implements PurchaseClient {
     switch (purchase.status) {
       case PurchaseStatus.purchased:
       case PurchaseStatus.restored:
-        final bool genuine;
+        final PurchaseDetails? verified;
         try {
-          genuine = await _connection.isGenuine(purchase);
+          verified = await _connection.verifiedPurchase(purchase);
         } on Object {
           // Unchecked counts as unverified. Left unfinished, the App Store
           // delivers it again on the next launch.
           return _unverified(purchase);
         }
-        return genuine ? _purchased(purchase) : _unverified(purchase);
+        return verified == null
+            ? _unverified(purchase)
+            : _purchased(verified, original: purchase);
       case PurchaseStatus.pending:
-        return StoreTransaction(
+        return PendingStoreTransaction(
           productId: purchase.productID,
-          status: StoreTransactionStatus.pending,
           handle: purchase,
         );
       case PurchaseStatus.canceled:
-        return StoreTransaction(
+        return CancelledStoreTransaction(
           productId: purchase.productID,
-          status: StoreTransactionStatus.cancelled,
           needsFinishing: purchase.pendingCompletePurchase,
           handle: purchase,
         );
       case PurchaseStatus.error:
-        return StoreTransaction(
+        return FailedStoreTransaction(
           productId: purchase.productID,
-          status: StoreTransactionStatus.failed,
           failure: failureOf(purchase.error),
           needsFinishing: purchase.pendingCompletePurchase,
           handle: purchase,
@@ -180,21 +181,27 @@ final class InAppPurchaseClient implements PurchaseClient {
     }
   }
 
-  StoreTransaction _purchased(PurchaseDetails purchase) {
-    return StoreTransaction(
+  PurchasedStoreTransaction _purchased(
+    PurchaseDetails purchase, {
+    PurchaseDetails? original,
+  }) {
+    // Fulfill from verified data, finish the plugin event that opened the sheet.
+    final handle = original ?? purchase;
+    return PurchasedStoreTransaction(
       productId: purchase.productID,
-      status: StoreTransactionStatus.purchased,
       purchasedAt: _dateOf(purchase.transactionDate),
       orderId: _connection.orderIdOf(purchase),
-      needsFinishing: purchase.pendingCompletePurchase,
-      handle: purchase,
+      transactionId: store == PurchaseStore.appStore
+          ? purchase.purchaseID
+          : null,
+      needsFinishing: handle.pendingCompletePurchase,
+      handle: handle,
     );
   }
 
-  static StoreTransaction _unverified(PurchaseDetails purchase) {
-    return StoreTransaction(
+  static FailedStoreTransaction _unverified(PurchaseDetails purchase) {
+    return FailedStoreTransaction(
       productId: purchase.productID,
-      status: StoreTransactionStatus.failed,
       failure: StoreFailure.unverified,
       handle: purchase,
     );

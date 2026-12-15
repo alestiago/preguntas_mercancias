@@ -30,6 +30,13 @@ final class FeaturePolicy extends Equatable {
   /// "un año", so a different duration needs new copy.
   final Map<Entitlement, Duration> durations;
 
+  /// When a purchase made at [purchasedAt] expires. Null for lifetime access.
+  DateTime? expirationFor(Entitlement entitlement, DateTime purchasedAt) =>
+      switch (durations[entitlement]) {
+        final duration? => purchasedAt.add(duration),
+        null => null,
+      };
+
   /// The rule that applies to a user who owns [owned]: that of the first owned
   /// entitlement, in the order of [Entitlement.values], that grants one, else
   /// the free rule.

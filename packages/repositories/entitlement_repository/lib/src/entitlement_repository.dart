@@ -1,13 +1,12 @@
 import 'package:quiz_entitlements/quiz_entitlements.dart';
 
-import 'affiliate.dart';
-import 'purchase.dart';
-import 'purchase_offer.dart';
-import 'purchase_outcome.dart';
+import 'models/affiliate.dart';
+import 'models/purchase.dart';
+import 'models/purchase_offer.dart';
+import 'models/purchase_outcome.dart';
 
 /// What the user may use, what they bought, what buying costs, and the
-/// affiliate code that attributes (and maybe discounts) a purchase
-/// (ADR 0011, ADR 0012).
+/// affiliate code applied to offers (ADR 0011, ADR 0012).
 ///
 /// Features never ask whether the user is Premium: their BLoC follows
 /// [watchAccess] to show what is available, and calls [use] where a limited
@@ -26,8 +25,12 @@ abstract interface class EntitlementRepository {
   /// What the user may use: the app's policy, the entitlements the app treats
   /// the user as owning (their purchases, or in a debug build the developer
   /// override) and their uses. A new value after each purchase, restore,
-  /// sync, use or override change.
+  /// sync, use, override change, expiration or refresh.
   Stream<FeatureAccess> watchAccess();
+
+  /// Re-evaluates access and purchase status against the device clock when
+  /// the app resumes. Works offline.
+  Future<void> refreshAccess();
 
   /// Decides whether the user may use [feature] now and, when the decision is
   /// [AllowedFeatureDecision], records one use. Returns the decision from
@@ -47,12 +50,12 @@ abstract interface class EntitlementRepository {
   Future<void> setOverride(Set<Entitlement>? entitlements);
 
   /// What the user bought, from the local copy first, then after each
-  /// purchase, restore or sync that changes it. It keeps a purchase that has
+  /// purchase, restore, sync, expiration or refresh. It keeps a purchase that has
   /// ended (`Purchase.endsAt`) until the store stops reporting it.
   Stream<List<Purchase>> watchPurchases();
 
-  /// What buying [entitlement] costs now, with the applied affiliate's
-  /// discount where the store allows one.
+  /// The store price for [entitlement] and any applied affiliate. The code
+  /// alone never changes the price.
   ///
   /// Returns null when this store doesn't sell [entitlement]. Throws a
   /// [PurchaseStoreUnavailableException] when the store can't be reached, so
@@ -61,9 +64,9 @@ abstract interface class EntitlementRepository {
 
   /// Opens the store's payment sheet for [offer] and waits for the user.
   ///
-  /// Never throws: every way it can end is a [PurchaseOutcome]. A completed
-  /// purchase is in the local copy, and in [watchPurchases], before this
-  /// returns.
+  /// Never throws. A completed purchase is visible to [watchPurchases]
+  /// before this returns. If writing fails it remains in memory and the
+  /// store can redeliver it. A lost connection can still be reconciled later.
   Future<PurchaseOutcome> buy(PurchaseOffer offer);
 
   /// Asks the store what this account owns and replaces the local copy with
@@ -75,8 +78,8 @@ abstract interface class EntitlementRepository {
   Future<Set<Entitlement>> restore();
 
   /// Checks [code], ignoring case and surrounding spaces. When it is valid,
-  /// it replaces any code applied before: later offers carry its discount, and
-  /// later purchases are attributed to its affiliate.
+  /// it replaces any code applied before. Offers carry the affiliate.
+  /// Purchase attribution and store discounts are still planned.
   ///
   /// Never throws: an unknown code or a failed check changes nothing.
   Future<AffiliateCodeCheck> applyAffiliateCode(String code);
@@ -85,8 +88,7 @@ abstract interface class EntitlementRepository {
   /// each change.
   Stream<Affiliate?> watchAffiliate();
 
-  /// Removes the applied code. Later offers have no discount, and later
-  /// purchases no affiliate. Purchases already made keep theirs.
+  /// Removes the applied code from subsequent offers.
   Future<void> removeAffiliateCode();
 
   /// Releases the resources the repository owns.

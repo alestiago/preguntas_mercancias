@@ -1,0 +1,78 @@
+# Reviewed polarity of the questions whose wording leaves it in doubt: one
+# question per line, its code and "positive" or "negative". Read by
+# tools/analyze_questions.dart; list the questions still to review with
+# `dart run tools/analyze_questions.dart --polarity-candidates`.
+#
+# negative: the key is picked out by a negated property among alternatives,
+#   so the other three answers share the property and the key is the
+#   exception. "¿Cuál no es…?", "señale la INCORRECTA", "¿en qué caso no se
+#   aplica…?", "¿dónde no puede…?", "NO se encuentra:".
+# positive: everything else, including
+#   - negations of the circumstances: "si no hay pacto, ¿quién paga…?";
+#   - limits: "¿a qué cantidad no puede ser inferior…?", "no podrá exceder de:";
+#   - double negatives: "¿qué requisito no puede faltar…?", "no se pueden
+#     conducir sin…".
+#
+# Labelled by Codex from the full prompts on 2026-12-15.
+CEL23-001 negative
+CEL23-008 negative
+CEL23-014 negative
+CEL23-015 negative
+CEL23-019 negative
+CEL23-027 positive
+CEL23-028 positive
+CEL23-029 negative
+CEL23-036 negative
+CEL23-039 positive
+CEL23-054 negative
+CEL23-056 positive
+CEL23-059 negative
+CEL23-062 positive
+CEL23-066 negative
+CEL23-079 positive
+CEL23-080 positive
+CEL23-087 negative
+CEL23-088 negative
+CEL23-089 negative
+CEL23-091 negative
+CEL23-092 negative
+CEL23-097 negative
+CEL23-100 negative
+CEL23-101 negative
+CEL23-109 positive
+CEL23-112 negative
+CEL23-121 negative
+CEL23-128 negative
+CEL23-131 negative
+CEL23-132 positive
+CEL23-134 negative
+CEL23-140 negative
+CEL23-141 negative
+CEL23-144 negative
+CEL23-145 negative
+CEL23-147 negative
+CEL23-155 negative
+CEL23-167 negative
+CEL23-171 negative
+CEL23-172 negative
+CEL23-175 positive
+CEL23-182 negative
+CEL23-190 positive
+CEL23-191 negative
+CEL23-193 negative
+CEL23-197 negative
+CEL23-209 negative
+CEL23-211 positive
+CEL23-235 negative
+CEL23-239 negative
+CEL23-243 negative
+CEL23-247 negative
+CEL23-248 positive
+CEL23-260 negative
+CEL23-264 negative
+CEL23-266 negative
+CEL23-267 negative
+CEL23-270 negative
+CEL23-271 negative
+CEL23-273 negative
+CEL23-287 negative

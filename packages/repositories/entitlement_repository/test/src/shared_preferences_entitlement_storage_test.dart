@@ -26,6 +26,21 @@ void main() {
       storage = SharedPreferencesEntitlementStorage(keyPrefix: 'app');
     });
 
+    test('retries opening preferences after a transient failure', () async {
+      var calls = 0;
+      final retrying = SharedPreferencesEntitlementStorage(
+        keyPrefix: 'test',
+        loadPreferences: () async {
+          if (++calls == 1) throw StateError('unavailable');
+          return SharedPreferences.getInstance();
+        },
+      );
+      await expectLater(retrying.loadPurchases(), throwsStateError);
+      await retrying.savePurchases([purchase]);
+      expect(await retrying.loadPurchases(), [purchase]);
+      expect(calls, 2);
+    });
+
     test('starts empty', () async {
       expect(await storage.loadPurchases(), isEmpty);
       expect(await storage.loadAffiliate(), isNull);
@@ -41,6 +56,7 @@ void main() {
 
     test('keeps when a purchase ends', () async {
       final ending = Purchase(
+        transactionId: 'storekit-42',
         entitlement: Entitlement.premium,
         store: PurchaseStore.appStore,
         purchasedAt: DateTime.utc(2026, 12, 12, 17, 42),
@@ -54,8 +70,9 @@ void main() {
       );
       expect(
         (saved as List).single,
-        containsPair('ends_at', '2027-12-12T17:42:00.000Z'),
+        containsPair('transaction_id', 'storekit-42'),
       );
+      expect(saved.single, containsPair('ends_at', '2027-12-12T17:42:00.000Z'));
     });
 
     test('keeps a purchase without a date or order', () async {

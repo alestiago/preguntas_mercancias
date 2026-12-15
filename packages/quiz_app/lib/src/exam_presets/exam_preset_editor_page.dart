@@ -388,7 +388,7 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
     final unlocked = await PremiumSheet.show(
       context,
       feature: locked.feature,
-      offer: locked.offer,
+      entitlement: locked.entitlement,
     );
     if (unlocked && context.mounted) {
       await _save(context);

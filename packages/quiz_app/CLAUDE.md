@@ -11,7 +11,7 @@ agents most often get wrong:
   (`shared/feature_availability.dart`) in its state, and calls `use(feature)`
   where the use happens (`ExamSetupCubit.claimStart`). Never check for
   Premium or which app this is. Tapping something `FeatureLocked` opens
-  `PremiumSheet.show(context, feature: locked.feature, offer: locked.offer)`
+  `PremiumSheet.show(context, feature: locked.feature, entitlement: locked.entitlement)`
   (`premium/`); it completes with true once the feature is unlocked. A
   feature the user bought (`FeatureAvailable.grantedBy`) keeps Premium's
   mark (`PremiumBadge` where `isPaidFeature`, `PremiumButton` as its main

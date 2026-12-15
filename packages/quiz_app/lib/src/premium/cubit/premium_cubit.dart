@@ -38,10 +38,7 @@ final class PremiumCubit extends Cubit<PremiumState> with StreamWatching {
       onData: (access) => emit(
         state.copyWith(
           benefits: _benefits(access.policy),
-          endsAt: () => switch (access.policy.durations[entitlement]) {
-            final duration? => access.at.add(duration),
-            null => null,
-          },
+          endsAt: () => access.policy.expirationFor(entitlement, access.at),
           isUnlocked: access.decide(feature) is AllowedFeatureDecision,
         ),
       ),
@@ -54,14 +51,19 @@ final class PremiumCubit extends Cubit<PremiumState> with StreamWatching {
   /// Asks the store what [entitlement] costs, again after a failure.
   Future<void> loadOffer() async {
     _offer = null;
-    emit(state.copyWith(offer: PremiumOfferStatus.loading, price: () => null));
+    emit(
+      state.copyWith(
+        offerStatus: PremiumOfferStatus.loading,
+        price: () => null,
+      ),
+    );
     try {
       final offer = await entitlementRepository.offerFor(entitlement);
       if (isClosed) return;
       _offer = offer;
       emit(
         state.copyWith(
-          offer: offer == null
+          offerStatus: offer == null
               ? PremiumOfferStatus.notForSale
               : PremiumOfferStatus.ready,
           price: () => offer?.price.formatted,
@@ -70,7 +72,7 @@ final class PremiumCubit extends Cubit<PremiumState> with StreamWatching {
     } on PurchaseStoreUnavailableException catch (error, stackTrace) {
       addError(error, stackTrace);
       if (isClosed) return;
-      emit(state.copyWith(offer: PremiumOfferStatus.storeUnavailable));
+      emit(state.copyWith(offerStatus: PremiumOfferStatus.storeUnavailable));
     }
   }
 
@@ -78,15 +80,15 @@ final class PremiumCubit extends Cubit<PremiumState> with StreamWatching {
   /// the store is open is ignored.
   Future<void> buy() async {
     final offer = _offer;
-    if (offer == null || state.purchase == PremiumPurchaseStatus.buying) {
+    if (offer == null || state.purchaseStatus == PremiumPurchaseStatus.buying) {
       return;
     }
-    emit(state.copyWith(purchase: PremiumPurchaseStatus.buying));
+    emit(state.copyWith(purchaseStatus: PremiumPurchaseStatus.buying));
     final outcome = await entitlementRepository.buy(offer);
     if (isClosed) return;
     emit(
       state.copyWith(
-        purchase: switch (outcome) {
+        purchaseStatus: switch (outcome) {
           // The access that follows unlocks the feature and closes the sheet.
           CompletedPurchaseOutcome() ||
           CancelledPurchaseOutcome() => PremiumPurchaseStatus.idle,
@@ -168,9 +170,9 @@ final class PremiumState extends Equatable {
     required this.feature,
     Iterable<Feature> benefits = const [],
     this.endsAt,
-    this.offer = PremiumOfferStatus.loading,
+    this.offerStatus = PremiumOfferStatus.loading,
     this.price,
-    this.purchase = PremiumPurchaseStatus.idle,
+    this.purchaseStatus = PremiumPurchaseStatus.idle,
     this.isUnlocked = false,
   }) : benefits = List.unmodifiable(benefits);
 
@@ -183,13 +185,13 @@ final class PremiumState extends Equatable {
   /// When Premium would end if bought now. Null when it never ends.
   final DateTime? endsAt;
 
-  final PremiumOfferStatus offer;
+  final PremiumOfferStatus offerStatus;
 
-  /// The price as the store formats it, such as "9,99 €", when [offer] is
+  /// The price as the store formats it, such as "9,99 €", when [offerStatus] is
   /// ready.
   final String? price;
 
-  final PremiumPurchaseStatus purchase;
+  final PremiumPurchaseStatus purchaseStatus;
 
   /// The user may now use [feature]: the sheet closes.
   final bool isUnlocked;
@@ -197,24 +199,24 @@ final class PremiumState extends Equatable {
   /// Whether the buy button works: the price is known and the store isn't
   /// already open.
   bool get canBuy =>
-      offer == PremiumOfferStatus.ready &&
-      purchase != PremiumPurchaseStatus.buying;
+      offerStatus == PremiumOfferStatus.ready &&
+      purchaseStatus != PremiumPurchaseStatus.buying;
 
   PremiumState copyWith({
     Iterable<Feature>? benefits,
     DateTime? Function()? endsAt,
-    PremiumOfferStatus? offer,
+    PremiumOfferStatus? offerStatus,
     String? Function()? price,
-    PremiumPurchaseStatus? purchase,
+    PremiumPurchaseStatus? purchaseStatus,
     bool? isUnlocked,
   }) {
     return PremiumState(
       feature: feature,
       benefits: benefits ?? this.benefits,
       endsAt: endsAt == null ? this.endsAt : endsAt(),
-      offer: offer ?? this.offer,
+      offerStatus: offerStatus ?? this.offerStatus,
       price: price == null ? this.price : price(),
-      purchase: purchase ?? this.purchase,
+      purchaseStatus: purchaseStatus ?? this.purchaseStatus,
       isUnlocked: isUnlocked ?? this.isUnlocked,
     );
   }
@@ -224,9 +226,9 @@ final class PremiumState extends Equatable {
     feature,
     benefits,
     endsAt,
-    offer,
+    offerStatus,
     price,
-    purchase,
+    purchaseStatus,
     isUnlocked,
   ];
 }

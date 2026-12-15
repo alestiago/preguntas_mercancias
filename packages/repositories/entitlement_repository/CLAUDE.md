@@ -9,12 +9,15 @@ See [README.md](README.md). Rules agents most often get wrong:
   is a Flutter package only for `shared_preferences`, like
   `settings_repository`. It depends on `quiz_entitlements` for the rules
   (`FeaturePolicy`, `FeatureAccess`), never the other way round.
-- **Save, then finish.** `PurchaseClient.finish` is called only after the
+- **Save, then finish.** `PurchaseClient.finishTransaction` is called only after the
   purchase is saved, and never for an unverified one. Finishing first loses a
   paid purchase if the app dies.
 - **A sync replaces one store's purchases**, never another's (a web purchase
   survives a Play sync), and never drops a purchase delivered while it waited.
   `store_entitlement_repository_test.dart` covers both.
+- **Reconciliation** lives in `purchases/purchase_reconciler.dart`.
+  `PurchaseCoordinator` serializes writes and acknowledgements. Store fetches
+  stay outside the queue so a restore never blocks a new payment.
 - **Features never ask "is the user Premium?"** Their BLoC follows
   `watchAccess` and calls `use` where a limited feature is used. The rules are
   the app's `FeaturePolicy`, passed to the constructor (ADR 0012).

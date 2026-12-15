@@ -17,12 +17,13 @@ void main() {
       bool withClient = true,
       FeaturePolicy policy = FeaturePolicy.unrestricted,
       bool allowsOverride = false,
+      DateTime Function()? clock,
     }) {
       final repository = StoreEntitlementRepository(
         storage: storage,
         policy: policy,
         allowsOverride: allowsOverride,
-        now: () => now,
+        now: clock ?? () => now,
         loadAffiliates: () async {
           if (affiliatesError case final error?) {
             throw error;
@@ -303,6 +304,75 @@ void main() {
       });
     });
 
+    group('concurrent updates', () {
+      final old = PurchasedStoreTransaction(
+        productId: 'premium',
+        purchasedAt: paidAt.subtract(const Duration(days: 400)),
+        orderId: 'old',
+      );
+
+      test('a late restore cannot roll back a repurchase', () async {
+        client.ownedGate = Completer();
+        client.ownedTransactions = [old];
+        final repository = createRepository();
+        client.deliver(unfinishedPremium);
+        await pumpEventQueue();
+        expect(storage.purchases, [playPurchase]);
+        client.ownedGate!.complete();
+        await pumpEventQueue();
+        expect(storage.purchases, [playPurchase]);
+        expect(await repository.watchPurchases().first, [playPurchase]);
+      });
+
+      test(
+        'ignores a snapshot older than the last successful restore',
+        () async {
+          final repository = createRepository();
+          await pumpEventQueue();
+          final first = Completer<List<PurchasedStoreTransaction>>();
+          final second = Completer<List<PurchasedStoreTransaction>>();
+          client.queries.addAll([first, second]);
+          final earlier = repository.restore();
+          final later = repository.restore();
+          second.complete([unfinishedPremium]);
+          expect(await later, {Entitlement.premium});
+          first.complete([]);
+          expect(await earlier, {Entitlement.premium});
+          expect(storage.purchases, [playPurchase]);
+        },
+      );
+
+      test('a slow save and a delivery never write concurrently', () async {
+        final repository = createRepository();
+        await pumpEventQueue();
+        events.clear();
+        final gate = storage.saveGate = Completer<void>();
+        final restore = repository.restore();
+        await pumpEventQueue();
+        client.deliver(unfinishedPremium);
+        await pumpEventQueue();
+        expect(events, ['save']);
+        gate.complete();
+        await restore;
+        await pumpEventQueue();
+        expect(events, ['save', 'save', 'finish premium']);
+        expect(storage.purchases, [playPurchase]);
+      });
+
+      test(
+        'the newest purchase wins in any batch and after a replay',
+        () async {
+          client.ownedTransactions = [unfinishedPremium, old];
+          createRepository();
+          await pumpEventQueue();
+          expect(storage.purchases, [playPurchase]);
+          client.deliver(old);
+          await pumpEventQueue();
+          expect(storage.purchases, [playPurchase]);
+        },
+      );
+    });
+
     group('offerFor', () {
       test("is the store's price", () async {
         final repository = createRepository();
@@ -398,12 +468,8 @@ void main() {
       });
 
       test('is cancelled when Google Play reports it without a product', () {
-        client.onBuy = (productId) => client.deliver(
-          const StoreTransaction(
-            productId: '',
-            status: StoreTransactionStatus.cancelled,
-          ),
-        );
+        client.onBuy = (productId) =>
+            client.deliver(const CancelledStoreTransaction(productId: ''));
 
         expect(
           repository.buy(offer),
@@ -412,12 +478,8 @@ void main() {
       });
 
       test('is pending, then owned once paid', () async {
-        client.onBuy = (productId) => client.deliver(
-          const StoreTransaction(
-            productId: 'premium',
-            status: StoreTransactionStatus.pending,
-          ),
-        );
+        client.onBuy = (productId) =>
+            client.deliver(const PendingStoreTransaction(productId: 'premium'));
 
         expect(await repository.buy(offer), const PendingPurchaseOutcome());
         expect(await ownedBy(repository), isEmpty);
@@ -442,9 +504,8 @@ void main() {
 
       test('fails when the store reports a failure', () async {
         client.onBuy = (productId) => client.deliver(
-          const StoreTransaction(
+          const FailedStoreTransaction(
             productId: 'premium',
-            status: StoreTransactionStatus.failed,
             failure: StoreFailure.storeUnavailable,
           ),
         );
@@ -470,9 +531,8 @@ void main() {
 
       test('never finishes nor delivers an unverified purchase', () async {
         client.onBuy = (productId) => client.deliver(
-          const StoreTransaction(
+          const FailedStoreTransaction(
             productId: 'premium',
-            status: StoreTransactionStatus.failed,
             failure: StoreFailure.unverified,
             needsFinishing: true,
           ),
@@ -484,6 +544,36 @@ void main() {
         );
         expect(events, ['buy premium']);
         expect(await ownedBy(repository), isEmpty);
+      });
+
+      test(
+        'a stream error releases buy and a later payment still counts',
+        () async {
+          final request = repository.buy(offer);
+          client.failStream();
+          expect(
+            await request,
+            const FailedPurchaseOutcome(PurchaseFailureReason.storeUnavailable),
+          );
+          client.deliver(unfinishedPremium);
+          await pumpEventQueue();
+          expect(storage.purchases, [playPurchase]);
+          expect(events.last, 'finish premium');
+        },
+      );
+
+      test('stream closure releases buy, recovers ownership and prevents a new sheet', () async {
+        final request = repository.buy(offer);
+        client.ownedTransactions = [unfinishedPremium];
+        await client.endStream();
+        const unavailable = FailedPurchaseOutcome(
+          PurchaseFailureReason.storeUnavailable,
+        );
+        expect(await request, unavailable);
+        expect(await repository.buy(offer), unavailable);
+        expect(client.boughtProductIds, ['premium']);
+        await pumpEventQueue();
+        expect(storage.purchases, [playPurchase]);
       });
 
       test('answers a second call with the same outcome', () async {
@@ -530,9 +620,8 @@ void main() {
           events.clear();
 
           client.deliver(
-            const StoreTransaction(
+            const PurchasedStoreTransaction(
               productId: 'old_product',
-              status: StoreTransactionStatus.purchased,
               needsFinishing: true,
             ),
           );
@@ -599,6 +688,97 @@ void main() {
         },
       );
 
+      test(
+        'a missing date never extends the same payment on restore',
+        () async {
+          var clock = now;
+          client.ownedTransactions = [
+            const PurchasedStoreTransaction(
+              productId: 'premium',
+              transactionId: 'a',
+            ),
+          ];
+          final repository = createRepository(
+            policy: premiumForAYear,
+            clock: () => clock,
+          );
+          await pumpEventQueue();
+          final first = storage.purchases.single;
+          expect(first.endsAt, now.add(aYear));
+          clock = now.add(aYear);
+          expect(await repository.restore(), isEmpty);
+          expect(storage.purchases.single, first);
+          client.ownedTransactions = [
+            const PurchasedStoreTransaction(
+              productId: 'premium',
+              transactionId: 'b',
+            ),
+          ];
+          expect(await repository.restore(), {Entitlement.premium});
+          expect(storage.purchases.single.endsAt, clock.add(aYear));
+        },
+      );
+
+      test(
+        'refresh rechecks the clock offline and keeps the receipt',
+        () async {
+          var clock = now;
+          storage.purchases = [
+            Purchase(
+              entitlement: Entitlement.premium,
+              store: PurchaseStore.web,
+              endsAt: now.add(aYear),
+            ),
+          ];
+          final repository = createRepository(
+            withClient: false,
+            clock: () => clock,
+          );
+          final observed = repository
+              .watchAccess()
+              .map((a) => a.owned)
+              .take(2)
+              .toList();
+          await pumpEventQueue();
+          clock = now.add(aYear);
+          await repository.refreshAccess();
+          expect(await observed, [
+            {Entitlement.premium},
+            <Entitlement>{},
+          ]);
+          expect(storage.purchases, hasLength(1));
+          expect(events, isEmpty);
+        },
+      );
+
+      test('watchers update at expiration with the app open', () async {
+        var clock = now;
+        final deadline = now.add(const Duration(milliseconds: 5));
+        storage.purchases = [
+          Purchase(
+            entitlement: Entitlement.premium,
+            store: PurchaseStore.web,
+            endsAt: deadline,
+          ),
+        ];
+        final repository = createRepository(
+          withClient: false,
+          clock: () => clock,
+        );
+        // Advance the clock only after the initial value has been observed.
+        // Only the repository's timer can trigger the next emission.
+        final access = StreamIterator(repository.watchAccess());
+        addTearDown(access.cancel);
+        expect(await access.moveNext(), isTrue);
+        expect(access.current.owned, {Entitlement.premium});
+        clock = deadline;
+        expect(
+          await access.moveNext().timeout(const Duration(seconds: 2)),
+          isTrue,
+        );
+        expect(access.current.owned, isEmpty);
+      });
+
       test('never ends when the policy says no time', () async {
         client.ownedTransactions = [unfinishedPremium];
         createRepository();
@@ -626,9 +806,8 @@ void main() {
         final repository = createRepository(policy: premiumForAYear);
         await pumpEventQueue();
         client.ownedTransactions = [
-          StoreTransaction(
+          PurchasedStoreTransaction(
             productId: 'premium',
-            status: StoreTransactionStatus.purchased,
             purchasedAt: now.subtract(const Duration(days: 400)),
           ),
         ];
@@ -734,9 +913,8 @@ const pepe = Affiliate(
 
 final paidAt = DateTime.utc(2026, 12, 12, 17, 42);
 
-final unfinishedPremium = StoreTransaction(
+final unfinishedPremium = PurchasedStoreTransaction(
   productId: 'premium',
-  status: StoreTransactionStatus.purchased,
   purchasedAt: paidAt,
   orderId: 'GPA.3301-2345-6789-01234',
   needsFinishing: true,
@@ -770,10 +948,13 @@ final class _FakePurchaseClient implements PurchaseClient {
     const StoreProduct(id: 'premium', price: premiumPrice),
   ];
   Object? productsError;
-  List<StoreTransaction> ownedTransactions = [];
+  List<PurchasedStoreTransaction> ownedTransactions = [];
+  final queries = <Completer<List<PurchasedStoreTransaction>>>[];
   Object? ownedError;
+  void failStream() => _transactions.addError(StateError('connection lost'));
+  Future<void> endStream() => _transactions.close();
 
-  /// When set, [owned] waits for it.
+  /// When set, [fetchOwnedPurchases] waits for it.
   Completer<void>? ownedGate;
   Object? buyError;
   void Function(String productId)? onBuy;
@@ -796,7 +977,7 @@ final class _FakePurchaseClient implements PurchaseClient {
   }
 
   @override
-  Future<void> buy(String productId) async {
+  Future<void> startPurchase(String productId) async {
     boughtProductIds.add(productId);
     _events.add('buy $productId');
     if (buyError case final error?) {
@@ -809,7 +990,8 @@ final class _FakePurchaseClient implements PurchaseClient {
   Stream<StoreTransaction> get transactions => _transactions.stream;
 
   @override
-  Future<List<StoreTransaction>> owned() async {
+  Future<List<PurchasedStoreTransaction>> fetchOwnedPurchases() async {
+    if (queries.isNotEmpty) return queries.removeAt(0).future;
     await ownedGate?.future;
     if (ownedError case final error?) {
       throw error;
@@ -818,7 +1000,7 @@ final class _FakePurchaseClient implements PurchaseClient {
   }
 
   @override
-  Future<void> finish(StoreTransaction transaction) async {
+  Future<void> finishTransaction(StoreTransaction transaction) async {
     _events.add('finish ${transaction.productId}');
   }
 }
@@ -833,6 +1015,7 @@ final class _MemoryEntitlementStorage implements EntitlementStorage {
   Set<Entitlement>? entitlementOverride;
   Object? loadError;
   Object? saveError;
+  Completer<void>? saveGate;
 
   @override
   Future<List<Purchase>> loadPurchases() async {
@@ -845,6 +1028,7 @@ final class _MemoryEntitlementStorage implements EntitlementStorage {
   @override
   Future<void> savePurchases(List<Purchase> purchases) async {
     _events.add('save');
+    if (saveGate case final gate?) await gate.future;
     if (saveError case final error?) {
       throw error;
     }

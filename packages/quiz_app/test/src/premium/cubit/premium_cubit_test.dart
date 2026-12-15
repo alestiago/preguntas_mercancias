@@ -57,7 +57,7 @@ void main() {
         endsAt: FakeEntitlementRepository.useTime.add(
           const Duration(days: 365),
         ),
-        offer: PremiumOfferStatus.ready,
+        offerStatus: PremiumOfferStatus.ready,
         price: '9,99 €',
       ),
     );
@@ -88,7 +88,7 @@ void main() {
 
     expect(entitlements.boughtOffers, [FakeEntitlementRepository.premiumOffer]);
     expect(cubit.state.isUnlocked, isTrue);
-    expect(cubit.state.purchase, PremiumPurchaseStatus.idle);
+    expect(cubit.state.purchaseStatus, PremiumPurchaseStatus.idle);
   });
 
   test(
@@ -111,7 +111,7 @@ void main() {
     await pumpEventQueue();
 
     expect(cubit.state.isUnlocked, isFalse);
-    expect(cubit.state.purchase, PremiumPurchaseStatus.idle);
+    expect(cubit.state.purchaseStatus, PremiumPurchaseStatus.idle);
   });
 
   test('says when the payment finishes later', () async {
@@ -120,7 +120,7 @@ void main() {
 
     await cubit.buy();
 
-    expect(cubit.state.purchase, PremiumPurchaseStatus.pending);
+    expect(cubit.state.purchaseStatus, PremiumPurchaseStatus.pending);
     expect(cubit.state.isUnlocked, isFalse);
   });
 
@@ -137,7 +137,7 @@ void main() {
     for (final MapEntry(key: reason, value: status) in cases.entries) {
       entitlements.nextOutcome = FailedPurchaseOutcome(reason);
       await cubit.buy();
-      expect(cubit.state.purchase, status, reason: '$reason');
+      expect(cubit.state.purchaseStatus, status, reason: '$reason');
     }
   });
 
@@ -161,7 +161,7 @@ void main() {
     await cubit.buy();
 
     expect(cubit.state.price, '12,99 €');
-    expect(cubit.state.purchase, PremiumPurchaseStatus.failed);
+    expect(cubit.state.purchaseStatus, PremiumPurchaseStatus.failed);
 
     entitlements.nextOutcome = null;
     await cubit.buy();
@@ -172,7 +172,7 @@ void main() {
     entitlements.offers = {};
     final cubit = await watching();
 
-    expect(cubit.state.offer, PremiumOfferStatus.notForSale);
+    expect(cubit.state.offerStatus, PremiumOfferStatus.notForSale);
     expect(cubit.state.price, isNull);
     expect(cubit.state.canBuy, isFalse);
 
@@ -183,12 +183,12 @@ void main() {
   test('offers to try again when the store is unreachable', () async {
     entitlements.storeAvailable = false;
     final cubit = await watching();
-    expect(cubit.state.offer, PremiumOfferStatus.storeUnavailable);
+    expect(cubit.state.offerStatus, PremiumOfferStatus.storeUnavailable);
 
     entitlements.storeAvailable = true;
     await cubit.loadOffer();
 
-    expect(cubit.state.offer, PremiumOfferStatus.ready);
+    expect(cubit.state.offerStatus, PremiumOfferStatus.ready);
     expect(cubit.state.price, '9,99 €');
   });
 }

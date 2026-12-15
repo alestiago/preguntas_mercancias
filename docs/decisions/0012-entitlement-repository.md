@@ -85,7 +85,8 @@ a lifetime, then unlimited with Premium; the SCS app keeps everything free.
     long each entitlement lasts (`FeaturePolicy.durations`; mercancías: 365
     days), and the sheet shows it as a breakdown: «Pagas hoy», «Premium
     hasta» the day a year from now, and «Renovación: Ninguna».
-    `StoreEntitlementRepository` gives each purchase an end (`Purchase.endsAt`:
+    `FeaturePolicy.expirationFor` calculates the date for the sheet and
+    the repository. The repository gives each purchase an end (`Purchase.endsAt`:
     the day it was paid plus that time, saved with it) and stops counting it
     once it has passed; the stores don't say when a purchase ends, as no
     server asks them. The product is a non-renewing subscription on the App
@@ -127,8 +128,20 @@ a lifetime, then unlimited with Premium; the SCS app keeps everything free.
   `pm_purchase_client.dart`). Set up both stores before releasing the limit.
 - A purchase ends by the device's clock, which the user can change. For a
   cheap product that is accepted, as the checks on the device are.
-- An access value counts a purchase that ends while it is watched until the
-  next value; deciding a use reads the time again.
+- The repository schedules the next purchase expiration. On resume,
+  `AppDependenciesOwner` calls `refreshAccess()`. Both paths refresh
+  access and the receipt in Settings offline. `use` still checks the clock.
+- `PurchaseCoordinator` serializes updates from the store stream and syncs.
+  A late response cannot overwrite a payment received during its query or
+  replace a newer applied snapshot. If the transaction stream fails or
+  ends, the open request resolves as unavailable and a sync checks for
+  payment. A later verified payment still grants access.
+- `PurchaseReconciler` preserves the original deadline on repeated undated
+  restores. Only a distinct known identity establishes a new undated payment.
+  The optional `transaction_id` stores the StoreKit identifier separately
+  from the order number. Existing copies need no migration. StoreKit events
+  must match the verified product and transaction IDs. The verified date
+  determines the deadline.
 - Tests: `feature_access_test.dart` (the rules), `store_entitlement_repository_test.dart`
   (access, `use`, one at a time, the override),
   `shared_preferences_entitlement_storage_test.dart` (the stored format),

@@ -37,11 +37,23 @@ final class AppDependenciesOwner extends StatefulWidget {
 }
 
 final class _AppDependenciesOwnerState extends State<AppDependenciesOwner> {
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(
+      onResume: () =>
+          unawaited(widget.dependencies.entitlementRepository.refreshAccess()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) => widget.child;
 
   @override
   void dispose() {
+    _lifecycle.dispose();
     unawaited(_closeDependencies());
     super.dispose();
   }

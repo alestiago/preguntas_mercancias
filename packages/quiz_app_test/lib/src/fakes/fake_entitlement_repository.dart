@@ -132,6 +132,14 @@ class FakeEntitlementRepository implements EntitlementRepository {
   /// Every code passed to [applyAffiliateCode], as given, oldest first.
   final List<String> checkedCodes = [];
 
+  int refreshAccessCallCount = 0;
+
+  @override
+  Future<void> refreshAccess() async {
+    refreshAccessCallCount++;
+    _purchases.value = purchases;
+  }
+
   int restoreCallCount = 0;
   int closeCallCount = 0;
 
@@ -234,13 +242,12 @@ class FakeEntitlementRepository implements EntitlementRepository {
         PurchaseFailureReason.storeUnavailable,
       );
     }
-    final duration = policy.durations[offer.entitlement];
     final purchase = Purchase(
       entitlement: offer.entitlement,
       store: store,
       purchasedAt: purchaseTime,
       orderId: 'GPA.0000-0000-0000-0000${boughtOffers.length}',
-      endsAt: duration == null ? null : purchaseTime.add(duration),
+      endsAt: policy.expirationFor(offer.entitlement, purchaseTime),
     );
     purchases = [...purchases, purchase];
     return CompletedPurchaseOutcome(purchase);

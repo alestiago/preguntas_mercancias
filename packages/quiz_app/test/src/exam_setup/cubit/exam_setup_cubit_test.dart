@@ -180,7 +180,7 @@ void main() {
         officialOf(cubit).availability,
         const FeatureLocked(
           feature: Feature.officialExam,
-          offer: Entitlement.premium,
+          entitlement: Entitlement.premium,
           spentLimit: 3,
         ),
       );

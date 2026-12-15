@@ -118,7 +118,7 @@ class PremiumSheetView extends StatelessWidget {
               ),
             ],
             const SizedBox(height: AppSpacing.space16),
-            if (state.offer == PremiumOfferStatus.storeUnavailable)
+            if (state.offerStatus == PremiumOfferStatus.storeUnavailable)
               AppButton(
                 kind: AppButtonKind.secondary,
                 onPressed: onRetry,
@@ -148,7 +148,7 @@ class PremiumSheetView extends StatelessWidget {
 
   /// The line under the buy button: what went wrong, or how the payment is.
   ({String text, bool isProblem}) _note(AppLocalizations l10n) {
-    switch (state.purchase) {
+    switch (state.purchaseStatus) {
       case PremiumPurchaseStatus.pending:
         return (text: l10n.premiumSheetPending, isProblem: false);
       case PremiumPurchaseStatus.storeUnavailable:
@@ -160,7 +160,7 @@ class PremiumSheetView extends StatelessWidget {
       case PremiumPurchaseStatus.idle || PremiumPurchaseStatus.buying:
         break;
     }
-    return switch (state.offer) {
+    return switch (state.offerStatus) {
       PremiumOfferStatus.notForSale => (
         text: l10n.premiumSheetNotForSale,
         isProblem: false,
@@ -189,8 +189,8 @@ class _BuyButton extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final colors = UiKitTheme.of(context).colors;
     final busy =
-        state.purchase == PremiumPurchaseStatus.buying ||
-        state.offer == PremiumOfferStatus.loading;
+        state.purchaseStatus == PremiumPurchaseStatus.buying ||
+        state.offerStatus == PremiumOfferStatus.loading;
 
     return AppButton(
       key: PremiumSheetView.buyButtonKey,

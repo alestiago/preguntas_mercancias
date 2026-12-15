@@ -1,7 +1,7 @@
 import 'package:entitlement_repository/entitlement_repository.dart';
 import 'package:flutter/foundation.dart';
 import 'package:in_app_purchase_client/in_app_purchase_client.dart';
-import 'package:quiz_app/quiz_app.dart';
+import 'package:quiz_app/development.dart';
 
 /// The store Preguntas Mercancías sells Premium through on this platform, or
 /// null where nothing is for sale (the web).
@@ -10,7 +10,7 @@ import 'package:quiz_app/quiz_app.dart';
 /// Console (PURCHASES_PLAN.md, Appendix A), drop the demo store from debug
 /// builds, so they buy from the stores' sandboxes, and fill in
 /// [_playLicenseKey].
-PurchaseClient? pmPurchaseClient() {
+PurchaseClient? createPmPurchaseClient() {
   if (kDebugMode) {
     return DemoPurchaseClient(
       store: kIsWeb ? PurchaseStore.web : _platformStore,

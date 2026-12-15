@@ -31,6 +31,21 @@ void main() {
       );
     });
 
+    test(
+      'expirationFor shares the duration rule for previews and purchases',
+      () {
+        final paid = DateTime.utc(2026, 12, 12);
+        const annual = FeaturePolicy(
+          durations: {Entitlement.premium: Duration(days: 365)},
+        );
+        expect(policy.expirationFor(Entitlement.premium, paid), isNull);
+        expect(
+          annual.expirationFor(Entitlement.premium, paid),
+          DateTime.utc(2027, 12, 12),
+        );
+      },
+    );
+
     group('ruleFor', () {
       test('gives the free rule to a user who owns nothing', () {
         expect(

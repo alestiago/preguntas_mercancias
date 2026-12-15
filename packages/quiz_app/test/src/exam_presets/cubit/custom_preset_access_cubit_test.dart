@@ -43,7 +43,7 @@ void main() {
       cubit.state,
       const FeatureLocked(
         feature: Feature.customPreset,
-        offer: Entitlement.premium,
+        entitlement: Entitlement.premium,
       ),
     );
     expect(await cubit.claimSave(), isFalse);

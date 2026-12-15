@@ -11,26 +11,26 @@ import 'view/premium_sheet_view.dart';
 /// have none of it left: it sells the entitlement that unlocks it (ADR 0012).
 ///
 /// Open it with [show] from where the user tried, with the feature and the
-/// entitlement that `FeatureLocked.offer` names.
+/// entitlement that `FeatureLocked.entitlement` names.
 class PremiumSheet extends StatelessWidget {
   const PremiumSheet({
     super.key,
     required this.entitlementRepository,
     required this.feature,
-    required this.offer,
+    required this.entitlement,
   });
 
   final EntitlementRepository entitlementRepository;
   final Feature feature;
-  final Entitlement offer;
+  final Entitlement entitlement;
 
   /// Shows the sheet for [feature]. Completes with true when the user may
-  /// now use it, such as after buying [offer], and false when they closed
+  /// now use it, such as after buying [entitlement], and false when they closed
   /// the sheet without it, by swiping it down or tapping outside.
   static Future<bool> show(
     BuildContext context, {
     required Feature feature,
-    required Entitlement offer,
+    required Entitlement entitlement,
   }) async {
     final entitlementRepository = context.read<EntitlementRepository>();
     final unlocked = await AppSheet.show<bool>(
@@ -39,7 +39,7 @@ class PremiumSheet extends StatelessWidget {
       builder: (_) => PremiumSheet(
         entitlementRepository: entitlementRepository,
         feature: feature,
-        offer: offer,
+        entitlement: entitlement,
       ),
     );
     return unlocked ?? false;
@@ -51,7 +51,7 @@ class PremiumSheet extends StatelessWidget {
       create: (_) => PremiumCubit(
         entitlementRepository: entitlementRepository,
         feature: feature,
-        entitlement: offer,
+        entitlement: entitlement,
       )..watch(),
       child: _UnlockedListener(
         onUnlocked: () => Navigator.of(context).pop(true),

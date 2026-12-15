@@ -288,7 +288,7 @@ class _ExamSetupContent extends StatelessWidget {
     final unlocked = await PremiumSheet.show(
       context,
       feature: locked.feature,
-      offer: locked.offer,
+      entitlement: locked.entitlement,
     );
     if (unlocked) {
       cubit.select(option.id);

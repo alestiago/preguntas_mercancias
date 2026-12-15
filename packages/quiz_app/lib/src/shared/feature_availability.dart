@@ -25,7 +25,7 @@ sealed class FeatureAvailability extends Equatable {
     DeniedFeatureDecision(:final suggestedEntitlement?, :final limit) =>
       FeatureLocked(
         feature: feature,
-        offer: suggestedEntitlement,
+        entitlement: suggestedEntitlement,
         spentLimit: limit,
       ),
     DeniedFeatureDecision() => null,
@@ -68,17 +68,17 @@ final class FeatureAvailable extends FeatureAvailability {
   List<Object?> get props => [remaining, limit, grantedBy];
 }
 
-/// The action can't run until the user owns [offer]. Trying it opens
+/// The action can't run until the user owns [entitlement]. Trying it opens
 /// `PremiumSheet` for [feature].
 final class FeatureLocked extends FeatureAvailability {
   const FeatureLocked({
     required this.feature,
-    required this.offer,
+    required this.entitlement,
     this.spentLimit,
   });
 
   final Feature feature;
-  final Entitlement offer;
+  final Entitlement entitlement;
 
   /// The free uses the user spent, when that is why it is locked, to show
   /// "Has hecho tus 3 gratis". Null when it was never free.
@@ -88,5 +88,5 @@ final class FeatureLocked extends FeatureAvailability {
   bool get isPaidFeature => true;
 
   @override
-  List<Object?> get props => [feature, offer, spentLimit];
+  List<Object?> get props => [feature, entitlement, spentLimit];
 }

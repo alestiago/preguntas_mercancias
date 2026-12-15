@@ -29,7 +29,7 @@ and never finished.
 
 | Store | Check |
 | --- | --- |
-| App Store | StoreKit 2 checks each transaction's signature, but the plugin reports the purchase sheet's result without that check. A paid purchase counts once its product is among `Transaction.currentEntitlements`, which holds only checked transactions. |
+| App Store | StoreKit 2 checks each transaction's signature, but the plugin reports the purchase sheet's result without that check. Both product ID and transaction ID must match a verified `Transaction.currentEntitlements` record. Its date determines expiration. The original event is retained for completion. |
 | Play Store | The purchase's JSON is checked against its signature with the license key (SHA1withRSA, `GooglePlaySignature`). |
 
 Both stop a fake store, not a modified app; for a cheap product that is
@@ -41,16 +41,16 @@ Premium lasts a year, paid once and never renewed (ADR 0012). Neither store
 has a one-time product that ends, so each sells it as a subscription that
 doesn't renew. The client buys both with `buyNonConsumable`, as it does any
 product, and knows nothing of how long they last: the repository ends a
-purchase a year after the day it was paid (`FeaturePolicy.durations`).
+purchase a year after the day it was paid (`FeaturePolicy.expirationFor`).
 
-| Store | Product `premium` | What `owned()` returns |
+| Store | Product `premium` | What `fetchOwnedPurchases()` returns |
 | --- | --- | --- |
 | App Store | A non-renewing subscription. | Its latest transaction, also after the year: Apple doesn't know when it ends. It can be bought again at any time. |
 | Play Store | A subscription with one prepaid base plan of one year, and no offers. | The purchase while the plan runs; not once it has ended, when it can be bought again. |
 
 ## What the account owns
 
-| Store | `owned()` |
+| Store | `fetchOwnedPurchases()` |
 | --- | --- |
 | App Store | `Transaction.currentEntitlements`: checked, and without refunded purchases. No `AppStore.sync()`: StoreKit 2 keeps them in step itself. |
 | Play Store | `queryPastPurchases()`: paid ones only (not pending), each checked. A refunded purchase is no longer there. |
@@ -85,7 +85,8 @@ and `in_app_purchase_android` 0.5.5. Check again when updating them.
 
 ## Tests
 
-`InAppPurchaseClient` holds the rules and is tested through a fake
-`StoreConnection`. `AppStoreConnection` and `PlayStoreConnection` are thin
-glue over the plugin and are tested on devices (plan, Appendix A).
+`InAppPurchaseConnection` shares the plugin calls. The client tests cover
+event translation and completing the original event. The Apple connection
+tests inject StoreKit records for repeat purchases and verify both IDs and
+the paid date. Real store setup and sandbox testing are pending (Appendix A).
 `GooglePlaySignature` is tested against a key pair made with openssl.

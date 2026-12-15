@@ -80,6 +80,7 @@ ship the same copies; the gate checks it.
 | [`packages/question_tooling/quiz_question_analysis/`](packages/question_tooling/quiz_question_analysis/) | Measures patterns in a bank (answer length, meta options, cited laws…) into a report of study tips; for bank tools only |
 | [`packages/questions_bank/transporte_mercancias_questions_bank/`](packages/questions_bank/transporte_mercancias_questions_bank/) | Mercancías questions: sources, compiled assets, and manifest |
 | [`packages/questions_bank/scs_enfermero_questions_bank/`](packages/questions_bank/scs_enfermero_questions_bank/) | SCS nursing questions: sources, compiled assets, and manifest |
+| [`packages/questions_bank/scs_celador_questions_bank/`](packages/questions_bank/scs_celador_questions_bank/) | SCS hospital porter questions: sources, compiled assets, and manifest |
 | [`packages/ui_kit/`](packages/ui_kit/) | Design system: theme and generic components |
 | [`packages/dart_kit/`](packages/dart_kit/), [`packages/flutter_kit/`](packages/flutter_kit/) | Generic utilities that know nothing about quizzes: pure Dart (`AsyncState`, future cache, load generations) and Flutter (`BuildContext` helpers) |
 | [`packages/posthog_analytics_client/`](packages/posthog_analytics_client/) | The PostHog `AnalyticsClient`, anonymous; a data client only apps depend on |
@@ -135,7 +136,7 @@ must not be edited by hand.
 | Flutter localization classes | `packages/quiz_app` | `fvm flutter gen-l10n` |
 | Drift database code | `packages/quiz_database` | `fvm dart run build_runner build` |
 | Drift schema dumps, migration steps and schema test helpers | `packages/quiz_database` | `fvm dart run drift_dev make-migrations`, then `schema generate` (see its [README](packages/quiz_database/README.md#schema-dumps-and-migrations)) |
-| Compiled question JSON | `packages/questions_bank/transporte_mercancias_questions_bank` | `fvm dart run tools/compile_question_assets.dart` |
+| Compiled question JSON | each bank in `packages/questions_bank/` | `fvm dart run tools/compile_question_assets.dart` |
 | Question analysis report (`analysis/<edition>/report.md`) | each bank in `packages/questions_bank/` | `fvm dart run tools/analyze_questions.dart`, after compiling |
 
 `fvm exec ./tool/regen.sh` runs all of these generators (or pass package names
