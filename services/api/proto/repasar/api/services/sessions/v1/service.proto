@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package repasar.api.services.sessions.v1;
+
+import "repasar/api/services/sessions/v1/current.proto";
+import "repasar/api/services/sessions/v1/list.proto";
+import "repasar/api/services/sessions/v1/open.proto";
+import "repasar/api/services/sessions/v1/replace.proto";
+import "repasar/api/services/sessions/v1/revoke.proto";
+
+service SessionsService {
+  rpc Open(OpenRequest) returns (OpenResponse);
+  rpc Replace(ReplaceRequest) returns (ReplaceResponse);
+  rpc Current(CurrentRequest) returns (CurrentResponse);
+  rpc List(ListRequest) returns (ListResponse);
+  rpc Revoke(RevokeRequest) returns (RevokeResponse);
+}

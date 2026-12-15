@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package repasar.api.services.billing.v1;
+
+import "repasar/api/services/billing/v1/create_checkout.proto";
+import "repasar/api/services/billing/v1/get_offer.proto";
+
+service BillingService {
+  rpc GetOffer(GetOfferRequest) returns (GetOfferResponse);
+  rpc CreateCheckout(CreateCheckoutRequest) returns (CreateCheckoutResponse);
+}

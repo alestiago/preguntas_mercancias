@@ -1,0 +1,4 @@
+# Buf and esbuild both ship platform binaries as optional dependencies.
+allowBuilds:
+  '@bufbuild/buf': false
+  esbuild: false

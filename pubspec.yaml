@@ -8,6 +8,7 @@ environment:
   sdk: ^3.13.3
 
 workspace:
+  - services/api/client/dart
   - packages/dart_kit
   - packages/flutter_kit
   - packages/quiz_questions

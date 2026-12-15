@@ -1,0 +1,7 @@
+version: v2
+clean: true
+plugins:
+  - local: ["dart", "pub", "-C", "client/dart", "run", "connectrpc:protoc-gen-connect-dart"]
+    out: client/dart/lib/gen
+  - local: ["dart", "pub", "-C", "client/dart", "run", "protoc_plugin:protoc_plugin"]
+    out: client/dart/lib/gen
