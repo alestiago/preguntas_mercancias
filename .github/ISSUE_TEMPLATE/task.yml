@@ -36,6 +36,7 @@ body:
         - label: packages/questions_bank/scs_enfermero_questions_bank
         - label: packages/questions_bank/scs_celador_questions_bank
         - label: packages/posthog_analytics_client
+        - label: packages/firebase_authentication_client
         - label: packages/in_app_purchase_client
         - label: packages/quiz_entitlements
         - label: packages/quiz_database

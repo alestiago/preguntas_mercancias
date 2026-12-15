@@ -84,6 +84,7 @@ ship the same copies; the gate checks it.
 | [`packages/ui_kit/`](packages/ui_kit/) | Design system: theme and generic components |
 | [`packages/dart_kit/`](packages/dart_kit/), [`packages/flutter_kit/`](packages/flutter_kit/) | Generic utilities that know nothing about quizzes: pure Dart (`AsyncState`, future cache, load generations) and Flutter (`BuildContext` helpers) |
 | [`packages/posthog_analytics_client/`](packages/posthog_analytics_client/) | The PostHog `AnalyticsClient`, anonymous; a data client only apps depend on |
+| [`packages/firebase_authentication_client/`](packages/firebase_authentication_client/) | The Firebase `AuthenticationClient` for Google and email-link sign-in. Only app shells depend on this adapter. |
 | [`packages/in_app_purchase_client/`](packages/in_app_purchase_client/) | The App Store and Play Store `PurchaseClient` of `entitlement_repository`, through `in_app_purchase`; a data client only apps depend on |
 | [`config/`](config/) | Build-time settings passed with `--dart-define-from-file`, such as the PostHog project token |
 | [`packages/quiz_entitlements/`](packages/quiz_entitlements/) | Pure Dart rules for paid features: what each app limits (`FeaturePolicy`, set in `QuizAppConfiguration.featurePolicy`), and whether a user who owns and used what they did may use a feature |

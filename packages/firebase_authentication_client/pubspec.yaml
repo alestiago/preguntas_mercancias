@@ -1,0 +1,23 @@
+name: firebase_authentication_client
+description: Firebase implementation of the authentication_repository client for passwordless sign-in.
+version: 0.1.0
+publish_to: none
+
+resolution: workspace
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  authentication_repository:
+    path: ../repositories/authentication_repository
+  firebase_auth: ^7.1.0
+  firebase_core: ^5.2.0
+  flutter:
+    sdk: flutter
+  google_sign_in: ^7.2.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
