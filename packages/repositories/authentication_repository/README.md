@@ -1,0 +1,28 @@
+# authentication_repository
+
+Pure Dart account identity and passwordless sign-in for the shared apps.
+The app supplies an `AuthenticationClient` and owns its lifetime. Keep the
+provider SDK in that adapter. See [ADR 0011](../../../docs/decisions/0011-layers-and-repositories.md).
+
+```dart
+final repository = AuthenticationRepository(client: client);
+final user = await repository.watchUser().first;
+if (user == null) {
+  await repository.sendSignInLink(email: email);
+}
+```
+
+Each listener receives the restored identity first, then changes to the user
+or profile. A null event means signed out. The synchronous `currentUser`
+can also be null during startup. Cancel subscriptions when the consumer closes.
+
+Use `signInWithGoogle()` or complete an email sign-in with
+`signInWithEmailLink(email: email, link: link)`. Both email operations trim
+outer whitespace and preserve case. The client handles address and link
+verification. Provider errors map to `AuthenticationException` with an
+`AuthenticationFailure` reason, including cancellation.
+
+`getIdToken()` reads from the client on demand. A signed-out caller gets
+null, as does a caller whose account ID changed during the read.
+`signOut()` signs out of the identity provider. The API owns browser sessions
+and their limits. Purchase access belongs to the entitlement repository.

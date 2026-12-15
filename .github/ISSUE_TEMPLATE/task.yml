@@ -41,6 +41,7 @@ body:
         - label: packages/quiz_database
         - label: packages/quiz_search
         - label: packages/repositories/analytics_repository
+        - label: packages/repositories/authentication_repository
         - label: packages/repositories/exam_preset_repository
         - label: packages/repositories/exam_repository
         - label: packages/repositories/entitlement_repository
