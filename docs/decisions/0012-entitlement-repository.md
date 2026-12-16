@@ -27,9 +27,10 @@ a lifetime, then unlimited with Premium; the SCS app keeps everything free.
 ## Decision
 
 1. **`entitlement_repository` is the one repository of the domain "what the
-   user may use"**: what they bought, what buying costs, affiliate codes, the
-   uses of limited features, and the developer override. It is
-   `purchase_repository` renamed and extended. Features reach it like any
+   user may use"**: what they bought, what buying costs, the uses of limited
+   features, and the developer override. It is `purchase_repository`
+   renamed and extended. Affiliate codes were part of it until 2026-12-16,
+   when they were removed until attribution is built (PURCHASES_PLAN C04). Features reach it like any
    repository (ADR 0011): pages hand it to BLoCs.
 2. **Each app's rules are a `FeaturePolicy` in `QuizAppConfiguration`**
    (`featurePolicy`, unrestricted by default), given to the repository's
@@ -38,9 +39,10 @@ a lifetime, then unlimited with Premium; the SCS app keeps everything free.
    app they are in (ADR 0007).
 3. **BLoCs ask, views show.** A BLoC follows
    `EntitlementRepository.watchAccess()`, a stream of `FeatureAccess`
-   values, asks `decide(feature)`, and puts a `FeatureAvailability`
-   (available with the uses left, locked with the entitlement to offer, or
-   null to hide) in its state. Views never see a decision or a policy.
+   values, and puts in its state a `FeatureAvailability` (available with
+   the uses left, locked with the entitlement to offer, or null to hide),
+   built by `FeatureAvailability.of(access, feature)`, which asks
+   `decide(feature)`. Views never see a decision or a policy.
 4. **`use(feature)` decides and records in one step**, one call at a time, so
    two taps can't both take the last use. Only rules that count uses (a usage
    limit, a trial) record one; an unlimited feature, including for a user
@@ -71,11 +73,14 @@ a lifetime, then unlimited with Premium; the SCS app keeps everything free.
    Premium, in Premium's green, and opens the sheet. Above it, the chosen
    option's free uses show with a tick for each one done ("Te quedan 2 de 3
    simulacros gratis de Examen oficial"), from `remaining` and `limit`, or
-   the `limit` a denied decision carries once all are spent. Saving a preset
+   the `limit` a denied decision carries once all are spent. While free uses
+   are left, the start button is Premium's too, and starts at once. Saving a preset
    (`Feature.customPreset`), a new one or changes to one that exists, works
    the same way in its editor: every setting can be tried, the save button
-   asks for Premium, and the preset is saved once it is bought. Deleting a
-   preset is never limited. A user who bought Premium still sees its mark on
+   asks for Premium, and the preset is saved once it is bought. Both
+   screens use one `FeatureActionButton`, so a counted, locked or bought
+   action looks and behaves the same on each. Deleting a preset is never
+   limited. A user who bought Premium still sees its mark on
    what it unlocks (the badge, the green button with the medal), and uses it
    without the sheet: `AllowedFeatureDecision.grantedBy` says what they own
    that allows it, and `FeatureAvailable.grantedBy` carries it to the view.
@@ -85,7 +90,7 @@ a lifetime, then unlimited with Premium; the SCS app keeps everything free.
     long each entitlement lasts (`FeaturePolicy.durations`; mercancías: 365
     days), and the sheet shows it as a breakdown: «Pagas hoy», «Premium
     hasta» the day a year from now, and «Renovación: Ninguna».
-    `FeaturePolicy.expirationFor` calculates the date for the sheet and
+    `FeaturePolicy.endsAtFor` calculates the date for the sheet and
     the repository. The repository gives each purchase an end (`Purchase.endsAt`:
     the day it was paid plus that time, saved with it) and stops counting it
     once it has passed; the stores don't say when a purchase ends, as no
@@ -115,25 +120,27 @@ a lifetime, then unlimited with Premium; the SCS app keeps everything free.
 ## Consequences
 
 - A new limit is a `FeaturePolicy` entry in an app, plus `use` where the use
-  happens, a `FeatureAvailability` in that screen's state, and
-  `PremiumSheet.show` where a locked one is tapped. A new `Feature` needs its
+  happens, a `FeatureAvailability` in that screen's state, and a
+  `FeatureActionButton` as its main button. A new `Feature` needs its
   benefit in `premium_benefit_text.dart` and its continue label in
-  `PremiumWelcomeView`.
-- Each app picks its store client (`runQuizApp`'s `purchaseClient`); without
+  `PremiumWelcomeView`. A new `Entitlement` needs its own sheet: the
+  `switch` in `FeatureActionButton` doesn't compile until it has one.
+- Each app picks its store client (`runQuizApp`'s `storeClient`); without
   one nothing is for sale, and a mercancías user without the developer
   override can't go past three official exams. Until `premium` exists in
   App Store Connect and the Play Console, mercancías' debug builds sell
-  through `DemoPurchaseClient`, which charges nothing, and Android has no
+  through `DemoStoreClient`, which charges nothing, and Android has no
   license key, so nothing is for sale there (the TODOs in
-  `pm_purchase_client.dart`). Set up both stores before releasing the limit.
+  `pm_store_client.dart`). Set up both stores before releasing the limit.
 - A purchase ends by the device's clock, which the user can change. For a
   cheap product that is accepted, as the checks on the device are.
-- The repository schedules the next purchase expiration. On resume,
+- The repository refreshes access when the next purchase ends
+  (`PurchaseEndTimer`). On resume,
   `AppDependenciesOwner` calls `refreshAccess()`. Both paths refresh
   access and the receipt in Settings offline. `use` still checks the clock.
 - `PurchaseCoordinator` serializes updates from the store stream and syncs.
   A late response cannot overwrite a payment received during its query or
-  replace a newer applied snapshot. If the transaction stream fails or
+  replace a newer applied snapshot (`DeliveryLedger`). If the transaction stream fails or
   ends, the open request resolves as unavailable and a sync checks for
   payment. A later verified payment still grants access.
 - `PurchaseReconciler` preserves the original deadline on repeated undated

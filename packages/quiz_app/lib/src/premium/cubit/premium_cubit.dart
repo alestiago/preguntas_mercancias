@@ -6,19 +6,16 @@ import 'package:quiz_entitlements/quiz_entitlements.dart';
 
 import '../../shared/state/stream_watching.dart';
 
-/// The Premium sheet of one limited [feature]: what [entitlement] gives,
-/// what it costs and until when, and buying it (ADR 0012).
+/// The Premium sheet of one limited [feature]: what Premium gives, what it
+/// costs and until when, and buying it (ADR 0012).
 ///
 /// It decides everything the sheet shows from the app's policy and the
 /// store, so the view only reads [PremiumState]. The sheet closes once
 /// [PremiumState.isUnlocked], whether a purchase or something else (a
 /// restore, the developer override) unlocked the feature.
 final class PremiumCubit extends Cubit<PremiumState> with StreamWatching {
-  PremiumCubit({
-    required this.entitlementRepository,
-    required this.feature,
-    this.entitlement = Entitlement.premium,
-  }) : super(PremiumState(feature: feature));
+  PremiumCubit({required this.entitlementRepository, required this.feature})
+    : super(PremiumState(feature: feature));
 
   final EntitlementRepository entitlementRepository;
 
@@ -26,7 +23,7 @@ final class PremiumCubit extends Cubit<PremiumState> with StreamWatching {
   final Feature feature;
 
   /// What the sheet sells.
-  final Entitlement entitlement;
+  static const entitlement = Entitlement.premium;
 
   /// The offer the price came from, handed back to the store to buy it.
   PurchaseOffer? _offer;
@@ -38,7 +35,7 @@ final class PremiumCubit extends Cubit<PremiumState> with StreamWatching {
       onData: (access) => emit(
         state.copyWith(
           benefits: _benefits(access.policy),
-          endsAt: () => access.policy.expirationFor(entitlement, access.at),
+          endsAt: () => access.policy.endsAtFor(entitlement, access.at),
           isUnlocked: access.decide(feature) is AllowedFeatureDecision,
         ),
       ),
@@ -69,7 +66,7 @@ final class PremiumCubit extends Cubit<PremiumState> with StreamWatching {
           price: () => offer?.price.formatted,
         ),
       );
-    } on PurchaseStoreUnavailableException catch (error, stackTrace) {
+    } on StoreUnavailableException catch (error, stackTrace) {
       addError(error, stackTrace);
       if (isClosed) return;
       emit(state.copyWith(offerStatus: PremiumOfferStatus.storeUnavailable));
@@ -112,17 +109,13 @@ final class PremiumCubit extends Cubit<PremiumState> with StreamWatching {
     }
   }
 
-  /// The features [entitlement] gives more of than free, [feature] first.
+  /// The features Premium gives more of than free, [feature] first.
   List<Feature> _benefits(FeaturePolicy policy) {
-    final granted = policy.grants[entitlement] ?? const {};
-    bool improves(Feature candidate) => switch (granted[candidate]) {
-      null || LockedFeatureRule() => false,
-      final rule => rule != policy.ruleFor(candidate, const {}),
-    };
+    final improved = policy.improvedBy(entitlement);
     return [
-      if (improves(feature)) feature,
-      for (final candidate in Feature.values)
-        if (candidate != feature && improves(candidate)) candidate,
+      if (improved.contains(feature)) feature,
+      for (final candidate in improved)
+        if (candidate != feature) candidate,
     ];
   }
 }

@@ -4,44 +4,46 @@ import 'package:quiz_entitlements/quiz_entitlements.dart';
 /// What a screen needs to know about one limited action, such as starting the
 /// official exam: whether it can, and if not, what to offer.
 ///
-/// BLoCs build it from a [FeatureDecision] with [FeatureAvailability.of];
+/// BLoCs build it from a [FeatureAccess] with [FeatureAvailability.of];
 /// views read it and never see the decision or the app's policy (ADR 0012).
 sealed class FeatureAvailability extends Equatable {
   const FeatureAvailability();
 
-  /// The availability that [decision], about [feature], means for an action,
-  /// or null when the action should be hidden: this app turned it off and
-  /// nothing would unlock it.
-  static FeatureAvailability? of(
-    FeatureDecision decision, {
-    required Feature feature,
-  }) => switch (decision) {
-    AllowedFeatureDecision(:final remaining, :final limit, :final grantedBy) =>
-      FeatureAvailable(
-        remaining: remaining,
-        limit: limit,
-        grantedBy: grantedBy,
-      ),
-    DeniedFeatureDecision(:final suggestedEntitlement?, :final limit) =>
-      FeatureLocked(
-        feature: feature,
-        entitlement: suggestedEntitlement,
-        spentLimit: limit,
-      ),
-    DeniedFeatureDecision() => null,
-    // A preview limits how many items a list shows, not whether an action
-    // can run.
-    PartialFeatureDecision() => throw ArgumentError.value(
-      decision,
-      'decision',
-      'A partial decision is for lists, not actions.',
-    ),
-  };
+  /// What [access] means for an action that uses [feature], or null when
+  /// the action should be hidden: this app turned it off and nothing would
+  /// unlock it.
+  static FeatureAvailability? of(FeatureAccess access, Feature feature) =>
+      switch (access.decide(feature)) {
+        AllowedFeatureDecision(
+          :final remaining,
+          :final limit,
+          :final grantedBy,
+        ) =>
+          FeatureAvailable(
+            remaining: remaining,
+            limit: limit,
+            grantedBy: grantedBy,
+          ),
+        DeniedFeatureDecision(:final suggestedEntitlement?, :final limit) =>
+          FeatureLocked(
+            feature: feature,
+            entitlement: suggestedEntitlement,
+            spentLimit: limit,
+          ),
+        DeniedFeatureDecision() => null,
+        // A preview limits how many items a list shows, not whether an action
+        // can run.
+        final PartialFeatureDecision decision => throw ArgumentError.value(
+          decision,
+          'access',
+          'A partial decision is for lists, not actions.',
+        ),
+      };
 
-  /// Whether the action is one the app sells: locked until bought, counting
+  /// Whether the action shows as Premium's: locked until bought, counting
   /// free uses, or allowed by what the user bought. Views mark it with the
-  /// Premium badge either way; only a locked one offers Premium.
-  bool get isPaidFeature;
+  /// Premium badge and button either way; only a locked one offers Premium.
+  bool get isPremiumAction;
 }
 
 /// The action can run now. With [remaining] and [limit] when its uses are
@@ -62,7 +64,7 @@ final class FeatureAvailable extends FeatureAvailability {
   final Entitlement? grantedBy;
 
   @override
-  bool get isPaidFeature => limit != null || grantedBy != null;
+  bool get isPremiumAction => limit != null || grantedBy != null;
 
   @override
   List<Object?> get props => [remaining, limit, grantedBy];
@@ -85,7 +87,7 @@ final class FeatureLocked extends FeatureAvailability {
   final int? spentLimit;
 
   @override
-  bool get isPaidFeature => true;
+  bool get isPremiumAction => true;
 
   @override
   List<Object?> get props => [feature, entitlement, spentLimit];

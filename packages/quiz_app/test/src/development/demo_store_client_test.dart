@@ -12,8 +12,8 @@ void main() {
   );
   final paidAt = DateTime.utc(2026, 12, 14, 10);
 
-  DemoPurchaseClient demo() => DemoPurchaseClient(
-    store: PurchaseStore.playStore,
+  DemoStoreClient demo() => DemoStoreClient(
+    store: StorePlatform.playStore,
     price: price,
     now: () => paidAt,
   );
@@ -43,7 +43,13 @@ void main() {
   test('never syncs, as if offline', () {
     expect(
       demo().fetchOwnedPurchases(),
-      throwsA(isA<PurchaseStoreUnavailableException>()),
+      throwsA(
+        isA<StoreClientException>().having(
+          (error) => error.failure,
+          'failure',
+          StoreFailure.storeUnavailable,
+        ),
+      ),
     );
   });
 
@@ -51,7 +57,6 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final repository = StoreEntitlementRepository(
       storage: SharedPreferencesEntitlementStorage(keyPrefix: 'demo'),
-      loadAffiliates: () async => const [],
       client: demo(),
       policy: const FeaturePolicy(
         durations: {Entitlement.premium: Duration(days: 365)},

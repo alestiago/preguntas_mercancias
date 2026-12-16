@@ -1,6 +1,6 @@
 # in_app_purchase_client
 
-The `PurchaseClient` of [`entitlement_repository`](../../repositories/entitlement_repository/)
+The `StoreClient` of [`entitlement_repository`](../../repositories/entitlement_repository/)
 for the App Store and the Play Store, through Flutter's
 [`in_app_purchase`](https://pub.dev/packages/in_app_purchase): a data client
 (ADR 0011). Only apps depend on it; features receive a `EntitlementRepository`
@@ -41,7 +41,7 @@ Premium lasts a year, paid once and never renewed (ADR 0012). Neither store
 has a one-time product that ends, so each sells it as a subscription that
 doesn't renew. The client buys both with `buyNonConsumable`, as it does any
 product, and knows nothing of how long they last: the repository ends a
-purchase a year after the day it was paid (`FeaturePolicy.expirationFor`).
+purchase a year after the day it was paid (`FeaturePolicy.endsAtFor`).
 
 | Store | Product `premium` | What `fetchOwnedPurchases()` returns |
 | --- | --- | --- |

@@ -289,7 +289,7 @@ Also, in `quiz_questions` or `quiz_question_compiler` (see the last item):
   sheet stays.
 - `app_es.arb`: `glossaryTermSemanticLabel` ("{words}, ver definición") and the
   source line.
-- `quiz_analytics`: a `GlossaryTermOpened` event (`glossary_term_opened`,
+- `analytics_repository`: a `GlossaryTermOpened` event (`glossary_term_opened`,
   property `term_id`), so we know which definitions are read and where to
   invest. Term ids are content, not personal data.
 - Later, from the same data: an index term → questions, so the sheet can say

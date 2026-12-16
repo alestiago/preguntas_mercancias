@@ -21,12 +21,10 @@ import '../practice/launch/practice_launch.dart';
 import '../practice/launch/exam_origin.dart';
 import '../practice/practice_page.dart';
 import '../practice/summary/practice_summary_page.dart';
-import '../premium/premium_sheet.dart';
+import '../premium/widgets/feature_action_button.dart';
 import '../premium/widgets/premium_badge.dart';
-import '../premium/widgets/premium_button.dart';
 import '../settings/bloc/settings_bloc.dart';
 import '../shared/exam_settings.dart';
-import '../shared/feature_availability.dart';
 import '../shared/widgets/async_state_view.dart';
 import 'cubit/exam_setup_cubit.dart';
 import 'searched_questions.dart';
@@ -249,50 +247,21 @@ class _ExamSetupContent extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.space12),
                 ],
-                switch (selected?.availability) {
-                  final FeatureLocked locked => PremiumButton(
-                    key: ExamSetupPage.startButtonKey,
-                    onPressed: () => _unlock(context, selected!, locked),
-                    child: Text(l10n.simulacroSetupStart),
-                  ),
-                  // Bought: Premium's mark stays, and it starts at once.
-                  FeatureAvailable(grantedBy: _?) => PremiumButton(
-                    key: ExamSetupPage.startButtonKey,
-                    onPressed: () => onStart(selected!),
-                    child: Text(l10n.simulacroSetupStart),
-                  ),
-                  _ => AppButton(
-                    key: ExamSetupPage.startButtonKey,
-                    onPressed: selected == null
-                        ? null
-                        : () => onStart(selected),
-                    child: Text(l10n.simulacroSetupStart),
-                  ),
-                },
+                FeatureActionButton(
+                  key: ExamSetupPage.startButtonKey,
+                  availability: selected?.availability,
+                  onPressed: selected == null ? null : () => onStart(selected),
+                  // Once unlocked it stays chosen, ready to start.
+                  onUnlocked: () =>
+                      context.read<ExamSetupCubit>().select(selected!.id),
+                  child: Text(l10n.simulacroSetupStart),
+                ),
               ],
             ),
           ),
         ],
       ),
     );
-  }
-
-  /// Offers what unlocks [option]. Once unlocked it stays chosen, ready to
-  /// start.
-  Future<void> _unlock(
-    BuildContext context,
-    ExamOption option,
-    FeatureLocked locked,
-  ) async {
-    final cubit = context.read<ExamSetupCubit>();
-    final unlocked = await PremiumSheet.show(
-      context,
-      feature: locked.feature,
-      entitlement: locked.entitlement,
-    );
-    if (unlocked) {
-      cubit.select(option.id);
-    }
   }
 
   /// Opens the editor, and selects the preset it creates.
@@ -322,12 +291,9 @@ class _ExamOptionTile extends StatelessWidget {
     final exam = option.exam;
     final title = _optionTitle(l10n, option);
     final availability = option.availability;
-    // Chosen, it takes Premium's green when the start button below is
-    // Premium's: locked, or allowed by what the user bought.
-    final isPremiumAction = switch (availability) {
-      FeatureLocked() || FeatureAvailable(grantedBy: _?) => true,
-      FeatureAvailable() => false,
-    };
+    // Chosen, it takes Premium's green, like the start button below: locked,
+    // counting free uses, or allowed by what the user bought.
+    final isPremiumAction = availability.isPremiumAction;
     final settings = describeExamSettings(l10n, exam);
 
     final theme = UiKitTheme.of(context);
@@ -366,7 +332,7 @@ class _ExamOptionTile extends StatelessWidget {
                     title,
                     style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
-                  if (availability.isPaidFeature) const PremiumBadge(),
+                  if (availability.isPremiumAction) const PremiumBadge(),
                 ],
               ),
               const SizedBox(height: AppSpacing.space2),

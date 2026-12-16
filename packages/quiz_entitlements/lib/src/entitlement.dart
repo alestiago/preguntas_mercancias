@@ -9,5 +9,10 @@ enum Entitlement {
 
   const Entitlement(this.id);
 
+  /// The entitlement whose [id] is [id], or null when this version doesn't
+  /// know it, such as one saved by a newer build.
+  static Entitlement? tryParse(String id) =>
+      values.where((entitlement) => entitlement.id == id).firstOrNull;
+
   final String id;
 }

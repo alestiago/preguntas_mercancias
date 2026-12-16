@@ -146,10 +146,12 @@ void main() {
       );
       // A tick for each one done.
       expect(inFreeUses(find.byIcon(Icons.check)), findsNWidgets(2));
+      // Limited, the start button is Premium's, and starts at once.
       expect(
         find.descendant(of: startButton(), matching: find.byType(PremiumIcon)),
-        findsNothing,
+        findsOne,
       );
+      expect(tester.getSemantics(startButton()).label, contains('Premium'));
 
       await robot.startSimulacro();
 

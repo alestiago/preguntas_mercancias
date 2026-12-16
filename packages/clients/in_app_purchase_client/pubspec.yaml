@@ -1,5 +1,5 @@
 name: in_app_purchase_client
-description: The App Store and Play Store PurchaseClient of entitlement_repository, through Flutter's in_app_purchase plugin (ADR 0011).
+description: The App Store and Play Store StoreClient of entitlement_repository, through Flutter's in_app_purchase plugin (ADR 0011).
 version: 0.1.0
 publish_to: none
 

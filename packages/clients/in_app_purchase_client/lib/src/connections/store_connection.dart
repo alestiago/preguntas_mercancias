@@ -8,7 +8,7 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 /// Thin on purpose: the rules are in `InAppPurchaseClient`, which tests drive
 /// through a fake connection.
 abstract interface class StoreConnection {
-  PurchaseStore get store;
+  StorePlatform get store;
 
   /// Why [buyNonConsumable] can't start when [isAvailable] is false.
   StoreFailure get cannotPayFailure;

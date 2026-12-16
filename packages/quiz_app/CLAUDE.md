@@ -10,12 +10,14 @@ agents most often get wrong:
   `EntitlementRepository.watchAccess()`, puts a `FeatureAvailability`
   (`shared/feature_availability.dart`) in its state, and calls `use(feature)`
   where the use happens (`ExamSetupCubit.claimStart`). Never check for
-  Premium or which app this is. Tapping something `FeatureLocked` opens
-  `PremiumSheet.show(context, feature: locked.feature, entitlement: locked.entitlement)`
-  (`premium/`); it completes with true once the feature is unlocked. A
-  feature the user bought (`FeatureAvailable.grantedBy`) keeps Premium's
-  mark (`PremiumBadge` where `isPaidFeature`, `PremiumButton` as its main
-  button) and runs without the sheet.
+  Premium or which app this is. The action's main button is a
+  `FeatureActionButton` (`premium/widgets/`): locked, it opens the sheet of
+  the entitlement that unlocks it (`PremiumSheet` for Premium, chosen by an
+  exhaustive `switch`, so a new `Entitlement` needs its sheet) and calls
+  `onUnlocked` once unlocked; counting free uses or bought
+  (`isPremiumAction`), it is Premium's `PremiumButton` and runs at once. Put
+  `PremiumBadge` where `isPremiumAction`. Never open `PremiumSheet` from a
+  screen yourself.
 - **Exam rules**: they come from `ExamSpecification`. A new kind of draw, time
   limit or scoring is a new variant of its sealed type.
 - **Session modes**: behavior comes from `PracticeSessionConfiguration`

@@ -107,9 +107,19 @@ void main() {
 
         final decisions = <FeatureDecision>[];
         for (var i = 0; i < 4; i++) {
-          final (:decision, :after) = access.use(Feature.officialExam);
+          final (:decision, :recordsUse) = access.use(Feature.officialExam);
           decisions.add(decision);
-          access = after ?? access;
+          if (recordsUse) {
+            access = build(
+              access.policy.free,
+              uses: {
+                Feature.officialExam: [
+                  ...?access.uses[Feature.officialExam],
+                  start,
+                ],
+              },
+            );
+          }
         }
 
         expect(decisions, const [
@@ -225,35 +235,23 @@ void main() {
     });
 
     group('use', () {
-      test('adds a use at its moment and keeps the rest', () {
-        final earlier = start.subtract(const Duration(days: 1));
-        final access = build(
-          {Feature.officialExam: const UsageLimitFeatureRule(3)},
-          uses: {
-            Feature.customPreset: [earlier],
-          },
-        );
+      test('records an allowed use of a usage limit', () {
+        final access = build({
+          Feature.officialExam: const UsageLimitFeatureRule(3),
+        });
 
-        final (:decision, :after) = access.use(Feature.officialExam);
+        final (:decision, :recordsUse) = access.use(Feature.officialExam);
 
         expect(decision, isA<AllowedFeatureDecision>());
-        expect(after?.uses, {
-          Feature.customPreset: [earlier],
-          Feature.officialExam: [start],
-        });
-        expect(access.uses, {
-          Feature.customPreset: [earlier],
-        });
+        expect(recordsUse, isTrue);
       });
 
-      test('starts a trial with the first use', () {
+      test('records the use that starts a trial', () {
         final access = build({
           Feature.customPreset: const TrialPeriodFeatureRule(Duration(days: 7)),
         });
 
-        expect(access.use(Feature.customPreset).after?.uses, {
-          Feature.customPreset: [start],
-        });
+        expect(access.use(Feature.customPreset).recordsUse, isTrue);
       });
 
       test('records nothing for a feature that counts no uses', () {
@@ -263,12 +261,12 @@ void main() {
           owned: {Entitlement.premium},
         );
 
-        expect(unlimited.use(Feature.officialExam).after, isNull);
+        expect(unlimited.use(Feature.officialExam).recordsUse, isFalse);
         expect(owner.use(Feature.officialExam), (
           decision: const AllowedFeatureDecision(
             grantedBy: Entitlement.premium,
           ),
-          after: null,
+          recordsUse: false,
         ));
       });
 
@@ -280,10 +278,10 @@ void main() {
           },
         );
 
-        final (:decision, :after) = access.use(Feature.officialExam);
+        final (:decision, :recordsUse) = access.use(Feature.officialExam);
 
         expect(decision, isA<DeniedFeatureDecision>());
-        expect(after, isNull);
+        expect(recordsUse, isFalse);
       });
     });
 

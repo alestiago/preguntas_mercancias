@@ -4,7 +4,6 @@ import 'package:dart_kit/dart_kit.dart';
 import 'package:quiz_entitlements/quiz_entitlements.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../models/affiliate.dart';
 import '../models/purchase.dart';
 import 'entitlement_storage.dart';
 
@@ -23,7 +22,6 @@ final class SharedPreferencesEntitlementStorage implements EntitlementStorage {
     required String keyPrefix,
     LoadSharedPreferences? loadPreferences,
   }) : _purchasesKey = '$keyPrefix.purchases',
-       _affiliateKey = '$keyPrefix.affiliate',
        _featureUsesKey = '$keyPrefix.feature_uses',
        // The key SettingsRepository used before the override moved here, so a
        // developer's choice survives.
@@ -34,7 +32,6 @@ final class SharedPreferencesEntitlementStorage implements EntitlementStorage {
 
   // Prefixed, because apps that share a web origin share preferences.
   final String _purchasesKey;
-  final String _affiliateKey;
   final String _featureUsesKey;
   final String _overrideKey;
   final LoadSharedPreferences _loadPreferences;
@@ -64,30 +61,6 @@ final class SharedPreferencesEntitlementStorage implements EntitlementStorage {
   }
 
   @override
-  Future<Affiliate?> loadAffiliate() async {
-    final preferences = await _loadPreferences();
-    return _affiliateFromJson(_decode(preferences.getString(_affiliateKey)));
-  }
-
-  @override
-  Future<void> saveAffiliate(Affiliate? affiliate) async {
-    final preferences = await _loadPreferences();
-    final didWrite = affiliate == null
-        ? await preferences.remove(_affiliateKey)
-        : await preferences.setString(
-            _affiliateKey,
-            jsonEncode({
-              'code': affiliate.code,
-              'name': affiliate.name,
-              'discount_percent': ?affiliate.discountPercent,
-            }),
-          );
-    if (!didWrite) {
-      throw StateError('Could not persist the affiliate code.');
-    }
-  }
-
-  @override
   Future<Map<Feature, List<DateTime>>> loadFeatureUses() async {
     final preferences = await _loadPreferences();
     final saved = _savedFeatureUses(preferences);
@@ -95,8 +68,7 @@ final class SharedPreferencesEntitlementStorage implements EntitlementStorage {
       for (final feature in Feature.values)
         if (saved[feature.id] case final List<Object?> dates)
           feature: List<DateTime>.unmodifiable([
-            for (final date in dates)
-              if (date is String) ?DateTime.tryParse(date),
+            for (final date in dates) ?_date(date),
           ]),
     });
   }
@@ -129,10 +101,7 @@ final class SharedPreferencesEntitlementStorage implements EntitlementStorage {
       return null;
     }
     // An id this version doesn't know, from a newer build, is left out.
-    return Set.unmodifiable({
-      for (final entitlement in Entitlement.values)
-        if (ids.contains(entitlement.id)) entitlement,
-    });
+    return Set.unmodifiable({for (final id in ids) ?Entitlement.tryParse(id)});
   }
 
   @override
@@ -184,53 +153,27 @@ final class SharedPreferencesEntitlementStorage implements EntitlementStorage {
       'entitlement': final String entitlementId,
       'store': final String storeId,
     }) {
-      final entitlement = Entitlement.values
-          .where((entitlement) => entitlement.id == entitlementId)
-          .firstOrNull;
-      final store = PurchaseStore.values
-          .where((store) => store.id == storeId)
-          .firstOrNull;
+      final entitlement = Entitlement.tryParse(entitlementId);
+      final store = StorePlatform.tryParse(storeId);
       if (entitlement == null || store == null) {
         return null;
       }
       return Purchase(
         entitlement: entitlement,
         store: store,
-        purchasedAt: switch (json['purchased_at']) {
-          final String date => DateTime.tryParse(date),
-          _ => null,
-        },
-        transactionId: switch (json['transaction_id']) {
-          final String id => id,
-          _ => null,
-        },
-        orderId: switch (json['order_id']) {
-          final String orderId => orderId,
-          _ => null,
-        },
+        purchasedAt: _date(json['purchased_at']),
+        orderId: _string(json['order_id']),
+        transactionId: _string(json['transaction_id']),
         // Saved by builds that know how long a purchase lasts. Before them,
         // nothing was sold that ends.
-        endsAt: switch (json['ends_at']) {
-          final String date => DateTime.tryParse(date),
-          _ => null,
-        },
+        endsAt: _date(json['ends_at']),
       );
     }
     return null;
   }
 
-  static Affiliate? _affiliateFromJson(Object? json) {
-    if (json case {'code': final String code, 'name': final String name}) {
-      final discountPercent = switch (json['discount_percent']) {
-        final int percent when percent > 0 && percent < 100 => percent,
-        _ => null,
-      };
-      return Affiliate(
-        code: code,
-        name: name,
-        discountPercent: discountPercent,
-      );
-    }
-    return null;
-  }
+  static String? _string(Object? json) => json is String ? json : null;
+
+  static DateTime? _date(Object? json) =>
+      json is String ? DateTime.tryParse(json) : null;
 }

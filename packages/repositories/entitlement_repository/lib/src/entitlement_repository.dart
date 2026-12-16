@@ -1,12 +1,12 @@
 import 'package:quiz_entitlements/quiz_entitlements.dart';
 
-import 'models/affiliate.dart';
 import 'models/purchase.dart';
 import 'models/purchase_offer.dart';
 import 'models/purchase_outcome.dart';
+import 'store_unavailable_exception.dart';
 
-/// What the user may use, what they bought, what buying costs, and the
-/// affiliate code applied to offers (ADR 0011, ADR 0012).
+/// What the user may use, what they bought, and what buying costs (ADR 0011,
+/// ADR 0012).
 ///
 /// Features never ask whether the user is Premium: their BLoC follows
 /// [watchAccess] to show what is available, and calls [use] where a limited
@@ -54,11 +54,10 @@ abstract interface class EntitlementRepository {
   /// ended (`Purchase.endsAt`) until the store stops reporting it.
   Stream<List<Purchase>> watchPurchases();
 
-  /// The store price for [entitlement] and any applied affiliate. The code
-  /// alone never changes the price.
+  /// The store price for [entitlement].
   ///
   /// Returns null when this store doesn't sell [entitlement]. Throws a
-  /// [PurchaseStoreUnavailableException] when the store can't be reached, so
+  /// [StoreUnavailableException] when the store can't be reached, so
   /// the paywall can offer to try again rather than show a price of its own.
   Future<PurchaseOffer?> offerFor(Entitlement entitlement);
 
@@ -73,37 +72,12 @@ abstract interface class EntitlementRepository {
   /// it. Returns the entitlements owned afterwards, without those of purchases
   /// that have ended.
   ///
-  /// Throws a [PurchaseStoreUnavailableException] when the store can't be
-  /// reached; the local copy is then unchanged.
+  /// Throws a [StoreUnavailableException] when the store can't be reached;
+  /// the local copy is then unchanged.
   Future<Set<Entitlement>> restore();
-
-  /// Checks [code], ignoring case and surrounding spaces. When it is valid,
-  /// it replaces any code applied before. Offers carry the affiliate.
-  /// Purchase attribution and store discounts are still planned.
-  ///
-  /// Never throws: an unknown code or a failed check changes nothing.
-  Future<AffiliateCodeCheck> applyAffiliateCode(String code);
-
-  /// The affiliate whose code is applied, or null, on subscription and after
-  /// each change.
-  Stream<Affiliate?> watchAffiliate();
-
-  /// Removes the applied code from subsequent offers.
-  Future<void> removeAffiliateCode();
 
   /// Releases the resources the repository owns.
   ///
   /// Consumers must cancel subscriptions and stop using the repository first.
   Future<void> close();
-}
-
-/// The store could not be reached, for example offline.
-final class PurchaseStoreUnavailableException implements Exception {
-  const PurchaseStoreUnavailableException([this.cause]);
-
-  /// What the store or provider reported, for logs.
-  final Object? cause;
-
-  @override
-  String toString() => 'PurchaseStoreUnavailableException: $cause';
 }

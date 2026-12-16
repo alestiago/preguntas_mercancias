@@ -5,12 +5,17 @@ import 'package:quiz_entitlements/quiz_entitlements.dart';
 ///
 /// [id] is stored user data (the local copy of the purchases keeps it).
 /// Never change it after a release.
-enum PurchaseStore {
+enum StorePlatform {
   appStore('app_store'),
   playStore('play_store'),
   web('web');
 
-  const PurchaseStore(this.id);
+  const StorePlatform(this.id);
+
+  /// The platform whose [id] is [id], or null when this version doesn't know
+  /// it, such as one saved by a newer build.
+  static StorePlatform? tryParse(String id) =>
+      values.where((platform) => platform.id == id).firstOrNull;
 
   final String id;
 }
@@ -31,7 +36,7 @@ final class Purchase extends Equatable {
 
   final Entitlement entitlement;
 
-  final PurchaseStore store;
+  final StorePlatform store;
 
   /// When it was paid, when the store says.
   final DateTime? purchasedAt;
@@ -45,8 +50,12 @@ final class Purchase extends Equatable {
 
   /// When it stops giving its [entitlement], or null when it never does: the
   /// day it was paid plus how long the app's policy says the entitlement
-  /// lasts (`FeaturePolicy.durations`).
+  /// lasts (`FeaturePolicy.endsAtFor`).
   final DateTime? endsAt;
+
+  /// What tells this payment apart from another of the same product, when
+  /// the store gave anything: [transactionId], else [orderId].
+  String? get identity => transactionId ?? orderId;
 
   /// Whether it gives its [entitlement] at [at].
   bool isActiveAt(DateTime at) => switch (endsAt) {
@@ -64,3 +73,10 @@ final class Purchase extends Equatable {
     endsAt,
   ];
 }
+
+/// The entitlements that [purchases] give at [at]: an ended purchase gives
+/// nothing.
+Set<Entitlement> entitlementsOf(Iterable<Purchase> purchases, DateTime at) => {
+  for (final purchase in purchases)
+    if (purchase.isActiveAt(at)) purchase.entitlement,
+};

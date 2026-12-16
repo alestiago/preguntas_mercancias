@@ -19,5 +19,10 @@ enum Feature {
 
   const Feature(this.id);
 
+  /// The feature whose [id] is [id], or null when this version doesn't know
+  /// it, such as one saved by a newer build.
+  static Feature? tryParse(String id) =>
+      values.where((feature) => feature.id == id).firstOrNull;
+
   final String id;
 }

@@ -31,20 +31,17 @@ void main() {
       );
     });
 
-    test(
-      'expirationFor shares the duration rule for previews and purchases',
-      () {
-        final paid = DateTime.utc(2026, 12, 12);
-        const annual = FeaturePolicy(
-          durations: {Entitlement.premium: Duration(days: 365)},
-        );
-        expect(policy.expirationFor(Entitlement.premium, paid), isNull);
-        expect(
-          annual.expirationFor(Entitlement.premium, paid),
-          DateTime.utc(2027, 12, 12),
-        );
-      },
-    );
+    test('endsAtFor adds the duration to the day it is bought', () {
+      final paid = DateTime.utc(2026, 12, 12);
+      const annual = FeaturePolicy(
+        durations: {Entitlement.premium: Duration(days: 365)},
+      );
+      expect(policy.endsAtFor(Entitlement.premium, paid), isNull);
+      expect(
+        annual.endsAtFor(Entitlement.premium, paid),
+        DateTime.utc(2027, 12, 12),
+      );
+    });
 
     group('ruleFor', () {
       test('gives the free rule to a user who owns nothing', () {
@@ -105,6 +102,35 @@ void main() {
         expect(
           policy.grantedBy(Feature.officialExam, {Entitlement.premium}),
           isNull,
+        );
+      });
+    });
+
+    group('improvedBy', () {
+      test('lists what an entitlement gives more of than free', () {
+        const policy = FeaturePolicy(
+          free: {
+            Feature.officialExam: UsageLimitFeatureRule(3),
+            Feature.simulacro: UsageLimitFeatureRule(3),
+          },
+          grants: {
+            Entitlement.premium: {
+              // Locked, or the same as free: no benefit.
+              Feature.officialExam: LockedFeatureRule(),
+              Feature.simulacro: UsageLimitFeatureRule(3),
+              Feature.customPreset: UnlimitedFeatureRule(),
+              Feature.fullSearch: PreviewFeatureRule(10),
+            },
+          },
+        );
+
+        expect(policy.improvedBy(Entitlement.premium), [Feature.fullSearch]);
+      });
+
+      test('is empty when nothing is granted', () {
+        expect(
+          FeaturePolicy.unrestricted.improvedBy(Entitlement.premium),
+          isEmpty,
         );
       });
     });

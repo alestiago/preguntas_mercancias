@@ -18,7 +18,7 @@ void main() {
     });
 
     test('is the connection\'s store', () {
-      expect(client.store, PurchaseStore.playStore);
+      expect(client.store, StorePlatform.playStore);
     });
 
     group('products', () {
@@ -55,7 +55,7 @@ void main() {
 
         expect(
           client.products({'premium'}),
-          throwsA(isA<PurchaseStoreUnavailableException>()),
+          throwsA(_failure(StoreFailure.storeUnavailable)),
         );
       });
 
@@ -64,7 +64,7 @@ void main() {
 
         expect(
           client.products({'premium'}),
-          throwsA(isA<PurchaseStoreUnavailableException>()),
+          throwsA(_failure(StoreFailure.storeUnavailable)),
         );
       });
     });
@@ -261,7 +261,7 @@ void main() {
         );
 
         expect(transaction, isA<CancelledStoreTransaction>());
-        expect(transaction.productId, isEmpty);
+        expect(transaction.productId, isNull);
       });
 
       test("report an error with Play's reason", () async {
@@ -322,7 +322,7 @@ void main() {
 
         expect(
           client.fetchOwnedPurchases(),
-          throwsA(isA<PurchaseStoreUnavailableException>()),
+          throwsA(_failure(StoreFailure.storeUnavailable)),
         );
       });
     });
@@ -428,7 +428,7 @@ PurchaseDetails _purchase(
   );
 }
 
-Matcher _failure(StoreFailure failure) => isA<PurchaseClientException>().having(
+Matcher _failure(StoreFailure failure) => isA<StoreClientException>().having(
   (exception) => exception.failure,
   'failure',
   failure,
@@ -436,7 +436,7 @@ Matcher _failure(StoreFailure failure) => isA<PurchaseClientException>().having(
 
 final class _FakeStoreConnection implements StoreConnection {
   @override
-  PurchaseStore get store => PurchaseStore.playStore;
+  StorePlatform get store => StorePlatform.playStore;
 
   @override
   StoreFailure cannotPayFailure = StoreFailure.storeUnavailable;

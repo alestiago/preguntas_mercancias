@@ -6,14 +6,19 @@ import 'package:entitlement_repository/entitlement_repository.dart';
 import 'package:quiz_entitlements/quiz_entitlements.dart';
 
 /// An [EntitlementRepository] in memory, with the same contract: watches emit
-/// the current value first, then each change; [buy], [use] and
-/// [applyAffiliateCode] never throw.
+/// the current value first, then each change; [buy] and [use] never throw.
 ///
 /// By default everything is unlimited ([FeaturePolicy.unrestricted]), the
-/// store sells Premium at [premiumOffer] (9,99 €), the user owns nothing,
-/// every purchase completes and no affiliate code is known. Access is decided
-/// by the real [FeatureAccess], so a test can pass an app's [policy]. The
+/// store sells Premium at [premiumOffer] (9,99 €), the user owns nothing and
+/// every purchase completes. The rules are the real ones: what the purchases
+/// give ([entitlementsOf]) and whether a use is recorded
+/// ([FeatureAccess.use]), so a test can pass an app's [policy]. The
 /// developer override always applies, as in a debug build.
+///
+/// It isn't `StoreEntitlementRepository` over fake clients because widget
+/// tests run in fake time: the real one keeps a timer until the next
+/// purchase ends, which fails a test that ends with it pending, and tests
+/// here choose each outcome of [buy] directly ([nextOutcome]).
 class FakeEntitlementRepository implements EntitlementRepository {
   FakeEntitlementRepository({
     this.policy = FeaturePolicy.unrestricted,
@@ -21,15 +26,11 @@ class FakeEntitlementRepository implements EntitlementRepository {
     Set<Entitlement>? entitlementOverride,
     List<Purchase> purchases = const [],
     Map<Entitlement, PurchaseOffer>? offers,
-    this.discountedOffers = const {},
-    this.affiliates = const {},
-    Affiliate? affiliate,
-    this.store = PurchaseStore.playStore,
+    this.store = StorePlatform.playStore,
     this.storeAvailable = true,
     this.restorablePurchases,
   }) : offers = offers ?? {Entitlement.premium: premiumOffer},
        _purchases = WatchedValue(List.unmodifiable(purchases)),
-       _affiliate = WatchedValue(affiliate),
        _uses = WatchedValue(Map.unmodifiable(uses)),
        _override = WatchedValue(entitlementOverride);
 
@@ -40,10 +41,7 @@ class FakeEntitlementRepository implements EntitlementRepository {
     Set<Entitlement>? entitlementOverride,
     List<Purchase> purchases = const [],
     Map<Entitlement, PurchaseOffer>? offers,
-    Map<String, PurchaseOffer> discountedOffers = const {},
-    Map<String, Affiliate> affiliates = const {},
-    Affiliate? affiliate,
-    PurchaseStore store = PurchaseStore.playStore,
+    StorePlatform store = StorePlatform.playStore,
     bool storeAvailable = true,
     List<Purchase>? restorablePurchases,
   }) {
@@ -53,9 +51,6 @@ class FakeEntitlementRepository implements EntitlementRepository {
       entitlementOverride: entitlementOverride,
       purchases: purchases,
       offers: offers,
-      discountedOffers: discountedOffers,
-      affiliates: affiliates,
-      affiliate: affiliate,
       store: store,
       storeAvailable: storeAvailable,
       restorablePurchases: restorablePurchases,
@@ -65,10 +60,10 @@ class FakeEntitlementRepository implements EntitlementRepository {
   }
 
   /// Premium at its regular price, 9,99 €.
-  static final premiumOffer = PurchaseOffer(
+  static const premiumOffer = PurchaseOffer(
     id: 'premium',
     entitlement: Entitlement.premium,
-    price: const StorePrice(
+    price: StorePrice(
       formatted: '9,99 €',
       amountMicros: 9990000,
       currencyCode: 'EUR',
@@ -84,7 +79,6 @@ class FakeEntitlementRepository implements EntitlementRepository {
   static final useTime = DateTime(2026, 12, 3, 18, 42);
 
   final WatchedValue<List<Purchase>> _purchases;
-  final WatchedValue<Affiliate?> _affiliate;
   final WatchedValue<Map<Feature, List<DateTime>>> _uses;
   final WatchedValue<Set<Entitlement>?> _override;
 
@@ -103,20 +97,11 @@ class FakeEntitlementRepository implements EntitlementRepository {
   /// What the store sells, at the regular price.
   Map<Entitlement, PurchaseOffer> offers;
 
-  /// The offer [offerFor] returns while an affiliate code is applied, keyed by
-  /// the code. A code with none here gets the regular offer with its
-  /// affiliate, as where the store applies the discount in its own sheet.
-  Map<String, PurchaseOffer> discountedOffers;
-
-  /// The codes [applyAffiliateCode] knows, keyed by their canonical form.
-  Map<String, Affiliate> affiliates;
-
   /// The store a completed purchase is paid at.
-  PurchaseStore store;
+  StorePlatform store;
 
   /// When false, the store can't be reached: [offerFor] and [restore] throw a
-  /// [PurchaseStoreUnavailableException], [applyAffiliateCode] can't check,
-  /// and [buy] fails.
+  /// [StoreUnavailableException], and [buy] fails.
   bool storeAvailable;
 
   /// What [restore] finds at the store. Null finds what the user already has.
@@ -128,9 +113,6 @@ class FakeEntitlementRepository implements EntitlementRepository {
 
   /// Every offer passed to [buy], oldest first.
   final List<PurchaseOffer> boughtOffers = [];
-
-  /// Every code passed to [applyAffiliateCode], as given, oldest first.
-  final List<String> checkedCodes = [];
 
   int refreshAccessCallCount = 0;
 
@@ -151,9 +133,6 @@ class FakeEntitlementRepository implements EntitlementRepository {
   /// tells the watchers.
   set purchases(List<Purchase> purchases) =>
       _purchases.value = List.unmodifiable(purchases);
-
-  /// The affiliate whose code is applied, or null.
-  Affiliate? get affiliate => _affiliate.value;
 
   /// The uses recorded, by feature. Tests read it to assert what was saved.
   Map<Feature, List<DateTime>> get uses => _uses.value;
@@ -178,13 +157,16 @@ class FakeEntitlementRepository implements EntitlementRepository {
   @override
   Future<FeatureDecision> use(Feature feature) async {
     usedFeatures.add(feature);
-    final (:decision, :after) = _access(
+    final (:decision, :recordsUse) = _access(
       purchases: purchases,
       uses: uses,
       entitlementOverride: entitlementOverride,
     ).use(feature);
-    if (after != null) {
-      _uses.value = after.uses;
+    if (recordsUse) {
+      _uses.value = Map.unmodifiable({
+        ...uses,
+        feature: [...?uses[feature], useTime],
+      });
     }
     return decision;
   }
@@ -206,24 +188,7 @@ class FakeEntitlementRepository implements EntitlementRepository {
   @override
   Future<PurchaseOffer?> offerFor(Entitlement entitlement) async {
     _checkStoreAvailable();
-    final regular = offers[entitlement];
-    if (regular == null) {
-      return null;
-    }
-    final affiliate = this.affiliate;
-    if (affiliate == null) {
-      return regular;
-    }
-    final discounted = discountedOffers[affiliate.code];
-    if (discounted != null && discounted.entitlement == entitlement) {
-      return discounted;
-    }
-    return PurchaseOffer(
-      id: regular.id,
-      entitlement: regular.entitlement,
-      price: regular.price,
-      affiliate: affiliate,
-    );
+    return offers[entitlement];
   }
 
   @override
@@ -247,7 +212,7 @@ class FakeEntitlementRepository implements EntitlementRepository {
       store: store,
       purchasedAt: purchaseTime,
       orderId: 'GPA.0000-0000-0000-0000${boughtOffers.length}',
-      endsAt: policy.expirationFor(offer.entitlement, purchaseTime),
+      endsAt: policy.endsAtFor(offer.entitlement, purchaseTime),
     );
     purchases = [...purchases, purchase];
     return CompletedPurchaseOutcome(purchase);
@@ -260,29 +225,7 @@ class FakeEntitlementRepository implements EntitlementRepository {
     if (restorablePurchases case final found?) {
       purchases = found;
     }
-    return _owned();
-  }
-
-  @override
-  Future<AffiliateCodeCheck> applyAffiliateCode(String code) async {
-    checkedCodes.add(code);
-    if (!storeAvailable) {
-      return const UnavailableAffiliateCodeCheck();
-    }
-    final affiliate = affiliates[code.trim().toUpperCase()];
-    if (affiliate == null) {
-      return const UnknownAffiliateCodeCheck();
-    }
-    _affiliate.value = affiliate;
-    return ValidAffiliateCodeCheck(affiliate);
-  }
-
-  @override
-  Stream<Affiliate?> watchAffiliate() => _affiliate.watch();
-
-  @override
-  Future<void> removeAffiliateCode() async {
-    _affiliate.value = null;
+    return entitlementsOf(purchases, useTime);
   }
 
   /// Gives [error] to the watchers of [watchPurchases], as a failed read of
@@ -297,9 +240,9 @@ class FakeEntitlementRepository implements EntitlementRepository {
     // Not awaited, as in the other fakes: a close made inside a widget test's
     // fake time never completes there, and the test's own teardown closes
     // the repository a second time.
-    for (final watched in [_purchases, _affiliate, _uses, _override]) {
-      unawaited(watched.close());
-    }
+    unawaited(_purchases.close());
+    unawaited(_uses.close());
+    unawaited(_override.close());
   }
 
   FeatureAccess _access({
@@ -308,23 +251,14 @@ class FakeEntitlementRepository implements EntitlementRepository {
     required Set<Entitlement>? entitlementOverride,
   }) => FeatureAccess(
     policy: policy,
-    owned: entitlementOverride ?? _ownedFrom(purchases),
+    owned: entitlementOverride ?? entitlementsOf(purchases, useTime),
     uses: uses,
     at: useTime,
   );
 
-  Set<Entitlement> _owned() => _ownedFrom(purchases);
-
-  /// What [purchases] give at [useTime]: an ended one gives nothing, as in
-  /// the real repository.
-  static Set<Entitlement> _ownedFrom(List<Purchase> purchases) => {
-    for (final purchase in purchases)
-      if (purchase.isActiveAt(useTime)) purchase.entitlement,
-  };
-
   void _checkStoreAvailable() {
     if (!storeAvailable) {
-      throw const PurchaseStoreUnavailableException();
+      throw const StoreUnavailableException();
     }
   }
 }

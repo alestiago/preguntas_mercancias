@@ -79,12 +79,10 @@ final class FeatureAccess extends Equatable {
     };
   }
 
-  /// Decides [feature] as [decide] does and, when the use is allowed and its
-  /// rule counts uses (a usage limit or a trial), gives the access after one
-  /// more use at [at] as [after], for the repository to save. Otherwise
-  /// [after] is null: nothing is recorded, so an unlimited feature keeps no
-  /// history.
-  ({FeatureDecision decision, FeatureAccess? after}) use(Feature feature) {
+  /// Decides [feature] as [decide] does, and says whether to record the use
+  /// at [at]: [recordsUse] is true when it is allowed under a rule that counts
+  /// uses (a usage limit or a trial). An unlimited feature keeps no history.
+  ({FeatureDecision decision, bool recordsUse}) use(Feature feature) {
     final decision = decide(feature);
     final countsUses = switch (policy.ruleFor(feature, owned)) {
       UsageLimitFeatureRule() || TrialPeriodFeatureRule() => true,
@@ -92,20 +90,9 @@ final class FeatureAccess extends Equatable {
       LockedFeatureRule() ||
       PreviewFeatureRule() => false,
     };
-    if (decision is! AllowedFeatureDecision || !countsUses) {
-      return (decision: decision, after: null);
-    }
     return (
       decision: decision,
-      after: FeatureAccess(
-        policy: policy,
-        owned: owned,
-        uses: {
-          ...uses,
-          feature: [...?uses[feature], at],
-        },
-        at: at,
-      ),
+      recordsUse: decision is AllowedFeatureDecision && countsUses,
     );
   }
 

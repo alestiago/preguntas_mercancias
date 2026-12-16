@@ -25,7 +25,7 @@ void main() {
       purchases: [
         Purchase(
           entitlement: Entitlement.premium,
-          store: PurchaseStore.playStore,
+          store: StorePlatform.playStore,
           // Half a day more, so a slow test still counts 30 whole days.
           endsAt: DateTime.now().add(const Duration(days: 30, hours: 12)),
         ),
@@ -43,7 +43,7 @@ void main() {
       purchases: [
         Purchase(
           entitlement: Entitlement.premium,
-          store: PurchaseStore.playStore,
+          store: StorePlatform.playStore,
           endsAt: DateTime.now().subtract(const Duration(days: 3)),
         ),
       ],

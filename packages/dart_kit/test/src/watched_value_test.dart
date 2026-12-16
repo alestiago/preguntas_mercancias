@@ -20,6 +20,14 @@ void main() {
       expect(await values, [1, 2, 2]);
     });
 
+    test('notify sends the current value again', () async {
+      final values = watched.watch().take(2).toList();
+
+      watched.notify();
+
+      expect(await values, [1, 1]);
+    });
+
     test('a late watcher starts from the latest value', () async {
       watched.value = 3;
 

@@ -49,7 +49,7 @@ final class PostHogAnalyticsClient implements AnalyticsClient {
   /// about the person.
   ///
   /// No person profiles, GeoIP, lifecycle or error autocapture, session
-  /// replay, surveys or feature flags. Each event in `quiz_analytics` is
+  /// replay, surveys or feature flags. Each event in `analytics_repository` is
   /// counted on purpose; the SDK adds nothing of its own beyond its standard
   /// device and app properties.
   @visibleForTesting

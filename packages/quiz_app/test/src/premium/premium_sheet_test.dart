@@ -38,7 +38,6 @@ void main() {
             onPressed: () async => result = await PremiumSheet.show(
               context,
               feature: Feature.officialExam,
-              entitlement: Entitlement.premium,
             ),
             child: const Text('Abrir'),
           ),

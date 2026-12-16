@@ -10,10 +10,10 @@ import 'package:quiz_app/development.dart';
 /// Console (PURCHASES_PLAN.md, Appendix A), drop the demo store from debug
 /// builds, so they buy from the stores' sandboxes, and fill in
 /// [_playLicenseKey].
-PurchaseClient? createPmPurchaseClient() {
+StoreClient? createPmStoreClient() {
   if (kDebugMode) {
-    return DemoPurchaseClient(
-      store: kIsWeb ? PurchaseStore.web : _platformStore,
+    return DemoStoreClient(
+      store: kIsWeb ? StorePlatform.web : _platformStore,
       // TODO(store-setup): a made-up price; the stores give the real one.
       price: const StorePrice(
         formatted: '9,99 €',
@@ -38,9 +38,9 @@ PurchaseClient? createPmPurchaseClient() {
   };
 }
 
-PurchaseStore get _platformStore => switch (defaultTargetPlatform) {
-  TargetPlatform.iOS || TargetPlatform.macOS => PurchaseStore.appStore,
-  _ => PurchaseStore.playStore,
+StorePlatform get _platformStore => switch (defaultTargetPlatform) {
+  TargetPlatform.iOS || TargetPlatform.macOS => StorePlatform.appStore,
+  _ => StorePlatform.playStore,
 };
 
 /// The app's base64 RSA public key, from Play Console > Monetize with Play >

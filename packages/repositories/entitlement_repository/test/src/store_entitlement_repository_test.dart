@@ -7,10 +7,8 @@ import 'package:quiz_entitlements/quiz_entitlements.dart';
 void main() {
   group('StoreEntitlementRepository', () {
     late List<String> events;
-    late _FakePurchaseClient client;
+    late _FakeStoreClient client;
     late _MemoryEntitlementStorage storage;
-    late List<Affiliate> affiliates;
-    late Object? affiliatesError;
     final now = DateTime.utc(2026, 12, 12, 10);
 
     StoreEntitlementRepository createRepository({
@@ -24,12 +22,6 @@ void main() {
         policy: policy,
         allowsOverride: allowsOverride,
         now: clock ?? () => now,
-        loadAffiliates: () async {
-          if (affiliatesError case final error?) {
-            throw error;
-          }
-          return affiliates;
-        },
         client: withClient ? client : null,
       );
       addTearDown(repository.close);
@@ -38,10 +30,8 @@ void main() {
 
     setUp(() {
       events = [];
-      client = _FakePurchaseClient(events);
+      client = _FakeStoreClient(events);
       storage = _MemoryEntitlementStorage(events);
-      affiliates = [pepe];
-      affiliatesError = null;
     });
 
     group('local copy', () {
@@ -281,7 +271,9 @@ void main() {
 
       test('keeps the local copy when the store cannot be reached', () async {
         storage.purchases = [playPurchase];
-        client.ownedError = const PurchaseStoreUnavailableException();
+        client.ownedError = const StoreClientException(
+          StoreFailure.storeUnavailable,
+        );
         final repository = createRepository();
         await pumpEventQueue();
 
@@ -381,20 +373,9 @@ void main() {
 
         expect(offer?.id, 'premium');
         expect(offer?.price, premiumPrice);
-        expect(offer?.affiliate, isNull);
         expect(client.queriedProductIds, [
           {'premium'},
         ]);
-      });
-
-      test('carries the applied affiliate', () async {
-        final repository = createRepository();
-        await repository.applyAffiliateCode('pepe20');
-
-        final offer = await repository.offerFor(Entitlement.premium);
-
-        expect(offer?.affiliate, pepe);
-        expect(offer?.isDiscounted, isFalse);
       });
 
       test('is null when the store does not sell it', () async {
@@ -411,12 +392,14 @@ void main() {
       });
 
       test('throws when the store cannot be reached', () async {
-        client.productsError = const PurchaseStoreUnavailableException();
+        client.productsError = const StoreClientException(
+          StoreFailure.storeUnavailable,
+        );
         final repository = createRepository();
 
         await expectLater(
           repository.offerFor(Entitlement.premium),
-          throwsA(isA<PurchaseStoreUnavailableException>()),
+          throwsA(isA<StoreUnavailableException>()),
         );
       });
     });
@@ -469,7 +452,7 @@ void main() {
 
       test('is cancelled when Google Play reports it without a product', () {
         client.onBuy = (productId) =>
-            client.deliver(const CancelledStoreTransaction(productId: ''));
+            client.deliver(const CancelledStoreTransaction());
 
         expect(
           repository.buy(offer),
@@ -492,7 +475,7 @@ void main() {
       });
 
       test('fails with the reason the store gives', () async {
-        client.buyError = const PurchaseClientException(
+        client.buyError = const StoreClientException(
           StoreFailure.paymentNotAllowed,
         );
 
@@ -517,9 +500,7 @@ void main() {
       });
 
       test('completes when the account already owns it', () async {
-        client.buyError = const PurchaseClientException(
-          StoreFailure.alreadyOwned,
-        );
+        client.buyError = const StoreClientException(StoreFailure.alreadyOwned);
         client.ownedTransactions = [unfinishedPremium];
 
         expect(
@@ -650,11 +631,13 @@ void main() {
           client.ownedTransactions = [unfinishedPremium];
           final repository = createRepository();
           await pumpEventQueue();
-          client.ownedError = const PurchaseStoreUnavailableException();
+          client.ownedError = const StoreClientException(
+            StoreFailure.storeUnavailable,
+          );
 
           await expectLater(
             repository.restore(),
-            throwsA(isA<PurchaseStoreUnavailableException>()),
+            throwsA(isA<StoreUnavailableException>()),
           );
           expect(await ownedBy(repository), {Entitlement.premium});
         },
@@ -726,7 +709,7 @@ void main() {
           storage.purchases = [
             Purchase(
               entitlement: Entitlement.premium,
-              store: PurchaseStore.web,
+              store: StorePlatform.web,
               endsAt: now.add(aYear),
             ),
           ];
@@ -757,7 +740,7 @@ void main() {
         storage.purchases = [
           Purchase(
             entitlement: Entitlement.premium,
-            store: PurchaseStore.web,
+            store: StorePlatform.web,
             endsAt: deadline,
           ),
         ];
@@ -790,7 +773,7 @@ void main() {
       test('gives nothing once it ended, and stays to show when', () async {
         final ended = Purchase(
           entitlement: Entitlement.premium,
-          store: PurchaseStore.playStore,
+          store: StorePlatform.playStore,
           purchasedAt: now.subtract(aYear),
           endsAt: now,
         );
@@ -817,73 +800,9 @@ void main() {
       });
     });
 
-    group('affiliate codes', () {
-      test('applies a known code, ignoring case and spaces', () async {
-        final repository = createRepository();
-
-        expect(
-          await repository.applyAffiliateCode('  pepe20 '),
-          const ValidAffiliateCodeCheck(pepe),
-        );
-        expect(await repository.watchAffiliate().first, pepe);
-        expect(storage.affiliate, pepe);
-      });
-
-      test('changes nothing for an unknown code', () async {
-        final repository = createRepository();
-
-        expect(
-          await repository.applyAffiliateCode('NOPE'),
-          const UnknownAffiliateCodeCheck(),
-        );
-        expect(await repository.watchAffiliate().first, isNull);
-      });
-
-      test('changes nothing when the codes cannot be loaded', () async {
-        affiliatesError = StateError('offline');
-        final repository = createRepository();
-
-        expect(
-          await repository.applyAffiliateCode('PEPE20'),
-          const UnavailableAffiliateCodeCheck(),
-        );
-        expect(storage.affiliate, isNull);
-      });
-
-      test('changes nothing when the code cannot be saved', () async {
-        storage.saveError = StateError('disk full');
-        final repository = createRepository();
-
-        expect(
-          await repository.applyAffiliateCode('PEPE20'),
-          const UnavailableAffiliateCodeCheck(),
-        );
-        expect(await repository.watchAffiliate().first, isNull);
-      });
-
-      test('starts with the saved affiliate', () async {
-        storage.affiliate = pepe;
-        final repository = createRepository();
-
-        expect(await repository.watchAffiliate().first, pepe);
-      });
-
-      test('removes the applied code', () async {
-        storage.affiliate = pepe;
-        final repository = createRepository();
-        final watched = repository.watchAffiliate().take(2).toList();
-
-        await repository.removeAffiliateCode();
-
-        expect(await watched, [pepe, null]);
-        expect(storage.affiliate, isNull);
-      });
-    });
-
     test('close ends a purchase still waiting for the store', () async {
       final repository = StoreEntitlementRepository(
         storage: storage,
-        loadAffiliates: () async => affiliates,
         client: client,
       );
       final offer = (await repository.offerFor(Entitlement.premium))!;
@@ -905,12 +824,6 @@ const premiumPrice = StorePrice(
   currencyCode: 'EUR',
 );
 
-const pepe = Affiliate(
-  code: 'PEPE20',
-  name: 'Autoescuela Pepe',
-  discountPercent: 20,
-);
-
 final paidAt = DateTime.utc(2026, 12, 12, 17, 42);
 
 final unfinishedPremium = PurchasedStoreTransaction(
@@ -922,27 +835,27 @@ final unfinishedPremium = PurchasedStoreTransaction(
 
 final playPurchase = Purchase(
   entitlement: Entitlement.premium,
-  store: PurchaseStore.playStore,
+  store: StorePlatform.playStore,
   purchasedAt: paidAt,
   orderId: 'GPA.3301-2345-6789-01234',
 );
 
 final webPurchase = Purchase(
   entitlement: Entitlement.premium,
-  store: PurchaseStore.web,
+  store: StorePlatform.web,
   purchasedAt: DateTime.utc(2026, 11, 2),
 );
 
 /// A store in memory. Transactions are delivered by the test with [deliver],
 /// optionally from [onBuy].
-final class _FakePurchaseClient implements PurchaseClient {
-  _FakePurchaseClient(this._events);
+final class _FakeStoreClient implements StoreClient {
+  _FakeStoreClient(this._events);
 
   final List<String> _events;
   final _transactions = StreamController<StoreTransaction>();
 
   @override
-  PurchaseStore get store => PurchaseStore.playStore;
+  StorePlatform get store => StorePlatform.playStore;
 
   List<StoreProduct> catalog = [
     const StoreProduct(id: 'premium', price: premiumPrice),
@@ -1010,7 +923,6 @@ final class _MemoryEntitlementStorage implements EntitlementStorage {
 
   final List<String> _events;
   List<Purchase> purchases = [];
-  Affiliate? affiliate;
   Map<Feature, List<DateTime>> featureUses = {};
   Set<Entitlement>? entitlementOverride;
   Object? loadError;
@@ -1034,9 +946,6 @@ final class _MemoryEntitlementStorage implements EntitlementStorage {
     }
     this.purchases = purchases;
   }
-
-  @override
-  Future<Affiliate?> loadAffiliate() async => affiliate;
 
   @override
   Future<Map<Feature, List<DateTime>>> loadFeatureUses() async {
@@ -1071,14 +980,6 @@ final class _MemoryEntitlementStorage implements EntitlementStorage {
       throw error;
     }
     entitlementOverride = entitlements;
-  }
-
-  @override
-  Future<void> saveAffiliate(Affiliate? affiliate) async {
-    if (saveError case final error?) {
-      throw error;
-    }
-    this.affiliate = affiliate;
   }
 }
 

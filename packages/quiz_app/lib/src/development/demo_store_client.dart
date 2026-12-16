@@ -13,15 +13,15 @@ import 'package:entitlement_repository/entitlement_repository.dart';
 /// sheets do. It never syncs: [fetchOwnedPurchases] fails as if offline, so the repository
 /// keeps its local copy, where a demo purchase lasts like a real one. A real
 /// store's first sync on [store] replaces it.
-final class DemoPurchaseClient implements PurchaseClient {
-  DemoPurchaseClient({
+final class DemoStoreClient implements StoreClient {
+  DemoStoreClient({
     required this.store,
     required this.price,
     DateTime Function()? now,
   }) : _now = now ?? DateTime.now;
 
   @override
-  final PurchaseStore store;
+  final StorePlatform store;
 
   /// What every product costs. Never charged.
   final StorePrice price;
@@ -59,7 +59,8 @@ final class DemoPurchaseClient implements PurchaseClient {
 
   @override
   Future<List<PurchasedStoreTransaction>> fetchOwnedPurchases() async =>
-      throw const PurchaseStoreUnavailableException(
+      throw const StoreClientException(
+        StoreFailure.storeUnavailable,
         'The demo store never syncs.',
       );
 

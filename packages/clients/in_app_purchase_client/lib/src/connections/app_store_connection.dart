@@ -15,7 +15,7 @@ final class AppStoreConnection extends InAppPurchaseConnection {
   final Future<List<SK2Transaction>> Function() _currentEntitlements;
 
   @override
-  PurchaseStore get store => PurchaseStore.appStore;
+  StorePlatform get store => StorePlatform.appStore;
 
   @override
   StoreFailure get cannotPayFailure => StoreFailure.paymentNotAllowed;

@@ -14,9 +14,8 @@ import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
 import '../glossary/cubit/glossary_terms_cubit.dart';
 import '../navigation/app_navigator.dart';
-import '../premium/premium_sheet.dart';
+import '../premium/widgets/feature_action_button.dart';
 import '../premium/widgets/premium_badge.dart';
-import '../premium/widgets/premium_button.dart';
 import '../shared/feature_availability.dart';
 import '../shared/widgets/exam_settings_list.dart';
 import '../shared/state/action_cubit.dart';
@@ -283,7 +282,6 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
         footer: _SaveFooter(
           isNew: preset == null,
           onSave: () => _save(context),
-          onUnlock: (locked) => _unlock(context, locked),
         ),
         children: [
           _NameCard(
@@ -379,19 +377,6 @@ class _ExamPresetEditorViewState extends State<_ExamPresetEditorView> {
     );
     if (saved != null && context.mounted) {
       AppNavigator.pop(context, saved);
-    }
-  }
-
-  /// Offers what unlocks saving, and saves once it is unlocked: the user
-  /// tapped to save.
-  Future<void> _unlock(BuildContext context, FeatureLocked locked) async {
-    final unlocked = await PremiumSheet.show(
-      context,
-      feature: locked.feature,
-      entitlement: locked.entitlement,
-    );
-    if (unlocked && context.mounted) {
-      await _save(context);
     }
   }
 
@@ -515,39 +500,15 @@ class _DeleteButton extends StatelessWidget {
 }
 
 /// Disabled while the preset is being saved or deleted.
-class _SaveButton extends StatelessWidget {
-  const _SaveButton({required this.onPressed});
-
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final inProgress = context.select(
-      (ExamPresetEditorCubit cubit) => cubit.state == ActionStatus.inProgress,
-    );
-
-    return AppButton(
-      key: ExamPresetEditorPage.saveButtonKey,
-      onPressed: inProgress ? null : onPressed,
-      child: Text(AppLocalizations.of(context).examPresetSave),
-    );
-  }
-}
-
-/// The editor's footer: the save button. When saving is Premium's it is a
-/// [PremiumButton]: locked, with a note, it offers Premium; for a user who
-/// bought it, it saves at once.
+/// The editor's footer: the save button, which is Premium's when saving is
+/// (`FeatureActionButton`). Locked, a note above says so, and the preset is
+/// saved once the user buys what unlocks it.
 class _SaveFooter extends StatelessWidget {
-  const _SaveFooter({
-    required this.isNew,
-    required this.onSave,
-    required this.onUnlock,
-  });
+  const _SaveFooter({required this.isNew, required this.onSave});
 
   /// Whether the preset is new, rather than one that exists being changed.
   final bool isNew;
   final VoidCallback onSave;
-  final ValueChanged<FeatureLocked> onUnlock;
 
   @override
   Widget build(BuildContext context) {
@@ -556,40 +517,32 @@ class _SaveFooter extends StatelessWidget {
     final inProgress = context.select(
       (ExamPresetEditorCubit cubit) => cubit.state == ActionStatus.inProgress,
     );
-
-    return switch (availability) {
-      FeatureAvailable(grantedBy: _?) => PremiumButton(
-        key: ExamPresetEditorPage.saveButtonKey,
-        onPressed: inProgress ? null : onSave,
-        child: Text(l10n.examPresetSave),
-      ),
-      FeatureAvailable() => _SaveButton(onPressed: onSave),
-      final FeatureLocked locked => Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _PremiumNote(
-            text: Text(
-              isNew
-                  ? l10n.examPresetSavePremium
-                  : l10n.examPresetSaveChangesPremium,
-            ),
+    final button = FeatureActionButton(
+      key: ExamPresetEditorPage.saveButtonKey,
+      availability: availability,
+      onPressed: inProgress ? null : onSave,
+      // The user tapped to save: it saves once unlocked.
+      onUnlocked: onSave,
+      child: Text(l10n.examPresetSave),
+    );
+    if (availability is! FeatureLocked) {
+      return button;
+    }
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _PremiumNote(
+          text: Text(
+            isNew
+                ? l10n.examPresetSavePremium
+                : l10n.examPresetSaveChangesPremium,
           ),
-          const SizedBox(height: AppSpacing.space12),
-          PremiumButton(
-            key: ExamPresetEditorPage.saveButtonKey,
-            onPressed: inProgress ? null : () => onUnlock(locked),
-            child: Text(l10n.examPresetSave),
-          ),
-        ],
-      ),
-      // The app turned it off for good: nothing would unlock it.
-      null => AppButton(
-        key: ExamPresetEditorPage.saveButtonKey,
-        onPressed: null,
-        child: Text(l10n.examPresetSave),
-      ),
-    };
+        ),
+        const SizedBox(height: AppSpacing.space12),
+        button,
+      ],
+    );
   }
 }
 

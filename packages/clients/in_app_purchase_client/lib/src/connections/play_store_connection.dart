@@ -13,7 +13,7 @@ final class PlayStoreConnection extends InAppPurchaseConnection {
   final GooglePlaySignature _signature;
 
   @override
-  PurchaseStore get store => PurchaseStore.playStore;
+  StorePlatform get store => StorePlatform.playStore;
 
   @override
   StoreFailure get cannotPayFailure => StoreFailure.storeUnavailable;

@@ -9,13 +9,13 @@ import 'connections/store_connection.dart';
 import 'google_play_signature.dart';
 
 /// The device's store through Flutter's `in_app_purchase` plugin: the
-/// [PurchaseClient] of the App Store and Play Store builds (ADR 0011).
+/// [StoreClient] of the App Store and Play Store builds (ADR 0011).
 ///
 /// Every paid purchase is checked on the device before it is reported as
 /// purchased: StoreKit 2's own verification on iOS, the license key's
 /// signature on Android. One that fails is reported as
 /// [StoreFailure.unverified].
-final class InAppPurchaseClient implements PurchaseClient {
+final class InAppPurchaseClient implements StoreClient {
   /// The App Store, through StoreKit 2. Needs iOS 15 or later.
   factory InAppPurchaseClient.appStore() =>
       InAppPurchaseClient(AppStoreConnection());
@@ -37,7 +37,7 @@ final class InAppPurchaseClient implements PurchaseClient {
   final Map<String, ProductDetails> _productDetails = {};
 
   @override
-  PurchaseStore get store => _connection.store;
+  StorePlatform get store => _connection.store;
 
   @override
   Future<List<StoreProduct>> products(Set<String> productIds) async {
@@ -45,10 +45,10 @@ final class InAppPurchaseClient implements PurchaseClient {
     try {
       response = await _connection.queryProductDetails(productIds);
     } on Object catch (error) {
-      throw PurchaseStoreUnavailableException(error);
+      throw StoreClientException(StoreFailure.storeUnavailable, error);
     }
     if (response.error case final error? when response.productDetails.isEmpty) {
-      throw PurchaseStoreUnavailableException(error);
+      throw StoreClientException(StoreFailure.storeUnavailable, error);
     }
     // The plugin lists a Google Play subscription once per offer, such as a
     // prepaid plan and a discount on it. The first one is both shown and
@@ -75,18 +75,14 @@ final class InAppPurchaseClient implements PurchaseClient {
   Future<void> startPurchase(String productId) async {
     var details = _productDetails[productId];
     if (details == null) {
-      try {
-        await products({productId});
-      } on PurchaseStoreUnavailableException catch (error) {
-        throw PurchaseClientException(StoreFailure.storeUnavailable, error);
-      }
+      await products({productId});
       details = _productDetails[productId];
       if (details == null) {
-        throw const PurchaseClientException(StoreFailure.productUnavailable);
+        throw const StoreClientException(StoreFailure.productUnavailable);
       }
     }
     if (!await _connection.isAvailable()) {
-      throw PurchaseClientException(_connection.cannotPayFailure);
+      throw StoreClientException(_connection.cannotPayFailure);
     }
     final bool started;
     try {
@@ -94,7 +90,7 @@ final class InAppPurchaseClient implements PurchaseClient {
         PurchaseParam(productDetails: details),
       );
     } on PlatformException catch (error) {
-      throw PurchaseClientException(
+      throw StoreClientException(
         // StoreKit refuses while a purchase of the product is unfinished.
         error.code == 'storekit_duplicate_product_object'
             ? StoreFailure.alreadyOwned
@@ -104,7 +100,7 @@ final class InAppPurchaseClient implements PurchaseClient {
     }
     if (!started) {
       // Play Billing says only "not started", for an owned product too.
-      throw PurchaseClientException(
+      throw StoreClientException(
         await _owns(productId)
             ? StoreFailure.alreadyOwned
             : StoreFailure.storeUnavailable,
@@ -124,7 +120,7 @@ final class InAppPurchaseClient implements PurchaseClient {
     try {
       purchases = await _connection.ownedPurchases();
     } on Object catch (error) {
-      throw PurchaseStoreUnavailableException(error);
+      throw StoreClientException(StoreFailure.storeUnavailable, error);
     }
     return [for (final purchase in purchases) _purchased(purchase)];
   }
@@ -167,13 +163,13 @@ final class InAppPurchaseClient implements PurchaseClient {
         );
       case PurchaseStatus.canceled:
         return CancelledStoreTransaction(
-          productId: purchase.productID,
+          productId: _productIdOf(purchase),
           needsFinishing: purchase.pendingCompletePurchase,
           handle: purchase,
         );
       case PurchaseStatus.error:
         return FailedStoreTransaction(
-          productId: purchase.productID,
+          productId: _productIdOf(purchase),
           failure: failureOf(purchase.error),
           needsFinishing: purchase.pendingCompletePurchase,
           handle: purchase,
@@ -191,7 +187,7 @@ final class InAppPurchaseClient implements PurchaseClient {
       productId: purchase.productID,
       purchasedAt: _dateOf(purchase.transactionDate),
       orderId: _connection.orderIdOf(purchase),
-      transactionId: store == PurchaseStore.appStore
+      transactionId: store == StorePlatform.appStore
           ? purchase.purchaseID
           : null,
       needsFinishing: handle.pendingCompletePurchase,
@@ -201,7 +197,7 @@ final class InAppPurchaseClient implements PurchaseClient {
 
   static FailedStoreTransaction _unverified(PurchaseDetails purchase) {
     return FailedStoreTransaction(
-      productId: purchase.productID,
+      productId: _productIdOf(purchase),
       failure: StoreFailure.unverified,
       handle: purchase,
     );
@@ -240,6 +236,11 @@ final class InAppPurchaseClient implements PurchaseClient {
     }
     return StoreFailure.unknown;
   }
+
+  /// The product of [purchase], or null when the store doesn't say: Google
+  /// Play reports a cancelled purchase with an empty one.
+  static String? _productIdOf(PurchaseDetails purchase) =>
+      purchase.productID.isEmpty ? null : purchase.productID;
 
   /// The plugin gives dates as milliseconds since the epoch, in a string.
   static DateTime? _dateOf(String? milliseconds) {

@@ -7,9 +7,9 @@ import 'package:quiz_entitlements/quiz_entitlements.dart';
 void main() {
   final now = DateTime.utc(2026, 12, 14, 10);
 
-  Purchase premium({DateTime? endsAt, PurchaseStore? store}) => Purchase(
+  Purchase premium({DateTime? endsAt, StorePlatform? store}) => Purchase(
     entitlement: Entitlement.premium,
-    store: store ?? PurchaseStore.playStore,
+    store: store ?? StorePlatform.playStore,
     endsAt: endsAt,
   );
 
@@ -53,7 +53,7 @@ void main() {
     expect(
       await statusOf([
         premium(endsAt: now.add(const Duration(days: 20))),
-        premium(endsAt: later, store: PurchaseStore.web),
+        premium(endsAt: later, store: StorePlatform.web),
       ]),
       ActivePremium(endsAt: later, daysLeft: 200),
     );
@@ -63,7 +63,7 @@ void main() {
     expect(
       await statusOf([
         premium(endsAt: now.add(const Duration(days: 20))),
-        premium(store: PurchaseStore.web),
+        premium(store: StorePlatform.web),
       ]),
       const ActivePremium(),
     );
@@ -75,7 +75,7 @@ void main() {
     expect(
       await statusOf([
         premium(endsAt: now.subtract(const Duration(days: 400))),
-        premium(endsAt: ended, store: PurchaseStore.web),
+        premium(endsAt: ended, store: StorePlatform.web),
       ]),
       EndedPremium(endedAt: ended),
     );

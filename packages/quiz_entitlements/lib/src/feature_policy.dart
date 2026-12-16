@@ -30,8 +30,9 @@ final class FeaturePolicy extends Equatable {
   /// "un año", so a different duration needs new copy.
   final Map<Entitlement, Duration> durations;
 
-  /// When a purchase made at [purchasedAt] expires. Null for lifetime access.
-  DateTime? expirationFor(Entitlement entitlement, DateTime purchasedAt) =>
+  /// When an [entitlement] bought at [purchasedAt] ends, after its
+  /// [durations] entry. Null when it never ends.
+  DateTime? endsAtFor(Entitlement entitlement, DateTime purchasedAt) =>
       switch (durations[entitlement]) {
         final duration? => purchasedAt.add(duration),
         null => null,
@@ -40,30 +41,27 @@ final class FeaturePolicy extends Equatable {
   /// The rule that applies to a user who owns [owned]: that of the first owned
   /// entitlement, in the order of [Entitlement.values], that grants one, else
   /// the free rule.
-  FeatureRule ruleFor(Feature feature, Set<Entitlement> owned) {
-    for (final entitlement in Entitlement.values) {
-      if (!owned.contains(entitlement)) continue;
-      final granted = grants[entitlement]?[feature];
-      if (granted != null) return granted;
-    }
-    return free[feature] ?? const UnlimitedFeatureRule();
-  }
+  FeatureRule ruleFor(Feature feature, Set<Entitlement> owned) =>
+      _ownedGrant(feature, owned)?.rule ?? _freeRule(feature);
 
   /// The entitlement of [owned] that gives the user [feature] by a rule other
   /// than the free one, so a screen can mark the feature as that
   /// entitlement's even once it is bought. Null when the free rule applies,
   /// or an entitlement gives the same.
   Entitlement? grantedBy(Feature feature, Set<Entitlement> owned) {
-    final free = this.free[feature] ?? const UnlimitedFeatureRule();
-    for (final entitlement in Entitlement.values) {
-      if (!owned.contains(entitlement)) continue;
-      final granted = grants[entitlement]?[feature];
-      if (granted == null) continue;
-      // The first owned grant is the rule that applies (ruleFor).
-      return granted == free ? null : entitlement;
-    }
-    return null;
+    final grant = _ownedGrant(feature, owned);
+    if (grant == null || grant.rule == _freeRule(feature)) return null;
+    return grant.entitlement;
   }
+
+  /// The features [entitlement] gives more of than the free rules, in the
+  /// order of [Feature.values]. Grants that keep a feature locked are left
+  /// out.
+  List<Feature> improvedBy(Entitlement entitlement) => [
+    for (final feature in Feature.values)
+      if (grants[entitlement]?[feature] case final rule?)
+        if (rule is! LockedFeatureRule && rule != _freeRule(feature)) feature,
+  ];
 
   /// The entitlements a user who owns [owned] could get to use more of
   /// [feature], in the order of [Entitlement.values]. Grants that keep it
@@ -75,6 +73,24 @@ final class FeaturePolicy extends Equatable {
           if (rule is! LockedFeatureRule)
             FeatureUnlock(entitlement: entitlement, rule: rule),
   ];
+
+  FeatureRule _freeRule(Feature feature) =>
+      free[feature] ?? const UnlimitedFeatureRule();
+
+  /// The first entitlement of [owned], in the order of [Entitlement.values],
+  /// that grants [feature] a rule, with that rule. It is the one that applies.
+  ({Entitlement entitlement, FeatureRule rule})? _ownedGrant(
+    Feature feature,
+    Set<Entitlement> owned,
+  ) {
+    for (final entitlement in Entitlement.values) {
+      if (!owned.contains(entitlement)) continue;
+      if (grants[entitlement]?[feature] case final rule?) {
+        return (entitlement: entitlement, rule: rule);
+      }
+    }
+    return null;
+  }
 
   @override
   List<Object?> get props => [free, grants, durations];

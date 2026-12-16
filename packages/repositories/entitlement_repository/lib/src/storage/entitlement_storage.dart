@@ -1,10 +1,9 @@
 import 'package:quiz_entitlements/quiz_entitlements.dart';
 
-import '../models/affiliate.dart';
 import '../models/purchase.dart';
 
-/// The local copy of what the user bought, the applied affiliate code, when
-/// the user used each limited feature, and the developer override, so the
+/// The local copy of what the user bought, when the user used each limited
+/// feature, and the developer override, so the
 /// repository answers offline: a data client (ADR 0011).
 ///
 /// Methods surface storage failures to their caller.
@@ -15,12 +14,6 @@ abstract interface class EntitlementStorage {
 
   /// Replaces what was saved with [purchases].
   Future<void> savePurchases(List<Purchase> purchases);
-
-  /// The applied affiliate, or null.
-  Future<Affiliate?> loadAffiliate();
-
-  /// Saves [affiliate] as the applied one, or removes it when null.
-  Future<void> saveAffiliate(Affiliate? affiliate);
 
   /// When each feature was used. Uses of a feature this version doesn't know
   /// are left out.

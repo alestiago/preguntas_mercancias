@@ -4,22 +4,21 @@ import 'dart:developer' as developer;
 import 'package:dart_kit/dart_kit.dart';
 import 'package:quiz_entitlements/quiz_entitlements.dart';
 
-import 'client/purchase_client.dart';
+import 'client/store_client.dart';
+import 'client/store_client_exception.dart';
 import 'entitlement_repository.dart';
-import 'models/affiliate.dart';
 import 'models/purchase.dart';
 import 'models/purchase_offer.dart';
 import 'models/purchase_outcome.dart';
 import 'purchases/purchase_coordinator.dart';
+import 'purchases/purchase_end_timer.dart';
 import 'purchases/purchase_reconciler.dart';
 import 'storage/entitlement_storage.dart';
+import 'storage/local_value.dart';
+import 'store_unavailable_exception.dart';
 
-/// Loads the affiliates whose codes are valid, such as a list in the app or
-/// remote configuration. Throws when they can't be loaded.
-typedef LoadAffiliates = Future<List<Affiliate>> Function();
-
-/// [EntitlementRepository] over the device's store ([PurchaseClient]) and a local
-/// copy ([EntitlementStorage]), under one app's [policy].
+/// [EntitlementRepository] over the device's store ([StoreClient]) and a
+/// local copy ([EntitlementStorage]), under one app's [policy].
 ///
 /// The access counts the purchases that haven't ended, or in a debug build
 /// ([allowsOverride]) the developer override when one is set, and the uses
@@ -41,27 +40,38 @@ typedef LoadAffiliates = Future<List<Affiliate>> Function();
 final class StoreEntitlementRepository implements EntitlementRepository {
   StoreEntitlementRepository({
     required this._storage,
-    required this._loadAffiliates,
-    PurchaseClient? client,
+    StoreClient? client,
     this.policy = FeaturePolicy.unrestricted,
     this.allowsOverride = false,
     DateTime Function()? now,
   }) : _client = client,
        _now = now ?? DateTime.now {
-    _purchases = _loadWatched<List<Purchase>>(
-      () async => List.unmodifiable(await _storage.loadPurchases()),
-      const [],
+    _purchases = LocalValue(
+      load: () async => List.unmodifiable(await _storage.loadPurchases()),
+      fallback: const [],
+      onLoadError: _log,
     );
-    _affiliate = _loadWatched(_storage.loadAffiliate, null);
-    _uses = _loadWatched(_storage.loadFeatureUses, const {});
-    _override = _loadWatched(_storage.loadOverride, null);
-    _expirationWatch = watchPurchases().listen(_scheduleExpiration);
+    _uses = LocalValue(
+      load: _storage.loadFeatureUses,
+      fallback: const {},
+      onLoadError: _log,
+    );
+    _override = LocalValue(
+      load: _storage.loadOverride,
+      fallback: null,
+      onLoadError: _log,
+    );
+    _endTimer = PurchaseEndTimer(
+      purchases: _purchases.watch(),
+      now: _now,
+      onEnd: refreshAccess,
+    );
     if (client != null) {
       _coordinator = PurchaseCoordinator(
         client: client,
         reconciler: PurchaseReconciler(client.store, policy),
-        storage: _storage,
         purchases: _purchases,
+        storage: _storage,
         now: _now,
         log: _log,
       );
@@ -69,8 +79,7 @@ final class StoreEntitlementRepository implements EntitlementRepository {
   }
 
   final EntitlementStorage _storage;
-  final LoadAffiliates _loadAffiliates;
-  final PurchaseClient? _client;
+  final StoreClient? _client;
   final DateTime Function() _now;
 
   /// The app's rules: what is free, what each entitlement gives, and for how
@@ -82,64 +91,31 @@ final class StoreEntitlementRepository implements EntitlementRepository {
   /// saved.
   final bool allowsOverride;
 
-  late final Future<WatchedValue<List<Purchase>>> _purchases;
-  late final Future<WatchedValue<Affiliate?>> _affiliate;
-  late final Future<WatchedValue<Map<Feature, List<DateTime>>>> _uses;
-  late final Future<WatchedValue<Set<Entitlement>?>> _override;
+  /// What the user bought. Only the coordinator changes it.
+  late final LocalValue<List<Purchase>> _purchases;
+  late final LocalValue<Map<Feature, List<DateTime>>> _uses;
+  late final LocalValue<Set<Entitlement>?> _override;
+
+  /// Talks to the store, when there is one.
+  PurchaseCoordinator? _coordinator;
+  late final PurchaseEndTimer _endTimer;
 
   /// The last [use] call, so the next one waits for it.
   Future<void> _lastUse = Future.value();
-  PurchaseCoordinator? _coordinator;
-  late final StreamSubscription<List<Purchase>> _expirationWatch;
-  Timer? _expirationTimer;
-  bool _closed = false;
-
-  void _scheduleExpiration(List<Purchase> purchases) {
-    _expirationTimer?.cancel();
-    if (_closed) return;
-    final now = _now();
-    DateTime? next;
-    for (final purchase in purchases) {
-      final end = purchase.endsAt;
-      if (end != null &&
-          end.isAfter(now) &&
-          (next == null || end.isBefore(next))) {
-        next = end;
-      }
-    }
-    if (next == null) return;
-    // Browser timers have a signed 32-bit millisecond limit.
-    const maxDelay = Duration(days: 24);
-    final delay = next.difference(now);
-    _expirationTimer = Timer(
-      delay > maxDelay ? maxDelay : delay,
-      refreshAccess,
-    );
-  }
 
   @override
-  Future<void> refreshAccess() async {
-    final purchases = await _purchases;
-    // Republish so both access and the receipt in Settings re-read the time.
-    if (!_closed) {
-      final current = purchases.value;
-      purchases.value = current;
-    }
-  }
+  Future<void> refreshAccess() =>
+      // Both access and the receipt in Ajustes re-read the time.
+      _purchases.notify();
 
   @override
-  Stream<FeatureAccess> watchAccess() async* {
-    final purchases = await _purchases;
-    final uses = await _uses;
-    final override = await _override;
-    yield* Rx.combineLatest3(
-      purchases.watch(),
-      uses.watch(),
-      override.watch(),
-      (purchases, uses, override) =>
-          _access(purchases: purchases, uses: uses, override: override),
-    );
-  }
+  Stream<FeatureAccess> watchAccess() => Rx.combineLatest3(
+    _purchases.watch(),
+    _uses.watch(),
+    _override.watch(),
+    (purchases, uses, override) =>
+        _access(purchases: purchases, uses: uses, override: override),
+  );
 
   @override
   Future<FeatureDecision> use(Feature feature) {
@@ -149,25 +125,18 @@ final class StoreEntitlementRepository implements EntitlementRepository {
   }
 
   @override
-  Stream<Set<Entitlement>?> watchOverride() {
-    return Stream.fromFuture(_override)
-        .asyncExpand((override) => override.watch());
-  }
+  Stream<Set<Entitlement>?> watchOverride() => _override.watch();
 
   @override
   Future<void> setOverride(Set<Entitlement>? entitlements) async {
-    final override = await _override;
     await _storage.saveOverride(entitlements);
-    override.value = entitlements == null
-        ? null
-        : Set.unmodifiable(entitlements);
+    await _override.write(
+      entitlements == null ? null : Set.unmodifiable(entitlements),
+    );
   }
 
   @override
-  Stream<List<Purchase>> watchPurchases() {
-    return Stream.fromFuture(_purchases)
-        .asyncExpand((purchases) => purchases.watch());
-  }
+  Stream<List<Purchase>> watchPurchases() => _purchases.watch();
 
   @override
   Future<PurchaseOffer?> offerFor(Entitlement entitlement) async {
@@ -175,19 +144,17 @@ final class StoreEntitlementRepository implements EntitlementRepository {
     if (client == null) {
       return null;
     }
-    final products = await client.products({entitlement.id});
+    final products = await _askStore(() => client.products({entitlement.id}));
     final product = products
         .where((product) => product.id == entitlement.id)
         .firstOrNull;
     if (product == null) {
       return null;
     }
-    // The applied code accompanies the regular price until C04 and C05.
     return PurchaseOffer(
       id: product.id,
       entitlement: entitlement,
       price: product.price,
-      affiliate: (await _affiliate).value,
     );
   }
 
@@ -206,83 +173,35 @@ final class StoreEntitlementRepository implements EntitlementRepository {
   Future<Set<Entitlement>> restore() async {
     final coordinator = _coordinator;
     final purchases = coordinator == null
-        ? (await _purchases).value
-        : await coordinator.sync();
-    return _entitlementsOf(purchases, _now());
-  }
-
-  @override
-  Future<AffiliateCodeCheck> applyAffiliateCode(String code) async {
-    final canonical = code.trim().toUpperCase();
-    if (canonical.isEmpty) {
-      return const UnknownAffiliateCodeCheck();
-    }
-    final List<Affiliate> affiliates;
-    try {
-      affiliates = await _loadAffiliates();
-    } on Object catch (error, stackTrace) {
-      _log(error, stackTrace);
-      return const UnavailableAffiliateCodeCheck();
-    }
-    final affiliate = affiliates
-        .where((affiliate) => affiliate.code == canonical)
-        .firstOrNull;
-    if (affiliate == null) {
-      return const UnknownAffiliateCodeCheck();
-    }
-    try {
-      final applied = await _affiliate;
-      await _storage.saveAffiliate(affiliate);
-      applied.value = affiliate;
-    } on Object catch (error, stackTrace) {
-      _log(error, stackTrace);
-      return const UnavailableAffiliateCodeCheck();
-    }
-    return ValidAffiliateCodeCheck(affiliate);
-  }
-
-  @override
-  Stream<Affiliate?> watchAffiliate() {
-    return Stream.fromFuture(_affiliate)
-        .asyncExpand((affiliate) => affiliate.watch());
-  }
-
-  @override
-  Future<void> removeAffiliateCode() async {
-    final applied = await _affiliate;
-    await _storage.saveAffiliate(null);
-    applied.value = null;
+        ? await _purchases.read()
+        : await _askStore(coordinator.sync);
+    return entitlementsOf(purchases, _now());
   }
 
   @override
   Future<void> close() async {
-    _closed = true;
-    _expirationTimer?.cancel();
-    await Future.wait([
-      _expirationWatch.cancel(),
-      if (_coordinator case final coordinator?) coordinator.close(),
-    ]);
+    await Future.wait([_endTimer.close(), ?_coordinator?.close()]);
     await _lastUse;
-    await Future.wait([
-      _closeWatched(_purchases),
-      _closeWatched(_affiliate),
-      _closeWatched(_uses),
-      _closeWatched(_override),
-    ]);
+    await Future.wait([_purchases.close(), _uses.close(), _override.close()]);
   }
 
   Future<FeatureDecision> _use(Feature feature) async {
-    final uses = await _uses;
+    final uses = await _uses.read();
     final access = _access(
-      purchases: (await _purchases).value,
-      uses: uses.value,
-      override: (await _override).value,
+      purchases: await _purchases.read(),
+      uses: uses,
+      override: await _override.read(),
     );
-    final (:decision, :after) = access.use(feature);
-    if (after != null) {
+    final (:decision, :recordsUse) = access.use(feature);
+    if (recordsUse) {
       // Counted at once, saved after: a use that can't be saved still counts
       // until the app closes.
-      uses.value = after.uses;
+      await _uses.write(
+        Map.unmodifiable({
+          ...uses,
+          feature: [...?uses[feature], access.at],
+        }),
+      );
       try {
         await _storage.recordFeatureUse(feature, access.at);
       } on Object catch (error, stackTrace) {
@@ -301,35 +220,20 @@ final class StoreEntitlementRepository implements EntitlementRepository {
     return FeatureAccess(
       policy: policy,
       owned:
-          (allowsOverride ? override : null) ?? _entitlementsOf(purchases, at),
+          (allowsOverride ? override : null) ?? entitlementsOf(purchases, at),
       uses: uses,
       at: at,
     );
   }
 
-  static Future<WatchedValue<T>> _loadWatched<T>(
-    Future<T> Function() load,
-    T fallback,
-  ) async {
+  /// Runs [call] on the store, turning a failure into what features see: a
+  /// [StoreUnavailableException].
+  static Future<T> _askStore<T>(Future<T> Function() call) async {
     try {
-      return WatchedValue(await load());
-    } on Object catch (error, stackTrace) {
-      _log(error, stackTrace);
-      return WatchedValue(fallback);
+      return await call();
+    } on StoreClientException catch (error) {
+      throw StoreUnavailableException(error);
     }
-  }
-
-  /// The entitlements [purchases] give at [at].
-  static Set<Entitlement> _entitlementsOf(
-    List<Purchase> purchases,
-    DateTime at,
-  ) => {
-    for (final purchase in purchases)
-      if (purchase.isActiveAt(at)) purchase.entitlement,
-  };
-
-  static Future<void> _closeWatched<T>(Future<WatchedValue<T>> loading) async {
-    await (await loading).close();
   }
 
   static void _log(Object error, [StackTrace? stackTrace]) {

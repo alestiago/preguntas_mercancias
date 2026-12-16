@@ -21,6 +21,10 @@ final class WatchedValue<T> {
     }
   }
 
+  /// Sends the current value to every watcher again, for watchers whose
+  /// answer depends on something else that changed, such as the time.
+  void notify() => value = _value;
+
   /// Gives [error] to every watcher. The value stays as it was.
   void addError(Object error, [StackTrace? stackTrace]) {
     if (!_changes.isClosed) {

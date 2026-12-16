@@ -23,12 +23,8 @@ final class CustomPresetAccessCubit extends Cubit<FeatureAvailability?>
   void watch() {
     listenTo(
       entitlementRepository.watchAccess(),
-      onData: (access) => emit(
-        FeatureAvailability.of(
-          access.decide(Feature.customPreset),
-          feature: Feature.customPreset,
-        ),
-      ),
+      onData: (access) =>
+          emit(FeatureAvailability.of(access, Feature.customPreset)),
       onError: (_) {},
     );
   }

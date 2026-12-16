@@ -9,14 +9,9 @@ void main() {
   group('SharedPreferencesEntitlementStorage', () {
     final purchase = Purchase(
       entitlement: Entitlement.premium,
-      store: PurchaseStore.playStore,
+      store: StorePlatform.playStore,
       purchasedAt: DateTime.utc(2026, 12, 12, 17, 42),
       orderId: 'GPA.3301-2345-6789-01234',
-    );
-    const affiliate = Affiliate(
-      code: 'PEPE20',
-      name: 'Autoescuela Pepe',
-      discountPercent: 20,
     );
 
     late SharedPreferencesEntitlementStorage storage;
@@ -43,7 +38,6 @@ void main() {
 
     test('starts empty', () async {
       expect(await storage.loadPurchases(), isEmpty);
-      expect(await storage.loadAffiliate(), isNull);
       expect(await storage.loadFeatureUses(), isEmpty);
       expect(await storage.loadOverride(), isNull);
     });
@@ -58,7 +52,7 @@ void main() {
       final ending = Purchase(
         transactionId: 'storekit-42',
         entitlement: Entitlement.premium,
-        store: PurchaseStore.appStore,
+        store: StorePlatform.appStore,
         purchasedAt: DateTime.utc(2026, 12, 12, 17, 42),
         endsAt: DateTime.utc(2027, 12, 12, 17, 42),
       );
@@ -78,19 +72,11 @@ void main() {
     test('keeps a purchase without a date or order', () async {
       const bare = Purchase(
         entitlement: Entitlement.premium,
-        store: PurchaseStore.appStore,
+        store: StorePlatform.appStore,
       );
       await storage.savePurchases([bare]);
 
       expect(await storage.loadPurchases(), [bare]);
-    });
-
-    test('keeps and removes the affiliate', () async {
-      await storage.saveAffiliate(affiliate);
-      expect(await storage.loadAffiliate(), affiliate);
-
-      await storage.saveAffiliate(null);
-      expect(await storage.loadAffiliate(), isNull);
     });
 
     test('adds uses to those saved', () async {
@@ -130,11 +116,6 @@ void main() {
             'order_id': 'GPA.3301-2345-6789-01234',
           },
         ]),
-        'app.affiliate': jsonEncode({
-          'code': 'PEPE20',
-          'name': 'Autoescuela Pepe',
-          'discount_percent': 20,
-        }),
         'app.feature_uses': jsonEncode({
           'official_exam': ['2026-12-12T09:00:00.000Z'],
         }),
@@ -143,7 +124,6 @@ void main() {
       });
 
       expect(await storage.loadPurchases(), [purchase]);
-      expect(await storage.loadAffiliate(), affiliate);
       expect(await storage.loadFeatureUses(), {
         Feature.officialExam: [DateTime.utc(2026, 12, 12, 9)],
       });
@@ -175,7 +155,7 @@ void main() {
       expect(await storage.loadPurchases(), [
         const Purchase(
           entitlement: Entitlement.premium,
-          store: PurchaseStore.playStore,
+          store: StorePlatform.playStore,
         ),
       ]);
     });
@@ -209,12 +189,10 @@ void main() {
     test('reads nothing from a broken value', () async {
       SharedPreferences.setMockInitialValues({
         'app.purchases': '[{',
-        'app.affiliate': 'null',
         'app.feature_uses': '{',
       });
 
       expect(await storage.loadPurchases(), isEmpty);
-      expect(await storage.loadAffiliate(), isNull);
       expect(await storage.loadFeatureUses(), isEmpty);
     });
 

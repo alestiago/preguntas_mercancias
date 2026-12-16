@@ -16,7 +16,7 @@ teacher) a purchase came from, optionally with a discount.
 `FeatureAccess`, `FeatureDecision`), and `entitlement_repository` (formerly
 `purchase_repository`) keeps what the user bought and used, under each app's
 policy ([ADR 0012](../docs/decisions/0012-entitlement-repository.md)). Every
-app has one. Mercancías supplies its store through `createPmPurchaseClient`.
+app has one. Mercancías supplies its store through `createPmStoreClient`.
 Debug builds use a demo client until store setup is complete. Premium grants
 365 days, paid once with no renewal (§7 Q1).
 
@@ -45,8 +45,8 @@ package that implements the repository's interface.
 
 | Package | Role |
 | --- | --- |
-| `packages/repositories/entitlement_repository` (no Flutter imports) | **Implemented (2026-12-12).** `EntitlementRepository`: `watchAccess()`, `refreshAccess()`, `use(feature)`, `watchOverride()`, `setOverride(entitlements)` (ADR 0012), `watchPurchases()`, `offerFor(entitlement)`, `buy(offer)`, `restore()`, `applyAffiliateCode(code)`, `watchAffiliate()`, `removeAffiliateCode()`. `StoreEntitlementRepository` implements it over a `PurchaseClient` (the store) and a `EntitlementStorage` (the local copy, `SharedPreferencesEntitlementStorage`). |
-| `packages/clients/in_app_purchase_client` | **Done (2026-12-12).** `InAppPurchaseClient` implements `PurchaseClient` for the App Store and the Play Store with `in_app_purchase`, and checks each purchase on the device. The only package that depends on a store SDK. |
+| `packages/repositories/entitlement_repository` (no Flutter imports) | **Implemented (2026-12-12).** `EntitlementRepository`: `watchAccess()`, `refreshAccess()`, `use(feature)`, `watchOverride()`, `setOverride(entitlements)` (ADR 0012), `watchPurchases()`, `offerFor(entitlement)`, `buy(offer)`, `restore()`. The affiliate members were removed on 2026-12-16 until C04 builds them (decision log). `StoreEntitlementRepository` implements it over a `StoreClient` (the store) and a `EntitlementStorage` (the local copy, `SharedPreferencesEntitlementStorage`). |
+| `packages/clients/in_app_purchase_client` | **Done (2026-12-12).** `InAppPurchaseClient` implements `StoreClient` for the App Store and the Play Store with `in_app_purchase`, and checks each purchase on the device. The only package that depends on a store SDK. |
 | `quiz_app` `lib/src/app/` | Creates the repository with the app's `featurePolicy` and the client supplied by the app. Refreshes access on resume. Features keep asking the repository's access only (ADR 0007, ADR 0011, ADR 0012). |
 | `packages/quiz_app_test` | `FakeEntitlementRepository` (done) for tests and Widgetbook. |
 
@@ -55,7 +55,7 @@ package that implements the repository's interface.
 and dashboard, and web billing in beta. At the expected sales it would cost
 nothing, but a one-time product needs nothing from it that the plugin can't
 do on the device, and it adds a service that holds the receipts. Appendix A
-is the setup. The web (C03) gets its own `PurchaseClient` later (§A.5), and
+is the setup. The web (C03) gets its own `StoreClient` later (§A.5), and
 no feature changes.
 
 **Local copy.** The owned entitlements are saved after every purchase,
@@ -79,7 +79,10 @@ The repository implements `restore()`. The buttons below are planned.
 Two separate things: knowing where a purchase came from (attribution), and
 making it cheaper (discount).
 
-**Planned attribution (C04).** The user enters a code, or opens a link
+**Planned attribution (C04).** Nothing of it is in the code: the first
+affiliate support (a code applied to offers, never sold through) was removed
+on 2026-12-16 so the repository only has what the app uses. C04 adds it
+back. The user enters a code, or opens a link
 such as `?ref=autoescuela-pepe`. The app saves it (`EntitlementRepository`) and
 sends it with each purchase as a property to PostHog. Reports per affiliate,
 and commissions if any, come from PostHog. No store involved.
@@ -133,7 +136,7 @@ reject it (App Review Guideline 3.1.1). Use each store's mechanism instead.
    Ajustes shows how long is left. The product is a prepaid plan on Google
    Play and a non-renewing subscription on the App Store (§A.1). Still to
    do: create them in both consoles, and replace the demo store that debug
-   builds use until then (`DemoPurchaseClient`, see its TODO).
+   builds use until then (`DemoStoreClient`, see its TODO).
 2. On the web, is asking for an email acceptable, so purchases can be
    restored?
 3. Do affiliates earn a commission (then revenue per affiliate is needed), or
@@ -151,9 +154,10 @@ reject it (App Review Guideline 3.1.1). Use each store's mechanism instead.
    three receipt levels: [Premium: settings and purchase flows](https://claude.ai/artifact/PBY8LPtx3cSqaHLj973hmU)
    (private until shared).
 6. ~~Which purchase provider?~~ **Decided 2026-12-12: `in_app_purchase`,
-   no RevenueCat** (§3, decision log). The list of valid affiliate codes comes
-   from `StoreEntitlementRepository`'s `loadAffiliates`: a list in each app at
-   first, PostHog feature flags when a new school must need no release.
+   no RevenueCat** (§3, decision log). The list of valid affiliate codes will
+   come from a loader `StoreEntitlementRepository` is given (it had one,
+   `loadAffiliates`, until 2026-12-16): a list in each app at first, PostHog
+   feature flags when a new school must need no release.
 
 ## Appendix A. Setting up `in_app_purchase` on iOS and Android
 
@@ -271,7 +275,7 @@ Affiliate discount offers (§5, "App-chosen discount offer"):
 ### A.4 The client
 
 **Done (2026-12-12):** `InAppPurchaseClient` in `packages/clients/in_app_purchase_client`
-implements `PurchaseClient`, and `StoreEntitlementRepository` in
+implements `StoreClient`, and `StoreEntitlementRepository` in
 `entitlement_repository` uses it. Their READMEs hold the details; what the plugin
 turned out to do:
 
@@ -292,7 +296,7 @@ records it.
   the price, sent by the paywall's BLoC (a repository can't use another).
   Revenue per affiliate (§7 Q3) comes from those events and does not subtract
   refunds.
-- The list of valid codes: `loadAffiliates` (§7 Q6).
+- The list of valid codes: a loader given to the repository (§7 Q6).
 
 ### A.5 What it leaves out: the web
 

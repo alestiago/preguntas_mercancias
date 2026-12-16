@@ -12,7 +12,7 @@ import 'quiz_app.dart';
 import 'quiz_app_configuration.dart';
 
 /// Runs the app that [configuration] describes, counting what users do with
-/// [analytics] (by default, nothing), and selling through [purchaseClient]
+/// [analytics] (by default, nothing), and selling through [storeClient]
 /// (by default, nothing for sale).
 ///
 /// The binding must be ready before starting either plugin. Anonymous
@@ -21,7 +21,7 @@ Future<void> runQuizApp(
   QuizAppConfiguration configuration, {
   AnalyticsRepository? analytics,
   Future<AuthenticationClient?> Function()? authenticationClient,
-  PurchaseClient? Function()? purchaseClient,
+  StoreClient? Function()? storeClient,
 }) async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -30,7 +30,7 @@ Future<void> runQuizApp(
     configuration,
     analyticsRepository: analytics,
     authenticationRepository: authentication,
-    purchaseClient: purchaseClient?.call(),
+    storeClient: storeClient?.call(),
   );
 
   runApp(

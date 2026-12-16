@@ -4,21 +4,17 @@ import 'store_failure.dart';
 
 /// Something the store reports about a purchase.
 sealed class StoreTransaction extends Equatable {
-  const StoreTransaction({
-    required this.productId,
-    this.needsFinishing = false,
-    this.handle,
-  });
+  const StoreTransaction({this.needsFinishing = false, this.handle});
 
-  /// The product, or empty when the store doesn't say (Google Play reports a
+  /// The product, or null when the store doesn't say (Google Play reports a
   /// cancelled purchase without one).
-  final String productId;
+  String? get productId;
 
-  /// Whether `PurchaseClient.finishTransaction` must still be called.
+  /// Whether `StoreClient.finishTransaction` must still be called.
   final bool needsFinishing;
 
-  /// The client's own object for `PurchaseClient.finishTransaction`. Opaque to the
-  /// repository.
+  /// The client's own object for `StoreClient.finishTransaction`. Opaque to
+  /// the repository.
   final Object? handle;
 
   @override
@@ -28,13 +24,16 @@ sealed class StoreTransaction extends Equatable {
 /// Paid and checked: the user owns the product.
 final class PurchasedStoreTransaction extends StoreTransaction {
   const PurchasedStoreTransaction({
-    required super.productId,
+    required this.productId,
     this.purchasedAt,
     this.orderId,
     this.transactionId,
     super.needsFinishing,
     super.handle,
   });
+
+  @override
+  final String productId;
 
   /// When it was paid, when the store says.
   final DateTime? purchasedAt;
@@ -44,6 +43,10 @@ final class PurchasedStoreTransaction extends StoreTransaction {
 
   /// A stable store identifier when distinct from the user-facing order.
   final String? transactionId;
+
+  /// What tells this payment apart from another of the same product, when
+  /// the store gives anything: [transactionId], else [orderId].
+  String? get identity => transactionId ?? orderId;
 
   @override
   List<Object?> get props => [
@@ -56,26 +59,35 @@ final class PurchasedStoreTransaction extends StoreTransaction {
 
 /// Ordered, but paid later. A [PurchasedStoreTransaction] follows once paid.
 final class PendingStoreTransaction extends StoreTransaction {
-  const PendingStoreTransaction({required super.productId, super.handle});
+  const PendingStoreTransaction({required this.productId, super.handle});
+
+  @override
+  final String productId;
 }
 
 /// The user closed the payment sheet.
 final class CancelledStoreTransaction extends StoreTransaction {
   const CancelledStoreTransaction({
-    required super.productId,
+    this.productId,
     super.needsFinishing,
     super.handle,
   });
+
+  @override
+  final String? productId;
 }
 
 /// The transaction failed for [failure].
 final class FailedStoreTransaction extends StoreTransaction {
   const FailedStoreTransaction({
-    required super.productId,
     required this.failure,
+    this.productId,
     super.needsFinishing,
     super.handle,
   });
+
+  @override
+  final String? productId;
 
   final StoreFailure failure;
 
