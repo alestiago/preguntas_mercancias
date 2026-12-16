@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:authentication_repository/authentication_repository.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -5,12 +8,67 @@ import 'package:question_bank_repository/question_bank_repository.dart';
 import 'package:analytics_repository/analytics_repository.dart';
 import 'package:quiz_app/quiz_app.dart';
 import 'package:quiz_app/src/app/app_dependencies_owner.dart';
+import 'package:quiz_app/src/app/run_quiz_app.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 
 import 'package:quiz_app_test/quiz_app_test.dart';
 import 'package:search_repository/search_repository.dart';
 
 void main() {
+  test(
+    'missing or unavailable authentication allows anonymous startup',
+    () async {
+      expect(await startAuthentication(null), isNull);
+      expect(await startAuthentication(() async => null), isNull);
+      expect(
+        await startAuthentication(() async {
+          throw const AuthenticationException(
+            AuthenticationFailure.unavailable,
+          );
+        }),
+        isNull,
+      );
+    },
+  );
+
+  testWidgets('a stalled identity provider cannot block offline study', (
+    tester,
+  ) async {
+    final pending = Completer<AuthenticationClient?>();
+    final startup = startAuthentication(() => pending.future);
+    await tester.pump(const Duration(seconds: 10));
+    expect(await startup, isNull);
+    pending.complete(null);
+  });
+
+  testWidgets(
+    'the app exposes the signed-in account without owning its session',
+    (tester) async {
+      const user = User(id: 'learner');
+      final client = FakeAuthenticationClient(user: user);
+      final authentication = await startAuthentication(() async => client);
+      final dependencies = testAppDependencies(
+        authenticationRepository: authentication,
+      );
+      addTearDown(() async {
+        await dependencies.close();
+        expect(client.currentUser, user);
+      });
+      await tester.pumpWidget(
+        QuizApp(
+          configuration: QuizAppFixtures.configuration,
+          dependencies: dependencies,
+        ),
+      );
+      await tester.pumpAndSettle();
+      final provided = tester
+          .element(find.byType(Navigator).first)
+          .read<AuthenticationRepository>();
+      expect(provided, same(authentication));
+      expect(provided.currentUser, user);
+    },
+  );
+
   test('closes every owned dependency exactly once', () async {
     final progressStore = FakeExamRepository();
     final studyProgress = FakeStudyProgressRepository();
@@ -105,6 +163,12 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(
+      tester
+          .element(find.byType(Navigator).first)
+          .read<AuthenticationRepository?>(),
+      isNull,
+    );
     expect(
       tester
           .element(find.byType(Navigator).first)

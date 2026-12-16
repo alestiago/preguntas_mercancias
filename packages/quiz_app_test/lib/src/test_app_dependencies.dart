@@ -4,6 +4,7 @@ import 'package:entitlement_repository/entitlement_repository.dart';
 import 'package:exam_preset_repository/exam_preset_repository.dart';
 import 'package:question_bank_repository/question_bank_repository.dart';
 import 'package:analytics_repository/analytics_repository.dart';
+import 'package:authentication_repository/authentication_repository.dart';
 import 'package:quiz_app/quiz_app.dart';
 import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
@@ -37,6 +38,7 @@ AppDependencies testAppDependencies({
   Future<QuestionCatalog> Function()? loadQuestionCatalog,
   Future<Glossary> Function()? loadGlossary,
   AnalyticsRepository? analyticsRepository,
+  AuthenticationRepository? authenticationRepository,
   Random? random,
 }) {
   return AppDependencies(
@@ -64,6 +66,7 @@ AppDependencies testAppDependencies({
       loadGlossary: loadGlossary ?? () async => Glossary.empty,
     ),
     analyticsRepository: analyticsRepository,
+    authenticationRepository: authenticationRepository,
     random: random,
   );
 }

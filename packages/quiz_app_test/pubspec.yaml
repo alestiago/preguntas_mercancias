@@ -11,6 +11,8 @@ environment:
 dependencies:
   analytics_repository:
     path: ../repositories/analytics_repository
+  authentication_repository:
+    path: ../repositories/authentication_repository
   dart_kit:
     path: ../dart_kit
   exam_preset_repository:

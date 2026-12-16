@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:question_bank_repository/question_bank_repository.dart';
 import 'package:analytics_repository/analytics_repository.dart';
+import 'package:authentication_repository/authentication_repository.dart';
 import 'package:exam_repository/exam_repository.dart';
 import 'package:ui_kit/ui_kit.dart';
 import 'package:settings_repository/settings_repository.dart';
@@ -42,6 +43,10 @@ final class QuizApp extends StatelessWidget {
         RepositoryProvider<AnalyticsRepository>.value(
           value: dependencies.analyticsRepository,
         ),
+        if (dependencies.authenticationRepository case final authentication?)
+          RepositoryProvider<AuthenticationRepository>.value(
+            value: authentication,
+          ),
         RepositoryProvider<AnalyticsNavigatorObserver>.value(
           value: dependencies.analyticsNavigatorObserver,
         ),

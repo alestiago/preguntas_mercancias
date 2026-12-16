@@ -49,6 +49,11 @@ Analytics is a repository too (2026-12-10): `AnalyticsRepository` holds the
 rules every provider must follow, so the provider is a data client
 (`posthog_analytics_client`) that knows names and properties, not events.
 
+A repository defines its client interface. External SDK implementations
+live in [`packages/clients/`](../../packages/clients/). App shells select
+the implementation and inject it into the repository. Generated API clients
+stay with their service in [`services/api/client/`](../../services/api/client/).
+
 Rules for how they are built:
 
 1. **Names.** The repository layer says *Repository*; *Store* is retired as
@@ -117,6 +122,11 @@ Rules for how they are built:
   `AppDependencies` owns and closes it, like the stores (feature state never
   closes an injected repository).
 - `AppDependencies` composes and owns; it holds no domain rules.
+- The web shell supplies an optional authentication client factory.
+  `runQuizApp` creates the repository after Flutter initialization and passes
+  it to `AppDependencies`. When available, `QuizApp` provides it by value.
+  Authentication can be absent while anonymous study remains available.
+  The provider owns its session and disposing the widget tree leaves it intact.
 - **The composition root opens the data clients.** `AppDependencies`
   (`quiz_app`'s `app/`) opens the quiz database, gives it to every
   repository of the user's data, and closes it after them; they don't own

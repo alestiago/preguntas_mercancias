@@ -9,7 +9,7 @@ explains why access and purchases share one repository.
 
 `StoreEntitlementRepository` combines two data clients,
 a `PurchaseClient`, the device's store (`InAppPurchaseClient` in
-[`in_app_purchase_client`](../../in_app_purchase_client/) for the App Store
+[`in_app_purchase_client`](../../clients/in_app_purchase_client/) for the App Store
 and the Play Store), and `EntitlementStorage`, the local copy
 (`SharedPreferencesEntitlementStorage`). `AppDependencies` supplies each
 app's policy. Mercancías selects its client in `createPmPurchaseClient`.

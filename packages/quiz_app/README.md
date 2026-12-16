@@ -5,10 +5,17 @@ navigation, localization, and composition of the question and persistence
 packages. A product provides a `QuizAppConfiguration` and calls `runQuizApp`:
 
 ```dart
-void main() => runQuizApp(pmConfiguration);
+Future<void> main() => runQuizApp(pmConfiguration);
 ```
 
 This package never depends on a product or on a question bank.
+
+The optional `authenticationClient` factory runs after the Flutter binding
+is ready. `AppDependencies.authenticationRepository` is null if the app skips
+authentication, its provider fails to start or initialization exceeds ten seconds.
+Use `context.read<AuthenticationRepository?>()` when creating a BLoC that
+supports anonymous use. A configured repository can have a signed-out user.
+Closing dependencies leaves the provider's sign-in state alone.
 
 See the [repository guide](../../README.md) for prerequisites, supported platforms,
 question-asset ownership, generation, and the full quality gate.

@@ -26,4 +26,4 @@ See [README.md](README.md). Rules agents most often get wrong:
 - **Every SDK call goes through `_enqueue`.** It keeps calls in order and
   swallows failures; calling `Posthog()` directly breaks both.
 
-Check: `fvm exec ../../tool/verify.sh --only posthog_analytics_client` (flutter analyze --no-pub, flutter test --no-pub).
+Check: `fvm exec ../../../tool/verify.sh --only posthog_analytics_client` (flutter analyze --no-pub, flutter test --no-pub).

@@ -6,8 +6,8 @@
 #
 #   ./tool/agent/new_package.sh <name>             # pure Dart package in packages/
 #   ./tool/agent/new_package.sh <name> --flutter   # Flutter package in packages/
-#   ./tool/agent/new_package.sh <name> --in <group>  # in packages/<group>/,
-#                                                    # e.g. --in repositories
+#   ./tool/agent/new_package.sh <name> --in <group>  # in packages/<group>/
+#   ./tool/agent/new_package.sh example_client --flutter --in clients
 #
 # Names: quiz_* for shared packages, pm_* or scs_* for one product's, and
 # *_test_kit for generic test helpers (see ADR 0005). Question banks go in
@@ -21,7 +21,7 @@ repository_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 readonly repository_root
 
 usage() {
-  sed -n '3,14p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  sed -n '3,16p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 
 name=""
@@ -31,7 +31,7 @@ while [[ $# -gt 0 ]]; do
   case "$1" in
     --flutter) flutter=true; shift ;;
     --in)
-      [[ $# -ge 2 ]] || { echo "--in needs a group, such as repositories." >&2; exit 2; }
+      [[ $# -ge 2 ]] || { echo "--in needs a group, such as clients or repositories." >&2; exit 2; }
       group="$2"
       shift 2 ;;
     -h | --help) usage; exit 0 ;;

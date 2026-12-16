@@ -61,7 +61,31 @@ fvm flutter run
 
 These runs send no analytics. Release builds pass the PostHog project token
 with `--dart-define-from-file=../../config/posthog.json` (see
-[`posthog_analytics_client`](packages/posthog_analytics_client/README.md)).
+[`posthog_analytics_client`](packages/clients/posthog_analytics_client/README.md)).
+
+### Local Firebase authentication
+
+The Mercancías and Enfermería web development entry points use the shared
+[development settings](packages/clients/firebase_authentication_client/lib/firebase_options_development.dart).
+The default Firebase CLI project is `demo-repasar-dev`. Start the Auth
+emulator from the repository root.
+
+```sh
+firebase emulators:start --only auth --project demo-repasar-dev
+```
+
+In VS Code, choose either **pm_app (Chrome, Firebase Auth emulator)** or
+**scs_preguntas (Chrome, Firebase Auth emulator)**. Alternatively, in another terminal:
+
+```sh
+cd apps/pm_app
+fvm flutter run -d chrome --target lib/main_development.dart
+```
+
+The demo uses fake values. Ordinary runs still work without Firebase. This
+configures account access for future features. There is no sign-in screen yet.
+See the [Firebase client guide](packages/clients/firebase_authentication_client/README.md)
+for the emulator check and cloud settings.
 
 Each web runner depends on `web/sqlite3.wasm` and `web/drift_worker.js`. Keep
 both files available when changing web hosting or build output. Every app must
@@ -83,9 +107,7 @@ ship the same copies; the gate checks it.
 | [`packages/questions_bank/scs_celador_questions_bank/`](packages/questions_bank/scs_celador_questions_bank/) | SCS hospital porter questions: sources, compiled assets, and manifest |
 | [`packages/ui_kit/`](packages/ui_kit/) | Design system: theme and generic components |
 | [`packages/dart_kit/`](packages/dart_kit/), [`packages/flutter_kit/`](packages/flutter_kit/) | Generic utilities that know nothing about quizzes: pure Dart (`AsyncState`, future cache, load generations) and Flutter (`BuildContext` helpers) |
-| [`packages/posthog_analytics_client/`](packages/posthog_analytics_client/) | The PostHog `AnalyticsClient`, anonymous; a data client only apps depend on |
-| [`packages/firebase_authentication_client/`](packages/firebase_authentication_client/) | The Firebase `AuthenticationClient` for Google and email-link sign-in. Only app shells depend on this adapter. |
-| [`packages/in_app_purchase_client/`](packages/in_app_purchase_client/) | The App Store and Play Store `PurchaseClient` of `entitlement_repository`, through `in_app_purchase`; a data client only apps depend on |
+| [`packages/clients/`](packages/clients/) | App shells inject SDK implementations of repository interfaces for [anonymous PostHog analytics](packages/clients/posthog_analytics_client/), [Firebase authentication](packages/clients/firebase_authentication_client/) and [App Store and Play Store purchases](packages/clients/in_app_purchase_client/). |
 | [`config/`](config/) | Build-time settings passed with `--dart-define-from-file`, such as the PostHog project token |
 | [`packages/quiz_entitlements/`](packages/quiz_entitlements/) | Pure Dart rules for paid features: what each app limits (`FeaturePolicy`, set in `QuizAppConfiguration.featurePolicy`), and whether a user who owns and used what they did may use a feature |
 | [`packages/quiz_database/`](packages/quiz_database/) | The Drift database of the user's data: tables, migrations and schema dumps (a data client, ADR 0011) |

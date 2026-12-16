@@ -1,6 +1,6 @@
 # posthog_analytics_client
 
-The PostHog `AnalyticsClient` of [`analytics_repository`](../repositories/analytics_repository/),
+The PostHog `AnalyticsClient` of [`analytics_repository`](../../repositories/analytics_repository/),
 a data client (ADR 0011). An app picks its `PostHogProject`, which starts a
 `PostHogAnalyticsClient` that sends the repository's calls
 there, anonymously. Only apps depend on this package; features depend on
@@ -13,7 +13,7 @@ project 389706, at <https://eu.posthog.com/project/389706>. Every event carries
 an `app` property (`preguntas_mercancias` or `scs_preguntas`), so filter
 insights by it.
 
-Its token is in [`config/posthog.json`](../../config/posthog.json). PostHog
+Its token is in [`config/posthog.json`](../../../config/posthog.json). PostHog
 project tokens are public by design (every installed app carries one), so it
 is committed. Only builds that pass it send:
 

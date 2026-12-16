@@ -10,7 +10,7 @@ environment:
 
 dependencies:
   authentication_repository:
-    path: ../repositories/authentication_repository
+    path: ../../repositories/authentication_repository
   firebase_auth: ^7.1.0
   firebase_core: ^5.2.0
   flutter:
@@ -18,6 +18,11 @@ dependencies:
   google_sign_in: ^7.2.0
 
 dev_dependencies:
+  firebase_auth_web: ^6.4.0
+  firebase_core_web: ^4.2.0
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
+  flutter_web_plugins:
+    sdk: flutter
+  http: ^1.6.0

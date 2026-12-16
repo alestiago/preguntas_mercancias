@@ -13,7 +13,7 @@ dependencies:
     sdk: flutter
   posthog_flutter: ^6.4.0
   analytics_repository:
-    path: ../repositories/analytics_repository
+    path: ../../repositories/analytics_repository
 
 dev_dependencies:
   flutter_lints: ^6.0.0

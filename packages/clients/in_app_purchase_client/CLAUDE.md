@@ -19,4 +19,4 @@ See [README.md](README.md). Rules agents most often get wrong:
   it again when you update any `in_app_purchase*` package.
 - **StoreKit 2 only.** Don't call `enableStoreKit1()`; the apps need iOS 15.
 
-Check: `fvm exec ../../tool/verify.sh --only in_app_purchase_client` (flutter analyze --no-pub, flutter test --no-pub).
+Check: `fvm exec ../../../tool/verify.sh --only in_app_purchase_client` (flutter analyze --no-pub, flutter test --no-pub).

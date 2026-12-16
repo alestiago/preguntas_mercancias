@@ -11,13 +11,15 @@ environment:
 dependencies:
   analytics_repository:
     path: ../../packages/repositories/analytics_repository
+  firebase_authentication_client:
+    path: ../../packages/clients/firebase_authentication_client
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
   intl: ^0.20.2
   posthog_analytics_client:
-    path: ../../packages/posthog_analytics_client
+    path: ../../packages/clients/posthog_analytics_client
   quiz_app:
     path: ../../packages/quiz_app
   scs_enfermero_questions_bank:

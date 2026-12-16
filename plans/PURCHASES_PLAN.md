@@ -46,7 +46,7 @@ package that implements the repository's interface.
 | Package | Role |
 | --- | --- |
 | `packages/repositories/entitlement_repository` (no Flutter imports) | **Implemented (2026-12-12).** `EntitlementRepository`: `watchAccess()`, `refreshAccess()`, `use(feature)`, `watchOverride()`, `setOverride(entitlements)` (ADR 0012), `watchPurchases()`, `offerFor(entitlement)`, `buy(offer)`, `restore()`, `applyAffiliateCode(code)`, `watchAffiliate()`, `removeAffiliateCode()`. `StoreEntitlementRepository` implements it over a `PurchaseClient` (the store) and a `EntitlementStorage` (the local copy, `SharedPreferencesEntitlementStorage`). |
-| `packages/in_app_purchase_client` | **Done (2026-12-12).** `InAppPurchaseClient` implements `PurchaseClient` for the App Store and the Play Store with `in_app_purchase`, and checks each purchase on the device. The only package that depends on a store SDK. |
+| `packages/clients/in_app_purchase_client` | **Done (2026-12-12).** `InAppPurchaseClient` implements `PurchaseClient` for the App Store and the Play Store with `in_app_purchase`, and checks each purchase on the device. The only package that depends on a store SDK. |
 | `quiz_app` `lib/src/app/` | Creates the repository with the app's `featurePolicy` and the client supplied by the app. Refreshes access on resume. Features keep asking the repository's access only (ADR 0007, ADR 0011, ADR 0012). |
 | `packages/quiz_app_test` | `FakeEntitlementRepository` (done) for tests and Widgetbook. |
 
@@ -270,7 +270,7 @@ Affiliate discount offers (§5, "App-chosen discount offer"):
 
 ### A.4 The client
 
-**Done (2026-12-12):** `InAppPurchaseClient` in `packages/in_app_purchase_client`
+**Done (2026-12-12):** `InAppPurchaseClient` in `packages/clients/in_app_purchase_client`
 implements `PurchaseClient`, and `StoreEntitlementRepository` in
 `entitlement_repository` uses it. Their READMEs hold the details; what the plugin
 turned out to do:

@@ -6,7 +6,7 @@ Pure Dart, shared by every app. The repository layer of
 
 Each app passes an `AnalyticsRepository` over its provider's client to
 `runQuizApp`, and features read it from the context. The PostHog client is
-[`posthog_analytics_client`](../../posthog_analytics_client/). Nothing sends
+[`posthog_analytics_client`](../../clients/posthog_analytics_client/). Nothing sends
 yet: no feature tracks an event, and the repository starts disabled until the
 user's choice, which doesn't exist yet, enables it.
 

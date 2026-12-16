@@ -6,6 +6,7 @@ import 'package:exam_preset_repository/exam_preset_repository.dart';
 import 'package:flutter/foundation.dart';
 import 'package:question_bank_repository/question_bank_repository.dart';
 import 'package:analytics_repository/analytics_repository.dart';
+import 'package:authentication_repository/authentication_repository.dart';
 import 'package:quiz_database/quiz_database.dart';
 import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_search/quiz_search.dart';
@@ -28,6 +29,7 @@ final class AppDependencies {
     required this.questionBank,
     this._closeDatabase,
     this._closeSearchIndexes,
+    this.authenticationRepository,
     AnalyticsRepository? analyticsRepository,
     Random? random,
   }) : analyticsRepository = analyticsRepository ?? AnalyticsRepository.none(),
@@ -40,6 +42,7 @@ final class AppDependencies {
   factory AppDependencies.open(
     QuizAppConfiguration configuration, {
     AnalyticsRepository? analyticsRepository,
+    AuthenticationRepository? authenticationRepository,
     PurchaseClient? purchaseClient,
   }) {
     final bankId = configuration.questionBank.id;
@@ -87,6 +90,7 @@ final class AppDependencies {
       closeSearchIndexes: searchIndexes.close,
       questionBank: bundledQuestionBank(configuration.questionBank),
       analyticsRepository: analyticsRepository,
+      authenticationRepository: authenticationRepository,
     );
   }
 
@@ -109,6 +113,10 @@ final class AppDependencies {
   /// Counts what users do. Sends nothing until the user's choice enables it,
   /// and nothing at all in builds without a provider, tests and screenshots.
   final AnalyticsRepository analyticsRepository;
+
+  /// Null when sign-in is unavailable. A configured repository can still
+  /// have a signed-out user. Disposing the app must never sign the user out.
+  final AuthenticationRepository? authenticationRepository;
 
   /// Counts the screens the user sees with [analyticsRepository]. One for the
   /// app's navigator, made once.

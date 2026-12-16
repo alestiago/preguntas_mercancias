@@ -11,6 +11,8 @@ environment:
 dependencies:
   analytics_repository:
     path: ../../packages/repositories/analytics_repository
+  firebase_authentication_client:
+    path: ../../packages/clients/firebase_authentication_client
   cupertino_icons: ^1.0.8
   entitlement_repository:
     path: ../../packages/repositories/entitlement_repository
@@ -19,10 +21,10 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   in_app_purchase_client:
-    path: ../../packages/in_app_purchase_client
+    path: ../../packages/clients/in_app_purchase_client
   intl: ^0.20.2
   posthog_analytics_client:
-    path: ../../packages/posthog_analytics_client
+    path: ../../packages/clients/posthog_analytics_client
   quiz_app:
     path: ../../packages/quiz_app
   quiz_entitlements:

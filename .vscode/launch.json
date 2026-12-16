@@ -2,6 +2,30 @@
   "version": "0.2.0",
   "configurations": [
     {
+      "name": "pm_app (Chrome, Firebase Auth emulator)",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "apps/pm_app",
+      "program": "lib/main_development.dart",
+      "deviceId": "chrome",
+      "toolArgs": [
+        "--web-hostname=127.0.0.1",
+        "--web-port=5111"
+      ]
+    },
+    {
+      "name": "scs_preguntas (Chrome, Firebase Auth emulator)",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "apps/scs_preguntas",
+      "program": "lib/main_development.dart",
+      "deviceId": "chrome",
+      "toolArgs": [
+        "--web-hostname=127.0.0.1",
+        "--web-port=5112"
+      ]
+    },
+    {
       "name": "pm_app",
       "request": "launch",
       "type": "dart",

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:authentication_repository/authentication_repository.dart';
 import 'package:firebase_auth/firebase_auth.dart' as firebase;
 import 'package:firebase_authentication_client/firebase_authentication_client.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
@@ -32,25 +33,28 @@ void main() {
 
   group(FirebaseAuthenticationProject, () {
     test('an unconfigured build does not initialize Firebase', () async {
-      final project = FirebaseAuthenticationProject.fromEnvironment();
-      expect(await project.startClient(), isNull);
       expect(
         await const FirebaseAuthenticationProject.none().startClient(),
         isNull,
       );
     });
 
-    FirebaseAuthenticationProject project({String url = _url}) =>
-        FirebaseAuthenticationProject(
-          apiKey: 'example',
-          appId: 'app',
-          messagingSenderId: 'sender',
-          projectId: 'project',
-          authDomain: 'auth.example.org',
-          emailLinkUrl: url,
-          androidPackageName: 'org.example.app',
-          iosBundleId: 'org.example.ios',
-        );
+    FirebaseAuthenticationProject project({
+      String url = _url,
+      String id = 'project',
+      String key = 'example',
+    }) => FirebaseAuthenticationProject(
+      options: FirebaseOptions(
+        apiKey: key,
+        appId: 'app',
+        messagingSenderId: 'sender',
+        projectId: id,
+        authDomain: 'auth.example.org',
+        iosBundleId: 'org.example.ios',
+      ),
+      emailLinkUrl: url,
+      androidPackageName: 'org.example.app',
+    );
 
     test('passes project and email settings to the appropriate SDK', () async {
       final configured = await project().startClient(
@@ -66,11 +70,44 @@ void main() {
       await configured!.sendSignInLink(email: _email);
       expect(auth.settings?.androidPackageName, 'org.example.app');
       expect(auth.settings?.iOSBundleId, 'org.example.ios');
+      expect(auth.emulator, isNull);
+    });
+
+    test(
+      'demo projects connect to loopback before exposing the client',
+      () async {
+        final local = project(
+          id: 'demo-repasar-dev',
+          url: 'http://localhost:5111/',
+        );
+        final client = await local.startClient(initialize: (_) async => auth);
+        expect(client, isA<AuthenticationClient>());
+        expect(auth.emulator, ('127.0.0.1', 9099));
+      },
+    );
+
+    test('demo keys cannot initialize a cloud project', () async {
+      var initialized = false;
+      await expectLater(
+        project(key: 'demo-placeholder').startClient(
+          initialize: (_) async {
+            initialized = true;
+            return auth;
+          },
+        ),
+        _failsWith(AuthenticationFailure.unavailable),
+      );
+      expect(initialized, isFalse);
     });
 
     test('rejects invalid continuation URLs before initialization', () {
       expect(() => project(url: 'not-a-url'), throwsArgumentError);
       expect(() => project(url: 'http://example.org'), throwsArgumentError);
+      expect(() => project(url: 'http://localhost:5111'), throwsArgumentError);
+      expect(
+        () => project(id: 'demo-local', url: 'http://example.org'),
+        throwsArgumentError,
+      );
     });
 
     test('initialization errors stay behind the client boundary', () async {
@@ -225,6 +262,17 @@ Matcher _failure(AuthenticationFailure reason) => isA<AuthenticationException>()
 Matcher _failsWith(AuthenticationFailure reason) => throwsA(_failure(reason));
 
 final class _Auth extends Fake implements firebase.FirebaseAuth {
+  (String, int)? emulator;
+
+  @override
+  Future<void> useAuthEmulator(
+    String host,
+    int port, {
+    bool automaticHostMapping = true,
+  }) async {
+    emulator = (host, port);
+  }
+
   @override
   firebase.User? currentUser;
   final changes = StreamController<firebase.User?>.broadcast();

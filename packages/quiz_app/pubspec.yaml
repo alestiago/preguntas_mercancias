@@ -11,6 +11,8 @@ environment:
 dependencies:
   analytics_repository:
     path: ../repositories/analytics_repository
+  authentication_repository:
+    path: ../repositories/authentication_repository
   bloc: ^9.2.1
   bloc_concurrency: ^0.3.0
   dart_kit:
