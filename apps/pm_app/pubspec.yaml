@@ -13,6 +13,7 @@ dependencies:
     path: ../../packages/repositories/analytics_repository
   firebase_authentication_client:
     path: ../../packages/clients/firebase_authentication_client
+  firebase_core: ^5.2.0
   cupertino_icons: ^1.0.8
   entitlement_repository:
     path: ../../packages/repositories/entitlement_repository

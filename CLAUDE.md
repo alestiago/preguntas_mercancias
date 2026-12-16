@@ -18,6 +18,7 @@ All Flutter/Dart commands go through FVM (Flutter pinned in `.fvmrc`).
 | Check specific packages | `fvm exec ./tool/verify.sh --only quiz_app --only quiz_database` |
 | Full quality gate (same as CI) | `fvm exec ./tool/verify.sh` |
 | Regenerate all checked-in generated code | `fvm exec ./tool/regen.sh` |
+| Regenerate the apps' Firebase settings (needs `firebase login`) | `fvm exec ./tool/configure_firebase.sh` |
 | Compare app screenshots before and after a change | `fvm exec ./tool/agent/screenshots.sh capture before`, then `compare before` |
 | See the real app in Chrome | `fvm exec ./tool/agent/web_screenshot.sh pm_app` |
 | Create a package | `fvm exec ./tool/agent/new_package.sh <name> [--flutter] [--in <group>]` |
@@ -48,6 +49,7 @@ A hook in `.claude/settings.json` blocks these; regenerate instead.
 | `apps/*/lib/l10n/app_localizations*.dart` | The app's `lib/l10n/app_es.arb` | `tool/regen.sh` |
 | `apps/*/lib/gen/assets.gen.dart` (flutter_gen) | The app's `assets/` and the `flutter:` and `flutter_gen:` sections of its `pubspec.yaml` | `tool/regen.sh` |
 | `packages/questions_bank/*/analysis/*/report.md` | The compiled bank, `quiz_question_analysis` and the bank's `analysis/<edition>/polarity.txt` | `tool/regen.sh` |
+| `apps/*/lib/firebase_options_*.dart` | The Firebase projects `repaso-stg` and `repaso-prod-9dcc3` | `tool/configure_firebase.sh` |
 | `packages/questions_bank/*/upstream/` | Archival upstream copy. Not read by anything. Fix questions in the package assets instead. | — |
 
 Commit generated output in the same change as its source.

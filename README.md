@@ -47,46 +47,55 @@ cd apps/pm_app
 fvm flutter pub get --enforce-lockfile
 ```
 
-Run the web application:
+Run the web application with the development Firebase project:
 
 ```sh
-fvm flutter run -d chrome
+fvm flutter run -d chrome --web-hostname=localhost --web-port=5111 \
+  -t lib/main_development.dart
 ```
 
-Or start an Android emulator or connect an Android device, then run:
+Or start an Android emulator or connect a device, then run:
 
 ```sh
-fvm flutter run
+fvm flutter run -t lib/main_development.dart
 ```
 
 These runs send no analytics. Release builds pass the PostHog project token
 with `--dart-define-from-file=../../config/posthog.json` (see
 [`posthog_analytics_client`](packages/clients/posthog_analytics_client/README.md)).
 
-### Local Firebase authentication
+### Firebase projects
 
-The Mercancías and Enfermería web development entry points use the shared
-[development settings](packages/clients/firebase_authentication_client/lib/firebase_options_development.dart).
-The default Firebase CLI project is `demo-repasar-dev`. Start the Auth
-emulator from the repository root.
+Mercancías and Enfermería sign in with Firebase. Each app's entry point
+chooses the project:
+
+| Entry point | Firebase project | Settings |
+| --- | --- | --- |
+| `lib/main_development.dart` | `repaso-stg` | `lib/firebase_options_development.dart` |
+| `lib/main.dart` (releases) | `repaso-prod-9dcc3` | `lib/firebase_options_production.dart` |
+
+Use the development entry point day to day: every fresh install or browser
+profile starts a real guest session in its project. The VS Code launch
+configurations name their project, for example **pm_app (Chrome,
+repaso-stg)**. Serve the web app on `localhost`, which the projects
+authorize, not `127.0.0.1`.
+
+Open **Ajustes → Cuenta** to check the restored account or guest session.
+**Cerrar sesión** returns a signed-in learner to a new guest session. If
+Firebase is unreachable, the app starts without an account and hides
+Cuenta.
+
+Both projects register each app for Android, iOS (Enfermería only:
+Mercancías has no iOS runner) and the web, which the apps share. After
+changing a project's apps, regenerate the settings, signed in to the
+Firebase CLI from the [nido profile](profiles/preguntas-mercancias.yaml):
 
 ```sh
-firebase emulators:start --only auth --project demo-repasar-dev
+fvm exec ./tool/configure_firebase.sh
 ```
 
-In VS Code, choose either **pm_app (Chrome, Firebase Auth emulator)** or
-**scs_preguntas (Chrome, Firebase Auth emulator)**. Alternatively, in another terminal:
-
-```sh
-cd apps/pm_app
-fvm flutter run -d chrome --target lib/main_development.dart
-```
-
-The demo uses fake values. Open **Ajustes → Cuenta** to check the restored
-account or guest session. **Cerrar sesión** returns a signed-in learner to a
-new guest session. Ordinary runs still work without Firebase and hide Cuenta.
 See the [Firebase client guide](packages/clients/firebase_authentication_client/README.md)
-for the emulator check and cloud settings.
+for the sign-in providers and what native sign-in still needs.
 
 Each web runner depends on `web/sqlite3.wasm` and `web/drift_worker.js`. Keep
 both files available when changing web hosting or build output. Every app must

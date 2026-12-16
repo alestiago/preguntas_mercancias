@@ -1,5 +1,6 @@
 {
   "projects": {
-    "default": "demo-repasar-dev"
+    "default": "repaso-stg",
+    "prod": "repaso-prod-9dcc3"
   }
 }

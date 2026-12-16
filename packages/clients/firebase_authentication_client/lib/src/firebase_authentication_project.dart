@@ -14,8 +14,8 @@ final class FirebaseAuthenticationProject {
     this.androidPackageName,
   }) : _options = options {
     final url = Uri.tryParse(emailLinkUrl);
+    // A web build served from this machine has a local HTTP origin.
     final localLink =
-        options.projectId.startsWith('demo-') &&
         url?.scheme == 'http' &&
         const {'localhost', '127.0.0.1', '::1'}.contains(url?.host);
     if ([
@@ -34,6 +34,22 @@ final class FirebaseAuthenticationProject {
     }
   }
 
+  /// The project an app shell signs in with. Email links return to the web
+  /// app's own origin. From a native app they return to the project's
+  /// Firebase domain, naming the app to open: [androidPackageName] on
+  /// Android, the options' bundle ID on iOS.
+  factory FirebaseAuthenticationProject.forApp(
+    FirebaseOptions options, {
+    required String androidPackageName,
+    @visibleForTesting bool isWeb = kIsWeb,
+  }) => FirebaseAuthenticationProject(
+    options: options,
+    emailLinkUrl: isWeb
+        ? '${Uri.base.origin}/'
+        : 'https://${options.projectId}.firebaseapp.com/',
+    androidPackageName: isWeb ? null : androidPackageName,
+  );
+
   const FirebaseAuthenticationProject.none()
     : _options = null,
       emailLinkUrl = '',
@@ -51,16 +67,8 @@ final class FirebaseAuthenticationProject {
   }) async {
     final options = _options;
     if (options == null) return null;
-    final demo = options.projectId.startsWith('demo-');
-    if (demo && !kDebugMode) return null;
-    if (!demo && options.apiKey.startsWith('demo-')) {
-      throw const AuthenticationException(AuthenticationFailure.unavailable);
-    }
     return withAuthenticationErrors(() async {
       final auth = await (initialize ?? _initialize)(options);
-      if (demo) {
-        await auth.useAuthEmulator('127.0.0.1', 9099);
-      }
       return FirebaseAuthenticationClient.start(
         auth: auth,
         emailLinkUrl: emailLinkUrl,
@@ -73,10 +81,7 @@ final class FirebaseAuthenticationProject {
   static Future<firebase.FirebaseAuth> _initialize(
     FirebaseOptions options,
   ) async {
-    final app = await Firebase.initializeApp(
-      name: options.projectId.startsWith('demo-') ? options.projectId : null,
-      options: options,
-    );
+    final app = await Firebase.initializeApp(options: options);
     return firebase.FirebaseAuth.instanceFor(app: app);
   }
 }

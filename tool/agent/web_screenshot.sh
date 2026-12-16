@@ -44,9 +44,15 @@ app_root="$repository_root/apps/$app"
 flutter_cmd=(flutter)
 command -v fvm >/dev/null 2>&1 && flutter_cmd=(fvm flutter)
 
+# The development entry point, where an app has one, keeps the guest sessions
+# these runs start in the development Firebase project (repaso-stg).
+target=lib/main.dart
+[[ -f "$app_root/lib/main_development.dart" ]] && target=lib/main_development.dart
+
 if [[ "$build" == true ]]; then
-  echo "==> Building $app for the web"
-  (cd "$app_root" && "${flutter_cmd[@]}" build web --no-web-resources-cdn >/dev/null)
+  echo "==> Building $app ($target) for the web"
+  (cd "$app_root" && "${flutter_cmd[@]}" build web --no-web-resources-cdn \
+    --target "$target" >/dev/null)
 fi
 
 port="$(python3 -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')"

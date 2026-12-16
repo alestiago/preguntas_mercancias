@@ -70,44 +70,35 @@ void main() {
       await configured!.sendSignInLink(email: _email);
       expect(auth.settings?.androidPackageName, 'org.example.app');
       expect(auth.settings?.iOSBundleId, 'org.example.ios');
-      expect(auth.emulator, isNull);
     });
 
-    test(
-      'demo projects connect to loopback before exposing the client',
-      () async {
-        final local = project(
-          id: 'demo-repasar-dev',
-          url: 'http://localhost:5111/',
-        );
-        final client = await local.startClient(initialize: (_) async => auth);
-        expect(client, isA<AuthenticationClient>());
-        expect(auth.emulator, ('127.0.0.1', 9099));
-      },
-    );
+    test('email links may return to a web build served locally', () {
+      expect(project(url: 'http://localhost:5111/'), isNotNull);
+      expect(project(url: 'http://127.0.0.1:5112/'), isNotNull);
+    });
 
-    test('demo keys cannot initialize a cloud project', () async {
-      var initialized = false;
-      await expectLater(
-        project(key: 'demo-placeholder').startClient(
-          initialize: (_) async {
-            initialized = true;
-            return auth;
-          },
+    test('a native app receives email links on its Firebase domain', () async {
+      final configured = await FirebaseAuthenticationProject.forApp(
+        const FirebaseOptions(
+          apiKey: 'example',
+          appId: 'app',
+          messagingSenderId: 'sender',
+          projectId: 'project',
+          iosBundleId: 'org.example.ios',
         ),
-        _failsWith(AuthenticationFailure.unavailable),
-      );
-      expect(initialized, isFalse);
+        androidPackageName: 'org.example.app',
+        isWeb: false,
+      ).startClient(initialize: (_) async => auth);
+      await configured!.sendSignInLink(email: _email);
+      expect(auth.settings?.url, 'https://project.firebaseapp.com/');
+      expect(auth.settings?.androidPackageName, 'org.example.app');
+      expect(auth.settings?.iOSBundleId, 'org.example.ios');
     });
 
     test('rejects invalid continuation URLs before initialization', () {
       expect(() => project(url: 'not-a-url'), throwsArgumentError);
       expect(() => project(url: 'http://example.org'), throwsArgumentError);
-      expect(() => project(url: 'http://localhost:5111'), throwsArgumentError);
-      expect(
-        () => project(id: 'demo-local', url: 'http://example.org'),
-        throwsArgumentError,
-      );
+      expect(() => project(url: 'https://'), throwsArgumentError);
     });
 
     test('initialization errors stay behind the client boundary', () async {
@@ -285,17 +276,6 @@ Matcher _failure(AuthenticationFailure reason) => isA<AuthenticationException>()
 Matcher _failsWith(AuthenticationFailure reason) => throwsA(_failure(reason));
 
 final class _Auth extends Fake implements firebase.FirebaseAuth {
-  (String, int)? emulator;
-
-  @override
-  Future<void> useAuthEmulator(
-    String host,
-    int port, {
-    bool automaticHostMapping = true,
-  }) async {
-    emulator = (host, port);
-  }
-
   @override
   firebase.User? currentUser;
   final changes = StreamController<firebase.User?>.broadcast();

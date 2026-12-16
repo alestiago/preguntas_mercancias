@@ -2,86 +2,96 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "pm_app (Chrome, Firebase Auth emulator)",
+      "name": "pm_app (repaso-stg)",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "apps/pm_app",
+      "program": "lib/main_development.dart"
+    },
+    {
+      "name": "pm_app (Chrome, repaso-stg)",
       "request": "launch",
       "type": "dart",
       "cwd": "apps/pm_app",
       "program": "lib/main_development.dart",
       "deviceId": "chrome",
       "toolArgs": [
-        "--web-hostname=127.0.0.1",
+        "--web-hostname=localhost",
         "--web-port=5111"
       ]
     },
     {
-      "name": "scs_preguntas (Chrome, Firebase Auth emulator)",
+      "name": "pm_app (Web Server 5111, repaso-stg)",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "apps/pm_app",
+      "program": "lib/main_development.dart",
+      "deviceId": "web-server",
+      "toolArgs": [
+        "--web-hostname=localhost",
+        "--web-port=5111"
+      ]
+    },
+    {
+      "name": "pm_app (repaso-prod)",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "apps/pm_app",
+      "program": "lib/main.dart"
+    },
+    {
+      "name": "pm_app (Chrome, repaso-prod)",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "apps/pm_app",
+      "program": "lib/main.dart",
+      "deviceId": "chrome"
+    },
+    {
+      "name": "scs_preguntas (repaso-stg)",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "apps/scs_preguntas",
+      "program": "lib/main_development.dart"
+    },
+    {
+      "name": "scs_preguntas (Chrome, repaso-stg)",
       "request": "launch",
       "type": "dart",
       "cwd": "apps/scs_preguntas",
       "program": "lib/main_development.dart",
       "deviceId": "chrome",
       "toolArgs": [
-        "--web-hostname=127.0.0.1",
+        "--web-hostname=localhost",
         "--web-port=5112"
       ]
     },
     {
-      "name": "pm_app",
+      "name": "scs_preguntas (Web Server 5112, repaso-stg)",
       "request": "launch",
       "type": "dart",
-      "cwd": "apps/pm_app",
-      "program": "lib/main.dart"
-    },
-    {
-      "name": "pm_app (Chrome)",
-      "request": "launch",
-      "type": "dart",
-      "cwd": "apps/pm_app",
-      "program": "lib/main.dart",
-      "deviceId": "chrome"
-    },
-    {
-      "name": "pm_app (Web Server 5111)",
-      "request": "launch",
-      "type": "dart",
-      "cwd": "apps/pm_app",
-      "program": "lib/main.dart",
+      "cwd": "apps/scs_preguntas",
+      "program": "lib/main_development.dart",
       "deviceId": "web-server",
       "toolArgs": [
-        "--web-hostname",
-        "127.0.0.1",
-        "--web-port",
-        "5111"
+        "--web-hostname=localhost",
+        "--web-port=5112"
       ]
     },
     {
-      "name": "scs_preguntas",
+      "name": "scs_preguntas (repaso-prod)",
       "request": "launch",
       "type": "dart",
       "cwd": "apps/scs_preguntas",
       "program": "lib/main.dart"
     },
     {
-      "name": "scs_preguntas (Chrome)",
+      "name": "scs_preguntas (Chrome, repaso-prod)",
       "request": "launch",
       "type": "dart",
       "cwd": "apps/scs_preguntas",
       "program": "lib/main.dart",
       "deviceId": "chrome"
-    },
-    {
-      "name": "scs_preguntas (Web Server 5112)",
-      "request": "launch",
-      "type": "dart",
-      "cwd": "apps/scs_preguntas",
-      "program": "lib/main.dart",
-      "deviceId": "web-server",
-      "toolArgs": [
-        "--web-hostname",
-        "127.0.0.1",
-        "--web-port",
-        "5112"
-      ]
     },
     {
       "name": "widgetbook (Chrome)",

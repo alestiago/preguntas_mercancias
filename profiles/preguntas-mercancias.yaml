@@ -13,7 +13,8 @@ description: Everything needed to develop Preguntas Mercancías (Android and web
 packages:
   # gh: issues are the work tracker (docs/workflow.md).
   # jq: parses hook input (.claude/hooks/) and reads .fvmrc below.
-  brew: [git, gh, jq, btwld/fvm/fvm]
+  # firebase-cli: the development Firebase project (.firebaserc).
+  brew: [git, gh, jq, btwld/fvm/fvm, firebase-cli]
   # android-studio: Android SDK, emulator and the JDK Gradle runs on.
   # google-chrome: `flutter run -d chrome` (pm_app and widgetbook).
   cask: [visual-studio-code, android-studio, google-chrome]
@@ -65,6 +66,26 @@ steps:
     title: Sign in to the GitHub CLI
     check: gh auth status
     run: gh auth login --web
+
+  # --- Firebase -----------------------------------------------------------
+  # Authentication uses the development project in .firebaserc
+  # (packages/clients/firebase_authentication_client/README.md).
+  - id: firebase-auth
+    title: Sign in to the Firebase CLI
+    check: firebase login:list | grep -q 'Logged in as'
+    run: firebase login
+
+  # Writes lib/firebase_options_*.dart. Run it with the pinned SDK, from the
+  # repo: `fvm dart pub global run flutterfire_cli:flutterfire`. The
+  # ~/.pub-cache/bin wrapper recompiles under any other `dart` on PATH.
+  - id: flutterfire-cli
+    title: FlutterFire CLI (generates Firebase options)
+    requires: [preguntas-mercancias-flutter]
+    check: >-
+      cd "${NIDO_PROFILE_DIR:h}"
+      && fvm dart pub global list | grep -q '^flutterfire_cli '
+    run: cd "${NIDO_PROFILE_DIR:h}" && fvm dart pub global activate flutterfire_cli
+    uninstall: cd "${NIDO_PROFILE_DIR:h}" && fvm dart pub global deactivate flutterfire_cli
 
   # --- Editor -------------------------------------------------------------
   - id: vscode-dart

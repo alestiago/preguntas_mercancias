@@ -1,6 +1,5 @@
-import 'package:firebase_authentication_client/development.dart';
-
+import 'firebase_options_development.dart';
 import 'main.dart' as app;
 
-Future<void> main() =>
-    app.runPmApp(authentication: developmentAuthenticationProject());
+/// Signs in with repaso-stg, the development Firebase project.
+Future<void> main() => app.runPmApp(DefaultFirebaseOptions.currentPlatform);

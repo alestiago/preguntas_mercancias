@@ -8,7 +8,7 @@ import 'package:flutter/foundation.dart'
 ///
 /// Example:
 /// ```dart
-/// import 'firebase_options_development.dart';
+/// import 'firebase_options_production.dart';
 /// // ...
 /// await Firebase.initializeApp(
 ///   options: DefaultFirebaseOptions.currentPlatform,
@@ -21,15 +21,9 @@ class DefaultFirebaseOptions {
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for android - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return android;
       case TargetPlatform.iOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for ios - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return ios;
       case TargetPlatform.macOS:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for macos - '
@@ -53,10 +47,30 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'demo-repasar-dev-fake-key',
-    appId: '1:123456789012:web:0123456789abcdef012345',
-    messagingSenderId: '123456789012',
-    projectId: 'demo-repasar-dev',
-    authDomain: 'demo-repasar-dev.firebaseapp.com',
+    apiKey: 'AIzaSyDibVTl5jBfwDfdt_h8_LaZYWHaS1CyD8s',
+    appId: '1:710484977380:web:dbdfb416e3644d3538eef1',
+    messagingSenderId: '710484977380',
+    projectId: 'repaso-prod-9dcc3',
+    authDomain: 'repaso-prod-9dcc3.firebaseapp.com',
+    storageBucket: 'repaso-prod-9dcc3.firebasestorage.app',
+    measurementId: 'G-NQ0CN8G330',
+  );
+
+  static const FirebaseOptions android = FirebaseOptions(
+    apiKey: 'AIzaSyCKmY2I2vGmHHrL7QHKPTyaq1e9-CZQNWo',
+    appId: '1:710484977380:android:702b16cd5ca7210e38eef1',
+    messagingSenderId: '710484977380',
+    projectId: 'repaso-prod-9dcc3',
+    storageBucket: 'repaso-prod-9dcc3.firebasestorage.app',
+  );
+
+  static const FirebaseOptions ios = FirebaseOptions(
+    apiKey: 'AIzaSyBhisGBSFxirc_ICagB2cQVVL2xGCFZpiE',
+    appId: '1:710484977380:ios:a006fb82f642164138eef1',
+    messagingSenderId: '710484977380',
+    projectId: 'repaso-prod-9dcc3',
+    storageBucket: 'repaso-prod-9dcc3.firebasestorage.app',
+    iosClientId: '710484977380-gqj40s0ou8q42qa90ed895r78bc9e3kb.apps.googleusercontent.com',
+    iosBundleId: 'com.alestiago.preguntas.scs.enfermeria',
   );
 }

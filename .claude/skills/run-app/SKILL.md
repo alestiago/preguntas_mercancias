@@ -63,10 +63,15 @@ interactively to see the error.
 
 ## Interactive
 
+Run `lib/main_development.dart`: it signs in with the development Firebase
+project (repaso-stg). `lib/main.dart` signs in with production
+(repaso-prod-9dcc3) and creates a real guest user there on every fresh run.
+
 ```sh
 cd apps/pm_app
-fvm flutter run -d chrome                                          # web
-fvm flutter run -d web-server --web-hostname 127.0.0.1 --web-port 5111
+fvm flutter run -d chrome -t lib/main_development.dart                # web
+fvm flutter run -d web-server --web-hostname localhost --web-port 5111 \
+  -t lib/main_development.dart
 ```
 
 Android (not set up on every machine: `fvm flutter emulators` lists none if no
@@ -76,7 +81,7 @@ emulator exists):
 fvm flutter emulators                       # list
 fvm flutter emulators --create --name pixel # create one, once
 fvm flutter emulators --launch pixel
-fvm flutter run -d emulator-5554
+fvm flutter run -d emulator-5554 -t lib/main_development.dart
 ~/Library/Android/sdk/platform-tools/adb exec-out screencap -p > build/android.png
 ```
 
