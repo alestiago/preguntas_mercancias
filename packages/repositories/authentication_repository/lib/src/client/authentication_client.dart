@@ -11,6 +11,8 @@ abstract interface class AuthenticationClient {
   /// then changes, including changes made outside the app.
   Stream<User?> watchUser();
 
+  Future<void> signInAnonymously();
+
   Future<void> signInWithGoogle();
 
   Future<void> sendSignInLink({required String email});

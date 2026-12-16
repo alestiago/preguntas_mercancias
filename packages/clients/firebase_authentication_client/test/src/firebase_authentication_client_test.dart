@@ -120,6 +120,29 @@ void main() {
     });
   });
 
+  test(
+    'maps anonymous identities and follows upgrades with the same ID',
+    () async {
+      await client.signInAnonymously();
+      expect(client.currentUser?.isAnonymous, isTrue);
+      final events = expectLater(
+        client.watchUser().map((user) => user?.isAnonymous),
+        emitsInOrder([true, false]),
+      );
+      auth.changes.add(_User());
+      await events;
+      expect(google.calls, isEmpty);
+    },
+  );
+
+  test('translates a disabled anonymous provider', () async {
+    auth.error = firebase.FirebaseAuthException(code: 'operation-not-allowed');
+    await expectLater(
+      client.signInAnonymously(),
+      _failsWith(AuthenticationFailure.unavailable),
+    );
+  });
+
   test('maps restored identity, profile updates and sign-out', () async {
     expect(client.currentUser, isNull);
     auth.currentUser = _User();
@@ -295,6 +318,14 @@ final class _Auth extends Fake implements firebase.FirebaseAuth {
   });
 
   @override
+  Future<firebase.UserCredential> signInAnonymously() async {
+    if (error case final failure?) throw failure;
+    currentUser = _User(isAnonymous: true);
+    changes.add(currentUser);
+    return _Credential();
+  }
+
+  @override
   Future<firebase.UserCredential> signInWithPopup(
     firebase.AuthProvider provider,
   ) async {
@@ -339,7 +370,10 @@ final class _Auth extends Fake implements firebase.FirebaseAuth {
 final class _Credential extends Fake implements firebase.UserCredential {}
 
 final class _User extends Fake implements firebase.User {
-  _User({String name = 'Ana'}) : displayName = name;
+  _User({String name = 'Ana', this.isAnonymous = false}) : displayName = name;
+
+  @override
+  final bool isAnonymous;
 
   @override
   final String displayName;

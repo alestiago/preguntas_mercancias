@@ -20,6 +20,12 @@ final class AuthenticationRepository {
   /// A null event means signed out. Token refreshes alone are ignored.
   Stream<User?> watchUser() => _client.watchUser().distinct();
 
+  /// Call after [watchUser] reports a signed-out session. Preserve any
+  /// identity that arrived between the notification and this request.
+  Future<void> signInAnonymously() async {
+    if (currentUser == null) await _client.signInAnonymously();
+  }
+
   Future<void> signInWithGoogle() => _client.signInWithGoogle();
 
   /// Requests a link without signing the user in.

@@ -56,10 +56,16 @@ final class FirebaseAuthenticationClient implements AuthenticationClient {
       ? null
       : User(
           id: user.uid,
+          isAnonymous: user.isAnonymous,
           email: user.email,
           name: user.displayName,
           photoUrl: user.photoURL,
         );
+
+  @override
+  Future<void> signInAnonymously() => withAuthenticationErrors(() async {
+    await _auth.signInAnonymously();
+  });
 
   @override
   Future<void> signInWithGoogle() => withAuthenticationErrors(() async {

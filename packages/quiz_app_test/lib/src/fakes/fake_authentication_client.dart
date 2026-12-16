@@ -10,6 +10,10 @@ final class FakeAuthenticationClient extends Fake
   }
 
   final WatchedValue<User?> _user;
+  int guestRequests = 0;
+  int signOutRequests = 0;
+  Future<void> Function()? beforeGuestSignIn;
+  Future<void> Function()? beforeSignOut;
 
   @override
   User? get currentUser => _user.value;
@@ -19,6 +23,19 @@ final class FakeAuthenticationClient extends Fake
 
   void signIn(User user) => _user.value = user;
 
+  void reportError(AuthenticationException error) => _user.addError(error);
+
   @override
-  Future<void> signOut() async => _user.value = null;
+  Future<void> signInAnonymously() async {
+    guestRequests++;
+    await beforeGuestSignIn?.call();
+    _user.value ??= User(id: 'guest-$guestRequests', isAnonymous: true);
+  }
+
+  @override
+  Future<void> signOut() async {
+    signOutRequests++;
+    await beforeSignOut?.call();
+    _user.value = null;
+  }
 }

@@ -316,6 +316,54 @@ abstract class AppLocalizations {
   /// **'Ajustes'**
   String get settingsTitle;
 
+  /// No description provided for @accountSectionTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuenta'**
+  String get accountSectionTitle;
+
+  /// No description provided for @guestAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'Invitado'**
+  String get guestAccount;
+
+  /// No description provided for @anonymousSession.
+  ///
+  /// In es, this message translates to:
+  /// **'Sesión anónima'**
+  String get anonymousSession;
+
+  /// No description provided for @signedInAccount.
+  ///
+  /// In es, this message translates to:
+  /// **'Sesión iniciada'**
+  String get signedInAccount;
+
+  /// No description provided for @accountLoadFailure.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo acceder a tu cuenta.'**
+  String get accountLoadFailure;
+
+  /// No description provided for @signOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar sesión'**
+  String get signOut;
+
+  /// No description provided for @signingOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrando sesión…'**
+  String get signingOut;
+
+  /// No description provided for @signOutFailure.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo cerrar la sesión. Inténtalo de nuevo.'**
+  String get signOutFailure;
+
   /// No description provided for @studySectionTitle.
   ///
   /// In es, this message translates to:

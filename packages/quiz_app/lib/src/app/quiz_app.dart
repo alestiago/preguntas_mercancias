@@ -22,6 +22,7 @@ import '../onboarding/onboarding_gate.dart';
 import '../exam_attempts/cubit/pending_exam_attempt_cubit.dart';
 import '../glossary/cubit/glossary_terms_cubit.dart';
 import '../settings/bloc/settings_bloc.dart';
+import '../settings/cubit/account_status_cubit.dart';
 
 /// A study app for one question bank, described by [configuration].
 final class QuizApp extends StatelessWidget {
@@ -74,6 +75,12 @@ final class QuizApp extends StatelessWidget {
       ],
       child: MultiBlocProvider(
         providers: [
+          if (dependencies.authenticationRepository case final authentication?)
+            BlocProvider(
+              lazy: false,
+              create: (_) =>
+                  AccountStatusCubit(authenticationRepository: authentication),
+            ),
           BlocProvider<SettingsBloc>(
             lazy: false,
             create: (context) => SettingsBloc(

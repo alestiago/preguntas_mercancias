@@ -127,6 +127,11 @@ Rules for how they are built:
   it to `AppDependencies`. When available, `QuizApp` provides it by value.
   Authentication can be absent while anonymous study remains available.
   The provider owns its session and disposing the widget tree leaves it intact.
+  When configured, one app-wide `AccountStatusCubit` waits for the restored
+  identity before requesting anonymous sign-in on a signed-out event.
+  This also returns the learner to a guest session after signing out.
+  Settings offers sign-out only for non-anonymous users and allows retrying
+  failed guest sign-in. Local study remains available throughout.
 - **The composition root opens the data clients.** `AppDependencies`
   (`quiz_app`'s `app/`) opens the quiz database, gives it to every
   repository of the user's data, and closes it after them; they don't own

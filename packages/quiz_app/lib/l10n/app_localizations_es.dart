@@ -153,6 +153,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsTitle => 'Ajustes';
 
   @override
+  String get accountSectionTitle => 'Cuenta';
+
+  @override
+  String get guestAccount => 'Invitado';
+
+  @override
+  String get anonymousSession => 'Sesión anónima';
+
+  @override
+  String get signedInAccount => 'Sesión iniciada';
+
+  @override
+  String get accountLoadFailure => 'No se pudo acceder a tu cuenta.';
+
+  @override
+  String get signOut => 'Cerrar sesión';
+
+  @override
+  String get signingOut => 'Cerrando sesión…';
+
+  @override
+  String get signOutFailure =>
+      'No se pudo cerrar la sesión. Inténtalo de nuevo.';
+
+  @override
   String get studySectionTitle => 'Estudio';
 
   @override

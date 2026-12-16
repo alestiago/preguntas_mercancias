@@ -13,9 +13,12 @@ This package never depends on a product or on a question bank.
 The optional `authenticationClient` factory runs after the Flutter binding
 is ready. `AppDependencies.authenticationRepository` is null if the app skips
 authentication, its provider fails to start or initialization exceeds ten seconds.
-Use `context.read<AuthenticationRepository?>()` when creating a BLoC that
-supports anonymous use. A configured repository can have a signed-out user.
-Closing dependencies leaves the provider's sign-in state alone.
+With a configured repository, `AccountStatusCubit` watches the restored
+user from startup. A signed-out event starts a guest session in the
+background. **Ajustes → Cuenta** shows the profile or guest status and
+offers sign-out for regular accounts. A failed guest request can be retried
+there. The section is hidden without a repository. Closing dependencies
+leaves the provider's sign-in state alone.
 
 See the [repository guide](../../README.md) for prerequisites, supported platforms,
 question-asset ownership, generation, and the full quality gate.

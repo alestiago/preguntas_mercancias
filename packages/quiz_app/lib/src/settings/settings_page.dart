@@ -1,5 +1,5 @@
-import '../glossary/cubit/glossary_terms_cubit.dart';
-
+import 'package:authentication_repository/authentication_repository.dart';
+import 'package:dart_kit/dart_kit.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -16,15 +16,18 @@ import '../../l10n/app_localizations.dart';
 import '../app/quiz_app_configuration.dart';
 import '../exam_presets/exam_presets_page.dart';
 import '../feature_limits/feature_limits_page.dart';
+import '../glossary/cubit/glossary_terms_cubit.dart';
 import '../glossary/glossary_page.dart';
 import '../navigation/app_navigator.dart';
 import '../onboarding/onboarding_page.dart';
 import '../premium/widgets/premium_badge.dart';
 import '../shared/state/action_cubit.dart';
 import 'bloc/settings_bloc.dart';
+import 'cubit/account_status_cubit.dart';
 import 'cubit/entitlement_override_cubit.dart';
 import 'cubit/premium_status_cubit.dart';
 import 'cubit/progress_reset_cubit.dart';
+import 'cubit/sign_out_cubit.dart';
 import 'question_credits_page.dart';
 import '../navigation/app_page.dart';
 
@@ -136,6 +139,7 @@ class _SettingsView extends StatelessWidget {
           child: ListView(
             padding: const EdgeInsets.only(bottom: 24),
             children: [
+              const _AccountSection(),
               const _PremiumSection(),
               const _StudySection(),
               const _GlossarySection(),
@@ -148,6 +152,99 @@ class _SettingsView extends StatelessWidget {
       ),
     );
   }
+}
+
+class _AccountSection extends StatelessWidget {
+  const _AccountSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final cubit = context.watch<AccountStatusCubit?>();
+    if (cubit == null) return const SizedBox.shrink();
+    final l10n = AppLocalizations.of(context);
+    final state = cubit.state;
+    if (state is AsyncLoading) return const SizedBox.shrink();
+    final user = state.valueOrNull;
+    return _SettingsSection(
+      title: Text(l10n.accountSectionTitle),
+      children: [
+        if (user == null)
+          AppListRow(
+            title: Text(l10n.accountLoadFailure),
+            subtitle: Text(l10n.retry),
+            leading: const AppStatusBadge(child: Icon(Icons.refresh)),
+            showsChevron: false,
+            onTap: cubit.retry,
+          )
+        else if (user.isAnonymous)
+          AppListRow(
+            leading: const AppStatusBadge(child: Icon(Icons.person_outline)),
+            title: Text(l10n.guestAccount),
+            subtitle: Text(l10n.anonymousSession),
+          )
+        else ...[
+          _ProfileRow(user: user),
+          BlocProvider(
+            create: (context) => SignOutCubit(
+              authenticationRepository: context
+                  .read<AuthenticationRepository>(),
+            ),
+            child: _SignOutRow(user: user),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _ProfileRow extends StatelessWidget {
+  const _ProfileRow({required this.user});
+
+  final User user;
+
+  @override
+  Widget build(BuildContext context) {
+    final name = user.name?.trim() ?? '';
+    final email = user.email?.trim() ?? '';
+    return AppListRow(
+      leading: const AppStatusBadge(child: Icon(Icons.person)),
+      title: Text(
+        name.isEmpty ? AppLocalizations.of(context).signedInAccount : name,
+      ),
+      subtitle: email.isEmpty ? null : Text(email),
+    );
+  }
+}
+
+class _SignOutRow extends StatelessWidget {
+  const _SignOutRow({required this.user});
+
+  final User user;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final cubit = context.watch<SignOutCubit>();
+    return _SignOutFailedListener(
+      onFailed: () =>
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(l10n.signOutFailure))),
+      child: AppListRow(
+        title: Text(cubit.isBusy ? l10n.signingOut : l10n.signOut),
+        trailing: const Icon(Icons.logout, size: 20),
+        showsChevron: false,
+        onTap: cubit.isBusy ? null : () => cubit.signOut(user),
+      ),
+    );
+  }
+}
+
+class _SignOutFailedListener extends BlocListener<SignOutCubit, ActionStatus> {
+  _SignOutFailedListener({required VoidCallback onFailed, required super.child})
+    : super(
+        listenWhen: (_, status) => status == ActionStatus.failure,
+        listener: (_, _) => onFailed(),
+      );
 }
 
 /// Calls [onSucceeded] each time the progress is reset.

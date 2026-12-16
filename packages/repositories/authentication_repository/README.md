@@ -16,6 +16,11 @@ Each listener receives the restored identity first, then changes to the user
 or profile. A null event means signed out. The synchronous `currentUser`
 can also be null during startup. Cancel subscriptions when the consumer closes.
 
+After a signed-out event, `signInAnonymously()` starts a guest session if the
+provider still has no user. Guests have an ID and `User.isAnonymous == true`.
+Use that flag even when the profile has no email or name. A provider user
+with missing profile fields can still be a regular account.
+
 Use `signInWithGoogle()` or complete an email sign-in with
 `signInWithEmailLink(email: email, link: link)`. Both email operations trim
 outer whitespace and preserve case. The client handles address and link

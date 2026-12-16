@@ -82,8 +82,9 @@ cd apps/pm_app
 fvm flutter run -d chrome --target lib/main_development.dart
 ```
 
-The demo uses fake values. Ordinary runs still work without Firebase. This
-configures account access for future features. There is no sign-in screen yet.
+The demo uses fake values. Open **Ajustes → Cuenta** to check the restored
+account or guest session. **Cerrar sesión** returns a signed-in learner to a
+new guest session. Ordinary runs still work without Firebase and hide Cuenta.
 See the [Firebase client guide](packages/clients/firebase_authentication_client/README.md)
 for the emulator check and cloud settings.
 

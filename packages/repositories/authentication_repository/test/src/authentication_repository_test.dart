@@ -38,6 +38,26 @@ void main() {
     },
   );
 
+  test(
+    'guest sign-in preserves existing sessions and observes upgrades',
+    () async {
+      const guest = User(id: 'one', isAnonymous: true);
+      const upgraded = User(id: 'one');
+      final events = expectLater(
+        repository.watchUser(),
+        emitsInOrder([null, guest, upgraded]),
+      );
+      await repository.signInAnonymously();
+      expect(repository.currentUser, guest);
+      await repository.signInAnonymously();
+      client.identity.value = upgraded;
+      await repository.signInAnonymously();
+      expect(client.guestRequests, 1);
+      expect(repository.currentUser, upgraded);
+      await events;
+    },
+  );
+
   test('skips repeated identities but keeps profile updates', () async {
     client.identity.value = _user;
     const updated = User(id: 'one', email: 'Ana@example.org', name: 'Ana');
@@ -152,6 +172,7 @@ Matcher _failsWith(AuthenticationFailure failure) => throwsA(
 final class _Client implements AuthenticationClient {
   final identity = WatchedValue<User?>(null);
   bool cancelGoogle = false;
+  int guestRequests = 0;
   String? sentTo;
   (String, String)? completedWith;
   int tokenReads = 0;
@@ -162,6 +183,12 @@ final class _Client implements AuthenticationClient {
 
   @override
   Stream<User?> watchUser() => identity.watch();
+
+  @override
+  Future<void> signInAnonymously() async {
+    guestRequests++;
+    identity.value = const User(id: 'one', isAnonymous: true);
+  }
 
   @override
   Future<void> signInWithGoogle() async {

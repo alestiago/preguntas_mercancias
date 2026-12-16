@@ -16,39 +16,49 @@ void main() {
   FirebaseCoreWeb.registerWith(webPluginRegistrar);
   FirebaseAuthWeb.registerWith(webPluginRegistrar);
 
-  test(
-    'a local sign-in link restores an identity and produces a token',
-    () async {
-      final project = DefaultFirebaseOptions.currentPlatform.projectId;
-      expect(project, 'demo-repasar-dev');
-      final client = await developmentAuthenticationProject()
-          .startClient()
-          .timeout(
-            const Duration(seconds: 40),
-            onTimeout: () => fail('Firebase web SDK startup timed out.'),
-          );
-      final repository = AuthenticationRepository(client: client!);
-      await repository.signOut();
-      expect(await repository.watchUser().first, isNull);
+  test('guest, email sign-in, sign-out and a new guest session', () async {
+    final project = DefaultFirebaseOptions.currentPlatform.projectId;
+    expect(project, 'demo-repasar-dev');
+    final client = await developmentAuthenticationProject()
+        .startClient()
+        .timeout(
+          const Duration(seconds: 40),
+          onTimeout: () => fail('Firebase web SDK startup timed out.'),
+        );
+    final repository = AuthenticationRepository(client: client!);
+    await repository.signOut();
+    expect(await repository.watchUser().first, isNull);
+    await repository.signInAnonymously();
+    final guest = (await repository.watchUser().first)!;
+    expect(guest.isAnonymous, isTrue);
+    expect((await repository.getIdToken())?.isNotEmpty, isTrue);
 
-      final email =
-          'learner-${DateTime.now().microsecondsSinceEpoch}@example.test';
-      await repository.sendSignInLink(email: email);
-      final response = await http.get(
-        Uri.http('127.0.0.1:9099', '/emulator/v1/projects/$project/oobCodes'),
-      );
-      expect(response.statusCode, 200);
-      final records = jsonDecode(response.body)['oobCodes'] as List;
-      final record = records.singleWhere((entry) => entry['email'] == email);
-      await repository.signInWithEmailLink(
-        email: email,
-        link: record['oobLink'] as String,
-      );
-      expect((await repository.watchUser().first)?.email, email);
-      expect((await repository.getIdToken())?.isNotEmpty, isTrue);
-      await repository.signOut();
-      expect(await repository.getIdToken(), isNull);
-    },
-    timeout: const Timeout(Duration(seconds: 55)),
-  );
+    final email =
+        'learner-${DateTime.now().microsecondsSinceEpoch}@example.test';
+    await repository.sendSignInLink(email: email);
+    final response = await http.get(
+      Uri.http('127.0.0.1:9099', '/emulator/v1/projects/$project/oobCodes'),
+    );
+    expect(response.statusCode, 200);
+    final records = jsonDecode(response.body)['oobCodes'] as List;
+    final record = records.singleWhere((entry) => entry['email'] == email);
+    await repository.signInWithEmailLink(
+      email: email,
+      link: record['oobLink'] as String,
+    );
+    final account = (await repository.watchUser().first)!;
+    expect(account.email, email);
+    expect(account.isAnonymous, isFalse);
+    await repository.signInAnonymously();
+    expect(repository.currentUser, account);
+    expect((await repository.getIdToken())?.isNotEmpty, isTrue);
+    await repository.signOut();
+    expect(await repository.getIdToken(), isNull);
+    await repository.signInAnonymously();
+    final nextGuest = (await repository.watchUser().first)!;
+    expect(nextGuest.isAnonymous, isTrue);
+    expect(nextGuest.id, isNot(guest.id));
+    expect(nextGuest.id, isNot(account.id));
+    await repository.signOut();
+  }, timeout: const Timeout(Duration(seconds: 55)));
 }

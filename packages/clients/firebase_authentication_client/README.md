@@ -1,7 +1,7 @@
 # firebase_authentication_client
 
 Firebase implementation of [AuthenticationClient](../../repositories/authentication_repository/lib/src/client/authentication_client.dart)
-for Google and email-link sign-in. Only an app shell needs this package.
+for anonymous, Google and email-link sign-in. Only an app shell needs this package.
 Features use the pure Dart [authentication_repository](../../repositories/authentication_repository/)
 through their BLoCs, following [ADR 0011](../../../docs/decisions/0011-layers-and-repositories.md).
 
@@ -21,7 +21,7 @@ Auth to `127.0.0.1:9099` before exposing the client. HTTP continuation
 URLs are accepted only on loopback for demo projects. See the [launch
 instructions](../../../README.md#local-firebase-authentication).
 
-To exercise email-link sign-in, token retrieval and sign-out in Chrome,
+To exercise guest sessions, email-link sign-in, token retrieval and sign-out in Chrome,
 run this from the repository root with the Firebase CLI installed and
 port 9099 free. The test checks the demo project ID before starting Auth.
 
@@ -68,7 +68,9 @@ Use `const FirebaseAuthenticationProject.none()` to skip initialization.
 A cloud project uses the default Firebase app. If a shell already owns
 that app, pass its Auth instance to `FirebaseAuthenticationClient.start`.
 
-Enable the chosen providers in Firebase. For [Google sign-in](https://firebase.google.com/docs/auth/flutter/federated-auth),
+Enable [Anonymous sign-in](https://firebase.google.com/docs/auth/flutter/anonymous-auth)
+in Firebase Authentication for guest sessions.
+For [Google sign-in](https://firebase.google.com/docs/auth/flutter/federated-auth),
 the web client opens a popup from the user's action. The native client uses
 the [Google sign-in plugin](https://pub.dev/packages/google_sign_in) with the
 platform's OAuth configuration and exchanges its ID token with Firebase.
