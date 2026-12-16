@@ -13,6 +13,7 @@ dependencies:
     path: ../dart_kit
   flutter:
     sdk: flutter
+  flutter_svg: ^2.2.3
 
 dev_dependencies:
   flutter_lints: ^6.0.0
@@ -33,4 +34,6 @@ flutter:
         - asset: assets/fonts/inter/Inter-SemiBold.ttf
           weight: 600
   assets:
+    - assets/icons/google.svg
+    - assets/icons/email.svg
     - assets/fonts/inter/OFL.txt

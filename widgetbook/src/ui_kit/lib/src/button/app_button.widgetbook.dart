@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:ui_kit/ui_kit.dart';
 import 'package:widgetbook/widgetbook.dart';
 
+import '../../../../support/callback_notification.dart';
 import '../../../../support/use_case_frame.dart';
 
 final appButtonComponent = WidgetbookComponent(
@@ -71,6 +72,64 @@ final appButtonComponent = WidgetbookComponent(
           ],
         ),
       ),
+    ),
+    WidgetbookUseCase(
+      name: 'Compact and destructive',
+      builder: (context) {
+        final enabled = context.knobs.boolean(
+          label: 'Enabled',
+          initialValue: true,
+        );
+        return UseCaseFrame(
+          builder: (context) {
+            final compact = AppButtonStyle.compact(context);
+            return ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 360),
+              child: Column(
+                spacing: 12,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    spacing: 12,
+                    children: [
+                      for (final label in ['Google', 'Correo'])
+                        Expanded(
+                          child: AppButton(
+                            kind: AppButtonKind.secondary,
+                            style: compact,
+                            onPressed: enabled
+                                ? () => showCallbackNotification(
+                                    context,
+                                    'onPressed',
+                                    label,
+                                  )
+                                : null,
+                            child: Text(label),
+                          ),
+                        ),
+                    ],
+                  ),
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: AppButton(
+                      kind: AppButtonKind.secondary,
+                      style: compact.merge(AppButtonStyle.destructive(context)),
+                      onPressed: enabled
+                          ? () => showCallbackNotification(
+                              context,
+                              'onPressed',
+                              'Cerrar sesión',
+                            )
+                          : null,
+                      child: const Text('Cerrar sesión'),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
     ),
     WidgetbookUseCase(
       name: 'Styled',

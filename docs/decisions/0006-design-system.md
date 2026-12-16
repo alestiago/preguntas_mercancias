@@ -18,6 +18,8 @@ parameter, and styling was repeated at call sites.
   `dart_kit` and `flutter_kit` (2026-12-09), which know nothing about quizzes
   either. `tool/packages.sh` checks it.
 - A component enters when it has two real uses or both apps need it.
+- The shared Google and email buttons own their SVGs and appearance. Callers
+  supply localized labels and callbacks. Authentication stays in the app.
 - Content slots are `Widget`s, including text and icons. A component styles its
   slots with `DefaultTextStyle` and `IconTheme`. The only text parameter is
   `semanticLabel`. Exception (2026-12-05): a component that annotates ranges of

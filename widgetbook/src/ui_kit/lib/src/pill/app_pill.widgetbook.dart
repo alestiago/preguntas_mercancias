@@ -36,6 +36,31 @@ final appPillComponent = WidgetbookComponent(
       },
     ),
     WidgetbookUseCase(
+      name: 'Tones',
+      builder: (context) => UseCaseFrame(
+        builder: (context) => Wrap(
+          spacing: 12,
+          runSpacing: 12,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            const AppPill(child: Text('Sin cuenta')),
+            AppPill(
+              style: AppPillStyle.success(context),
+              child: const Text('Este'),
+            ),
+            AppPill(
+              style: AppPillStyle.premium(context),
+              child: const Text('Premium'),
+            ),
+            AppPill(
+              style: AppPillStyle.warning(context),
+              child: const Text('UN ÚLTIMO PASO'),
+            ),
+          ],
+        ),
+      ),
+    ),
+    WidgetbookUseCase(
       name: 'Styled',
       builder: (context) {
         final style = AppPillStyle(

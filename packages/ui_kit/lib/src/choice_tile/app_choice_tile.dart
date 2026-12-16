@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart' as material;
 import 'package:flutter/widgets.dart';
 
+import '../radio_mark/app_radio_mark.dart';
 import '../theme/ui_kit_theme.dart';
 import '../theme/ui_kit_tokens.dart';
 
@@ -60,10 +61,22 @@ class AppChoiceTile extends StatelessWidget {
       padding: style.padding!,
       child: Row(
         children: [
-          if (marker case final marker?)
-            _Marker(idle: idle, accent: accent, style: style, child: marker)
-          else
-            _Radio(idle: idle, accent: accent, style: style),
+          switch (marker) {
+            null => AppRadioMark(
+              selected: !idle,
+              style: AppRadioMarkStyle(
+                color: style.radioColor,
+                selectedColor: accent,
+              ),
+            ),
+            AppRadioMark mark => mark,
+            final marker => _Marker(
+              idle: idle,
+              accent: accent,
+              style: style,
+              child: marker,
+            ),
+          },
           SizedBox(width: style.markerSpacing),
           Expanded(
             child: DefaultTextStyle.merge(style: style.textStyle, child: child),
@@ -170,36 +183,6 @@ class _Marker extends StatelessWidget {
         ),
         child: child,
       ),
-    );
-  }
-}
-
-/// A radio button, for a tile without a marker. Its dot shows unless [idle].
-class _Radio extends StatelessWidget {
-  const _Radio({required this.idle, required this.accent, required this.style});
-
-  final bool idle;
-  final Color accent;
-  final AppChoiceTileStyle style;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 22,
-      height: 22,
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(
-          color: idle ? style.radioColor! : accent,
-          width: 1.5,
-        ),
-      ),
-      child: idle
-          ? null
-          : DecoratedBox(
-              decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
-            ),
     );
   }
 }

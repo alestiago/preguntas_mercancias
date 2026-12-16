@@ -155,4 +155,38 @@ void main() {
       greaterThan(AppLayout.controlHeight),
     );
   });
+
+  testWidgets('compact destructive keeps the secondary outline', (
+    tester,
+  ) async {
+    await tester.pumpUiKit(
+      Center(
+        child: Builder(
+          builder: (context) => AppButton(
+            kind: AppButtonKind.secondary,
+            style: AppButtonStyle.compact(context)
+                .merge(AppButtonStyle.destructive(context)),
+            onPressed: () {},
+            child: const Text('Cerrar sesión'),
+          ),
+        ),
+      ),
+    );
+    expect(tester.getSize(find.byType(AppButton)).height, 44);
+    expect(tester.renderedStyleOf('Cerrar sesión').fontSize, 14.5);
+    expect(
+      tester.renderedStyleOf('Cerrar sesión').color,
+      testTheme.colors.incorrect,
+    );
+    final material = tester.widget<Material>(
+      find.descendant(
+        of: find.byType(AppButton),
+        matching: find.byType(Material),
+      ),
+    );
+    expect(
+      (material.shape! as RoundedRectangleBorder).side.color,
+      testTheme.colors.outline,
+    );
+  });
 }

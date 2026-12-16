@@ -133,6 +133,21 @@ class AppButtonStyle {
     return _defaultsOf(context, kind).merge(UiKitTheme.of(context).buttonStyle);
   }
 
+  /// For inline actions and pairs of buttons.
+  static AppButtonStyle compact(BuildContext context) => AppButtonStyle(
+    height: AppLayout.minTouchTarget,
+    padding: const EdgeInsets.symmetric(
+      horizontal: 14,
+      vertical: AppSpacing.space8,
+    ),
+    textStyle: UiKitTheme.of(context).typography.body
+        .copyWith(fontSize: 14.5, fontWeight: FontWeight.w600, height: 1.2),
+  );
+
+  /// Destructive label and icons, retaining the chosen button's outline.
+  static AppButtonStyle destructive(BuildContext context) =>
+      AppButtonStyle(foregroundColor: UiKitTheme.of(context).colors.incorrect);
+
   static AppButtonStyle _defaultsOf(BuildContext context, AppButtonKind kind) {
     final theme = UiKitTheme.of(context);
     final colors = theme.colors;
@@ -173,12 +188,10 @@ class AppButtonStyle {
           height: AppLayout.minTouchTarget,
         ),
       ),
-      AppButtonKind.danger => base.merge(
-        AppButtonStyle(
-          foregroundColor: colors.incorrect,
-          height: AppLayout.minTouchTarget,
-        ),
-      ),
+      AppButtonKind.danger =>
+        base
+            .merge(destructive(context))
+            .merge(const AppButtonStyle(height: AppLayout.minTouchTarget)),
     };
   }
 

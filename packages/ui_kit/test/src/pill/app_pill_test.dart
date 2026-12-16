@@ -45,4 +45,38 @@ void main() {
     expect(style.color, Colors.purple);
     expect(style.fontWeight, FontWeight.w600);
   });
+
+  testWidgets('uses accessible foreground colors for named tones', (
+    tester,
+  ) async {
+    await tester.pumpUiKit(
+      Builder(
+        builder: (context) => Column(
+          children: [
+            AppPill(
+              style: AppPillStyle.premium(context),
+              child: const Text('Premium'),
+            ),
+            AppPill(
+              style: AppPillStyle.success(context),
+              child: const Text('Este'),
+            ),
+            AppPill(
+              style: AppPillStyle.warning(context),
+              child: const Text('Aviso'),
+            ),
+          ],
+        ),
+      ),
+    );
+    expect(
+      tester.renderedStyleOf('Premium').color,
+      testTheme.colors.onPremiumAccent,
+    );
+    expect(
+      tester.renderedStyleOf('Este').color,
+      testTheme.colors.onAccentContainer,
+    );
+    expect(tester.renderedStyleOf('Aviso').color, testTheme.colors.reviewText);
+  });
 }

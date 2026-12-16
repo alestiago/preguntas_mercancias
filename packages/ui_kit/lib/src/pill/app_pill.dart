@@ -53,6 +53,33 @@ class AppPillStyle {
     return _defaultsOf(context).merge(UiKitTheme.of(context).pillStyle);
   }
 
+  static AppPillStyle premium(BuildContext context) {
+    final colors = UiKitTheme.of(context).colors;
+    return _tone(colors.premiumAccent, colors.onPremiumAccent);
+  }
+
+  static AppPillStyle success(BuildContext context) {
+    final colors = UiKitTheme.of(context).colors;
+    return _tone(colors.accentContainer, colors.onAccentContainer);
+  }
+
+  static AppPillStyle warning(BuildContext context) {
+    final colors = UiKitTheme.of(context).colors;
+    return _tone(colors.reviewContainer, colors.reviewText);
+  }
+
+  static AppPillStyle _tone(Color background, Color foreground) => AppPillStyle(
+    backgroundColor: background,
+    iconColor: foreground,
+    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+    textStyle: TextStyle(
+      color: foreground,
+      fontSize: 12,
+      height: 1,
+      fontWeight: FontWeight.w600,
+    ),
+  );
+
   static AppPillStyle _defaultsOf(BuildContext context) {
     final theme = UiKitTheme.of(context);
     final colors = theme.colors;
