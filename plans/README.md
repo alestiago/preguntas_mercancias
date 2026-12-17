@@ -46,6 +46,7 @@ Rules:
 | [WHITE_LABEL_PLAN.md](WHITE_LABEL_PLAN.md) | active |
 | [DESIGN_REFRESH_PLAN.md](DESIGN_REFRESH_PLAN.md) | active (all D items done; P01–P05 open) |
 | [PURCHASES_PLAN.md](PURCHASES_PLAN.md) | draft |
+| [ACCOUNT_API_PLAN.md](ACCOUNT_API_PLAN.md) | draft |
 | [archive/REPOSITORY_LAYERS_PLAN.md](archive/REPOSITORY_LAYERS_PLAN.md) | done |
 | [archive/SIMULACRO_PRESETS_PLAN.md](archive/SIMULACRO_PRESETS_PLAN.md) | done |
 | [archive/PAUSED_SIMULACROS_PLAN.md](archive/PAUSED_SIMULACROS_PLAN.md) | done |

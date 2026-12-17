@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-15
+updated: 2026-12-16
 issue: none yet
 ---
 
@@ -28,6 +28,8 @@ Goals:
 - `EntitlementRepository.watchAccess()` answers offline, from a local copy, as
   its contract requires.
 - A "Restaurar compras" action on every platform.
+- Web guests can buy and use Premium immediately. Linking Google is optional
+  and can happen later, including after payment.
 - Every purchase can be attributed to an affiliate code, on every platform.
 - Affiliate discounts, where each store allows them.
 
@@ -35,7 +37,8 @@ Non-goals:
 
 - No accounts in the mobile apps. Identity is the store account.
 - No checkout of our own inside the iOS or Android apps (store rules).
-- No server of our own. The purchase provider keeps the receipts.
+- Native store purchases stay on their existing path. The Repasar API
+  handles web checkout and recovery only for C03.
 
 ## 3. Architecture
 
@@ -55,8 +58,8 @@ package that implements the repository's interface.
 and dashboard, and web billing in beta. At the expected sales it would cost
 nothing, but a one-time product needs nothing from it that the plugin can't
 do on the device, and it adds a service that holds the receipts. Appendix A
-is the setup. The web (C03) gets its own `StoreClient` later (§A.5), and
-no feature changes.
+is the setup. The proposed web `StoreClient` (C03, §A.5) uses the
+[Repasar API](../services/api/README.md) for Stripe purchases and restores.
 
 **Local copy.** The owned entitlements are saved after every purchase,
 restore and start-up sync, keyed by `Entitlement.id` (stored user data: never
@@ -72,7 +75,7 @@ The repository implements `restore()`. The buttons below are planned.
 | --- | --- |
 | iOS | A "Restaurar compras" button on the paywall and in Ajustes. App Review requires it. |
 | Android | Purchases sync on start. The same button is there for when that fails. |
-| Web | A purchase belongs to a user ID. An anonymous web user can't restore in another browser, so the web needs an email (RevenueCat Web Billing) or a redemption link that moves the purchase to the phone. See §7 Q2. |
+| Web | Restore automatically for the same guest or linked account. On a new browser, offer Google sign-in for linked accounts and email recovery for unlinked purchases (§A.5). |
 
 ## 5. Affiliate codes
 
@@ -93,7 +96,7 @@ and commissions if any, come from PostHog. No store involved.
 | --- | --- |
 | App Store | Offer codes. Apple extended them to non-consumables, and they allow custom codes such as `PEPE20`. Some developers report failed redemptions for non-consumables, so test it early. |
 | Play Store | No native code for a partial discount (checked 2026-12-11). Promo codes only make a one-time product free: Play generates them, each works once, up to 500 per quarter per app, and custom codes such as `PEPE20` exist only for subscriptions. Discount offers on one-time products (Billing Library 8) take a percentage or a fixed amount off, but who gets one depends on country, purchase limit and dates, not on a code: the app gets every offer the user qualifies for and picks one at checkout. See below. |
-| Web | Stripe or RevenueCat coupons and promotion codes. The simplest of the three. |
+| Web | Stripe coupons and promotion codes. |
 
 **Android options.** Each affiliate's discount on Android is one of:
 
@@ -121,7 +124,7 @@ reject it (App Review Guideline 3.1.1). Use each store's mechanism instead.
 | C00 | Done: the `EntitlementRepository` contract and its models, with no implementation, and `FakeEntitlementRepository` in `quiz_app_test`. |
 | C01 | Repository and client selection implemented. Mercancías uses the demo in debug, StoreKit on iOS and no Android store until the Play key is configured. Complete setup before releasing the limits. |
 | C02 | Done (2026-12-12): `in_app_purchase_client` for iOS and Android, with restore. Left: the store setup (Appendix A), and a test on each store. |
-| C03 | Web: choose a way to sell there (§A.5), decide how the user is identified (§7 Q2), implement it. |
+| C03 | Web guest checkout, optional Google linking and purchase recovery (§A.5). Ship recovery with the first paid release. |
 | C04 | Affiliate attribution: code entry and `?ref=` link, and the purchase event with the affiliate in PostHog. |
 | C05 | Store-native affiliate discounts (§5). |
 | C06 | An ADR for the store/repository boundary and the affiliate model. |
@@ -137,8 +140,10 @@ reject it (App Review Guideline 3.1.1). Use each store's mechanism instead.
    Play and a non-renewing subscription on the App Store (§A.1). Still to
    do: create them in both consoles, and replace the demo store that debug
    builds use until then (`DemoStoreClient`, see its TODO).
-2. On the web, is asking for an email acceptable, so purchases can be
-   restored?
+2. **Decided 2026-12-16.** Web checkout must work without registration,
+   Google sign-in or a pre-payment email verification step. Offer linking
+   later. The proposed recovery channel is the receipt email collected
+   during Checkout (§A.5).
 3. Do affiliates earn a commission (then revenue per affiliate is needed), or
    is counting their sales enough?
 4. Android discounts: free licenses only, an app-chosen discount offer, or
@@ -298,20 +303,59 @@ records it.
   refunds.
 - The list of valid codes: a loader given to the repository (§7 Q6).
 
-### A.5 What it leaves out: the web
+### A.5 Web guest checkout and recovery (C03)
 
-`in_app_purchase` has no web support, so C03 needs something else. Each option
-breaks a goal or a non-goal of §2:
+**Comprar Premium → Stripe Checkout → Premium activo.** No registration
+screen. A guest who dismisses every linking prompt keeps full access for
+the entire paid term. Explain at checkout that the receipt email can be
+used to recover the purchase. Ask for it only once, in Checkout.
 
-- **Stripe Checkout.** Checking a payment needs the secret key, so it needs a
-  webhook or a server function (a Cloudflare Worker or Firebase Function, free
-  at this volume). That breaks the non-goal "no server of our own".
-- **A merchant of record with license keys that the app can check itself.**
-  Lemon Squeezy offers that, but Stripe is moving its customers to Managed
-  Payments.
-- **RevenueCat Web Billing for the web only.** Then the web purchase still
-  needs its own way to reach the phone, which RevenueCat's redemption links
-  only provide inside RevenueCat.
+The web development builds already restore a Firebase user or start a guest
+session. The API methods and Stripe webhook are still stubs. The following
+work is planned.
+
+1. **Identify the buyer in the background.** Before opening payment,
+   `BillingService.CreateCheckout` verifies the [Firebase ID token](https://firebase.google.com/docs/auth/admin/verify-id-tokens)
+   and resolves the guest or linked UID to a Repasar user. Persist a pending
+   order with that owner, product and server-selected price. Associate it
+   with the Stripe Checkout Session. If identity setup fails, offer a retry
+   before taking payment. Keep studying available.
+2. **Grant Premium once.** Verify the [Stripe webhook signature](https://docs.stripe.com/webhooks),
+   check the order, amount, currency and paid status, then record the
+   purchase once per payment. Keep the receipt address private. Preserve
+   the original payment date and 365-day expiry across linking and recovery.
+   The return page refreshes `GetEntitlements` and shows «Confirmando pago…»
+   while pending. [Fulfillment](https://docs.stripe.com/checkout/fulfillment)
+   must also work if the browser closes. Reconcile refunds and scope the
+   local web cache to the current owner and product.
+3. **Offer Google after payment.** Show «Premium activo» with «Vincular con
+   Google» and «Ahora no». Keep the same option in Ajustes → Cuenta.
+   Add `linkWithGoogle()` to the authentication repository and client.
+   [Link Google to the current guest](https://firebase.google.com/docs/auth/web/account-linking)
+   with `linkWithPopup` on web. Verify the UID stayed the same, then
+   refresh access. Cancelling leaves the guest and purchase intact.
+4. **Handle an existing Google account.** If the credential belongs to
+   another UID, preserve the paid guest session. Require explicit consent
+   and server-verified proof of both identities before transferring a
+   purchase. Make the transfer atomic and safe to retry. If both users
+   already have active Premium for the same product, preserve both grants
+   for review. Never silently replace a paid guest with a different user.
+5. **Recover without Google.** Offer «Restaurar compras» on the paywall
+   and in Ajustes. If an unlinked guest loses the browser session, send a
+   [short-lived, single-use code](https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html)
+   to the original Checkout address. Rate-limit requests and attempts,
+   and give the same response whether a match exists or not. After proof
+   and confirmation, reassign only the selected eligible purchase to the
+   current verified guest. Invalidate the previous grant and outstanding
+   codes. Never use an email match alone to authorize access or merge
+   identities. Linked users can sign in with Google on another device.
+
+**Release checks.** Test buying and skipping Google, reopening the same
+browser, linking before or after a delayed webhook, Google cancellation
+and account conflicts, recovery after clearing browser storage, expired
+or replayed codes, duplicate events, refunds and logout on a shared device.
+Each successful path must preserve the original expiry without a second
+charge. Keep receipt addresses, tokens and recovery codes out of analytics.
 
 ## Sources
 
