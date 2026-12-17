@@ -322,6 +322,150 @@ abstract class AppLocalizations {
   /// **'Cuenta'**
   String get accountSectionTitle;
 
+  /// No description provided for @accountDevices.
+  ///
+  /// In es, this message translates to:
+  /// **'Dispositivos'**
+  String get accountDevices;
+
+  /// No description provided for @accountOpenSessions.
+  ///
+  /// In es, this message translates to:
+  /// **'Sesiones abiertas'**
+  String get accountOpenSessions;
+
+  /// No description provided for @accountDevicesFull.
+  ///
+  /// In es, this message translates to:
+  /// **'Puedes usar tu cuenta en {limit} dispositivos a la vez. Para entrar en otro, cierra sesión en uno de ellos.'**
+  String accountDevicesFull(int limit);
+
+  /// No description provided for @accountDeviceLimit.
+  ///
+  /// In es, this message translates to:
+  /// **'Puedes usar tu cuenta en {limit} dispositivos a la vez.'**
+  String accountDeviceLimit(int limit);
+
+  /// No description provided for @accountSlotCount.
+  ///
+  /// In es, this message translates to:
+  /// **'de {limit}'**
+  String accountSlotCount(int limit);
+
+  /// No description provided for @accountCurrentDevice.
+  ///
+  /// In es, this message translates to:
+  /// **'Este'**
+  String get accountCurrentDevice;
+
+  /// No description provided for @accountSessionStarted.
+  ///
+  /// In es, this message translates to:
+  /// **'Sesión iniciada el {date}'**
+  String accountSessionStarted(String date);
+
+  /// No description provided for @accountEmptySlot.
+  ///
+  /// In es, this message translates to:
+  /// **'Hueco libre'**
+  String get accountEmptySlot;
+
+  /// No description provided for @accountEmptySlotHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Entra con tu cuenta en otro dispositivo.'**
+  String get accountEmptySlotHint;
+
+  /// No description provided for @accountCloseOthers.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar sesión en los demás'**
+  String get accountCloseOthers;
+
+  /// No description provided for @accountChangesLeft.
+  ///
+  /// In es, this message translates to:
+  /// **'Puedes cambiar de dispositivo {limit} veces al mes. {remaining, plural, =0{No te quedan cambios.} =1{Te queda 1.} other{Te quedan {remaining}.}}'**
+  String accountChangesLeft(int limit, int remaining);
+
+  /// No description provided for @accountPremiumExpiry.
+  ///
+  /// In es, this message translates to:
+  /// **'Hasta el {date} · No se renueva solo'**
+  String accountPremiumExpiry(String date);
+
+  /// No description provided for @accountPremiumYear.
+  ///
+  /// In es, this message translates to:
+  /// **'Premium · 1 año'**
+  String get accountPremiumYear;
+
+  /// No description provided for @accountPaidAt.
+  ///
+  /// In es, this message translates to:
+  /// **'Pagado el {date} en {store}'**
+  String accountPaidAt(String date, String store);
+
+  /// No description provided for @accountRestore.
+  ///
+  /// In es, this message translates to:
+  /// **'Restaurar compras'**
+  String get accountRestore;
+
+  /// No description provided for @accountAccessMethod.
+  ///
+  /// In es, this message translates to:
+  /// **'Método de acceso'**
+  String get accountAccessMethod;
+
+  /// No description provided for @accountEmailMethod.
+  ///
+  /// In es, this message translates to:
+  /// **'Correo electrónico'**
+  String get accountEmailMethod;
+
+  /// No description provided for @accountGoogleMethod.
+  ///
+  /// In es, this message translates to:
+  /// **'Google'**
+  String get accountGoogleMethod;
+
+  /// No description provided for @accountLocalSignOut.
+  ///
+  /// In es, this message translates to:
+  /// **'Cerrar sesión en este dispositivo'**
+  String get accountLocalSignOut;
+
+  /// No description provided for @accountLocalSignOutHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu Premium sigue vinculado a tu cuenta.'**
+  String get accountLocalSignOutHint;
+
+  /// No description provided for @accountDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Eliminar cuenta'**
+  String get accountDelete;
+
+  /// No description provided for @accountDeleteHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Elimina tu cuenta y desvincula tus dispositivos.'**
+  String get accountDeleteHint;
+
+  /// No description provided for @accountConfirmDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Eliminar tu cuenta?'**
+  String get accountConfirmDelete;
+
+  /// No description provided for @accountConfirmSignOut.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Cerrar sesión en este dispositivo?'**
+  String get accountConfirmSignOut;
+
   /// No description provided for @guestAccount.
   ///
   /// In es, this message translates to:

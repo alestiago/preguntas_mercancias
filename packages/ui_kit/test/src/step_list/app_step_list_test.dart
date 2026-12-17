@@ -62,6 +62,7 @@ void main() {
     final list = tester.getRect(find.byType(AppStepList));
     expect(button.left, list.left);
     expect(button.right, list.right);
+    expect(button.bottom, list.bottom);
     expect(button.left, tester.getTopLeft(find.byType(AppStepMarker).last).dx);
   });
 }

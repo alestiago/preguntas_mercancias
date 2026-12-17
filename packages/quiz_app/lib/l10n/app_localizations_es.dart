@@ -156,6 +156,101 @@ class AppLocalizationsEs extends AppLocalizations {
   String get accountSectionTitle => 'Cuenta';
 
   @override
+  String get accountDevices => 'Dispositivos';
+
+  @override
+  String get accountOpenSessions => 'Sesiones abiertas';
+
+  @override
+  String accountDevicesFull(int limit) {
+    return 'Puedes usar tu cuenta en $limit dispositivos a la vez. Para entrar en otro, cierra sesión en uno de ellos.';
+  }
+
+  @override
+  String accountDeviceLimit(int limit) {
+    return 'Puedes usar tu cuenta en $limit dispositivos a la vez.';
+  }
+
+  @override
+  String accountSlotCount(int limit) {
+    return 'de $limit';
+  }
+
+  @override
+  String get accountCurrentDevice => 'Este';
+
+  @override
+  String accountSessionStarted(String date) {
+    return 'Sesión iniciada el $date';
+  }
+
+  @override
+  String get accountEmptySlot => 'Hueco libre';
+
+  @override
+  String get accountEmptySlotHint => 'Entra con tu cuenta en otro dispositivo.';
+
+  @override
+  String get accountCloseOthers => 'Cerrar sesión en los demás';
+
+  @override
+  String accountChangesLeft(int limit, int remaining) {
+    String _temp0 = intl.Intl.pluralLogic(
+      remaining,
+      locale: localeName,
+      other: 'Te quedan $remaining.',
+      one: 'Te queda 1.',
+      zero: 'No te quedan cambios.',
+    );
+    return 'Puedes cambiar de dispositivo $limit veces al mes. $_temp0';
+  }
+
+  @override
+  String accountPremiumExpiry(String date) {
+    return 'Hasta el $date · No se renueva solo';
+  }
+
+  @override
+  String get accountPremiumYear => 'Premium · 1 año';
+
+  @override
+  String accountPaidAt(String date, String store) {
+    return 'Pagado el $date en $store';
+  }
+
+  @override
+  String get accountRestore => 'Restaurar compras';
+
+  @override
+  String get accountAccessMethod => 'Método de acceso';
+
+  @override
+  String get accountEmailMethod => 'Correo electrónico';
+
+  @override
+  String get accountGoogleMethod => 'Google';
+
+  @override
+  String get accountLocalSignOut => 'Cerrar sesión en este dispositivo';
+
+  @override
+  String get accountLocalSignOutHint =>
+      'Tu Premium sigue vinculado a tu cuenta.';
+
+  @override
+  String get accountDelete => 'Eliminar cuenta';
+
+  @override
+  String get accountDeleteHint =>
+      'Elimina tu cuenta y desvincula tus dispositivos.';
+
+  @override
+  String get accountConfirmDelete => '¿Eliminar tu cuenta?';
+
+  @override
+  String get accountConfirmSignOut => '¿Cerrar sesión en este dispositivo?';
+
+  @override
   String get guestAccount => 'Invitado';
 
   @override

@@ -36,6 +36,10 @@ The design system shared by the quiz apps. The reasons are in
   `UiKitTheme.of(context).typography` (bundled Inter, weights 400–600 only).
   Colors are `UiKitColors` roles: `review` is for marks, so text about review
   uses `reviewText`. `test/src/theme/ui_kit_colors_test.dart` checks contrast.
+- **Bundled assets.** Use FlutterGen's `UiKitAssets` from `lib/gen/assets.gen.dart`.
+  Add SVGs under `assets/icons/`, run `fvm exec ./tool/regen.sh ui_kit` from
+  the repository root and include the generated file with the change.
+  `UiKitAssets.icons.email.svg()` already supplies the package name.
 - **No shadows, no elevation.** Separate content with hairlines
   (`colors.outline`, `AppLayout.hairline`) and spacing (`AppSpacing`).
 - **The Material theme is only for leftovers.** `internal/material_theme.dart`

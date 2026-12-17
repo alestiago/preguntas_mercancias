@@ -40,6 +40,8 @@ class AppConfirmDialog extends StatelessWidget {
   }) async {
     final confirmed = await material.showDialog<bool>(
       context: context,
+      // Stay inside the themed app when it has a parent navigator (Widgetbook).
+      useRootNavigator: false,
       builder: (dialogContext) => AppConfirmDialog(
         title: title,
         content: content,

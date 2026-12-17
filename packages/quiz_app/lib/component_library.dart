@@ -46,5 +46,8 @@ export 'src/premium/cubit/premium_cubit.dart'
 export 'src/premium/view/premium_sheet_view.dart' show PremiumSheetView;
 export 'src/premium/view/premium_welcome_view.dart' show PremiumWelcomeView;
 export 'src/premium/widgets/premium_badge.dart' show PremiumBadge;
+export 'src/settings/account_view.dart'
+    show AccountDevice, AccountMethod, AccountPurchase, AccountView;
+export 'src/settings/settings_page.dart' show SettingsView;
 export 'src/tips/study_tip.dart' show StudyTip, StudyTipKind;
 export 'src/tips/view/study_tip_view.dart' show StudyTipView;

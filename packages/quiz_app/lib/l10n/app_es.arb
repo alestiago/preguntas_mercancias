@@ -97,6 +97,85 @@
   },
   "settingsTitle": "Ajustes",
   "accountSectionTitle": "Cuenta",
+  "accountDevices": "Dispositivos",
+  "accountOpenSessions": "Sesiones abiertas",
+  "accountDevicesFull": "Puedes usar tu cuenta en {limit} dispositivos a la vez. Para entrar en otro, cierra sesión en uno de ellos.",
+  "@accountDevicesFull": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "accountDeviceLimit": "Puedes usar tu cuenta en {limit} dispositivos a la vez.",
+  "@accountDeviceLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "accountSlotCount": "de {limit}",
+  "@accountSlotCount": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "accountCurrentDevice": "Este",
+  "accountSessionStarted": "Sesión iniciada el {date}",
+  "@accountSessionStarted": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "accountEmptySlot": "Hueco libre",
+  "accountEmptySlotHint": "Entra con tu cuenta en otro dispositivo.",
+  "accountCloseOthers": "Cerrar sesión en los demás",
+  "accountChangesLeft": "Puedes cambiar de dispositivo {limit} veces al mes. {remaining, plural, =0{No te quedan cambios.} =1{Te queda 1.} other{Te quedan {remaining}.}}",
+  "@accountChangesLeft": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "accountPremiumExpiry": "Hasta el {date} · No se renueva solo",
+  "@accountPremiumExpiry": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "accountPremiumYear": "Premium · 1 año",
+  "accountPaidAt": "Pagado el {date} en {store}",
+  "@accountPaidAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "accountRestore": "Restaurar compras",
+  "accountAccessMethod": "Método de acceso",
+  "accountEmailMethod": "Correo electrónico",
+  "accountGoogleMethod": "Google",
+  "accountLocalSignOut": "Cerrar sesión en este dispositivo",
+  "accountLocalSignOutHint": "Tu Premium sigue vinculado a tu cuenta.",
+  "accountDelete": "Eliminar cuenta",
+  "accountDeleteHint": "Elimina tu cuenta y desvincula tus dispositivos.",
+  "accountConfirmDelete": "¿Eliminar tu cuenta?",
+  "accountConfirmSignOut": "¿Cerrar sesión en este dispositivo?",
   "guestAccount": "Invitado",
   "anonymousSession": "Sesión anónima",
   "signedInAccount": "Sesión iniciada",

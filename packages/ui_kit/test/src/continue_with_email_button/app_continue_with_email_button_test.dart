@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ui_kit/gen/assets.gen.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 import '../../helpers/pump_ui_kit.dart';
@@ -25,7 +26,7 @@ void main() {
     final picture = tester.widget<SvgPicture>(find.byType(SvgPicture));
     final loader = picture.bytesLoader as SvgAssetLoader;
     expect(loader.packageName, 'ui_kit');
-    expect(loader.assetName, 'assets/icons/email.svg');
+    expect(loader.assetName, UiKitAssets.icons.email.path);
     expect(picture.excludeFromSemantics, isTrue);
     expect(picture.width, 16);
     expect(

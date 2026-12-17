@@ -14,8 +14,11 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_svg: ^2.2.3
+  vector_graphics: ^1.1.19
 
 dev_dependencies:
+  build_runner: ^2.16.1
+  flutter_gen_runner: ^5.15.1
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
@@ -34,6 +37,18 @@ flutter:
         - asset: assets/fonts/inter/Inter-SemiBold.ttf
           weight: 600
   assets:
-    - assets/icons/google.svg
-    - assets/icons/email.svg
+    - assets/icons/
     - assets/fonts/inter/OFL.txt
+
+# Generate package-aware SVG helpers with `fvm exec ./tool/regen.sh ui_kit`.
+flutter_gen:
+  output: lib/gen/
+  line_length: 80
+  integrations:
+    flutter_svg: true
+  assets:
+    outputs:
+      class_name: UiKitAssets
+      package_parameter_enabled: true
+  fonts:
+    enabled: false

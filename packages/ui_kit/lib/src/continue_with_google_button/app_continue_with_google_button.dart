@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
+import '../../gen/assets.gen.dart';
 import '../button/app_button.dart';
 import '../theme/ui_kit_theme.dart';
 
@@ -29,9 +29,7 @@ class AppContinueWithGoogleButton extends StatelessWidget {
       leading: Builder(
         builder: (context) {
           final icon = IconTheme.of(context);
-          return SvgPicture.asset(
-            'assets/icons/google.svg',
-            package: 'ui_kit',
+          return UiKitAssets.icons.google.svg(
             width: icon.size,
             height: icon.size,
             excludeFromSemantics: true,

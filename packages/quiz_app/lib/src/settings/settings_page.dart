@@ -104,19 +104,30 @@ class SettingsPage extends StatelessWidget implements AppPage {
             ),
           ),
       ],
-      child: _SettingsView(showDeveloperOptions: showDeveloperOptions),
+      child: _ConnectedSettingsView(showDeveloperOptions: showDeveloperOptions),
     );
   }
 }
 
-class _SettingsView extends StatelessWidget {
-  const _SettingsView({required this.showDeveloperOptions});
+class _ConnectedSettingsView extends StatelessWidget {
+  const _ConnectedSettingsView({required this.showDeveloperOptions});
 
   final bool showDeveloperOptions;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+
+    final settings = context.watch<SettingsBloc>().state;
+    final resetting = context.select(
+      (ProgressResetCubit cubit) => cubit.state == ActionStatus.inProgress,
+    );
+    final termCount = context.select(
+      (GlossaryTermsCubit cubit) => cubit.state.terms.length,
+    );
+    final credits = context.read<QuizAppConfiguration>().questionCredits?.call(
+      context,
+    );
 
     void showMessage(BuildContext context, String message) {
       ScaffoldMessenger.of(context)
@@ -133,66 +144,141 @@ class _SettingsView extends StatelessWidget {
               showMessage(context, l10n.progressResetFailure),
         ),
       ],
-      child: Scaffold(
-        appBar: AppTopBar(title: Text(l10n.settingsTitle)),
-        body: SafeArea(
-          child: ListView(
-            padding: const EdgeInsets.only(bottom: 24),
-            children: [
-              const _AccountSection(),
-              const _PremiumSection(),
-              const _StudySection(),
-              const _GlossarySection(),
-              const _SimulacroSection(),
-              if (showDeveloperOptions) const _DeveloperOptionsSection(),
-              const _InformationSection(),
-            ],
-          ),
-        ),
+      child: SettingsView(
+        accountRows: _accountRows(context),
+        premiumSection: const _PremiumSection(),
+        developerOptions: showDeveloperOptions
+            ? const _DeveloperOptionsSection()
+            : null,
+        answerShuffleEnabled: settings.answerShuffleEnabled,
+        onAnswerShuffleChanged: settings is SettingsLoaded
+            ? (enabled) => context.read<SettingsBloc>().add(
+                AnswerShuffleToggled(enabled),
+              )
+            : null,
+        onResetProgress: resetting
+            ? null
+            : () => context.read<ProgressResetCubit>().reset(),
+        glossaryTermCount: termCount,
+        onOpenGlossary: () =>
+            AppNavigator.push<void>(context, const GlossaryPage()),
+        onOpenExamPresets: () =>
+            AppNavigator.push<void>(context, const ExamPresetsPage()),
+        onOpenQuestionCredits: credits == null
+            ? null
+            : () => AppNavigator.push<void>(
+                context,
+                QuestionCreditsPage(credits: credits),
+              ),
       ),
     );
   }
+
+  List<Widget> _accountRows(BuildContext context) {
+    final cubit = context.watch<AccountStatusCubit?>();
+    if (cubit == null || cubit.state is AsyncLoading) return const [];
+    final l10n = AppLocalizations.of(context);
+    final user = cubit.state.valueOrNull;
+    return [
+      if (user == null)
+        AppListRow(
+          title: Text(l10n.accountLoadFailure),
+          subtitle: Text(l10n.retry),
+          leading: const AppStatusBadge(child: Icon(Icons.refresh)),
+          showsChevron: false,
+          onTap: cubit.retry,
+        )
+      else if (user.isAnonymous)
+        AppListRow(
+          leading: const AppStatusBadge(child: Icon(Icons.person_outline)),
+          title: Text(l10n.guestAccount),
+          subtitle: Text(l10n.anonymousSession),
+        )
+      else ...[
+        _ProfileRow(user: user),
+        BlocProvider(
+          create: (context) => SignOutCubit(
+            authenticationRepository: context.read<AuthenticationRepository>(),
+          ),
+          child: _SignOutRow(user: user),
+        ),
+      ],
+    ];
+  }
 }
 
-class _AccountSection extends StatelessWidget {
-  const _AccountSection();
+/// Settings presentation shared by the connected page and the catalog.
+/// Navigation, persistence and account state belong to the caller.
+class SettingsView extends StatelessWidget {
+  const SettingsView({
+    super.key,
+    required this.accountRows,
+    this.premiumSection,
+    this.developerOptions,
+    required this.answerShuffleEnabled,
+    required this.onAnswerShuffleChanged,
+    required this.onResetProgress,
+    required this.glossaryTermCount,
+    required this.onOpenGlossary,
+    required this.onOpenExamPresets,
+    this.onOpenQuestionCredits,
+    this.onBack,
+  });
+
+  final List<Widget> accountRows;
+  final Widget? premiumSection;
+  final Widget? developerOptions;
+  final bool answerShuffleEnabled;
+  final ValueChanged<bool>? onAnswerShuffleChanged;
+
+  /// Null while a reset is in progress. Invoked only after confirmation.
+  final VoidCallback? onResetProgress;
+  final int glossaryTermCount;
+  final VoidCallback onOpenGlossary;
+  final VoidCallback onOpenExamPresets;
+  final VoidCallback? onOpenQuestionCredits;
+  final VoidCallback? onBack;
 
   @override
   Widget build(BuildContext context) {
-    final cubit = context.watch<AccountStatusCubit?>();
-    if (cubit == null) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context);
-    final state = cubit.state;
-    if (state is AsyncLoading) return const SizedBox.shrink();
-    final user = state.valueOrNull;
-    return _SettingsSection(
-      title: Text(l10n.accountSectionTitle),
-      children: [
-        if (user == null)
-          AppListRow(
-            title: Text(l10n.accountLoadFailure),
-            subtitle: Text(l10n.retry),
-            leading: const AppStatusBadge(child: Icon(Icons.refresh)),
-            showsChevron: false,
-            onTap: cubit.retry,
-          )
-        else if (user.isAnonymous)
-          AppListRow(
-            leading: const AppStatusBadge(child: Icon(Icons.person_outline)),
-            title: Text(l10n.guestAccount),
-            subtitle: Text(l10n.anonymousSession),
-          )
-        else ...[
-          _ProfileRow(user: user),
-          BlocProvider(
-            create: (context) => SignOutCubit(
-              authenticationRepository: context
-                  .read<AuthenticationRepository>(),
+    return Scaffold(
+      appBar: AppTopBar(
+        leading: onBack == null ? null : BackButton(onPressed: onBack),
+        title: Text(l10n.settingsTitle),
+      ),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.only(bottom: AppSpacing.space24),
+          children: [
+            if (accountRows.isNotEmpty)
+              _SettingsSection(
+                title: Text(l10n.accountSectionTitle),
+                children: accountRows,
+              ),
+            ?premiumSection,
+            _SettingsSection(
+              key: const ValueKey('study-section'),
+              title: Text(l10n.studySectionTitle),
+              children: [
+                _AnswerShuffleRow(
+                  enabled: answerShuffleEnabled,
+                  onChanged: onAnswerShuffleChanged,
+                ),
+                _ResetProgressRow(onReset: onResetProgress),
+              ],
             ),
-            child: _SignOutRow(user: user),
-          ),
-        ],
-      ],
+            if (glossaryTermCount > 0)
+              _GlossarySection(
+                termCount: glossaryTermCount,
+                onTap: onOpenGlossary,
+              ),
+            _SimulacroSection(onTap: onOpenExamPresets),
+            ?developerOptions,
+            _InformationSection(onOpenQuestionCredits: onOpenQuestionCredits),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -313,36 +399,16 @@ class _PremiumSection extends StatelessWidget {
   }
 }
 
-class _StudySection extends StatelessWidget {
-  const _StudySection();
-
-  @override
-  Widget build(BuildContext context) {
-    return _SettingsSection(
-      key: const ValueKey('study-section'),
-      title: Text(AppLocalizations.of(context).studySectionTitle),
-      children: const [_AnswerShuffleRow(), _ResetProgressRow()],
-    );
-  }
-}
-
 class _AnswerShuffleRow extends StatelessWidget {
-  const _AnswerShuffleRow();
+  const _AnswerShuffleRow({required this.enabled, required this.onChanged});
+
+  final bool enabled;
+  final ValueChanged<bool>? onChanged;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final (:loaded, :enabled) = context.select(
-      (SettingsBloc bloc) => (
-        loaded: bloc.state is SettingsLoaded,
-        enabled: bloc.state.answerShuffleEnabled,
-      ),
-    );
-    final onChanged = loaded
-        ? (bool enabled) =>
-              context.read<SettingsBloc>().add(AnswerShuffleToggled(enabled))
-        : null;
-
+    final onChanged = this.onChanged;
     return AppListRow(
       key: SettingsPage.shuffleAnswersSwitchKey,
       title: Text(l10n.shuffleAnswersTitle),
@@ -355,15 +421,15 @@ class _AnswerShuffleRow extends StatelessWidget {
 }
 
 class _ResetProgressRow extends StatelessWidget {
-  const _ResetProgressRow();
+  const _ResetProgressRow({required this.onReset});
+
+  final VoidCallback? onReset;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = UiKitTheme.of(context).colors;
-    final inProgress = context.select(
-      (ProgressResetCubit cubit) => cubit.state == ActionStatus.inProgress,
-    );
+    final inProgress = onReset == null;
 
     return AppListRow(
       key: SettingsPage.resetProgressTileKey,
@@ -402,25 +468,21 @@ class _ResetProgressRow extends StatelessWidget {
       return;
     }
 
-    await context.read<ProgressResetCubit>().reset();
+    onReset?.call();
   }
 }
 
 /// Only for banks with a glossary (ADR 0010), loaded with the catalog before
 /// settings can open. Shows nothing otherwise.
 class _GlossarySection extends StatelessWidget {
-  const _GlossarySection();
+  const _GlossarySection({required this.termCount, required this.onTap});
+
+  final int termCount;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final termCount = context.select(
-      (GlossaryTermsCubit cubit) => cubit.state.terms.length,
-    );
-    if (termCount == 0) {
-      return const SizedBox.shrink();
-    }
-
     return _SettingsSection(
       key: SettingsPage.glossarySectionKey,
       title: Text(l10n.glossarySectionTitle),
@@ -429,7 +491,7 @@ class _GlossarySection extends StatelessWidget {
           key: SettingsPage.glossaryTileKey,
           title: Text(l10n.glossaryTermsTitle),
           subtitle: Text(l10n.glossaryTermsSubtitle(termCount)),
-          onTap: () => AppNavigator.push<void>(context, const GlossaryPage()),
+          onTap: onTap,
         ),
       ],
     );
@@ -437,7 +499,9 @@ class _GlossarySection extends StatelessWidget {
 }
 
 class _SimulacroSection extends StatelessWidget {
-  const _SimulacroSection();
+  const _SimulacroSection({required this.onTap});
+
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -451,8 +515,7 @@ class _SimulacroSection extends StatelessWidget {
           key: SettingsPage.examPresetsTileKey,
           title: Text(l10n.examPresetsTitle),
           subtitle: Text(l10n.examPresetsSubtitle),
-          onTap: () =>
-              AppNavigator.push<void>(context, const ExamPresetsPage()),
+          onTap: onTap,
         ),
       ],
     );
@@ -548,16 +611,14 @@ class _EntitlementOverrideRow extends StatelessWidget {
 }
 
 class _InformationSection extends StatelessWidget {
-  const _InformationSection();
+  const _InformationSection({required this.onOpenQuestionCredits});
+
+  final VoidCallback? onOpenQuestionCredits;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colors = UiKitTheme.of(context).colors;
-    final questionCredits = context
-        .read<QuizAppConfiguration>()
-        .questionCredits
-        ?.call(context);
 
     return _SettingsSection(
       key: const ValueKey('information-section'),
@@ -574,14 +635,11 @@ class _InformationSection extends StatelessWidget {
             ),
           ),
         ),
-        if (questionCredits case final credits?)
+        if (onOpenQuestionCredits != null)
           AppListRow(
             key: SettingsPage.questionCreditsTileKey,
             title: Text(l10n.questionCredits),
-            onTap: () => AppNavigator.push<void>(
-              context,
-              QuestionCreditsPage(credits: credits),
-            ),
+            onTap: onOpenQuestionCredits,
           ),
       ],
     );

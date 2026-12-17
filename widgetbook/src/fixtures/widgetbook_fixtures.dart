@@ -6,6 +6,7 @@ import 'package:quiz_app_test/fixtures.dart';
 import 'package:quiz_questions/quiz_questions.dart';
 import 'package:study_progress_repository/study_progress_repository.dart';
 
+part 'account_fixtures.dart';
 part 'glossary_fixtures.dart';
 part 'history_fixtures.dart';
 part 'progress_fixtures.dart';
@@ -22,6 +23,11 @@ part 'study_tip_fixtures.dart';
 /// As there, each fixture is a private function or value in a part file of
 /// this library, one file per kind, published here under a short name.
 abstract final class WidgetbookFixtures {
+  /// Sample profile and subscription shown in the account previews.
+  static const account = _account;
+  static final accountDevices = _accountDevices;
+  static final accountPurchase = _accountPurchase;
+
   // Questions (question_fixtures.dart).
 
   /// A question about transport documents whose correct option is C. Its code

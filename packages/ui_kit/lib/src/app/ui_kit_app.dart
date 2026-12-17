@@ -3,6 +3,7 @@ import 'package:flutter/material.dart' as material;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../gen/assets.gen.dart';
 import '../internal/material_theme.dart';
 import '../theme/ui_kit_theme.dart';
 
@@ -47,9 +48,7 @@ class UiKitApp extends StatelessWidget {
     }
     _fontLicenseRegistered = true;
     LicenseRegistry.addLicense(() async* {
-      final text = await rootBundle.loadString(
-        'packages/ui_kit/assets/fonts/inter/OFL.txt',
-      );
+      final text = await rootBundle.loadString(UiKitAssets.fonts.inter.ofl);
       yield LicenseEntryWithLineBreaks(const ['Inter'], text);
     });
   }

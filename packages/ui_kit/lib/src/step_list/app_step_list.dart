@@ -62,6 +62,9 @@ class AppStepList extends StatelessWidget {
                 child: const SizedBox(height: AppLayout.hairline),
               ),
             _StepRow(number: index + 1, step: step, style: style),
+            ?step.action,
+            if (step.action != null && index < steps.length - 1)
+              SizedBox(height: style.spacing),
           ],
         ],
       ),
@@ -180,26 +183,13 @@ class _StepRow extends StatelessWidget {
         child: content,
       ),
     );
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (step.onTap == null)
-          row
-        else
-          Semantics(
-            button: true,
-            child: material.Material(
-              type: material.MaterialType.transparency,
-              child: material.InkWell(onTap: step.onTap, child: row),
-            ),
-          ),
-        if (step.action case final action?)
-          Padding(
-            padding: EdgeInsets.only(bottom: style.spacing!),
-            child: action,
-          ),
-      ],
+    if (step.onTap == null) return row;
+    return Semantics(
+      button: true,
+      child: material.Material(
+        type: material.MaterialType.transparency,
+        child: material.InkWell(onTap: step.onTap, child: row),
+      ),
     );
   }
 }
