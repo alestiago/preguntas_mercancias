@@ -94,6 +94,35 @@
       "deviceId": "chrome"
     },
     {
+      "name": "scs_celador",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "apps/scs_celador",
+      "program": "lib/main.dart"
+    },
+    {
+      "name": "scs_celador (Chrome)",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "apps/scs_celador",
+      "program": "lib/main.dart",
+      "deviceId": "chrome"
+    },
+    {
+      "name": "scs_celador (Web Server 5113)",
+      "request": "launch",
+      "type": "dart",
+      "cwd": "apps/scs_celador",
+      "program": "lib/main.dart",
+      "deviceId": "web-server",
+      "toolArgs": [
+        "--web-hostname",
+        "127.0.0.1",
+        "--web-port",
+        "5113"
+      ]
+    },
+    {
       "name": "widgetbook (Chrome)",
       "request": "launch",
       "type": "dart",
