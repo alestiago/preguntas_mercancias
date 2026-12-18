@@ -1,0 +1,32 @@
+name: repasar_client
+description: Connect adapters for the Repasar account, session and web purchase APIs.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.13.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  authentication_repository:
+    path: ../../repositories/authentication_repository
+  connectrpc: ^2.0.0
+  entitlement_repository:
+    path: ../../repositories/entitlement_repository
+  intl: ^0.20.2
+  repasar_api_client:
+    path: ../../../services/api/client/dart
+  session_repository:
+    path: ../../repositories/session_repository
+  uuid: ^4.5.3
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  fixnum: ^1.1.1
+  quiz_entitlements:
+    path: ../../quiz_entitlements
+  shared_preferences: ^2.5.5

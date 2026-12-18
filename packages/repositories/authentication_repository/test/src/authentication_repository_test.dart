@@ -93,6 +93,16 @@ void main() {
     expect(repository.currentUser, _other);
   });
 
+  test('linking upgrades the current guest and preserves their UID', () async {
+    await repository.signInAnonymously();
+    await repository.linkWithGoogle();
+    expect(repository.currentUser, _user);
+    await expectLater(
+      repository.linkWithGoogle(),
+      _failsWith(AuthenticationFailure.reauthenticationRequired),
+    );
+  });
+
   test('sending a link trims the email without signing in', () async {
     await repository.sendSignInLink(email: ' Ana@example.org ');
     expect(client.sentTo, _user.email);
@@ -155,6 +165,59 @@ void main() {
     }
   });
 
+  test(
+    'a different account cannot obtain proof or confirm a deletion',
+    () async {
+      client.identity.value = _user;
+      final deletion = _Deletion();
+      repository = AuthenticationRepository(
+        client: client,
+        accountDeletionClient: deletion,
+      );
+      expect(await repository.getIdTokenFor(_other.id), isNull);
+      await expectLater(
+        repository.deleteAccount(userId: _other.id, confirm: true),
+        _failsWith(AuthenticationFailure.reauthenticationRequired),
+      );
+      await expectLater(
+        repository.deleteAccount(userId: _user.id, confirm: false),
+        _failsWith(AuthenticationFailure.cancelled),
+      );
+      expect(client.tokenReads, 0);
+      expect(deletion.proof, isNull);
+      expect(repository.currentUser, _user);
+    },
+  );
+
+  test(
+    'deletes only after proof and signs out the original identity',
+    () async {
+      client.identity.value = _user;
+      final deletion = _Deletion();
+      repository = AuthenticationRepository(
+        client: client,
+        accountDeletionClient: deletion,
+      );
+      await repository.deleteAccount(userId: _user.id, confirm: true);
+      expect(deletion.proof, 'token-1');
+      expect(repository.currentUser, isNull);
+    },
+  );
+
+  test('a new identity survives a delayed deletion response', () async {
+    client.identity.value = _user;
+    final deletion = _Deletion()
+      ..onDelete = () {
+        client.identity.value = _other;
+      };
+    repository = AuthenticationRepository(
+      client: client,
+      accountDeletionClient: deletion,
+    );
+    await repository.deleteAccount(userId: _user.id, confirm: true);
+    expect(repository.currentUser, _other);
+  });
+
   test('user diagnostics do not include profile data', () {
     expect(_user.toString(), isNot(contains(_user.id)));
     expect(_user.toString(), isNot(contains(_user.email!)));
@@ -199,6 +262,9 @@ final class _Client implements AuthenticationClient {
   }
 
   @override
+  Future<void> linkWithGoogle() async => identity.value = _user;
+
+  @override
   Future<void> sendSignInLink({required String email}) async {
     sentTo = email;
   }
@@ -221,5 +287,19 @@ final class _Client implements AuthenticationClient {
   @override
   Future<void> signOut() async {
     identity.value = null;
+  }
+}
+
+final class _Deletion implements AccountDeletionClient {
+  String? proof;
+  void Function()? onDelete;
+  @override
+  Future<void> deleteAccount({
+    required String token,
+    required bool confirm,
+  }) async {
+    expect(confirm, isTrue);
+    proof = token;
+    onDelete?.call();
   }
 }

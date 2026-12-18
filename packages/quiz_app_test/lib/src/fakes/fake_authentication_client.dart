@@ -33,6 +33,12 @@ final class FakeAuthenticationClient extends Fake
   }
 
   @override
+  Future<void> linkWithGoogle() async {
+    final user = currentUser!;
+    _user.value = User(id: user.id, name: user.name, email: user.email);
+  }
+
+  @override
   Future<void> signOut() async {
     signOutRequests++;
     await beforeSignOut?.call();

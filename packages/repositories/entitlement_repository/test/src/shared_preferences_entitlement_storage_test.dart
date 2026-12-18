@@ -21,6 +21,30 @@ void main() {
       storage = SharedPreferencesEntitlementStorage(keyPrefix: 'app');
     });
 
+    test(
+      'web grants are isolated by user and bank without resetting device uses',
+      () async {
+        SharedPreferencesEntitlementStorage web(String uid, String bank) =>
+            SharedPreferencesEntitlementStorage(
+              keyPrefix: 'app',
+              webAccount: (userId: uid, bankId: bank),
+            );
+        final owner = web('ana', 'bank');
+        await owner.savePurchases([purchase]);
+        final date = DateTime.utc(2026, 1, 1);
+        await owner.recordFeatureUse(Feature.officialExam, date);
+        expect(await web('ana', 'bank').loadPurchases(), [purchase]);
+        for (final other in [
+          storage,
+          web('other', 'bank'),
+          web('ana', 'different'),
+        ]) {
+          expect(await other.loadPurchases(), isEmpty);
+          expect((await other.loadFeatureUses())[Feature.officialExam], [date]);
+        }
+      },
+    );
+
     test('retries opening preferences after a transient failure', () async {
       var calls = 0;
       final retrying = SharedPreferencesEntitlementStorage(

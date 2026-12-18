@@ -10,6 +10,11 @@ AuthenticationException authenticationException(Object error) {
       'popup-closed-by-user' ||
       'cancelled-popup-request' ||
       'web-context-cancelled' => AuthenticationFailure.cancelled,
+      'credential-already-in-use' ||
+      'email-already-in-use' ||
+      'account-exists-with-different-credential' =>
+        AuthenticationFailure.accountAlreadyLinked,
+      'requires-recent-login' => AuthenticationFailure.reauthenticationRequired,
       'invalid-email' => AuthenticationFailure.invalidEmail,
       'invalid-action-code' ||
       'invalid-email-link' => AuthenticationFailure.invalidLink,

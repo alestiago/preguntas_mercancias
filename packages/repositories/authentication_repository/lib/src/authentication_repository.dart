@@ -8,9 +8,13 @@ import 'models/user.dart';
 /// Operations report [AuthenticationException] on failure. Only the client's
 /// identity changes determine who is signed in.
 final class AuthenticationRepository {
-  const AuthenticationRepository({required this._client});
+  const AuthenticationRepository({
+    required this._client,
+    this._accountDeletionClient,
+  });
 
   final AuthenticationClient _client;
+  final AccountDeletionClient? _accountDeletionClient;
 
   /// The last known user. For the initial sign-in decision, await the first
   /// value from [watchUser] so account restoration can finish.
@@ -27,6 +31,23 @@ final class AuthenticationRepository {
   }
 
   Future<void> signInWithGoogle() => _client.signInWithGoogle();
+
+  /// Upgrade a guest in place. A conflict requires a separate, explicit
+  /// transfer flow. Never fall back to signing in as the other account.
+  Future<void> linkWithGoogle() async {
+    final guest = currentUser;
+    if (guest == null || !guest.isAnonymous) {
+      throw const AuthenticationException(
+        AuthenticationFailure.reauthenticationRequired,
+      );
+    }
+    await _client.linkWithGoogle();
+    if (currentUser?.id != guest.id) {
+      throw const AuthenticationException(
+        AuthenticationFailure.reauthenticationRequired,
+      );
+    }
+  }
 
   /// Requests a link without signing the user in.
   Future<void> sendSignInLink({required String email}) async {
@@ -51,6 +72,36 @@ final class AuthenticationRepository {
     if (id == null) return null;
     final token = await _client.getIdToken();
     return currentUser?.id == id ? token : null;
+  }
+
+  /// Use as the token callback for a session tied to one UID. Reject a
+  /// switch both before starting a refresh and while it is in flight.
+  Future<String?> getIdTokenFor(String userId) async {
+    if (currentUser?.id != userId) return null;
+    return getIdToken();
+  }
+
+  /// The API verifies recent authentication and clears the server session.
+  /// Do not sign out a different identity that appeared during the request.
+  Future<void> deleteAccount({
+    required String userId,
+    required bool confirm,
+  }) async {
+    if (!confirm) {
+      throw const AuthenticationException(AuthenticationFailure.cancelled);
+    }
+    final client = _accountDeletionClient;
+    if (client == null) {
+      throw const AuthenticationException(AuthenticationFailure.unavailable);
+    }
+    final token = await getIdTokenFor(userId);
+    if (token == null || token.isEmpty) {
+      throw const AuthenticationException(
+        AuthenticationFailure.reauthenticationRequired,
+      );
+    }
+    await client.deleteAccount(token: token, confirm: confirm);
+    if (currentUser?.id == userId) await signOut();
   }
 
   Future<void> signOut() => _client.signOut();

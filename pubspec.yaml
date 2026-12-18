@@ -19,6 +19,7 @@ workspace:
   - packages/quiz_search
   - packages/repositories/analytics_repository
   - packages/repositories/authentication_repository
+  - packages/repositories/session_repository
   - packages/repositories/entitlement_repository
   - packages/repositories/exam_preset_repository
   - packages/repositories/exam_repository
@@ -28,6 +29,7 @@ workspace:
   - packages/repositories/study_progress_repository
   - packages/clients/posthog_analytics_client
   - packages/clients/firebase_authentication_client
+  - packages/clients/repasar_client
   - packages/clients/in_app_purchase_client
   - packages/questions_bank/transporte_mercancias_questions_bank
   - packages/questions_bank/scs_enfermero_questions_bank

@@ -14,9 +14,9 @@ import 'store_unavailable_exception.dart';
 /// implementation, so the same calls give different answers in each app.
 ///
 /// The store and the purchase provider are the implementation's business:
-/// features never learn which one is behind it. Identity is the store account,
-/// so there is no sign-in. Everything is answered offline, from a local copy
-/// of the purchases and the uses.
+/// features never learn which one is behind it. Native purchases use the store account.
+/// Web purchases belong to a signed-in guest or linked user. Access and uses
+/// can be read offline from the local copy.
 ///
 /// Watch operations emit the current value on subscription, then each change.
 /// The component that creates the repository owns it and must call [close]

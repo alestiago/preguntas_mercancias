@@ -48,9 +48,8 @@ final class Purchase extends Equatable {
   /// A store transaction id distinct from the receipt's order number, if any.
   final String? transactionId;
 
-  /// When it stops giving its [entitlement], or null when it never does: the
-  /// day it was paid plus how long the app's policy says the entitlement
-  /// lasts (`FeaturePolicy.endsAtFor`).
+  /// Verified expiry, falling back to the date calculated by the app's
+  /// policy (`FeaturePolicy.endsAtFor`). Null for a perpetual entitlement.
   final DateTime? endsAt;
 
   /// What tells this payment apart from another of the same product, when

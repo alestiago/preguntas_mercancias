@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:question_bank_repository/question_bank_repository.dart';
 import 'package:analytics_repository/analytics_repository.dart';
 import 'package:authentication_repository/authentication_repository.dart';
+import 'package:session_repository/session_repository.dart';
 import 'package:quiz_database/quiz_database.dart';
 import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_search/quiz_search.dart';
@@ -30,21 +31,29 @@ final class AppDependencies {
     this._closeDatabase,
     this._closeSearchIndexes,
     this.authenticationRepository,
+    this.sessionRepository,
     AnalyticsRepository? analyticsRepository,
     Random? random,
   }) : analyticsRepository = analyticsRepository ?? AnalyticsRepository.none(),
        random = random ?? Random();
 
   /// Opens the repositories and data clients of [configuration]. Events go
-  /// to [analyticsRepository], which the app chose, or nowhere. Premium is
-  /// sold through [storeClient], the store the app chose for this
-  /// platform; without one nothing is for sale.
+  /// to [analyticsRepository], which the app chose, or nowhere. Pass an
+  /// existing [entitlementRepository] or a [storeClient] to build one.
+  /// Supplying a session repository does not open a session.
   factory AppDependencies.open(
     QuizAppConfiguration configuration, {
     AnalyticsRepository? analyticsRepository,
     AuthenticationRepository? authenticationRepository,
+    SessionRepository? sessionRepository,
+    EntitlementRepository? entitlementRepository,
     StoreClient? storeClient,
   }) {
+    if (entitlementRepository != null && storeClient != null) {
+      throw ArgumentError(
+        'Supply either entitlementRepository or storeClient.',
+      );
+    }
     final bankId = configuration.questionBank.id;
     // One database file for the user's data, shared by the stores and
     // repositories that keep it, so their watchers see each other's writes.
@@ -71,17 +80,24 @@ final class AppDependencies {
       settingsRepository: SharedPreferencesSettingsRepository(
         keyPrefix: configuration.storageName,
       ),
-      // Without a store client nothing is for sale, so a user can't go past
-      // the free uses (ADR 0012).
-      entitlementRepository: StoreEntitlementRepository(
-        storage: SharedPreferencesEntitlementStorage(
-          keyPrefix: configuration.storageName,
-        ),
-        client: storeClient,
-        policy: configuration.featurePolicy,
-        // The developer override of Ajustes counts in debug builds only.
-        allowsOverride: kDebugMode,
-      ),
+      entitlementRepository:
+          entitlementRepository ??
+          switch (storeClient) {
+            WebStoreClient() => StoreEntitlementRepository.web(
+              client: storeClient,
+              keyPrefix: configuration.storageName,
+              policy: configuration.featurePolicy,
+              allowsOverride: kDebugMode,
+            ),
+            _ => StoreEntitlementRepository(
+              storage: SharedPreferencesEntitlementStorage(
+                keyPrefix: configuration.storageName,
+              ),
+              client: storeClient,
+              policy: configuration.featurePolicy,
+              allowsOverride: kDebugMode,
+            ),
+          },
       searchRepository: SearchRepository(
         questions: searchIndexes.questions,
         glossary: searchIndexes.glossary,
@@ -90,6 +106,7 @@ final class AppDependencies {
       questionBank: bundledQuestionBank(configuration.questionBank),
       analyticsRepository: analyticsRepository,
       authenticationRepository: authenticationRepository,
+      sessionRepository: sessionRepository,
     );
   }
 
@@ -117,6 +134,10 @@ final class AppDependencies {
   /// have a signed-out user. Disposing the app must never sign the user out.
   final AuthenticationRepository? authenticationRepository;
 
+  /// Optional account-scoped sessions. The owner closes this repository
+  /// without revoking the server session.
+  final SessionRepository? sessionRepository;
+
   /// Counts the screens the user sees with [analyticsRepository]. One for the
   /// app's navigator, made once.
   late final AnalyticsNavigatorObserver analyticsNavigatorObserver =
@@ -143,6 +164,7 @@ final class AppDependencies {
       _closeUserData(),
       Future<void>.sync(settingsRepository.close),
       entitlementRepository.close(),
+      ?sessionRepository?.close(),
       _closeSearches(),
       questionBank.close(),
     ]);

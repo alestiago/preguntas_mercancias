@@ -1,6 +1,10 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:authentication_repository/authentication_repository.dart';
+import 'package:session_repository/session_repository.dart';
+import 'package:entitlement_repository/entitlement_repository.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -68,6 +72,85 @@ void main() {
       expect(provided.currentUser, user);
     },
   );
+
+  SessionRepository createSessions() => SessionRepository(
+    userId: 'learner',
+    client: _UnusedSessionClient(),
+    device: (name: 'Phone', kind: DeviceKind.phone, platform: 'Android'),
+    loadDeviceKey: () => fail('Injection must leave the device key alone'),
+    getIdTokenFor: (_) => fail('Injection must not ask for a token'),
+  );
+
+  testWidgets('provides the injected session repository without signing in', (
+    tester,
+  ) async {
+    final sessions = createSessions();
+    final dependencies = testAppDependencies(sessionRepository: sessions);
+    await tester.pumpWidget(
+      QuizApp(
+        configuration: QuizAppFixtures.configuration,
+        dependencies: dependencies,
+      ),
+    );
+    await tester.pumpAndSettle();
+    final context = tester.element(find.byType(Navigator).first);
+    expect(context.read<SessionRepository>(), same(sessions));
+    expect(
+      context.read<EntitlementRepository>(),
+      same(dependencies.entitlementRepository),
+    );
+    await tester.pumpWidget(const SizedBox.shrink());
+    unawaited(sessions.close());
+    await tester.pump();
+  });
+
+  test('open keeps injected repositories and closes them once', () async {
+    // Drift asks for platform directories even when no queries run.
+    final directory = await Directory.systemTemp.createTemp('dependencies-');
+    const paths = MethodChannel('plugins.flutter.io/path_provider');
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(paths, (_) async => directory.path);
+    addTearDown(() async {
+      messenger.setMockMethodCallHandler(paths, null);
+      await directory.delete(recursive: true);
+    });
+    final sessions = createSessions();
+    final entitlements = FakeEntitlementRepository();
+    final dependencies = AppDependencies.open(
+      QuizAppFixtures.configuration,
+      sessionRepository: sessions,
+      entitlementRepository: entitlements,
+    );
+    expect(dependencies.sessionRepository, same(sessions));
+    expect(dependencies.entitlementRepository, same(entitlements));
+    final closing = dependencies.close();
+    expect(dependencies.close(), same(closing));
+    await closing;
+    await expectLater(
+      sessions.current(),
+      throwsA(
+        isA<SessionException>().having(
+          (error) => error.failure,
+          'failure',
+          SessionFailure.closed,
+        ),
+      ),
+    );
+    expect(entitlements.closeCallCount, 1);
+  });
+
+  test('open rejects competing sources of entitlements', () {
+    final entitlements = FakeEntitlementRepository.closedAfterTest();
+    expect(
+      () => AppDependencies.open(
+        QuizAppFixtures.configuration,
+        entitlementRepository: entitlements,
+        storeClient: _UnusedStoreClient(),
+      ),
+      throwsArgumentError,
+    );
+  });
 
   test('closes every owned dependency exactly once', () async {
     final progressStore = FakeExamRepository();
@@ -163,6 +246,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(
+      tester.element(find.byType(Navigator).first).read<SessionRepository?>(),
+      isNull,
+    );
     expect(
       tester
           .element(find.byType(Navigator).first)
@@ -275,6 +362,10 @@ void main() {
     expect(settingsRepository.closeCallCount, 1);
   });
 }
+
+final class _UnusedStoreClient extends Fake implements StoreClient {}
+
+final class _UnusedSessionClient extends Fake implements SessionClient {}
 
 final class _FailingQuestionProgressStore extends FakeExamRepository {
   @override

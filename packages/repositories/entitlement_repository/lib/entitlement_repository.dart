@@ -4,6 +4,7 @@
 library;
 
 export 'src/client/store_client.dart';
+export 'src/client/web_store_client.dart';
 export 'src/client/store_client_exception.dart';
 export 'src/client/store_failure.dart';
 export 'src/client/store_product.dart';

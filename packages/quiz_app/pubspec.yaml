@@ -46,6 +46,8 @@ dependencies:
     path: ../repositories/search_repository
   quiz_entitlements:
     path: ../quiz_entitlements
+  session_repository:
+    path: ../repositories/session_repository
   settings_repository:
     path: ../repositories/settings_repository
   study_progress_repository:

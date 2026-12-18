@@ -26,6 +26,7 @@ final class PurchasedStoreTransaction extends StoreTransaction {
   const PurchasedStoreTransaction({
     required this.productId,
     this.purchasedAt,
+    this.expiresAt,
     this.orderId,
     this.transactionId,
     super.needsFinishing,
@@ -37,6 +38,9 @@ final class PurchasedStoreTransaction extends StoreTransaction {
 
   /// When it was paid, when the store says.
   final DateTime? purchasedAt;
+
+  /// Authoritative end of a verified grant when the store provides one.
+  final DateTime? expiresAt;
 
   /// The order number the user can quote to the store, when available.
   final String? orderId;
@@ -52,6 +56,7 @@ final class PurchasedStoreTransaction extends StoreTransaction {
   List<Object?> get props => [
     ...super.props,
     purchasedAt,
+    expiresAt,
     orderId,
     transactionId,
   ];

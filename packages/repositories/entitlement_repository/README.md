@@ -15,8 +15,22 @@ and the Play Store), and `EntitlementStorage`, the local copy
 app's policy. Mercancías selects its client in `createPmStoreClient`.
 Debug builds use `DemoStoreClient` from `package:quiz_app/development.dart`.
 Release builds select StoreKit on iOS. Android still needs the Play key, and
-web has no real store yet. SCS has no store. Widgetbook and tests use
+the app shell still needs to select the web adapter. SCS has no store. Widgetbook and tests use
 `FakeEntitlementRepository` from `quiz_app_test`.
+
+## Web accounts
+
+Construct `StoreEntitlementRepository.web` with a [Repasar web store](../../clients/repasar_client/)
+after session admission. Close and recreate it on account changes. The web
+purchase key includes the bank and UID. Existing native keys, free uses and
+developer overrides are unchanged. Only a verified grant from a sync unlocks
+Premium, with the original server expiry.
+
+Use `startRecovery` followed by `confirmRecovery` for guest receipts. For a
+transfer, pass the source proof and explicit consent to `transferPurchase` on
+the destination repository. A successful ownership change triggers a sync.
+If it returns `refreshPending`, retry `restore()` without submitting a second
+ownership change. `requiresReview` preserves both accounts' grants.
 
 ## Internals
 
@@ -97,7 +111,7 @@ final repository = StoreEntitlementRepository(
   and completes the purchase when the store has it.
 - **An unverified purchase** is never delivered nor finished: the Play Store
   refunds it after three days.
-- **Without a client** (the web, until C03) nothing is for sale: `offerFor`
+- **Without a client** nothing is for sale: `offerFor`
   returns null and `restore` returns the local copy.
 - **Uses.** `use` counts a use at once and saves it after; one that can't be
   saved still counts until the app closes. A copy that can't be read counts

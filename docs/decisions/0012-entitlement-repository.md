@@ -93,8 +93,11 @@ a lifetime, then unlimited with Premium; the SCS app keeps everything free.
     `FeaturePolicy.endsAtFor` calculates the date for the sheet and
     the repository. The repository gives each purchase an end (`Purchase.endsAt`:
     the day it was paid plus that time, saved with it) and stops counting it
-    once it has passed; the stores don't say when a purchase ends, as no
-    server asks them. The product is a non-renewing subscription on the App
+    once it has passed. For a web purchase the verified server grant supplies
+    the exact expiry. Reconciliation preserves this deadline across recovery.
+    The web cache is scoped to the app, bank and account. Free uses remain
+    device-scoped. Opening Checkout leaves the purchase pending until a
+    server sync confirms the grant. The product is a non-renewing subscription on the App
     Store and a prepaid plan on Google Play, neither of which renews.
     Ajustes says how long is left («Te quedan 365 días de Premium», «Hasta
     el 14 dic 2027.»), or when it ended (`PremiumStatusCubit`). It reads the

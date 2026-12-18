@@ -73,16 +73,39 @@ final class FirebaseAuthenticationClient implements AuthenticationClient {
       await _auth.signInWithPopup(firebase.GoogleAuthProvider());
       return;
     }
+    await _auth.signInWithCredential(await _googleCredential());
+  });
+
+  @override
+  Future<void> linkWithGoogle() => withAuthenticationErrors(() async {
+    final guest = _auth.currentUser;
+    if (guest == null || !guest.isAnonymous) {
+      throw const AuthenticationException(
+        AuthenticationFailure.reauthenticationRequired,
+      );
+    }
+    if (_isWeb) {
+      await guest.linkWithPopup(firebase.GoogleAuthProvider());
+    } else {
+      final credential = await _googleCredential();
+      if (_auth.currentUser?.uid != guest.uid) {
+        throw const AuthenticationException(
+          AuthenticationFailure.reauthenticationRequired,
+        );
+      }
+      await guest.linkWithCredential(credential);
+    }
+  });
+
+  Future<firebase.OAuthCredential> _googleCredential() async {
     final google = _googleSignIn ?? await _nativeGoogle;
     final account = await google.authenticate();
     final token = account.authentication.idToken;
     if (token == null || token.isEmpty) {
       throw const AuthenticationException(AuthenticationFailure.unavailable);
     }
-    await _auth.signInWithCredential(
-      firebase.GoogleAuthProvider.credential(idToken: token),
-    );
-  });
+    return firebase.GoogleAuthProvider.credential(idToken: token);
+  }
 
   @override
   Future<void> sendSignInLink({required String email}) =>

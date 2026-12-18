@@ -107,6 +107,7 @@ final class PurchaseReconciler {
           transaction.transactionId ??
           (samePayment ? previous.transactionId : null),
       endsAt:
+          transaction.expiresAt ??
           (undatedReplay ? previous.endsAt : null) ??
           policy.endsAtFor(entitlement, purchasedAt ?? now),
     );

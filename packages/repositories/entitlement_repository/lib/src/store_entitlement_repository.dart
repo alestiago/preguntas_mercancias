@@ -6,6 +6,7 @@ import 'package:quiz_entitlements/quiz_entitlements.dart';
 
 import 'client/store_client.dart';
 import 'client/store_client_exception.dart';
+import 'client/web_store_client.dart';
 import 'entitlement_repository.dart';
 import 'models/purchase.dart';
 import 'models/purchase_offer.dart';
@@ -15,6 +16,7 @@ import 'purchases/purchase_end_timer.dart';
 import 'purchases/purchase_reconciler.dart';
 import 'storage/entitlement_storage.dart';
 import 'storage/local_value.dart';
+import 'storage/shared_preferences_entitlement_storage.dart';
 import 'store_unavailable_exception.dart';
 
 /// [EntitlementRepository] over the device's store ([StoreClient]) and a
@@ -22,9 +24,8 @@ import 'store_unavailable_exception.dart';
 ///
 /// The access counts the purchases that haven't ended, or in a debug build
 /// ([allowsOverride]) the developer override when one is set, and the uses
-/// saved in the local copy. A purchase ends after the time [policy] gives its
-/// entitlement (`FeaturePolicy.durations`), counted from the day it was paid:
-/// the stores don't say, as nothing here asks a server.
+/// saved in the local copy. The verified expiry takes precedence over the
+/// fallback duration in [policy].
 ///
 /// An entitlement's store product has the entitlement's id as its product ID:
 /// [Entitlement.premium] is the product "premium" on every store.
@@ -32,9 +33,9 @@ import 'store_unavailable_exception.dart';
 /// On creation it reads the local copy, listens to the store's transactions,
 /// and syncs with the store: the store's answer replaces the purchases of
 /// that store in the local copy, so a refunded purchase goes away. Purchases
-/// from other stores (the web, later) stay. A failed sync changes nothing.
+/// from other stores stay. A failed sync changes nothing.
 ///
-/// Without a client (a platform with no store, such as the web) nothing is
+/// Without a client nothing is
 /// for sale: [offerFor] returns null, and [restore] returns what the local
 /// copy has.
 final class StoreEntitlementRepository implements EntitlementRepository {
@@ -77,6 +78,22 @@ final class StoreEntitlementRepository implements EntitlementRepository {
       );
     }
   }
+
+  /// Use a fresh instance per web identity. Free usage stays device-scoped.
+  factory StoreEntitlementRepository.web({
+    required WebStoreClient client,
+    required String keyPrefix,
+    required FeaturePolicy policy,
+    bool allowsOverride = false,
+  }) => StoreEntitlementRepository(
+    storage: SharedPreferencesEntitlementStorage(
+      keyPrefix: keyPrefix,
+      webAccount: (userId: client.userId, bankId: client.bankId),
+    ),
+    client: client,
+    policy: policy,
+    allowsOverride: allowsOverride,
+  );
 
   final EntitlementStorage _storage;
   final StoreClient? _client;
@@ -176,6 +193,67 @@ final class StoreEntitlementRepository implements EntitlementRepository {
         ? await _purchases.read()
         : await _askStore(coordinator.sync);
     return entitlementsOf(purchases, _now());
+  }
+
+  WebStoreClient get _web {
+    final client = _client;
+    if (client is WebStoreClient) return client;
+    throw const OwnershipException(OwnershipFailure.unavailable);
+  }
+
+  /// Request IDs are opaque and reveal nothing about receipt eligibility.
+  Future<String> startRecovery(String email) async {
+    if (email.trim().isEmpty) {
+      throw const OwnershipException(OwnershipFailure.invalid);
+    }
+    return _web.startRecovery(email.trim());
+  }
+
+  Future<OwnershipOutcome> confirmRecovery({
+    required String requestId,
+    required String code,
+    required bool confirm,
+  }) async {
+    if (!confirm) throw const OwnershipException(OwnershipFailure.cancelled);
+    if (requestId.isEmpty || !RegExp(r'^[0-9]{8}$').hasMatch(code)) {
+      throw const OwnershipException(OwnershipFailure.invalid);
+    }
+    return _refreshOwnership(
+      await _web.confirmRecovery(
+        requestId: requestId,
+        code: code,
+        confirm: confirm,
+      ),
+    );
+  }
+
+  Future<OwnershipOutcome> transferPurchase({
+    required String purchaseId,
+    required String sourceToken,
+    required bool consent,
+  }) async {
+    if (!consent) throw const OwnershipException(OwnershipFailure.cancelled);
+    if (purchaseId.isEmpty || sourceToken.isEmpty) {
+      throw const OwnershipException(OwnershipFailure.invalid);
+    }
+    return _refreshOwnership(
+      await _web.transferPurchase(
+        purchaseId: purchaseId,
+        sourceToken: sourceToken,
+        consent: consent,
+      ),
+    );
+  }
+
+  Future<OwnershipOutcome> _refreshOwnership(bool requiresReview) async {
+    if (requiresReview) return OwnershipOutcome.requiresReview;
+    try {
+      await restore();
+      return OwnershipOutcome.applied;
+    } on StoreUnavailableException {
+      // The ownership change already succeeded. Retry only the read.
+      return OwnershipOutcome.refreshPending;
+    }
   }
 
   @override

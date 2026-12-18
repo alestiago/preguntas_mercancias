@@ -21,7 +21,10 @@ final class SharedPreferencesEntitlementStorage implements EntitlementStorage {
   SharedPreferencesEntitlementStorage({
     required String keyPrefix,
     LoadSharedPreferences? loadPreferences,
-  }) : _purchasesKey = '$keyPrefix.purchases',
+    ({String userId, String bankId})? webAccount,
+  }) : _purchasesKey = webAccount == null
+           ? '$keyPrefix.purchases'
+           : '$keyPrefix.purchases.web.${base64Url.encode(utf8.encode(jsonEncode([webAccount.bankId, webAccount.userId])))}',
        _featureUsesKey = '$keyPrefix.feature_uses',
        // The key SettingsRepository used before the override moved here, so a
        // developer's choice survives.

@@ -15,6 +15,9 @@ abstract interface class AuthenticationClient {
 
   Future<void> signInWithGoogle();
 
+  /// Attach Google to the current guest without switching accounts.
+  Future<void> linkWithGoogle();
+
   Future<void> sendSignInLink({required String email});
 
   Future<void> signInWithEmailLink({
@@ -27,4 +30,10 @@ abstract interface class AuthenticationClient {
   Future<String?> getIdToken();
 
   Future<void> signOut();
+}
+
+/// Deletes an account through the API, including its sessions and associated
+/// records. A provider-only deletion would skip this cleanup.
+abstract interface class AccountDeletionClient {
+  Future<void> deleteAccount({required String token, required bool confirm});
 }

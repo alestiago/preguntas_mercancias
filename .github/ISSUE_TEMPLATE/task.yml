@@ -37,12 +37,14 @@ body:
         - label: packages/questions_bank/scs_celador_questions_bank
         - label: packages/clients/posthog_analytics_client
         - label: packages/clients/firebase_authentication_client
+        - label: packages/clients/repasar_client
         - label: packages/clients/in_app_purchase_client
         - label: packages/quiz_entitlements
         - label: packages/quiz_database
         - label: packages/quiz_search
         - label: packages/repositories/analytics_repository
         - label: packages/repositories/authentication_repository
+        - label: packages/repositories/session_repository
         - label: packages/repositories/exam_preset_repository
         - label: packages/repositories/exam_repository
         - label: packages/repositories/entitlement_repository

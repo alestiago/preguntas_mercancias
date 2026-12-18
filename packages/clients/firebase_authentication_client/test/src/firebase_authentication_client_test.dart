@@ -201,6 +201,31 @@ void main() {
     },
   );
 
+  test(
+    'web and native linking target the guest without signing in again',
+    () async {
+      final guest = _User(isAnonymous: true);
+      auth.currentUser = guest;
+      await client.linkWithGoogle();
+      expect(guest.linkedPopup, isA<firebase.GoogleAuthProvider>());
+      await start(web: false).linkWithGoogle();
+      expect(guest.linkedCredential, isA<firebase.OAuthCredential>());
+      expect(auth.credential, isNull);
+      expect(auth.popup, isNull);
+    },
+  );
+
+  test('a Google conflict leaves the paid guest signed in', () async {
+    final guest = _User(isAnonymous: true)..conflict = true;
+    auth.currentUser = guest;
+    await expectLater(
+      client.linkWithGoogle(),
+      _failsWith(AuthenticationFailure.accountAlreadyLinked),
+    );
+    expect(auth.currentUser, same(guest));
+    expect(auth.popup, isNull);
+  });
+
   test('Google cancellation stops before the Firebase exchange', () async {
     google.cancelled = true;
     await expectLater(
@@ -365,6 +390,29 @@ final class _User extends Fake implements firebase.User {
   String get photoURL => 'photo';
   @override
   List<firebase.UserInfo> get providerData => [_Provider()];
+
+  bool conflict = false;
+  firebase.AuthProvider? linkedPopup;
+  firebase.AuthCredential? linkedCredential;
+
+  @override
+  Future<firebase.UserCredential> linkWithPopup(
+    firebase.AuthProvider provider,
+  ) async {
+    if (conflict) {
+      throw firebase.FirebaseAuthException(code: 'credential-already-in-use');
+    }
+    linkedPopup = provider;
+    return _Credential();
+  }
+
+  @override
+  Future<firebase.UserCredential> linkWithCredential(
+    firebase.AuthCredential credential,
+  ) async {
+    linkedCredential = credential;
+    return _Credential();
+  }
 
   int _reads = 0;
   @override

@@ -40,6 +40,8 @@ dependencies:
     path: ../quiz_search
   search_repository:
     path: ../repositories/search_repository
+  session_repository:
+    path: ../repositories/session_repository
   settings_repository:
     path: ../repositories/settings_repository
   study_progress_repository:

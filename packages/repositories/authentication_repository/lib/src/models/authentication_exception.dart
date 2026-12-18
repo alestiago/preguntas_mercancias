@@ -5,6 +5,8 @@ enum AuthenticationFailure {
   invalidLink,
   expiredLink,
   tooManyRequests,
+  reauthenticationRequired,
+  accountAlreadyLinked,
   unavailable,
   unknown,
 }
