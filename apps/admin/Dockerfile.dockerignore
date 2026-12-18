@@ -1,0 +1,16 @@
+**
+!pnpm-workspace.yaml
+!apps/admin/package.json
+!apps/admin/pnpm-lock.yaml
+!apps/admin/next.config.mjs
+!apps/admin/tsconfig.json
+!apps/admin/src/**
+!packages/ui_kit/assets/fonts/inter/**
+!packages/ts/tsconfig.json
+!packages/ts/*/src/**
+!packages/ts/*/package.json
+!packages/ts/*/pnpm-lock.yaml
+!packages/ts/*/tsconfig.json
+**/.env*
+**/node_modules
+**/.next

@@ -3,16 +3,21 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev --hostname 127.0.0.1",
+    "dev": "REPASAR_ADMIN_MODE=fake next dev --hostname 127.0.0.1",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
     "check": "next typegen && tsc --noEmit",
-    "test": "node --experimental-strip-types --test test/*.test.ts"
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "dev:emulator": "REPASAR_ADMIN_MODE=fake FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 FIRESTORE_EMULATOR_HOST=127.0.0.1:8180 REPASAR_ADMIN_DATA=emulator next dev --hostname 127.0.0.1",
+    "seed:emulator": "FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 FIRESTORE_EMULATOR_HOST=127.0.0.1:8180 node scripts/seed.ts"
   },
   "dependencies": {
     "@mantine/core": "9.6.0",
     "@mantine/hooks": "9.6.0",
+    "@repasar/firebase-client": "workspace:*",
+    "@repasar/user_repositories": "workspace:*",
     "@tabler/icons-react": "3.36.1",
+    "google-auth-library": "10.6.2",
     "next": "16.4.5",
     "react": "19.2.4",
     "react-dom": "19.2.4"

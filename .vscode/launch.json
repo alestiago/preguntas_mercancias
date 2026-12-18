@@ -129,6 +129,37 @@
       "cwd": "widgetbook",
       "program": "src/main.dart",
       "deviceId": "chrome"
+    },
+    {
+      "name": "Admin (Fake)",
+      "request": "launch",
+      "type": "node",
+      "cwd": "${workspaceFolder}/apps/admin",
+      "program": "${workspaceFolder}/apps/admin/node_modules/next/dist/bin/next",
+      "args": ["dev", "--hostname", "127.0.0.1", "--port", "3217"],
+      "env": {
+        "REPASAR_ADMIN_MODE": "fake",
+        "REPASAR_ADMIN_DATA": "fixtures"
+      },
+      "serverReadyAction": {
+        "pattern": "Ready in",
+        "uriFormat": "http://127.0.0.1:3217",
+        "action": "openExternally"
+      }
+    },
+    {
+      "name": "Admin (Real)",
+      "request": "launch",
+      "type": "chrome",
+      "url": "${input:adminCloudRunUrl}",
+      "webRoot": "${workspaceFolder}/apps/admin"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "adminCloudRunUrl",
+      "type": "promptString",
+      "description": "URL HTTPS del panel de Cloud Run protegido por IAP"
     }
   ]
 }

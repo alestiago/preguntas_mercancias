@@ -3,8 +3,6 @@ import type { Account, Device } from "./model";
 const minute = 60_000;
 const day = 1440 * minute;
 
-// TODO(firebase): Replace these fixtures with paginated Firebase Auth lookups
-// and per-account Firestore device history. Keep Admin SDK access on the server.
 export function fakeDirectory(now: number): Account[] {
   const hardware = {
     mac: ["MacBook Pro", "laptop", "Chrome · macOS"],

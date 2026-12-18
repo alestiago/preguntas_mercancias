@@ -1,0 +1,10 @@
+packages:
+  - apps/admin
+  - services/api
+  - packages/ts/*
+sharedWorkspaceLockfile: false
+allowBuilds:
+  '@bufbuild/buf': false
+  esbuild: false
+  sharp: false
+  unrs-resolver: false

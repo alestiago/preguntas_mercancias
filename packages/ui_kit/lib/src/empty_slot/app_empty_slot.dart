@@ -9,15 +9,15 @@ import '../theme/ui_kit_tokens.dart';
 class AppEmptySlot extends StatelessWidget {
   const AppEmptySlot({
     super.key,
-    required this.icon,
     required this.title,
+    this.icon,
     this.subtitle,
     this.onTap,
     this.style,
   });
 
-  final Widget icon;
   final Widget title;
+  final Widget? icon;
   final Widget? subtitle;
   final VoidCallback? onTap;
   final AppEmptySlotStyle? style;
@@ -37,10 +37,12 @@ class AppEmptySlot extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppLayout.cardRadius),
         clipBehavior: Clip.antiAlias,
         child: AppListRow(
-          leading: IconTheme.merge(
-            data: IconThemeData(size: 22, color: color),
-            child: icon,
-          ),
+          leading: icon == null
+              ? null
+              : IconTheme.merge(
+                  data: IconThemeData(size: 22, color: color),
+                  child: icon!,
+                ),
           title: title,
           subtitle: subtitle,
           onTap: onTap,

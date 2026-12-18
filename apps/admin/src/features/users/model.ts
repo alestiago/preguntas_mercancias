@@ -1,12 +1,7 @@
-export type Device = {
-  key: string;
-  name: string;
-  kind: "laptop" | "phone" | "tablet" | "desktop";
-  platform: string;
-  firstSeen: number;
-  lastActive: number;
-  session: "active" | "closed" | "revoked" | "expired";
-};
+import type { SessionDevice } from "@repasar/user_repositories/model";
+export { sessionLimit } from "@repasar/user_repositories/model";
+
+export type Device = SessionDevice;
 
 export type Account = {
   uid: string;
@@ -23,7 +18,6 @@ export const sessionLabels = {
   revoked: "Revocada",
   expired: "Caducada",
 };
-export const sessionLimit = 2;
 
 export function recentlyActive(device: Device, now: number) {
   return device.session === "active" && now - device.lastActive < 10 * 60_000;

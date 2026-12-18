@@ -17,7 +17,6 @@ final appEmptySlotComponent = WidgetbookComponent(
             spacing: 16,
             children: [
               const AppEmptySlot(
-                icon: Icon(Icons.add),
                 title: Text('Hueco libre'),
                 subtitle: Text('Entra con tu cuenta en otro dispositivo.'),
               ),

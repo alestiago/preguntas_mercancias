@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  Button,
   Group,
   Pagination,
   Stack,
@@ -25,8 +26,12 @@ export function UsersDirectory({
   accounts,
   now,
   openAccount,
+  onLookup,
+  pending,
 }: {
   accounts: Account[];
+  onLookup?: (query: string) => void;
+  pending: boolean;
   now: number;
   openAccount: (user: Account) => void;
 }) {
@@ -51,6 +56,15 @@ export function UsersDirectory({
             }}
             placeholder="Buscar por nombre, correo o UID"
           />
+          {onLookup && search.trim() && (
+            <Button
+              variant="light"
+              loading={pending}
+              onClick={() => onLookup(search)}
+            >
+              Buscar correo o UID exacto
+            </Button>
+          )}
         </div>
         {visible.length ? (
           <Table highlightOnHover className="people" verticalSpacing="md">

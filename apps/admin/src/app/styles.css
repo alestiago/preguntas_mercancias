@@ -528,3 +528,9 @@ th button {
     font-size: 11px;
   }
 }
+
+@media (max-width: 425px) {
+  .sourceLabel {
+    display: none;
+  }
+}

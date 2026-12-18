@@ -5,6 +5,18 @@ import 'package:ui_kit/ui_kit.dart';
 import '../../helpers/pump_ui_kit.dart';
 
 void main() {
+  testWidgets('a slot without an icon reserves no leading space', (
+    tester,
+  ) async {
+    await tester.pumpUiKit(
+      const AppEmptySlot(title: Text('Libre'), subtitle: Text('Disponible')),
+    );
+    final start =
+        tester.getTopLeft(find.byType(AppEmptySlot)).dx + AppSpacing.space12;
+    expect(tester.getTopLeft(find.text('Libre')).dx, start);
+    expect(tester.getTopLeft(find.text('Disponible')).dx, start);
+  });
+
   testWidgets('an informational slot has no tap target or chevron', (
     tester,
   ) async {

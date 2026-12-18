@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   Anchor,
   AppShell,
   Avatar,
+  Button,
+  Menu,
   Breadcrumbs,
   Burger,
   Group,
@@ -22,12 +24,16 @@ import {
   IconClock,
   IconDevices,
   IconFlask,
+  IconShieldCheck,
   IconUser,
   IconUsers,
 } from "@tabler/icons-react";
 import { UserAvatar } from "./controls";
 import { AccountDetails, DeviceDirectory } from "./Devices";
 import { UsersDirectory } from "./UsersDirectory";
+import { nextAccounts, findAccount } from "./actions";
+import type { Directory } from "./directory";
+import type { Staff } from "../../lib/server/staff";
 import { type Account } from "./model";
 
 function navigate(query: string) {
@@ -41,12 +47,49 @@ function openAccount(user: Account) {
 }
 
 export function Admin({
-  accounts,
+  directory,
   initialTime,
+  email,
+  source,
 }: {
-  accounts: Account[];
+  directory: Directory;
   initialTime: number;
+  email: string;
+  source: Staff["source"];
 }) {
+  const [{ accounts, next }, setDirectory] = useState(directory);
+  const [pending, startTransition] = useTransition();
+  const [message, setMessage] = useState("");
+
+  function append(page: Directory) {
+    setDirectory((previous) => {
+      const known = new Set(previous.accounts.map((account) => account.uid));
+      return {
+        accounts: [
+          ...previous.accounts,
+          ...page.accounts.filter((account) => !known.has(account.uid)),
+        ],
+        next: page.next,
+      };
+    });
+  }
+
+  function lookup(query: string) {
+    setMessage("");
+    startTransition(async () => {
+      try {
+        const account = await findAccount(query);
+        if (!account) return setMessage("No se encontró la cuenta.");
+        append({ accounts: [account], next });
+        openAccount(account);
+      } catch {
+        setMessage(
+          "No se pudo consultar la cuenta. Comprueba el correo o UID y vuelve a intentarlo.",
+        );
+      }
+    });
+  }
+
   const [now, setNow] = useState(initialTime);
   const [opened, { toggle, close }] = useDisclosure();
   const params = useSearchParams();
@@ -91,24 +134,57 @@ export function Admin({
               Repasar
             </div>
           </Group>
-          <Group gap="lg" wrap="nowrap">
+          <Group gap="xs" wrap="nowrap">
             <span className="clock">
               <IconClock size={16} />
               {new Date(now).toISOString().slice(11, 16)} UTC
             </span>
-            <span className="demo">
-              <IconFlask size={16} />
-              Datos de prueba
-            </span>
-            <Avatar
-              visibleFrom="sm"
-              size={34}
-              radius="xl"
-              color="indigo"
-              aria-label="Administrador de prueba"
-            >
-              AD
-            </Avatar>
+            {source !== "firebase" && (
+              <span
+                className="demo"
+                title={
+                  source === "emulator"
+                    ? "Emuladores locales"
+                    : "Datos de prueba"
+                }
+              >
+                <IconFlask size={16} />
+                <span className="sourceLabel">
+                  {source === "emulator"
+                    ? "Emuladores locales"
+                    : "Datos de prueba"}
+                </span>
+              </span>
+            )}
+            <Menu position="bottom-end">
+              <Menu.Target>
+                <Button
+                  aria-label={"Cuenta del personal · " + email}
+                  variant="subtle"
+                  color="gray"
+                  px={4}
+                  h={40}
+                >
+                  <Group gap="xs" wrap="nowrap">
+                    <Text visibleFrom="sm" size="sm" truncate maw={240}>
+                      {email}
+                    </Text>
+                    <Avatar size={32} radius="xl" color="indigo">
+                      {email[0].toUpperCase()}
+                    </Avatar>
+                  </Group>
+                </Button>
+              </Menu.Target>
+              <Menu.Dropdown>
+                <Menu.Label>
+                  {source === "firebase" ? "Google IAP" : "Cuenta local"}
+                </Menu.Label>
+                <Group px="sm" pb="xs" gap="xs">
+                  <IconShieldCheck size={16} />
+                  <Text size="sm">{email}</Text>
+                </Group>
+              </Menu.Dropdown>
+            </Menu>
           </Group>
         </Group>
       </AppShell.Header>
@@ -165,11 +241,41 @@ export function Admin({
           {/* Keep the current search and page when staff return from a profile. */}
           <div hidden={!!user || devices}>
             <UsersDirectory
+              onLookup={source !== "fixtures" ? lookup : undefined}
+              pending={pending}
               accounts={accounts}
               now={now}
               openAccount={openAccount}
             />
           </div>
+          {!user && message && (
+            <Text role="status" mt="sm">
+              {message}
+            </Text>
+          )}
+          {!user && next && (
+            <Group mt="md" justify="center">
+              <Text size="sm" c="dimmed">
+                Mostrando datos de {accounts.length} usuarios cargados
+              </Text>
+              <Button
+                variant="light"
+                loading={pending}
+                onClick={() =>
+                  startTransition(async () => {
+                    setMessage("");
+                    try {
+                      append(await nextAccounts(next));
+                    } catch {
+                      setMessage("No se pudieron cargar más usuarios.");
+                    }
+                  })
+                }
+              >
+                Cargar más usuarios
+              </Button>
+            </Group>
+          )}
         </div>
       </AppShell.Main>
     </AppShell>

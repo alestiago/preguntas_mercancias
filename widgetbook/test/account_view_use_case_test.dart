@@ -49,6 +49,14 @@ void main() {
     expect(tester.widget<AppSlotMeter>(meter).filled, 1);
     expect(find.byType(AppEmptySlot), findsOneWidget);
     expect(find.text('1 de 2'), findsOneWidget);
+    expect(find.text('Hueco libre'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(AppEmptySlot),
+        matching: find.byType(Icon),
+      ),
+      findsNothing,
+    );
     expect(find.textContaining('Para entrar en otro'), findsNothing);
     expect(find.text('Chrome · Mac'), findsNothing);
     expect(find.text('Cerrar sesión en los demás'), findsNothing);

@@ -356,7 +356,6 @@ class _DevicePanel extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
               child: AppEmptySlot(
-                icon: const Icon(Icons.devices_outlined),
                 title: Text(l10n.accountEmptySlot),
                 subtitle: Text(l10n.accountEmptySlotHint),
               ),
