@@ -15,7 +15,7 @@ Cada tabla tiene una clave primaria `id`. Los campos `*_id` internos son claves 
 | Tabla | Campos principales | Regla |
 | --- | --- | --- |
 | `users` | `firebase_uid`, `method` | UID único. Invitado, Google o correo. |
-| `sessions` | `user_id`, `device_key`, `label`, `opened_at`, `last_seen_at`, `revoked_at?` | Una sesión activa por dispositivo y máximo **dos dispositivos por cuenta**. |
+| `sessions` | `user_id`, `device_key`, `label`, `opened_at`, `last_seen_at`, `revoked_at?` | Una sesión activa por dispositivo y máximo **dos dispositivos por cuenta en cada producto** ([ADR 0014](../docs/decisions/0014-one-backend-many-products.md)). |
 | `orders` | `user_id?`, `product`, `amount_minor`, `currency`, `checkout_ref`, `status` | El servidor fija el precio. Una referencia por pedido web. |
 | `purchases` | `user_id?`, `order_id?`, `provider`, `payment_ref`, `product`, `paid_at`, `expires_at`, `refunded_at?` | Par proveedor y pago único. Una compra solo puede pertenecer a un usuario a la vez. |
 | `recovery_codes` | `purchase_id`, `code_hash`, `expires_at`, `attempts`, `used_at?` | Código temporal de un solo uso para recuperar una compra web. |

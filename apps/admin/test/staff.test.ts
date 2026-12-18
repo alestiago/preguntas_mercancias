@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { generateKeyPairSync, sign } from "node:crypto";
+import { dataSource } from "../src/lib/server/environment.ts";
 import { authenticateStaff } from "../src/lib/server/staff.ts";
 
 const env = {
@@ -42,11 +43,11 @@ function token(changes: Record<string, unknown> = {}) {
 
 test("only an explicit local development session can use fake staff", async () => {
   const fake = { NODE_ENV: "development", REPASAR_ADMIN_MODE: "fake" } as const;
-  assert.equal((await authenticateStaff(fake, null))?.source, "fixtures");
+  assert.equal((await authenticateStaff(fake, null))?.provider, "local");
   assert.equal(
     (await authenticateStaff({ ...fake, REPASAR_ADMIN_DATA: "emulator" }, null))
-      ?.source,
-    "emulator",
+      ?.provider,
+    "local",
   );
   for (const settings of [
     { ...fake, K_SERVICE: "admin" },
@@ -61,7 +62,7 @@ test("accepts the signed IAP identity only for the configured Cloud Run audience
   assert.deepEqual(await authenticateStaff(env, token(), keys), {
     subject: "123",
     email: "staff@example.com",
-    source: "firebase",
+    provider: "iap",
   });
   for (const jwt of [
     null,
@@ -86,5 +87,17 @@ test("accepts the signed IAP identity only for the configured Cloud Run audience
       throw new Error("unavailable");
     }),
     null,
+  );
+});
+
+test("real mode always reads Firebase and fake mode reads the emulators only on request", () => {
+  assert.equal(dataSource({ REPASAR_ADMIN_MODE: "fake" }), "fixtures");
+  assert.equal(
+    dataSource({ REPASAR_ADMIN_MODE: "fake", REPASAR_ADMIN_DATA: "emulator" }),
+    "emulator",
+  );
+  assert.equal(
+    dataSource({ REPASAR_ADMIN_MODE: "real", REPASAR_ADMIN_DATA: "emulator" }),
+    "firebase",
   );
 });

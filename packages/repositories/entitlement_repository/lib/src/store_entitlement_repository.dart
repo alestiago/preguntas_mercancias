@@ -4,6 +4,7 @@ import 'dart:developer' as developer;
 import 'package:dart_kit/dart_kit.dart';
 import 'package:quiz_entitlements/quiz_entitlements.dart';
 
+import 'client/purchase_ownership_client.dart';
 import 'client/store_client.dart';
 import 'client/store_client_exception.dart';
 import 'client/web_store_client.dart';
@@ -37,11 +38,13 @@ import 'store_unavailable_exception.dart';
 ///
 /// Without a client nothing is
 /// for sale: [offerFor] returns null, and [restore] returns what the local
-/// copy has.
+/// copy has. Without an ownership client, recovery and transfers report
+/// [OwnershipFailure.unavailable].
 final class StoreEntitlementRepository implements EntitlementRepository {
   StoreEntitlementRepository({
     required this._storage,
     StoreClient? client,
+    this._ownershipClient,
     this.policy = FeaturePolicy.unrestricted,
     this.allowsOverride = false,
     DateTime Function()? now,
@@ -80,23 +83,32 @@ final class StoreEntitlementRepository implements EntitlementRepository {
   }
 
   /// Use a fresh instance per web identity. Free usage stays device-scoped.
+  /// Both clients must belong to the same account.
   factory StoreEntitlementRepository.web({
     required WebStoreClient client,
+    PurchaseOwnershipClient? ownershipClient,
     required String keyPrefix,
     required FeaturePolicy policy,
     bool allowsOverride = false,
-  }) => StoreEntitlementRepository(
-    storage: SharedPreferencesEntitlementStorage(
-      keyPrefix: keyPrefix,
-      webAccount: (userId: client.userId, bankId: client.bankId),
-    ),
-    client: client,
-    policy: policy,
-    allowsOverride: allowsOverride,
-  );
+  }) {
+    if (ownershipClient != null && ownershipClient.userId != client.userId) {
+      throw ArgumentError('Store and ownership clients must share an account.');
+    }
+    return StoreEntitlementRepository(
+      storage: SharedPreferencesEntitlementStorage(
+        keyPrefix: keyPrefix,
+        webAccount: (userId: client.userId, bankId: client.bankId),
+      ),
+      client: client,
+      ownershipClient: ownershipClient,
+      policy: policy,
+      allowsOverride: allowsOverride,
+    );
+  }
 
   final EntitlementStorage _storage;
   final StoreClient? _client;
+  final PurchaseOwnershipClient? _ownershipClient;
   final DateTime Function() _now;
 
   /// The app's rules: what is free, what each entitlement gives, and for how
@@ -195,18 +207,16 @@ final class StoreEntitlementRepository implements EntitlementRepository {
     return entitlementsOf(purchases, _now());
   }
 
-  WebStoreClient get _web {
-    final client = _client;
-    if (client is WebStoreClient) return client;
-    throw const OwnershipException(OwnershipFailure.unavailable);
-  }
+  PurchaseOwnershipClient get _ownership =>
+      _ownershipClient ??
+      (throw const OwnershipException(OwnershipFailure.unavailable));
 
   /// Request IDs are opaque and reveal nothing about receipt eligibility.
   Future<String> startRecovery(String email) async {
     if (email.trim().isEmpty) {
       throw const OwnershipException(OwnershipFailure.invalid);
     }
-    return _web.startRecovery(email.trim());
+    return _ownership.startRecovery(email.trim());
   }
 
   Future<OwnershipOutcome> confirmRecovery({
@@ -219,7 +229,7 @@ final class StoreEntitlementRepository implements EntitlementRepository {
       throw const OwnershipException(OwnershipFailure.invalid);
     }
     return _refreshOwnership(
-      await _web.confirmRecovery(
+      await _ownership.confirmRecovery(
         requestId: requestId,
         code: code,
         confirm: confirm,
@@ -237,7 +247,7 @@ final class StoreEntitlementRepository implements EntitlementRepository {
       throw const OwnershipException(OwnershipFailure.invalid);
     }
     return _refreshOwnership(
-      await _web.transferPurchase(
+      await _ownership.transferPurchase(
         purchaseId: purchaseId,
         sourceToken: sourceToken,
         consent: consent,

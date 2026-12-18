@@ -9,6 +9,8 @@ environment:
   sdk: ^3.13.3
 
 dependencies:
+  account_session_repository:
+    path: ../repositories/account_session_repository
   analytics_repository:
     path: ../repositories/analytics_repository
   authentication_repository:
@@ -40,8 +42,6 @@ dependencies:
     path: ../quiz_search
   search_repository:
     path: ../repositories/search_repository
-  session_repository:
-    path: ../repositories/session_repository
   settings_repository:
     path: ../repositories/settings_repository
   study_progress_repository:

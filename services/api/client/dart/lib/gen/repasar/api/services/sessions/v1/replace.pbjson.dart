@@ -28,6 +28,7 @@ const ReplaceRequest$json = {
       '10': 'device'
     },
     {'1': 'challenge', '3': 2, '4': 1, '5': 9, '10': 'challenge'},
+    {'1': 'bank_id', '3': 3, '4': 1, '5': 9, '10': 'bankId'},
   ],
 };
 
@@ -35,7 +36,7 @@ const ReplaceRequest$json = {
 final $typed_data.Uint8List replaceRequestDescriptor = $convert.base64Decode(
     'Cg5SZXBsYWNlUmVxdWVzdBJACgZkZXZpY2UYASABKAsyKC5yZXBhc2FyLmFwaS5zZXJ2aWNlcy'
     '5zZXNzaW9ucy52MS5EZXZpY2VSBmRldmljZRIcCgljaGFsbGVuZ2UYAiABKAlSCWNoYWxsZW5n'
-    'ZQ==');
+    'ZRIXCgdiYW5rX2lkGAMgASgJUgZiYW5rSWQ=');
 
 @$core.Deprecated('Use replaceResponseDescriptor instead')
 const ReplaceResponse$json = {

@@ -3,14 +3,49 @@ import { z } from "zod";
 import type { OrderDocument } from "@repasar/firebase-client";
 import type { Runtime } from "./runtime.js";
 import type { FastifyInstance } from "fastify";
+import { bankIds, catalog, isBank, type BankId } from "./catalog.js";
+
+/** What one bank's Premium costs and where Checkout returns to. */
+export interface Offer {
+  amountMinor: number;
+  successUrl: string;
+  cancelUrl: string;
+}
 
 export interface Billing {
-  amountMinor: number;
   stripe: Stripe;
   endpointSecret: string;
   live: boolean;
-  successUrl: string;
-  cancelUrl: string;
+  /** Only the banks on sale. */
+  offers: Partial<Record<BankId, Offer>>;
+}
+
+const https = z.url({ protocol: /^https$/ });
+const offersSchema = z
+  // Each key must be a catalog bank. Banks left out are not on sale.
+  .partialRecord(
+    z.enum(bankIds),
+    z.strictObject({
+      eurCents: z.int().positive().max(99999999),
+      successUrl: https,
+      cancelUrl: https,
+    }),
+  )
+  .refine((offers) => Object.keys(offers).length > 0, "Expected an offer");
+
+/** `PREMIUM_OFFERS` is JSON: `{"<bank>": {"eurCents", "successUrl", "cancelUrl"}}`. */
+export function parseOffers(json: string | undefined) {
+  const parsed = offersSchema.parse(JSON.parse(json ?? ""));
+  return Object.fromEntries(
+    Object.entries(parsed).map(([bankId, offer]) => [
+      bankId,
+      {
+        amountMinor: offer.eurCents,
+        successUrl: offer.successUrl,
+        cancelUrl: offer.cancelUrl,
+      },
+    ]),
+  ) as Billing["offers"];
 }
 
 export function createBilling(env: NodeJS.ProcessEnv): Billing {
@@ -25,18 +60,14 @@ export function createBilling(env: NodeJS.ProcessEnv): Billing {
       .string()
       .startsWith("whsec_")
       .parse(env.STRIPE_WEBHOOK_SECRET),
-    amountMinor: z.coerce
-      .number()
-      .int()
-      .positive()
-      .max(99999999)
-      .parse(env.PREMIUM_EUR_CENTS),
-    successUrl: z.url({ protocol: /^https$/ }).parse(env.CHECKOUT_SUCCESS_URL),
-    cancelUrl: z.url({ protocol: /^https$/ }).parse(env.CHECKOUT_CANCEL_URL),
+    offers: parseOffers(env.PREMIUM_OFFERS),
   };
 }
 
 export async function checkout(billing: Billing, order: OrderDocument) {
+  const offer = isBank(order.bankId) ? billing.offers[order.bankId] : undefined;
+  if (!offer) throw new Error("The order's bank is not on sale");
+  const product = catalog[order.bankId as BankId];
   const metadata = {
     orderId: order.id,
     bankId: order.bankId,
@@ -58,13 +89,13 @@ export async function checkout(billing: Billing, order: OrderDocument) {
                 currency: order.currency.toLowerCase(),
                 unit_amount: order.amountMinor,
                 product_data: {
-                  name: "Repasar Mercancías · Premium (365 días)",
+                  name: `${product.name} · Premium (365 días)`,
                 },
               },
             },
           ],
-          success_url: billing.successUrl,
-          cancel_url: billing.cancelUrl,
+          success_url: offer.successUrl,
+          cancel_url: offer.cancelUrl,
         },
         { idempotencyKey: order.id },
       );

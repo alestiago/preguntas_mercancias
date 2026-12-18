@@ -10,13 +10,15 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file repasar/api/services/entitlements/v1/get_entitlements.proto.
  */
 export const file_repasar_api_services_entitlements_v1_get_entitlements: GenFile = /*@__PURE__*/
-  fileDesc("CjtyZXBhc2FyL2FwaS9zZXJ2aWNlcy9lbnRpdGxlbWVudHMvdjEvZ2V0X2VudGl0bGVtZW50cy5wcm90bxIkcmVwYXNhci5hcGkuc2VydmljZXMuZW50aXRsZW1lbnRzLnYxIikKFkdldEVudGl0bGVtZW50c1JlcXVlc3QSDwoHYmFua19pZBgBIAEoCSLcAQoXR2V0RW50aXRsZW1lbnRzUmVzcG9uc2USDwoHYmFua19pZBgBIAEoCRJTCgZncmFudHMYAiADKAsyQy5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5lbnRpdGxlbWVudHMudjEuR2V0RW50aXRsZW1lbnRzUmVzcG9uc2UuR3JhbnQaWwoFR3JhbnQSEwoLcHVyY2hhc2VfaWQYASABKAkSEgoKcHJvZHVjdF9pZBgCIAEoCRISCgpwYWlkX2F0X21zGAMgASgDEhUKDWV4cGlyZXNfYXRfbXMYBCABKANiBnByb3RvMw");
+  fileDesc("CjtyZXBhc2FyL2FwaS9zZXJ2aWNlcy9lbnRpdGxlbWVudHMvdjEvZ2V0X2VudGl0bGVtZW50cy5wcm90bxIkcmVwYXNhci5hcGkuc2VydmljZXMuZW50aXRsZW1lbnRzLnYxIikKFkdldEVudGl0bGVtZW50c1JlcXVlc3QSDwoHYmFua19pZBgBIAEoCSLtAQoXR2V0RW50aXRsZW1lbnRzUmVzcG9uc2USDwoHYmFua19pZBgBIAEoCRJTCgZncmFudHMYAiADKAsyQy5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5lbnRpdGxlbWVudHMudjEuR2V0RW50aXRsZW1lbnRzUmVzcG9uc2UuR3JhbnQabAoFR3JhbnQSEwoLcHVyY2hhc2VfaWQYASABKAkSEgoKcHJvZHVjdF9pZBgCIAEoCRISCgpwYWlkX2F0X21zGAMgASgDEhUKDWV4cGlyZXNfYXRfbXMYBCABKAMSDwoHYmFua19pZBgFIAEoCWIGcHJvdG8z");
 
 /**
  * @generated from message repasar.api.services.entitlements.v1.GetEntitlementsRequest
  */
 export type GetEntitlementsRequest = Message<"repasar.api.services.entitlements.v1.GetEntitlementsRequest"> & {
   /**
+   * Empty for every bank the account holds Premium in.
+   *
    * @generated from field: string bank_id = 1;
    */
   bankId: string;
@@ -34,6 +36,8 @@ export const GetEntitlementsRequestSchema: GenMessage<GetEntitlementsRequest> = 
  */
 export type GetEntitlementsResponse = Message<"repasar.api.services.entitlements.v1.GetEntitlementsResponse"> & {
   /**
+   * The requested bank, or empty when the request asked for every bank.
+   *
    * @generated from field: string bank_id = 1;
    */
   bankId: string;
@@ -74,6 +78,11 @@ export type GetEntitlementsResponse_Grant = Message<"repasar.api.services.entitl
    * @generated from field: int64 expires_at_ms = 4;
    */
   expiresAtMs: bigint;
+
+  /**
+   * @generated from field: string bank_id = 5;
+   */
+  bankId: string;
 };
 
 /**

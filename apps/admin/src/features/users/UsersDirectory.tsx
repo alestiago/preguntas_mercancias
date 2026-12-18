@@ -9,14 +9,13 @@ import {
   UnstyledButton,
 } from "@mantine/core";
 import { IconChevronRight, IconUserSearch } from "@tabler/icons-react";
-import { Search, UserAvatar } from "./controls";
-import { AccountMethod, SessionCount } from "./Devices";
+import { Search, UserAvatar } from "../../components/controls";
+import { AccountKindIcon, SessionCount } from "./AccountDetails";
+import { accountKindLabels, formatDate, relativeTime } from "./format";
 import {
   type Account,
-  formatDate,
   matches,
   recentlyActive,
-  relativeTime,
   mostRecentFirst,
 } from "./model";
 
@@ -97,8 +96,8 @@ export function UsersDirectory({
                     </Table.Td>
                     <Table.Td className="method">
                       <Group gap="xs" wrap="nowrap">
-                        <AccountMethod method={user.method} />
-                        {user.method}
+                        <AccountKindIcon kind={user.kind} />
+                        {accountKindLabels[user.kind]}
                       </Group>
                     </Table.Td>
                     <Table.Td className="created">

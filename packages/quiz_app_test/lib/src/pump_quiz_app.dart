@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:analytics_repository/analytics_repository.dart';
 import 'package:authentication_repository/authentication_repository.dart';
-import 'package:session_repository/session_repository.dart';
+import 'package:account_session_repository/account_session_repository.dart';
 import 'package:quiz_app/quiz_app.dart';
 import 'package:quiz_app/component_library.dart' show AppLocalizations;
 import 'package:quiz_app/testing.dart';
@@ -38,7 +38,7 @@ extension PumpApp on WidgetTester {
     Future<Glossary> Function()? loadGlossary,
     AnalyticsRepository? analyticsRepository,
     AuthenticationRepository? authenticationRepository,
-    SessionRepository? sessionRepository,
+    AccountSessionRepository? accountSessionRepository,
   }) async {
     // Settings default to an onboarded user so feature journeys start on
     // home. Tests for onboarding pass their own store.
@@ -58,7 +58,7 @@ extension PumpApp on WidgetTester {
           loadGlossary: loadGlossary,
           analyticsRepository: analyticsRepository,
           authenticationRepository: authenticationRepository,
-          sessionRepository: sessionRepository,
+          accountSessionRepository: accountSessionRepository,
         ),
       ),
     );

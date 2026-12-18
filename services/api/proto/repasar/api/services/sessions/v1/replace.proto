@@ -7,6 +7,8 @@ import "repasar/api/services/sessions/v1/types.proto";
 message ReplaceRequest {
   Device device = 1;
   string challenge = 2;
+  // Must match the Open call that returned the challenge.
+  string bank_id = 3;
 }
 
 message ReplaceResponse {

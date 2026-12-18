@@ -22,10 +22,12 @@ class ReplaceRequest extends $pb.GeneratedMessage {
   factory ReplaceRequest({
     $0.Device? device,
     $core.String? challenge,
+    $core.String? bankId,
   }) {
     final result = ReplaceRequest._();
     if (device != null) result.device = device;
     if (challenge != null) result.challenge = challenge;
+    if (bankId != null) result.bankId = bankId;
     return result;
   }
 
@@ -46,6 +48,7 @@ class ReplaceRequest extends $pb.GeneratedMessage {
     ..aOM<$0.Device>(1, _omitFieldNames ? '' : 'device',
         subBuilder: $0.Device.$_createMessage)
     ..aOS(2, _omitFieldNames ? '' : 'challenge')
+    ..aOS(3, _omitFieldNames ? '' : 'bankId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -89,6 +92,16 @@ class ReplaceRequest extends $pb.GeneratedMessage {
   $core.bool hasChallenge() => $_has(1);
   @$pb.TagNumber(2)
   void clearChallenge() => $_clearField(2);
+
+  /// Must match the Open call that returned the challenge.
+  @$pb.TagNumber(3)
+  $core.String get bankId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set bankId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasBankId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearBankId() => $_clearField(3);
 }
 
 class ReplaceResponse extends $pb.GeneratedMessage {

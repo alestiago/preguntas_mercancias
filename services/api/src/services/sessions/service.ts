@@ -5,8 +5,14 @@ import {
   type HandlerContext,
   type ServiceImpl,
 } from "@connectrpc/connect";
-import { deviceInfoSchema, type Session } from "@repasar/firebase-client";
-import { sessionLimit } from "@repasar/user_repositories";
+import {
+  deviceInfoSchema,
+  type AccountSession,
+} from "@repasar/firebase-client";
+import {
+  accountSessionLimit,
+  type OpenResult,
+} from "@repasar/user-repositories";
 import { z } from "zod";
 import type { SessionsService } from "../../../gen/repasar/api/services/sessions/v1/service_pb.js";
 import {
@@ -14,17 +20,11 @@ import {
   DeviceKind,
   SessionStatus,
 } from "../../../gen/repasar/api/services/sessions/v1/types_pb.js";
-import {
-  cookieFlags,
-  cookieName,
-  current,
-  freshIdentity,
-  hash,
-  invalid,
-  mac,
-  matches,
-  unauthenticated,
-} from "../../platform/auth.js";
+import { current, freshIdentity } from "../../platform/auth.js";
+import { isBank } from "../../platform/catalog.js";
+import { clearSessionCookie, setSessionCookie } from "../../platform/cookie.js";
+import { hash, mac, matches } from "../../platform/credentials.js";
+import { invalid, unauthenticated } from "../../platform/errors.js";
 import type { Runtime } from "../../platform/runtime.js";
 
 const kinds = {
@@ -40,15 +40,18 @@ const states = {
   closed: SessionStatus.CLOSED,
 };
 const duration = 30 * 24 * 60 * 60 * 1000;
-const handle = (session: Session) => hash(session.id);
-function describe(uid: string, session: Session) {
+const handle = (session: AccountSession) => hash(session.id);
+function describe(uid: string, bankId: string, session: AccountSession) {
   return {
     uid,
+    bankId,
     handle: handle(session),
     expiresAtMs: BigInt(session.expiresAt.toMillis()),
   };
 }
-function deviceInfo(device?: Device) {
+// The stored key is unique to the product, so one installation that serves
+// two products holds a separate device in each.
+function deviceInfo(bankId: string, device?: Device) {
   if (!device || !z.uuidv4().safeParse(device.key).success)
     invalid("Expected a random device UUID");
   const parsed = deviceInfoSchema.safeParse({
@@ -59,143 +62,151 @@ function deviceInfo(device?: Device) {
     ),
   });
   if (!parsed.success) invalid("Invalid device details");
-  return { key: hash(device.key), info: parsed.data };
+  return { key: hash(JSON.stringify([bankId, device.key])), info: parsed.data };
 }
 function stale(): never {
   throw new ConnectError("Open the session again", Code.FailedPrecondition);
-}
-function clear(context: HandlerContext) {
-  context.responseHeader.set(
-    "set-cookie",
-    cookieName + "=; " + cookieFlags + "; Max-Age=0",
-  );
 }
 export function createSessionsService(
   runtime: Runtime,
 ): ServiceImpl<typeof SessionsService> {
   async function exchange(
     context: HandlerContext,
+    bankId: string,
     device: Device | undefined,
     challenge?: string,
   ) {
     const { uid, authenticatedAt } = await freshIdentity(runtime, context);
-    const { key, info } = deviceInfo(device);
+    if (!isBank(bankId)) invalid("Unknown product");
+    const { key, info } = deviceInfo(bankId, device);
     const now = runtime.clock();
-    // Bind each choice to the incoming device and the exact slot generations shown.
-    function sign(slots: Session[], slot: Session, until: number) {
+    // Bind each choice to the incoming device and the exact sessions shown.
+    function sign(
+      sessions: AccountSession[],
+      slot: AccountSession,
+      until: number,
+    ) {
       return (
         until +
         "." +
         mac(
-          runtime,
+          runtime.secret,
           "replace",
           uid,
+          bankId,
           key,
           until,
           slot.id,
-          slots.map((item) => item.id),
+          sessions.map((item) => item.id),
         )
       );
     }
-    let replace: string | undefined;
-    let expectedSlots: string[] | undefined;
-    if (challenge !== undefined) {
+    const token = randomBytes(32).toString("base64url");
+    const request = {
+      uid,
+      bankId,
+      deviceKey: key,
+      device: info,
+      expiresAt: now + duration,
+      credential: { hash: hash(token), authenticatedAt },
+    };
+    let result: OpenResult;
+    if (challenge === undefined) {
+      result = await runtime.sessions.open(request);
+    } else {
       const until = Number(challenge.split(".")[0]);
       if (!Number.isSafeInteger(until) || until <= now) stale();
-      const slots = (
-        await runtime.firebase.sessionDevices.reader.sessions(uid)
-      ).filter((slot) => slot.expiresAt.toMillis() > now);
-      replace = slots.find((slot) =>
-        matches(sign(slots, slot, until), challenge),
-      )?.id;
-      if (!replace) stale();
-      expectedSlots = slots.map((item) => item.id);
+      const sessions = await runtime.sessions.activeSessions(uid, bankId);
+      const chosen = sessions.find((slot) =>
+        matches(sign(sessions, slot, until), challenge),
+      );
+      if (!chosen) stale();
+      result = await runtime.sessions.replace({
+        ...request,
+        sessionId: chosen.id,
+        expectedSessionIds: sessions.map((item) => item.id),
+      });
     }
-    const token = randomBytes(32).toString("base64url");
-    const result = await runtime.sessions.open(
-      uid,
-      key,
-      info,
-      now + duration,
-      replace,
-      { credentialHash: hash(token), authenticatedAt, expectedSlots },
-    );
     if (result.status === "reauthenticate") unauthenticated();
     if (result.status === "stale") stale();
     if (result.status === "limit") {
-      const choices = await Promise.all(
-        result.sessions.map(async (slot) => {
-          const stored = await runtime.firebase.sessionDevices.reader.get(
-            uid,
-            slot.deviceKey,
-          );
-          if (!stored) stale();
-          return {
-            label: stored.name,
-            lastActiveAtMs: BigInt(stored.lastActiveAt.toMillis()),
-            challenge: sign(result.sessions, slot, now + 120000),
-          };
-        }),
-      );
+      const sessions = result.candidates.map((candidate) => candidate.session);
+      const choices = result.candidates.map((candidate) => ({
+        label: candidate.name,
+        lastActiveAtMs: BigInt(candidate.lastActive),
+        challenge: sign(sessions, candidate.session, now + 120000),
+      }));
       return { case: "limit" as const, value: { choices } };
     }
     const session = result.session;
-    const value = Buffer.from(uid).toString("base64url") + "." + token;
-    context.responseHeader.set(
-      "set-cookie",
-      cookieName +
-        "=" +
-        value +
-        "; " +
-        cookieFlags +
-        "; Max-Age=" +
-        Math.floor((session.expiresAt.toMillis() - now) / 1000),
+    setSessionCookie(
+      context,
+      [Buffer.from(uid).toString("base64url"), bankId, token].join("."),
+      Math.floor((session.expiresAt.toMillis() - now) / 1000),
     );
-    return { case: "session" as const, value: describe(uid, session) };
+    return { case: "session" as const, value: describe(uid, bankId, session) };
   }
 
   return {
     async open(request, context) {
-      return { result: await exchange(context, request.device) };
+      return {
+        result: await exchange(context, request.bankId, request.device),
+      };
     },
     async replace(request, context) {
-      const result = await exchange(context, request.device, request.challenge);
+      const result = await exchange(
+        context,
+        request.bankId,
+        request.device,
+        request.challenge,
+      );
       if (result.case !== "session") stale();
       return { session: result.value };
     },
     current(_, context) {
-      const { uid, session } = current(context);
-      return { session: describe(uid, session) };
+      const { uid, bankId, session } = current(context);
+      return { session: describe(uid, bankId, session) };
     },
     async list(_, context) {
-      const { uid, session, slots } = current(context);
-      const devices = (await runtime.sessions.list(uid)).map((device) => {
-        const slot = slots.find((item) => item.deviceKey === device.key);
-        return {
-          name: device.name,
-          platform: device.platform,
-          kind: kinds[device.kind],
-          status: states[device.session],
-          firstSeenAtMs: BigInt(device.firstSeen),
-          lastActiveAtMs: BigInt(device.lastActive),
-          current: slot?.id === session.id,
-          handle: slot ? handle(slot) : "",
-        };
-      });
-      return { devices, limit: sessionLimit };
+      const { uid, bankId, session, slots } = current(context);
+      const devices = (await runtime.sessions.list(uid, bankId)).map(
+        (device) => {
+          const slot = slots.find((item) => item.deviceKey === device.key);
+          return {
+            name: device.name,
+            platform: device.platform,
+            kind: kinds[device.kind],
+            status: states[device.session],
+            firstSeenAtMs: BigInt(device.firstSeen),
+            lastActiveAtMs: BigInt(device.lastActive),
+            current: slot?.id === session.id,
+            handle: slot ? handle(slot) : "",
+          };
+        },
+      );
+      return { devices, limit: accountSessionLimit };
     },
     async revoke(request, context) {
-      const { uid, session, slots } = current(context);
+      const { uid, bankId, session, slots } = current(context);
       const target = slots.find((item) => handle(item) === request.handle);
       if (!target) throw new ConnectError("Unknown session", Code.NotFound);
       const own = target.id === session.id;
-      await runtime.sessions.end(uid, target.id, own ? "closed" : "revoked");
-      if (own) clear(context);
+      await runtime.sessions.end(
+        uid,
+        bankId,
+        target.id,
+        own ? "closed" : "revoked",
+      );
+      if (own) clearSessionCookie(context);
       return {};
     },
     async recordActivity(_, context) {
-      const { uid, session } = current(context);
-      const status = await runtime.sessions.recordActivity(uid, session.id);
+      const { uid, bankId, session } = current(context);
+      const status = await runtime.sessions.recordActivity(
+        uid,
+        bankId,
+        session.id,
+      );
       if (status === "inactive") unauthenticated();
       return { updated: status === "updated" };
     },

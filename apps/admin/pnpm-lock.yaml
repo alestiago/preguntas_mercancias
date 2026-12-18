@@ -17,9 +17,9 @@ importers:
       '@repasar/firebase-client':
         specifier: workspace:*
         version: link:../../packages/ts/firebase-client
-      '@repasar/user_repositories':
+      '@repasar/user-repositories':
         specifier: workspace:*
-        version: link:../../packages/ts/user_repositories
+        version: link:../../packages/ts/user-repositories
       '@tabler/icons-react':
         specifier: 3.36.1
         version: 3.36.1(react@19.2.4)

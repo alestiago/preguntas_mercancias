@@ -148,7 +148,7 @@ def main():
     if sys.argv[1:2] == ["seed"]:
         if not demo_running():
             raise SystemExit("Start demo-repasar with ./tool/agent/backend.sh start before seeding.")
-        return subprocess.call(["pnpm", "--filter", "repasar-admin", "run", "seed:emulator", *sys.argv[2:]])
+        return subprocess.call(["pnpm", "--filter", "@repasar/user-repositories", "run", "seed:emulator", *sys.argv[2:]])
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["start", "status", "stop", "logs", "test"])
     command = parser.parse_args().command

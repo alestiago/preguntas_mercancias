@@ -82,13 +82,15 @@ const Session$json = {
     {'1': 'uid', '3': 1, '4': 1, '5': 9, '10': 'uid'},
     {'1': 'handle', '3': 2, '4': 1, '5': 9, '10': 'handle'},
     {'1': 'expires_at_ms', '3': 3, '4': 1, '5': 3, '10': 'expiresAtMs'},
+    {'1': 'bank_id', '3': 4, '4': 1, '5': 9, '10': 'bankId'},
   ],
 };
 
 /// Descriptor for `Session`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List sessionDescriptor = $convert.base64Decode(
     'CgdTZXNzaW9uEhAKA3VpZBgBIAEoCVIDdWlkEhYKBmhhbmRsZRgCIAEoCVIGaGFuZGxlEiIKDW'
-    'V4cGlyZXNfYXRfbXMYAyABKANSC2V4cGlyZXNBdE1z');
+    'V4cGlyZXNfYXRfbXMYAyABKANSC2V4cGlyZXNBdE1zEhcKB2JhbmtfaWQYBCABKAlSBmJhbmtJ'
+    'ZA==');
 
 @$core.Deprecated('Use deviceHistoryDescriptor instead')
 const DeviceHistory$json = {

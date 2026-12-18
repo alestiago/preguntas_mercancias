@@ -1,6 +1,8 @@
 import type { ServiceImpl } from "@connectrpc/connect";
+import { bankIdSchema } from "@repasar/firebase-client";
 import type { EntitlementsService } from "../../../gen/repasar/api/services/entitlements/v1/service_pb.js";
-import { current, invalid } from "../../platform/auth.js";
+import { current } from "../../platform/auth.js";
+import { invalid } from "../../platform/errors.js";
 import type { Runtime } from "../../platform/runtime.js";
 
 export function createEntitlementsService(
@@ -8,23 +10,22 @@ export function createEntitlementsService(
 ): ServiceImpl<typeof EntitlementsService> {
   return {
     async getEntitlements({ bankId }, context) {
-      if (!/^[a-z0-9_-]{1,128}$/.test(bankId)) invalid("Expected a bank ID");
-      const purchase = await runtime.purchases.activePremium(
+      // An empty bank asks for every bank the account holds Premium in.
+      if (bankId && !bankIdSchema.safeParse(bankId).success)
+        invalid("Expected a bank ID");
+      const purchases = await runtime.purchases.activePremiums(
         current(context).uid,
-        bankId,
+        bankId || undefined,
       );
       return {
         bankId,
-        grants: purchase
-          ? [
-              {
-                productId: purchase.productId,
-                purchaseId: purchase.id,
-                paidAtMs: BigInt(purchase.paidAt),
-                expiresAtMs: BigInt(purchase.expiresAt),
-              },
-            ]
-          : [],
+        grants: purchases.map((purchase) => ({
+          bankId: purchase.bankId,
+          productId: purchase.productId,
+          purchaseId: purchase.id,
+          paidAtMs: BigInt(purchase.paidAt),
+          expiresAtMs: BigInt(purchase.expiresAt),
+        })),
       };
     },
   };

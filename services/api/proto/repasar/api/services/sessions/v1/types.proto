@@ -30,6 +30,8 @@ message Session {
   string uid = 1;
   string handle = 2;
   int64 expires_at_ms = 3;
+  // The product the session belongs to. List and Revoke act within it.
+  string bank_id = 4;
 }
 
 message DeviceHistory {

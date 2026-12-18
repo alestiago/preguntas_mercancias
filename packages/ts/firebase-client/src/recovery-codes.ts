@@ -1,11 +1,7 @@
-import {
-  Timestamp,
-  type Firestore,
-  type Transaction,
-} from "firebase-admin/firestore";
+import { Timestamp, type Firestore } from "firebase-admin/firestore";
 import { z } from "zod";
-import { purchaseIdSchema } from "./purchases.ts";
-import { uidSchema } from "./schemas.ts";
+import { FirestoreReader, FirestoreWriter } from "./firestore.ts";
+import { purchaseIdSchema, sha256HexSchema, uidSchema } from "./ids.ts";
 
 export const recoveryAttemptLimit = 5;
 export const recoveryCodeSchema = z
@@ -14,7 +10,7 @@ export const recoveryCodeSchema = z
     requestId: z.uuid().optional(),
     ownerUid: uidSchema.nullable(),
     targetUid: uidSchema,
-    codeHash: z.string().regex(/^[a-f0-9]{64}$/),
+    codeHash: sha256HexSchema,
     issuedAt: z.instanceof(Timestamp),
     expiresAt: z.instanceof(Timestamp),
     attempts: z.int().min(0).max(recoveryAttemptLimit),
@@ -36,17 +32,9 @@ function codeRef(db: Firestore, id: string) {
   return db.collection("recoveryCodes").doc(purchaseIdSchema.parse(id));
 }
 
-export class RecoveryCodeReader {
-  private readonly db: Firestore;
-  private readonly tx?: Transaction;
-  constructor(db: Firestore, tx?: Transaction) {
-    this.db = db;
-    this.tx = tx;
-  }
-
+export class RecoveryCodeReader extends FirestoreReader {
   async get(id: string) {
-    const ref = codeRef(this.db, id);
-    const snapshot = await (this.tx?.get(ref) ?? ref.get());
+    const snapshot = await this.getDocument(codeRef(this.db, id));
     if (!snapshot.exists) return null;
     const code = recoveryCodeSchema.parse(snapshot.data());
     if (code.purchaseId !== id) throw new Error("Recovery purchase mismatch");
@@ -58,7 +46,7 @@ export class RecoveryCodeReader {
       .collection("recoveryCodes")
       .where("requestId", "==", z.uuid().parse(requestId))
       .limit(1);
-    const [doc] = (await (this.tx?.get(query) ?? query.get())).docs;
+    const [doc] = (await this.getQuery(query)).docs;
     if (!doc) return null;
     const record = recoveryCodeSchema.parse(doc.data());
     if (record.purchaseId !== doc.id)
@@ -72,21 +60,14 @@ export class RecoveryCodeReader {
       const query = this.db
         .collection("recoveryCodes")
         .where(field, "==", uidSchema.parse(uid));
-      const result = await (this.tx?.get(query) ?? query.get());
+      const result = await this.getQuery(query);
       for (const doc of result.docs) ids.add(purchaseIdSchema.parse(doc.id));
     }
     return ids;
   }
 }
 
-export class RecoveryCodeWriter {
-  private readonly db: Firestore;
-  private readonly tx: Transaction;
-  constructor(db: Firestore, tx: Transaction) {
-    this.db = db;
-    this.tx = tx;
-  }
-
+export class RecoveryCodeWriter extends FirestoreWriter {
   set(code: RecoveryCodeDocument) {
     this.tx.set(
       codeRef(this.db, code.purchaseId),

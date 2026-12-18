@@ -21,7 +21,9 @@ the app shell still needs to select the web adapter. SCS has no store. Widgetboo
 ## Web accounts
 
 Construct `StoreEntitlementRepository.web` with a [Repasar web store](../../clients/repasar_client/)
-after session admission. Close and recreate it on account changes. The web
+(`WebStoreClient`) and, for recovery and transfers, a `PurchaseOwnershipClient`
+for the same account after session admission. Without an ownership client those
+operations report `OwnershipFailure.unavailable`. Close and recreate it on account changes. The web
 purchase key includes the bank and UID. Existing native keys, free uses and
 developer overrides are unchanged. Only a verified grant from a sync unlocks
 Premium, with the original server expiry.

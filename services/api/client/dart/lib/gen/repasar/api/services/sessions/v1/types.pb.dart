@@ -120,11 +120,13 @@ class Session extends $pb.GeneratedMessage {
     $core.String? uid,
     $core.String? handle,
     $fixnum.Int64? expiresAtMs,
+    $core.String? bankId,
   }) {
     final result = Session._();
     if (uid != null) result.uid = uid;
     if (handle != null) result.handle = handle;
     if (expiresAtMs != null) result.expiresAtMs = expiresAtMs;
+    if (bankId != null) result.bankId = bankId;
     return result;
   }
 
@@ -145,6 +147,7 @@ class Session extends $pb.GeneratedMessage {
     ..aOS(1, _omitFieldNames ? '' : 'uid')
     ..aOS(2, _omitFieldNames ? '' : 'handle')
     ..aInt64(3, _omitFieldNames ? '' : 'expiresAtMs')
+    ..aOS(4, _omitFieldNames ? '' : 'bankId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -193,6 +196,16 @@ class Session extends $pb.GeneratedMessage {
   $core.bool hasExpiresAtMs() => $_has(2);
   @$pb.TagNumber(3)
   void clearExpiresAtMs() => $_clearField(3);
+
+  /// The product the session belongs to. List and Revoke act within it.
+  @$pb.TagNumber(4)
+  $core.String get bankId => $_getSZ(3);
+  @$pb.TagNumber(4)
+  set bankId($core.String value) => $_setString(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasBankId() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearBankId() => $_clearField(4);
 }
 
 class DeviceHistory extends $pb.GeneratedMessage {

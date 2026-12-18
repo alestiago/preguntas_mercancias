@@ -10,9 +10,11 @@ import {
 import { createServer } from "../src/app.js";
 import { createBilling } from "../src/platform/stripe.js";
 
+const bank = { bankId: "mercancias" };
 const integration = process.env.FIRESTORE_EMULATOR_HOST ? test : test.skip;
 const origin = "https://mercancias.repasar.es";
 const product = { bankId: "mercancias", productId: "premium" };
+const nursing = { bankId: "scs_enfermero", productId: "premium" };
 const routes: Record<string, string[]> = {
   Sessions: ["Open", "Replace", "Current", "Revoke", "List", "RecordActivity"],
   Entitlements: ["GetEntitlements"],
@@ -29,17 +31,37 @@ const device = () => ({
 const receipt = "receipt@example.com";
 const endpointSecret = "whsec_example";
 const headers = { "connect-protocol-version": "1", origin };
+const nursingOrigin = "https://enfermeria.repasar.es";
+type CheckoutParams = {
+  metadata: { orderId: string; bankId: string; productId: string };
+  client_reference_id: string;
+  success_url: string;
+  line_items: {
+    price_data: { unit_amount: number; product_data: { name: string } };
+  }[];
+};
 
 async function setup(t: TestContext, emulate = false) {
   const firebase = emulate ? emulatorClient() : firebaseClient("demo-repasar");
   const billing = createBilling({
     STRIPE_SECRET_KEY: "sk_test_fixture",
     STRIPE_WEBHOOK_SECRET: endpointSecret,
-    PREMIUM_EUR_CENTS: "999",
-    CHECKOUT_SUCCESS_URL: origin + "/success",
-    CHECKOUT_CANCEL_URL: origin + "/cancel",
+    // scs_celador is in the catalog but not on sale.
+    PREMIUM_OFFERS: JSON.stringify({
+      mercancias: {
+        eurCents: 999,
+        successUrl: origin + "/success",
+        cancelUrl: origin + "/cancel",
+      },
+      scs_enfermero: {
+        eurCents: 1499,
+        successUrl: nursingOrigin + "/success",
+        cancelUrl: nursingOrigin + "/cancel",
+      },
+    }),
   });
   const calls: string[] = [];
+  const checkouts: CheckoutParams[] = [];
   const mail: string[] = [];
   const checkoutRef = "cs_" + randomUUID();
   const intent = "pi_" + randomUUID();
@@ -58,13 +80,11 @@ async function setup(t: TestContext, emulate = false) {
   };
   Object.assign(billing.stripe.checkout.sessions, {
     create: async (
-      params: {
-        metadata: typeof session.metadata;
-        client_reference_id: string;
-      },
+      params: CheckoutParams,
       options: { idempotencyKey: string },
     ) => {
       calls.push(options.idempotencyKey);
+      checkouts.push(params);
       session.metadata = params.metadata;
       session.client_reference_id = params.client_reference_id;
       return session;
@@ -131,8 +151,8 @@ async function setup(t: TestContext, emulate = false) {
       localId: string;
     };
     const auth = { authorization: "Bearer " + idToken };
-    const signIn = async (input = device()) =>
-      success("Open", { device: input }, auth);
+    const signIn = async (input = device(), bankId = product.bankId) =>
+      success("Open", { device: input, bankId }, auth);
     const firstDevice = device();
     const response = await signIn(firstDevice);
     const cookie = cookieOf(response.headers);
@@ -173,6 +193,7 @@ async function setup(t: TestContext, emulate = false) {
     webhook,
     mail,
     calls,
+    checkouts,
     firebase,
     advance: (ms: number) => {
       now += ms;
@@ -207,6 +228,11 @@ test("all RPCs except the offer deny unauthenticated calls before accessing data
   assert.equal(offer.headers["access-control-allow-origin"], origin);
   assert.equal(
     (await rpc("GetOffer", { ...product, bankId: "other" })).statusCode,
+    404,
+  );
+  assert.equal((await success("GetOffer", nursing)).json().amountMinor, 1499);
+  assert.equal(
+    (await rpc("GetOffer", { ...product, bankId: "scs_celador" })).statusCode,
     404,
   );
   assert.equal(
@@ -255,18 +281,35 @@ integration(
     assert.equal(limit.choices.length, 2);
     const { challenge } = limit.choices[0];
     assert.notEqual(
-      (await rpc("Replace", { device: b, challenge }, a.auth)).statusCode,
+      (
+        await rpc(
+          "Replace",
+          { device: b, challenge, bankId: product.bankId },
+          a.auth,
+        )
+      ).statusCode,
       200,
     );
-    const replaced = await success("Replace", { device: c, challenge }, a.auth);
+    const replaced = await success(
+      "Replace",
+      { device: c, challenge, bankId: product.bankId },
+      a.auth,
+    );
     assert.equal((await rpc("Current", {}, a.cookie)).statusCode, 401);
     assert.notEqual(
-      (await rpc("Replace", { device: c, challenge }, a.auth)).statusCode,
+      (
+        await rpc(
+          "Replace",
+          { device: c, challenge, bankId: product.bankId },
+          a.auth,
+        )
+      ).statusCode,
       200,
     );
     const third = cookieOf(replaced.headers);
     assert.equal(
-      (await rpc("Open", { device: a.firstDevice }, a.auth)).statusCode,
+      (await rpc("Open", { device: a.firstDevice, ...bank }, a.auth))
+        .statusCode,
       401,
     );
     const list = (await success("List", {}, third)).json();
@@ -282,7 +325,10 @@ integration(
       true,
     );
     assert.deepEqual((await success("RecordActivity", {}, third)).json(), {});
-    assert.equal((await rpc("Open", { device: c }, a.auth)).statusCode, 401);
+    assert.equal(
+      (await rpc("Open", { device: c, ...bank }, a.auth)).statusCode,
+      401,
+    );
     await success("Revoke", { handle: again.json().session.handle }, third);
     assert.equal((await rpc("Current", {}, active)).statusCode, 401);
     advance(31 * 86400000);
@@ -334,6 +380,11 @@ integration(
       204,
     );
     const [grant] = await grants(buyer.cookie);
+    assert.equal(grant.bankId, product.bankId);
+    assert.deepEqual(
+      (await success("GetEntitlements", {}, buyer.cookie)).json(),
+      { grants: [grant] },
+    );
     advance(2000);
     assert.equal(
       (await webhook("checkout.session.completed", session)).statusCode,
@@ -416,7 +467,80 @@ integration(
     await assert.rejects(firebase.auth.getUser(buyer.uid), {
       code: "auth/user-not-found",
     });
-    assert.deepEqual(await firebase.sessionDevices.reader.list(buyer.uid), []);
+    assert.deepEqual(
+      await firebase.stores.reader.accountSessions.devices(buyer.uid),
+      [],
+    );
+  },
+);
+
+integration(
+  "each product has its own device limit, devices and checkout",
+  async (t) => {
+    const { guest, rpc, success, checkouts } = await setup(t, true);
+    const a = await guest();
+    await a.signIn();
+    assert.ok((await a.signIn()).json().limit);
+    const opened = await a.signIn(a.firstDevice, nursing.bankId);
+    const session = opened.json().session;
+    assert.equal(session.bankId, nursing.bankId);
+    const cookie = cookieOf(opened.headers);
+    assert.match(cookie.cookie, /\.scs_enfermero\./);
+    assert.equal(
+      (await success("Current", {}, cookie)).json().session.bankId,
+      nursing.bankId,
+    );
+    assert.equal(
+      (await success("Current", {}, a.cookie)).json().session.bankId,
+      product.bankId,
+    );
+    const list = (await success("List", {}, cookie)).json();
+    assert.equal(list.devices.length, 1);
+    assert.equal(list.limit, 2);
+    assert.equal(
+      (await success("List", {}, a.cookie)).json().devices.length,
+      2,
+    );
+    const mercancias = (await success("List", {}, a.cookie)).json().devices;
+    assert.equal(
+      (await rpc("Revoke", { handle: mercancias[0].handle }, cookie))
+        .statusCode,
+      404,
+    );
+    for (const bankId of ["", "other"])
+      assert.equal(
+        (await rpc("Open", { device: device(), bankId }, a.auth)).statusCode,
+        400,
+      );
+    const forged = a.cookie.cookie.replace(".mercancias.", ".scs_celador.");
+    assert.equal(
+      (await rpc("Current", {}, { cookie: forged })).statusCode,
+      401,
+    );
+
+    await success(
+      "CreateCheckout",
+      { ...nursing, requestId: randomUUID() },
+      cookie,
+    );
+    const [params] = checkouts.slice(-1);
+    assert.equal(params.metadata.bankId, nursing.bankId);
+    assert.equal(params.success_url, nursingOrigin + "/success");
+    assert.equal(params.line_items[0].price_data.unit_amount, 1499);
+    assert.equal(
+      params.line_items[0].price_data.product_data.name,
+      "Repasar Enfermería SCS · Premium (365 días)",
+    );
+    assert.equal(
+      (
+        await rpc(
+          "CreateCheckout",
+          { ...nursing, bankId: "scs_celador", requestId: randomUUID() },
+          cookie,
+        )
+      ).statusCode,
+      404,
+    );
   },
 );
 
@@ -461,7 +585,13 @@ integration(
     const { challenge } = result.json().limit.choices[0];
     advance(121000);
     assert.notEqual(
-      (await rpc("Replace", { device: third, challenge }, a.auth)).statusCode,
+      (
+        await rpc(
+          "Replace",
+          { device: third, challenge, bankId: product.bankId },
+          a.auth,
+        )
+      ).statusCode,
       200,
     );
     assert.equal(

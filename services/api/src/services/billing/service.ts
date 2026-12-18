@@ -3,7 +3,9 @@ import { createHash } from "node:crypto";
 import { z } from "zod";
 import type { BillingService } from "../../../gen/repasar/api/services/billing/v1/service_pb.js";
 import type { Runtime } from "../../platform/runtime.js";
-import { current, invalid, unavailable } from "../../platform/auth.js";
+import { current } from "../../platform/auth.js";
+import { isBank } from "../../platform/catalog.js";
+import { invalid, unavailable } from "../../platform/errors.js";
 import { checkout } from "../../platform/stripe.js";
 
 // Scope the caller's retry UUID to the authenticated owner.
@@ -24,13 +26,16 @@ export function createBillingService(
   runtime: Runtime,
 ): ServiceImpl<typeof BillingService> {
   function offer({ bankId, productId }: { bankId: string; productId: string }) {
-    if (bankId !== "mercancias" || productId !== "premium")
+    if (!isBank(bankId) || productId !== "premium")
       throw new ConnectError("Unknown offer", Code.NotFound);
     if (!runtime.billing) unavailable();
+    // A catalog bank without a configured price is not on sale yet.
+    const offer = runtime.billing.offers[bankId];
+    if (!offer) throw new ConnectError("Unknown offer", Code.NotFound);
     return {
       bankId,
       productId: "premium" as const,
-      amountMinor: runtime.billing.amountMinor,
+      amountMinor: offer.amountMinor,
       currency: "EUR",
     };
   }

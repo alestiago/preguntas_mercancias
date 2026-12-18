@@ -1,4 +1,3 @@
-import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import {
   Code,
   ConnectError,
@@ -6,35 +5,23 @@ import {
   type HandlerContext,
   type Interceptor,
 } from "@connectrpc/connect";
-import { uidSchema, type Session } from "@repasar/firebase-client";
+import { uidSchema, type AccountSession } from "@repasar/firebase-client";
 import { SessionsService } from "../../gen/repasar/api/services/sessions/v1/service_pb.js";
 import { BillingService } from "../../gen/repasar/api/services/billing/v1/service_pb.js";
+import { isBank, type BankId } from "./catalog.js";
+import { readSessionCookie } from "./cookie.js";
+import { hash, matches } from "./credentials.js";
+import { unauthenticated } from "./errors.js";
 import type { Runtime } from "./runtime.js";
 
-export const cookieName = "__Host-repasar";
-export const cookieFlags = "Path=/; Secure; HttpOnly; SameSite=Lax";
-export const hash = (value: string) =>
-  createHash("sha256").update(value).digest("hex");
-export const mac = (runtime: Runtime, ...parts: unknown[]) =>
-  createHmac("sha256", runtime.secret)
-    .update(JSON.stringify(parts))
-    .digest("base64url");
-export function matches(left: string, right: string) {
-  const a = Buffer.from(left),
-    b = Buffer.from(right);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
-export function invalid(message: string): never {
-  throw new ConnectError(message, Code.InvalidArgument);
-}
-export function unavailable(): never {
-  throw new ConnectError("Service is not configured", Code.Unavailable);
-}
-export function unauthenticated(): never {
-  throw new ConnectError("Sign in again", Code.Unauthenticated);
-}
-
-type Principal = { uid: string; session: Session; slots: Session[] };
+type Principal = {
+  uid: string;
+  /** The product the session belongs to. */
+  bankId: BankId;
+  session: AccountSession;
+  /** The product's unexpired sessions for this account when the request arrived. */
+  slots: AccountSession[];
+};
 const principal = createContextKey<Principal | undefined>(undefined);
 export function current(context: HandlerContext) {
   return context.values.get(principal) ?? unauthenticated();
@@ -49,7 +36,7 @@ export async function freshIdentity(
     .get(header)
     ?.match(/^Bearer ([^\s]+)$/i)?.[1];
   if (!token) unauthenticated();
-  const claims = await runtime.firebase.auth
+  const claims = await runtime.auth
     .verifyIdToken(token, true)
     .catch(() => unauthenticated());
   const authenticatedAt = claims.auth_time * 1000;
@@ -62,26 +49,20 @@ async function authenticate(
   runtime: Runtime,
   headers: Headers,
 ): Promise<Principal> {
-  const cookie = headers
-    .get("cookie")
-    ?.split(/;\s*/)
-    .find((value) => value.startsWith(cookieName + "="))
-    ?.slice(cookieName.length + 1);
-  const match = cookie?.match(/^([\w-]{1,684})\.([\w-]{43})$/);
+  const match = readSessionCookie(headers)?.match(
+    /^([\w-]{1,684})\.([a-z0-9_-]{1,128})\.([\w-]{43})$/,
+  );
   if (!match) unauthenticated();
   const uid = Buffer.from(match[1], "base64url").toString("utf8");
-  if (!uidSchema.safeParse(uid).success) unauthenticated();
-  const slots = (
-    await runtime.firebase.sessionDevices.reader.sessions(uid)
-  ).filter((slot) => slot.expiresAt.toMillis() > runtime.clock());
-  const digest = hash(match[2]);
+  const bankId = match[2];
+  if (!uidSchema.safeParse(uid).success || !isBank(bankId)) unauthenticated();
+  const slots = await runtime.sessions.activeSessions(uid, bankId);
+  const digest = hash(match[3]);
   const session = slots.find(
     (slot) => slot.credentialHash && matches(slot.credentialHash, digest),
   );
   if (!session?.authenticatedAt) unauthenticated();
-  const user = await runtime.firebase.auth
-    .getUser(uid)
-    .catch(() => unauthenticated());
+  const user = await runtime.auth.getUser(uid).catch(() => unauthenticated());
   if (
     user.disabled ||
     (user.tokensValidAfterTime &&
@@ -89,7 +70,7 @@ async function authenticate(
         session.authenticatedAt.toMillis())
   )
     unauthenticated();
-  return { uid, session, slots };
+  return { uid, bankId, session, slots };
 }
 
 // Deny new methods by default. Open and Replace verify a fresh Firebase token themselves.

@@ -38,7 +38,8 @@ them. Read [tool/agent/README.md](tool/agent/README.md) first.
 ## Backend
 
 - Run `pnpm install --frozen-lockfile` from the root with Node 24 and pnpm 11. Use [the backend tools](tool/agent/README.md#local-backend) to start the local stack, seed data and verify changes.
-- `packages/ts/firebase-client` owns Firebase Admin, schemas and readers/writers. `packages/ts/user_repositories` owns transactions and business rules. Keep the admin portal read-only. The Connect API owns authentication, authorization and external providers.
+- `packages/ts/firebase-client` owns Firebase Admin, schemas and readers/writers. `packages/ts/user-repositories` owns transactions and business rules. The API and admin portal read and write Firestore only through those repositories, never `stores` directly. See [ADR 0013](docs/decisions/0013-backend-layers.md). Keep the admin portal read-only. The Connect API owns authentication, authorization and external providers.
+- An *account session* is one sign-in on one device (`AccountSessionRepository`, `AccountSessionsRepository`). A *practice session* is studying in the app. Never call either one just "session" in a new name.
 - Use `./tool/agent/new_rpc.sh accounts UpdateProfile` as the pattern for a new v1 method. Edit the Protobuf and handler, update tests and regenerate both clients. Run `./tool/agent/verify_backend.sh` for the backend alone. The full and changed gates select it automatically when applicable.
 - Use only local demo Auth and Firestore for seeds and integration tests. Never use development or production project credentials for these tasks.
 

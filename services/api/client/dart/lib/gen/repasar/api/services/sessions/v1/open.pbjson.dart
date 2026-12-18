@@ -27,13 +27,14 @@ const OpenRequest$json = {
       '6': '.repasar.api.services.sessions.v1.Device',
       '10': 'device'
     },
+    {'1': 'bank_id', '3': 2, '4': 1, '5': 9, '10': 'bankId'},
   ],
 };
 
 /// Descriptor for `OpenRequest`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List openRequestDescriptor = $convert.base64Decode(
     'CgtPcGVuUmVxdWVzdBJACgZkZXZpY2UYASABKAsyKC5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZX'
-    'NzaW9ucy52MS5EZXZpY2VSBmRldmljZQ==');
+    'NzaW9ucy52MS5EZXZpY2VSBmRldmljZRIXCgdiYW5rX2lkGAIgASgJUgZiYW5rSWQ=');
 
 @$core.Deprecated('Use openResponseDescriptor instead')
 const OpenResponse$json = {

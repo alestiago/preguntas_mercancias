@@ -7,7 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:question_bank_repository/question_bank_repository.dart';
 import 'package:analytics_repository/analytics_repository.dart';
 import 'package:authentication_repository/authentication_repository.dart';
-import 'package:session_repository/session_repository.dart';
+import 'package:account_session_repository/account_session_repository.dart';
 import 'package:quiz_database/quiz_database.dart';
 import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_search/quiz_search.dart';
@@ -31,7 +31,7 @@ final class AppDependencies {
     this._closeDatabase,
     this._closeSearchIndexes,
     this.authenticationRepository,
-    this.sessionRepository,
+    this.accountSessionRepository,
     AnalyticsRepository? analyticsRepository,
     Random? random,
   }) : analyticsRepository = analyticsRepository ?? AnalyticsRepository.none(),
@@ -39,19 +39,22 @@ final class AppDependencies {
 
   /// Opens the repositories and data clients of [configuration]. Events go
   /// to [analyticsRepository], which the app chose, or nowhere. Pass an
-  /// existing [entitlementRepository] or a [storeClient] to build one.
-  /// Supplying a session repository does not open a session.
+  /// existing [entitlementRepository] or a [storeClient] to build one, with
+  /// a [purchaseOwnershipClient] for web recovery and transfers.
+  /// Supplying an account session repository does not open a session.
   factory AppDependencies.open(
     QuizAppConfiguration configuration, {
     AnalyticsRepository? analyticsRepository,
     AuthenticationRepository? authenticationRepository,
-    SessionRepository? sessionRepository,
+    AccountSessionRepository? accountSessionRepository,
     EntitlementRepository? entitlementRepository,
     StoreClient? storeClient,
+    PurchaseOwnershipClient? purchaseOwnershipClient,
   }) {
-    if (entitlementRepository != null && storeClient != null) {
+    if (entitlementRepository != null &&
+        (storeClient != null || purchaseOwnershipClient != null)) {
       throw ArgumentError(
-        'Supply either entitlementRepository or storeClient.',
+        'Supply either entitlementRepository or its clients.',
       );
     }
     final bankId = configuration.questionBank.id;
@@ -85,6 +88,7 @@ final class AppDependencies {
           switch (storeClient) {
             WebStoreClient() => StoreEntitlementRepository.web(
               client: storeClient,
+              ownershipClient: purchaseOwnershipClient,
               keyPrefix: configuration.storageName,
               policy: configuration.featurePolicy,
               allowsOverride: kDebugMode,
@@ -94,6 +98,7 @@ final class AppDependencies {
                 keyPrefix: configuration.storageName,
               ),
               client: storeClient,
+              ownershipClient: purchaseOwnershipClient,
               policy: configuration.featurePolicy,
               allowsOverride: kDebugMode,
             ),
@@ -106,7 +111,7 @@ final class AppDependencies {
       questionBank: bundledQuestionBank(configuration.questionBank),
       analyticsRepository: analyticsRepository,
       authenticationRepository: authenticationRepository,
-      sessionRepository: sessionRepository,
+      accountSessionRepository: accountSessionRepository,
     );
   }
 
@@ -136,7 +141,7 @@ final class AppDependencies {
 
   /// Optional account-scoped sessions. The owner closes this repository
   /// without revoking the server session.
-  final SessionRepository? sessionRepository;
+  final AccountSessionRepository? accountSessionRepository;
 
   /// Counts the screens the user sees with [analyticsRepository]. One for the
   /// app's navigator, made once.
@@ -164,7 +169,7 @@ final class AppDependencies {
       _closeUserData(),
       Future<void>.sync(settingsRepository.close),
       entitlementRepository.close(),
-      ?sessionRepository?.close(),
+      ?accountSessionRepository?.close(),
       _closeSearches(),
       questionBank.close(),
     ]);

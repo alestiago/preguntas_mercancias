@@ -5,10 +5,11 @@ const cloudRunAudience =
   /^\/projects\/\d+\/locations\/[a-z0-9-]+\/services\/[a-z0-9-]+$/;
 const client = new OAuth2Client();
 
+/** Who is signed in. Where the data comes from is a separate choice (see `environment.ts`). */
 export type Staff = {
   email: string;
   subject: string;
-  source: "fixtures" | "emulator" | "firebase";
+  provider: "iap" | "local";
 };
 
 async function iapKeys() {
@@ -28,7 +29,7 @@ export async function authenticateStaff(
     return {
       email: "admin@example.com",
       subject: "local-admin",
-      source: env.REPASAR_ADMIN_DATA === "emulator" ? "emulator" : "fixtures",
+      provider: "local",
     };
   }
 
@@ -70,7 +71,7 @@ export async function authenticateStaff(
       claims.exp - claims.iat > 660
     )
       return null;
-    return { email: claims.email, subject: claims.sub, source: "firebase" };
+    return { email: claims.email, subject: claims.sub, provider: "iap" };
   } catch {
     // Google verification errors can include the entire JWT.
     return null;

@@ -1,22 +1,19 @@
-import type { SessionDevice } from "@repasar/user_repositories/model";
-export { sessionLimit } from "@repasar/user_repositories/model";
+import type {
+  AccountDevice,
+  AccountKind,
+} from "@repasar/user-repositories/model";
+export { accountSessionLimit as sessionLimit } from "@repasar/user-repositories/model";
+export type { AccountKind };
 
-export type Device = SessionDevice;
+export type Device = AccountDevice;
 
 export type Account = {
   uid: string;
   name: string;
   email: string | null;
-  method: "Google" | "Correo" | "Invitado";
+  kind: AccountKind;
   created: number;
   devices: Device[];
-};
-
-export const sessionLabels = {
-  active: "Activa",
-  closed: "Cerrada",
-  revoked: "Revocada",
-  expired: "Caducada",
 };
 
 export function recentlyActive(device: Device, now: number) {
@@ -35,23 +32,4 @@ export function normalize(value: string) {
 
 export function mostRecentFirst(a: Device, b: Device) {
   return b.lastActive - a.lastActive;
-}
-
-export function relativeTime(time: number, now: number) {
-  const minutes = Math.floor((now - time) / 60_000);
-  if (minutes < 1) return "Ahora";
-  if (minutes < 60) return `Hace ${minutes} min`;
-  if (minutes < 1440) return `Hace ${Math.floor(minutes / 60)} h`;
-  const days = Math.floor(minutes / 1440);
-  return days === 1 ? "Hace 1 día" : `Hace ${days} días`;
-}
-
-export function formatDate(time: number, withTime = false) {
-  return new Intl.DateTimeFormat("es-ES", {
-    timeZone: "UTC",
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    ...(withTime && { hour: "2-digit", minute: "2-digit" }),
-  }).format(time);
 }

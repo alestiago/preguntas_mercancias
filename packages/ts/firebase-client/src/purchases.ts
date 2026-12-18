@@ -1,29 +1,21 @@
 import { createHash } from "node:crypto";
-import {
-  Timestamp,
-  type Firestore,
-  type Transaction,
-} from "firebase-admin/firestore";
+import { Timestamp, type Firestore } from "firebase-admin/firestore";
 import { z } from "zod";
-import { uidSchema } from "./schemas.ts";
+import { FirestoreReader, FirestoreWriter } from "./firestore.ts";
+import {
+  bankIdSchema,
+  purchaseIdSchema,
+  referenceSchema,
+  uidSchema,
+} from "./ids.ts";
 
-export const referenceSchema = z
-  .string()
-  .min(1)
-  .max(512)
-  .regex(/^[!-~]+$/);
 export const paymentKeySchema = z.strictObject({
   provider: z.enum(["stripe", "app_store", "play_store"]),
   paymentRef: referenceSchema,
 });
 
-export const purchaseIdSchema = z.string().regex(/^[a-f0-9]{64}$/);
 export const offerSchema = z.strictObject({
-  bankId: z
-    .string()
-    .min(1)
-    .max(128)
-    .regex(/^[a-z0-9_-]+$/),
+  bankId: bankIdSchema,
   productId: z.literal("premium"),
   amountMinor: z.int().nonnegative(),
   currency: z.string().regex(/^[A-Z]{3}$/),
@@ -79,81 +71,45 @@ function parsePurchase(id: string, data: unknown) {
   return record;
 }
 
-export class PurchaseReader {
-  private readonly db: Firestore;
-  private readonly transaction?: Transaction;
+function purchaseRef(db: Firestore, id: string) {
+  return db.collection("purchases").doc(purchaseIdSchema.parse(id));
+}
 
-  constructor(db: Firestore, transaction?: Transaction) {
-    this.db = db;
-    this.transaction = transaction;
-  }
-
+export class PurchaseReader extends FirestoreReader {
   async get(key: PaymentKey): Promise<PurchaseDocument | null> {
     return this.getById(purchaseId(key));
   }
 
   async getById(id: string): Promise<PurchaseDocument | null> {
-    const ref = this.db.collection("purchases").doc(purchaseIdSchema.parse(id));
-    const snapshot = await (this.transaction?.get(ref) ?? ref.get());
+    const snapshot = await this.getDocument(purchaseRef(this.db, id));
     return snapshot.exists ? parsePurchase(snapshot.id, snapshot.data()) : null;
   }
 
   async list(uid: string): Promise<PurchaseDocument[]> {
-    const query = this.db
-      .collection("purchases")
-      .where("uid", "==", uidSchema.parse(uid));
-    const result = await (this.transaction?.get(query) ?? query.get());
+    const result = await this.getQuery(
+      this.db.collection("purchases").where("uid", "==", uidSchema.parse(uid)),
+    );
     return result.docs.map((doc) => parsePurchase(doc.id, doc.data()));
   }
 }
 
-export class PurchaseWriter {
-  private readonly db: Firestore;
-  private readonly transaction: Transaction;
-
-  constructor(db: Firestore, transaction: Transaction) {
-    this.db = db;
-    this.transaction = transaction;
-  }
-
+export class PurchaseWriter extends FirestoreWriter {
   create(record: PurchaseDocument) {
     const purchase = purchaseSchema.parse(record);
-    this.transaction.create(
-      this.db.collection("purchases").doc(purchaseId(purchase)),
-      purchase,
-    );
+    this.tx.create(purchaseRef(this.db, purchaseId(purchase)), purchase);
   }
 
   setOwner(record: PurchaseDocument, uid: string | null) {
-    this.transaction.update(
-      this.db.collection("purchases").doc(purchaseId(record)),
-      {
-        uid: uidSchema.nullable().parse(uid),
-      },
-    );
+    this.tx.update(purchaseRef(this.db, purchaseId(record)), {
+      uid: uidSchema.nullable().parse(uid),
+    });
   }
 
   // Update just the refund marker. There is deliberately no general overwrite.
   refund(record: PurchaseDocument, refundedAt: Timestamp) {
     const purchase = purchaseSchema.parse({ ...record, refundedAt });
-    this.transaction.update(
-      this.db.collection("purchases").doc(purchaseId(purchase)),
-      { refundedAt: purchase.refundedAt },
-    );
+    this.tx.update(purchaseRef(this.db, purchaseId(purchase)), {
+      refundedAt: purchase.refundedAt,
+    });
   }
 }
-
-export function purchaseStores(db: Firestore) {
-  return {
-    reader: new PurchaseReader(db),
-    runTransaction<T>(
-      fn: (reader: PurchaseReader, writer: PurchaseWriter) => Promise<T>,
-    ) {
-      return db.runTransaction((tx) =>
-        fn(new PurchaseReader(db, tx), new PurchaseWriter(db, tx)),
-      );
-    },
-  };
-}
-
-export type PurchaseStores = ReturnType<typeof purchaseStores>;

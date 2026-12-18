@@ -1,18 +1,22 @@
 import { randomBytes } from "node:crypto";
-import { emulatorClient, firebaseClient } from "@repasar/firebase-client";
+import {
+  emulatorClient,
+  projectClient,
+  type FirebaseClient,
+} from "@repasar/firebase-client";
 import {
   AccountLifecycleRepository,
+  AccountSessionsRepository,
   OrdersRepository,
   PurchasesRepository,
   RecoveryRepository,
-  SessionDevicesRepository,
-} from "@repasar/user_repositories";
+} from "@repasar/user-repositories";
 import { createBilling, type Billing } from "./stripe.js";
 import { createTransport } from "nodemailer";
 import { z } from "zod";
 
 export interface Options {
-  firebase: ReturnType<typeof firebaseClient>;
+  firebase: FirebaseClient;
   secret: Buffer;
   origins: string[];
   clock?: () => number;
@@ -20,19 +24,22 @@ export interface Options {
   sendCode?: (email: string, code: string) => Promise<void>;
 }
 
-export function runtime(options: Options) {
-  const { firebase, secret } = options;
+// Services reach Firestore only through the repositories, and Firebase Auth through `auth`.
+export function runtime({ firebase, ...options }: Options) {
+  const { secret } = options;
   if (secret.length < 32)
     throw new Error("API_SECRET requires 32 random bytes");
   const clock = options.clock ?? Date.now;
+  const { auth, stores } = firebase;
   return {
     ...options,
     clock,
-    sessions: new SessionDevicesRepository(firebase.sessionDevices, clock),
-    purchases: new PurchasesRepository(firebase.purchases, clock),
-    orders: new OrdersRepository(firebase.billing, clock),
-    recovery: new RecoveryRepository(firebase.billing, secret, clock),
-    lifecycle: new AccountLifecycleRepository(firebase.billing, clock),
+    auth,
+    sessions: new AccountSessionsRepository(stores, clock),
+    purchases: new PurchasesRepository(stores, clock),
+    orders: new OrdersRepository(stores, clock),
+    recovery: new RecoveryRepository(stores, secret, clock),
+    lifecycle: new AccountLifecycleRepository(stores, clock),
   };
 }
 export type Runtime = ReturnType<typeof runtime>;
@@ -42,11 +49,9 @@ export function environment(): Options {
   const local = env.REPASAR_API_EMULATOR === "1";
   if (local && (env.K_SERVICE || env.NODE_ENV === "production"))
     throw new Error("Emulator mode is local only");
-  if (
-    !local &&
-    (env.FIRESTORE_EMULATOR_HOST || env.FIREBASE_AUTH_EMULATOR_HOST)
-  )
-    throw new Error("Unexpected emulator configuration");
+  const firebase = local
+    ? emulatorClient()
+    : projectClient(env.FIREBASE_PROJECT_ID);
   const origins = (env.WEB_ORIGINS ?? "")
     .split(",")
     .filter(Boolean)
@@ -65,9 +70,7 @@ export function environment(): Options {
       return value;
     });
   const result: Options = {
-    firebase: local
-      ? emulatorClient()
-      : firebaseClient(z.string().min(1).parse(env.FIREBASE_PROJECT_ID)),
+    firebase,
     secret:
       local && !env.API_SECRET
         ? randomBytes(32)

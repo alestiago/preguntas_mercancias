@@ -5,7 +5,7 @@ RUN npm install -g pnpm@11.28.11
 COPY pnpm-workspace.yaml ./
 COPY apps/admin/package.json apps/admin/pnpm-lock.yaml apps/admin/
 COPY packages/ts/firebase-client/package.json packages/ts/firebase-client/pnpm-lock.yaml packages/ts/firebase-client/
-COPY packages/ts/user_repositories/package.json packages/ts/user_repositories/pnpm-lock.yaml packages/ts/user_repositories/
+COPY packages/ts/user-repositories/package.json packages/ts/user-repositories/pnpm-lock.yaml packages/ts/user-repositories/
 RUN pnpm --filter repasar-admin... install --frozen-lockfile
 
 COPY packages/ts/ packages/ts/

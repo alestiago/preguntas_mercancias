@@ -2,6 +2,7 @@ import { fastifyConnectPlugin } from "@connectrpc/connect-fastify";
 import cors from "@fastify/cors";
 import rateLimit from "@fastify/rate-limit";
 import { fastify } from "fastify";
+import { RecoveryService } from "../gen/repasar/api/services/recovery/v1/service_pb.js";
 import { routes } from "./connect.js";
 import { guard } from "./platform/auth.js";
 import { runtime, environment, type Options } from "./platform/runtime.js";
@@ -28,7 +29,7 @@ export async function createServer(options: Options = environment()) {
   server.addHook("onRequest", async (request, reply) => {
     if (
       request.method === "POST" &&
-      request.url.startsWith("/repasar.api.services.recovery.")
+      request.url.startsWith(`/${RecoveryService.typeName}/`)
     )
       await recoveryLimit.call(server, request, reply);
   });

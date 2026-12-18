@@ -23,10 +23,10 @@ firebase emulators:start --project demo-repasar --only auth,firestore --config f
 En otra terminal, desde la misma raíz, crea una cuenta de ejemplo y arranca el panel.
 
 ```sh
-pnpm --filter repasar-admin seed:emulator
+pnpm --filter @repasar/user-repositories seed:emulator
 pnpm --filter repasar-admin dev:emulator
 ```
 
 Abre [Usuarios](http://127.0.0.1:3000) y selecciona **Alba Demo**. Cada ejecución de la carga crea una cuenta con dos sesiones activas y una cerrada. Recarga la página para consultar de nuevo los datos.
 
-El emulador es una opción de datos del modo Fake. El servidor obtiene las cuentas de Auth y el historial mediante [SessionDevicesRepository](../../packages/ts/user_repositories/src/index.ts). Carga hasta 20 usuarios por consulta. Los filtros de nombres y dispositivos actúan sobre las cuentas cargadas. Usa la búsqueda exacta por correo o UID para consultar el resto del directorio.
+El emulador es una opción de datos del modo Fake. El servidor obtiene las cuentas de Auth y el historial mediante [AccountSessionsRepository](../../packages/ts/user-repositories/src/account-sessions.ts). Carga hasta 20 usuarios por consulta. Los filtros de nombres y dispositivos actúan sobre las cuentas cargadas. Usa la búsqueda exacta por correo o UID para consultar el resto del directorio.

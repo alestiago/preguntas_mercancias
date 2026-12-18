@@ -26,9 +26,9 @@ importers:
       '@repasar/firebase-client':
         specifier: workspace:*
         version: link:../../packages/ts/firebase-client
-      '@repasar/user_repositories':
+      '@repasar/user-repositories':
         specifier: workspace:*
-        version: link:../../packages/ts/user_repositories
+        version: link:../../packages/ts/user-repositories
       fastify:
         specifier: ^5.12.8
         version: 5.12.8

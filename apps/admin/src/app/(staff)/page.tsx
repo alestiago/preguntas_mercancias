@@ -1,5 +1,6 @@
+import { Admin } from "../../features/admin/Admin";
 import { loadDirectory } from "../../features/users/directory";
-import { Admin } from "../../features/users/Admin";
+import { dataSource } from "../../lib/server/environment";
 import { requireCurrentUser } from "../../lib/server/iap";
 
 export default async function Page({ searchParams }: PageProps<"/">) {
@@ -14,7 +15,8 @@ export default async function Page({ searchParams }: PageProps<"/">) {
       directory={directory}
       initialTime={now}
       email={staff.email}
-      source={staff.source}
+      provider={staff.provider}
+      source={dataSource(process.env)}
     />
   );
 }

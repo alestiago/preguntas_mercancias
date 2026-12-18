@@ -6,20 +6,20 @@ import 'package:intl/intl.dart';
 import 'package:repasar_api_client/repasar_api_client.dart' as api;
 import 'package:uuid/uuid.dart';
 
-/// Checkout is pending until a subsequent server sync returns a paid grant.
-/// The shell supplies browser navigation and proof for the destination UID.
+import 'connect.dart';
+
+/// [WebStoreClient] over the Billing and Entitlements services. Checkout is
+/// pending until a subsequent server sync returns a paid grant. The shell
+/// supplies browser navigation.
 final class RepasarStoreClient implements WebStoreClient {
   RepasarStoreClient({
     required rpc.Transport transport,
     required this.userId,
     required this.bankId,
     required this._launchCheckout,
-    required this._getIdTokenFor,
   }) : _billing = api.BillingServiceClient(transport),
        _sessions = api.SessionsServiceClient(transport),
-       _entitlements = api.EntitlementsServiceClient(transport),
-       _accounts = api.AccountsServiceClient(transport),
-       _recovery = api.RecoveryServiceClient(transport) {
+       _entitlements = api.EntitlementsServiceClient(transport) {
     if (userId.isEmpty || bankId.isEmpty) {
       throw ArgumentError('An account and bank are required.');
     }
@@ -30,12 +30,9 @@ final class RepasarStoreClient implements WebStoreClient {
   @override
   final String bankId;
   final Future<void> Function(Uri url) _launchCheckout;
-  final Future<String?> Function(String userId) _getIdTokenFor;
   final api.BillingServiceClient _billing;
   final api.SessionsServiceClient _sessions;
   final api.EntitlementsServiceClient _entitlements;
-  final api.AccountsServiceClient _accounts;
-  final api.RecoveryServiceClient _recovery;
   final _events = StreamController<StoreTransaction>();
   final _attempts = <String, String>{};
 
@@ -44,13 +41,7 @@ final class RepasarStoreClient implements WebStoreClient {
   @override
   Stream<StoreTransaction> get transactions => _events.stream;
 
-  Future<String> _checkAccount() async {
-    final session = (await _sessions.current(api.CurrentRequest())).session;
-    if (session.uid != userId || session.handle.isEmpty) {
-      throw rpc.ConnectException(rpc.Code.unauthenticated, 'Account changed');
-    }
-    return session.handle;
-  }
+  Future<String> _checkAccount() => currentHandle(_sessions, userId);
 
   @override
   Future<List<StoreProduct>> products(Set<String> productIds) =>
@@ -164,86 +155,15 @@ final class RepasarStoreClient implements WebStoreClient {
     // Stripe delivery is acknowledged by the webhook on the server.
   }
 
-  @override
-  Future<String> startRecovery(String email) => _ownershipCall(() async {
-    final result = await _recovery.startRecovery(
-      api.StartRecoveryRequest(email: email, bankId: bankId),
-    );
-    if (result.requestId.isEmpty) {
-      throw const OwnershipException(OwnershipFailure.unavailable);
-    }
-    return result.requestId;
-  });
-
-  @override
-  Future<bool> confirmRecovery({
-    required String requestId,
-    required String code,
-    required bool confirm,
-  }) => _ownershipCall(
-    () async => (await _recovery.confirmRecovery(
-      api.ConfirmRecoveryRequest(
-        requestId: requestId,
-        code: code,
-        confirm: confirm,
-      ),
-    )).requiresReview,
-  );
-
-  @override
-  Future<bool> transferPurchase({
-    required String purchaseId,
-    required String sourceToken,
-    required bool consent,
-  }) => _ownershipCall(() async {
-    final token = await _getIdTokenFor(userId);
-    if (token == null || token.isEmpty) {
-      throw const OwnershipException(OwnershipFailure.unauthenticated);
-    }
-    final headers = rpc.Headers()
-      ..add('authorization', 'Bearer $token')
-      ..add('x-repasar-source-token', 'Bearer $sourceToken');
-    return (await _accounts.transferPurchase(
-      api.TransferPurchaseRequest(purchaseId: purchaseId, consent: consent),
-      headers: headers,
-    )).requiresReview;
-  });
-
-  Future<T> _ownershipCall<T>(Future<T> Function() call) async {
-    try {
-      await _checkAccount();
-      return await call();
-    } on OwnershipException {
-      rethrow;
-    } on rpc.ConnectException catch (error) {
-      throw OwnershipException(switch (error.code) {
-        rpc.Code.unauthenticated => OwnershipFailure.unauthenticated,
-        rpc.Code.resourceExhausted => OwnershipFailure.throttled,
-        rpc.Code.permissionDenied ||
-        rpc.Code.invalidArgument ||
-        rpc.Code.failedPrecondition => OwnershipFailure.invalid,
-        _ => OwnershipFailure.unavailable,
-      });
-    } on Object {
-      throw const OwnershipException(OwnershipFailure.unavailable);
-    }
-  }
-
-  static Future<T> _storeCall<T>(Future<T> Function() call) async {
-    try {
-      return await call();
-    } on StoreClientException {
-      rethrow;
-    } on rpc.ConnectException catch (error) {
-      throw StoreClientException(switch (error.code) {
-        rpc.Code.alreadyExists => StoreFailure.alreadyOwned,
-        rpc.Code.notFound => StoreFailure.productUnavailable,
-        rpc.Code.permissionDenied ||
-        rpc.Code.unauthenticated => StoreFailure.paymentNotAllowed,
-        _ => StoreFailure.storeUnavailable,
-      });
-    } on Object {
-      throw const StoreClientException(StoreFailure.storeUnavailable);
-    }
-  }
+  static Future<T> _storeCall<T>(Future<T> Function() call) =>
+      translateErrors<T, StoreClientException>(
+        call,
+        (code) => StoreClientException(switch (code) {
+          rpc.Code.alreadyExists => StoreFailure.alreadyOwned,
+          rpc.Code.notFound => StoreFailure.productUnavailable,
+          rpc.Code.permissionDenied ||
+          rpc.Code.unauthenticated => StoreFailure.paymentNotAllowed,
+          _ => StoreFailure.storeUnavailable,
+        }),
+      );
 }

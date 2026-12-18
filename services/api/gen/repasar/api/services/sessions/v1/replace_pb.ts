@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file repasar/api/services/sessions/v1/replace.proto.
  */
 export const file_repasar_api_services_sessions_v1_replace: GenFile = /*@__PURE__*/
-  fileDesc("Ci5yZXBhc2FyL2FwaS9zZXJ2aWNlcy9zZXNzaW9ucy92MS9yZXBsYWNlLnByb3RvEiByZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MSJdCg5SZXBsYWNlUmVxdWVzdBI4CgZkZXZpY2UYASABKAsyKC5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MS5EZXZpY2USEQoJY2hhbGxlbmdlGAIgASgJIk0KD1JlcGxhY2VSZXNwb25zZRI6CgdzZXNzaW9uGAEgASgLMikucmVwYXNhci5hcGkuc2VydmljZXMuc2Vzc2lvbnMudjEuU2Vzc2lvbmIGcHJvdG8z", [file_repasar_api_services_sessions_v1_types]);
+  fileDesc("Ci5yZXBhc2FyL2FwaS9zZXJ2aWNlcy9zZXNzaW9ucy92MS9yZXBsYWNlLnByb3RvEiByZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MSJuCg5SZXBsYWNlUmVxdWVzdBI4CgZkZXZpY2UYASABKAsyKC5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MS5EZXZpY2USEQoJY2hhbGxlbmdlGAIgASgJEg8KB2JhbmtfaWQYAyABKAkiTQoPUmVwbGFjZVJlc3BvbnNlEjoKB3Nlc3Npb24YASABKAsyKS5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MS5TZXNzaW9uYgZwcm90bzM", [file_repasar_api_services_sessions_v1_types]);
 
 /**
  * @generated from message repasar.api.services.sessions.v1.ReplaceRequest
@@ -27,6 +27,13 @@ export type ReplaceRequest = Message<"repasar.api.services.sessions.v1.ReplaceRe
    * @generated from field: string challenge = 2;
    */
   challenge: string;
+
+  /**
+   * Must match the Open call that returned the challenge.
+   *
+   * @generated from field: string bank_id = 3;
+   */
+  bankId: string;
 };
 
 /**

@@ -1,18 +1,16 @@
 import { randomUUID } from "node:crypto";
 import { Code, ConnectError, type ServiceImpl } from "@connectrpc/connect";
 import { z } from "zod";
+import { accountKind } from "@repasar/user-repositories";
 import type { RecoveryService } from "../../../gen/repasar/api/services/recovery/v1/service_pb.js";
-import { current, invalid, unavailable } from "../../platform/auth.js";
+import { current } from "../../platform/auth.js";
+import { isBank } from "../../platform/catalog.js";
+import { invalid, unavailable } from "../../platform/errors.js";
 import type { Runtime } from "../../platform/runtime.js";
 
 async function guest(runtime: Runtime, uid: string) {
-  const account = await runtime.firebase.auth.getUser(uid);
-  return (
-    !account.disabled &&
-    !account.email &&
-    !account.phoneNumber &&
-    account.providerData.length === 0
-  );
+  const account = await runtime.auth.getUser(uid);
+  return !account.disabled && accountKind(account) === "guest";
 }
 
 async function start(
@@ -39,24 +37,16 @@ async function start(
       session.metadata?.bankId !== bankId
     )
       continue;
-    const order = await runtime.firebase.billing.reader.orders.byCheckout(
+    const purchase = await runtime.recovery.recoverable(
       session.id,
+      bankId,
+      targetUid,
     );
-    if (!order?.purchaseId || order.bankId !== bankId) continue;
-    const purchase = await runtime.firebase.purchases.reader.getById(
-      order.purchaseId,
-    );
-    if (
-      !purchase ||
-      purchase.uid === targetUid ||
-      purchase.refundedAt ||
-      purchase.expiresAt.toMillis() <= runtime.clock()
-    )
+    if (!purchase) continue;
+    if (purchase.ownerUid && !(await guest(runtime, purchase.ownerUid)))
       continue;
-    if (purchase.uid && !(await guest(runtime, purchase.uid))) continue;
     const code = await runtime.recovery.issue({
-      purchaseId: order.purchaseId,
-      ownerUid: purchase.uid,
+      ...purchase,
       targetUid,
       requestId,
     });
@@ -70,7 +60,7 @@ export function createRecoveryService(
 ): ServiceImpl<typeof RecoveryService> {
   return {
     async startRecovery({ email, bankId }, context) {
-      if (!z.email().safeParse(email).success || bankId !== "mercancias")
+      if (!z.email().safeParse(email).success || !isBank(bankId))
         invalid("Invalid recovery details");
       if (!runtime.billing || !runtime.sendCode) unavailable();
       const requestId = randomUUID();
@@ -94,10 +84,7 @@ export function createRecoveryService(
         Code.PermissionDenied,
       );
       const targetUid = current(context).uid;
-      const request =
-        await runtime.firebase.billing.reader.recoveryCodes.byRequest(
-          requestId,
-        );
+      const request = await runtime.recovery.request(requestId);
       if (
         !request ||
         request.targetUid !== targetUid ||
@@ -105,11 +92,7 @@ export function createRecoveryService(
         (request.ownerUid && !(await guest(runtime, request.ownerUid)))
       )
         throw failure;
-      const { purchaseId, ownerUid } = request;
-      const status = await runtime.recovery.confirm(
-        { purchaseId, ownerUid, targetUid, requestId },
-        code,
-      );
+      const status = await runtime.recovery.confirm(request, code);
       if (status === "invalid") throw failure;
       return { requiresReview: status === "review" };
     },

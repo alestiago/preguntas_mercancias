@@ -21,9 +21,11 @@ export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
 class OpenRequest extends $pb.GeneratedMessage {
   factory OpenRequest({
     $0.Device? device,
+    $core.String? bankId,
   }) {
     final result = OpenRequest._();
     if (device != null) result.device = device;
+    if (bankId != null) result.bankId = bankId;
     return result;
   }
 
@@ -43,6 +45,7 @@ class OpenRequest extends $pb.GeneratedMessage {
       createEmptyInstance: OpenRequest.$_createMessage)
     ..aOM<$0.Device>(1, _omitFieldNames ? '' : 'device',
         subBuilder: $0.Device.$_createMessage)
+    ..aOS(2, _omitFieldNames ? '' : 'bankId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -77,6 +80,16 @@ class OpenRequest extends $pb.GeneratedMessage {
   void clearDevice() => $_clearField(1);
   @$pb.TagNumber(1)
   $0.Device ensureDevice() => $_ensure(0);
+
+  /// The product whose device limit the session counts against.
+  @$pb.TagNumber(2)
+  $core.String get bankId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set bankId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasBankId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearBankId() => $_clearField(2);
 }
 
 enum OpenResponse_Result { session, limit, notSet }

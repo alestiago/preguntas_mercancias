@@ -3,6 +3,7 @@
 /// (`EntitlementStorage`).
 library;
 
+export 'src/client/purchase_ownership_client.dart';
 export 'src/client/store_client.dart';
 export 'src/client/web_store_client.dart';
 export 'src/client/store_client_exception.dart';

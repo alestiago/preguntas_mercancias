@@ -43,7 +43,7 @@ The repositories, one per domain:
 | `SearchRepository` | Finding questions and glossary terms, and indexing them |
 | `AnalyticsRepository` | What the apps count: the event catalog, the screens, consent and the `app` tag, over an `AnalyticsClient` (PostHog) |
 | `AuthenticationRepository` | The current account, sign-in, sign-out and ID tokens through an injected `AuthenticationClient`. Session limits and purchases stay separate. |
-| `SessionRepository` | Per-account server sessions, replacement choices, device history, activity reporting and revocation. A shared installation key survives account changes. |
+| `AccountSessionRepository` | Per-account server sessions (sign-ins on a device, not practice sessions), replacement choices, device history, activity reporting and revocation. A shared installation key survives account changes. |
 | `EntitlementRepository` | What the user may use under the app's policy, what they bought and the uses of limited features ([ADR 0012](0012-entitlement-repository.md)) |
 
 Analytics is a repository too (2026-12-10): `AnalyticsRepository` holds the

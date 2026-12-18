@@ -10,7 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:quiz_entitlements/quiz_entitlements.dart';
 import 'package:repasar_api_client/repasar_api_client.dart' as api;
 import 'package:repasar_client/repasar_client.dart';
-import 'package:session_repository/session_repository.dart';
+import 'package:account_session_repository/account_session_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const phone = (name: 'Phone', platform: 'iOS', kind: DeviceKind.phone);
@@ -18,6 +18,7 @@ final session = api.Session(
   uid: 'owner',
   handle: 'active',
   expiresAtMs: Int64(2100000000000),
+  bankId: 'mercancias',
 );
 final paid = DateTime.utc(2025);
 final end = DateTime.utc(2035);
@@ -63,73 +64,77 @@ final class _Failure {
 void main() {
   test('Connect exchange, selection, history, activity and deletion use the correct fields', () async {
     final calls = <String>[];
-    final client = RepasarSessionClient(
-      transport((method, bytes, headers) {
-        calls.add(method);
-        expect(headers.get('connect-protocol-version')?.single, '1');
-        expect(
-          headers.get('authorization')?.single,
-          {'Open', 'Replace', 'DeleteAccount'}.contains(method)
-              ? 'Bearer proof'
-              : null,
-        );
-        switch (method) {
-          case 'Open':
-            final request = api.OpenRequest.fromBuffer(bytes);
-            expect(request.device.key, 'key');
-            expect(request.device.kind, api.DeviceKind.DEVICE_KIND_PHONE);
-            return api.OpenResponse(
-              limit: api.SessionLimit(
-                choices: [
-                  api.Replacement(
-                    label: 'Old',
-                    challenge: 'opaque',
-                    lastActiveAtMs: Int64(123456),
-                  ),
-                ],
-              ),
-            ).writeToBuffer();
-          case 'Replace':
-            final request = api.ReplaceRequest.fromBuffer(bytes);
-            expect(request.challenge, 'opaque');
-            expect(request.device.key, 'key');
-            return api.ReplaceResponse(session: session).writeToBuffer();
-          case 'Current':
-            return api.CurrentResponse(session: session).writeToBuffer();
-          case 'List':
-            return api.ListResponse(
-              limit: 2,
-              devices: [
-                api.DeviceHistory(
-                  name: 'Phone',
-                  platform: 'iOS',
-                  kind: api.DeviceKind.DEVICE_KIND_PHONE,
-                  current: true,
-                  handle: 'active',
-                  status: api.SessionStatus.SESSION_STATUS_ACTIVE,
-                  firstSeenAtMs: Int64(10),
-                  lastActiveAtMs: Int64(12),
+    final sessionTransport = transport((method, bytes, headers) {
+      calls.add(method);
+      expect(headers.get('connect-protocol-version')?.single, '1');
+      expect(
+        headers.get('authorization')?.single,
+        {'Open', 'Replace', 'DeleteAccount'}.contains(method)
+            ? 'Bearer proof'
+            : null,
+      );
+      switch (method) {
+        case 'Open':
+          final request = api.OpenRequest.fromBuffer(bytes);
+          expect(request.device.key, 'key');
+          expect(request.device.kind, api.DeviceKind.DEVICE_KIND_PHONE);
+          expect(request.bankId, 'mercancias');
+          return api.OpenResponse(
+            limit: api.SessionLimit(
+              choices: [
+                api.Replacement(
+                  label: 'Old',
+                  challenge: 'opaque',
+                  lastActiveAtMs: Int64(123456),
                 ),
               ],
-            ).writeToBuffer();
-          case 'RecordActivity':
-            return api.RecordActivityResponse(updated: true).writeToBuffer();
-          case 'Revoke':
-            expect(api.RevokeRequest.fromBuffer(bytes).handle, 'other');
-            return api.RevokeResponse().writeToBuffer();
-          case 'DeleteAccount':
-            expect(api.DeleteAccountRequest.fromBuffer(bytes).confirm, isTrue);
-            return api.DeleteAccountResponse().writeToBuffer();
-          default:
-            throw StateError(method);
-        }
-      }),
+            ),
+          ).writeToBuffer();
+        case 'Replace':
+          final request = api.ReplaceRequest.fromBuffer(bytes);
+          expect(request.challenge, 'opaque');
+          expect(request.device.key, 'key');
+          expect(request.bankId, 'mercancias');
+          return api.ReplaceResponse(session: session).writeToBuffer();
+        case 'Current':
+          return api.CurrentResponse(session: session).writeToBuffer();
+        case 'List':
+          return api.ListResponse(
+            limit: 2,
+            devices: [
+              api.DeviceHistory(
+                name: 'Phone',
+                platform: 'iOS',
+                kind: api.DeviceKind.DEVICE_KIND_PHONE,
+                current: true,
+                handle: 'active',
+                status: api.SessionStatus.SESSION_STATUS_ACTIVE,
+                firstSeenAtMs: Int64(10),
+                lastActiveAtMs: Int64(12),
+              ),
+            ],
+          ).writeToBuffer();
+        case 'RecordActivity':
+          return api.RecordActivityResponse(updated: true).writeToBuffer();
+        case 'Revoke':
+          expect(api.RevokeRequest.fromBuffer(bytes).handle, 'other');
+          return api.RevokeResponse().writeToBuffer();
+        case 'DeleteAccount':
+          expect(api.DeleteAccountRequest.fromBuffer(bytes).confirm, isTrue);
+          return api.DeleteAccountResponse().writeToBuffer();
+        default:
+          throw StateError(method);
+      }
+    });
+    final client = RepasarAccountSessionClient(
+      sessionTransport,
+      bankId: 'mercancias',
     );
     final limit = await client.open(
       token: 'proof',
       deviceKey: 'key',
       device: phone,
-    ) as SessionLimit;
+    ) as AccountSessionLimit;
     final choice = limit.choices.single;
     expect(choice.lastActiveAt.isUtc, isTrue);
     final active = await client.replace(
@@ -149,7 +154,8 @@ void main() {
     expect(history.devices.single.lastActiveAt.millisecondsSinceEpoch, 12);
     expect(await client.recordActivity(), isTrue);
     await client.revoke('other');
-    await client.deleteAccount(token: 'proof', confirm: true);
+    await RepasarAccountDeletionClient(sessionTransport)
+        .deleteAccount(token: 'proof', confirm: true);
     expect(calls, [
       'Open',
       'Replace',
@@ -161,10 +167,39 @@ void main() {
     ]);
   });
 
+  test('a session for another product is an invalid response', () async {
+    final client = RepasarAccountSessionClient(
+      transport(
+        (_, _, _) => api.CurrentResponse(
+          session: session.deepCopy()..bankId = 'scs_enfermero',
+        ).writeToBuffer(),
+      ),
+      bankId: 'mercancias',
+    );
+    await expectLater(
+      client.current(),
+      throwsA(
+        isA<AccountSessionException>().having(
+          (e) => e.failure,
+          'failure',
+          AccountSessionFailure.invalidResponse,
+        ),
+      ),
+    );
+    expect(
+      () => RepasarAccountSessionClient(
+        transport((_, _, _) => Uint8List(0)),
+        bankId: '',
+      ),
+      throwsArgumentError,
+    );
+  });
+
   test(
     'missing cookies, stale choices and malformed sessions are distinct',
     () async {
-      final client = RepasarSessionClient(
+      final client = RepasarAccountSessionClient(
+        bankId: 'mercancias',
         transport((method, _, _) {
           if (method == 'Current') throw const _Failure(401, 'unauthenticated');
           if (method == 'Replace') {
@@ -182,20 +217,20 @@ void main() {
           challenge: 'challenge',
         ),
         throwsA(
-          isA<SessionException>().having(
+          isA<AccountSessionException>().having(
             (e) => e.failure,
             'failure',
-            SessionFailure.stale,
+            AccountSessionFailure.stale,
           ),
         ),
       );
       await expectLater(
         client.open(token: 'proof', deviceKey: 'key', device: phone),
         throwsA(
-          isA<SessionException>().having(
+          isA<AccountSessionException>().having(
             (e) => e.failure,
             'failure',
-            SessionFailure.invalidResponse,
+            AccountSessionFailure.invalidResponse,
           ),
         ),
       );
@@ -204,6 +239,7 @@ void main() {
 
   group('web store', () {
     late RepasarStoreClient client;
+    late RepasarPurchaseOwnershipClient ownership;
     late _Store apiStore;
     late List<Uri> urls;
 
@@ -218,6 +254,11 @@ void main() {
         launchCheckout: (url) async {
           urls.add(url);
         },
+      );
+      ownership = RepasarPurchaseOwnershipClient(
+        transport: transport(apiStore.respond),
+        userId: 'owner',
+        bankId: 'mercancias',
         getIdTokenFor: (id) async => id == 'owner' ? 'destination' : null,
       );
     });
@@ -225,6 +266,7 @@ void main() {
     StoreEntitlementRepository repository() {
       final result = StoreEntitlementRepository.web(
         client: client,
+        ownershipClient: ownership,
         keyPrefix: 'demo',
         policy: FeaturePolicy.unrestricted,
       );
@@ -311,6 +353,42 @@ void main() {
         apiStore.offlineAfterRecovery = false;
         expect(await store.restore(), {Entitlement.premium});
         expect(apiStore.confirmations, 1);
+      },
+    );
+
+    test(
+      'recovery and transfers need an ownership client for the same account',
+      () async {
+        expect(
+          () => StoreEntitlementRepository.web(
+            client: client,
+            ownershipClient: RepasarPurchaseOwnershipClient(
+              transport: transport(apiStore.respond),
+              userId: 'other',
+              bankId: 'mercancias',
+              getIdTokenFor: (_) async => null,
+            ),
+            keyPrefix: 'demo',
+            policy: FeaturePolicy.unrestricted,
+          ),
+          throwsArgumentError,
+        );
+        final storeOnly = StoreEntitlementRepository.web(
+          client: client,
+          keyPrefix: 'demo',
+          policy: FeaturePolicy.unrestricted,
+        );
+        addTearDown(storeOnly.close);
+        await expectLater(
+          storeOnly.startRecovery('guest@example.org'),
+          throwsA(
+            isA<OwnershipException>().having(
+              (e) => e.failure,
+              'failure',
+              OwnershipFailure.unavailable,
+            ),
+          ),
+        );
       },
     );
 

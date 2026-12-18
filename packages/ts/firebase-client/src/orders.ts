@@ -1,12 +1,9 @@
 import { createHash } from "node:crypto";
-import {
-  Timestamp,
-  type Firestore,
-  type Transaction,
-} from "firebase-admin/firestore";
+import { Timestamp, type Firestore } from "firebase-admin/firestore";
 import { z } from "zod";
-import { uidSchema } from "./schemas.ts";
-import { offerSchema, purchaseIdSchema, referenceSchema } from "./purchases.ts";
+import { FirestoreReader, FirestoreWriter } from "./firestore.ts";
+import { purchaseIdSchema, referenceSchema, uidSchema } from "./ids.ts";
+import { offerSchema } from "./purchases.ts";
 
 const orderIdSchema = z.uuid();
 export const newOrderSchema = offerSchema.extend({
@@ -60,23 +57,14 @@ function parseOrder(id: string, data: unknown) {
   return order;
 }
 
-export class OrderReader {
-  private readonly db: Firestore;
-  private readonly tx?: Transaction;
-  constructor(db: Firestore, tx?: Transaction) {
-    this.db = db;
-    this.tx = tx;
-  }
-
+export class OrderReader extends FirestoreReader {
   async get(id: string) {
-    const ref = orderRef(this.db, id);
-    const snapshot = await (this.tx?.get(ref) ?? ref.get());
+    const snapshot = await this.getDocument(orderRef(this.db, id));
     return snapshot.exists ? parseOrder(snapshot.id, snapshot.data()) : null;
   }
 
   async byCheckout(reference: string) {
-    const ref = checkoutRef(this.db, reference);
-    const snapshot = await (this.tx?.get(ref) ?? ref.get());
+    const snapshot = await this.getDocument(checkoutRef(this.db, reference));
     if (!snapshot.exists) return null;
     const { orderId } = reservationSchema.parse(snapshot.data());
     const order = await this.get(orderId);
@@ -86,22 +74,14 @@ export class OrderReader {
   }
 
   async list(uid: string) {
-    const query = this.db
-      .collection("orders")
-      .where("uid", "==", uidSchema.parse(uid));
-    const result = await (this.tx?.get(query) ?? query.get());
+    const result = await this.getQuery(
+      this.db.collection("orders").where("uid", "==", uidSchema.parse(uid)),
+    );
     return result.docs.map((doc) => parseOrder(doc.id, doc.data()));
   }
 }
 
-export class OrderWriter {
-  private readonly db: Firestore;
-  private readonly tx: Transaction;
-  constructor(db: Firestore, tx: Transaction) {
-    this.db = db;
-    this.tx = tx;
-  }
-
+export class OrderWriter extends FirestoreWriter {
   create(order: OrderDocument) {
     this.tx.create(orderRef(this.db, order.id), orderSchema.parse(order));
   }

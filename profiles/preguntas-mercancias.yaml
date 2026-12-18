@@ -68,22 +68,37 @@ steps:
     run: gh auth login --web
 
   # --- Backend ------------------------------------------------------------
+  # Manual because it changes the shell's PATH. Homebrew's `node` formula is
+  # the latest major, not 24; node@24 is keg-only and stays off PATH.
   - id: backend-node
     title: Node.js 24 on PATH
     check: node -p process.versions.node | grep -q '^24[.]'
     manual:
       instructions: |
-        Install Node.js 24 with your version manager or brew install node@24.
-        Put its bin directory first on PATH and check node --version.
+        1. brew install node@24 (or use your version manager).
+        2. Add this line to ~/.zshrc, then open a new terminal:
+           export PATH="$(brew --prefix node@24)/bin:$PATH"
+        3. Check that node --version prints v24.
 
+  # Installed with Node 24's npm, so it lands next to that node.
   - id: backend-pnpm
     title: pnpm 11
     requires: [backend-node]
     check: pnpm --version | grep -q '^11[.]'
-    manual:
-      instructions: |
-        Install pnpm 11 with npm install --global pnpm@11.
-        Check pnpm --version in the terminal you use for the repository.
+    run: npm install --global pnpm@11
+    uninstall: npm uninstall --global pnpm
+
+  # The API, the admin portal and packages/ts. Each project keeps its own
+  # lockfile (pnpm-workspace.yaml). Presence only, like the Dart step: rerun
+  # `pnpm install --frozen-lockfile` from the root after a lockfile changes.
+  - id: backend-deps
+    title: Backend dependencies, resolved from the lockfiles
+    requires: [backend-pnpm]
+    check: >-
+      test -d "${NIDO_PROFILE_DIR:h}/apps/admin/node_modules"
+      && test -d "${NIDO_PROFILE_DIR:h}/services/api/node_modules"
+      && test -d "${NIDO_PROFILE_DIR:h}/packages/ts/user-repositories/node_modules"
+    run: cd "${NIDO_PROFILE_DIR:h}" && pnpm install --frozen-lockfile
 
   - id: backend-java
     title: Java 21 or newer for the Firestore emulator

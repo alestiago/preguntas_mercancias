@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file repasar/api/services/sessions/v1/open.proto.
  */
 export const file_repasar_api_services_sessions_v1_open: GenFile = /*@__PURE__*/
-  fileDesc("CityZXBhc2FyL2FwaS9zZXJ2aWNlcy9zZXNzaW9ucy92MS9vcGVuLnByb3RvEiByZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MSJHCgtPcGVuUmVxdWVzdBI4CgZkZXZpY2UYASABKAsyKC5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MS5EZXZpY2UilwEKDE9wZW5SZXNwb25zZRI8CgdzZXNzaW9uGAEgASgLMikucmVwYXNhci5hcGkuc2VydmljZXMuc2Vzc2lvbnMudjEuU2Vzc2lvbkgAEj8KBWxpbWl0GAIgASgLMi4ucmVwYXNhci5hcGkuc2VydmljZXMuc2Vzc2lvbnMudjEuU2Vzc2lvbkxpbWl0SABCCAoGcmVzdWx0YgZwcm90bzM", [file_repasar_api_services_sessions_v1_types]);
+  fileDesc("CityZXBhc2FyL2FwaS9zZXJ2aWNlcy9zZXNzaW9ucy92MS9vcGVuLnByb3RvEiByZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MSJYCgtPcGVuUmVxdWVzdBI4CgZkZXZpY2UYASABKAsyKC5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MS5EZXZpY2USDwoHYmFua19pZBgCIAEoCSKXAQoMT3BlblJlc3BvbnNlEjwKB3Nlc3Npb24YASABKAsyKS5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MS5TZXNzaW9uSAASPwoFbGltaXQYAiABKAsyLi5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MS5TZXNzaW9uTGltaXRIAEIICgZyZXN1bHRiBnByb3RvMw", [file_repasar_api_services_sessions_v1_types]);
 
 /**
  * @generated from message repasar.api.services.sessions.v1.OpenRequest
@@ -22,6 +22,13 @@ export type OpenRequest = Message<"repasar.api.services.sessions.v1.OpenRequest"
    * @generated from field: repasar.api.services.sessions.v1.Device device = 1;
    */
   device?: Device;
+
+  /**
+   * The product whose device limit the session counts against.
+   *
+   * @generated from field: string bank_id = 2;
+   */
+  bankId: string;
 };
 
 /**

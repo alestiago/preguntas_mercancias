@@ -1,14 +1,9 @@
 import { Code, ConnectError, type ServiceImpl } from "@connectrpc/connect";
 import { purchaseIdSchema } from "@repasar/firebase-client";
 import type { AccountsService } from "../../../gen/repasar/api/services/accounts/v1/service_pb.js";
-import {
-  current,
-  invalid,
-  freshIdentity,
-  unauthenticated,
-  cookieName,
-  cookieFlags,
-} from "../../platform/auth.js";
+import { current, freshIdentity } from "../../platform/auth.js";
+import { clearSessionCookie } from "../../platform/cookie.js";
+import { invalid, unauthenticated } from "../../platform/errors.js";
 import type { Runtime } from "../../platform/runtime.js";
 
 export function createAccountsService(
@@ -21,13 +16,10 @@ export function createAccountsService(
       if ((await freshIdentity(runtime, context)).uid !== uid)
         unauthenticated();
       // Stop new sign-ins before unlinking financial records. Never re-enable a partially deleted account.
-      await runtime.firebase.auth.updateUser(uid, { disabled: true });
+      await runtime.auth.updateUser(uid, { disabled: true });
       await runtime.lifecycle.detachAccount(uid);
-      await runtime.firebase.auth.deleteUser(uid);
-      context.responseHeader.set(
-        "set-cookie",
-        cookieName + "=; " + cookieFlags + "; Max-Age=0",
-      );
+      await runtime.auth.deleteUser(uid);
+      clearSessionCookie(context);
       return {};
     },
     async transferPurchase({ purchaseId, consent }, context) {

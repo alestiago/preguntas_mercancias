@@ -6,6 +6,8 @@ import "repasar/api/services/sessions/v1/types.proto";
 
 message OpenRequest {
   Device device = 1;
+  // The product whose device limit the session counts against.
+  string bank_id = 2;
 }
 
 message OpenResponse {

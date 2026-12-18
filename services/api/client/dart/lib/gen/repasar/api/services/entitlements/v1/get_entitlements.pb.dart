@@ -67,6 +67,7 @@ class GetEntitlementsRequest extends $pb.GeneratedMessage {
           GetEntitlementsRequest.$_createMessage);
   static GetEntitlementsRequest? _defaultInstance;
 
+  /// Empty for every bank the account holds Premium in.
   @$pb.TagNumber(1)
   $core.String get bankId => $_getSZ(0);
   @$pb.TagNumber(1)
@@ -83,12 +84,14 @@ class GetEntitlementsResponse_Grant extends $pb.GeneratedMessage {
     $core.String? productId,
     $fixnum.Int64? paidAtMs,
     $fixnum.Int64? expiresAtMs,
+    $core.String? bankId,
   }) {
     final result = GetEntitlementsResponse_Grant._();
     if (purchaseId != null) result.purchaseId = purchaseId;
     if (productId != null) result.productId = productId;
     if (paidAtMs != null) result.paidAtMs = paidAtMs;
     if (expiresAtMs != null) result.expiresAtMs = expiresAtMs;
+    if (bankId != null) result.bankId = bankId;
     return result;
   }
 
@@ -110,6 +113,7 @@ class GetEntitlementsResponse_Grant extends $pb.GeneratedMessage {
     ..aOS(2, _omitFieldNames ? '' : 'productId')
     ..aInt64(3, _omitFieldNames ? '' : 'paidAtMs')
     ..aInt64(4, _omitFieldNames ? '' : 'expiresAtMs')
+    ..aOS(5, _omitFieldNames ? '' : 'bankId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -175,6 +179,15 @@ class GetEntitlementsResponse_Grant extends $pb.GeneratedMessage {
   $core.bool hasExpiresAtMs() => $_has(3);
   @$pb.TagNumber(4)
   void clearExpiresAtMs() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get bankId => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set bankId($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasBankId() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearBankId() => $_clearField(5);
 }
 
 class GetEntitlementsResponse extends $pb.GeneratedMessage {
@@ -231,6 +244,7 @@ class GetEntitlementsResponse extends $pb.GeneratedMessage {
           GetEntitlementsResponse.$_createMessage);
   static GetEntitlementsResponse? _defaultInstance;
 
+  /// The requested bank, or empty when the request asked for every bank.
   @$pb.TagNumber(1)
   $core.String get bankId => $_getSZ(0);
   @$pb.TagNumber(1)

@@ -5,7 +5,7 @@ import 'package:exam_preset_repository/exam_preset_repository.dart';
 import 'package:question_bank_repository/question_bank_repository.dart';
 import 'package:analytics_repository/analytics_repository.dart';
 import 'package:authentication_repository/authentication_repository.dart';
-import 'package:session_repository/session_repository.dart';
+import 'package:account_session_repository/account_session_repository.dart';
 import 'package:quiz_app/quiz_app.dart';
 import 'package:exam_repository/exam_repository.dart';
 import 'package:quiz_questions/quiz_questions.dart';
@@ -40,7 +40,7 @@ AppDependencies testAppDependencies({
   Future<Glossary> Function()? loadGlossary,
   AnalyticsRepository? analyticsRepository,
   AuthenticationRepository? authenticationRepository,
-  SessionRepository? sessionRepository,
+  AccountSessionRepository? accountSessionRepository,
   Random? random,
 }) {
   return AppDependencies(
@@ -69,7 +69,7 @@ AppDependencies testAppDependencies({
     ),
     analyticsRepository: analyticsRepository,
     authenticationRepository: authenticationRepository,
-    sessionRepository: sessionRepository,
+    accountSessionRepository: accountSessionRepository,
     random: random,
   );
 }

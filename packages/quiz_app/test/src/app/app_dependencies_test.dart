@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:authentication_repository/authentication_repository.dart';
-import 'package:session_repository/session_repository.dart';
+import 'package:account_session_repository/account_session_repository.dart';
 import 'package:entitlement_repository/entitlement_repository.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -73,7 +73,7 @@ void main() {
     },
   );
 
-  SessionRepository createSessions() => SessionRepository(
+  AccountSessionRepository createSessions() => AccountSessionRepository(
     userId: 'learner',
     client: _UnusedSessionClient(),
     device: (name: 'Phone', kind: DeviceKind.phone, platform: 'Android'),
@@ -85,7 +85,9 @@ void main() {
     tester,
   ) async {
     final sessions = createSessions();
-    final dependencies = testAppDependencies(sessionRepository: sessions);
+    final dependencies = testAppDependencies(
+      accountSessionRepository: sessions,
+    );
     await tester.pumpWidget(
       QuizApp(
         configuration: QuizAppFixtures.configuration,
@@ -94,7 +96,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     final context = tester.element(find.byType(Navigator).first);
-    expect(context.read<SessionRepository>(), same(sessions));
+    expect(context.read<AccountSessionRepository>(), same(sessions));
     expect(
       context.read<EntitlementRepository>(),
       same(dependencies.entitlementRepository),
@@ -119,10 +121,10 @@ void main() {
     final entitlements = FakeEntitlementRepository();
     final dependencies = AppDependencies.open(
       QuizAppFixtures.configuration,
-      sessionRepository: sessions,
+      accountSessionRepository: sessions,
       entitlementRepository: entitlements,
     );
-    expect(dependencies.sessionRepository, same(sessions));
+    expect(dependencies.accountSessionRepository, same(sessions));
     expect(dependencies.entitlementRepository, same(entitlements));
     final closing = dependencies.close();
     expect(dependencies.close(), same(closing));
@@ -130,10 +132,10 @@ void main() {
     await expectLater(
       sessions.current(),
       throwsA(
-        isA<SessionException>().having(
+        isA<AccountSessionException>().having(
           (error) => error.failure,
           'failure',
-          SessionFailure.closed,
+          AccountSessionFailure.closed,
         ),
       ),
     );
@@ -247,7 +249,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      tester.element(find.byType(Navigator).first).read<SessionRepository?>(),
+      tester
+          .element(find.byType(Navigator).first)
+          .read<AccountSessionRepository?>(),
       isNull,
     );
     expect(
@@ -365,7 +369,7 @@ void main() {
 
 final class _UnusedStoreClient extends Fake implements StoreClient {}
 
-final class _UnusedSessionClient extends Fake implements SessionClient {}
+final class _UnusedSessionClient extends Fake implements AccountSessionClient {}
 
 final class _FailingQuestionProgressStore extends FakeExamRepository {
   @override
