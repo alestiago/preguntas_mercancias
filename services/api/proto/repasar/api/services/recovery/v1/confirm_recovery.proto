@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package repasar.api.services.recovery.v1;
+
+message ConfirmRecoveryRequest {
+  string request_id = 1;
+  string code = 2;
+  bool confirm = 3;
+}
+
+message ConfirmRecoveryResponse {
+  bool requires_review = 1;
+}

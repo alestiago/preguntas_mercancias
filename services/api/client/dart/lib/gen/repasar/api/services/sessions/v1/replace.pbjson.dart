@@ -18,17 +18,41 @@ import 'dart:typed_data' as $typed_data;
 @$core.Deprecated('Use replaceRequestDescriptor instead')
 const ReplaceRequest$json = {
   '1': 'ReplaceRequest',
+  '2': [
+    {
+      '1': 'device',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.repasar.api.services.sessions.v1.Device',
+      '10': 'device'
+    },
+    {'1': 'challenge', '3': 2, '4': 1, '5': 9, '10': 'challenge'},
+  ],
 };
 
 /// Descriptor for `ReplaceRequest`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List replaceRequestDescriptor =
-    $convert.base64Decode('Cg5SZXBsYWNlUmVxdWVzdA==');
+final $typed_data.Uint8List replaceRequestDescriptor = $convert.base64Decode(
+    'Cg5SZXBsYWNlUmVxdWVzdBJACgZkZXZpY2UYASABKAsyKC5yZXBhc2FyLmFwaS5zZXJ2aWNlcy'
+    '5zZXNzaW9ucy52MS5EZXZpY2VSBmRldmljZRIcCgljaGFsbGVuZ2UYAiABKAlSCWNoYWxsZW5n'
+    'ZQ==');
 
 @$core.Deprecated('Use replaceResponseDescriptor instead')
 const ReplaceResponse$json = {
   '1': 'ReplaceResponse',
+  '2': [
+    {
+      '1': 'session',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.repasar.api.services.sessions.v1.Session',
+      '10': 'session'
+    },
+  ],
 };
 
 /// Descriptor for `ReplaceResponse`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List replaceResponseDescriptor =
-    $convert.base64Decode('Cg9SZXBsYWNlUmVzcG9uc2U=');
+final $typed_data.Uint8List replaceResponseDescriptor = $convert.base64Decode(
+    'Cg9SZXBsYWNlUmVzcG9uc2USQwoHc2Vzc2lvbhgBIAEoCzIpLnJlcGFzYXIuYXBpLnNlcnZpY2'
+    'VzLnNlc3Npb25zLnYxLlNlc3Npb25SB3Nlc3Npb24=');

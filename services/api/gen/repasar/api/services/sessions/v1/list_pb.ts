@@ -4,13 +4,15 @@
 
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
+import type { DeviceHistory } from "./types_pb.js";
+import { file_repasar_api_services_sessions_v1_types } from "./types_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file repasar/api/services/sessions/v1/list.proto.
  */
 export const file_repasar_api_services_sessions_v1_list: GenFile = /*@__PURE__*/
-  fileDesc("CityZXBhc2FyL2FwaS9zZXJ2aWNlcy9zZXNzaW9ucy92MS9saXN0LnByb3RvEiByZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MSINCgtMaXN0UmVxdWVzdCIOCgxMaXN0UmVzcG9uc2ViBnByb3RvMw");
+  fileDesc("CityZXBhc2FyL2FwaS9zZXJ2aWNlcy9zZXNzaW9ucy92MS9saXN0LnByb3RvEiByZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MSINCgtMaXN0UmVxdWVzdCJfCgxMaXN0UmVzcG9uc2USQAoHZGV2aWNlcxgBIAMoCzIvLnJlcGFzYXIuYXBpLnNlcnZpY2VzLnNlc3Npb25zLnYxLkRldmljZUhpc3RvcnkSDQoFbGltaXQYAiABKA1iBnByb3RvMw", [file_repasar_api_services_sessions_v1_types]);
 
 /**
  * @generated from message repasar.api.services.sessions.v1.ListRequest
@@ -29,6 +31,15 @@ export const ListRequestSchema: GenMessage<ListRequest> = /*@__PURE__*/
  * @generated from message repasar.api.services.sessions.v1.ListResponse
  */
 export type ListResponse = Message<"repasar.api.services.sessions.v1.ListResponse"> & {
+  /**
+   * @generated from field: repeated repasar.api.services.sessions.v1.DeviceHistory devices = 1;
+   */
+  devices: DeviceHistory[];
+
+  /**
+   * @generated from field: uint32 limit = 2;
+   */
+  limit: number;
 };
 
 /**

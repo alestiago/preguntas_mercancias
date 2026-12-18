@@ -2,6 +2,17 @@ syntax = "proto3";
 
 package repasar.api.services.entitlements.v1;
 
-message GetEntitlementsRequest {}
+message GetEntitlementsRequest {
+  string bank_id = 1;
+}
 
-message GetEntitlementsResponse {}
+message GetEntitlementsResponse {
+  message Grant {
+    string purchase_id = 1;
+    string product_id = 2;
+    int64 paid_at_ms = 3;
+    int64 expires_at_ms = 4;
+  }
+  string bank_id = 1;
+  repeated Grant grants = 2;
+}

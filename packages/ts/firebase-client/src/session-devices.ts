@@ -61,6 +61,11 @@ export class SessionDeviceWriter {
     this.transaction.set(device(this.db, uid, key), deviceSchema.parse(data));
   }
 
+  clear(uid: string, keys: string[]) {
+    this.transaction.delete(slots(this.db, uid));
+    for (const key of keys) this.transaction.delete(device(this.db, uid, key));
+  }
+
   setSessions(uid: string, sessions: Session[]) {
     this.transaction.set(slots(this.db, uid), slotsSchema.parse({ sessions }));
   }

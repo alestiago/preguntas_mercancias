@@ -14,10 +14,20 @@ import 'dart:core' as $core;
 
 import 'package:protobuf/protobuf.dart' as $pb;
 
+import 'types.pb.dart' as $0;
+
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
 
 class ReplaceRequest extends $pb.GeneratedMessage {
-  factory ReplaceRequest() => ReplaceRequest._();
+  factory ReplaceRequest({
+    $0.Device? device,
+    $core.String? challenge,
+  }) {
+    final result = ReplaceRequest._();
+    if (device != null) result.device = device;
+    if (challenge != null) result.challenge = challenge;
+    return result;
+  }
 
   ReplaceRequest._();
 
@@ -33,6 +43,9 @@ class ReplaceRequest extends $pb.GeneratedMessage {
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'repasar.api.services.sessions.v1'),
       createEmptyInstance: ReplaceRequest.$_createMessage)
+    ..aOM<$0.Device>(1, _omitFieldNames ? '' : 'device',
+        subBuilder: $0.Device.$_createMessage)
+    ..aOS(2, _omitFieldNames ? '' : 'challenge')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -56,10 +69,36 @@ class ReplaceRequest extends $pb.GeneratedMessage {
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ReplaceRequest>(
           ReplaceRequest.$_createMessage);
   static ReplaceRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.Device get device => $_getN(0);
+  @$pb.TagNumber(1)
+  set device($0.Device value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasDevice() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearDevice() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $0.Device ensureDevice() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $core.String get challenge => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set challenge($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasChallenge() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearChallenge() => $_clearField(2);
 }
 
 class ReplaceResponse extends $pb.GeneratedMessage {
-  factory ReplaceResponse() => ReplaceResponse._();
+  factory ReplaceResponse({
+    $0.Session? session,
+  }) {
+    final result = ReplaceResponse._();
+    if (session != null) result.session = session;
+    return result;
+  }
 
   ReplaceResponse._();
 
@@ -75,6 +114,8 @@ class ReplaceResponse extends $pb.GeneratedMessage {
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'repasar.api.services.sessions.v1'),
       createEmptyInstance: ReplaceResponse.$_createMessage)
+    ..aOM<$0.Session>(1, _omitFieldNames ? '' : 'session',
+        subBuilder: $0.Session.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -98,7 +139,20 @@ class ReplaceResponse extends $pb.GeneratedMessage {
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ReplaceResponse>(
           ReplaceResponse.$_createMessage);
   static ReplaceResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.Session get session => $_getN(0);
+  @$pb.TagNumber(1)
+  set session($0.Session value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSession() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSession() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $0.Session ensureSession() => $_ensure(0);
 }
 
+const $core.bool _omitFieldNames =
+    $core.bool.fromEnvironment('protobuf.omit_field_names');
 const $core.bool _omitMessageNames =
     $core.bool.fromEnvironment('protobuf.omit_message_names');

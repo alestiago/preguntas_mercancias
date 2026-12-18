@@ -5,6 +5,7 @@
 # analyze, and run tests in random order.
 #
 #   fvm exec ./tool/verify.sh                       # every package (what CI runs)
+#   fvm exec ./tool/verify.sh --only backend        # TypeScript workspace and Dart API client
 #   fvm exec ./tool/verify.sh --only pm_app         # chosen packages (repeatable)
 #   fvm exec ./tool/verify.sh --changed             # packages changed vs. base, plus dependents
 #   fvm exec ./tool/verify.sh --changed --base main # choose the base ref (default: origin/main)
@@ -25,9 +26,10 @@ readonly repository_root
 source "$repository_root/tool/packages.sh"
 
 usage() {
-  sed -n '3,18p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  sed -n '3,19p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
 }
 
+backend=false
 mode="all"
 only=""
 dry_run=false
@@ -38,7 +40,12 @@ while [[ $# -gt 0 ]]; do
     --only)
       [[ $# -ge 2 ]] || { echo "--only needs a package" >&2; exit 2; }
       mode="only"
-      only="$only $(pm_normalize_package "$2")"
+      if [[ "$2" == backend ]]; then
+        backend=true
+        only="$only services/api/client/dart"
+      else
+        only="$only $(pm_normalize_package "$2")"
+      fi
       shift 2 ;;
     --changed)
       mode="changed"
@@ -77,26 +84,39 @@ changed_files() {
 
 case "$mode" in
   all)
+    backend=true
     selected="${PM_ALL_PACKAGES[*]}" ;;
   only)
     selected="$(pm_canonical_order "$only")" ;;
   changed)
     touched=""
+    changes="$(changed_files)"
     while IFS= read -r file; do
       [[ -n "$file" ]] || continue
       case "$file" in
         tool/* | .github/* | .fvmrc | analysis_options.yaml | pubspec.yaml | pubspec.lock)
+          backend=true
           touched="${PM_ALL_PACKAGES[*]}"
           break ;;
+        services/api/* | packages/ts/* | apps/admin/* | pnpm-workspace.yaml | firebase.emulators.json | .npmrc)
+          [[ "$file" == *.md ]] || backend=true ;;
       esac
       for package in "${PM_ALL_PACKAGES[@]}"; do
         if [[ "$file" == "$package/"* ]] && ! pm_list_contains "$package" "$touched"; then
           touched="$touched $package"
         fi
       done
-    done < <(changed_files)
-    selected="$(pm_expand_with_dependents "$touched")" ;;
+    done <<< "$changes"
+    if [[ "$touched" == "${PM_ALL_PACKAGES[*]}" ]]; then
+      selected="$touched"
+    else
+      if [[ "$backend" == true ]]; then touched="$touched services/api/client/dart"; fi
+      selected="$(pm_expand_with_dependents "$touched")"
+    fi ;;
 esac
+
+scope="$selected"
+if [[ "$backend" == true ]]; then scope="$scope backend"; fi
 
 if [[ -z "${selected// /}" ]]; then
   echo "No package changes relative to $base_ref; nothing to verify."
@@ -104,7 +124,7 @@ if [[ -z "${selected// /}" ]]; then
 fi
 
 if [[ "$dry_run" == true ]]; then
-  echo "$selected"
+  echo "$scope"
   exit 0
 fi
 
@@ -195,7 +215,7 @@ check_generated() {
   local before after
   before="$(generated_fingerprint)"
   # shellcheck disable=SC2086
-  "$repository_root/tool/regen.sh" $selected
+  "$repository_root/tool/regen.sh" $selected || return $?
   after="$(generated_fingerprint)"
   if [[ "$before" != "$after" ]]; then
     echo "Regenerating changed these files. They are now up to date; review them:"
@@ -226,12 +246,18 @@ run_tests() {
   fi
 }
 
-echo "Verifying: $selected"
+echo "Verifying: $scope"
 step "Package list, boundaries and web runtime" check_boundaries
 step "Resolve locked dependencies" in_directory . flutter pub get --enforce-lockfile
 step "Formatting" check_formatting
 step "Documentation links" dart run "$repository_root/tool/check_links.dart"
+if pm_list_contains services/api/client/dart "$selected"; then
+  step "Resolve backend dependencies" in_directory . pnpm install --frozen-lockfile
+fi
 step "Generated files" check_generated
+if [[ "$backend" == true ]]; then
+  step "Backend checks, emulator tests and builds" in_directory . ./tool/backend/verify.sh
+fi
 for package in $selected; do
   step "Analyze $package" analyze "$package"
   step "Test $package" run_tests "$package"

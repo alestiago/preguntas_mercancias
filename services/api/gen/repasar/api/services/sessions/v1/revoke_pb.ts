@@ -10,12 +10,16 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file repasar/api/services/sessions/v1/revoke.proto.
  */
 export const file_repasar_api_services_sessions_v1_revoke: GenFile = /*@__PURE__*/
-  fileDesc("Ci1yZXBhc2FyL2FwaS9zZXJ2aWNlcy9zZXNzaW9ucy92MS9yZXZva2UucHJvdG8SIHJlcGFzYXIuYXBpLnNlcnZpY2VzLnNlc3Npb25zLnYxIg8KDVJldm9rZVJlcXVlc3QiEAoOUmV2b2tlUmVzcG9uc2ViBnByb3RvMw");
+  fileDesc("Ci1yZXBhc2FyL2FwaS9zZXJ2aWNlcy9zZXNzaW9ucy92MS9yZXZva2UucHJvdG8SIHJlcGFzYXIuYXBpLnNlcnZpY2VzLnNlc3Npb25zLnYxIh8KDVJldm9rZVJlcXVlc3QSDgoGaGFuZGxlGAEgASgJIhAKDlJldm9rZVJlc3BvbnNlYgZwcm90bzM");
 
 /**
  * @generated from message repasar.api.services.sessions.v1.RevokeRequest
  */
 export type RevokeRequest = Message<"repasar.api.services.sessions.v1.RevokeRequest"> & {
+  /**
+   * @generated from field: string handle = 1;
+   */
+  handle: string;
 };
 
 /**

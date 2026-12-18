@@ -1,0 +1,55 @@
+syntax = "proto3";
+
+package repasar.api.services.sessions.v1;
+
+enum DeviceKind {
+  DEVICE_KIND_UNSPECIFIED = 0;
+  DEVICE_KIND_PHONE = 1;
+  DEVICE_KIND_TABLET = 2;
+  DEVICE_KIND_LAPTOP = 3;
+  DEVICE_KIND_DESKTOP = 4;
+}
+
+enum SessionStatus {
+  SESSION_STATUS_UNSPECIFIED = 0;
+  SESSION_STATUS_ACTIVE = 1;
+  SESSION_STATUS_CLOSED = 2;
+  SESSION_STATUS_REVOKED = 3;
+  SESSION_STATUS_EXPIRED = 4;
+}
+
+message Device {
+  // A random UUID persisted per installation or browser profile.
+  string key = 1;
+  string name = 2;
+  DeviceKind kind = 3;
+  string platform = 4;
+}
+
+message Session {
+  string uid = 1;
+  string handle = 2;
+  int64 expires_at_ms = 3;
+}
+
+message DeviceHistory {
+  string name = 1;
+  DeviceKind kind = 2;
+  string platform = 3;
+  int64 first_seen_at_ms = 4;
+  int64 last_active_at_ms = 5;
+  SessionStatus status = 6;
+  bool current = 7;
+  // Only present for a live session. Does not authorize requests.
+  string handle = 8;
+}
+
+message Replacement {
+  string label = 1;
+  int64 last_active_at_ms = 2;
+  string challenge = 3;
+}
+
+message SessionLimit {
+  repeated Replacement choices = 1;
+}

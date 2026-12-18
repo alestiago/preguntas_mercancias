@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package repasar.api.services.accounts.v1;
+
+message DeleteAccountRequest {
+  bool confirm = 1;
+}
+
+message DeleteAccountResponse {}

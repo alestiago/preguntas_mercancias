@@ -18,6 +18,7 @@ import 'package:protobuf/protobuf.dart' as $pb;
 import 'current.pb.dart' as $2;
 import 'list.pb.dart' as $3;
 import 'open.pb.dart' as $0;
+import 'record_activity.pb.dart' as $5;
 import 'replace.pb.dart' as $1;
 import 'revoke.pb.dart' as $4;
 
@@ -48,4 +49,8 @@ class SessionsServiceApi {
           $pb.ClientContext? ctx, $4.RevokeRequest request) =>
       _client.invoke<$4.RevokeResponse>(
           ctx, 'SessionsService', 'Revoke', request, $4.RevokeResponse());
+  $async.Future<$5.RecordActivityResponse> recordActivity(
+          $pb.ClientContext? ctx, $5.RecordActivityRequest request) =>
+      _client.invoke<$5.RecordActivityResponse>(ctx, 'SessionsService',
+          'RecordActivity', request, $5.RecordActivityResponse());
 }

@@ -2,6 +2,15 @@ syntax = "proto3";
 
 package repasar.api.services.sessions.v1;
 
-message OpenRequest {}
+import "repasar/api/services/sessions/v1/types.proto";
 
-message OpenResponse {}
+message OpenRequest {
+  Device device = 1;
+}
+
+message OpenResponse {
+  oneof result {
+    Session session = 1;
+    SessionLimit limit = 2;
+  }
+}

@@ -311,12 +311,13 @@ the entire paid term. Explain at checkout that the receipt email can be
 used to recover the purchase. Ask for it only once, in Checkout.
 
 The web development builds already restore a Firebase user or start a guest
-session. The API methods and Stripe webhook are still stubs. The following
-work is planned.
+session. The [web API](../services/api/README.md) implements session exchange,
+checkout, webhook processing and recovery. Flutter integration and live provider
+verification remain pending.
 
 1. **Identify the buyer in the background.** Before opening payment,
-   `BillingService.CreateCheckout` verifies the [Firebase ID token](https://firebase.google.com/docs/auth/admin/verify-id-tokens)
-   and resolves the guest or linked UID to a Repasar user. Persist a pending
+   `SessionsService.Open` verifies the [Firebase ID token](https://firebase.google.com/docs/auth/admin/verify-id-tokens).
+   `BillingService.CreateCheckout` uses that authenticated session. Persist a pending
    order with that owner, product and server-selected price. Associate it
    with the Stripe Checkout Session. If identity setup fails, offer a retry
    before taking payment. Keep studying available.

@@ -27,8 +27,20 @@ final $typed_data.Uint8List listRequestDescriptor =
 @$core.Deprecated('Use listResponseDescriptor instead')
 const ListResponse$json = {
   '1': 'ListResponse',
+  '2': [
+    {
+      '1': 'devices',
+      '3': 1,
+      '4': 3,
+      '5': 11,
+      '6': '.repasar.api.services.sessions.v1.DeviceHistory',
+      '10': 'devices'
+    },
+    {'1': 'limit', '3': 2, '4': 1, '5': 13, '10': 'limit'},
+  ],
 };
 
 /// Descriptor for `ListResponse`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List listResponseDescriptor =
-    $convert.base64Decode('CgxMaXN0UmVzcG9uc2U=');
+final $typed_data.Uint8List listResponseDescriptor = $convert.base64Decode(
+    'CgxMaXN0UmVzcG9uc2USSQoHZGV2aWNlcxgBIAMoCzIvLnJlcGFzYXIuYXBpLnNlcnZpY2VzLn'
+    'Nlc3Npb25zLnYxLkRldmljZUhpc3RvcnlSB2RldmljZXMSFAoFbGltaXQYAiABKA1SBWxpbWl0');

@@ -2,6 +2,11 @@ syntax = "proto3";
 
 package repasar.api.services.sessions.v1;
 
+import "repasar/api/services/sessions/v1/types.proto";
+
 message ListRequest {}
 
-message ListResponse {}
+message ListResponse {
+  repeated DeviceHistory devices = 1;
+  uint32 limit = 2;
+}

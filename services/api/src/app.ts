@@ -1,15 +1,45 @@
 import { fastifyConnectPlugin } from "@connectrpc/connect-fastify";
+import cors from "@fastify/cors";
+import rateLimit from "@fastify/rate-limit";
 import { fastify } from "fastify";
-
 import { routes } from "./connect.js";
+import { guard } from "./platform/auth.js";
+import { runtime, environment, type Options } from "./platform/runtime.js";
+import { registerStripe } from "./platform/stripe.js";
 
-export async function createServer() {
+export async function createServer(options: Options = environment()) {
   const server = fastify();
-  await server.register(fastifyConnectPlugin, { routes });
-
+  const api = runtime(options);
+  await server.register(cors, {
+    origin: api.origins,
+    credentials: true,
+    methods: ["POST", "OPTIONS"],
+    allowedHeaders: [
+      "Content-Type",
+      "Connect-Protocol-Version",
+      "Connect-Timeout-Ms",
+      "Authorization",
+      "X-Repasar-Source-Token",
+      "X-User-Agent",
+    ],
+  });
+  await server.register(rateLimit, { global: false });
+  const recoveryLimit = server.rateLimit({ max: 10, timeWindow: "1 minute" });
+  server.addHook("onRequest", async (request, reply) => {
+    if (
+      request.method === "POST" &&
+      request.url.startsWith("/repasar.api.services.recovery.")
+    )
+      await recoveryLimit.call(server, request, reply);
+  });
+  await server.register(fastifyConnectPlugin, {
+    routes: (router) => routes(router, api),
+    interceptors: [guard(api)],
+    grpc: false,
+    grpcWeb: false,
+    readMaxBytes: 16384,
+  });
   server.get("/health", () => ({}));
-  // Do not acknowledge payment events before fulfillment is implemented.
-  server.post("/webhooks/stripe", (_request, reply) => reply.code(501).send());
-
+  registerStripe(server, api);
   return server;
 }

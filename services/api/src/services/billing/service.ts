@@ -1,10 +1,58 @@
-import type { ServiceImpl } from "@connectrpc/connect";
-
+import { Code, ConnectError, type ServiceImpl } from "@connectrpc/connect";
+import { createHash } from "node:crypto";
+import { z } from "zod";
 import type { BillingService } from "../../../gen/repasar/api/services/billing/v1/service_pb.js";
+import type { Runtime } from "../../platform/runtime.js";
+import { current, invalid, unavailable } from "../../platform/auth.js";
+import { checkout } from "../../platform/stripe.js";
 
-export function createBillingService(): ServiceImpl<typeof BillingService> {
+// Scope the caller's retry UUID to the authenticated owner.
+function orderId(uid: string, requestId: string) {
+  const digest = createHash("sha256")
+    .update(JSON.stringify([uid, requestId]))
+    .digest("hex");
+  return [
+    digest.slice(0, 8),
+    digest.slice(8, 12),
+    "8" + digest.slice(13, 16),
+    "8" + digest.slice(17, 20),
+    digest.slice(20, 32),
+  ].join("-");
+}
+
+export function createBillingService(
+  runtime: Runtime,
+): ServiceImpl<typeof BillingService> {
+  function offer({ bankId, productId }: { bankId: string; productId: string }) {
+    if (bankId !== "mercancias" || productId !== "premium")
+      throw new ConnectError("Unknown offer", Code.NotFound);
+    if (!runtime.billing) unavailable();
+    return {
+      bankId,
+      productId: "premium" as const,
+      amountMinor: runtime.billing.amountMinor,
+      currency: "EUR",
+    };
+  }
   return {
-    getOffer: () => ({}),
-    createCheckout: () => ({}),
+    getOffer(request) {
+      return { ...offer(request), durationDays: 365 };
+    },
+    async createCheckout(request, context) {
+      const product = offer(request);
+      if (!runtime.billing) unavailable();
+      const { uid } = current(context);
+      if (!z.uuidv4().safeParse(request.requestId).success)
+        invalid("Expected request UUID");
+      const id = orderId(uid, request.requestId);
+      const order = await runtime.orders.create({ id, uid, ...product });
+      if (order.status === "paid")
+        throw new ConnectError("Already paid", Code.AlreadyExists);
+      const session = await checkout(runtime.billing, order);
+      if (!session.url || session.status !== "open")
+        throw new ConnectError("Checkout unavailable", Code.FailedPrecondition);
+      await runtime.orders.attachCheckout(id, session.id);
+      return { orderId: id, checkoutUrl: session.url };
+    },
   };
 }

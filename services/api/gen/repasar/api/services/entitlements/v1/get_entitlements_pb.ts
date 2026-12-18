@@ -10,12 +10,16 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file repasar/api/services/entitlements/v1/get_entitlements.proto.
  */
 export const file_repasar_api_services_entitlements_v1_get_entitlements: GenFile = /*@__PURE__*/
-  fileDesc("CjtyZXBhc2FyL2FwaS9zZXJ2aWNlcy9lbnRpdGxlbWVudHMvdjEvZ2V0X2VudGl0bGVtZW50cy5wcm90bxIkcmVwYXNhci5hcGkuc2VydmljZXMuZW50aXRsZW1lbnRzLnYxIhgKFkdldEVudGl0bGVtZW50c1JlcXVlc3QiGQoXR2V0RW50aXRsZW1lbnRzUmVzcG9uc2ViBnByb3RvMw");
+  fileDesc("CjtyZXBhc2FyL2FwaS9zZXJ2aWNlcy9lbnRpdGxlbWVudHMvdjEvZ2V0X2VudGl0bGVtZW50cy5wcm90bxIkcmVwYXNhci5hcGkuc2VydmljZXMuZW50aXRsZW1lbnRzLnYxIikKFkdldEVudGl0bGVtZW50c1JlcXVlc3QSDwoHYmFua19pZBgBIAEoCSLcAQoXR2V0RW50aXRsZW1lbnRzUmVzcG9uc2USDwoHYmFua19pZBgBIAEoCRJTCgZncmFudHMYAiADKAsyQy5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5lbnRpdGxlbWVudHMudjEuR2V0RW50aXRsZW1lbnRzUmVzcG9uc2UuR3JhbnQaWwoFR3JhbnQSEwoLcHVyY2hhc2VfaWQYASABKAkSEgoKcHJvZHVjdF9pZBgCIAEoCRISCgpwYWlkX2F0X21zGAMgASgDEhUKDWV4cGlyZXNfYXRfbXMYBCABKANiBnByb3RvMw");
 
 /**
  * @generated from message repasar.api.services.entitlements.v1.GetEntitlementsRequest
  */
 export type GetEntitlementsRequest = Message<"repasar.api.services.entitlements.v1.GetEntitlementsRequest"> & {
+  /**
+   * @generated from field: string bank_id = 1;
+   */
+  bankId: string;
 };
 
 /**
@@ -29,6 +33,15 @@ export const GetEntitlementsRequestSchema: GenMessage<GetEntitlementsRequest> = 
  * @generated from message repasar.api.services.entitlements.v1.GetEntitlementsResponse
  */
 export type GetEntitlementsResponse = Message<"repasar.api.services.entitlements.v1.GetEntitlementsResponse"> & {
+  /**
+   * @generated from field: string bank_id = 1;
+   */
+  bankId: string;
+
+  /**
+   * @generated from field: repeated repasar.api.services.entitlements.v1.GetEntitlementsResponse.Grant grants = 2;
+   */
+  grants: GetEntitlementsResponse_Grant[];
 };
 
 /**
@@ -37,4 +50,36 @@ export type GetEntitlementsResponse = Message<"repasar.api.services.entitlements
  */
 export const GetEntitlementsResponseSchema: GenMessage<GetEntitlementsResponse> = /*@__PURE__*/
   messageDesc(file_repasar_api_services_entitlements_v1_get_entitlements, 1);
+
+/**
+ * @generated from message repasar.api.services.entitlements.v1.GetEntitlementsResponse.Grant
+ */
+export type GetEntitlementsResponse_Grant = Message<"repasar.api.services.entitlements.v1.GetEntitlementsResponse.Grant"> & {
+  /**
+   * @generated from field: string purchase_id = 1;
+   */
+  purchaseId: string;
+
+  /**
+   * @generated from field: string product_id = 2;
+   */
+  productId: string;
+
+  /**
+   * @generated from field: int64 paid_at_ms = 3;
+   */
+  paidAtMs: bigint;
+
+  /**
+   * @generated from field: int64 expires_at_ms = 4;
+   */
+  expiresAtMs: bigint;
+};
+
+/**
+ * Describes the message repasar.api.services.entitlements.v1.GetEntitlementsResponse.Grant.
+ * Use `create(GetEntitlementsResponse_GrantSchema)` to create a new message.
+ */
+export const GetEntitlementsResponse_GrantSchema: GenMessage<GetEntitlementsResponse_Grant> = /*@__PURE__*/
+  messageDesc(file_repasar_api_services_entitlements_v1_get_entitlements, 1, 0);
 

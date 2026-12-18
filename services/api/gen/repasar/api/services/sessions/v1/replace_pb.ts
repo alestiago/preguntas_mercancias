@@ -4,18 +4,29 @@
 
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
+import type { Device, Session } from "./types_pb.js";
+import { file_repasar_api_services_sessions_v1_types } from "./types_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file repasar/api/services/sessions/v1/replace.proto.
  */
 export const file_repasar_api_services_sessions_v1_replace: GenFile = /*@__PURE__*/
-  fileDesc("Ci5yZXBhc2FyL2FwaS9zZXJ2aWNlcy9zZXNzaW9ucy92MS9yZXBsYWNlLnByb3RvEiByZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MSIQCg5SZXBsYWNlUmVxdWVzdCIRCg9SZXBsYWNlUmVzcG9uc2ViBnByb3RvMw");
+  fileDesc("Ci5yZXBhc2FyL2FwaS9zZXJ2aWNlcy9zZXNzaW9ucy92MS9yZXBsYWNlLnByb3RvEiByZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MSJdCg5SZXBsYWNlUmVxdWVzdBI4CgZkZXZpY2UYASABKAsyKC5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MS5EZXZpY2USEQoJY2hhbGxlbmdlGAIgASgJIk0KD1JlcGxhY2VSZXNwb25zZRI6CgdzZXNzaW9uGAEgASgLMikucmVwYXNhci5hcGkuc2VydmljZXMuc2Vzc2lvbnMudjEuU2Vzc2lvbmIGcHJvdG8z", [file_repasar_api_services_sessions_v1_types]);
 
 /**
  * @generated from message repasar.api.services.sessions.v1.ReplaceRequest
  */
 export type ReplaceRequest = Message<"repasar.api.services.sessions.v1.ReplaceRequest"> & {
+  /**
+   * @generated from field: repasar.api.services.sessions.v1.Device device = 1;
+   */
+  device?: Device;
+
+  /**
+   * @generated from field: string challenge = 2;
+   */
+  challenge: string;
 };
 
 /**
@@ -29,6 +40,10 @@ export const ReplaceRequestSchema: GenMessage<ReplaceRequest> = /*@__PURE__*/
  * @generated from message repasar.api.services.sessions.v1.ReplaceResponse
  */
 export type ReplaceResponse = Message<"repasar.api.services.sessions.v1.ReplaceResponse"> & {
+  /**
+   * @generated from field: repasar.api.services.sessions.v1.Session session = 1;
+   */
+  session?: Session;
 };
 
 /**

@@ -18,8 +18,10 @@ import 'dart:typed_data' as $typed_data;
 import 'current.pbjson.dart' as $2;
 import 'list.pbjson.dart' as $3;
 import 'open.pbjson.dart' as $0;
+import 'record_activity.pbjson.dart' as $5;
 import 'replace.pbjson.dart' as $1;
 import 'revoke.pbjson.dart' as $4;
+import 'types.pbjson.dart' as $6;
 
 const $core.Map<$core.String, $core.dynamic> SessionsServiceBase$json = {
   '1': 'SessionsService',
@@ -49,6 +51,11 @@ const $core.Map<$core.String, $core.dynamic> SessionsServiceBase$json = {
       '2': '.repasar.api.services.sessions.v1.RevokeRequest',
       '3': '.repasar.api.services.sessions.v1.RevokeResponse'
     },
+    {
+      '1': 'RecordActivity',
+      '2': '.repasar.api.services.sessions.v1.RecordActivityRequest',
+      '3': '.repasar.api.services.sessions.v1.RecordActivityResponse'
+    },
   ],
 };
 
@@ -56,15 +63,24 @@ const $core.Map<$core.String, $core.dynamic> SessionsServiceBase$json = {
 const $core.Map<$core.String, $core.Map<$core.String, $core.dynamic>>
     SessionsServiceBase$messageJson = {
   '.repasar.api.services.sessions.v1.OpenRequest': $0.OpenRequest$json,
+  '.repasar.api.services.sessions.v1.Device': $6.Device$json,
   '.repasar.api.services.sessions.v1.OpenResponse': $0.OpenResponse$json,
+  '.repasar.api.services.sessions.v1.Session': $6.Session$json,
+  '.repasar.api.services.sessions.v1.SessionLimit': $6.SessionLimit$json,
+  '.repasar.api.services.sessions.v1.Replacement': $6.Replacement$json,
   '.repasar.api.services.sessions.v1.ReplaceRequest': $1.ReplaceRequest$json,
   '.repasar.api.services.sessions.v1.ReplaceResponse': $1.ReplaceResponse$json,
   '.repasar.api.services.sessions.v1.CurrentRequest': $2.CurrentRequest$json,
   '.repasar.api.services.sessions.v1.CurrentResponse': $2.CurrentResponse$json,
   '.repasar.api.services.sessions.v1.ListRequest': $3.ListRequest$json,
   '.repasar.api.services.sessions.v1.ListResponse': $3.ListResponse$json,
+  '.repasar.api.services.sessions.v1.DeviceHistory': $6.DeviceHistory$json,
   '.repasar.api.services.sessions.v1.RevokeRequest': $4.RevokeRequest$json,
   '.repasar.api.services.sessions.v1.RevokeResponse': $4.RevokeResponse$json,
+  '.repasar.api.services.sessions.v1.RecordActivityRequest':
+      $5.RecordActivityRequest$json,
+  '.repasar.api.services.sessions.v1.RecordActivityResponse':
+      $5.RecordActivityResponse$json,
 };
 
 /// Descriptor for `SessionsService`. Decode as a `google.protobuf.ServiceDescriptorProto`.
@@ -79,4 +95,6 @@ final $typed_data.Uint8List sessionsServiceDescriptor = $convert.base64Decode(
     'xpc3RSZXF1ZXN0Gi4ucmVwYXNhci5hcGkuc2VydmljZXMuc2Vzc2lvbnMudjEuTGlzdFJlc3Bv'
     'bnNlEmsKBlJldm9rZRIvLnJlcGFzYXIuYXBpLnNlcnZpY2VzLnNlc3Npb25zLnYxLlJldm9rZV'
     'JlcXVlc3QaMC5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MS5SZXZva2VSZXNwb25z'
-    'ZQ==');
+    'ZRKDAQoOUmVjb3JkQWN0aXZpdHkSNy5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MS'
+    '5SZWNvcmRBY3Rpdml0eVJlcXVlc3QaOC5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52'
+    'MS5SZWNvcmRBY3Rpdml0eVJlc3BvbnNl');

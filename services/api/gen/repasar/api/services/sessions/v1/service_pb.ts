@@ -10,6 +10,8 @@ import type { ListRequestSchema, ListResponseSchema } from "./list_pb.js";
 import { file_repasar_api_services_sessions_v1_list } from "./list_pb.js";
 import type { OpenRequestSchema, OpenResponseSchema } from "./open_pb.js";
 import { file_repasar_api_services_sessions_v1_open } from "./open_pb.js";
+import type { RecordActivityRequestSchema, RecordActivityResponseSchema } from "./record_activity_pb.js";
+import { file_repasar_api_services_sessions_v1_record_activity } from "./record_activity_pb.js";
 import type { ReplaceRequestSchema, ReplaceResponseSchema } from "./replace_pb.js";
 import { file_repasar_api_services_sessions_v1_replace } from "./replace_pb.js";
 import type { RevokeRequestSchema, RevokeResponseSchema } from "./revoke_pb.js";
@@ -19,7 +21,7 @@ import { file_repasar_api_services_sessions_v1_revoke } from "./revoke_pb.js";
  * Describes the file repasar/api/services/sessions/v1/service.proto.
  */
 export const file_repasar_api_services_sessions_v1_service: GenFile = /*@__PURE__*/
-  fileDesc("Ci5yZXBhc2FyL2FwaS9zZXJ2aWNlcy9zZXNzaW9ucy92MS9zZXJ2aWNlLnByb3RvEiByZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MTKsBAoPU2Vzc2lvbnNTZXJ2aWNlEmUKBE9wZW4SLS5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MS5PcGVuUmVxdWVzdBouLnJlcGFzYXIuYXBpLnNlcnZpY2VzLnNlc3Npb25zLnYxLk9wZW5SZXNwb25zZRJuCgdSZXBsYWNlEjAucmVwYXNhci5hcGkuc2VydmljZXMuc2Vzc2lvbnMudjEuUmVwbGFjZVJlcXVlc3QaMS5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MS5SZXBsYWNlUmVzcG9uc2USbgoHQ3VycmVudBIwLnJlcGFzYXIuYXBpLnNlcnZpY2VzLnNlc3Npb25zLnYxLkN1cnJlbnRSZXF1ZXN0GjEucmVwYXNhci5hcGkuc2VydmljZXMuc2Vzc2lvbnMudjEuQ3VycmVudFJlc3BvbnNlEmUKBExpc3QSLS5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MS5MaXN0UmVxdWVzdBouLnJlcGFzYXIuYXBpLnNlcnZpY2VzLnNlc3Npb25zLnYxLkxpc3RSZXNwb25zZRJrCgZSZXZva2USLy5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MS5SZXZva2VSZXF1ZXN0GjAucmVwYXNhci5hcGkuc2VydmljZXMuc2Vzc2lvbnMudjEuUmV2b2tlUmVzcG9uc2ViBnByb3RvMw", [file_repasar_api_services_sessions_v1_current, file_repasar_api_services_sessions_v1_list, file_repasar_api_services_sessions_v1_open, file_repasar_api_services_sessions_v1_replace, file_repasar_api_services_sessions_v1_revoke]);
+  fileDesc("Ci5yZXBhc2FyL2FwaS9zZXJ2aWNlcy9zZXNzaW9ucy92MS9zZXJ2aWNlLnByb3RvEiByZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MTKyBQoPU2Vzc2lvbnNTZXJ2aWNlEmUKBE9wZW4SLS5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MS5PcGVuUmVxdWVzdBouLnJlcGFzYXIuYXBpLnNlcnZpY2VzLnNlc3Npb25zLnYxLk9wZW5SZXNwb25zZRJuCgdSZXBsYWNlEjAucmVwYXNhci5hcGkuc2VydmljZXMuc2Vzc2lvbnMudjEuUmVwbGFjZVJlcXVlc3QaMS5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MS5SZXBsYWNlUmVzcG9uc2USbgoHQ3VycmVudBIwLnJlcGFzYXIuYXBpLnNlcnZpY2VzLnNlc3Npb25zLnYxLkN1cnJlbnRSZXF1ZXN0GjEucmVwYXNhci5hcGkuc2VydmljZXMuc2Vzc2lvbnMudjEuQ3VycmVudFJlc3BvbnNlEmUKBExpc3QSLS5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MS5MaXN0UmVxdWVzdBouLnJlcGFzYXIuYXBpLnNlcnZpY2VzLnNlc3Npb25zLnYxLkxpc3RSZXNwb25zZRJrCgZSZXZva2USLy5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MS5SZXZva2VSZXF1ZXN0GjAucmVwYXNhci5hcGkuc2VydmljZXMuc2Vzc2lvbnMudjEuUmV2b2tlUmVzcG9uc2USgwEKDlJlY29yZEFjdGl2aXR5EjcucmVwYXNhci5hcGkuc2VydmljZXMuc2Vzc2lvbnMudjEuUmVjb3JkQWN0aXZpdHlSZXF1ZXN0GjgucmVwYXNhci5hcGkuc2VydmljZXMuc2Vzc2lvbnMudjEuUmVjb3JkQWN0aXZpdHlSZXNwb25zZWIGcHJvdG8z", [file_repasar_api_services_sessions_v1_current, file_repasar_api_services_sessions_v1_list, file_repasar_api_services_sessions_v1_open, file_repasar_api_services_sessions_v1_record_activity, file_repasar_api_services_sessions_v1_replace, file_repasar_api_services_sessions_v1_revoke]);
 
 /**
  * @generated from service repasar.api.services.sessions.v1.SessionsService
@@ -64,6 +66,14 @@ export const SessionsService: GenService<{
     methodKind: "unary";
     input: typeof RevokeRequestSchema;
     output: typeof RevokeResponseSchema;
+  },
+  /**
+   * @generated from rpc repasar.api.services.sessions.v1.SessionsService.RecordActivity
+   */
+  recordActivity: {
+    methodKind: "unary";
+    input: typeof RecordActivityRequestSchema;
+    output: typeof RecordActivityResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_repasar_api_services_sessions_v1_service, 0);

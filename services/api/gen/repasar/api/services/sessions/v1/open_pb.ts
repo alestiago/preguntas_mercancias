@@ -4,18 +4,24 @@
 
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
+import type { Device, Session, SessionLimit } from "./types_pb.js";
+import { file_repasar_api_services_sessions_v1_types } from "./types_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file repasar/api/services/sessions/v1/open.proto.
  */
 export const file_repasar_api_services_sessions_v1_open: GenFile = /*@__PURE__*/
-  fileDesc("CityZXBhc2FyL2FwaS9zZXJ2aWNlcy9zZXNzaW9ucy92MS9vcGVuLnByb3RvEiByZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MSINCgtPcGVuUmVxdWVzdCIOCgxPcGVuUmVzcG9uc2ViBnByb3RvMw");
+  fileDesc("CityZXBhc2FyL2FwaS9zZXJ2aWNlcy9zZXNzaW9ucy92MS9vcGVuLnByb3RvEiByZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MSJHCgtPcGVuUmVxdWVzdBI4CgZkZXZpY2UYASABKAsyKC5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MS5EZXZpY2UilwEKDE9wZW5SZXNwb25zZRI8CgdzZXNzaW9uGAEgASgLMikucmVwYXNhci5hcGkuc2VydmljZXMuc2Vzc2lvbnMudjEuU2Vzc2lvbkgAEj8KBWxpbWl0GAIgASgLMi4ucmVwYXNhci5hcGkuc2VydmljZXMuc2Vzc2lvbnMudjEuU2Vzc2lvbkxpbWl0SABCCAoGcmVzdWx0YgZwcm90bzM", [file_repasar_api_services_sessions_v1_types]);
 
 /**
  * @generated from message repasar.api.services.sessions.v1.OpenRequest
  */
 export type OpenRequest = Message<"repasar.api.services.sessions.v1.OpenRequest"> & {
+  /**
+   * @generated from field: repasar.api.services.sessions.v1.Device device = 1;
+   */
+  device?: Device;
 };
 
 /**
@@ -29,6 +35,22 @@ export const OpenRequestSchema: GenMessage<OpenRequest> = /*@__PURE__*/
  * @generated from message repasar.api.services.sessions.v1.OpenResponse
  */
 export type OpenResponse = Message<"repasar.api.services.sessions.v1.OpenResponse"> & {
+  /**
+   * @generated from oneof repasar.api.services.sessions.v1.OpenResponse.result
+   */
+  result: {
+    /**
+     * @generated from field: repasar.api.services.sessions.v1.Session session = 1;
+     */
+    value: Session;
+    case: "session";
+  } | {
+    /**
+     * @generated from field: repasar.api.services.sessions.v1.SessionLimit limit = 2;
+     */
+    value: SessionLimit;
+    case: "limit";
+  } | { case: undefined; value?: undefined };
 };
 
 /**

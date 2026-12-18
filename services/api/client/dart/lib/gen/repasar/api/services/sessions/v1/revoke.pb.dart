@@ -17,7 +17,13 @@ import 'package:protobuf/protobuf.dart' as $pb;
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
 
 class RevokeRequest extends $pb.GeneratedMessage {
-  factory RevokeRequest() => RevokeRequest._();
+  factory RevokeRequest({
+    $core.String? handle,
+  }) {
+    final result = RevokeRequest._();
+    if (handle != null) result.handle = handle;
+    return result;
+  }
 
   RevokeRequest._();
 
@@ -33,6 +39,7 @@ class RevokeRequest extends $pb.GeneratedMessage {
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'repasar.api.services.sessions.v1'),
       createEmptyInstance: RevokeRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'handle')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -56,6 +63,15 @@ class RevokeRequest extends $pb.GeneratedMessage {
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<RevokeRequest>(
           RevokeRequest.$_createMessage);
   static RevokeRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get handle => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set handle($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasHandle() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearHandle() => $_clearField(1);
 }
 
 class RevokeResponse extends $pb.GeneratedMessage {
@@ -100,5 +116,7 @@ class RevokeResponse extends $pb.GeneratedMessage {
   static RevokeResponse? _defaultInstance;
 }
 
+const $core.bool _omitFieldNames =
+    $core.bool.fromEnvironment('protobuf.omit_field_names');
 const $core.bool _omitMessageNames =
     $core.bool.fromEnvironment('protobuf.omit_message_names');

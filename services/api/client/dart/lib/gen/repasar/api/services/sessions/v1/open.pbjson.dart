@@ -18,17 +18,54 @@ import 'dart:typed_data' as $typed_data;
 @$core.Deprecated('Use openRequestDescriptor instead')
 const OpenRequest$json = {
   '1': 'OpenRequest',
+  '2': [
+    {
+      '1': 'device',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.repasar.api.services.sessions.v1.Device',
+      '10': 'device'
+    },
+  ],
 };
 
 /// Descriptor for `OpenRequest`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List openRequestDescriptor =
-    $convert.base64Decode('CgtPcGVuUmVxdWVzdA==');
+final $typed_data.Uint8List openRequestDescriptor = $convert.base64Decode(
+    'CgtPcGVuUmVxdWVzdBJACgZkZXZpY2UYASABKAsyKC5yZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZX'
+    'NzaW9ucy52MS5EZXZpY2VSBmRldmljZQ==');
 
 @$core.Deprecated('Use openResponseDescriptor instead')
 const OpenResponse$json = {
   '1': 'OpenResponse',
+  '2': [
+    {
+      '1': 'session',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.repasar.api.services.sessions.v1.Session',
+      '9': 0,
+      '10': 'session'
+    },
+    {
+      '1': 'limit',
+      '3': 2,
+      '4': 1,
+      '5': 11,
+      '6': '.repasar.api.services.sessions.v1.SessionLimit',
+      '9': 0,
+      '10': 'limit'
+    },
+  ],
+  '8': [
+    {'1': 'result'},
+  ],
 };
 
 /// Descriptor for `OpenResponse`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List openResponseDescriptor =
-    $convert.base64Decode('CgxPcGVuUmVzcG9uc2U=');
+final $typed_data.Uint8List openResponseDescriptor = $convert.base64Decode(
+    'CgxPcGVuUmVzcG9uc2USRQoHc2Vzc2lvbhgBIAEoCzIpLnJlcGFzYXIuYXBpLnNlcnZpY2VzLn'
+    'Nlc3Npb25zLnYxLlNlc3Npb25IAFIHc2Vzc2lvbhJGCgVsaW1pdBgCIAEoCzIuLnJlcGFzYXIu'
+    'YXBpLnNlcnZpY2VzLnNlc3Npb25zLnYxLlNlc3Npb25MaW1pdEgAUgVsaW1pdEIICgZyZXN1bH'
+    'Q=');

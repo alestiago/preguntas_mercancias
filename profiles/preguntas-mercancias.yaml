@@ -67,6 +67,34 @@ steps:
     check: gh auth status
     run: gh auth login --web
 
+  # --- Backend ------------------------------------------------------------
+  - id: backend-node
+    title: Node.js 24 on PATH
+    check: node -p process.versions.node | grep -q '^24[.]'
+    manual:
+      instructions: |
+        Install Node.js 24 with your version manager or brew install node@24.
+        Put its bin directory first on PATH and check node --version.
+
+  - id: backend-pnpm
+    title: pnpm 11
+    requires: [backend-node]
+    check: pnpm --version | grep -q '^11[.]'
+    manual:
+      instructions: |
+        Install pnpm 11 with npm install --global pnpm@11.
+        Check pnpm --version in the terminal you use for the repository.
+
+  - id: backend-java
+    title: Java 21 or newer for the Firestore emulator
+    check: >-
+      jdk="${JAVA_HOME:-/Applications/Android Studio.app/Contents/jbr/Contents/Home}"
+      && { if test -x "$jdk/bin/java"; then "$jdk/bin/java" -version; else java -version; fi; } 2>&1
+      | grep -Eq 'version "(2[1-9]|[3-9][0-9])([.]|")'
+    manual:
+      instructions: |
+        Use Android Studio's bundled JDK or set JAVA_HOME to a Java 21 JDK.
+
   # --- Firebase -----------------------------------------------------------
   # Authentication uses the development project in .firebaserc
   # (packages/clients/firebase_authentication_client/README.md).

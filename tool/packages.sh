@@ -75,6 +75,10 @@ pm_has_drift_schemas() {
 
 # Git pathspecs of the checked-in generated output owned by the given package.
 pm_generated_paths() {
+  if [[ "$1" == services/api/client/dart ]]; then
+    echo ":(glob)services/api/gen/**"
+    echo ":(glob)$1/lib/gen/**"
+  fi
   if pm_has_build_runner "$1"; then
     echo ":(glob)$1/lib/**/*.g.dart"
     echo ":(glob)$1/lib/gen/*.gen.dart"

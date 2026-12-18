@@ -18,6 +18,7 @@ import 'package:protobuf/protobuf.dart' as $pb;
 import 'current.pb.dart' as $2;
 import 'list.pb.dart' as $3;
 import 'open.pb.dart' as $0;
+import 'record_activity.pb.dart' as $5;
 import 'replace.pb.dart' as $1;
 import 'revoke.pb.dart' as $4;
 import 'service.pbjson.dart';
@@ -35,6 +36,8 @@ abstract class SessionsServiceBase extends $pb.GeneratedService {
       $pb.ServerContext ctx, $3.ListRequest request);
   $async.Future<$4.RevokeResponse> revoke(
       $pb.ServerContext ctx, $4.RevokeRequest request);
+  $async.Future<$5.RecordActivityResponse> recordActivity(
+      $pb.ServerContext ctx, $5.RecordActivityRequest request);
 
   $pb.GeneratedMessage createRequest($core.String methodName) {
     switch (methodName) {
@@ -48,6 +51,8 @@ abstract class SessionsServiceBase extends $pb.GeneratedService {
         return $3.ListRequest();
       case 'Revoke':
         return $4.RevokeRequest();
+      case 'RecordActivity':
+        return $5.RecordActivityRequest();
       default:
         throw $core.ArgumentError('Unknown method: $methodName');
     }
@@ -66,6 +71,8 @@ abstract class SessionsServiceBase extends $pb.GeneratedService {
         return list(ctx, request as $3.ListRequest);
       case 'Revoke':
         return revoke(ctx, request as $4.RevokeRequest);
+      case 'RecordActivity':
+        return recordActivity(ctx, request as $5.RecordActivityRequest);
       default:
         throw $core.ArgumentError('Unknown method: $methodName');
     }

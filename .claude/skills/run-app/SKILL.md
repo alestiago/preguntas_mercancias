@@ -14,6 +14,10 @@ with FVM, and pick the cheapest tool that answers your question.
 | See the real app as a browser draws it | `tool/agent/web_screenshot.sh` | ~1 min with a build |
 | Click around yourself | `fvm flutter run` | interactive |
 
+## Admin portal and API
+
+Run `./tool/agent/backend.sh start` and `./tool/agent/seed_backend.sh --scenario all` from the repository root. Open [the local admin portal](http://127.0.0.1:3000) with fake staff and Firebase demo data. Check `./tool/agent/backend.sh status` and `./tool/agent/backend.sh logs`. Stop services with `./tool/agent/backend.sh stop` when done. See [the agent tools](../../../tool/agent/README.md#local-backend) for setup.
+
 ## Compare before and after (most changes)
 
 ```sh

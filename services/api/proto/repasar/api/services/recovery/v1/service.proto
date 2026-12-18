@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package repasar.api.services.recovery.v1;
+
+import "repasar/api/services/recovery/v1/confirm_recovery.proto";
+import "repasar/api/services/recovery/v1/start_recovery.proto";
+
+service RecoveryService {
+  rpc StartRecovery(StartRecoveryRequest) returns (StartRecoveryResponse);
+  rpc ConfirmRecovery(ConfirmRecoveryRequest) returns (ConfirmRecoveryResponse);
+}

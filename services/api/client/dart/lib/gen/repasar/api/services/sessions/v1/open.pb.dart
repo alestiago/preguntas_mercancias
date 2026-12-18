@@ -14,10 +14,18 @@ import 'dart:core' as $core;
 
 import 'package:protobuf/protobuf.dart' as $pb;
 
+import 'types.pb.dart' as $0;
+
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
 
 class OpenRequest extends $pb.GeneratedMessage {
-  factory OpenRequest() => OpenRequest._();
+  factory OpenRequest({
+    $0.Device? device,
+  }) {
+    final result = OpenRequest._();
+    if (device != null) result.device = device;
+    return result;
+  }
 
   OpenRequest._();
 
@@ -33,6 +41,8 @@ class OpenRequest extends $pb.GeneratedMessage {
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'repasar.api.services.sessions.v1'),
       createEmptyInstance: OpenRequest.$_createMessage)
+    ..aOM<$0.Device>(1, _omitFieldNames ? '' : 'device',
+        subBuilder: $0.Device.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -56,10 +66,31 @@ class OpenRequest extends $pb.GeneratedMessage {
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<OpenRequest>(
           OpenRequest.$_createMessage);
   static OpenRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $0.Device get device => $_getN(0);
+  @$pb.TagNumber(1)
+  set device($0.Device value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasDevice() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearDevice() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $0.Device ensureDevice() => $_ensure(0);
 }
 
+enum OpenResponse_Result { session, limit, notSet }
+
 class OpenResponse extends $pb.GeneratedMessage {
-  factory OpenResponse() => OpenResponse._();
+  factory OpenResponse({
+    $0.Session? session,
+    $0.SessionLimit? limit,
+  }) {
+    final result = OpenResponse._();
+    if (session != null) result.session = session;
+    if (limit != null) result.limit = limit;
+    return result;
+  }
 
   OpenResponse._();
 
@@ -70,11 +101,22 @@ class OpenResponse extends $pb.GeneratedMessage {
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
       OpenResponse()..mergeFromJson(json, registry);
 
+  static const $core.Map<$core.int, OpenResponse_Result>
+      _OpenResponse_ResultByTag = {
+    1: OpenResponse_Result.session,
+    2: OpenResponse_Result.limit,
+    0: OpenResponse_Result.notSet
+  };
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
       _omitMessageNames ? '' : 'OpenResponse',
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'repasar.api.services.sessions.v1'),
       createEmptyInstance: OpenResponse.$_createMessage)
+    ..oo(0, [1, 2])
+    ..aOM<$0.Session>(1, _omitFieldNames ? '' : 'session',
+        subBuilder: $0.Session.$_createMessage)
+    ..aOM<$0.SessionLimit>(2, _omitFieldNames ? '' : 'limit',
+        subBuilder: $0.SessionLimit.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -98,7 +140,39 @@ class OpenResponse extends $pb.GeneratedMessage {
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<OpenResponse>(
           OpenResponse.$_createMessage);
   static OpenResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  @$pb.TagNumber(2)
+  OpenResponse_Result whichResult() =>
+      _OpenResponse_ResultByTag[$_whichOneof(0)]!;
+  @$pb.TagNumber(1)
+  @$pb.TagNumber(2)
+  void clearResult() => $_clearField($_whichOneof(0));
+
+  @$pb.TagNumber(1)
+  $0.Session get session => $_getN(0);
+  @$pb.TagNumber(1)
+  set session($0.Session value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasSession() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearSession() => $_clearField(1);
+  @$pb.TagNumber(1)
+  $0.Session ensureSession() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  $0.SessionLimit get limit => $_getN(1);
+  @$pb.TagNumber(2)
+  set limit($0.SessionLimit value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasLimit() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearLimit() => $_clearField(2);
+  @$pb.TagNumber(2)
+  $0.SessionLimit ensureLimit() => $_ensure(1);
 }
 
+const $core.bool _omitFieldNames =
+    $core.bool.fromEnvironment('protobuf.omit_field_names');
 const $core.bool _omitMessageNames =
     $core.bool.fromEnvironment('protobuf.omit_message_names');

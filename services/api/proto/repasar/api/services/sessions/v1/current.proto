@@ -2,6 +2,10 @@ syntax = "proto3";
 
 package repasar.api.services.sessions.v1;
 
+import "repasar/api/services/sessions/v1/types.proto";
+
 message CurrentRequest {}
 
-message CurrentResponse {}
+message CurrentResponse {
+  Session session = 1;
+}

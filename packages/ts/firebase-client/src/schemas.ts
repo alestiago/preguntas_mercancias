@@ -25,6 +25,7 @@ export const deviceSchema = deviceInfoSchema
   .extend({
     firstSeenAt: timestamp,
     lastActiveAt: timestamp,
+    endedAt: timestamp.optional(),
     endedBy: z.enum(["closed", "revoked"]).nullable(),
   })
   .refine(
@@ -39,6 +40,11 @@ export const sessionSchema = z.strictObject({
   // A generation identifier, never a bearer token.
   id: z.uuid(),
   expiresAt: timestamp,
+  credentialHash: z
+    .string()
+    .regex(/^[a-f0-9]{64}$/)
+    .optional(),
+  authenticatedAt: timestamp.optional(),
 });
 
 export const slotsSchema = z.strictObject({

@@ -2,7 +2,9 @@
   "name": "repasar-api",
   "private": true,
   "type": "module",
-  "engines": { "node": "24.x" },
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "codegen": "buf generate",
     "codegen:dart": "fvm exec buf generate --template buf.gen.dart.yaml && fvm dart format client/dart/lib/gen",
@@ -10,18 +12,28 @@
     "dev": "pnpm run codegen && node --import tsx --watch src/server.ts",
     "start": "node dist/src/server.js",
     "check": "buf format proto -d --exit-code && buf lint && pnpm run codegen && tsc --noEmit",
-    "test": "pnpm run codegen && node --import tsx --test test/*.test.ts"
+    "test": "pnpm run codegen && node --import tsx --test test/*.test.ts",
+    "dev:emulator": "REPASAR_API_EMULATOR=1 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 FIRESTORE_EMULATOR_HOST=127.0.0.1:8180 pnpm dev",
+    "test:emulator": "FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 FIRESTORE_EMULATOR_HOST=127.0.0.1:8180 pnpm test"
   },
   "dependencies": {
     "@bufbuild/protobuf": "^2.11.0",
     "@connectrpc/connect": "^2.1.1",
     "@connectrpc/connect-fastify": "^2.1.1",
-    "fastify": "^5.12.8"
+    "@fastify/cors": "^11.4.3",
+    "@fastify/rate-limit": "^11.3.0",
+    "@repasar/firebase-client": "workspace:*",
+    "@repasar/user_repositories": "workspace:*",
+    "fastify": "^5.12.8",
+    "nodemailer": "^10.6.7",
+    "stripe": "^23.3.0",
+    "zod": "4.4.2"
   },
   "devDependencies": {
     "@bufbuild/buf": "^1.65.0",
     "@bufbuild/protoc-gen-es": "^2.11.0",
     "@types/node": "^24.10.13",
+    "@types/nodemailer": "^8.0.2",
     "tsx": "^4.21.0",
     "typescript": "~5.9.3"
   }

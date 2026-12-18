@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package repasar.api.services.accounts.v1;
+
+message TransferPurchaseRequest {
+  string purchase_id = 1;
+  bool consent = 2;
+}
+
+message TransferPurchaseResponse {
+  bool requires_review = 1;
+}

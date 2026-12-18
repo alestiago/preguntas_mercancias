@@ -35,6 +35,8 @@ const $core.Map<$core.String, $core.Map<$core.String, $core.dynamic>>
       $0.GetEntitlementsRequest$json,
   '.repasar.api.services.entitlements.v1.GetEntitlementsResponse':
       $0.GetEntitlementsResponse$json,
+  '.repasar.api.services.entitlements.v1.GetEntitlementsResponse.Grant':
+      $0.GetEntitlementsResponse_Grant$json,
 };
 
 /// Descriptor for `EntitlementsService`. Decode as a `google.protobuf.ServiceDescriptorProto`.

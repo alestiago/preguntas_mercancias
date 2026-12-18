@@ -18,11 +18,14 @@ import 'dart:typed_data' as $typed_data;
 @$core.Deprecated('Use revokeRequestDescriptor instead')
 const RevokeRequest$json = {
   '1': 'RevokeRequest',
+  '2': [
+    {'1': 'handle', '3': 1, '4': 1, '5': 9, '10': 'handle'},
+  ],
 };
 
 /// Descriptor for `RevokeRequest`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List revokeRequestDescriptor =
-    $convert.base64Decode('Cg1SZXZva2VSZXF1ZXN0');
+final $typed_data.Uint8List revokeRequestDescriptor = $convert
+    .base64Decode('Cg1SZXZva2VSZXF1ZXN0EhYKBmhhbmRsZRgBIAEoCVIGaGFuZGxl');
 
 @$core.Deprecated('Use revokeResponseDescriptor instead')
 const RevokeResponse$json = {

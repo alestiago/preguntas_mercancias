@@ -11,6 +11,7 @@ import "replace.pb.dart" as repasarapiservicessessionsv1replace;
 import "current.pb.dart" as repasarapiservicessessionsv1current;
 import "list.pb.dart" as repasarapiservicessessionsv1list;
 import "revoke.pb.dart" as repasarapiservicessessionsv1revoke;
+import "record_activity.pb.dart" as repasarapiservicessessionsv1record_activity;
 
 extension type SessionsServiceClient(connect.Transport _transport) {
   Future<repasarapiservicessessionsv1open.OpenResponse> open(
@@ -90,6 +91,24 @@ extension type SessionsServiceClient(connect.Transport _transport) {
   }) {
     return connect.Client(_transport).unary(
       specs.SessionsService.revoke,
+      input,
+      signal: signal,
+      headers: headers,
+      onHeader: onHeader,
+      onTrailer: onTrailer,
+    );
+  }
+
+  Future<repasarapiservicessessionsv1record_activity.RecordActivityResponse>
+  recordActivity(
+    repasarapiservicessessionsv1record_activity.RecordActivityRequest input, {
+    connect.Headers? headers,
+    connect.AbortSignal? signal,
+    Function(connect.Headers)? onHeader,
+    Function(connect.Headers)? onTrailer,
+  }) {
+    return connect.Client(_transport).unary(
+      specs.SessionsService.recordActivity,
       input,
       signal: signal,
       headers: headers,

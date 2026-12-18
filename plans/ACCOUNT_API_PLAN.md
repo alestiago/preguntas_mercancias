@@ -6,7 +6,7 @@ issue: sin asignar
 
 # API de cuentas y Premium
 
-La [API actual](../services/api/README.md) tiene contratos vacíos. Proponemos permitir comprar como invitado y vincular Google o correo antes o después del pago. El progreso de estudio sigue en el dispositivo.
+La [API actual](../services/api/README.md) tiene contratos Connect y controladores probados con emuladores. La [persistencia](../packages/ts/README.md) usa Firebase Auth y Firestore. Las tablas siguientes describen el diseño lógico inicial. Proponemos permitir comprar como invitado y vincular Google o correo antes o después del pago. El progreso de estudio sigue en el dispositivo.
 
 ## Tablas propuestas
 

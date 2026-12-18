@@ -4,13 +4,15 @@
 
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
+import type { Session } from "./types_pb.js";
+import { file_repasar_api_services_sessions_v1_types } from "./types_pb.js";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file repasar/api/services/sessions/v1/current.proto.
  */
 export const file_repasar_api_services_sessions_v1_current: GenFile = /*@__PURE__*/
-  fileDesc("Ci5yZXBhc2FyL2FwaS9zZXJ2aWNlcy9zZXNzaW9ucy92MS9jdXJyZW50LnByb3RvEiByZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MSIQCg5DdXJyZW50UmVxdWVzdCIRCg9DdXJyZW50UmVzcG9uc2ViBnByb3RvMw");
+  fileDesc("Ci5yZXBhc2FyL2FwaS9zZXJ2aWNlcy9zZXNzaW9ucy92MS9jdXJyZW50LnByb3RvEiByZXBhc2FyLmFwaS5zZXJ2aWNlcy5zZXNzaW9ucy52MSIQCg5DdXJyZW50UmVxdWVzdCJNCg9DdXJyZW50UmVzcG9uc2USOgoHc2Vzc2lvbhgBIAEoCzIpLnJlcGFzYXIuYXBpLnNlcnZpY2VzLnNlc3Npb25zLnYxLlNlc3Npb25iBnByb3RvMw", [file_repasar_api_services_sessions_v1_types]);
 
 /**
  * @generated from message repasar.api.services.sessions.v1.CurrentRequest
@@ -29,6 +31,10 @@ export const CurrentRequestSchema: GenMessage<CurrentRequest> = /*@__PURE__*/
  * @generated from message repasar.api.services.sessions.v1.CurrentResponse
  */
 export type CurrentResponse = Message<"repasar.api.services.sessions.v1.CurrentResponse"> & {
+  /**
+   * @generated from field: repasar.api.services.sessions.v1.Session session = 1;
+   */
+  session?: Session;
 };
 
 /**

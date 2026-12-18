@@ -10,6 +10,7 @@ import "replace.pb.dart" as repasarapiservicessessionsv1replace;
 import "current.pb.dart" as repasarapiservicessessionsv1current;
 import "list.pb.dart" as repasarapiservicessessionsv1list;
 import "revoke.pb.dart" as repasarapiservicessessionsv1revoke;
+import "record_activity.pb.dart" as repasarapiservicessessionsv1record_activity;
 
 abstract final class SessionsService {
   /// Fully-qualified name of the SessionsService service.
@@ -48,5 +49,12 @@ abstract final class SessionsService {
     connect.StreamType.unary,
     repasarapiservicessessionsv1revoke.RevokeRequest.new,
     repasarapiservicessessionsv1revoke.RevokeResponse.new,
+  );
+
+  static const recordActivity = connect.Spec(
+    '/$name/RecordActivity',
+    connect.StreamType.unary,
+    repasarapiservicessessionsv1record_activity.RecordActivityRequest.new,
+    repasarapiservicessessionsv1record_activity.RecordActivityResponse.new,
   );
 }

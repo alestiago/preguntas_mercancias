@@ -17,7 +17,17 @@ import 'package:protobuf/protobuf.dart' as $pb;
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
 
 class CreateCheckoutRequest extends $pb.GeneratedMessage {
-  factory CreateCheckoutRequest() => CreateCheckoutRequest._();
+  factory CreateCheckoutRequest({
+    $core.String? bankId,
+    $core.String? productId,
+    $core.String? requestId,
+  }) {
+    final result = CreateCheckoutRequest._();
+    if (bankId != null) result.bankId = bankId;
+    if (productId != null) result.productId = productId;
+    if (requestId != null) result.requestId = requestId;
+    return result;
+  }
 
   CreateCheckoutRequest._();
 
@@ -33,6 +43,9 @@ class CreateCheckoutRequest extends $pb.GeneratedMessage {
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'repasar.api.services.billing.v1'),
       createEmptyInstance: CreateCheckoutRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'bankId')
+    ..aOS(2, _omitFieldNames ? '' : 'productId')
+    ..aOS(3, _omitFieldNames ? '' : 'requestId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -58,10 +71,45 @@ class CreateCheckoutRequest extends $pb.GeneratedMessage {
       $pb.GeneratedMessage.$_defaultFor<CreateCheckoutRequest>(
           CreateCheckoutRequest.$_createMessage);
   static CreateCheckoutRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get bankId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set bankId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasBankId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearBankId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get productId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set productId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasProductId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearProductId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $core.String get requestId => $_getSZ(2);
+  @$pb.TagNumber(3)
+  set requestId($core.String value) => $_setString(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasRequestId() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearRequestId() => $_clearField(3);
 }
 
 class CreateCheckoutResponse extends $pb.GeneratedMessage {
-  factory CreateCheckoutResponse() => CreateCheckoutResponse._();
+  factory CreateCheckoutResponse({
+    $core.String? orderId,
+    $core.String? checkoutUrl,
+  }) {
+    final result = CreateCheckoutResponse._();
+    if (orderId != null) result.orderId = orderId;
+    if (checkoutUrl != null) result.checkoutUrl = checkoutUrl;
+    return result;
+  }
 
   CreateCheckoutResponse._();
 
@@ -77,6 +125,8 @@ class CreateCheckoutResponse extends $pb.GeneratedMessage {
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'repasar.api.services.billing.v1'),
       createEmptyInstance: CreateCheckoutResponse.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'orderId')
+    ..aOS(2, _omitFieldNames ? '' : 'checkoutUrl')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -102,7 +152,27 @@ class CreateCheckoutResponse extends $pb.GeneratedMessage {
       $pb.GeneratedMessage.$_defaultFor<CreateCheckoutResponse>(
           CreateCheckoutResponse.$_createMessage);
   static CreateCheckoutResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get orderId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set orderId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasOrderId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearOrderId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get checkoutUrl => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set checkoutUrl($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasCheckoutUrl() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearCheckoutUrl() => $_clearField(2);
 }
 
+const $core.bool _omitFieldNames =
+    $core.bool.fromEnvironment('protobuf.omit_field_names');
 const $core.bool _omitMessageNames =
     $core.bool.fromEnvironment('protobuf.omit_message_names');

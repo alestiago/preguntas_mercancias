@@ -2,6 +2,15 @@ syntax = "proto3";
 
 package repasar.api.services.billing.v1;
 
-message GetOfferRequest {}
+message GetOfferRequest {
+  string bank_id = 1;
+  string product_id = 2;
+}
 
-message GetOfferResponse {}
+message GetOfferResponse {
+  string bank_id = 1;
+  string product_id = 2;
+  uint32 amount_minor = 3;
+  string currency = 4;
+  uint32 duration_days = 5;
+}

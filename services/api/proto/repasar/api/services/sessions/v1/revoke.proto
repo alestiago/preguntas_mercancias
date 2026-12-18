@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package repasar.api.services.sessions.v1;
 
-message RevokeRequest {}
+message RevokeRequest {
+  string handle = 1;
+}
 
 message RevokeResponse {}

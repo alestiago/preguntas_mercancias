@@ -2,6 +2,13 @@ syntax = "proto3";
 
 package repasar.api.services.sessions.v1;
 
-message ReplaceRequest {}
+import "repasar/api/services/sessions/v1/types.proto";
 
-message ReplaceResponse {}
+message ReplaceRequest {
+  Device device = 1;
+  string challenge = 2;
+}
+
+message ReplaceResponse {
+  Session session = 1;
+}

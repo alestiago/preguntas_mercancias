@@ -14,6 +14,8 @@ import 'dart:core' as $core;
 
 import 'package:protobuf/protobuf.dart' as $pb;
 
+import 'types.pb.dart' as $0;
+
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
 
 class ListRequest extends $pb.GeneratedMessage {
@@ -59,7 +61,15 @@ class ListRequest extends $pb.GeneratedMessage {
 }
 
 class ListResponse extends $pb.GeneratedMessage {
-  factory ListResponse() => ListResponse._();
+  factory ListResponse({
+    $core.Iterable<$0.DeviceHistory>? devices,
+    $core.int? limit,
+  }) {
+    final result = ListResponse._();
+    if (devices != null) result.devices.addAll(devices);
+    if (limit != null) result.limit = limit;
+    return result;
+  }
 
   ListResponse._();
 
@@ -75,6 +85,9 @@ class ListResponse extends $pb.GeneratedMessage {
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'repasar.api.services.sessions.v1'),
       createEmptyInstance: ListResponse.$_createMessage)
+    ..pPM<$0.DeviceHistory>(1, _omitFieldNames ? '' : 'devices',
+        subBuilder: $0.DeviceHistory.$_createMessage)
+    ..aI(2, _omitFieldNames ? '' : 'limit', fieldType: $pb.PbFieldType.OU3)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -98,7 +111,21 @@ class ListResponse extends $pb.GeneratedMessage {
       _defaultInstance ??= $pb.GeneratedMessage.$_defaultFor<ListResponse>(
           ListResponse.$_createMessage);
   static ListResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $pb.PbList<$0.DeviceHistory> get devices => $_getList(0);
+
+  @$pb.TagNumber(2)
+  $core.int get limit => $_getIZ(1);
+  @$pb.TagNumber(2)
+  set limit($core.int value) => $_setUnsignedInt32(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasLimit() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearLimit() => $_clearField(2);
 }
 
+const $core.bool _omitFieldNames =
+    $core.bool.fromEnvironment('protobuf.omit_field_names');
 const $core.bool _omitMessageNames =
     $core.bool.fromEnvironment('protobuf.omit_message_names');

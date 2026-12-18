@@ -27,6 +27,10 @@ else
 fi
 
 for package in $(pm_canonical_order "$selected"); do
+  if [[ "$package" == services/api/client/dart ]]; then
+    echo "==> Generating API bindings"
+    python3 "$repository_root/tool/backend/generate.py"
+  fi
   if pm_has_build_runner "$package"; then
     echo "==> Running build_runner ($package)"
     if ! (cd "$repository_root/$package" && dart run build_runner build); then

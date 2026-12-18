@@ -3,6 +3,7 @@
 
 # Firebase CLI logs
 firebase-debug*.log
+firestore-debug*.log
 pglite-debug.log
 
 # Dart / Flutter / Pub

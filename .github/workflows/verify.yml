@@ -29,5 +29,15 @@ jobs:
           flutter-version-file: .fvmrc
           cache: true
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install backend tools
+        run: npm install --global pnpm@11 firebase-tools@14.9.0
+
       - name: Verify repository
         run: ./tool/verify.sh

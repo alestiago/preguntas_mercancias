@@ -5,6 +5,7 @@ package repasar.api.services.sessions.v1;
 import "repasar/api/services/sessions/v1/current.proto";
 import "repasar/api/services/sessions/v1/list.proto";
 import "repasar/api/services/sessions/v1/open.proto";
+import "repasar/api/services/sessions/v1/record_activity.proto";
 import "repasar/api/services/sessions/v1/replace.proto";
 import "repasar/api/services/sessions/v1/revoke.proto";
 
@@ -14,4 +15,5 @@ service SessionsService {
   rpc Current(CurrentRequest) returns (CurrentResponse);
   rpc List(ListRequest) returns (ListResponse);
   rpc Revoke(RevokeRequest) returns (RevokeResponse);
+  rpc RecordActivity(RecordActivityRequest) returns (RecordActivityResponse);
 }

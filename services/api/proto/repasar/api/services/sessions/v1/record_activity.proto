@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package repasar.api.services.sessions.v1;
+
+message RecordActivityRequest {}
+
+message RecordActivityResponse {
+  bool updated = 1;
+}

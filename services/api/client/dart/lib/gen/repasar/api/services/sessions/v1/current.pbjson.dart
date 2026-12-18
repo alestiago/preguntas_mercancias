@@ -27,8 +27,19 @@ final $typed_data.Uint8List currentRequestDescriptor =
 @$core.Deprecated('Use currentResponseDescriptor instead')
 const CurrentResponse$json = {
   '1': 'CurrentResponse',
+  '2': [
+    {
+      '1': 'session',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.repasar.api.services.sessions.v1.Session',
+      '10': 'session'
+    },
+  ],
 };
 
 /// Descriptor for `CurrentResponse`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List currentResponseDescriptor =
-    $convert.base64Decode('Cg9DdXJyZW50UmVzcG9uc2U=');
+final $typed_data.Uint8List currentResponseDescriptor = $convert.base64Decode(
+    'Cg9DdXJyZW50UmVzcG9uc2USQwoHc2Vzc2lvbhgBIAEoCzIpLnJlcGFzYXIuYXBpLnNlcnZpY2'
+    'VzLnNlc3Npb25zLnYxLlNlc3Npb25SB3Nlc3Npb24=');

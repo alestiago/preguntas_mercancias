@@ -10,12 +10,26 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file repasar/api/services/billing/v1/create_checkout.proto.
  */
 export const file_repasar_api_services_billing_v1_create_checkout: GenFile = /*@__PURE__*/
-  fileDesc("CjVyZXBhc2FyL2FwaS9zZXJ2aWNlcy9iaWxsaW5nL3YxL2NyZWF0ZV9jaGVja291dC5wcm90bxIfcmVwYXNhci5hcGkuc2VydmljZXMuYmlsbGluZy52MSIXChVDcmVhdGVDaGVja291dFJlcXVlc3QiGAoWQ3JlYXRlQ2hlY2tvdXRSZXNwb25zZWIGcHJvdG8z");
+  fileDesc("CjVyZXBhc2FyL2FwaS9zZXJ2aWNlcy9iaWxsaW5nL3YxL2NyZWF0ZV9jaGVja291dC5wcm90bxIfcmVwYXNhci5hcGkuc2VydmljZXMuYmlsbGluZy52MSJQChVDcmVhdGVDaGVja291dFJlcXVlc3QSDwoHYmFua19pZBgBIAEoCRISCgpwcm9kdWN0X2lkGAIgASgJEhIKCnJlcXVlc3RfaWQYAyABKAkiQAoWQ3JlYXRlQ2hlY2tvdXRSZXNwb25zZRIQCghvcmRlcl9pZBgBIAEoCRIUCgxjaGVja291dF91cmwYAiABKAliBnByb3RvMw");
 
 /**
  * @generated from message repasar.api.services.billing.v1.CreateCheckoutRequest
  */
 export type CreateCheckoutRequest = Message<"repasar.api.services.billing.v1.CreateCheckoutRequest"> & {
+  /**
+   * @generated from field: string bank_id = 1;
+   */
+  bankId: string;
+
+  /**
+   * @generated from field: string product_id = 2;
+   */
+  productId: string;
+
+  /**
+   * @generated from field: string request_id = 3;
+   */
+  requestId: string;
 };
 
 /**
@@ -29,6 +43,15 @@ export const CreateCheckoutRequestSchema: GenMessage<CreateCheckoutRequest> = /*
  * @generated from message repasar.api.services.billing.v1.CreateCheckoutResponse
  */
 export type CreateCheckoutResponse = Message<"repasar.api.services.billing.v1.CreateCheckoutResponse"> & {
+  /**
+   * @generated from field: string order_id = 1;
+   */
+  orderId: string;
+
+  /**
+   * @generated from field: string checkout_url = 2;
+   */
+  checkoutUrl: string;
 };
 
 /**

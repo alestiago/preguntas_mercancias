@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package repasar.api.services.accounts.v1;
+
+import "repasar/api/services/accounts/v1/delete_account.proto";
+import "repasar/api/services/accounts/v1/transfer_purchase.proto";
+
+service AccountsService {
+  rpc DeleteAccount(DeleteAccountRequest) returns (DeleteAccountResponse);
+  rpc TransferPurchase(TransferPurchaseRequest) returns (TransferPurchaseResponse);
+}

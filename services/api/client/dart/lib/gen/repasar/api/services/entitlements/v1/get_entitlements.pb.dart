@@ -12,12 +12,19 @@
 
 import 'dart:core' as $core;
 
+import 'package:fixnum/fixnum.dart' as $fixnum;
 import 'package:protobuf/protobuf.dart' as $pb;
 
 export 'package:protobuf/protobuf.dart' show GeneratedMessageGenericExtensions;
 
 class GetEntitlementsRequest extends $pb.GeneratedMessage {
-  factory GetEntitlementsRequest() => GetEntitlementsRequest._();
+  factory GetEntitlementsRequest({
+    $core.String? bankId,
+  }) {
+    final result = GetEntitlementsRequest._();
+    if (bankId != null) result.bankId = bankId;
+    return result;
+  }
 
   GetEntitlementsRequest._();
 
@@ -33,6 +40,7 @@ class GetEntitlementsRequest extends $pb.GeneratedMessage {
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'repasar.api.services.entitlements.v1'),
       createEmptyInstance: GetEntitlementsRequest.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'bankId')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -58,10 +66,127 @@ class GetEntitlementsRequest extends $pb.GeneratedMessage {
       $pb.GeneratedMessage.$_defaultFor<GetEntitlementsRequest>(
           GetEntitlementsRequest.$_createMessage);
   static GetEntitlementsRequest? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get bankId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set bankId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasBankId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearBankId() => $_clearField(1);
+}
+
+class GetEntitlementsResponse_Grant extends $pb.GeneratedMessage {
+  factory GetEntitlementsResponse_Grant({
+    $core.String? purchaseId,
+    $core.String? productId,
+    $fixnum.Int64? paidAtMs,
+    $fixnum.Int64? expiresAtMs,
+  }) {
+    final result = GetEntitlementsResponse_Grant._();
+    if (purchaseId != null) result.purchaseId = purchaseId;
+    if (productId != null) result.productId = productId;
+    if (paidAtMs != null) result.paidAtMs = paidAtMs;
+    if (expiresAtMs != null) result.expiresAtMs = expiresAtMs;
+    return result;
+  }
+
+  GetEntitlementsResponse_Grant._();
+
+  factory GetEntitlementsResponse_Grant.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetEntitlementsResponse_Grant()..mergeFromBuffer(data, registry);
+  factory GetEntitlementsResponse_Grant.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      GetEntitlementsResponse_Grant()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GetEntitlementsResponse.Grant',
+      package: const $pb.PackageName(
+          _omitMessageNames ? '' : 'repasar.api.services.entitlements.v1'),
+      createEmptyInstance: GetEntitlementsResponse_Grant.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'purchaseId')
+    ..aOS(2, _omitFieldNames ? '' : 'productId')
+    ..aInt64(3, _omitFieldNames ? '' : 'paidAtMs')
+    ..aInt64(4, _omitFieldNames ? '' : 'expiresAtMs')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetEntitlementsResponse_Grant clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GetEntitlementsResponse_Grant copyWith(
+          void Function(GetEntitlementsResponse_Grant) updates) =>
+      super.copyWith(
+              (message) => updates(message as GetEntitlementsResponse_Grant))
+          as GetEntitlementsResponse_Grant;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  @$core.Deprecated(
+      'Use GetEntitlementsResponse_Grant() / GetEntitlementsResponse_Grant.new instead')
+  static GetEntitlementsResponse_Grant create() =>
+      GetEntitlementsResponse_Grant._();
+  static $pb.GeneratedMessage $_createMessage() =>
+      GetEntitlementsResponse_Grant._();
+  @$core.override
+  GetEntitlementsResponse_Grant createEmptyInstance() =>
+      GetEntitlementsResponse_Grant._();
+  @$core.pragma('dart2js:noInline')
+  static GetEntitlementsResponse_Grant getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GetEntitlementsResponse_Grant>(
+          GetEntitlementsResponse_Grant.$_createMessage);
+  static GetEntitlementsResponse_Grant? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get purchaseId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set purchaseId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPurchaseId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPurchaseId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $core.String get productId => $_getSZ(1);
+  @$pb.TagNumber(2)
+  set productId($core.String value) => $_setString(1, value);
+  @$pb.TagNumber(2)
+  $core.bool hasProductId() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearProductId() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  $fixnum.Int64 get paidAtMs => $_getI64(2);
+  @$pb.TagNumber(3)
+  set paidAtMs($fixnum.Int64 value) => $_setInt64(2, value);
+  @$pb.TagNumber(3)
+  $core.bool hasPaidAtMs() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearPaidAtMs() => $_clearField(3);
+
+  @$pb.TagNumber(4)
+  $fixnum.Int64 get expiresAtMs => $_getI64(3);
+  @$pb.TagNumber(4)
+  set expiresAtMs($fixnum.Int64 value) => $_setInt64(3, value);
+  @$pb.TagNumber(4)
+  $core.bool hasExpiresAtMs() => $_has(3);
+  @$pb.TagNumber(4)
+  void clearExpiresAtMs() => $_clearField(4);
 }
 
 class GetEntitlementsResponse extends $pb.GeneratedMessage {
-  factory GetEntitlementsResponse() => GetEntitlementsResponse._();
+  factory GetEntitlementsResponse({
+    $core.String? bankId,
+    $core.Iterable<GetEntitlementsResponse_Grant>? grants,
+  }) {
+    final result = GetEntitlementsResponse._();
+    if (bankId != null) result.bankId = bankId;
+    if (grants != null) result.grants.addAll(grants);
+    return result;
+  }
 
   GetEntitlementsResponse._();
 
@@ -77,6 +202,9 @@ class GetEntitlementsResponse extends $pb.GeneratedMessage {
       package: const $pb.PackageName(
           _omitMessageNames ? '' : 'repasar.api.services.entitlements.v1'),
       createEmptyInstance: GetEntitlementsResponse.$_createMessage)
+    ..aOS(1, _omitFieldNames ? '' : 'bankId')
+    ..pPM<GetEntitlementsResponse_Grant>(2, _omitFieldNames ? '' : 'grants',
+        subBuilder: GetEntitlementsResponse_Grant.$_createMessage)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -102,7 +230,21 @@ class GetEntitlementsResponse extends $pb.GeneratedMessage {
       $pb.GeneratedMessage.$_defaultFor<GetEntitlementsResponse>(
           GetEntitlementsResponse.$_createMessage);
   static GetEntitlementsResponse? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get bankId => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set bankId($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasBankId() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearBankId() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $pb.PbList<GetEntitlementsResponse_Grant> get grants => $_getList(1);
 }
 
+const $core.bool _omitFieldNames =
+    $core.bool.fromEnvironment('protobuf.omit_field_names');
 const $core.bool _omitMessageNames =
     $core.bool.fromEnvironment('protobuf.omit_message_names');

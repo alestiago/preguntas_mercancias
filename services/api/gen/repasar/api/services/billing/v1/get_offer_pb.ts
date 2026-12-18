@@ -10,12 +10,21 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file repasar/api/services/billing/v1/get_offer.proto.
  */
 export const file_repasar_api_services_billing_v1_get_offer: GenFile = /*@__PURE__*/
-  fileDesc("Ci9yZXBhc2FyL2FwaS9zZXJ2aWNlcy9iaWxsaW5nL3YxL2dldF9vZmZlci5wcm90bxIfcmVwYXNhci5hcGkuc2VydmljZXMuYmlsbGluZy52MSIRCg9HZXRPZmZlclJlcXVlc3QiEgoQR2V0T2ZmZXJSZXNwb25zZWIGcHJvdG8z");
+  fileDesc("Ci9yZXBhc2FyL2FwaS9zZXJ2aWNlcy9iaWxsaW5nL3YxL2dldF9vZmZlci5wcm90bxIfcmVwYXNhci5hcGkuc2VydmljZXMuYmlsbGluZy52MSI2Cg9HZXRPZmZlclJlcXVlc3QSDwoHYmFua19pZBgBIAEoCRISCgpwcm9kdWN0X2lkGAIgASgJInYKEEdldE9mZmVyUmVzcG9uc2USDwoHYmFua19pZBgBIAEoCRISCgpwcm9kdWN0X2lkGAIgASgJEhQKDGFtb3VudF9taW5vchgDIAEoDRIQCghjdXJyZW5jeRgEIAEoCRIVCg1kdXJhdGlvbl9kYXlzGAUgASgNYgZwcm90bzM");
 
 /**
  * @generated from message repasar.api.services.billing.v1.GetOfferRequest
  */
 export type GetOfferRequest = Message<"repasar.api.services.billing.v1.GetOfferRequest"> & {
+  /**
+   * @generated from field: string bank_id = 1;
+   */
+  bankId: string;
+
+  /**
+   * @generated from field: string product_id = 2;
+   */
+  productId: string;
 };
 
 /**
@@ -29,6 +38,30 @@ export const GetOfferRequestSchema: GenMessage<GetOfferRequest> = /*@__PURE__*/
  * @generated from message repasar.api.services.billing.v1.GetOfferResponse
  */
 export type GetOfferResponse = Message<"repasar.api.services.billing.v1.GetOfferResponse"> & {
+  /**
+   * @generated from field: string bank_id = 1;
+   */
+  bankId: string;
+
+  /**
+   * @generated from field: string product_id = 2;
+   */
+  productId: string;
+
+  /**
+   * @generated from field: uint32 amount_minor = 3;
+   */
+  amountMinor: number;
+
+  /**
+   * @generated from field: string currency = 4;
+   */
+  currency: string;
+
+  /**
+   * @generated from field: uint32 duration_days = 5;
+   */
+  durationDays: number;
 };
 
 /**

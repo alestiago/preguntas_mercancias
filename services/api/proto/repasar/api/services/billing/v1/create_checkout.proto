@@ -2,6 +2,13 @@ syntax = "proto3";
 
 package repasar.api.services.billing.v1;
 
-message CreateCheckoutRequest {}
+message CreateCheckoutRequest {
+  string bank_id = 1;
+  string product_id = 2;
+  string request_id = 3;
+}
 
-message CreateCheckoutResponse {}
+message CreateCheckoutResponse {
+  string order_id = 1;
+  string checkout_url = 2;
+}

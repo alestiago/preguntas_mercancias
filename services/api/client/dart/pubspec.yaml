@@ -9,6 +9,7 @@ environment:
 
 dependencies:
   connectrpc: ^2.0.0
+  fixnum: ^1.1.1
   protobuf: ^6.1.0
 
 dev_dependencies:
