@@ -7,8 +7,10 @@ import {
   GetOfferRequestSchema,
   GetOfferResponseSchema,
 } from "../gen/repasar/api/services/billing/v1/get_offer_pb.js";
+import Stripe from "stripe";
 import { createServer } from "../src/app.js";
-import { createBilling } from "../src/platform/stripe.js";
+import { StripeClient } from "@repasar/stripe-client";
+import { parseWebPrices } from "../src/platform/payments/web-prices.js";
 
 const bank = { bankId: "mercancias" };
 const integration = process.env.FIRESTORE_EMULATOR_HOST ? test : test.skip;
@@ -43,11 +45,15 @@ type CheckoutParams = {
 
 async function setup(t: TestContext, emulate = false) {
   const firebase = emulate ? emulatorClient() : firebaseClient("demo-repasar");
-  const billing = createBilling({
-    STRIPE_SECRET_KEY: "sk_test_fixture",
-    STRIPE_WEBHOOK_SECRET: endpointSecret,
-    // scs_celador is in the catalog but not on sale.
-    PREMIUM_OFFERS: JSON.stringify({
+  // The real adapter over a stubbed SDK: Checkout calls stay local.
+  const stripe = new Stripe("sk_test_fixture");
+  const payments = new StripeClient(stripe, {
+    webhookSecret: endpointSecret,
+    live: false,
+  });
+  // scs_celador is in the catalog but not on sale.
+  const prices = parseWebPrices(
+    JSON.stringify({
       mercancias: {
         eurCents: 999,
         successUrl: origin + "/success",
@@ -59,7 +65,7 @@ async function setup(t: TestContext, emulate = false) {
         cancelUrl: nursingOrigin + "/cancel",
       },
     }),
-  });
+  );
   const calls: string[] = [];
   const checkouts: CheckoutParams[] = [];
   const mail: string[] = [];
@@ -78,7 +84,7 @@ async function setup(t: TestContext, emulate = false) {
     client_reference_id: "",
     metadata: { ...product, orderId: "" },
   };
-  Object.assign(billing.stripe.checkout.sessions, {
+  Object.assign(stripe.checkout.sessions, {
     create: async (
       params: CheckoutParams,
       options: { idempotencyKey: string },
@@ -98,10 +104,14 @@ async function setup(t: TestContext, emulate = false) {
     secret: randomBytes(32),
     clock: () => now,
     firebase,
-    billing,
-    sendCode: async (email, code) => {
-      assert.equal(email, receipt);
-      mail.push(code);
+    webCheckout: payments,
+    prices,
+    paymentNotifications: [payments],
+    mail: {
+      send: async ({ to, text }) => {
+        assert.equal(to, receipt);
+        mail.push(text.match(/\d{8}/)![0]);
+      },
     },
   });
   t.after(() => server.close());
@@ -170,7 +180,7 @@ async function setup(t: TestContext, emulate = false) {
       null,
       2,
     );
-    const signature = billing.stripe.webhooks.generateTestHeaderString({
+    const signature = stripe.webhooks.generateTestHeaderString({
       payload,
       secret: endpointSecret,
     });
@@ -247,6 +257,11 @@ test("all RPCs except the offer deny unauthenticated calls before accessing data
     (await webhook("checkout.session.completed", {}, false)).statusCode,
     400,
   );
+  const deliver = (provider: string) =>
+    server.inject({ method: "POST", url: "/webhooks/" + provider });
+  // A known provider without settings asks for a retry; an unknown one does not exist.
+  assert.equal((await deliver("app_store")).statusCode, 503);
+  assert.equal((await deliver("other")).statusCode, 404);
   assert.equal(
     (
       await webhook("checkout.session.completed", {

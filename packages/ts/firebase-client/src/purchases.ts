@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { hashParts } from "@repasar/ts-kit/node";
 import { Timestamp, type Firestore } from "firebase-admin/firestore";
 import { z } from "zod";
 import { FirestoreReader, FirestoreWriter } from "./firestore.ts";
@@ -52,6 +52,8 @@ export const purchaseSchema = paymentFields
   );
 
 export type PaymentKey = z.infer<typeof paymentKeySchema>;
+/** What was sold and for how much. */
+export type Offer = z.infer<typeof offerSchema>;
 export type PurchaseDocument = z.infer<typeof purchaseSchema>;
 export type VerifiedPayment = z.infer<typeof verifiedPaymentSchema>;
 
@@ -59,9 +61,7 @@ export type VerifiedPayment = z.infer<typeof verifiedPaymentSchema>;
 // References are provider data and can contain Firestore path separators.
 export function purchaseId({ provider, paymentRef }: PaymentKey): string {
   const identity = paymentKeySchema.parse({ provider, paymentRef });
-  return createHash("sha256")
-    .update(JSON.stringify([identity.provider, identity.paymentRef]))
-    .digest("hex");
+  return hashParts(identity.provider, identity.paymentRef);
 }
 
 function parsePurchase(id: string, data: unknown) {

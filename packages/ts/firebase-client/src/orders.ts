@@ -1,11 +1,25 @@
-import { createHash } from "node:crypto";
+import { hashParts, sha256Hex } from "@repasar/ts-kit/node";
 import { Timestamp, type Firestore } from "firebase-admin/firestore";
 import { z } from "zod";
 import { FirestoreReader, FirestoreWriter } from "./firestore.ts";
-import { purchaseIdSchema, referenceSchema, uidSchema } from "./ids.ts";
+import {
+  purchaseIdSchema,
+  referenceSchema,
+  sha256HexSchema,
+  uidSchema,
+} from "./ids.ts";
 import { offerSchema } from "./purchases.ts";
 
-const orderIdSchema = z.uuid();
+const orderIdSchema = sha256HexSchema;
+
+/**
+ * The order for one purchase request: the same on retries, and scoped to the
+ * account, so another account's request ID names another order.
+ */
+export function orderId({ uid, requestId }: { uid: string; requestId: string }) {
+  return hashParts(uidSchema.parse(uid), requestId);
+}
+
 export const newOrderSchema = offerSchema.extend({
   id: orderIdSchema,
   uid: uidSchema,
@@ -43,9 +57,7 @@ function orderRef(db: Firestore, id: string) {
 
 // A deterministic reservation prevents two orders claiming a Checkout Session.
 function checkoutRef(db: Firestore, reference: string) {
-  const id = createHash("sha256")
-    .update(referenceSchema.parse(reference))
-    .digest("hex");
+  const id = sha256Hex(referenceSchema.parse(reference));
   return db.collection("checkoutRefs").doc(id);
 }
 const reservationSchema = z.strictObject({ orderId: orderIdSchema });

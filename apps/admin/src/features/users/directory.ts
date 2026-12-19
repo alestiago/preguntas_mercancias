@@ -1,12 +1,8 @@
 import "server-only";
+import { emulatorClient, projectClient } from "@repasar/firebase-client";
 import {
-  emulatorClient,
-  projectClient,
-  uidSchema,
-} from "@repasar/firebase-client";
-import {
-  AccountSessionsRepository,
-  accountKind,
+  AccountDirectoryRepository,
+  type AccountOverview,
 } from "@repasar/user-repositories";
 import { dataSource } from "../../lib/server/environment";
 import { requireCurrentUser } from "../../lib/server/iap";
@@ -38,35 +34,21 @@ export async function loadDirectory(
     source === "emulator"
       ? emulatorClient()
       : projectClient(process.env.FIREBASE_PROJECT_ID);
-  const repository = new AccountSessionsRepository(stores, () => now);
+  const repository = new AccountDirectoryRepository(stores, auth, () => now);
   const { cursor, lookup, profile } = options;
-  const page = lookup ? undefined : await auth.listUsers(20, cursor);
-  const users = page?.users ?? [];
-  if (
-    profile &&
-    uidSchema.safeParse(profile).success &&
-    !users.some((user) => user.uid === profile)
-  ) {
-    const match = await auth.getUsers([{ uid: profile }]);
-    users.unshift(...match.users);
+  const page = lookup
+    ? { accounts: await repository.find(lookup), next: undefined }
+    : await repository.list({ cursor });
+  const accounts = page.accounts;
+  // The profile being viewed stays listed even when it is on another page.
+  if (profile && !accounts.some((account) => account.uid === profile)) {
+    const account = await repository.get(profile);
+    if (account) accounts.unshift(account);
   }
-  if (lookup) {
-    const match = await auth.getUsers([
-      lookup.includes("@")
-        ? { email: lookup }
-        : { uid: uidSchema.parse(lookup) },
-    ]);
-    users.push(...match.users);
-  }
-  const accounts = await Promise.all(
-    users.map(async (user): Promise<Account> => ({
-      uid: user.uid,
-      name: user.displayName || user.email || "Invitado",
-      email: user.email ?? null,
-      kind: accountKind(user),
-      created: Date.parse(user.metadata.creationTime),
-      devices: await repository.list(user.uid),
-    })),
-  );
-  return { accounts, next: page?.pageToken };
+  return { accounts: accounts.map(display), next: page.next };
+}
+
+function display(account: AccountOverview): Account {
+  const { displayName, ...rest } = account;
+  return { ...rest, name: displayName || account.email || "Invitado" };
 }

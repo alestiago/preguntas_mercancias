@@ -1,16 +1,22 @@
-import { test } from "node:test";
 import assert from "node:assert/strict";
 import { randomBytes, randomUUID } from "node:crypto";
-import { emulatorClient, type Settlement } from "@repasar/firebase-client";
+import {
+  emulatorClient,
+  orderId,
+  type Settlement,
+} from "@repasar/firebase-client";
+import { day, minute } from "@repasar/ts-kit";
+import { FakeClock } from "@repasar/ts-kit/testing";
 import {
   OrdersRepository,
   PurchasesRepository,
-  RecoveryRepository,
+  RecoveryCodesRepository,
   AccountLifecycleRepository,
   AccountSessionsRepository,
 } from "../src/index.ts";
+import { FakeAuth } from "./fakes.ts";
+import { integration } from "./support.ts";
 
-const integration = process.env.FIRESTORE_EMULATOR_HOST ? test : test.skip;
 const offer = {
   bankId: "mercancias",
   productId: "premium",
@@ -18,31 +24,33 @@ const offer = {
   currency: "EUR",
 } as const;
 const start = Date.UTC(2026, 0, 1);
-const minute = 60000;
 
 function fixture() {
   const { stores } = emulatorClient();
-  let time = start;
-  const clock = () => time;
-  const orders = new OrdersRepository(stores, clock);
+  const clock = new FakeClock(start);
+  const orders = new OrdersRepository(stores, clock.now);
+  const auth = new FakeAuth();
   return {
     reader: stores.reader,
     orders,
-    purchases: new PurchasesRepository(stores, clock),
-    recovery: new RecoveryRepository(stores, randomBytes(32), clock),
-    accounts: new AccountLifecycleRepository(stores, clock),
-    sessions: new AccountSessionsRepository(stores, clock),
-    advance: (ms: number) => {
-      time += ms;
-    },
+    auth,
+    purchases: new PurchasesRepository(stores, clock.now),
+    recovery: new RecoveryCodesRepository(stores, randomBytes(32), clock.now),
+    accounts: new AccountLifecycleRepository(stores, auth, clock.now),
+    sessions: new AccountSessionsRepository(stores, clock.now),
+    advance: (milliseconds: number) => clock.advance(milliseconds),
     async checkout(uid: string) {
-      const order = await orders.create({ ...offer, id: randomUUID(), uid });
+      const order = await orders.create({
+        ...offer,
+        id: orderId({ uid, requestId: randomUUID() }),
+        uid,
+      });
       const payment: Settlement = {
         ...offer,
         orderId: order.id,
         checkoutRef: "cs_" + randomUUID(),
         paymentRef: "pi_" + randomUUID(),
-        paidAt: time,
+        paidAt: clock.time,
       };
       await orders.attachCheckout(order.id, payment.checkoutRef);
       return payment;
@@ -68,7 +76,11 @@ integration(
     );
     await orders.attachCheckout(original.id, payment.checkoutRef);
     await assert.rejects(orders.attachCheckout(original.id, "different"));
-    const other = await orders.create({ ...offer, id: randomUUID(), uid });
+    const other = await orders.create({
+      ...offer,
+      id: orderId({ uid, requestId: randomUUID() }),
+      uid,
+    });
     await assert.rejects(orders.attachCheckout(other.id, payment.checkoutRef));
     assert.equal((await reader.orders.get(other.id))?.checkoutRef, null);
     for (const change of [
@@ -171,7 +183,7 @@ integration(
     assert.ok(await recovery.issue(request));
     assert.deepEqual(await recovery.request(requestId), request);
 
-    advance(366 * 24 * 60 * minute);
+    advance(366 * day);
     assert.equal(
       await recovery.recoverable(payment.checkoutRef, offer.bankId, targetUid),
       null,
@@ -268,18 +280,19 @@ integration(
 );
 
 integration(
-  "cleanup detaches paid and pending orders, clears sessions and cancels both sides of recovery",
+  "deletion disables the account, detaches paid and pending orders, clears sessions and cancels both sides of recovery",
   async () => {
     const {
       orders,
       checkout,
       sessions,
       accounts,
+      auth,
       purchases,
       recovery,
       reader,
     } = fixture();
-    const uid = randomUUID(),
+    const uid = auth.add(randomUUID()),
       other = randomUUID();
     const paid = await checkout(uid);
     const pending = await checkout(uid);
@@ -304,8 +317,12 @@ integration(
       ownerUid: other,
       targetUid: uid,
     });
-    await accounts.detachAccount(uid);
-    await accounts.detachAccount(uid);
+    await accounts.deleteAccount(uid);
+    assert.deepEqual(auth.calls, [
+      `update ${uid} disabled=true`,
+      `delete ${uid}`,
+    ]);
+    assert.equal(auth.users.has(uid), false);
     assert.deepEqual(await sessions.list(uid), []);
     for (const bankId of [offer.bankId, "other"])
       assert.deepEqual(await reader.accountSessions.sessions(uid, bankId), []);
@@ -328,5 +345,18 @@ integration(
       await purchases.activePremium(restore.targetUid, offer.bankId),
       original,
     );
+  },
+);
+
+integration(
+  "deletion changes nothing in Firestore when Firebase Auth cannot disable the account",
+  async () => {
+    const { orders, checkout, accounts, auth, purchases } = fixture();
+    const uid = randomUUID();
+    await orders.fulfill(await checkout(uid));
+    // The fake has no such user, so disabling it fails first.
+    await assert.rejects(accounts.deleteAccount(uid), /user-not-found/);
+    assert.deepEqual(auth.calls, [`update ${uid} disabled=true`]);
+    assert.equal((await purchases.list(uid)).length, 1);
   },
 );

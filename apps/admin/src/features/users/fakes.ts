@@ -1,7 +1,5 @@
+import { day, minute } from "@repasar/ts-kit";
 import type { Account, Device } from "./model";
-
-const minute = 60_000;
-const day = 1440 * minute;
 
 export function fakeDirectory(now: number): Account[] {
   const hardware = {

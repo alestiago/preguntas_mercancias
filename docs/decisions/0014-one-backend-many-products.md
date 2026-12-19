@@ -13,8 +13,8 @@ Every app (`pm_app`, `scs_preguntas`, `scs_celador`) signs in against the same F
 
 ## Decision
 
-- **Catalog.** [`catalog.ts`](../../services/api/src/platform/catalog.ts) lists every bank the API serves, keyed by the app's `QuestionBank.id` (`mercancias`, `scs_enfermero`, `scs_celador`), with its product name. Open, Replace, GetOffer, CreateCheckout and StartRecovery reject any other bank. Bank IDs are stored user data and are never renamed.
-- **Offers.** `PREMIUM_OFFERS` is JSON configuration keyed by catalog bank: `{"<bank>": {"eurCents", "successUrl", "cancelUrl"}}`. A catalog bank without an entry is not on sale: GetOffer and CreateCheckout answer `NOT_FOUND`. Checkout names the line item after the catalog entry.
+- **Catalog.** [`catalog.ts`](../../packages/ts/user-repositories/src/catalog.ts) lists every bank the API serves, keyed by the app's `QuestionBank.id` (`mercancias`, `scs_enfermero`, `scs_celador`), with its product name. Open, Replace, GetOffer, CreateCheckout and StartRecovery reject any other bank. Bank IDs are stored user data and are never renamed.
+- **Offers.** `PREMIUM_OFFERS` is JSON configuration keyed by catalog bank: `{"<bank>": {"eurCents", "successUrl", "cancelUrl"}}`. The API parses it into the `WebPrices` that `BillingRepository` takes. A catalog bank without an entry is not on sale: GetOffer and CreateCheckout answer `NOT_FOUND`. Checkout names the line item after the catalog entry.
 - **Device limits are per product.** Each account has `accountSessionLimit` (2) active sessions in each product. Open and Replace take a `bank_id`. Slots live in `users/{uid}/sessionState/{bankId}`. Device history stays in `users/{uid}/devices`, and each device carries its `bankId`. The API derives the device document from the bank and the client's device key, so one installation that serves two products holds a separate device in each. A device never moves between products.
 - **A session belongs to one product.** The cookie is `base64url(uid).bankId.secret`. Current, List, Revoke and RecordActivity act within that product. `Session.bank_id` reports it, and `RepasarAccountSessionClient` rejects a session for another bank.
 - **Account-wide calls stay account-wide.** GetEntitlements, CreateCheckout, recovery, TransferPurchase and DeleteAccount accept a session of any product. GetEntitlements with an empty `bank_id` returns the latest active grant for every bank, each with its `bank_id`. Deleting an account clears every product's slots.
@@ -34,9 +34,11 @@ Every app (`pm_app`, `scs_preguntas`, `scs_celador`) signs in against the same F
 
 ## Related code
 
-- [`services/api/src/platform/catalog.ts`](../../services/api/src/platform/catalog.ts)
-- [`services/api/src/platform/stripe.ts`](../../services/api/src/platform/stripe.ts)
+- [`packages/ts/user-repositories/src/catalog.ts`](../../packages/ts/user-repositories/src/catalog.ts)
+- [`packages/ts/user-repositories/src/billing/billing.ts`](../../packages/ts/user-repositories/src/billing/billing.ts)
+- [`services/api/src/platform/payments/offers.ts`](../../services/api/src/platform/payments/web-prices.ts)
+- [`packages/ts/clients/stripe-client/src/index.ts`](../../packages/ts/clients/stripe-client/src/index.ts)
 - [`services/api/src/services/sessions/service.ts`](../../services/api/src/services/sessions/service.ts)
 - [`packages/ts/firebase-client/src/account-sessions.ts`](../../packages/ts/firebase-client/src/account-sessions.ts)
-- [`packages/ts/user-repositories/src/account-sessions.ts`](../../packages/ts/user-repositories/src/account-sessions.ts)
+- [`packages/ts/user-repositories/src/accounts/account-sessions.ts`](../../packages/ts/user-repositories/src/accounts/account-sessions.ts)
 - [`packages/clients/repasar_client/lib/src/repasar_account_session_client.dart`](../../packages/clients/repasar_client/lib/src/repasar_account_session_client.dart)

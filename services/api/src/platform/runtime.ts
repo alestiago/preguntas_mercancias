@@ -4,42 +4,62 @@ import {
   projectClient,
   type FirebaseClient,
 } from "@repasar/firebase-client";
+import { smtpClient } from "@repasar/smtp-client";
+import { stripeClient } from "@repasar/stripe-client";
 import {
   AccountLifecycleRepository,
   AccountSessionsRepository,
-  OrdersRepository,
+  BillingRepository,
   PurchasesRepository,
   RecoveryRepository,
+  type MailClient,
+  type PaymentNotifications,
+  type WebCheckout,
+  type WebPrices,
 } from "@repasar/user-repositories";
-import { createBilling, type Billing } from "./stripe.js";
-import { createTransport } from "nodemailer";
+import { systemClock, type Clock } from "@repasar/ts-kit";
 import { z } from "zod";
+import { parseWebPrices } from "./payments/web-prices.js";
 
 export interface Options {
   firebase: FirebaseClient;
   secret: Buffer;
   origins: string[];
-  clock?: () => number;
-  billing?: Billing;
-  sendCode?: (email: string, code: string) => Promise<void>;
+  clock?: Clock;
+  webCheckout?: WebCheckout;
+  prices?: WebPrices;
+  paymentNotifications?: PaymentNotifications[];
+  mail?: MailClient;
 }
 
-// Services reach Firestore only through the repositories, and Firebase Auth through `auth`.
+// Services reach Firestore, payment providers and mail only through the
+// repositories (ADR 0015). `auth` stays for authentication.
 export function runtime({ firebase, ...options }: Options) {
-  const { secret } = options;
+  const { secret, webCheckout, mail } = options;
   if (secret.length < 32)
     throw new Error("API_SECRET requires 32 random bytes");
-  const clock = options.clock ?? Date.now;
+  const clock = options.clock ?? systemClock;
   const { auth, stores } = firebase;
   return {
-    ...options,
+    origins: options.origins,
+    secret,
     clock,
     auth,
     sessions: new AccountSessionsRepository(stores, clock),
     purchases: new PurchasesRepository(stores, clock),
-    orders: new OrdersRepository(stores, clock),
-    recovery: new RecoveryRepository(stores, secret, clock),
-    lifecycle: new AccountLifecycleRepository(stores, clock),
+    billing: new BillingRepository(
+      stores,
+      { webCheckout, notifications: options.paymentNotifications },
+      options.prices,
+      clock,
+    ),
+    recovery: new RecoveryRepository(
+      stores,
+      secret,
+      { auth, webCheckout, mail },
+      clock,
+    ),
+    lifecycle: new AccountLifecycleRepository(stores, auth, clock),
   };
 }
 export type Runtime = ReturnType<typeof runtime>;
@@ -86,19 +106,18 @@ export function environment(): Options {
   if (env.STRIPE_SECRET_KEY) {
     if (local && !env.STRIPE_SECRET_KEY.startsWith("sk_test_"))
       throw new Error("Use a Stripe test key locally");
-    result.billing = createBilling(env);
+    const stripe = stripeClient({
+      secretKey: env.STRIPE_SECRET_KEY,
+      webhookSecret: env.STRIPE_WEBHOOK_SECRET ?? "",
+    });
+    result.webCheckout = stripe;
+    result.prices = parseWebPrices(env.PREMIUM_OFFERS, local);
+    result.paymentNotifications = [stripe];
   }
-  if (env.SMTP_URL) {
-    const smtp = createTransport({ url: env.SMTP_URL, requireTLS: true });
-    const from = z.email().parse(env.RECOVERY_FROM);
-    result.sendCode = async (to, code) => {
-      await smtp.sendMail({
-        from,
-        to,
-        subject: "Recupera tu compra en Repasar",
-        text: `Tu código de recuperación es ${code}. Caduca en 10 minutos. Si no lo solicitaste, ignora este correo.`,
-      });
-    };
-  }
+  if (env.SMTP_URL)
+    result.mail = smtpClient({
+      url: env.SMTP_URL,
+      from: z.email().parse(env.RECOVERY_FROM),
+    });
   return result;
 }

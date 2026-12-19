@@ -1,17 +1,17 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { test } from "node:test";
 import { emulatorClient, type VerifiedPayment } from "@repasar/firebase-client";
+import { day } from "@repasar/ts-kit";
+import { FakeClock } from "@repasar/ts-kit/testing";
 import { PurchasesRepository } from "../src/index.ts";
+import { integration } from "./support.ts";
 
-const integration = process.env.FIRESTORE_EMULATOR_HOST ? test : test.skip;
-const day = 86400000;
 const paidAt = Date.UTC(2024, 0, 1);
 
 function fixture() {
   const { stores } = emulatorClient();
-  let time = paidAt;
-  const repository = new PurchasesRepository(stores, () => time);
+  const clock = new FakeClock(paidAt);
+  const repository = new PurchasesRepository(stores, clock.now);
   const payment: VerifiedPayment = {
     uid: randomUUID(),
     provider: "stripe",
@@ -27,8 +27,8 @@ function fixture() {
     stores,
     repository,
     payment,
-    setTime: (value: number) => {
-      time = value;
+    setTime: (time: number) => {
+      clock.time = time;
     },
   };
 }

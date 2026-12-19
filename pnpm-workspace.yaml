@@ -2,6 +2,7 @@ packages:
   - apps/admin
   - services/api
   - packages/ts/*
+  - packages/ts/clients/*
 sharedWorkspaceLockfile: false
 allowBuilds:
   '@bufbuild/buf': false

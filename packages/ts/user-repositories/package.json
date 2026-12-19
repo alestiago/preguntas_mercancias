@@ -15,7 +15,8 @@
     "seed:emulator": "FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 FIRESTORE_EMULATOR_HOST=127.0.0.1:8180 node scripts/seed.ts"
   },
   "dependencies": {
-    "@repasar/firebase-client": "workspace:*"
+    "@repasar/firebase-client": "workspace:*",
+    "@repasar/ts-kit": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "24.10.13",

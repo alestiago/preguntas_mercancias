@@ -9,9 +9,16 @@ import {
   deviceInfoSchema,
   type AccountSession,
 } from "@repasar/firebase-client";
+import { day, isUnixMillis } from "@repasar/ts-kit";
+import {
+  constantTimeEquals,
+  hashParts,
+  sha256Hex,
+} from "@repasar/ts-kit/node";
 import {
   accountSessionLimit,
-  type OpenResult,
+  isBankId,
+  type OpenAccountSessionResult,
 } from "@repasar/user-repositories";
 import { z } from "zod";
 import type { SessionsService } from "../../../gen/repasar/api/services/sessions/v1/service_pb.js";
@@ -21,9 +28,8 @@ import {
   SessionStatus,
 } from "../../../gen/repasar/api/services/sessions/v1/types_pb.js";
 import { current, freshIdentity } from "../../platform/auth.js";
-import { isBank } from "../../platform/catalog.js";
 import { clearSessionCookie, setSessionCookie } from "../../platform/cookie.js";
-import { hash, mac, matches } from "../../platform/credentials.js";
+import { mac } from "../../platform/credentials.js";
 import { invalid, unauthenticated } from "../../platform/errors.js";
 import type { Runtime } from "../../platform/runtime.js";
 
@@ -39,8 +45,8 @@ const states = {
   expired: SessionStatus.EXPIRED,
   closed: SessionStatus.CLOSED,
 };
-const duration = 30 * 24 * 60 * 60 * 1000;
-const handle = (session: AccountSession) => hash(session.id);
+const duration = 30 * day;
+const handle = (session: AccountSession) => sha256Hex(session.id);
 function describe(uid: string, bankId: string, session: AccountSession) {
   return {
     uid,
@@ -62,7 +68,7 @@ function deviceInfo(bankId: string, device?: Device) {
     ),
   });
   if (!parsed.success) invalid("Invalid device details");
-  return { key: hash(JSON.stringify([bankId, device.key])), info: parsed.data };
+  return { key: hashParts(bankId, device.key), info: parsed.data };
 }
 function stale(): never {
   throw new ConnectError("Open the session again", Code.FailedPrecondition);
@@ -77,7 +83,7 @@ export function createSessionsService(
     challenge?: string,
   ) {
     const { uid, authenticatedAt } = await freshIdentity(runtime, context);
-    if (!isBank(bankId)) invalid("Unknown product");
+    if (!isBankId(bankId)) invalid("Unknown product");
     const { key, info } = deviceInfo(bankId, device);
     const now = runtime.clock();
     // Bind each choice to the incoming device and the exact sessions shown.
@@ -108,17 +114,17 @@ export function createSessionsService(
       deviceKey: key,
       device: info,
       expiresAt: now + duration,
-      credential: { hash: hash(token), authenticatedAt },
+      credential: { hash: sha256Hex(token), authenticatedAt },
     };
-    let result: OpenResult;
+    let result: OpenAccountSessionResult;
     if (challenge === undefined) {
       result = await runtime.sessions.open(request);
     } else {
       const until = Number(challenge.split(".")[0]);
-      if (!Number.isSafeInteger(until) || until <= now) stale();
+      if (!isUnixMillis(until) || until <= now) stale();
       const sessions = await runtime.sessions.activeSessions(uid, bankId);
       const chosen = sessions.find((slot) =>
-        matches(sign(sessions, slot, until), challenge),
+        constantTimeEquals(sign(sessions, slot, until), challenge),
       );
       if (!chosen) stale();
       result = await runtime.sessions.replace({

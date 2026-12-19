@@ -1,4 +1,3 @@
-import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
 import {
   Timestamp,
   recoveryAttemptLimit,
@@ -6,11 +5,27 @@ import {
   type RecoveryCodeDocument,
   type Stores,
 } from "@repasar/firebase-client";
-import { eligible, overlaps } from "./premium.ts";
+import { minute, type Clock } from "@repasar/ts-kit";
+import {
+  constantTimeEquals,
+  hmacParts,
+  randomDigits,
+} from "@repasar/ts-kit/node";
+import { eligible, overlaps, transferable } from "../premium.ts";
+import { StoreRepository } from "../store-repository.ts";
 
-const minute = 60_000;
+// The attempt limit, `recoveryAttemptLimit`, lives in the Firestore schema,
+// which enforces it.
 
-// The API must resolve and re-check these identities, including anonymous status,
+/** How long a code stays valid. It also ends with the purchase's Premium. */
+export const recoveryCodeLifetime = 10 * minute;
+
+/** How long a purchase waits before another code can be issued for it. */
+export const recoveryReissueDelay = minute;
+
+const codeDigits = 8;
+
+// RecoveryRepository resolves and re-checks these identities, including guest status,
 // on both calls. Linked owners need transferVerified instead of receipt recovery.
 export type RecoveryRequest = {
   purchaseId: string;
@@ -19,31 +34,24 @@ export type RecoveryRequest = {
   targetUid: string;
 };
 
-export class RecoveryRepository {
-  private readonly stores: Stores;
-  private readonly secret: Buffer;
-  private readonly clock: () => number;
+export type RecoveryResult =
+  | "recovered"
+  /** The recipient already holds a current grant for the bank. Nothing moved. */
+  | "review"
+  | "invalid";
 
-  constructor(stores: Stores, secret: Buffer, clock: () => number = Date.now) {
+/**
+ * Recovery challenges in Firestore. It trusts the identities it is given:
+ * the API uses RecoveryRepository, which checks them first.
+ */
+export class RecoveryCodesRepository extends StoreRepository {
+  private readonly secret: Buffer;
+
+  constructor(stores: Stores, secret: Buffer, clock?: Clock) {
     if (secret.length < 32)
       throw new Error("Recovery requires a server secret of at least 32 bytes");
-    this.stores = stores;
+    super(stores, clock);
     this.secret = Buffer.from(secret);
-    this.clock = clock;
-  }
-
-  private digest(request: RecoveryRequest, issuedAt: Timestamp, code: string) {
-    return createHmac("sha256", this.secret)
-      .update(
-        JSON.stringify([
-          request.purchaseId,
-          request.ownerUid,
-          request.targetUid,
-          issuedAt.toMillis(),
-          code,
-        ]),
-      )
-      .digest();
   }
 
   /**
@@ -76,18 +84,18 @@ export class RecoveryRepository {
   /** Only the trusted receipt email sender receives the returned code. */
   issue(request: RecoveryRequest) {
     uidSchema.parse(request.targetUid);
-    const code = randomInt(100_000_000).toString().padStart(8, "0");
+    const code = randomDigits(codeDigits);
     return this.stores.runTransaction(async (reader, writer) => {
       const purchase = await reader.purchases.getById(request.purchaseId);
       const previous = await reader.recoveryCodes.get(request.purchaseId);
       const now = this.clock();
       if (
         !purchase ||
-        purchase.provider !== "stripe" ||
-        !eligible(purchase, now) ||
+        !transferable(purchase, now) ||
         purchase.uid !== request.ownerUid ||
         purchase.uid === request.targetUid ||
-        (previous && now - previous.issuedAt.toMillis() < minute)
+        (previous &&
+          now - previous.issuedAt.toMillis() < recoveryReissueDelay)
       )
         return null;
       const issuedAt = Timestamp.fromMillis(now);
@@ -96,10 +104,10 @@ export class RecoveryRepository {
         ...(request.requestId ? { requestId: request.requestId } : {}),
         ownerUid: purchase.uid,
         targetUid: request.targetUid,
-        codeHash: this.digest(request, issuedAt, code).toString("hex"),
+        codeHash: this.codeHash(request, issuedAt, code),
         issuedAt,
         expiresAt: Timestamp.fromMillis(
-          Math.min(now + 10 * minute, purchase.expiresAt.toMillis()),
+          Math.min(now + recoveryCodeLifetime, purchase.expiresAt.toMillis()),
         ),
         attempts: 0,
         usedAt: null,
@@ -109,7 +117,7 @@ export class RecoveryRepository {
     });
   }
 
-  confirm(request: RecoveryRequest, code: string) {
+  confirm(request: RecoveryRequest, code: string): Promise<RecoveryResult> {
     return this.stores.runTransaction(async (reader, writer) => {
       const challenge = await reader.recoveryCodes.get(request.purchaseId);
       const now = this.clock();
@@ -123,11 +131,11 @@ export class RecoveryRepository {
         now < challenge.issuedAt.toMillis() ||
         now >= challenge.expiresAt.toMillis()
       )
-        return "invalid" as const;
+        return "invalid";
       if (
-        !timingSafeEqual(
-          this.digest(request, challenge.issuedAt, code),
-          Buffer.from(challenge.codeHash, "hex"),
+        !constantTimeEquals(
+          this.codeHash(request, challenge.issuedAt, code),
+          challenge.codeHash,
         )
       ) {
         // Returning instead of throwing commits the failed attempt.
@@ -135,24 +143,35 @@ export class RecoveryRepository {
           ...challenge,
           attempts: challenge.attempts + 1,
         });
-        return "invalid" as const;
+        return "invalid";
       }
       const purchase = await reader.purchases.getById(request.purchaseId);
       if (
         !purchase ||
         purchase.uid !== challenge.ownerUid ||
-        purchase.provider !== "stripe" ||
-        !eligible(purchase, now)
+        !transferable(purchase, now)
       )
-        return "invalid" as const;
+        return "invalid";
       const conflict = await overlaps(reader, request.targetUid, purchase, now);
       writer.recoveryCodes.set({
         ...challenge,
         usedAt: Timestamp.fromMillis(now),
       });
-      if (conflict) return "review" as const;
+      if (conflict) return "review";
       writer.purchases.setOwner(purchase, request.targetUid);
-      return "recovered" as const;
+      return "recovered";
     });
+  }
+
+  /** Binds the code to its purchase, both accounts and the time it was issued. */
+  private codeHash(request: RecoveryRequest, issuedAt: Timestamp, code: string) {
+    return hmacParts(
+      this.secret,
+      request.purchaseId,
+      request.ownerUid,
+      request.targetUid,
+      issuedAt.toMillis(),
+      code,
+    ).toString("hex");
   }
 }

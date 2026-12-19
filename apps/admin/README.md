@@ -29,4 +29,4 @@ pnpm --filter repasar-admin dev:emulator
 
 Abre [Usuarios](http://127.0.0.1:3000) y selecciona **Alba Demo**. Cada ejecución de la carga crea una cuenta con dos sesiones activas y una cerrada. Recarga la página para consultar de nuevo los datos.
 
-El emulador es una opción de datos del modo Fake. El servidor obtiene las cuentas de Auth y el historial mediante [AccountSessionsRepository](../../packages/ts/user-repositories/src/account-sessions.ts). Carga hasta 20 usuarios por consulta. Los filtros de nombres y dispositivos actúan sobre las cuentas cargadas. Usa la búsqueda exacta por correo o UID para consultar el resto del directorio.
+El emulador es una opción de datos del modo Fake. El servidor obtiene las cuentas de Auth y el historial mediante [AccountSessionsRepository](../../packages/ts/user-repositories/src/accounts/account-sessions.ts). Carga hasta 20 usuarios por consulta. Los filtros de nombres y dispositivos actúan sobre las cuentas cargadas. Usa la búsqueda exacta por correo o UID para consultar el resto del directorio.

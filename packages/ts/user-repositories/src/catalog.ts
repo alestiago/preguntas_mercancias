@@ -11,6 +11,6 @@ export type BankId = keyof typeof catalog;
 
 export const bankIds = Object.keys(catalog) as BankId[];
 
-export function isBank(value: string): value is BankId {
+export function isBankId(value: string): value is BankId {
   return Object.hasOwn(catalog, value);
 }

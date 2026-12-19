@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  orderId,
   orderSchema,
   settlementSchema,
   recoveryCodeSchema,
@@ -20,7 +21,7 @@ test("orders require a canonical price and a consistent settlement state", () =>
   };
   const order = {
     ...offer,
-    id: randomUUID(),
+    id: orderId({ uid: "guest", requestId: randomUUID() }),
     uid: "guest",
     createdAt,
     checkoutRef: null,
@@ -39,6 +40,7 @@ test("orders require a canonical price and a consistent settlement state", () =>
   );
   for (const change of [
     { id: "bad/id" },
+    { id: randomUUID() },
     { amountMinor: 1.2 },
     { currency: "euros" },
     { purchaseId },
@@ -88,4 +90,14 @@ test("recovery documents enforce the attempt limit, time window and hash shape",
       false,
     );
   }
+});
+
+test("an order ID is the same for a retried request and differs between accounts", () => {
+  const requestId = randomUUID();
+  const id = orderId({ uid: "guest", requestId });
+  assert.match(id, /^[a-f0-9]{64}$/);
+  assert.equal(orderId({ uid: "guest", requestId }), id);
+  assert.notEqual(orderId({ uid: "other", requestId }), id);
+  assert.notEqual(orderId({ uid: "guest", requestId: randomUUID() }), id);
+  assert.throws(() => orderId({ uid: "bad/uid", requestId }));
 });

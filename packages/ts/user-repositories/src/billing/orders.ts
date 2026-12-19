@@ -3,37 +3,22 @@ import {
   newOrderSchema,
   purchaseId,
   settlementSchema,
-  type Stores,
   type NewOrder,
   type OrderDocument,
   type Settlement,
 } from "@repasar/firebase-client";
-import { settledPurchase } from "./premium.ts";
+import { sameOffer, settledPurchase } from "../premium.ts";
+import { StoreRepository } from "../store-repository.ts";
 
-function matches(order: OrderDocument, offer: NewOrder | Settlement) {
-  return (
-    order.bankId === offer.bankId &&
-    order.productId === offer.productId &&
-    order.currency === offer.currency &&
-    order.amountMinor === offer.amountMinor
-  );
-}
-
-export class OrdersRepository {
-  private readonly stores: Stores;
-  private readonly clock: () => number;
-  constructor(stores: Stores, clock: () => number = Date.now) {
-    this.stores = stores;
-    this.clock = clock;
-  }
-
-  /** Reuse one server-generated order UUID for checkout retries. */
+/** Web orders, from checkout to settlement. */
+export class OrdersRepository extends StoreRepository {
+  /** Creates the order, or returns it for a retry. Derive the ID with `orderId`. */
   create(input: NewOrder): Promise<OrderDocument> {
     const order = newOrderSchema.parse(input);
     return this.stores.runTransaction(async (reader, writer) => {
       const existing = await reader.orders.get(order.id);
       if (existing) {
-        if (existing.uid !== order.uid || !matches(existing, order))
+        if (existing.uid !== order.uid || !sameOffer(existing, order))
           throw new Error("Order conflict");
         return existing;
       }
@@ -65,7 +50,7 @@ export class OrdersRepository {
     const payment = settlementSchema.parse(input);
     return this.stores.runTransaction(async (reader, writer) => {
       const order = await reader.orders.byCheckout(payment.checkoutRef);
-      if (!order || order.id !== payment.orderId || !matches(order, payment))
+      if (!order || order.id !== payment.orderId || !sameOffer(order, payment))
         throw new Error("Checkout does not match order");
       const key = {
         provider: "stripe" as const,

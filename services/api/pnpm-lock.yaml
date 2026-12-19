@@ -26,18 +26,21 @@ importers:
       '@repasar/firebase-client':
         specifier: workspace:*
         version: link:../../packages/ts/firebase-client
+      '@repasar/smtp-client':
+        specifier: workspace:*
+        version: link:../../packages/ts/clients/smtp-client
+      '@repasar/stripe-client':
+        specifier: workspace:*
+        version: link:../../packages/ts/clients/stripe-client
+      '@repasar/ts-kit':
+        specifier: workspace:*
+        version: link:../../packages/ts/kit
       '@repasar/user-repositories':
         specifier: workspace:*
         version: link:../../packages/ts/user-repositories
       fastify:
         specifier: ^5.12.8
         version: 5.12.8
-      nodemailer:
-        specifier: ^10.6.7
-        version: 10.6.7
-      stripe:
-        specifier: ^23.3.0
-        version: 23.3.0(@types/node@24.10.13)
       zod:
         specifier: 4.4.2
         version: 4.4.2
@@ -51,9 +54,9 @@ importers:
       '@types/node':
         specifier: ^24.10.13
         version: 24.10.13
-      '@types/nodemailer':
-        specifier: ^8.0.2
-        version: 8.0.2
+      stripe:
+        specifier: ^23.3.0
+        version: 23.3.0(@types/node@24.10.13)
       tsx:
         specifier: ^4.21.0
         version: 4.21.0
@@ -337,9 +340,6 @@ packages:
   '@types/node@24.10.13':
     resolution: {integrity: sha512-oH72nZRfDv9lADUBSo104Aq7gPHpQZc4BTx38r9xf9pg5LfP6EzSyH2n7qFmmxRQXh7YlUXODcYsg6PuTDSxGg==}
 
-  '@types/nodemailer@8.0.2':
-    resolution: {integrity: sha512-c7M5ox8p0nEOfbJ2E9Qcmt8/QCu/VzsiAhzBiZbvky2PhKZDHpKB3sQHBM5MEZNkCfBOaS6S9//AGPRTNB7IaA==}
-
   '@typescript/vfs@1.6.4':
     resolution: {integrity: sha512-PJFXFS4ZJKiJ9Qiuix6Dz/OwEIqHD7Dme1UwZhTK11vR+5dqW2ACbdndWQexBzCx+CPuMe5WBYQWCsFyGlQLlQ==}
     peerDependencies:
@@ -449,10 +449,6 @@ packages:
 
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
-
-  nodemailer@10.6.7:
-    resolution: {integrity: sha512-oM3qCUHeOdWD7Y88IymeI/zl33dbg585hKl49e1inGhb5Z9fSOGSdrXXTCkbw6389t6Dhwf369nyF1z2tGnvLQ==}
-    engines: {node: '>=20.0.0'}
 
   on-exit-leak-free@2.1.2:
     resolution: {integrity: sha512-0eJJY6hXLGf1udHwfNftBqH+g73EU4B504nZeKpz1sYRKafAghwxEJunB2O7rDZkL4PGfsMVnTXZ2EjibbqcsA==}
@@ -753,10 +749,6 @@ snapshots:
     dependencies:
       undici-types: 7.16.0
 
-  '@types/nodemailer@8.0.2':
-    dependencies:
-      '@types/node': 24.10.13
-
   '@typescript/vfs@1.6.4(typescript@5.4.5)':
     dependencies:
       debug: 4.4.3
@@ -905,8 +897,6 @@ snapshots:
       set-cookie-parser: 2.7.2
 
   ms@2.1.3: {}
-
-  nodemailer@10.6.7: {}
 
   on-exit-leak-free@2.1.2: {}
 

@@ -6,11 +6,12 @@ import {
   type Interceptor,
 } from "@connectrpc/connect";
 import { uidSchema, type AccountSession } from "@repasar/firebase-client";
+import { minute, second } from "@repasar/ts-kit";
+import { constantTimeEquals, sha256Hex } from "@repasar/ts-kit/node";
+import { isBankId, type BankId } from "@repasar/user-repositories";
 import { SessionsService } from "../../gen/repasar/api/services/sessions/v1/service_pb.js";
 import { BillingService } from "../../gen/repasar/api/services/billing/v1/service_pb.js";
-import { isBank, type BankId } from "./catalog.js";
 import { readSessionCookie } from "./cookie.js";
-import { hash, matches } from "./credentials.js";
 import { unauthenticated } from "./errors.js";
 import type { Runtime } from "./runtime.js";
 
@@ -41,7 +42,8 @@ export async function freshIdentity(
     .catch(() => unauthenticated());
   const authenticatedAt = claims.auth_time * 1000;
   const age = runtime.clock() - authenticatedAt;
-  if (!Number.isFinite(age) || age < -30000 || age > 300000) unauthenticated();
+  if (!Number.isFinite(age) || age < -30 * second || age > 5 * minute)
+    unauthenticated();
   return { uid: claims.uid, authenticatedAt };
 }
 
@@ -55,11 +57,12 @@ async function authenticate(
   if (!match) unauthenticated();
   const uid = Buffer.from(match[1], "base64url").toString("utf8");
   const bankId = match[2];
-  if (!uidSchema.safeParse(uid).success || !isBank(bankId)) unauthenticated();
+  if (!uidSchema.safeParse(uid).success || !isBankId(bankId)) unauthenticated();
   const slots = await runtime.sessions.activeSessions(uid, bankId);
-  const digest = hash(match[3]);
+  const digest = sha256Hex(match[3]);
   const session = slots.find(
-    (slot) => slot.credentialHash && matches(slot.credentialHash, digest),
+    (slot) =>
+      slot.credentialHash && constantTimeEquals(slot.credentialHash, digest),
   );
   if (!session?.authenticatedAt) unauthenticated();
   const user = await runtime.auth.getUser(uid).catch(() => unauthenticated());

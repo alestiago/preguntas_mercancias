@@ -6,7 +6,7 @@ import { RecoveryService } from "../gen/repasar/api/services/recovery/v1/service
 import { routes } from "./connect.js";
 import { guard } from "./platform/auth.js";
 import { runtime, environment, type Options } from "./platform/runtime.js";
-import { registerStripe } from "./platform/stripe.js";
+import { registerPaymentWebhook } from "./platform/payments/webhook.js";
 
 export async function createServer(options: Options = environment()) {
   const server = fastify();
@@ -41,6 +41,6 @@ export async function createServer(options: Options = environment()) {
     readMaxBytes: 16384,
   });
   server.get("/health", () => ({}));
-  registerStripe(server, api);
+  registerPaymentWebhook(server, api);
   return server;
 }

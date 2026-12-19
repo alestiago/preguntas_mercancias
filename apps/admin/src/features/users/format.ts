@@ -1,3 +1,4 @@
+import { day, hour, minute } from "@repasar/ts-kit";
 import type { AccountKind, Device } from "./model";
 
 export const accountKindLabels: Record<AccountKind, string> = {
@@ -25,11 +26,11 @@ export function productLabel(bankId: string) {
 }
 
 export function relativeTime(time: number, now: number) {
-  const minutes = Math.floor((now - time) / 60_000);
-  if (minutes < 1) return "Ahora";
-  if (minutes < 60) return `Hace ${minutes} min`;
-  if (minutes < 1440) return `Hace ${Math.floor(minutes / 60)} h`;
-  const days = Math.floor(minutes / 1440);
+  const elapsed = now - time;
+  if (elapsed < minute) return "Ahora";
+  if (elapsed < hour) return `Hace ${Math.floor(elapsed / minute)} min`;
+  if (elapsed < day) return `Hace ${Math.floor(elapsed / hour)} h`;
+  const days = Math.floor(elapsed / day);
   return days === 1 ? "Hace 1 día" : `Hace ${days} días`;
 }
 

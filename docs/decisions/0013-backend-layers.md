@@ -1,6 +1,6 @@
 # ADR 0013: Backend layers
 
-- Status: Accepted
+- Status: Accepted. Where providers live is superseded by [ADR 0015](0015-providers-behind-repositories.md).
 - Scope: `packages/ts/`, `services/api/` and `apps/admin/`: how server code reaches Firestore and Firebase Auth
 - Date: 2026-12-18
 
@@ -18,10 +18,10 @@ The backend mirrors the apps' layers ([ADR 0011](0011-layers-and-repositories.md
 | --- | --- | --- |
 | Data | `@repasar/firebase-client` | Firebase Admin, Firestore paths, Zod schemas, one reader and writer per collection, and one `stores(db)` whose `runTransaction` spans every collection. No business rules. |
 | Repository | `@repasar/user-repositories` | Transactions and rules: account sessions, orders, purchases, recovery and account lifecycle. Every repository takes the same `Stores`. |
-| Service | `services/api`, `apps/admin` | Authorization, providers (Stripe, email), transport and display. |
+| Service | `services/api`, `apps/admin` | Authorization, transport and display. Providers (Stripe, email) were here until [ADR 0015](0015-providers-behind-repositories.md) moved them behind the repositories. |
 
 - Services reach Firestore only through repositories. `Runtime` exposes the repositories and Firebase Auth (`runtime.auth`), not the stores. When a service needs a read, add a repository method with a test.
-- Rules used by more than one repository live once in the repositories package: Premium eligibility and overlap in `premium.ts`, and account kinds (`google`, `email`, `guest`) in `accounts.ts`, which both recovery and the admin portal use.
+- Rules used by more than one repository live once in the repositories package: Premium eligibility, transferability and overlap in `premium.ts`, and account kinds (`google`, `email`, `guest`) in `accounts/account-kind.ts`, which both recovery and the admin portal use.
 - Browser code imports only `@repasar/user-repositories/model`.
 - A deployed process gets its client from `projectClient`, which refuses emulator settings. Local tools use `emulatorClient`.
 

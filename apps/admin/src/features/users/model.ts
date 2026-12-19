@@ -1,3 +1,4 @@
+import { minute } from "@repasar/ts-kit";
 import type {
   AccountDevice,
   AccountKind,
@@ -17,7 +18,7 @@ export type Account = {
 };
 
 export function recentlyActive(device: Device, now: number) {
-  return device.session === "active" && now - device.lastActive < 10 * 60_000;
+  return device.session === "active" && now - device.lastActive < 10 * minute;
 }
 
 export function matches(account: Account, search: string) {

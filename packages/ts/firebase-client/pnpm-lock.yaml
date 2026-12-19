@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@repasar/ts-kit':
+        specifier: workspace:*
+        version: link:../kit
       firebase-admin:
         specifier: 13.6.0
         version: 13.6.0

@@ -6,14 +6,16 @@ import {
   type AccountSession,
   type DeviceInfo,
   type StoreReaders,
-  type Stores,
+  type StoreWriters,
 } from "@repasar/firebase-client";
-import type { AccountDevice } from "./model.ts";
+import { isUnixMillis, minute, unique } from "@repasar/ts-kit";
+import type { AccountDevice } from "../model.ts";
+import { StoreRepository } from "../store-repository.ts";
 
-/** Binds a session to a hashed cookie secret and the Firebase sign-in time. */
-export type SessionCredential = { hash: string; authenticatedAt: number };
+/** Binds an account session to a hashed cookie secret and the Firebase sign-in time. */
+export type AccountSessionCredential = { hash: string; authenticatedAt: number };
 
-export type OpenRequest = {
+export type OpenAccountSessionRequest = {
   uid: string;
   /** The product whose slots the session takes (ADR 0014). */
   bankId: string;
@@ -23,10 +25,10 @@ export type OpenRequest = {
   /** Server-controlled expiry in Unix milliseconds. */
   expiresAt: number;
   /** Omitted only by local sample tools. Such sessions cannot authorize API requests. */
-  credential?: SessionCredential;
+  credential?: AccountSessionCredential;
 };
 
-export type ReplaceRequest = OpenRequest & {
+export type ReplaceAccountSessionRequest = OpenAccountSessionRequest & {
   /** The session the user chose to end. */
   sessionId: string;
   /** The sessions the choice was offered against. Any change makes it stale. */
@@ -40,15 +42,15 @@ export type ReplacementCandidate = {
   lastActive: number;
 };
 
-export type OpenResult =
+export type OpenAccountSessionResult =
   | { status: "opened" | "reused"; session: AccountSession }
   | { status: "limit"; candidates: ReplacementCandidate[] }
   | { status: "stale" }
   | { status: "reauthenticate" };
 
-const activityInterval = 5 * 60_000;
+const activityInterval = 5 * minute;
 
-function current(sessions: AccountSession[], now: number) {
+function unexpired(sessions: AccountSession[], now: number) {
   return sessions.filter((session) => session.expiresAt.toMillis() > now);
 }
 
@@ -59,6 +61,56 @@ function endedAt(session: AccountSession, now: number) {
   );
 }
 
+function credentialFields(credential: AccountSessionCredential | undefined) {
+  return credential
+    ? {
+        credentialHash: credential.hash,
+        authenticatedAt: Timestamp.fromMillis(credential.authenticatedAt),
+      }
+    : {};
+}
+
+/**
+ * Whether a replacement was chosen among other sessions than the current
+ * ones, or for a device that has meanwhile taken a slot.
+ */
+function isStale(
+  sessions: AccountSession[],
+  expectedSessionIds: string[] | undefined,
+  deviceHasSession: boolean,
+) {
+  return (
+    expectedSessionIds !== undefined &&
+    (deviceHasSession ||
+      expectedSessionIds.length !== sessions.length ||
+      sessions.some((session) => !expectedSessionIds.includes(session.id)))
+  );
+}
+
+async function activeDevice(reader: StoreReaders, uid: string, key: string) {
+  const device = await reader.accountSessions.device(uid, key);
+  if (!device) throw new Error("Missing device for an active session");
+  return device;
+}
+
+/** One product's unexpired sessions, and the one with `sessionId` and its device. */
+async function findActive(
+  reader: StoreReaders,
+  uid: string,
+  bankId: string,
+  sessionId: string,
+  now: number,
+) {
+  const sessions = unexpired(
+    await reader.accountSessions.sessions(uid, bankId),
+    now,
+  );
+  const session = sessions.find((item) => item.id === sessionId);
+  if (!session) return null;
+  const device = await activeDevice(reader, uid, session.deviceKey);
+  return { sessions, session, device };
+}
+
 async function candidates(
   reader: StoreReaders,
   uid: string,
@@ -66,11 +118,7 @@ async function candidates(
 ): Promise<ReplacementCandidate[]> {
   return Promise.all(
     sessions.map(async (session) => {
-      const device = await reader.accountSessions.device(
-        uid,
-        session.deviceKey,
-      );
-      if (!device) throw new Error("Missing device for an active session");
+      const device = await activeDevice(reader, uid, session.deviceKey);
       return {
         session,
         name: device.name,
@@ -80,18 +128,33 @@ async function candidates(
   );
 }
 
-/** Call with the authenticated UID and a server-controlled expiry. No client credentials are persisted. */
-export class AccountSessionsRepository {
-  private readonly stores: Stores;
-  private readonly clock: () => number;
-  constructor(stores: Stores, clock: () => number = Date.now) {
-    this.stores = stores;
-    this.clock = clock;
-  }
+// The device already holds a slot: keep it, bound to the newer sign-in.
+function reuse(
+  writer: StoreWriters,
+  { uid, bankId, credential }: OpenAccountSessionRequest,
+  sessions: AccountSession[],
+  existing: AccountSession,
+): OpenAccountSessionResult {
+  if (!credential) return { status: "reused", session: existing };
+  if (
+    existing.authenticatedAt &&
+    existing.authenticatedAt.toMillis() > credential.authenticatedAt
+  )
+    return { status: "reauthenticate" };
+  const refreshed = { ...existing, ...credentialFields(credential) };
+  writer.accountSessions.setSessions(
+    uid,
+    bankId,
+    sessions.map((item) => (item === existing ? refreshed : item)),
+  );
+  return { status: "reused", session: refreshed };
+}
 
+/** Call with the authenticated UID and a server-controlled expiry. No client credentials are persisted. */
+export class AccountSessionsRepository extends StoreRepository {
   /** One product's unexpired sessions, including their identifiers. Keep them on the server. */
   async activeSessions(uid: string, bankId: string): Promise<AccountSession[]> {
-    return current(
+    return unexpired(
       await this.stores.reader.accountSessions.sessions(uid, bankId),
       this.clock(),
     );
@@ -106,12 +169,15 @@ export class AccountSessionsRepository {
       const devices = (await reader.accountSessions.devices(uid)).filter(
         (device) => bankId === undefined || device.bankId === bankId,
       );
-      const banks = [...new Set(devices.map((device) => device.bankId))];
       const slots = await Promise.all(
-        banks.map((bank) => reader.accountSessions.sessions(uid, bank)),
+        unique(devices.map((device) => device.bankId)).map((bank) =>
+          reader.accountSessions.sessions(uid, bank),
+        ),
       );
       const active = new Set(
-        current(slots.flat(), this.clock()).map((session) => session.deviceKey),
+        unexpired(slots.flat(), this.clock()).map(
+          (session) => session.deviceKey,
+        ),
       );
       return devices
         .map<AccountDevice>((device) => ({
@@ -131,59 +197,40 @@ export class AccountSessionsRepository {
   }
 
   /** Reuse this device's session or start one. At the limit, offer the candidates for `replace`. */
-  open(request: OpenRequest): Promise<OpenResult> {
+  open(request: OpenAccountSessionRequest): Promise<OpenAccountSessionResult> {
     return this.admit(request);
   }
 
   /** Start a session in place of a chosen one. A stale choice cannot end a newer session. */
-  replace(request: ReplaceRequest): Promise<OpenResult> {
+  replace(
+    request: ReplaceAccountSessionRequest,
+  ): Promise<OpenAccountSessionResult> {
     return this.admit(request, request);
   }
 
   // Serialize admission on one account document, including the first sign-in.
   private admit(
-    request: OpenRequest,
-    replacement?: Pick<ReplaceRequest, "sessionId" | "expectedSessionIds">,
-  ): Promise<OpenResult> {
+    request: OpenAccountSessionRequest,
+    replacement?: Pick<
+      ReplaceAccountSessionRequest,
+      "sessionId" | "expectedSessionIds"
+    >,
+  ): Promise<OpenAccountSessionResult> {
     const { uid, bankId, deviceKey: key, credential, expiresAt } = request;
     const metadata = deviceInfoSchema.parse(request.device);
     return this.stores.runTransaction(async (reader, writer) => {
       const now = this.clock();
-      const sessions = current(
+      const sessions = unexpired(
         await reader.accountSessions.sessions(uid, bankId),
         now,
       );
       const existing = sessions.find((session) => session.deviceKey === key);
-      const expected = replacement?.expectedSessionIds;
       if (
-        expected &&
-        (expected.length !== sessions.length ||
-          sessions.some((slot) => !expected.includes(slot.id)) ||
-          existing)
+        isStale(sessions, replacement?.expectedSessionIds, existing !== undefined)
       )
         return { status: "stale" };
-      const binding = credential
-        ? {
-            credentialHash: credential.hash,
-            authenticatedAt: Timestamp.fromMillis(credential.authenticatedAt),
-          }
-        : {};
-      if (existing) {
-        if (!credential) return { status: "reused", session: existing };
-        if (
-          existing.authenticatedAt &&
-          existing.authenticatedAt.toMillis() > credential.authenticatedAt
-        )
-          return { status: "reauthenticate" };
-        const refreshed = { ...existing, ...binding };
-        writer.accountSessions.setSessions(
-          uid,
-          bankId,
-          sessions.map((item) => (item === existing ? refreshed : item)),
-        );
-        return { status: "reused", session: refreshed };
-      }
-      if (!Number.isSafeInteger(expiresAt) || expiresAt <= now)
+      if (existing) return reuse(writer, request, sessions, existing);
+      if (!isUnixMillis(expiresAt) || expiresAt <= now)
         throw new RangeError("Expected a future expiry");
 
       const previous = await reader.accountSessions.device(uid, key);
@@ -207,11 +254,7 @@ export class AccountSessionsRepository {
         };
 
       if (replaced) {
-        const old = await reader.accountSessions.device(
-          uid,
-          replaced.deviceKey,
-        );
-        if (!old) throw new Error("Missing device for an active session");
+        const old = await activeDevice(reader, uid, replaced.deviceKey);
         writer.accountSessions.setDevice(uid, replaced.deviceKey, {
           ...old,
           endedBy: "revoked",
@@ -221,7 +264,7 @@ export class AccountSessionsRepository {
       const session = {
         deviceKey: key,
         id: randomUUID(),
-        ...binding,
+        ...credentialFields(credential),
         expiresAt: Timestamp.fromMillis(expiresAt),
       };
       const timestamp = Timestamp.fromMillis(now);
@@ -241,8 +284,24 @@ export class AccountSessionsRepository {
   }
 
   /** Report meaningful activity. Writes at most once every five minutes. */
-  recordActivity(uid: string, bankId: string, sessionId: string) {
-    return this.update(uid, bankId, sessionId, "activity");
+  recordActivity(
+    uid: string,
+    bankId: string,
+    sessionId: string,
+  ): Promise<"updated" | "throttled" | "inactive"> {
+    return this.stores.runTransaction(async (reader, writer) => {
+      const now = this.clock();
+      const found = await findActive(reader, uid, bankId, sessionId, now);
+      if (!found) return "inactive";
+      const { session, device } = found;
+      if (now - device.lastActiveAt.toMillis() < activityInterval)
+        return "throttled";
+      writer.accountSessions.setDevice(uid, session.deviceKey, {
+        ...device,
+        lastActiveAt: Timestamp.fromMillis(now),
+      });
+      return "updated";
+    });
   }
 
   /** Free the slot: `closed` by its own device, `revoked` from another. */
@@ -251,49 +310,23 @@ export class AccountSessionsRepository {
     bankId: string,
     sessionId: string,
     reason: "closed" | "revoked",
-  ) {
-    return this.update(uid, bankId, sessionId, reason);
-  }
-
-  private update(
-    uid: string,
-    bankId: string,
-    sessionId: string,
-    action: "activity" | "closed" | "revoked",
-  ) {
+  ): Promise<"ended" | "inactive"> {
     return this.stores.runTransaction(async (reader, writer) => {
       const now = this.clock();
-      const sessions = current(
-        await reader.accountSessions.sessions(uid, bankId),
-        now,
-      );
-      const session = sessions.find((item) => item.id === sessionId);
-      if (!session) return "inactive" as const;
-      const device = await reader.accountSessions.device(
+      const found = await findActive(reader, uid, bankId, sessionId, now);
+      if (!found) return "inactive";
+      const { sessions, session, device } = found;
+      writer.accountSessions.setDevice(uid, session.deviceKey, {
+        ...device,
+        endedBy: reason,
+        endedAt: endedAt(session, now),
+      });
+      writer.accountSessions.setSessions(
         uid,
-        session.deviceKey,
+        bankId,
+        sessions.filter((item) => item !== session),
       );
-      if (!device) throw new Error("Missing device for an active session");
-      if (action === "activity") {
-        if (now - device.lastActiveAt.toMillis() < activityInterval)
-          return "throttled" as const;
-        writer.accountSessions.setDevice(uid, session.deviceKey, {
-          ...device,
-          lastActiveAt: Timestamp.fromMillis(now),
-        });
-      } else {
-        writer.accountSessions.setDevice(uid, session.deviceKey, {
-          ...device,
-          endedBy: action,
-          endedAt: endedAt(session, now),
-        });
-        writer.accountSessions.setSessions(
-          uid,
-          bankId,
-          sessions.filter((item) => item.id !== sessionId),
-        );
-      }
-      return "updated" as const;
+      return "ended";
     });
   }
 }

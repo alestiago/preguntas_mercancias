@@ -23,17 +23,18 @@
     "@fastify/cors": "^11.4.3",
     "@fastify/rate-limit": "^11.3.0",
     "@repasar/firebase-client": "workspace:*",
+    "@repasar/smtp-client": "workspace:*",
+    "@repasar/stripe-client": "workspace:*",
+    "@repasar/ts-kit": "workspace:*",
     "@repasar/user-repositories": "workspace:*",
     "fastify": "^5.12.8",
-    "nodemailer": "^10.6.7",
-    "stripe": "^23.3.0",
     "zod": "4.4.2"
   },
   "devDependencies": {
     "@bufbuild/buf": "^1.65.0",
     "@bufbuild/protoc-gen-es": "^2.11.0",
     "@types/node": "^24.10.13",
-    "@types/nodemailer": "^8.0.2",
+    "stripe": "^23.3.0",
     "tsx": "^4.21.0",
     "typescript": "~5.9.3"
   }

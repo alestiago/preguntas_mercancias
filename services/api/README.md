@@ -20,6 +20,8 @@ pnpm run test:emulator
 WEB_ORIGINS=http://localhost:5111,http://localhost:5112 pnpm run dev:emulator
 ```
 
+To try payments against your Stripe sandbox, use [`backend.sh start --stripe`](../../tool/agent/README.md#stripe-sandbox) from the root instead.
+
 The default listener is `127.0.0.1:8080`. Use the same hostname for the app and API during local browser testing, for example `localhost` on both ports. For a separate API origin, use `createHttpClient(credentials: "include")` from `package:connectrpc/web.dart`. Cookies always carry the Secure flag. The emulator script generates an ephemeral secret unless you supply one. Restarting invalidates outstanding replacement challenges and recovery codes.
 
 ## Client flow
@@ -36,7 +38,7 @@ Send `Connect-Protocol-Version: 1` on all RPCs. The browser origin must match th
 
 Send `Authorization: Bearer <Firebase ID token>` for Open, Replace, TransferPurchase and DeleteAccount. Firebase sign-in must be within five minutes. A transfer uses the destination session and Authorization header plus `X-Repasar-Source-Token: Bearer <source Firebase ID token>`. If overlapping grants require review, both purchases remain unchanged.
 
-Banks are the catalog in [catalog.ts](src/platform/catalog.ts): `mercancias`, `scs_enfermero` and `scs_celador`, the apps' `QuestionBank.id`. One account serves every product, and the device limit applies to each product separately ([ADR 0014](../../docs/decisions/0014-one-backend-many-products.md)). Send the same `bank_id` to Open and Replace. The session cookie carries it.
+Banks are the catalog in [catalog.ts](../../packages/ts/user-repositories/src/catalog.ts): `mercancias`, `scs_enfermero` and `scs_celador`, the apps' `QuestionBank.id`. One account serves every product, and the device limit applies to each product separately ([ADR 0014](../../docs/decisions/0014-one-backend-many-products.md)). Send the same `bank_id` to Open and Replace. The session cookie carries it.
 
 Persist one random UUIDv4 per browser profile for the device key. Call Current to resume the 30-day session. On a two-device limit in the bank, show the supplied choices and call Replace with the same device and selected challenge within two minutes. Changes to the slot list invalidate old choices. Open rotates the cookie secret for an existing slot. Use a session handle from List to revoke another session or sign out the current device. Report meaningful use through RecordActivity. The repository throttles writes to one per five minutes.
 
@@ -51,18 +53,20 @@ Set these in the server process. Keep secrets out of the Flutter app, logs and s
 | `WEB_ORIGINS` | Comma-separated exact HTTPS origins without trailing slashes. Local emulators also allow loopback HTTP. Serve the web app and API on the same site. |
 | `HOST`, `PORT` | Listener overrides. Set `HOST=0.0.0.0` for a container. |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Enable Stripe. Use test credentials locally. Missing Stripe configuration leaves offer, checkout and webhook delivery unavailable. |
-| `PREMIUM_OFFERS` | Required with Stripe. JSON keyed by catalog bank: `{"mercancias": {"eurCents": 999, "successUrl": "https://…", "cancelUrl": "https://…"}}`. A positive integer price and fixed HTTPS destinations for each bank on sale. Leave a bank out to keep it off sale. |
+| `PREMIUM_OFFERS` | Required with Stripe. JSON keyed by catalog bank: `{"mercancias": {"eurCents": 999, "successUrl": "https://…", "cancelUrl": "https://…"}}`. A positive integer price and fixed HTTPS destinations for each bank on sale (emulator mode also accepts `http://localhost`). Leave a bank out to keep it off sale. |
 | `SMTP_URL`, `RECOVERY_FROM` | TLS SMTP connection and verified sender address for recovery. Recovery delivery also needs Stripe. |
+
+Endpoints never call a provider. The runtime builds the clients ([`@repasar/stripe-client`](../../packages/ts/clients/stripe-client), [`@repasar/smtp-client`](../../packages/ts/clients/smtp-client) and Firebase Auth) and hands them to the repositories, which hold checkout, payment notifications, recovery and account deletion ([ADR 0015](../../docs/decisions/0015-providers-behind-repositories.md)). [`webhook.ts`](src/platform/payments/webhook.ts) serves `POST /webhooks/<provider>` and passes each delivery to `BillingRepository.receive`, then maps the outcome: 204 applied, 400 not authentic, 404 an unknown provider, 503 a known provider that is not configured, and 500 on failure so the provider retries. A new provider is a client package that joins `paymentNotifications` in the runtime.
 
 Configure Stripe to send `checkout.session.completed`, `checkout.session.async_payment_succeeded` and `charge.refunded` to `/webhooks/stripe`. The server verifies the [original signed bytes](https://docs.stripe.com/webhooks/signature), checks the order, currency and total, and grants 365 days once per paid PaymentIntent. A full refund removes only that payment's grant. Delivery failures return non-success for retry. The return URL never grants access.
 
 Recovery checks up to 100 recent completed Stripe sessions for the supplied email, selects an eligible unlinked or detached purchase, and sends only to the original receipt address. Responses conceal whether a receipt was found. The API limits recovery requests to ten per minute per IP per process. Configure shared rate limits and trusted proxy handling before scaling out. The stored challenge expires within ten minutes, allows five failures and enforces a one-minute issuance cooldown.
 
-Deletion disables the Firebase user, clears session data, detaches financial records and deletes the Auth identity. These cross-service steps cannot commit together. If cleanup fails after disablement, retry `detachAccount(uid)` and Auth deletion from a trusted maintenance process.
+Deletion disables the Firebase user, clears session data, detaches financial records and deletes the Auth identity. These cross-service steps cannot commit together. If cleanup fails after disablement, retry `AccountLifecycleRepository.deleteAccount(uid)` from a trusted maintenance process. It is safe to repeat until the Auth identity is gone, which is its last step.
 
 ## Verification and generation
 
-Run in `services/api`. The emulator suite uses local Auth and Firestore, signed Stripe fixtures, stubbed Checkout calls and an in-memory email capture. It never sends payment or email requests to providers.
+Run in `services/api`. The emulator suite uses local Auth and Firestore, signed Stripe fixtures, the real Stripe client over stubbed Checkout calls, and an in-memory mail client. It never sends payment or email requests to providers.
 
 ```sh
 pnpm run codegen

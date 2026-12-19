@@ -1,11 +1,12 @@
 // Sample accounts for the local emulators, written through the repositories.
 import { randomBytes, randomUUID } from "node:crypto";
-import { emulatorClient } from "@repasar/firebase-client";
+import { emulatorClient, orderId } from "@repasar/firebase-client";
+import { day, hour } from "@repasar/ts-kit";
 import {
   AccountSessionsRepository,
   OrdersRepository,
   PurchasesRepository,
-  RecoveryRepository,
+  RecoveryCodesRepository,
 } from "../src/index.ts";
 
 const scenarios = [
@@ -30,8 +31,6 @@ if (
 
 const { auth, stores } = emulatorClient();
 const now = Date.now();
-const hour = 3600000;
-const day = 24 * hour;
 
 async function createUser(label?: string) {
   const uid = "demo-" + randomUUID();
@@ -89,7 +88,7 @@ async function seedDevices(uid: string) {
 async function seedPurchase(uid: string, scenario: string) {
   const paidAt = now - (scenario === "expired-premium" ? 370 : 7) * day;
   const orders = new OrdersRepository(stores, () => paidAt);
-  const id = randomUUID();
+  const id = orderId({ uid, requestId: randomUUID() });
   const checkoutRef = "cs_demo_" + id;
   const paymentRef = "pi_demo_" + id;
   const product = {
@@ -115,7 +114,7 @@ async function seedPurchase(uid: string, scenario: string) {
   }
   if (scenario === "recovery") {
     const targetUid = await createUser();
-    const recovery = new RecoveryRepository(stores, randomBytes(32));
+    const recovery = new RecoveryCodesRepository(stores, randomBytes(32));
     const request = {
       purchaseId,
       requestId: randomUUID(),

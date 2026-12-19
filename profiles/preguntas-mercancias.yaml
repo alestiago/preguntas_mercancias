@@ -14,7 +14,8 @@ packages:
   # gh: issues are the work tracker (docs/workflow.md).
   # jq: parses hook input (.claude/hooks/) and reads .fvmrc below.
   # firebase-cli: the development Firebase project (.firebaserc).
-  brew: [git, gh, jq, btwld/fvm/fvm, firebase-cli]
+  # stripe: forwards test-mode webhooks to the local API (services/api).
+  brew: [git, gh, jq, btwld/fvm/fvm, firebase-cli, stripe/stripe-cli/stripe]
   # android-studio: Android SDK, emulator and the JDK Gradle runs on.
   # google-chrome: `flutter run -d chrome` (pm_app and widgetbook).
   cask: [visual-studio-code, android-studio, google-chrome]
@@ -98,6 +99,9 @@ steps:
       test -d "${NIDO_PROFILE_DIR:h}/apps/admin/node_modules"
       && test -d "${NIDO_PROFILE_DIR:h}/services/api/node_modules"
       && test -d "${NIDO_PROFILE_DIR:h}/packages/ts/user-repositories/node_modules"
+      && test -d "${NIDO_PROFILE_DIR:h}/packages/ts/kit/node_modules"
+      && test -d "${NIDO_PROFILE_DIR:h}/packages/ts/clients/stripe-client/node_modules"
+      && test -d "${NIDO_PROFILE_DIR:h}/packages/ts/clients/smtp-client/node_modules"
     run: cd "${NIDO_PROFILE_DIR:h}" && pnpm install --frozen-lockfile
 
   - id: backend-java
@@ -109,6 +113,15 @@ steps:
     manual:
       instructions: |
         Use Android Studio's bundled JDK or set JAVA_HOME to a Java 21 JDK.
+
+  # The CLI's own key for the sandbox, used by `stripe listen --forward-to
+  # localhost:8080/webhooks/stripe`. Choose the sandbox, not the live account.
+  # The CLI keeps the key outside config.toml, so the check makes a read-only
+  # call; that also catches the key expiring after 90 days.
+  - id: stripe-auth
+    title: Sign in to the Stripe CLI (sandbox)
+    check: stripe get /v1/balance > /dev/null 2>&1
+    run: stripe login
 
   # --- Firebase -----------------------------------------------------------
   # Authentication uses the development project in .firebaserc

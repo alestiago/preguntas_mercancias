@@ -21,6 +21,7 @@ in the same change.
 | [0012](0012-entitlement-repository.md) | Accepted | One repository for what the user may use; each app's limits are a `FeaturePolicy` in its configuration |
 | [0013](0013-backend-layers.md) | Accepted | The API and admin portal reach Firestore only through `user-repositories`, which reach it only through `firebase-client` |
 | [0014](0014-one-backend-many-products.md) | Accepted | One account across products: a catalog and per-bank offers, purchases by bank, and a device limit in each product |
+| [0015](0015-providers-behind-repositories.md) | Accepted | Repositories call Stripe, email and Firebase Auth through client interfaces; endpoints never call a provider |
 
 ## Writing a new ADR
 

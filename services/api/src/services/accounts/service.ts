@@ -15,10 +15,7 @@ export function createAccountsService(
       const { uid } = current(context);
       if ((await freshIdentity(runtime, context)).uid !== uid)
         unauthenticated();
-      // Stop new sign-ins before unlinking financial records. Never re-enable a partially deleted account.
-      await runtime.auth.updateUser(uid, { disabled: true });
-      await runtime.lifecycle.detachAccount(uid);
-      await runtime.auth.deleteUser(uid);
+      await runtime.lifecycle.deleteAccount(uid);
       clearSessionCookie(context);
       return {};
     },

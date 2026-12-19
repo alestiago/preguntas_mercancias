@@ -17,6 +17,9 @@ importers:
       '@repasar/firebase-client':
         specifier: workspace:*
         version: link:../../packages/ts/firebase-client
+      '@repasar/ts-kit':
+        specifier: workspace:*
+        version: link:../../packages/ts/kit
       '@repasar/user-repositories':
         specifier: workspace:*
         version: link:../../packages/ts/user-repositories

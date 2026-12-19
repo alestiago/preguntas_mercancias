@@ -5,6 +5,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from unittest.mock import patch
 
 import generate
@@ -27,6 +28,52 @@ class BackendTools(unittest.TestCase):
              patch("subprocess.Popen") as launch:
             with self.assertRaisesRegex(SystemExit, "already in use"):
                 services.start()
+            launch.assert_not_called()
+
+    def stripe_env(self, content):
+        path = self.root / ".env.local"
+        path.write_text(content)
+        return patch.object(services, "STRIPE_ENV", path), \
+            patch.object(services, "ROOT", self.root)
+
+    def test_stripe_needs_a_sandbox_key(self):
+        for content in ("", "STRIPE_SECRET_KEY=sk_live_x\n", "# STRIPE_SECRET_KEY=sk_test_x\n"):
+            env, root = self.stripe_env(content)
+            with env, root, patch("subprocess.check_output") as cli:
+                with self.assertRaisesRegex(SystemExit, "sandbox key"):
+                    services.stripe_settings()
+                cli.assert_not_called()
+
+    def test_stripe_key_and_cli_must_share_a_sandbox(self):
+        env, root = self.stripe_env('STRIPE_SECRET_KEY="sk_test_x"\n')
+        response = unittest.mock.MagicMock()
+        response.__enter__.return_value.read.return_value = b'{"id": "acct_key"}'
+        cli = ['{"id": "acct_cli"}', "whsec_cli"]
+        with env, root, patch("subprocess.check_output", side_effect=cli), \
+             patch.object(services, "urlopen", return_value=response):
+            with self.assertRaisesRegex(SystemExit, "different sandboxes"):
+                services.stripe_settings()
+
+    def test_stripe_settings_use_local_prices(self):
+        env, root = self.stripe_env("STRIPE_SECRET_KEY=sk_test_x\n")
+        response = unittest.mock.MagicMock()
+        response.__enter__.return_value.read.return_value = b'{"id": "acct_same"}'
+        cli = ['{"id": "acct_same"}', "whsec_cli\n"]
+        with env, root, patch("subprocess.check_output", side_effect=cli), \
+             patch.object(services, "urlopen", return_value=response):
+            settings = services.stripe_settings()
+        self.assertEqual(settings["STRIPE_SECRET_KEY"], "sk_test_x")
+        self.assertEqual(settings["STRIPE_WEBHOOK_SECRET"], "whsec_cli")
+        offers = services.json.loads(settings["PREMIUM_OFFERS"])
+        self.assertEqual(offers["mercancias"]["eurCents"], 3000)
+        self.assertTrue(offers["scs_celador"]["successUrl"].startswith("http://localhost:5111/"))
+
+    def test_stripe_refuses_an_api_running_without_it(self):
+        with patch.object(services, "stripe_settings", return_value={}), \
+             patch.object(services, "owned", side_effect=lambda name: 1 if name == "api" else None), \
+             patch("subprocess.Popen") as launch:
+            with self.assertRaisesRegex(SystemExit, "without Stripe"):
+                services.start(with_stripe=True)
             launch.assert_not_called()
 
     def test_reused_pid_does_not_authorize_stop(self):

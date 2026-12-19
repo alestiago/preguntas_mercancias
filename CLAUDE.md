@@ -38,7 +38,7 @@ them. Read [tool/agent/README.md](tool/agent/README.md) first.
 ## Backend
 
 - Run `pnpm install --frozen-lockfile` from the root with Node 24 and pnpm 11. Use [the backend tools](tool/agent/README.md#local-backend) to start the local stack, seed data and verify changes.
-- `packages/ts/firebase-client` owns Firebase Admin, schemas and readers/writers. `packages/ts/user-repositories` owns transactions and business rules. The API and admin portal read and write Firestore only through those repositories, never `stores` directly. See [ADR 0013](docs/decisions/0013-backend-layers.md). Keep the admin portal read-only. The Connect API owns authentication, authorization and external providers.
+- `packages/ts/firebase-client` owns Firebase Admin, schemas and readers/writers. `packages/ts/user-repositories` owns transactions and business rules, including those that call Stripe, email or Firebase Auth through the interfaces in its `src/clients.ts`. Each SDK's implementation is its own `packages/ts/clients/<name>-client`. The API and admin portal read and write Firestore only through those repositories, never `stores` directly, and neither API endpoints nor the admin portal call a client. See [ADR 0013](docs/decisions/0013-backend-layers.md) and [ADR 0015](docs/decisions/0015-providers-behind-repositories.md). Keep the admin portal read-only. The Connect API owns authentication, authorization and input validation.
 - An *account session* is one sign-in on one device (`AccountSessionRepository`, `AccountSessionsRepository`). A *practice session* is studying in the app. Never call either one just "session" in a new name.
 - Use `./tool/agent/new_rpc.sh accounts UpdateProfile` as the pattern for a new v1 method. Edit the Protobuf and handler, update tests and regenerate both clients. Run `./tool/agent/verify_backend.sh` for the backend alone. The full and changed gates select it automatically when applicable.
 - Use only local demo Auth and Firestore for seeds and integration tests. Never use development or production project credentials for these tasks.
@@ -95,7 +95,7 @@ Smaller choices (the reason for a pattern, a rejected alternative) go in
 - New widgets in `ui_kit`, and those exposed through a `component_library.dart`, get a Widgetbook use case. Stories mirror the source path, like Dart tests.
 - No abbreviations in new names: `ExamSpecification`, not `ExamSpec`.
 - Tests share helpers through `packages/quiz_app_test` (fakes, fixtures, `QuizAppRobot`) and `packages/flutter_test_kit` (fonts, viewports, screenshots, `waitUntil`, `firstWithin`). Add helpers there, not in one package's `test/`.
-- Generic utilities that know nothing about quizzes go in `packages/dart_kit` (pure Dart: `AsyncState`, `cacheSuccessfulFuture`, `LoadGeneration`) or `packages/flutter_kit` (Flutter, not widgets). Widgets go in `ui_kit`.
+- Generic utilities that know nothing about quizzes go in `packages/dart_kit` (pure Dart: `AsyncState`, `cacheSuccessfulFuture`, `LoadGeneration`) or `packages/flutter_kit` (Flutter, not widgets). Widgets go in `ui_kit`. In the TypeScript backend they go in `packages/ts/kit` (`@repasar/ts-kit`: durations, `Clock`, hashing).
 - Formatted text is markdown (`**bold**` in an ARB), rendered with `MarkdownBody` from `flutter_kit`, which re-exports `flutter_markdown_plus`. Never depend on `flutter_markdown_plus` directly.
 - Behavior changes need tests. Run tests in random order (the gate already does).
 

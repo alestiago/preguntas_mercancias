@@ -1,14 +1,14 @@
-import { test } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { emulatorClient, Timestamp } from "@repasar/firebase-client";
+import { hour, minute } from "@repasar/ts-kit";
+import { FakeClock } from "@repasar/ts-kit/testing";
 import { AccountSessionsRepository } from "../src/index.ts";
+import { integration } from "./support.ts";
 
 const device = { name: "Browser", kind: "laptop", platform: "Chrome" } as const;
 const bankId = "mercancias";
 const start = Date.UTC(2026, 0, 1);
-const hour = 3600000;
-const integration = process.env.FIRESTORE_EMULATOR_HOST ? test : test.skip;
 
 integration(
   "transactions admit just one competitor for the last slot and preserve replacement history",
@@ -69,10 +69,10 @@ integration(
   "activity is account-scoped, throttled and blocked after expiry or logout",
   async () => {
     const uid = randomUUID();
-    let time = start;
+    const clock = new FakeClock(start);
     const repository = new AccountSessionsRepository(
       emulatorClient().stores,
-      () => time,
+      clock.now,
     );
     const open = () =>
       repository.open({
@@ -80,23 +80,23 @@ integration(
         bankId,
         deviceKey: "a",
         device,
-        expiresAt: time + hour,
+        expiresAt: clock.time + hour,
       });
     const first = await open();
     assert.equal(first.status, "opened");
     const id = first.session.id;
-    time += 299999;
+    clock.advance(5 * minute - 1);
     assert.equal(await repository.recordActivity(uid, bankId, id), "throttled");
     assert.equal((await repository.list(uid))[0].lastActive, start);
-    time++;
+    clock.advance(1);
     assert.equal(
       await repository.recordActivity(randomUUID(), bankId, id),
       "inactive",
     );
     assert.equal(await repository.recordActivity(uid, "other", id), "inactive");
     assert.equal(await repository.recordActivity(uid, bankId, id), "updated");
-    assert.equal((await repository.list(uid))[0].lastActive, time);
-    time = start + hour;
+    assert.equal((await repository.list(uid))[0].lastActive, clock.time);
+    clock.time = start + hour;
     assert.equal(await repository.recordActivity(uid, bankId, id), "inactive");
     assert.equal((await repository.list(uid))[0].session, "expired");
     const second = await open();
@@ -105,7 +105,7 @@ integration(
     assert.equal(await repository.end(uid, bankId, id, "revoked"), "inactive");
     assert.equal(
       await repository.end(uid, bankId, second.session.id, "closed"),
-      "updated",
+      "ended",
     );
     assert.equal(
       await repository.recordActivity(uid, bankId, second.session.id),
@@ -118,7 +118,7 @@ integration(
         bankId,
         session: "closed",
         firstSeen: start,
-        lastActive: time,
+        lastActive: clock.time,
       },
     ]);
   },
